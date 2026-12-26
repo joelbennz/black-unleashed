@@ -1,5 +1,11 @@
 # O que mudou em cada versão
 
+## 1.1.0 · 26/12/2027
+
+- Central de Ajuda na web em /suporte: Guia de Arranque 7 Dias, Ficha-DNA, COP, oferta, angulos, headlines, pagina, VSL, e-mails, anuncios, trafego, UNLOCKED, atualizacao e FAQ.
+- Pedido de suporte na app com numero de protocolo; os pedidos aparecem no painel admin.
+- Novo GUIA-DE-ARRANQUE-7-DIAS.md e GUIA-DE-ARRANQUE-7-DIAS.pdf dentro do cofre, nas tres versoes.
+
 ## 1.0.0 · 26/12/2027
 
 - Primeira versao oficial do BLACK UNLEASHED no GitHub, no repositorio publico `joelbennz/black-unleashed`.

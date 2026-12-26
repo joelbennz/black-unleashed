@@ -34,6 +34,12 @@ O BLACK UNLEASHED e um cofre Obsidian completo: 16 agentes, 139 skills, base de 
 3. Anexa o `SKILL.md` da skill que precisas antes de pedir a tarefa.
 4. Se a plataforma tiver memoria, guarda o prompt mestre; se nao tiver, cola-o a cada sessao nova.
 
+## Guia de arranque e ajuda
+
+- Le `GUIA-DE-ARRANQUE-7-DIAS.md` (ou `GUIA-DE-ARRANQUE-7-DIAS.pdf`): um plano de 7 dias do zip ate ao anuncio publicado, com Ficha-DNA, COP, oferta, angulos, headlines, pagina, VSL, e-mails, anuncios, trafego, UNLOCKED e atualizacao.
+- Central de Ajuda: https://blackunleashed.nexacosintelligence.com/suporte
+- Dentro da IA, a skill `suporte-black-unleashed` responde a duvidas e regista pedidos.
+
 ## Passo 3 · Abrir o cofre (opcional, recomendado)
 1. Instala o Obsidian.
 2. "Abrir pasta como cofre" > escolhe `BLACK UNLEASHED`.

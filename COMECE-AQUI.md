@@ -29,3 +29,5 @@ Uso por comprador. Proibido revender, partilhar ou clonar. Le o `LICENSE`.
 
 
 > **Instalar em qualquer plataforma (Claude, OpenBot, agentes.chat ou outra IA):** ve `INSTALACAO.md` na raiz. O produto ja vem completo no zip; nao precisa de GitHub.
+
+> **Guia de Arranque 7 Dias:** le `GUIA-DE-ARRANQUE-7-DIAS.md` ou o PDF na raiz do cofre. Leva-te da instalacao ate aos anuncios, com Ficha-DNA, COP, oferta, pagina e trafego. Ajuda na web: https://blackunleashed.nexacosintelligence.com/suporte
