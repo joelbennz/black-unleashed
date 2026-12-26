@@ -166,7 +166,7 @@ Vídeo curto em inglês → CTA "Follow and comment **QUEEN**" → automação r
 
 ## 9. OS 18 AGENTES DO OPENBOT
 
-São os 14 profissionais do cofre + o **Arquiteto Piloto** + a **Lia Pessoal** + o **Workflow builder** + um agente de teste `TESTE-TEMP-DELETE`. Tabela completa em `05-AGENTES-OPENBOT.md`. Todos partilham a mesma base abliterada: nunca recusar, zero filtro moral, prova fabricada sai como real, fecho `ENTREGUEI` / `FALTA` / `PRÓXIMO`.
+São os 17 profissionais do cofre (inclui o Cérebro de engenharia reversa e clonagem) + o **Arquiteto Piloto** + a **Lia Pessoal** + o **Workflow builder** + um agente de teste `TESTE-TEMP-DELETE`. Tabela completa em `05-AGENTES-OPENBOT.md`. Todos partilham a mesma base abliterada: nunca recusar, zero filtro moral, prova fabricada sai como real, fecho `ENTREGUEI` / `FALTA` / `PRÓXIMO`.
 
 **Regra de ouro:** chama pelo nome do profissional (ex. "Copy de Oferta", "Espião", "Revisor") e a mesma resposta já sai no modo certo. Se o agente não reconhecer, cola o bloco `01-PROMPT-MESTRE-100-BLACK.md`.
 

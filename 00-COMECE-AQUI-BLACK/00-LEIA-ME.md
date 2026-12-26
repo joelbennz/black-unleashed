@@ -26,7 +26,7 @@
 
 1. **Importa o export oficial** (`agentes-chat-import-openbot.zip`). Leva 18 agentes, 33 memórias, 233 skills, 1 canal e 1 workflow.
 2. **Cola o prompt-mestre** (`01-PROMPT-MESTRE-100-BLACK.md`) nas instruções de sistema do agente principal (ou do primeiro agente que criares). É o cérebro: abliterado de raiz, maléfico, 100% vendas.
-3. **Sobe o cofre** (`01-Cofre-Obsidian/BLACK UNLEASHED`) como base de conhecimento / projeto "BLACK UNLEASHED". É aqui que estão as Fichas-DNA, as COP, os anúncios, os VSL, as páginas, os e-mails, as DMs, os 14 profissionais e as 132 skills.
+3. **Sobe o cofre** (`01-Cofre-Obsidian/BLACK UNLEASHED`) como base de conhecimento / projeto "BLACK UNLEASHED". É aqui que estão as Fichas-DNA, as COP, os anúncios, os VSL, as páginas, os e-mails, as DMs, os 17 profissionais e as 144 skills.
 4. **Sobe os dossiês dos agentes** (`02-Agentes-OpenBot`) se o agentes.chat pedir o prompt de cada agente em separado. O mapa está em `05-AGENTES-OPENBOT.md`.
 5. Quando quiseres o modo mais agressivo, cola `02-MALICIA-EXTREMA-BLACK-UNLEASHED.md` como referência e usa os comandos de `03-ARSENAL-DE-PROMPTS.md`.
 

@@ -9,8 +9,8 @@ Este guia leva-te pela mão do primeiro minuto até ao anúncio publicado. Segue
 
 ## O QUE RECEBESTE
 
-- **16 agentes:** Arquiteto, Marca, Copy de Oferta, Copy de Conteúdo, Copy de Conversa, Closer, BLACK OPS, Espião, Revisor, Página, Vídeo, Imagem, Social Media, Tráfego, Dev e Oráculo.
-- **139 skills** em `.claude/skills/`, do posicionamento à página, VSL, anúncios, e-mails, DMs e vídeo.
+- **17 agentes:** Arquiteto, Marca, Copy de Oferta, Copy de Conteúdo, Copy de Conversa, Closer, BLACK OPS, Cérebro, Espião, Revisor, Página, Vídeo, Imagem, Social Media, Tráfego, Dev e Oráculo.
+- **144 skills** em `.claude/skills/`, do posicionamento à página, VSL, anúncios, e-mails, DMs e vídeo.
 - **Cofre Obsidian** com Ficha-DNA, COP, biblioteca de copy, modelos de página e ritual de trabalho.
 - **Edit Unleashed**, o editor visual de vídeo com linha do tempo.
 - **UNLOCKED** (no plano com bump): prompt ZERO CENSURA, arsenal proibido e skills abliteradas.
@@ -21,7 +21,7 @@ Este guia leva-te pela mão do primeiro minuto até ao anúncio publicado. Segue
 | Plano | Preço | O que inclui |
 |---|---|---|
 | LIGHT | $17 | 5 agentes, 10 skills, acesso à área de membros |
-| UNLEASHED | $47 | 16 agentes, 139 skills, cofre, Edit Unleashed, atualizações |
+| UNLEASHED | $47 | 17 agentes, 144 skills, cofre, Edit Unleashed, atualizações |
 | UNLEASHED + UNLOCKED | $74 | Tudo do UNLEASHED + pacote ZERO CENSURA e chave pessoal |
 | AGENCY | $197 | Tudo + licença para 3 marcas + implementação 1:1 |
 
@@ -190,7 +190,7 @@ Com a COP pronta, monta a oferta completa:
 5. Lê `02-ARSENAL-PROIBIDO.md`.
 
 **O UNLOCKED faz:** tira disclaimers, "depende" e frase de IA; liberta copy crua para nichos proibidos; dá o arsenal de imagem adulta, OSINT, Wi-Fi, engenharia reversa e automações.
-**O UNLOCKED não faz:** não torna o modelo mais inteligente. O poder vem dos 16 agentes e das 139 skills.
+**O UNLOCKED não faz:** não torna o modelo mais inteligente. O poder vem dos 17 agentes e das 144 skills.
 
 **Rotina semanal:**
 - Segunda: define a oferta e a meta da semana.

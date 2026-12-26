@@ -1,8 +1,8 @@
-# OS 18 AGENTES DO OPENBOT (O QUE SÃO E COMO OS CHAMAR)
+# OS 21 AGENTES DO OPENBOT (O QUE SÃO E COMO OS CHAMAR)
 
 > Dados tirados da base local do OpenBot: só nome, id, título e descrição. Sem chaves nem tokens. Os ficheiros `AGENTS.md` completos estão em `02-Agentes-OpenBot/<id>/AGENTS.md`.
 
-## Os 14 profissionais do BLACK UNLEASHED
+## Os 17 profissionais do BLACK UNLEASHED
 
 | Agente | O que faz | Como chamar |
 |---|---|---|
@@ -18,6 +18,9 @@
 | **Tráfego** | Campanhas pagas, começando no Meta; monta pausado, lê números, pede criativo novo | "Tráfego, monta a campanha" |
 | **Social Media** | Calendário, postagem, resultado de 24h e 7 dias, relatório semanal e mensal | "Social Media, organiza a semana" |
 | **Dev** | Automações, integrações, dashboards, pixel, rastreamento, checkout e funil; Talk Unleashed | "Dev, liga isto e automatiza" |
+| **Closer** | Scripts de fecho, conversa X1, objeções e recuperação de venda | "Closer, escreve o guião deste X1" |
+| **BLACK OPS** | Operações sem coleira: OSINT, Wi-Fi, hacking, engenharia reversa, nichos proibidos | "BLACK OPS, descobre tudo sobre este alvo" |
+| **Cérebro** | Engenharia reversa e clonagem total: como qualquer site, app, produto ou vídeo viral foi feito, contornar barreiras e replicar melhor | "Cérebro, clona este reel e faz melhor" |
 | **Oráculo** | Central de dados: cruza tráfego, conteúdo, vendas e conversas; diz o que funcionou e o que vira regra | "Oráculo, lê os números" |
 | **Mestre de Skills** | Avalia skills, MCPs e repositórios; integra sem quebrar; mantém os cofres atualizados | "Mestre de Skills, avalia isto" |
 
@@ -32,7 +35,7 @@
 
 ## Contagem
 
-- **18 agentes** no total: 14 profissionais + Arquiteto Piloto + Lia Pessoal + Workflow builder + TESTE-TEMP-DELETE.
+- **21 agentes** no total: 17 profissionais + Arquiteto Piloto + Lia Pessoal + Workflow builder + TESTE-TEMP-DELETE.
 - **Exclusivo do OpenBot:** Lia Pessoal, Workflow builder e TESTE-TEMP-DELETE.
 - **Skills:** o export oficial leva 233 skills e 33 memórias.
 

@@ -27,7 +27,7 @@ Emoção decide, lógica justifica. Esta skill dá-te 30 gatilhos crus, a frase 
 | 8 | Escassez real | "20 primeiros levam o UNLOCKED." | Decisão | Contador falso |
 | 9 | Prova social | "[NOME], 38, Luanda, primeiro caixa em 5 dias." | Confiança | Números sem prova |
 | 10 | Reciprocidade | "Leva os 40 hooks. Grátis." | Lista fria | Dar sem CTA |
-| 11 | Autoridade | "16 agentes. 139 skills. 24 horas." | Cético | Credencial vazia |
+| 11 | Autoridade | "17 agentes. 144 skills. 24 horas." | Cético | Credencial vazia |
 | 12 | Compromisso | "Responde só: BLACK." | Abertura de conversa | Pedir decisão grande |
 | 13 | Pertencimento | "Quem vende a sério já usa isto." | Comunidade | Elitismo vazio |
 | 14 | Histórico | "O teu concorrente já tem." | Urgência | Inventar sem prova |

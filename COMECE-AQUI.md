@@ -1,6 +1,6 @@
 # BLACK UNLEASHED · COMECE AQUI
 
-A maquina de vendas sem censura. 14 agentes, 132 skills, cofre Obsidian e Edit Unleashed.
+A maquina de vendas sem censura. 17 agentes, 144 skills, cofre Obsidian e Edit Unleashed.
 
 ## 1. Ler primeiro
 - `00-COMECE-AQUI-BLACK/00-LEIA-ME.md` (o que e, o que vem, como usar)

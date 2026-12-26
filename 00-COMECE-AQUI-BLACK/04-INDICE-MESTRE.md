@@ -34,8 +34,8 @@ BLACK UNLEASHED\
 ├── VERSION / CHANGELOG.md       Versão do cofre
 ├── .obsidian\                   Configuração do Obsidian
 ├── .claude\
-│   ├── agents\                  14 profissionais: espiao, marca, copy-oferta, copy-conteudo, copy-conversa, pagina, video, imagem, revisor, trafego, social-media, dev, oraculo, mestre-skills
-│   ├── skills\                  132 SKILL.md (uma pasta por skill)
+│   ├── agents\                  17 profissionais: espiao, marca, copy-oferta, copy-conteudo, copy-conversa, closer, black-ops, cerebro, pagina, video, imagem, revisor, trafego, social-media, dev, oraculo, mestre-skills
+│   ├── skills\                  144 SKILL.md (uma pasta por skill)
 │   └── settings.json            Configuração (não é segredo)
 ├── 00-Comece-Aqui\              Guia de quem está a começar
 ├── 00-Entrada\                  Caixa de entrada do cofre

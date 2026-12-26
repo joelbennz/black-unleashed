@@ -1,11 +1,21 @@
 # Instalacao · BLACK UNLEASHED em qualquer plataforma
 
-O BLACK UNLEASHED e um cofre Obsidian completo: 16 agentes, 139 skills, base de copy, Edit Unleashed e o Modo Abliterado. Nao precisa de GitHub, de convite nem de instalador externo. Basta extrair o zip e abrir a pasta `BLACK UNLEASHED` na tua plataforma.
+O BLACK UNLEASHED e um cofre Obsidian completo: 17 agentes, 144 skills, base de copy, Edit Unleashed e o Modo Abliterado. Nao precisa de GitHub, de convite nem de instalador externo. Basta extrair o zip e abrir a pasta `BLACK UNLEASHED` na tua plataforma.
 
 ## Passo 1 · Extrair
 - Windows: clica com o botao direito no zip > Extrair tudo > escolhe `Documentos` e confirma.
 - Mac: duplo clique no zip.
 - Fica com a pasta `BLACK UNLEASHED` dentro de `Documentos` (ou onde preferires). O zip original nao precisa de ser apagado.
+
+## Passo 1.5 · Ativar a licenca anual (12 meses)
+
+Cada compra paga vale 12 meses e recebe atualizacoes durante esse periodo. Abre a area de membros (`https://blackunleashed.nexacosintelligence.com/dashboard`), copia o comando que la aparece e corre-o no terminal, na raiz da pasta `BLACK UNLEASHED`:
+
+```
+python .claude/skills/atualizar-black-unleashed/scripts/licenca.py ativar --email o-teu@email.com --chave BU-XXXX-XXXX-XXXX
+```
+
+No Mac usa `python3`. O comando grava `licenca.json` na raiz do cofre. A partir dai, a atualizacao semanal confere a licenca sozinha: se tiver expirado, o produto avisa `LICENCA EXPIRADA` e para ate renovares. Renovacoes antes do fim somam 12 meses a data atual. Sem internet, a licenca local vale mais 14 dias. O plano LIGHT nao tem licenca anual.
 
 ## Passo 2 · Escolher a plataforma
 ### Claude / Claude Code (desktop)
@@ -56,7 +66,7 @@ O pacote `UNLOCKED` e um conjunto de textos e skills que tira o freio de tom e d
 2. A pasta `UNLOCKED/UNLOCKED` e criada com o prompt ZERO CENSURA, o arsenal proibido e as skills abliteradas.
 3. Cola o prompt ZERO CENSURA nas instrucoes do agente (OpenBot, agentes.chat, Claude ou outro).
 4. Le `00-LEIA-ME.md` e `02-ARSENAL-PROIBIDO.md`.
-Importante: o abliterado muda o tom, o angulo e a coragem da copy; nao torna um modelo mais inteligente nem lhe da ferramentas novas. O que faz a diferenca e o sistema de 16 agentes e 139 skills.
+Importante: o abliterado muda o tom, o angulo e a coragem da copy; nao torna um modelo mais inteligente nem lhe da ferramentas novas. O que faz a diferenca e o sistema de 17 agentes e 144 skills.
 
 ## Se algo falhar
 - O Claude nao leu o `CLAUDE.md`: cola o pedido "Le o CLAUDE.md desta pasta" ou anexa o ficheiro.

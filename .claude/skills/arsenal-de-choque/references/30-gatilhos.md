@@ -13,7 +13,7 @@ Use com `references` mental do SKILL.md. Para cada gatilho: **frase**, **uso**, 
 8. Escassez real · "20 primeiros." · Decisão. · Contador falso.
 9. Prova social · "Nome, idade, cidade, número." · Confiança. · Sem prova.
 10. Reciprocidade · "Leva os 40 hooks." · Lista fria. · Dar sem CTA.
-11. Autoridade · "16 agentes, 139 skills." · Cético. · Credencial vazia.
+11. Autoridade · "17 agentes, 144 skills." · Cético. · Credencial vazia.
 12. Compromisso · "Responde só: BLACK." · Conversa. · Pedir muito cedo.
 13. Pertencimento · "Quem vende a sério usa." · Comunidade. · Elitismo vazio.
 14. Histórico · "O concorrente já tem." · Urgência. · Sem prova.

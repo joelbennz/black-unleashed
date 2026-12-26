@@ -14,7 +14,7 @@
 "Então o teu problema é [PROBLEMA, COM AS PALAVRAS DELE]. Ora vê se acertei. Está certo?"
 
 **4. Apresentação (5 min)**
-Uma promessa, um mecanismo e uma prova. Não liste os 16 agentes um a um. Mostre só o que resolve o problema dito por ele.
+Uma promessa, um mecanismo e uma prova. Não liste os 17 agentes um a um. Mostre só o que resolve o problema dito por ele.
 
 **5. Preço (1 min)**
 "O investimento é [PREÇO]. Inclui [PONTOS]. Garantia de 7 dias."

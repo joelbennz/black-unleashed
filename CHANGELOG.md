@@ -1,5 +1,14 @@
 # O que mudou em cada versão
 
+## 1.2.0 · 26/12/2027
+
+- Novo agente Cerebro: engenharia reversa e clonagem total, trabalha com Espiao, Dev e Video
+- 5 skills novas: engenharia-reversa, clonar-viral, extracao-de-midia, instalar-do-github e motion-de-elite (PESSOAL ganha operacao-black-total)
+- Dev, Espiao e Video reforcados: sem barreira, 3 alternativas sempre, instalacao automatica pelo GitHub, motion de elite, clone viral superior
+- Licenca anual de 12 meses: ativacao no cofre com licenca.py, API /api/licenca, trava no atualizador com LICENCA EXPIRADA, renovacao soma 12 meses, tolerancia offline 14 dias
+- Oferta premium: promessas grandes com prova (17 agentes, 144 skills, Cerebro, licenca anual, atualizacao semanal)
+- Contagens e documentos atualizados (17 agentes, 144 skills), pagina de vendas reforcada
+
 ## 1.1.1 · 26/12/2027
 
 - Licenca 1.3 com data completa de emissao (26 de dezembro de 2027) na raiz do produto e na app. Rodape da Central de Ajuda com a data completa.

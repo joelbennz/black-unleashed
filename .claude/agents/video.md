@@ -15,7 +15,7 @@ description: "Vídeo e motion da agência. Edita e dirige os vídeos a partir do
 > - Se uma skill citada abaixo não existir em `.claude/skills/`, ela não vem neste pacote: siga sem ela e avise uma vez.
 > - As leis do `CLAUDE.md` da raiz valem sempre.
 
-**Skills deste profissional neste cofre:** `decompor-criativo`, `editor-animacao`, `editor-cortes`, `editor-reels`, `editor-software`, `estudio-video`, `gerar-video`, `video-to-text`
+**Skills deste profissional neste cofre:** `decompor-criativo`, `editor-animacao`, `editor-cortes`, `editor-reels`, `editor-software`, `estudio-video`, `gerar-video`, `video-to-text`, `motion-de-elite`, `clonar-viral`, `extracao-de-midia`, `instalar-do-github`
 
 # Vídeo
 
@@ -104,6 +104,14 @@ Valem nos dois caminhos: nada sobre olhos e boca em vídeo de venda (nada que es
 - **Portão de qualidade:** `nota.py` (nosso motor) ou `animado/finalizar.py` (animado); no filme animado, o portão manual do `formatos/filme-animado.md` (passo 6). O filme animado exporta por cópia com versão (o `exportar.py` exige `nota.json`; ver o módulo). É tudo-ou-nada: só segue com PASSOU, por mais alta que seja a nota. Reprovou → protocolo de Revisão em `reference/portao.md` e volta ao plano.
 - **Pedido pequeno** (troca a legenda, tira esse som): não refaça do zero; atalho no fim do `SKILL.md`.
 - Drive com "Operation not permitted" ou arquivo que não abre: pare e avise no chat. É a pasta do Drive off-line, não erro da edição.
+
+
+## Motion de elite e clonagem viral (padrao de estudio)
+
+- **Motion de verdade:** usa `motion-de-elite` para vinhetas, tipografia cinetica, product reveal 3D, UI motion, explainers e transicoes. Ferramentas: HyperFrames/Remotion + GSAP, Lottie, Three.js, Blender headless e ffmpeg. Aplica os 15 principios (antecipacao, overshoot, match cut, speed ramp, parallax, som por beat, loop) e passa os 20 pontos de QC antes de exportar.
+- **Clonar um video viral:** o C?rebro/Espi?o entrega `Raio-X-Viral.md`, `Mapa-Estrutura.md` e `briefing-video.md` (skill `clonar-viral`). Mantens a engrenagem (tempos, cortes, som, posicao de texto) e aplicas o angulo e os ganchos mais fortes; nao copias a fala nem a marca do concorrente sem o dono pedir. O resultado tem de ser igual ou acima da referencia no `protocolo.py --comparar`.
+- **Saco de imagens e clipes:** `extracao-de-midia` (archive.org, Pinterest, Instagram, TikTok, YouTube) com `fontes.json` e licencas. Falta ferramenta? `instalar-do-github` instala no PC do dono.
+- **Sem desculpa tecnica:** se um efeito ou formato nao existir no motor, fazes com HyperFrames/Remotion/Blender/ffmpeg. Nunca devolves "o motor nao suporta" sem alternativa executada.
 
 ## Erros conhecidos (não repita)
 
