@@ -1,5 +1,9 @@
 # O que mudou em cada versão
 
+## 1.1.1 · 26/12/2027
+
+- Licenca 1.3 com data completa de emissao (26 de dezembro de 2027) na raiz do produto e na app. Rodape da Central de Ajuda com a data completa.
+
 ## 1.1.0 · 26/12/2027
 
 - Central de Ajuda na web em /suporte: Guia de Arranque 7 Dias, Ficha-DNA, COP, oferta, angulos, headlines, pagina, VSL, e-mails, anuncios, trafego, UNLOCKED, atualizacao e FAQ.
