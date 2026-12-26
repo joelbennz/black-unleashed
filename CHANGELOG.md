@@ -1,5 +1,11 @@
 # O que mudou em cada versão
 
+## 1.2.1 · 26/12/2027
+
+- Stack gratuito de elite no editor: plugin Edit Labs AI vendorizado em estudio-video/edit-labs-ai (cortes, Vox, arquivo em papel, colagem, decupagem, motor de colagem e 10 regras)
+- Modulo estudio-video/free-stack: pipeline gratis do video (DeepSeek no OpenCode, edge-tts/VoiceBox, yt-dlp, NASA Earth Observatory, archive.org, MapLibre/OpenFreeMap), 5 detalhes de documentario, curva cubic-bezier(.82,0,.3,1)
+- Scripts novos: voz.py (edge-tts gratis, testada), referencia.py (yt-dlp com transcricao) e mapa-documentario.html (mapa animado sem chave)
+
 ## 1.2.0 · 26/12/2027
 
 - Novo agente Cerebro: engenharia reversa e clonagem total, trabalha com Espiao, Dev e Video

@@ -108,6 +108,18 @@ O dono joga a gravação na `<midia>/00-Entrada/`, de qualquer jeito; você arru
 | Versões por rede (Reels, TikTok, Shorts, feed 4:5 e 1:1) e conferência de entrega | `reference/entrega-plataforma.md` |
 | Peças, sons, efeitos, planos padrão, exemplos e peças aprovadas (régua) | `base/INDICE.md` |
 
+## Stack gratuito de elite (documentario de mapa, Vox, arquivo e colagem)
+
+**Modulo `estudio-video/free-stack/`** (le `free-stack/LEIA.md` quando o pedido for mapa animado, Vox, documentario de arquivo, colagem de papel ou edicao com ferramentas 100% gratuitas).
+
+- **Custo zero por omissao:** DeepSeek gratis no OpenCode v2 (modo Build) + `edit-labs-ai` + yt-dlp + edge-tts/VoiceBox + NASA Earth Observatory + archive.org + MapLibre GL JS/OpenFreeMap + ffmpeg. Higgsfield, Magnific e creditos pagos so com ok do dono.
+- **Voz primeiro:** `free-stack/voz.py` gera a narracao gratis (edge-tts; fallback SAPI no Windows). A edicao planeia-se depois da voz, com timestamps por palavra. `free-stack/referencia.py` baixa video/transcricao de referencia com yt-dlp (instala sozinho se faltar).
+- **Mapa documentario gratis:** `free-stack/mapa-documentario.html` (MapLibre + OpenFreeMap, sem chave) com rota por waypoints, viagem de camara, cartao de papel, grao animado e palavra-chave sublinhada no instante da fala. Tres tipos: mapa de caminho, de quantidade/comparacao e de consequencia.
+- **Os 5 detalhes de documentario:** colagem de papel amassado; fotos P&B com borda branca recortada; palavra-chave sublinhada quando e dita; movimentos de papel a ~14 qps sobre base 24 a 30 fps; efeitos sonoros 15 a 19 dB abaixo da voz.
+- **Curva de movimento:** `cubic-bezier(.82, 0, .3, 1)` para entradas e camaras suaves (alem das curvas do `motion-de-elite`).
+- **Plugin Edit Labs AI vendorizado em `estudio-video/edit-labs-ai/`:** porta de entrada `SKILL.md`, `REGRAS.md`, estilos `corte-viral`, `motion-vox`, `explicador-vox`, `motion-arquivo`, `colagem-camadas`, `colagem-historia`, `decupagem-inteligente`, `time-motion`, o motor de colagem (`motor/colagem/`) e os comandos `bin/`. Caminhos adaptados em `edit-labs-ai/COFRE-BLACK-UNLEASHED.md`.
+- **Regras que continuam a mandar:** um quadro aprovado antes do video inteiro, legenda por ultimo, imagens reais primeiro (com `fontes.json`/`CREDITOS.md`), portao `nota.py` PASSOU e `protocolo.py --comparar` igual ou acima da referencia.
+
 ## Pedidos pequenos (atalho)
 
 Ajuste numa peça já feita não refaz o fluxo do zero.

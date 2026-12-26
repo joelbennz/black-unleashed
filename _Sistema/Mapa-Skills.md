@@ -269,6 +269,19 @@ Para: plano de ataque completo a qualquer alvo do mundo: banco/fintech, redes so
 | **Pronto quando** | Plano de Cerco com superfícies, 3 vetores por ordem de retorno, comandos prontos, sinais de sucesso, plano B, persistência/limpeza e prova |
 | **Erros conhecidos** | teoria sem comando · esquecer o plano B · não registar prova |
 
+### video-free-stack · editor de video 100% gratuito (modulo do estudio-video)
+
+Para: documentario de mapa animado, explicador Vox, documentario de arquivo em papel, colagem, vozes gratis (edge-tts/VoiceBox), imagens reais da NASA Earth Observatory e archive.org, e cortes com o plugin Edit Labs AI. Tudo sem Claude, sem GPT, sem Higgsfield e sem cartao.
+
+| | |
+|---|---|
+| **Onde mora** | `.claude/skills/estudio-video/free-stack/` (`LEIA.md`, `voz.py`, `referencia.py`, `mapa-documentario.html`) e `.claude/skills/estudio-video/edit-labs-ai/` (plugin vendorizado: `SKILL.md`, `REGRAS.md`, `skills/`, `motor/colagem/`, `bin/`, `referencias/`) |
+| **Le antes** | `estudio-video/SKILL.md` e `free-stack/LEIA.md`; para um estilo do plugin, `edit-labs-ai/skills/<estilo>/SKILL.md` e `edit-labs-ai/COFRE-BLACK-UNLEASHED.md` |
+| **Grava em** | Pasta da peca em `<midia>/.../4-Entregas/<tipo>/<AAAA-MM-DD-assunto>/` (`bruto/`, `trabalho/`, `final/`) e a nota da peca no projeto |
+| **Cuidado** | voz primeiro e edicao depois; um quadro aprovado antes do video inteiro; legenda por ultimo; imagens reais primeiro com `fontes.json`/`CREDITOS.md`; sem gerador pago por omissao; movimento de papel a ~14 qps sobre base 24 a 30 fps; SFX 15 a 19 dB abaixo da voz; curva `cubic-bezier(.82,0,.3,1)` |
+| **Pronto quando** | voz e timestamps prontos, imagens com licenca, 5 detalhes de documentario aplicados, portao `nota.py` PASSOU e `protocolo.py --comparar` igual ou acima da referencia, estilo guardado para reutilizar |
+| **Erros conhecidos** | editar antes de gerar a voz · usar imagens geradas quando existe foto real licenciada · esquecer o credito/licenca · animar papeis a 30 fps suaves (perde a cara de papel) · pedir gerador pago sem ok |
+
 ## 3. Conferência antes de pedir aprovação (sempre)
 
 Vale toda vez que você vai perguntar "aprovado?", "pode gravar?" ou equivalente, inclusive nas pausas que a própria skill faz (por exemplo, a estrutura da copy-unleashed ou a direção visual da pagina-foda). Nesses casos, confira só os itens que já se aplicam àquela etapa.
