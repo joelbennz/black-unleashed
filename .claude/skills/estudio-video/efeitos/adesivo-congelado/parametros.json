@@ -1,0 +1,70 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "adesivo-congelado",
+  "duracao": 4.6,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "congela": 0.5,
+    "n1": 1.1,
+    "n2": 1.9,
+    "n3": 2.7,
+    "carimbo": 3.3,
+    "volta": 4.1
+  },
+  "midia": {
+    "quadro": {
+      "src": "$BRUTO",
+      "t": 0.5
+    },
+    "fundo": {
+      "src": "$BRUTO",
+      "t": 0.5,
+      "desfoque": 16
+    },
+    "pessoa": {
+      "src": "$RECORTE",
+      "t": 0.5
+    }
+  },
+  "escurece": 0.5,
+  "notas": [
+    { "texto": "esse sou eu", "palavra": "n1", "ponto": "cabeca", "lado": "dir" },
+    { "texto": "10 anos de tráfego", "palavra": "n2", "ponto": "ombro_esq", "lado": "esq" },
+    { "texto": "e esse é o método", "palavra": "n3", "ponto": "peito", "lado": "dir" }
+  ],
+  "carimbo": {
+    "texto": "aprovado",
+    "palavra": "carimbo"
+  },
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §21, 'Do bruto' e Riscos (recorte). Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto", "medio", "close"]
+    },
+    "camera": {
+      "entra": ["parada", "balanca", "anda"]
+    },
+    "parede": null,
+    "recorte": true,
+    "material": [],
+    "motivos": {
+      "rosto": "sem rosto: as notas se arrumam pela caixa do rosto",
+      "recorte:tremido": "mão ou cabelo borrados no quadro congelado: escolha outro quadro (t) onde a pessoa está nítida"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena. congela e volta são obrigatórias; uma chave por nota (n1 a n3) e, se houver carimbo, a chave dele. Ordem: congela < notas < volta",
+    "midia.quadro / fundo / pessoa": "src = o corte.mp4 (quadro e fundo) e o pessoa.webm do scripts/recorte_cena.py (pessoa); t = segundo NO ARQUIVO do quadro mais nítido perto da palavra do congelamento (no recorte, o tempo é contado do --de dele). Mão borrada no quadro: escolha outro t. fundo leva desfoque (sigma do ffmpeg, 12 a 22)",
+    "notas": "1 a 3. texto = literal da fala ou da copy aprovada (curto); palavra = chave em T; ponto = cabeca · topo · ombro_esq · ombro_dir · peito · barriga · mao_esq · mao_dir ou [x, y]; lado = esq · dir · cima · baixo (lado da TELA); seta = false para nota sem seta",
+    "carimbo": "opcional. texto curto (caixa alta sai sozinha); palavra = chave em T (padrão: carimbo); x e y opcionais para fixar o lugar (padrão: embaixo, fora das notas)",
+    "escurece": "0 a 0,7: quanto o fundo puxa para o bg da marca (padrão 0,5; as notas precisam ler)",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "ritmo": "opcional: foco, pulo, escreve, seta (s) e borda (px da borda branca, padrão 14); as chaves estão no objeto RITMO do efeito.html"
+  }
+}

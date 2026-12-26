@@ -1,0 +1,7 @@
+Arquivo: face_detection_yunet_2023mar.onnx (detector de rostos YuNet, para o OpenCV 4.x)
+Autor: Shiqi Yu e colaboradores (libfacedetection), publicado no OpenCV Zoo
+Licença: MIT (texto em licencas/LICENSE-yunet.txt)
+Origem: https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+Baixado de: https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+Data: 2027-10-22
+sha256: 8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4

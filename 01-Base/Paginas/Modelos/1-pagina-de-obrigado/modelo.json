@@ -1,0 +1,28 @@
+{
+  "nome": "Página de obrigado 01",
+  "tipo": "obrigado",
+  "descricao": "Página de obrigado de uma tela só, para depois da inscrição num evento, no visual da página de captura 1 (Evento do Futuro): fundo azul-noite com pontinhos, nome do evento em texto com degradê pastel rosa → azul e linha do tempo (ano · código de barras · ano), barra de progresso em 90% (vaga quase garantida, com brilho correndo e porcentagem editável), título com trecho em degradê, chamada para o Grupo VIP do WhatsApp como último passo, botão pílula em degradê pulsando e rodapé com a marca. Fonte Plus Jakarta Sans. Elementos entram desfocados ao abrir.",
+  "campos": [
+    "titulo_pagina",
+    "cor_principal",
+    "cor_degrade_1",
+    "cor_degrade_2",
+    "nome_evento_linha",
+    "nome_evento",
+    "ano_inicio",
+    "ano_fim",
+    "progresso_valor",
+    "progresso_texto",
+    "progresso_dica",
+    "titulo",
+    "titulo_destaque",
+    "titulo_emoji",
+    "chamada",
+    "texto",
+    "botao_link",
+    "botao_texto",
+    "rodape_texto",
+    "logo"
+  ],
+  "autor": "BLACK UNLEASHED"
+}

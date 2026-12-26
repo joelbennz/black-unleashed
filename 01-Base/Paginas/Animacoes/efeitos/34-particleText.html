@@ -1,0 +1,48 @@
+<!--
+  Efeito 34 · Texto de partículas (Onde a página vira outra coisa)
+  A palavra é escrita numa tela invisível, os pixels dela viram pontos e cada ponto ganha vida própria. Fogem do ponteiro e voltam puxados por uma mola.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.particleText(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="particleText"><canvas class="vm-cv"></canvas><span class="vm-cv-note">a palavra vem de uma tela invisível</span></div>
+
+<script>
+/* 34 */ FX.particleText = function (box) {
+    var cv = box.querySelector("canvas"), s = fitCanvas(cv), pts = [];
+    var mx = -999, my = -999;
+    pointer(box, function (x, y) { mx = x; my = y; });
+    function build() {
+      s = fitCanvas(cv);
+      var off = document.createElement("canvas");
+      off.width = Math.round(s.w); off.height = Math.round(s.h);
+      var oc = off.getContext("2d");
+      oc.fillStyle = "#000";
+      oc.font = '400 ' + Math.min(s.w / 5.4, 66) + 'px "Instrument Serif", Georgia, serif';
+      oc.textAlign = "center"; oc.textBaseline = "middle";
+      oc.fillText("MOVIMENTO", off.width / 2, off.height / 2);
+      var img = oc.getImageData(0, 0, off.width, off.height).data;
+      pts = [];
+      for (var y = 0; y < off.height; y += 4)
+        for (var x = 0; x < off.width; x += 4)
+          if (img[(y * off.width + x) * 4 + 3] > 128)
+            pts.push({ hx: x, hy: y, x: Math.random() * s.w, y: Math.random() * s.h, vx: 0, vy: 0 });
+    }
+    build();
+    window.addEventListener("resize", build);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    loop(box, function () {
+      var c = s.ctx; c.clearRect(0, 0, s.w, s.h);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i], dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
+        if (d < 70 && d > 0) { var f = (70 - d) / 70 * 3.2; p.vx += dx / d * f; p.vy += dy / d * f; }
+        p.vx = (p.vx + (p.hx - p.x) * .045) * .85;
+        p.vy = (p.vy + (p.hy - p.y) * .045) * .85;
+        p.x += p.vx; p.y += p.vy;
+        c.fillStyle = Math.hypot(p.x - p.hx, p.y - p.hy) > 6 ? ORANGE : T.ink;
+        c.fillRect(p.x, p.y, 1.9, 1.9);
+      }
+    });
+  };
+
+  /* 35 — transição entre telas */
+// ligar: document.querySelectorAll('[data-fx="particleText"]').forEach(function (el) { FX.particleText(el, { replay: function () {} }); });
+</script>

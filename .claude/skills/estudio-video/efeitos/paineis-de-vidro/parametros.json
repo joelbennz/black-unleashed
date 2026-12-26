@@ -1,0 +1,69 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "paineis-de-vidro",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "p1": 0.6,
+    "p2": 1.9,
+    "p3": 3.2,
+    "sai": 5.2
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    }
+  },
+  "passos": [
+    { "numero": "01", "texto": "Grava do jeito que der", "palavra": "p1" },
+    { "numero": "02", "texto": "A máquina corta e legenda", "palavra": "p2" },
+    { "numero": "03", "texto": "Você só aprova e posta", "palavra": "p3" }
+  ],
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §25, Riscos (espaço, movimento, recorte) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto", "medio"],
+      "olhar": ["close"]
+    },
+    "camera": {
+      "entra": ["parada", "balanca"]
+    },
+    "parede": {
+      "lados": ["esq", "dir"],
+      "minimo": 1,
+      "sem": "OLHAR"
+    },
+    "recorte": true,
+    "material": ["os passos (2 ou 3), cada um com número e uma frase curta, tirados da fala ou da copy aprovada"],
+    "motivos": {
+      "rosto": "sem rosto: os painéis se arrumam em volta da cabeça e não há cabeça para medir",
+      "enquadramento:close": "close: só cabem 2 painéis menores (o efeito corta o terceiro e avisa)",
+      "enquadramento:colado": "rosto enchendo a tela sem parede de nenhum lado: não entra",
+      "camera:anda": "câmera girando ou andando: o painel cruza o rosto e sai do lugar na parede",
+      "parede": "não achei parede livre ao lado da cabeça: os painéis da frente vão ficar sobre o corpo; confira",
+      "recorte:tremido": "a borda da pessoa na frente do painel de trás treme: é o ponto a olhar"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: uma chave por passo (a mesma de passos[].palavra) e sai (os painéis saem juntos). Todas obrigatórias",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0)",
+    "passos": "2 ou 3 passos, na ordem da fala: numero (texto curto, ex. 01; sem ele, sai 01, 02, 03), texto (frase curta, até umas 6 palavras: cabe em 2 linhas) e palavra (a chave de T em que o painel entra)",
+    "lado": "opcional: esq ou dir, o lado dos painéis da frente (padrão: o lado com mais parede livre ao lado do rosto). O painel de trás vai no outro",
+    "close": "opcional: true ou false para mandar no modo close (padrão: pelo tamanho do rosto, como o checa-bruto mede)",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: tempos dos movimentos (s) que a folha pedir para mudar; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

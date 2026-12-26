@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"/><title>Detalhe · como se fosse um site</title></head>
+<body>
+<template id="hf-03-detalhe-template">
+<style>
+@font-face{font-family:Montserrat;src:url("assets/fonts/Montserrat.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800;font-display:block}
+#hf-03-detalhe-root{position:absolute;inset:0;overflow:hidden;background:#0c0c0c;font-family:Montserrat;color:#fff}
+#hf-03-detalhe-root .glow{position:absolute;inset:0;background:radial-gradient(60% 35% at 15% 8%,rgba(255,75,41,.20),rgba(12,12,12,0) 70%),radial-gradient(60% 35% at 90% 95%,rgba(53,98,221,.24),rgba(12,12,12,0) 70%)}
+#hf-03-detalhe-root .scr{position:absolute;inset:0;visibility:hidden}
+#hf-03-detalhe-root .h{position:absolute;left:150px;width:780px;text-align:center;font-weight:900;line-height:1.0;letter-spacing:-1px;text-transform:uppercase}
+#hf-03-detalhe-root .g{background:linear-gradient(100deg,#FFC351,#FF4B29 45%,#FF0296);-webkit-background-clip:text;background-clip:text;color:transparent}
+#hf-03-detalhe-root .mono{position:absolute;font-family:"JetBrains Mono";font-weight:700;color:rgba(255,255,255,.55);font-size:30px;white-space:nowrap}
+#hf-03-detalhe-root .card{position:absolute;border-radius:28px;background:#161616;box-shadow:0 0 0 2px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.55)}
+#hf-03-detalhe-root .gb{background:linear-gradient(120deg,#FFC351,#FF4B29,#FF0296,#3562DD)}
+
+#hf-03-detalhe-root .chat{position:absolute;left:150px;top:620px;width:780px;height:150px;border-radius:30px;background:#1a1a1a;box-shadow:0 0 0 2px rgba(255,255,255,.1)}
+#hf-03-detalhe-root .chat span{position:absolute;left:40px;top:0;height:150px;line-height:150px;font-size:40px;font-weight:700;white-space:nowrap;overflow:hidden;width:0}
+#hf-03-detalhe-root .term{position:absolute;left:150px;top:560px;width:780px;height:480px;border-radius:24px;background:#111;box-shadow:0 0 0 2px rgba(255,255,255,.1)}
+#hf-03-detalhe-root .term .dots{position:absolute;left:28px;top:24px}
+#hf-03-detalhe-root .term .dots i{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:10px}
+#hf-03-detalhe-root .code{position:absolute;left:40px;top:90px;font-family:"JetBrains Mono";font-weight:700;font-size:38px;line-height:62px;color:#9ad1ff;white-space:pre}
+#hf-03-detalhe-root .code b{color:#FF0296;font-weight:700}
+#hf-03-detalhe-root .bar{position:absolute;left:150px;top:900px;width:780px;height:46px;border-radius:23px;background:#1c1c1c;overflow:hidden}
+#hf-03-detalhe-root .bar i{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%;background:linear-gradient(120deg,#FFC351,#FF4B29,#FF0296,#3562DD)}
+#hf-03-detalhe-root .file{position:absolute;left:400px;top:560px;width:280px;height:300px;border-radius:24px;background:#f4ece2;color:#0c0c0c;font-weight:900;font-size:70px;line-height:300px;text-align:center}
+#hf-03-detalhe-root .coin{position:absolute;left:340px;top:560px;width:400px;height:400px;border-radius:50%;background:#f4ece2;box-shadow:0 0 0 18px rgba(244,236,226,.18);color:#0c0c0c;font-weight:900;font-size:120px;line-height:400px;text-align:center}
+#hf-03-detalhe-root .tag{position:absolute;left:390px;top:1010px;width:300px;height:70px;border-radius:35px;font-family:"JetBrains Mono";font-weight:800;font-size:32px;line-height:70px;text-align:center;color:#fff}
+
+</style>
+<div id="hf-03-detalhe-root" data-composition-id="hf-03-detalhe" data-width="1080" data-height="1920" data-duration="7.65">
+<div class="glow"></div>
+
+<div class="scr s1">
+  <div class="mono" style="left:150px;top:520px">// você descreve</div>
+  <div class="chat"><span class="typ">um vídeo animado sobre o meu produto…</span></div>
+  <div class="h t1" style="top:900px;font-size:96px">VOCÊ <span class="g">DESCREVE</span></div>
+</div>
+<div class="scr s2">
+  <div class="term"><div class="dots"><i style="background:#FF4B29"></i><i style="background:#FFC351"></i><i style="background:#22c55e"></i></div>
+    <div class="code"><span class="l0">&lt;<b>div</b> class="titulo"&gt;</span>
+<span class="l1">  VOCÊ DESCREVE</span>
+<span class="l2">&lt;/<b>div</b>&gt;</span>
+<span class="l3">gsap.from(".titulo", …)</span></div></div>
+  <div class="h t1" style="top:1130px;font-size:100px">COMO SE FOSSE <span class="g">UM SITE</span></div>
+</div>
+<div class="scr s3">
+  <div class="mono" style="left:150px;top:820px">render → video.mp4</div>
+  <div class="bar"><i></i></div>
+  <div class="file">.MP4</div>
+  <div class="h t1" style="top:1060px;font-size:104px">VÍDEO DE <span class="g">VERDADE</span></div>
+</div>
+<div class="scr s4">
+  <div class="coin">R$ 0</div>
+  <div class="tag gb">APACHE 2.0</div>
+  <div class="h t1" style="top:1160px;font-size:96px"><span class="g">R$ 0</span> POR VÍDEO</div>
+</div>
+</div>
+<script>
+(function () {
+  const ID = "hf-03-detalhe";
+  const C = Object.assign({ duration: 7.65 }, (window.__scenes || {})[ID] || {});
+  const DUR = C.duration;
+  const tl = gsap.timeline({ paused: true });
+  const R = (s) => "#" + ID + "-root " + s;
+  // A screen is visible from a to b (hard cuts, like the reference).
+  const screen = (s, a, b) => { tl.set(R(s), { visibility: "visible" }, a); if (b < DUR - 0.01) tl.set(R(s), { visibility: "hidden" }, b); };
+  const pop = (s, t, extra = {}) => tl.fromTo(R(s), { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.9)", ...extra }, t);
+  const slam = (s, t) => tl.fromTo(R(s), { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.out" }, t);
+
+  screen(".s1", 0, 1.58);
+  pop(".chat", 0.05);
+  tl.to(R(".typ"), { width: 700, duration: 1.58 - 0.4, ease: "steps(36)" }, 0.2);
+  pop(".s1 .t1", 0.2);
+  screen(".s2", 1.58, 3.54);
+  pop(".term", 1.58);
+  [0, 1, 2, 3].forEach((k) => tl.fromTo(R(`.l${k}`), { opacity: 0 }, { opacity: 1, duration: 0.05 }, 1.58 + 0.15 + k * 0.18));
+  slam(".s2 .t1", 2.32 - 0.05);
+  screen(".s3", 3.54, 5.5);
+  tl.fromTo(R(".bar i"), { scaleX: 0 }, { scaleX: 1, duration: 4.75 - 3.54 - 0.1, ease: "power1.inOut" }, 3.54);
+  tl.fromTo(R(".file"), { opacity: 0, y: -200 }, { opacity: 1, y: 0, duration: 0.35, ease: "bounce.out" }, 4.75 - 0.2);
+  tl.to(R(".bar"), { opacity: 0, duration: 0.15 }, 4.75 - 0.2);
+  pop(".s3 .t1", 4.75 - 0.1);
+  screen(".s4", 5.5, 99);
+  pop(".tag", 6.03 - 0.15);
+  tl.fromTo(R(".coin"), { opacity: 0, scale: 0.2, rotationY: 180 }, { opacity: 1, scale: 1, rotationY: 0, duration: 0.45, ease: "back.out(1.6)" }, 5.5);
+  slam(".s4 .t1", 6.8 - 0.1);
+
+  const imgs = [...document.querySelectorAll("#hf-03-detalhe-root img")];
+  if (imgs.length) ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})[ID] = Promise.all(imgs.map((im) => im.decode().catch(() => console.error(`[${ID}] could not open image ${im.src}`))));
+  window.__timelines["hf-03-detalhe"] = tl;
+})();
+</script>
+</template>
+</body></html>

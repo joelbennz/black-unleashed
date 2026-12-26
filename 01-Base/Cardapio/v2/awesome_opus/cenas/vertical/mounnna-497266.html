@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0b1120;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+// Revelacao de logotipo 9:16, 8 s: contorno em linhas finas -> fragmentos triangulares encaixam -> nome digitado.
+const {W,H,S}=M,E=M.ease,u=x=>x*S,sg=M.seg,PI=Math.PI;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const SF=M.safe,L=SF.left,R=W-SF.right,TP=SF.top,BT=H-SF.bottom,AW=R-L,AH=BT-TP,cx=(L+R)/2,cy=(TP+BT)/2;
+const F="'Helvetica Neue',Arial,sans-serif",MO="ui-monospace,Menlo,monospace";
+function txt(s,x,y,px,col,w=700,fam=F,al="center",mx=AW){let p=u(px);g.font=w+" "+p+"px "+fam;const m=g.measureText(s).width;if(m>mx){p*=mx/m;g.font=w+" "+p+"px "+fam}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)}
+const DUR=8,BGC='#0b1120',AZ='#58a6ff',AZ2='#9ad0ff';
+const K=1.9,HX=cx,HY=cy-u(130);               // hexagono: raio 230*1.9 = 437 de altura -> cabe na area segura
+const P=[[0,-230],[200,-115],[200,115],[0,230],[-200,115],[-200,-115]].map(q=>[q[0]*K*S*0.98,q[1]*K*S*0.98]);
+const RG=M.rng(5);
+function render(t){
+ // fundo azulado com grade fina e brilho
+ g.fillStyle=BGC;g.fillRect(0,0,W,H);
+ const gr=g.createRadialGradient(HX,HY,0,HX,HY,u(720));gr.addColorStop(0,'rgba(40,110,220,'+(0.18+0.12*E.inOutSine(sg(t,3.6,5.2)))+')');gr.addColorStop(1,'rgba(40,110,220,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.strokeStyle='rgba(88,166,255,.06)';g.lineWidth=1;for(let x=0;x<=W;x+=u(90)){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}for(let y=0;y<=H;y+=u(90)){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}
+ g.save();g.translate(HX,HY);
+ // contorno + estrutura (raios ao centro) desenhados
+ const wf=sg(t,0.2,2.0),n=wf*6,ws=E.inOutCubic(sg(t,1.0,2.4));
+ g.lineJoin='round';g.lineCap='round';g.strokeStyle=AZ;g.lineWidth=u(4);g.beginPath();
+ for(let i=0;i<=6;i++){if(i>n+1e-6)break;const q=P[i%6];i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}
+ if(n<6&&n>0){const a=P[Math.floor(n)],b=P[(Math.floor(n)+1)%6],f=n-Math.floor(n);g.lineTo(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f)}
+ g.stroke();
+ g.strokeStyle='rgba(154,208,255,.55)';g.lineWidth=u(2);
+ for(let i=0;i<6;i++){g.beginPath();g.moveTo(0,0);g.lineTo(P[i][0]*ws,P[i][1]*ws);g.stroke()}
+ // fragmentos triangulares voam de fora, giram e encaixam
+ const fr=1-sg(t,5.0,5.6)*0;
+ for(let i=0;i<6;i++){const a=P[i],b=P[(i+1)%6],st0=2.0+i*0.45,p=E.outCubic(sg(t,st0,st0+0.9));if(p<=0)continue;
+  const ang=i*1.1+0.5,ox=Math.cos(ang)*H*0.7*(1-p),oy=Math.sin(ang)*H*0.7*(1-p);
+  g.save();g.translate(ox,oy);g.rotate((1-p)*2.2);g.globalAlpha=Math.min(1,p*1.6);
+  g.beginPath();g.moveTo(0,0);g.lineTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.closePath();
+  g.fillStyle='hsl('+(212+i*7)+',80%,'+(46+i*4)+'%)';g.fill();g.strokeStyle=AZ2;g.lineWidth=u(3);g.stroke();
+  const sh=g.createLinearGradient(a[0],a[1],b[0],b[1]);sh.addColorStop(0,'rgba(255,255,255,.22)');sh.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=sh;g.fill();
+  g.restore()}
+ // brilho ao encaixar tudo
+ const gl=M.pulse(t,4.7,0.5);if(gl>0){g.globalCompositeOperation='lighter';g.fillStyle='rgba(120,190,255,'+0.18*gl+')';g.beginPath();P.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill();g.globalCompositeOperation='source-over'}
+ // simbolo interno aparece no fim (losango branco)
+ const sy=E.outBack(sg(t,4.9,5.5));if(sy>0){g.save();g.scale(sy,sy);g.rotate(PI/4);g.fillStyle='#fff';g.fillRect(-u(54),-u(54),u(108),u(108));g.restore()}
+ g.restore();
+ // nome digitado letra a letra
+ const nm='SUA MARCA',nn=Math.floor(sg(t,5.4,6.6)*nm.length+0.0001);
+ g.globalAlpha=sg(t,5.3,5.5);
+ const caret=(Math.floor(t*4)%2&&t<7.2)?'|':'';
+ txt(nm.slice(0,nn)+caret,cx,cy+u(450),124,'#fff',800,F,'center');g.globalAlpha=1;
+ g.globalAlpha=sg(t,6.7,7.3);txt('identidade em movimento',cx,cy+u(570),38,AZ,500,MO);g.globalAlpha=1;
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

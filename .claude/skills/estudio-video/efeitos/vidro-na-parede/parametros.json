@@ -1,0 +1,73 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "vidro-na-parede",
+  "duracao": 5.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "entra": 0.8,
+    "sai": 4.0
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "quadro": {
+      "src": "$BRUTO",
+      "t": 1.8
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    }
+  },
+  "palavra": "AGORA",
+  "lugar": "auto",
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §39, Riscos (visual, movimento) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto", "medio"],
+      "olhar": ["close"]
+    },
+    "camera": {
+      "entra": ["parada"],
+      "olhar": ["balanca"]
+    },
+    "parede": {
+      "lados": ["acima", "esq", "dir"],
+      "minimo": 1,
+      "sem": "FORA"
+    },
+    "recorte": true,
+    "material": ["uma palavra só, da fala ou da copy aprovada"],
+    "motivos": {
+      "rosto": "sem rosto: o vidro se põe fora da pessoa, medida pela caixa do rosto",
+      "enquadramento:close": "close: sobra pouca parede; a palavra fica pequena e o vidro some na folha",
+      "enquadramento:colado": "rosto ocupando a tela: não há parede para o vidro",
+      "camera:balanca": "câmera na mão: a imagem de trás é um quadro parado e o vidro mostra o deslocamento; só entra se balançar muito pouco",
+      "camera:anda": "câmera andando ou zoom: a refração não bate com o fundo vivo: não entra",
+      "parede": "sem parede livre acima nem ao lado: não entra",
+      "visual": "se na folha o vidro parece plástico (fundo liso, sem nada para entortar), não entra"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: entra (o vidro se forma) e sai (o vidro some). As duas obrigatórias",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte",
+    "midia.quadro": "o quadro parado do bruto que o vidro entorta: src = o mesmo corte; t = segundo NO CORTE de um quadro com a pessoa parada, perto de entra (de + entra + 1). A câmera tem de estar parada",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm (`$PY scripts/recorte_cena.py $P --cena <id>`, já começa no início da cena: de = 0)",
+    "palavra": "uma só, da fala ou da copy aprovada. Em caixa alta fica mais forte",
+    "lugar": "auto (onde a palavra sai maior) · acima · esq · dir; ou area = [x0, y0, x1, y1]",
+    "peso": "opcional: peso da fonte de título da marca (padrão 900, o mais grosso que a fonte tiver)",
+    "tamanho": "opcional: corpo máximo em px (padrão 260)",
+    "corpo_minimo": "opcional: abaixo deste corpo o efeito avisa que não deveria entrar (padrão 110)",
+    "rosto": "o trecho da cena no rosto.json",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: forma, some, refracao (força do desvio, 1 = padrão), borda (brilho de borda, 1 = padrão)"
+  }
+}

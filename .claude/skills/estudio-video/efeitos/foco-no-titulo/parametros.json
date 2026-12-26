@@ -1,0 +1,61 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "foco-no-titulo",
+  "duracao": 5.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "aparece": 0.5,
+    "foco": 1.3,
+    "volta": 3.6
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    }
+  },
+  "titulo": "A REGRA NÚMERO 1",
+  "cor": "destaque",
+  "lugar": "auto",
+  "desfoque": 16,
+  "escurece": 0.28,
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §24, Riscos (espaço, tempo) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto", "medio"],
+      "olhar": ["close"]
+    },
+    "camera": {
+      "entra": ["parada", "balanca", "anda"]
+    },
+    "parede": null,
+    "recorte": false,
+    "texto_fora_do_rosto": "OLHAR",
+    "material": ["o título (até 5 palavras), tirado da fala ou da copy aprovada"],
+    "motivos": {
+      "rosto": "sem rosto: o título vai para a área fora do rosto e não há rosto para medir",
+      "enquadramento:close": "close: sobra pouco espaço acima da cabeça e abaixo do queixo; confira se o título cabe grande",
+      "enquadramento:colado": "rosto ocupando a tela: não há onde pôr o título",
+      "texto_fora_do_rosto": "não sobra faixa acima da cabeça nem abaixo do queixo: o título fica pequeno ou encosta no rosto"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena. foco (o título fica nítido) e volta (o foco volta para a pessoa) são obrigatórias; aparece é opcional (sem ela, as luzes acendem 0,9 s antes do foco)",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "titulo": "até 5 palavras, da fala ou da copy aprovada. Quebra sozinho em 2 linhas equilibradas; o corpo sai do espaço livre",
+    "cor": "ink (padrão) ou destaque: cor do título e das manchas de luz",
+    "lugar": "auto (padrão: a faixa maior entre acima da cabeça e abaixo do queixo) · acima · abaixo. Ou area = [x0, y0, x1, y1] para mandar na faixa",
+    "desfoque": "quanto a pessoa e a sala desfocam no foco (px, 10 a 24)",
+    "escurece": "0 a 0,5: quanto a cena puxa para o bg da marca no foco (ajuda a ler o título)",
+    "semente": "opcional: muda o desenho das manchas de luz (mesma semente = mesmo desenho em toda rodada)",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: tempos dos movimentos (s) que a folha pedir para mudar; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

@@ -1,0 +1,72 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- emo (Frase calma sobre b-roll quente). Cena cheia 1080 x 1920 sobre o bruto. O b-roll real entra num fade lento e
+     se aproxima devagar o tempo todo; um véu bem leve na cor de número da marca esquenta a imagem. Cada linha aparece
+     na sua palavra num fade longo, subindo poucos px. Tudo sai num fade lento: primeiro e último quadro transparentes. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .em-fundo { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+    .em-kb { position: absolute; inset: 0; transform-origin: 50% 45%; }
+    .em-kb img, .em-kb video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .em-tom { position: absolute; inset: 0; background: rgba(var(--numero-rgb), .14); mix-blend-mode: soft-light; }
+    .em-tom2 { position: absolute; inset: 0; background: rgba(var(--numero-rgb), .07); }
+    .em-veu { position: absolute; inset: 0;
+      background: linear-gradient(rgba(var(--bg-rgb), .5) 0%, rgba(var(--bg-rgb), .2) 45%, rgba(var(--bg-rgb), .05) 70%, rgba(var(--bg-rgb), .35) 100%); }
+    .em-txt { position: absolute; left: 140px; width: 800px; text-align: center; }
+    .em-ln { opacity: 0; text-wrap: balance; font: var(--w-apoio) 52px/1.2 var(--f-apoio), sans-serif; color: var(--ink);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, .85), 0 1px 3px rgba(0, 0, 0, .6); }
+    .em-ln + .em-ln { margin-top: 18px; }
+    .em-ln.em-g { margin: 26px 0; font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo);
+      font-size: 120px; line-height: 1.02; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-fundo" class="em-fundo">
+        <div id="__ID__-kb" class="em-kb">
+          <img id="__ID__-img" src="{{midia.fundo}}" alt="" />
+          <video id="__ID__-vid" class="clip" src="{{midia.fundo_video}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+        </div>
+        <div id="__ID__-tom" class="em-tom"></div>
+        <div id="__ID__-tom2" class="em-tom2"></div>
+        <div class="em-veu"></div>
+      </div>
+      <div id="__ID__-txt" class="em-txt"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Calma de propósito: tudo devagar.
+    const RITMO = Object.assign({ entra: 1.0, linha: 0.9, sobe: 12, zoom: 1.08, sai: 0.9 }, P.ritmo);
+    const md = P.midia || {};
+    if (!md.fundo && !md.fundo_video) throw new Error("emo: falta midia.fundo (imagem) ou midia.fundo_video (b-roll real)");
+    if (P.tom === "neutro") ["tom", "tom2"].forEach((k) => (FX.$(`#${ID}-${k}`).style.display = "none"));
+    const txt = FX.$("#" + ID + "-txt");
+    const linhas = P.linhas || [];
+    txt.innerHTML = linhas.map((l) => `<div class="em-ln${l.grande ? " em-g" : ""}">${FX.esc(l.texto)}</div>`).join("");
+    txt.style.top = (P.y || 300) + "px";
+    // Nunca desce até a legenda: encolhe o bloco inteiro se passar de y 1410.
+    const cabe = () => {
+      const alt = txt.scrollHeight, y = P.y || 300;
+      const s = Math.min(1, (FX.BAIXO - y) / Math.max(1, alt));
+      gsap.set(txt, { scale: s, transformOrigin: "50% 0" });
+    };
+    cabe();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe);
+
+    const tE = FX.nP("entra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    const fundo = FX.$("#" + ID + "-fundo");
+    FX.ft(tl, fundo, { opacity: 0 }, { opacity: 1, duration: RITMO.entra, ease: "sine.inOut" }, tE);
+    // Ken Burns: uma aproximação lenta e contínua do começo ao fim (sem parar no meio).
+    FX.ft(tl, "#" + ID + "-kb", { scale: 1 }, { scale: RITMO.zoom, duration: Math.max(0.5, DUR - tE), ease: "none" }, tE);
+    txt.querySelectorAll(".em-ln").forEach((el, i) => {
+      FX.ft(tl, el, { opacity: 0, y: RITMO.sobe }, { opacity: 1, y: 0, duration: RITMO.linha, ease: "sine.out" }, FX.nP(linhas[i].palavra));
+    });
+    tl.to(txt, { opacity: 0, duration: RITMO.sai * 0.7, ease: "sine.in" }, tS);
+    tl.to(fundo, { opacity: 0, duration: RITMO.sai, ease: "sine.inOut" }, tS);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

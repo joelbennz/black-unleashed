@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#f3efe7;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,sg=M.seg,clamp=M.clamp;
+const SF=M.safe,L=SF.left,R=W-SF.right,TP=SF.top,BT=H-SF.bottom,AW=R-L,AH=BT-TP,CX=(L+R)/2,CY=(TP+BT)/2;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const F="'Helvetica Neue',Helvetica,Arial,sans-serif",SER="Georgia,serif",MO="ui-monospace,Menlo,monospace";
+const K=(t,k,e=E.inOutCubic)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*e((t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+function txt(s,x,y,px,col,w=700,fam=F,al="center",mx=AW){g.font=w+" "+px+"px "+fam;const m=g.measureText(s).width;if(m>mx){px*=mx/m;g.font=w+" "+px+"px "+fam}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y);return px}
+function rr(x,y,w,h,r,fill,st,lw){g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)));if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||2;g.stroke()}}
+function circ(x,y,r,fill,st,lw){g.beginPath();g.arc(x,y,Math.max(0,r),0,6.2832);if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||2;g.stroke()}}
+const DUR=8,PAPER='#f3efe7',INK='#16161d',RED='#e5372b';
+const LN=['Todo mundo','merece aprender','de verdade.'];
+const N=16;
+function render(t){
+ g.fillStyle=PAPER;g.fillRect(0,0,W,H);
+ g.fillStyle='rgba(22,22,29,0.04)';for(let i=0;i<40;i++)g.fillRect(M.hash(i,1,1)*W,M.hash(i,2,1)*H,2,2);
+ txt('MANIFESTO · EDUCAÇÃO PÚBLICA',CX,TP+20,32,RED,700,F,'center',AW);rr(CX-60,TP+50,120,4,2,INK);
+ // frase: cada linha sobe e surge
+ LN.forEach((s,i)=>{const p=E.outExpo(sg(t,0.4+i*0.9,1.4+i*0.9));g.save();g.beginPath();g.rect(L-20,TP+110+i*190-10,AW+40,190);g.clip();
+  txt(s,CX,TP+215+i*190+(1-p)*190,i==2?170:150,i==2?RED:INK,800,F,'center',AW);g.restore()});
+ // pontos dispersos convergem para uma fileira ordenada
+ const q=E.inOutCubic(sg(t,3.8,6.0)),rowY=TP+860,gap=AW/(N-1);
+ for(let i=0;i<N;i++){const r=M.rng(i*7+3),sx=L+r()*AW,sy=TP+150+r()*1000;
+  const dr=M.noise2?0:0,wob=(1-q)*Math.sin(t*2+i)*24;const x=sx+(L+i*gap-sx)*q+wob,y=sy+(rowY-sy)*q+wob;
+  const a=sg(t,3.0,3.5);g.globalAlpha=a;circ(x,y,i==N-1?20:15,i==N-1?RED:INK)}
+ g.globalAlpha=1;
+ if(q>0.95){const l=sg(t,6.0,6.5);g.strokeStyle=INK;g.lineWidth=3;g.beginPath();g.moveTo(L,rowY+50);g.lineTo(L+AW*l,rowY+50);g.stroke()}
+ txt('juntos, em fila e em ordem',CX,rowY+110,34,'#5b5b66',600,F,'center',AW);
+ // assinatura
+ const a=E.outCubic(sg(t,6.4,7.2));g.globalAlpha=a;txt('— Movimento Aprender Mais',CX,TP+1130+(1-a)*20,46,INK,700,SER,'center',AW);g.globalAlpha=1;
+ g.globalAlpha=sg(t,7.2,7.6)*0.9;txt('causa e marca fictícias',CX,TP+1200,30,'#80808c',500);g.globalAlpha=1;
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

@@ -1,0 +1,26 @@
+<!--
+  Efeito 16 · Revelar palavra por palavra (Texto tratado por partes)
+  O JavaScript quebra a frase e cada palavra entra com um atraso próprio. Fazer isso na mão significaria escrever cada palavra dentro de uma tag separada.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.wordReveal(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="wordReveal">
+        <div class="vm-text-zone"><div class="vm-words" data-text="Uma página não precisa de biblioteca para ter presença."></div></div>
+      </div>
+
+<script>
+/* 16 */ FX.wordReveal = function (box, api) {
+    var el = box.querySelector(".vm-words");
+    el.innerHTML = el.getAttribute("data-text").split(" ")
+      .map(function (w) { return "<span>" + w + "</span>"; }).join(" ");
+    var spans = el.querySelectorAll("span");
+    spans.forEach(function (s) { s.style.transition = "opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1),filter .5s ease"; });
+    function run() {
+      spans.forEach(function (s) { s.style.opacity = 0; s.style.transform = "translateY(14px)"; s.style.filter = "blur(5px)"; });
+      spans.forEach(function (s, i) {
+        setTimeout(function () { s.style.opacity = 1; s.style.transform = "translateY(0)"; s.style.filter = "blur(0)"; }, i * 70);
+      });
+    }
+    api.replay(onEnter(box, run));
+  };
+// ligar: document.querySelectorAll('[data-fx="wordReveal"]').forEach(function (el) { FX.wordReveal(el, { replay: function () {} }); });
+</script>

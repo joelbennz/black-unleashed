@@ -1,0 +1,653 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Sons",
+ "ordem": 70,
+ "ordem_categorias": [],
+ "fonte": "estudio-video/acervo (recibo .licenca.txt ao lado)",
+ "ticket": "OPR-82",
+ "itens": [
+  {
+   "codigo": "video:som:acervo-blip-1",
+   "nome": "Bipe · acervo blip-1",
+   "categoria": "Ding, sino e notificação",
+   "o_que_faz": "acervo do estudio-video; Bipe de interface (notificação, número que muda). Digital Audio 1.0 (Kenney (www.kenney.nl)); 0.72 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "número que muda, notificação curta, item que aparece",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/blip-1.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "blip-1.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.72,
+    "dur_total_s": 0.72
+   }
+  },
+  {
+   "codigo": "video:som:acervo-blip-2",
+   "nome": "Bipe · acervo blip-2",
+   "categoria": "Ding, sino e notificação",
+   "o_que_faz": "acervo do estudio-video;  Digital Audio 1.0 (Kenney (www.kenney.nl)); 0.83 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "número que muda, notificação curta, item que aparece",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/blip-2.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "blip-2.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.83,
+    "dur_total_s": 0.83
+   }
+  },
+  {
+   "codigo": "video:som:acervo-blip-3",
+   "nome": "Bipe · acervo blip-3",
+   "categoria": "Ding, sino e notificação",
+   "o_que_faz": "acervo do estudio-video;  Digital Audio 1.0 (Kenney (www.kenney.nl)); 0.52 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "número que muda, notificação curta, item que aparece",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/blip-3.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "blip-3.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.52,
+    "dur_total_s": 0.52
+   }
+  },
+  {
+   "codigo": "video:som:acervo-blip-4",
+   "nome": "Bipe · acervo blip-4",
+   "categoria": "Ding, sino e notificação",
+   "o_que_faz": "acervo do estudio-video;  Digital Audio 1.0 (Kenney (www.kenney.nl)); 0.66 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "número que muda, notificação curta, item que aparece",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/blip-4.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "blip-4.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.66,
+    "dur_total_s": 0.66
+   }
+  },
+  {
+   "codigo": "video:som:acervo-brilho-1",
+   "nome": "Brilho · acervo brilho-1",
+   "categoria": "Pop e brilho",
+   "o_que_faz": "acervo do estudio-video; Brilho no destaque do gancho. Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.13 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "algo que brilha, revelação pequena",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/brilho-1.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "brilho-1.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.13,
+    "dur_total_s": 0.13
+   }
+  },
+  {
+   "codigo": "video:som:acervo-brilho-2",
+   "nome": "Brilho · acervo brilho-2",
+   "categoria": "Pop e brilho",
+   "o_que_faz": "acervo do estudio-video; Brilho mais longo (0,28 s). Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.28 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "algo que brilha, revelação pequena",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/brilho-2.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "brilho-2.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.28,
+    "dur_total_s": 0.28
+   }
+  },
+  {
+   "codigo": "video:som:acervo-click-1",
+   "nome": "Clique · acervo click-1",
+   "categoria": "Clique e toque",
+   "o_que_faz": "acervo do estudio-video; Toque na tela e botão do CTA. Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.1 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "botão, toque na tela, cursor que clica",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/click-1.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "click-1.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.1,
+    "dur_total_s": 0.1
+   }
+  },
+  {
+   "codigo": "video:som:acervo-click-2",
+   "nome": "Clique · acervo click-2",
+   "categoria": "Clique e toque",
+   "o_que_faz": "acervo do estudio-video; Clique seco alternativo. Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.01 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "botão, toque na tela, cursor que clica",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/click-2.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "click-2.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.01,
+    "dur_total_s": 0.01
+   }
+  },
+  {
+   "codigo": "video:som:acervo-click-3",
+   "nome": "Clique · acervo click-3",
+   "categoria": "Clique e toque",
+   "o_que_faz": "acervo do estudio-video; Clique de botão. UI Audio 1.0 (Kenney (www.kenney.nl)); 0.09 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "botão, toque na tela, cursor que clica",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/click-3.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "click-3.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.09,
+    "dur_total_s": 0.09
+   }
+  },
+  {
+   "codigo": "video:som:acervo-click-4",
+   "nome": "Clique · acervo click-4",
+   "categoria": "Clique e toque",
+   "o_que_faz": "acervo do estudio-video; Clique de mouse (cursor nas interfaces). UI Audio 1.0 (Kenney (www.kenney.nl)); 0.06 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "botão, toque na tela, cursor que clica",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/click-4.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "click-4.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.06,
+    "dur_total_s": 0.06
+   }
+  },
+  {
+   "codigo": "video:som:acervo-ding-1",
+   "nome": "Ding · acervo ding-1",
+   "categoria": "Ding, sino e notificação",
+   "o_que_faz": "acervo do estudio-video; Confirmação (check, selo, item concluído). Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.29 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "acerto, ideia, destaque que entra",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/ding-1.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "ding-1.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.29,
+    "dur_total_s": 0.29
+   }
+  },
+  {
+   "codigo": "video:som:acervo-ding-2",
+   "nome": "Ding · acervo ding-2",
+   "categoria": "Ding, sino e notificação",
+   "o_que_faz": "acervo do estudio-video;  Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.54 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "acerto, ideia, destaque que entra",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/ding-2.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "ding-2.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.54,
+    "dur_total_s": 0.54
+   }
+  },
+  {
+   "codigo": "video:som:acervo-ding-3",
+   "nome": "Ding · acervo ding-3",
+   "categoria": "Ding, sino e notificação",
+   "o_que_faz": "acervo do estudio-video;  Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.32 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "acerto, ideia, destaque que entra",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/ding-3.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "ding-3.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.32,
+    "dur_total_s": 0.32
+   }
+  },
+  {
+   "codigo": "video:som:acervo-ding-4",
+   "nome": "Ding · acervo ding-4",
+   "categoria": "Ding, sino e notificação",
+   "o_que_faz": "acervo do estudio-video;  Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.49 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "acerto, ideia, destaque que entra",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/ding-4.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "ding-4.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.49,
+    "dur_total_s": 0.49
+   }
+  },
+  {
+   "codigo": "video:som:acervo-erro-1",
+   "nome": "Erro · acervo erro-1",
+   "categoria": "Interface, glitch e retrô",
+   "o_que_faz": "acervo do estudio-video; Erro leve (item riscado, valor reprovado). Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.16 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "o que dá errado, alerta, 'não faça isso'",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/erro-1.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "erro-1.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.16,
+    "dur_total_s": 0.16
+   }
+  },
+  {
+   "codigo": "video:som:acervo-erro-2",
+   "nome": "Erro · acervo erro-2",
+   "categoria": "Interface, glitch e retrô",
+   "o_que_faz": "acervo do estudio-video;  Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.1 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "o que dá errado, alerta, 'não faça isso'",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/erro-2.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "erro-2.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.1,
+    "dur_total_s": 0.1
+   }
+  },
+  {
+   "codigo": "video:som:acervo-glitch-1",
+   "nome": "Glitch · acervo glitch-1",
+   "categoria": "Interface, glitch e retrô",
+   "o_que_faz": "acervo do estudio-video; Falha digital curta (interface que trava, erro de tela). Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.02 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "erro, falha, tela que treme",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/glitch-1.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "glitch-1.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.02,
+    "dur_total_s": 0.02
+   }
+  },
+  {
+   "codigo": "video:som:acervo-glitch-2",
+   "nome": "Glitch · acervo glitch-2",
+   "categoria": "Interface, glitch e retrô",
+   "o_que_faz": "acervo do estudio-video;  Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.03 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "erro, falha, tela que treme",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/glitch-2.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "glitch-2.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.03,
+    "dur_total_s": 0.03
+   }
+  },
+  {
+   "codigo": "video:som:acervo-glitch-3",
+   "nome": "Glitch · acervo glitch-3",
+   "categoria": "Interface, glitch e retrô",
+   "o_que_faz": "acervo do estudio-video;  Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.01 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "erro, falha, tela que treme",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/glitch-3.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "glitch-3.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.01,
+    "dur_total_s": 0.01
+   }
+  },
+  {
+   "codigo": "video:som:acervo-glitch-4",
+   "nome": "Glitch · acervo glitch-4",
+   "categoria": "Interface, glitch e retrô",
+   "o_que_faz": "acervo do estudio-video;  Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.02 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "erro, falha, tela que treme",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/glitch-4.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "glitch-4.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.02,
+    "dur_total_s": 0.02
+   }
+  },
+  {
+   "codigo": "video:som:acervo-impacto-1",
+   "nome": "Impacto · acervo impacto-1",
+   "categoria": "Impacto e punch",
+   "o_que_faz": "acervo do estudio-video; Batida seca (carimbo, número grande). Impact Sounds 1.0 (Kenney (www.kenney.nl)); 0.65 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "palavra forte, corte seco, número grande",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/impacto-1.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "impacto-1.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.65,
+    "dur_total_s": 0.65
+   }
+  },
+  {
+   "codigo": "video:som:acervo-impacto-2",
+   "nome": "Impacto · acervo impacto-2",
+   "categoria": "Impacto e punch",
+   "o_que_faz": "acervo do estudio-video;  Impact Sounds 1.0 (Kenney (www.kenney.nl)); 0.51 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "palavra forte, corte seco, número grande",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/impacto-2.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "impacto-2.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.51,
+    "dur_total_s": 0.51
+   }
+  },
+  {
+   "codigo": "video:som:acervo-impacto-3",
+   "nome": "Impacto · acervo impacto-3",
+   "categoria": "Impacto e punch",
+   "o_que_faz": "acervo do estudio-video;  Impact Sounds 1.0 (Kenney (www.kenney.nl)); 0.31 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "palavra forte, corte seco, número grande",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/impacto-3.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "impacto-3.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.31,
+    "dur_total_s": 0.31
+   }
+  },
+  {
+   "codigo": "video:som:acervo-impacto-4",
+   "nome": "Impacto · acervo impacto-4",
+   "categoria": "Impacto e punch",
+   "o_que_faz": "acervo do estudio-video;  Impact Sounds 1.0 (Kenney (www.kenney.nl)); 0.49 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "palavra forte, corte seco, número grande",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/impacto-4.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "impacto-4.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.49,
+    "dur_total_s": 0.49
+   }
+  },
+  {
+   "codigo": "video:som:acervo-pop-1",
+   "nome": "Pop · acervo pop-1",
+   "categoria": "Pop e brilho",
+   "o_que_faz": "acervo do estudio-video; Item de lista entrando. Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.1 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "balão, ícone ou figurinha que surge",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/pop-1.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "pop-1.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.1,
+    "dur_total_s": 0.1
+   }
+  },
+  {
+   "codigo": "video:som:acervo-pop-2",
+   "nome": "Pop · acervo pop-2",
+   "categoria": "Pop e brilho",
+   "o_que_faz": "acervo do estudio-video; Alternativa mais grave. Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.11 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "balão, ícone ou figurinha que surge",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/pop-2.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "pop-2.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.11,
+    "dur_total_s": 0.11
+   }
+  },
+  {
+   "codigo": "video:som:acervo-riser-1",
+   "nome": "Subida · acervo riser-1",
+   "categoria": "Subida (riser)",
+   "o_que_faz": "acervo do estudio-video; Subida curta (antes de uma revelação). Digital Audio 1.0 (Kenney (www.kenney.nl)); 0.5 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "antes da revelação, tensão que cresce",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/riser-1.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "riser-1.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.5,
+    "dur_total_s": 0.5
+   }
+  },
+  {
+   "codigo": "video:som:acervo-riser-2",
+   "nome": "Subida · acervo riser-2",
+   "categoria": "Subida (riser)",
+   "o_que_faz": "acervo do estudio-video;  Digital Audio 1.0 (Kenney (www.kenney.nl)); 0.47 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "antes da revelação, tensão que cresce",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/riser-2.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "riser-2.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.47,
+    "dur_total_s": 0.47
+   }
+  },
+  {
+   "codigo": "video:som:acervo-swish-1",
+   "nome": "Swish · acervo swish-1",
+   "categoria": "Whoosh e passagem",
+   "o_que_faz": "acervo do estudio-video; Whoosh de 1,4 s para troca de tela e janela. Air Woosh Move (Almitory); 1.4 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "troca de tela, texto que voa",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/swish-1.wav",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "swish-1.wav",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 1.4,
+    "dur_total_s": 1.4
+   }
+  },
+  {
+   "codigo": "video:som:acervo-swish-2",
+   "nome": "Swish · acervo swish-2",
+   "categoria": "Whoosh e passagem",
+   "o_que_faz": "acervo do estudio-video; Swish curto (0,12 s) para entrada rápida. Swishes Sound Pack (artisticdude); 0.12 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "troca de tela, texto que voa",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/swish-2.wav",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "swish-2.wav",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.12,
+    "dur_total_s": 0.12
+   }
+  },
+  {
+   "codigo": "video:som:acervo-toque-1",
+   "nome": "Toque · acervo toque-1",
+   "categoria": "Clique e toque",
+   "o_que_faz": "acervo do estudio-video; Toque suave de interface (passo de cena, cursor). Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.02 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "toque leve de interface, item da lista",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/toque-1.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "toque-1.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.02,
+    "dur_total_s": 0.02
+   }
+  },
+  {
+   "codigo": "video:som:acervo-toque-2",
+   "nome": "Toque · acervo toque-2",
+   "categoria": "Clique e toque",
+   "o_que_faz": "acervo do estudio-video;  Interface Sounds 1.0 (Kenney (www.kenney.nl)); 0.02 s; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo ao lado do arquivo)",
+   "quando_usar": "toque leve de interface, item da lista",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "subaba": "Sons",
+   "onde": ".claude/skills/estudio-video/acervo/efeitos/toque-2.ogg",
+   "banco": "estudio-video/acervo",
+   "id_catalogo": "toque-2.ogg",
+   "codigo_banco": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 0.02,
+    "dur_total_s": 0.02
+   }
+  }
+ ]
+}

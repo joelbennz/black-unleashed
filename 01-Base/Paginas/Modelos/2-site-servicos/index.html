@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-campo="titulo_pagina">Sua Marca ✦ Sua especialidade em Sua cidade</title>
+    <meta name="description" content="Descrição curta do seu serviço, com o que você faz, para quem e onde atende." data-campo="descricao_pagina">
+
+    <!-- ================= CONFIGURAÇÃO DA PÁGINA =================
+         Troque aqui o número e a mensagem do WhatsApp: todos os botões com [data-whatsapp] usam estes dois valores. -->
+    <script data-campo="whatsapp_numero">
+        document.documentElement.classList.add('js');
+        window.CONFIG_PAGINA = {
+            whatsapp: '5500000000000', // campo whatsapp_numero: DDI + DDD + número, só dígitos (ex.: 5511999999999)
+        };
+    </script>
+    <script data-campo="whatsapp_mensagem">
+        window.CONFIG_PAGINA.mensagem = 'Olá! Vim pelo site e quero agendar uma avaliação.'; // campo whatsapp_mensagem: texto que já aparece escrito no WhatsApp
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Site de prestação de serviço 02 (areia e verde-sálvia, blocos escuros arredondados)
+   Site de uma página para profissional que atende por agendamento (consultório, clínica, escritório):
+   aviso no topo, cabeçalho fixo, hero com foto, números de autoridade,
+   método, benefícios em cards com foto, avaliações do Google, o que é e o que não é, processo em
+   3 passos, para quem é em carrossel, tabela comparativa, fotos do consultório,
+   sobre, perguntas frequentes, endereço com mapa, rodapé e botão flutuante do WhatsApp.
+   Os textos são descritivos: cada um diz o que deve ser escrito no lugar dele.
+
+   Animações:   entrada desfocada ao rolar ([data-entrada], [data-entrada-grupo]), faixa de luz nos botões e anel pulsando
+                nos principais (.botao--pulso), parallax da foto do hero no computador, linha do tempo do processo que se
+                preenche com a rolagem, mini animações em etapas nas pílulas dos passos, carrosséis automáticos e faixa de fotos rolando. Tudo parado com movimento reduzido.
+   Tokens:      cores (--cor-principal = cor_principal, --cor-escura = cor_escura, --cor-clara = cor_clara e
+                derivadas por color-mix), fontes, escala de texto (--fs-*), espaçamento (--esp-*, --secao-y,
+                --gutter), larguras, raios (--raio-*), sombras, movimento (--dur-*, --ease, --deslocamento, --desfoque)
+   Fontes:      Outfit em toda a página, só nos pesos 400 (--peso-normal) e 600 (--peso-forte), do Google Fonts
+   Componentes: .marca, .botao (--claro, --pilula, --pulso; faixa de luz), .rotulo, .titulo-secao, .destaque, .tag-pilula,
+                .prova (avatares + Google + estrelas), .estrelas, .divisa (--topo), .bloco-escuro,
+                .card-beneficio, .trilho (carrossel com setas e pontos), .card-avaliacao, .lista-marcada (--x, --check),
+                .linha-tempo, .passo, .passo__pill (número + mini animação .tema), .carrossel, .tabela-comparativa, .faq, .whatsapp-flutuante
+   Seções:      .barra-aviso, .cabecalho, .hero, .autoridade, .metodo, .beneficios,
+                .avaliacoes, .definicao, .faixa-escura (.processo + .para-quem), .comparativo,
+                .consultorio (faixa de fotos rotativa), .sobre, .faq-secao, .endereco, .rodape
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores que o aluno troca */
+    --cor-principal: #6E9C8A;   /* data-campo="cor_principal": verde-sálvia dos destaques, ícones, rótulos e números */
+    --cor-escura: #1F3A33;      /* data-campo="cor_escura": títulos, botões, blocos e seções escuras */
+    --cor-clara: #F6F3EE;       /* data-campo="cor_clara": fundo areia da página e textos sobre o escuro */
+
+    /* Cores fixas */
+    --cor-alerta: #B5524A;      /* "x" do que não fazer, coluna do jeito comum na tabela */
+    --cor-whatsapp: #25D366;    /* botão flutuante */
+    --cor-estrela: #E8A33D;     /* estrelas das avaliações */
+    --cor-divisa-seta: #D9A066; /* seta das abas entre seções */
+
+    /* Derivadas */
+    --cor-fundo: var(--cor-clara);
+    --cor-fundo-branco: color-mix(in srgb, var(--cor-clara) 35%, #fff);               /* avaliações e vídeos */
+    --cor-superficie: #fff;                                                          /* cards */
+    --cor-titulo: var(--cor-escura);
+    --cor-texto: color-mix(in srgb, var(--cor-escura) 84%, var(--cor-clara));
+    --cor-texto-suave: color-mix(in srgb, var(--cor-escura) 64%, var(--cor-clara));
+    --cor-destaque: color-mix(in srgb, var(--cor-principal) 60%, var(--cor-escura));   /* destaque sobre fundo claro (contraste 4,5:1) */
+    --cor-destaque-claro: color-mix(in srgb, var(--cor-principal) 78%, #fff);           /* destaque sobre fundo escuro */
+    --cor-texto-claro: color-mix(in srgb, var(--cor-clara) 80%, var(--cor-escura));     /* texto corrido sobre fundo escuro */
+    --cor-borda: color-mix(in srgb, var(--cor-escura) 14%, var(--cor-clara));
+    --cor-borda-escura: color-mix(in srgb, var(--cor-clara) 16%, transparent);
+    --cor-card-neutro: color-mix(in srgb, var(--cor-escura) 4%, var(--cor-clara));      /* card "o que não é", perguntas */
+    --cor-alerta-texto: color-mix(in srgb, var(--cor-alerta) 88%, var(--cor-escura));
+
+    /* Degradês */
+    --grad-aviso: linear-gradient(90deg, color-mix(in srgb, var(--cor-principal) 30%, var(--cor-clara)), color-mix(in srgb, var(--cor-principal) 55%, var(--cor-clara)));
+    --grad-bloco: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--cor-principal) 30%, var(--cor-escura)) 0%, var(--cor-escura) 62%);
+
+    /* Fontes */
+    --fonte-titulo: "Outfit", system-ui, sans-serif;
+    --fonte-texto: "Outfit", system-ui, sans-serif;
+    --peso-normal: 400;   /* texto, títulos, rótulos */
+    --peso-forte: 600;    /* trechos em destaque, botões, números, títulos de card */
+
+    /* Tamanhos de texto */
+    --fs-h1: clamp(1.875rem, 1.6rem + 1vw, 2.5rem);         /* 30 → 40   headline do hero */
+    --fs-h2: clamp(1.625rem, 1.3rem + 1.3vw, 2.5rem);       /* 26 → 40   títulos de seção */
+    --fs-h3: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);    /* 19 → 22   títulos de card e de passo */
+    --fs-numero: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);      /* 36 → 48   números de autoridade */
+    --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);     /* 17 → 20   subtítulos, citações */
+    --fs-corpo: 1rem;                                       /* 16        texto corrido */
+    --fs-pequeno: 0.875rem;                                 /* 14        cards, tabela, legendas */
+    --fs-mini: 0.8125rem;                                   /* 13        rodapé, datas */
+    --fs-rotulo: 0.875rem;                                  /* 14        rótulos em caixa alta */
+    --fs-botao: 0.9375rem;                                  /* 15        botões */
+    --fs-marca: 1.375rem;                                   /* 22        marca em texto */
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  --esp-2: 0.5rem;  --esp-3: 0.75rem; --esp-4: 1rem;   --esp-5: 1.5rem;
+    --esp-6: 2rem;     --esp-7: 3rem;    --esp-8: 4rem;    --esp-9: 6rem;
+    --secao-y: clamp(4rem, 2.8rem + 3vw, 6rem);             /* 64 → 96: em cima e embaixo de cada seção */
+    --gutter: clamp(1.25rem, 0.6rem + 2.4vw, 3rem);         /* 20 → 48: margem lateral */
+    --container: 75rem;                                     /* 1200 */
+    --container-estreito: 47.5rem;                          /* 760: perguntas */
+    --cabecalho-altura: 6.25rem;                            /* 100: aviso + barra do menu */
+
+    /* Entrelinha e medida */
+    --lh-titulo: 1.15;        /* títulos (h1, h2, h3): 1.1 a partir de 1024 px */
+    --lh-corpo: 1.6;
+    --ls-titulo: -0.015em;
+    --ls-rotulo: 0.18em;
+    --medida-texto: 62ch;
+
+    /* Raios, sombras, botões */
+    --raio: 8px;              /* botões pílula pequenos, perguntas */
+    --raio-card: 14px;        /* cards */
+    --raio-bloco: 28px;       /* blocos e seções escuras */
+    --raio-pilula: 999px;
+    --sombra-card: 0 10px 30px -12px color-mix(in srgb, var(--cor-escura) 25%, transparent);
+    --sombra-seta: 0 4px 14px color-mix(in srgb, var(--cor-escura) 22%, transparent);
+    --botao-altura: 3.5rem;   /* 56 */
+    --carrossel-card: 11rem;  /* 176: largura dos cards do carrossel "para quem é" (13rem no computador) */
+    --fs-carrossel: 1.375rem; /* 22: títulos dos cards do carrossel */
+    --carrossel-apagado: 0.35;
+    --avaliacao-card: min(21rem, calc(100vw - 3.5rem));  /* 336: card de avaliação (no celular, a tela menos 56 px para o próximo card aparecer) */
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-lenta: 450ms;
+    --dur-entrada: 800ms;
+    --dur-carrossel: 700ms;
+    --carrossel-intervalo: 3500;  /* ms entre uma passagem automática e outra (lido pelo JS) */
+    --dur-faixa-fotos: 40s;       /* uma volta completa da faixa de fotos do consultório */
+    --dur-pulso: 1.6s;            /* anel que se espalha em volta dos botões principais */
+    --dur-brilho: 2.4s;           /* faixa de luz atravessando os botões */
+    --ponto-linha: 1.5rem;        /* 24: pontos da linha do tempo do processo */
+    --faixa-foto: 60vw;           /* largura de cada foto da faixa: 60% da tela no celular, 40% no tablet, 25% no computador */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 1.875rem;     /* 30 */
+    --desfoque: 10px;
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--cabecalho-altura); -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0; background: var(--cor-fundo); color: var(--cor-texto);
+    font-family: var(--fonte-texto); font-size: var(--fs-corpo); line-height: var(--lh-corpo);
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+h1, h2 { font-family: var(--fonte-titulo); font-weight: var(--peso-normal); line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); color: var(--cor-titulo); }
+h1 strong, h2 strong { font-weight: var(--peso-forte); }
+h3 { font-family: var(--fonte-texto); font-size: var(--fs-h3); font-weight: var(--peso-forte); line-height: var(--lh-titulo); color: var(--cor-titulo); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+strong, b { font-weight: var(--peso-forte); }
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.secao { padding-block: var(--secao-y); }
+.centro { text-align: center; }
+
+/* ==================== 3. COMPONENTES ==================== */
+/* --- Marca em texto (cabeçalho e rodapé) --- */
+.marca { display: inline-flex; flex-direction: column; gap: 2px; color: var(--cor-escura); text-decoration: none; line-height: 1; }
+.marca__nome { font-family: var(--fonte-titulo); font-size: var(--fs-marca); font-weight: var(--peso-forte); letter-spacing: var(--ls-titulo); white-space: nowrap; }
+.marca__sub { font-size: 0.625rem; font-weight: var(--peso-forte); letter-spacing: var(--ls-rotulo); text-transform: uppercase; color: var(--cor-destaque); white-space: nowrap; }
+
+/* --- Botão de agendamento (hero, benefícios, processo, comparativo, endereço) --- */
+.botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-3);
+    min-height: var(--botao-altura); padding: var(--esp-3) var(--esp-6);
+    border: 0; border-radius: 2px;
+    background: var(--cor-escura); color: var(--cor-clara);
+    font-family: var(--fonte-texto); font-size: var(--fs-botao); font-weight: var(--peso-forte); line-height: 1.25;
+    letter-spacing: 0.02em; text-transform: uppercase; text-align: center; text-decoration: none;
+    box-shadow: 0 0 0 3px var(--cor-fundo), 0 0 0 5px var(--cor-escura);   /* contorno duplo */
+    cursor: pointer;
+    position: relative; overflow: hidden; isolation: isolate;
+    --brilho: rgb(255 255 255 / 0.55);   /* cor da faixa de luz (no botão claro, verde-sálvia) */
+    transition: transform var(--dur-rapida) var(--ease), filter var(--dur-rapida) var(--ease);
+}
+/* faixa de luz que atravessa o botão de tempos em tempos */
+.botao::before {
+    content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1; width: 10rem;
+    background-image: linear-gradient(120deg, transparent 30%, var(--brilho), transparent 70%);
+    transform: translateX(-10rem); animation: botao-brilho var(--dur-brilho) ease-out infinite; pointer-events: none;
+}
+@keyframes botao-brilho { 60%, 100% { transform: translateX(100vw); } }
+/* anel que se espalha em volta dos botões principais (usa outline, que não é cortado pelo overflow do botão) */
+.botao--pulso { animation: botao-pulso var(--dur-pulso) ease-out infinite; }
+.botao--pulso:is(:hover, :focus-visible) { animation: none; }
+@keyframes botao-pulso {
+    0%   { outline: 2px solid color-mix(in srgb, var(--cor-principal) 80%, transparent); outline-offset: 5px; }
+    100% { outline: 2px solid transparent; outline-offset: 20px; }
+}
+.botao svg { width: 1.125rem; height: 1.125rem; flex: none; fill: currentColor; }
+.botao:hover { filter: brightness(1.3); }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 7px; }
+/* Sobre fundo escuro: botão claro com texto na cor principal */
+.botao--claro { --brilho: color-mix(in srgb, var(--cor-principal) 30%, transparent); background: var(--cor-superficie); color: var(--cor-destaque); box-shadow: 0 0 0 3px var(--cor-escura), 0 0 0 5px color-mix(in srgb, var(--cor-clara) 70%, transparent); }
+.botao--claro:hover { filter: brightness(0.95); }
+.botao--claro:focus-visible { outline-color: var(--cor-clara); }
+/* Pílula do cabeçalho */
+.botao--pilula {
+    --brilho: rgb(255 255 255 / 0.7);
+    min-height: 2.5rem; padding: var(--esp-2) var(--esp-4); border-radius: var(--raio);
+    background: color-mix(in srgb, var(--cor-principal) 30%, #fff); color: var(--cor-escura);
+    font-size: var(--fs-mini); letter-spacing: 0; text-transform: none; box-shadow: none; white-space: nowrap;
+}
+.botao--pilula svg { width: 1rem; height: 1rem; }
+.botao--pilula:hover { filter: brightness(0.95); }
+.botao-area { margin-top: var(--esp-7); display: flex; justify-content: center; }
+.botao-area .botao { width: 100%; }   /* celular: largura toda; a partir de 768 px, até 22rem */
+
+/* --- Rótulo em caixa alta acima dos títulos (avaliações, comparativo, sobre, faq) --- */
+.rotulo { display: block; margin-bottom: var(--esp-3); font-size: var(--fs-rotulo); font-weight: var(--peso-normal); letter-spacing: var(--ls-rotulo); text-transform: uppercase; color: var(--cor-destaque); }
+
+/* --- Título e subtítulo de seção --- */
+.titulo-secao { font-size: var(--fs-h2); }
+.subtitulo-secao { margin-top: var(--esp-4); font-size: var(--fs-lead); color: var(--cor-texto-suave); }
+.centro .subtitulo-secao, .centro .titulo-secao { margin-inline: auto; max-width: 46rem; }
+
+/* --- Trecho em destaque nos títulos: cor principal (clara sobre fundo escuro) --- */
+.destaque { color: var(--cor-destaque); font-weight: var(--peso-forte); }
+:is(.bloco-escuro, .faixa-escura, .sobre, .endereco__conteudo) .destaque { color: var(--cor-destaque-claro); }
+
+/* --- Pílula de identificação (hero) --- */
+.tag-pilula {
+    display: inline-block; padding: var(--esp-1) var(--esp-4);
+    border-radius: var(--raio-pilula); background: var(--cor-superficie);
+    font-size: var(--fs-pequeno); color: var(--cor-texto-suave); box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--cor-escura) 20%, transparent);
+}
+.tag-pilula strong { color: var(--cor-texto); }
+
+/* --- Estrelas (prova social e avaliações) --- */
+.estrelas { color: var(--cor-estrela); letter-spacing: 0.08em; white-space: nowrap; }
+
+/* --- Prova social: avatares + Google + estrelas + nota (hero e rodapé das avaliações) --- */
+.prova { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2) var(--esp-3); font-size: var(--fs-pequeno); color: var(--cor-texto-suave); }
+.prova__avatares { display: flex; margin: 0; padding: 0; list-style: none; }
+.prova__avatares li + li { margin-left: -0.625rem; }   /* círculos sobrepostos */
+.prova__avatares img { width: 2.25rem; height: 2.25rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--cor-fundo); box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--cor-escura) 30%, transparent); }
+.prova__google { display: inline-flex; align-items: center; gap: var(--esp-2); }
+.prova__google svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.prova strong { color: var(--cor-texto); }
+
+/* --- Divisa entre seções: aba com seta (embaixo do hero, em cima e embaixo do bloco do método) --- */
+.divisa { position: absolute; left: 50%; bottom: -2px; z-index: 2; translate: -50% 0; width: 7.25rem; height: 1.625rem; color: var(--divisa-cor, var(--cor-fundo)); pointer-events: none; }
+.divisa svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.divisa--topo { top: -2px; bottom: auto; }   /* aba que desce da borda de cima; a seta continua apontando para baixo */
+
+/* --- Bloco escuro arredondado com brilho no meio (método) --- */
+.bloco-escuro {
+    position: relative; border-radius: var(--raio-bloco); background: var(--grad-bloco); color: var(--cor-texto-claro);
+    padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+}
+.bloco-escuro h2 { font-size: var(--fs-h2); color: var(--cor-clara); }
+.bloco-escuro strong { color: var(--cor-clara); }
+.bloco-escuro__grade { display: grid; gap: var(--esp-6); align-items: center; }
+
+/* --- Card de benefício: foto em cima que se funde ao escuro (benefícios) --- */
+.card-beneficio {
+    position: relative; display: flex; flex-direction: column; overflow: hidden;
+    border-radius: var(--raio-card); background: var(--cor-escura); color: var(--cor-texto-claro); box-shadow: var(--sombra-card);
+}
+.card-beneficio img { width: 100%; aspect-ratio: 436 / 300; object-fit: cover; }
+.card-beneficio__conteudo { position: relative; margin-top: -5.5rem; padding: var(--esp-6) var(--esp-5) var(--esp-6); background: linear-gradient(to bottom, transparent 0, var(--cor-escura) 5.5rem); }
+.card-beneficio__check { display: grid; place-items: center; width: 1.625rem; height: 1.625rem; margin-bottom: var(--esp-3); border-radius: 50%; background: var(--cor-superficie); color: var(--cor-escura); }
+.card-beneficio__check svg { width: 0.875rem; height: 0.875rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.card-beneficio h3 { color: var(--cor-clara); }
+.card-beneficio p { margin-top: var(--esp-2); font-size: var(--fs-pequeno); }
+
+/* --- Trilho: carrossel de cards com rolagem lateral, alinhado à margem do conteúdo, setas e pontos embaixo (avaliações) --- */
+.trilho { --trilho-borda: max(var(--gutter), calc((100% - var(--container)) / 2)); margin-top: var(--esp-7); }
+.trilho__lista {
+    position: relative; display: flex; gap: var(--esp-5); margin: 0; padding: var(--esp-3) var(--trilho-borda) var(--esp-6); list-style: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--trilho-borda); scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.trilho__lista::-webkit-scrollbar { display: none; }
+.trilho__lista > li { display: flex; flex: none; scroll-snap-align: start; }
+.trilho__controles { display: flex; align-items: center; justify-content: center; gap: var(--esp-2); padding-inline: var(--gutter); }
+.trilho__seta {
+    display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 50%;
+    border: 1px solid var(--cor-borda); background: var(--cor-superficie); color: var(--cor-escura);
+    box-shadow: var(--sombra-seta); cursor: pointer; transition: transform var(--dur-rapida) var(--ease), opacity var(--dur) var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.trilho__seta:hover { background: var(--cor-escura); color: var(--cor-clara); }
+.trilho__seta:active { transform: scale(0.95); }
+.trilho__seta:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 3px; }
+.trilho__seta[disabled] { opacity: 0.35; pointer-events: none; }
+.trilho__seta svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.trilho__dots { display: flex; flex-wrap: nowrap; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.trilho__dot { display: grid; place-items: center; width: 1.125rem; height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.trilho__dot::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: var(--raio-pilula); background: var(--cor-borda); transition: width var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.trilho__dot[aria-current="true"]::before { width: 1.375rem; background: var(--cor-destaque); }
+.trilho__dot:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: -4px; border-radius: var(--raio); }
+
+/* --- Card de avaliação do Google (avaliações) --- */
+.card-avaliacao {
+    position: relative; display: flex; flex-direction: column; gap: var(--esp-3); width: var(--avaliacao-card);
+    padding: var(--esp-6) var(--esp-5) var(--esp-5); border: 1px solid color-mix(in srgb, var(--cor-escura) 7%, transparent); border-radius: var(--raio-card);
+    background: var(--cor-superficie); box-shadow: var(--sombra-card); color: var(--cor-texto);
+}
+.card-avaliacao__aspas { position: absolute; top: var(--esp-5); right: var(--esp-5); width: 2rem; height: 2rem; fill: color-mix(in srgb, var(--cor-principal) 28%, transparent); }
+.card-avaliacao__topo { display: flex; align-items: center; gap: var(--esp-3); padding-right: var(--esp-7); }
+.card-avaliacao__topo img { flex: none; width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--cor-superficie), 0 0 0 3px color-mix(in srgb, var(--cor-principal) 45%, transparent); }
+.card-avaliacao__nome { display: block; font-weight: var(--peso-forte); color: var(--cor-titulo); line-height: 1.3; }
+.card-avaliacao__data { display: block; font-size: var(--fs-mini); color: var(--cor-texto-suave); line-height: 1.3; }
+.card-avaliacao__nota { display: flex; align-items: center; gap: var(--esp-2); font-size: var(--fs-pequeno); }
+.card-avaliacao__nota svg { width: 1rem; height: 1rem; flex: none; }
+.card-avaliacao__texto { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; font-size: 0.9375rem; line-height: var(--lh-corpo); }
+.card-avaliacao--aberto .card-avaliacao__texto { -webkit-line-clamp: unset; }
+.card-avaliacao__mais { align-self: flex-start; min-height: 2.75rem; margin-top: auto; padding: 0; border: 0; background: none; color: var(--cor-destaque); font: inherit; font-size: var(--fs-pequeno); font-weight: var(--peso-forte); cursor: pointer; }
+.card-avaliacao__mais:hover { color: var(--cor-titulo); text-decoration: underline; }
+
+/* --- Lista com marcador "x" ou "check" (o que é e o que não é) --- */
+.lista-marcada { display: grid; gap: var(--esp-3); padding: 0; list-style: none; }
+.lista-marcada li { position: relative; padding-left: var(--esp-6); }
+.lista-marcada li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 1rem; height: 1rem; background: currentColor; -webkit-mask: var(--marcador) center / contain no-repeat; mask: var(--marcador) center / contain no-repeat; }
+.lista-marcada--x li::before { color: var(--cor-alerta); --marcador: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.lista-marcada--check li::before { color: var(--cor-destaque-claro); --marcador: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* --- Linha do tempo do processo: linha que se preenche com a rolagem e acende o ponto de cada passo ---
+   Celular: linha vertical à esquerda dos passos. A partir de 768 px: linha horizontal em cima, indo até a borda da tela. */
+.linha-tempo { position: relative; margin-top: var(--esp-7); }
+.linha-tempo__trilho { position: absolute; top: 0; bottom: 0; left: calc(var(--ponto-linha) / 2 - 1px); width: 2px; background: color-mix(in srgb, var(--cor-clara) 12%, transparent); }
+.linha-tempo__preenchida {
+    width: 100%; height: 100%; transform-origin: top;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--cor-principal) 30%, transparent), var(--cor-destaque-claro) 90%, color-mix(in srgb, var(--cor-destaque-claro) 20%, transparent));
+}
+.js .linha-tempo__preenchida { transform: scaleY(var(--linha, 0)); }
+.linha-tempo .processo__lista { padding-left: calc(var(--ponto-linha) + var(--esp-5)); }
+.passo__ponto {
+    position: absolute; top: 0; left: calc((var(--ponto-linha) + var(--esp-5)) * -1); z-index: 1;
+    width: var(--ponto-linha); height: var(--ponto-linha); border-radius: 50%;
+    border: 2px solid color-mix(in srgb, var(--cor-clara) 25%, transparent); background: var(--cor-escura);
+    transition: border-color var(--dur-lenta) ease, background-color var(--dur-lenta) ease, box-shadow var(--dur-lenta) ease;
+}
+.passo__ponto.aceso, html:not(.js) .passo__ponto {
+    border-color: var(--cor-destaque-claro); background: var(--cor-clara);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor-principal) 30%, transparent), 0 0 16px 2px color-mix(in srgb, var(--cor-principal) 50%, transparent);
+}
+
+/* --- Pílula do passo (processo): número grande + mini animação ao lado, saindo um pouco por cima ---
+   A animação (.tema) é contada em etapas: o script "Cenas dos passos" troca o data-etapa (data-sequencia="etapa:ms,…")
+   e o CSS faz a transição. Começa quando entra na tela e, ao sair, volta para a 1ª etapa. Sem JS ou com movimento
+   reduzido, fica na etapa final (a escrita no HTML). Tudo em em: a pílula escala pelo font-size dela. */
+.passo__pill {
+    position: relative; display: flex; align-items: center; width: 10.5em; height: 4.75em; margin: 1.25em 0 var(--esp-4);
+    border-radius: var(--raio-pilula);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--cor-principal) 85%, #fff) 0%, var(--cor-principal) 45%, color-mix(in srgb, var(--cor-principal) 75%, var(--cor-escura)) 100%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 0.6em 1.4em -0.4em rgb(0 0 0 / 0.45);
+}
+.passo__numero { padding-left: 0.5em; font-size: 3.6em; font-weight: var(--peso-forte); line-height: 1; letter-spacing: -0.02em; color: #fff; text-shadow: 0 0.04em 0.12em rgb(0 0 0 / 0.25); }
+.tema { position: absolute; right: 0.9em; bottom: -0.45em; width: 4.8em; height: 6em; }
+.tema [class*="anim-"], .tema [class*="anim-"]::before, .tema [class*="anim-"]::after { transition: opacity var(--dur) var(--ease), translate 500ms var(--ease), scale 500ms var(--ease), rotate 500ms var(--ease), filter var(--dur) var(--ease), background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), stroke-dashoffset 800ms var(--ease); }
+/* cartão claro (prancheta e calendário) */
+.tema__cartao { position: absolute; inset: 0; border-radius: 0.55em; background: var(--cor-clara); box-shadow: 0 0.5em 1.1em rgb(0 0 0 / 0.4); }
+/* check redondo que aparece no fim */
+.tema__ok { position: absolute; display: grid; place-items: center; width: 1.5em; aspect-ratio: 1; border-radius: 50%; background: var(--cor-principal); box-shadow: 0 0 0 0.18em var(--cor-clara), 0 0.3em 0.7em rgb(0 0 0 / 0.35); }
+.tema__ok svg { width: 0.85em; height: 0.85em; fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.tema [data-etapa]:not([data-etapa="pronto"]) .tema__ok { opacity: 0; scale: 0.4; }
+
+/* 1 · Avaliação: prancheta com três itens sendo marcados */
+.anim-av { position: absolute; inset: 0; rotate: -7deg; }
+.anim-av__prendedor { position: absolute; top: -0.3em; left: 50%; translate: -50% 0; width: 1.8em; height: 0.7em; border-radius: 0.25em; background: color-mix(in srgb, var(--cor-escura) 75%, #000); }
+.anim-av__lista { position: absolute; inset: 1em 0.55em auto; display: grid; gap: 0.55em; }
+.anim-av__item { display: flex; align-items: center; gap: 0.35em; }
+.anim-av__item::before { content: ""; flex: none; width: 0.8em; aspect-ratio: 1; border-radius: 50%; border: 0.12em solid color-mix(in srgb, var(--cor-escura) 25%, transparent); background: transparent no-repeat center / 70%; }
+.anim-av__item::after { content: ""; flex: 1; height: 0.32em; border-radius: var(--raio-pilula); background: color-mix(in srgb, var(--cor-escura) 15%, transparent); }
+.anim-av__item--1::after { margin-right: 0.3em; }
+.anim-av__item--2::after { margin-right: 0.8em; }
+.anim-av:is([data-etapa="item1"], [data-etapa="item2"], [data-etapa="item3"], [data-etapa="pronto"]) .anim-av__item--1::before,
+.anim-av:is([data-etapa="item2"], [data-etapa="item3"], [data-etapa="pronto"]) .anim-av__item--2::before,
+.anim-av:is([data-etapa="item3"], [data-etapa="pronto"]) .anim-av__item--3::before {
+    border-color: var(--cor-principal); scale: 1.1;
+    background-color: var(--cor-principal);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.anim-av:is([data-etapa="item1"], [data-etapa="item2"], [data-etapa="item3"], [data-etapa="pronto"]) .anim-av__item--1::after,
+.anim-av:is([data-etapa="item2"], [data-etapa="item3"], [data-etapa="pronto"]) .anim-av__item--2::after,
+.anim-av:is([data-etapa="item3"], [data-etapa="pronto"]) .anim-av__item--3::after { background: color-mix(in srgb, var(--cor-escura) 55%, transparent); }
+.anim-av .tema__ok { right: -0.5em; bottom: -0.4em; }
+
+/* 2 · Etapa principal: anel de progresso de 0% a 100% */
+.anim-se { position: absolute; inset: 0.6em 0 0; }
+.anim-se__disco { position: absolute; inset: 0; margin: auto; width: 4.8em; height: 4.8em; border-radius: 50%; background: var(--cor-clara); box-shadow: 0 0.5em 1.1em rgb(0 0 0 / 0.4); }
+.anim-se__anel { position: absolute; inset: 0.35em; width: calc(100% - 0.7em); height: calc(100% - 0.7em); rotate: -90deg; fill: none; stroke-width: 4.5; stroke-linecap: round; }
+.anim-se__trilho { stroke: color-mix(in srgb, var(--cor-escura) 12%, transparent); }
+.anim-se__progresso { stroke: var(--cor-principal); stroke-dasharray: 100; stroke-dashoffset: 0; }
+.anim-se[data-etapa="inicio"] .anim-se__progresso { stroke-dashoffset: 100; }
+.anim-se[data-etapa="entender"] .anim-se__progresso { stroke-dashoffset: 67; }
+.anim-se[data-etapa="trabalhar"] .anim-se__progresso { stroke-dashoffset: 34; }
+.anim-se__pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.05em; font-weight: var(--peso-forte); color: var(--cor-escura); font-variant-numeric: tabular-nums; }
+.anim-se__pct > span { grid-area: 1 / 1; }
+.anim-se:not([data-etapa="inicio"]) .anim-se__p0,
+.anim-se:not([data-etapa="entender"]) .anim-se__p33,
+.anim-se:not([data-etapa="trabalhar"]) .anim-se__p66,
+.anim-se:not([data-etapa="concluir"]):not([data-etapa="pronto"]) .anim-se__p100 { opacity: 0; translate: 0 0.3em; }
+.anim-se .tema__ok { right: -0.3em; bottom: 0.1em; }
+
+/* 3 · Acompanhamento: calendário com o dia do retorno marcado */
+.anim-ac { position: absolute; inset: 0; rotate: 6deg; }
+.anim-ac__topo { position: absolute; inset: 0 0 auto; height: 1.35em; border-radius: 0.55em 0.55em 0 0; background: var(--cor-destaque); }
+.anim-ac__argola { position: absolute; top: -0.35em; width: 0.32em; height: 0.85em; border-radius: var(--raio-pilula); background: color-mix(in srgb, var(--cor-escura) 70%, #000); }
+.anim-ac__argola--1 { left: 1.1em; }
+.anim-ac__argola--2 { right: 1.1em; }
+.anim-ac__dias { position: absolute; inset: 1.85em 0.5em 0.5em; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3em; }
+.anim-ac__dia { border-radius: 0.2em; background: color-mix(in srgb, var(--cor-escura) 12%, transparent); }
+.anim-ac__dia--retorno { position: relative; }
+.anim-ac__dia--retorno::after { content: ""; position: absolute; inset: -0.12em; border-radius: 50%; border: 0.14em solid var(--cor-principal); opacity: 0; scale: 1.8; }
+.anim-ac:is([data-etapa="marca"], [data-etapa="pronto"]) .anim-ac__dia--retorno { background: var(--cor-principal); }
+.anim-ac:is([data-etapa="marca"], [data-etapa="pronto"]) .anim-ac__dia--retorno::after { opacity: 1; scale: 1; }
+.anim-ac[data-etapa="inicio"] .anim-ac__dia { opacity: 0.3; }
+.anim-ac .tema__ok { right: -0.55em; bottom: -0.45em; }
+
+/* --- Passo do processo (processo) --- */
+.passo { position: relative; }
+.passo__selo { display: block; font-size: var(--fs-pequeno); font-weight: var(--peso-normal); letter-spacing: 0.04em; text-transform: uppercase; color: var(--cor-destaque-claro); }
+.passo h3 { margin-top: var(--esp-1); color: var(--cor-clara); }
+.passo p { margin-top: var(--esp-3); color: var(--cor-texto-claro); }
+.passo p strong { color: var(--cor-clara); }
+
+/* --- Carrossel em loop (para quem é): 3 cards centrais em destaque, laterais apagadas --- */
+.carrossel { position: relative; margin-top: var(--esp-7); }
+.carrossel__janela {
+    overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+.carrossel__janela::-webkit-scrollbar { display: none; }
+.carrossel__trilho { display: flex; gap: var(--esp-4); width: max-content; margin: 0; padding: 0 var(--gutter); list-style: none; }
+.js .carrossel__janela { overflow: hidden; }
+.js .carrossel__trilho { padding: 0; transform: translateX(calc(var(--base, 0px) + var(--desloc, 0px))); }
+.js .carrossel__trilho.anda { transition: transform var(--dur-carrossel) var(--ease); }
+.carrossel__item { position: relative; flex: 0 0 auto; width: var(--carrossel-card); overflow: hidden; border-radius: var(--raio-card); border: 1px solid var(--cor-borda-escura); transition: opacity var(--dur-carrossel) var(--ease); }
+.js .carrossel__item { opacity: var(--carrossel-apagado); }
+.js .carrossel__item.central { opacity: 1; }
+.carrossel__imagem { display: block; width: 100%; aspect-ratio: 602 / 1070; object-fit: cover; }
+/* Imagem provisória: some quando a <div> vira <img> */
+div.carrossel__imagem { display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--cor-principal) 35%, var(--cor-escura)) 0%, var(--cor-escura) 80%); }
+div.carrossel__imagem::before { content: "Sua imagem aqui · 602 × 1070"; padding: 0 var(--esp-3) 40%; font-size: var(--fs-mini); text-align: center; color: color-mix(in srgb, var(--cor-clara) 55%, transparent); }
+.carrossel__titulo {
+    position: absolute; inset: auto 0 0; margin: 0; padding: var(--esp-8) var(--esp-3) var(--esp-5);
+    background: linear-gradient(to top, color-mix(in srgb, var(--cor-escura) 88%, transparent), transparent);
+    font-size: var(--fs-carrossel); font-weight: var(--peso-forte); line-height: var(--lh-titulo); text-align: center; color: var(--cor-clara);
+}
+.carrossel__seta {
+    position: absolute; top: 50%; translate: 0 -50%; z-index: 1;
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    border: 2px solid var(--cor-principal); background: var(--cor-superficie); color: var(--cor-destaque);
+    box-shadow: var(--sombra-seta); cursor: pointer; transition: transform var(--dur-rapida) var(--ease);
+}
+.carrossel__seta:hover { transform: scale(1.06); }
+.carrossel__seta:focus-visible { outline: 2px solid var(--cor-clara); outline-offset: 3px; }
+.carrossel__seta svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.carrossel {
+    --largura-centro: calc(var(--carrossel-centrais, 3) * var(--carrossel-card) + (var(--carrossel-centrais, 3) - 1) * var(--esp-4));
+    --seta-x: max(var(--gutter), calc(50% - var(--largura-centro) / 2 - 1.375rem));
+}
+.carrossel__seta--anterior { left: var(--seta-x); }
+.carrossel__seta--proxima { right: var(--seta-x); }
+
+/* --- Tabela comparativa com marcas (comparativo): x = não tem, traço = em parte, check = tem --- */
+.tabela-rolagem { max-width: 52rem; margin: var(--esp-7) auto 0; overflow-x: auto; border: 1px solid var(--cor-borda); border-radius: var(--raio-card); background: var(--cor-superficie); }
+.tabela-comparativa { width: 100%; min-width: 18rem; border-collapse: collapse; font-size: var(--fs-corpo); text-align: center; }
+.tabela-comparativa th, .tabela-comparativa td { padding: var(--esp-4) var(--esp-3); border-bottom: 1px solid var(--cor-borda); vertical-align: middle; }
+.tabela-comparativa td + td, .tabela-comparativa th + th { border-left: 1px solid var(--cor-borda); }
+.tabela-comparativa tbody tr:last-child td { border-bottom: 0; }
+.tabela-comparativa th { padding-block: var(--esp-4); font-size: var(--fs-pequeno); font-weight: var(--peso-forte); line-height: 1.25; }
+.tabela-comparativa th:nth-child(1) { background: var(--cor-card-neutro); color: var(--cor-titulo); }
+.tabela-comparativa th:nth-child(2) { background: var(--cor-alerta); color: #fff; }
+.tabela-comparativa th:nth-child(3) { background: var(--cor-destaque); color: #fff; }
+.tabela-comparativa :is(th, td):nth-child(n+2) { width: 26%; }
+.tabela-comparativa td:nth-child(1) { text-align: left; color: var(--cor-titulo); background: var(--cor-card-neutro); line-height: 1.35; }
+.tabela-comparativa td:nth-child(3) { background: color-mix(in srgb, var(--cor-principal) 7%, var(--cor-superficie)); }
+.marca-tabela { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; vertical-align: middle; }
+.marca-tabela svg { width: 0.875rem; height: 0.875rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.marca-tabela--x { background: color-mix(in srgb, var(--cor-alerta) 14%, transparent); color: var(--cor-alerta); }
+.marca-tabela--parcial { background: color-mix(in srgb, var(--cor-escura) 8%, transparent); color: var(--cor-texto-suave); }
+.marca-tabela--check { background: var(--cor-destaque); color: #fff; }
+.tabela-legenda { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-2) var(--esp-5); margin-top: var(--esp-4); font-size: var(--fs-pequeno); color: var(--cor-texto-suave); }
+.tabela-legenda > span { display: inline-flex; align-items: center; gap: var(--esp-2); }
+.tabela-legenda .marca-tabela { width: 1.5rem; height: 1.5rem; }
+.tabela-legenda .marca-tabela svg { width: 0.75rem; height: 0.75rem; }
+
+/* --- Perguntas frequentes (faq) --- */
+.faq { display: grid; gap: var(--esp-3); max-width: var(--container-estreito); margin: var(--esp-7) auto 0; }
+.faq__item { border-radius: var(--raio); background: var(--cor-card-neutro); box-shadow: 0 2px 8px -4px color-mix(in srgb, var(--cor-escura) 18%, transparent); }
+.faq__pergunta {
+    display: flex; align-items: center; gap: var(--esp-3); min-height: 3.5rem; padding: var(--esp-3) var(--esp-5);
+    font-weight: var(--peso-forte); color: var(--cor-titulo); cursor: pointer; list-style: none;
+}
+.faq__pergunta::-webkit-details-marker { display: none; }
+.faq__pergunta::before { content: ""; flex: none; border-block: 5px solid transparent; border-left: 6px solid currentColor; transition: rotate var(--dur) var(--ease); }
+.faq__item[open] .faq__pergunta::before { rotate: 90deg; }
+.faq__pergunta:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 2px; border-radius: var(--raio); }
+.faq__resposta { padding: 0 var(--esp-5) var(--esp-5) calc(var(--esp-5) + 6px + var(--esp-3)); color: var(--cor-texto-suave); }
+
+/* --- Botão flutuante do WhatsApp --- */
+.whatsapp-flutuante {
+    position: fixed; right: var(--esp-4); bottom: var(--esp-4); z-index: 40;
+    display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%;
+    background: var(--cor-whatsapp); color: #fff; box-shadow: 0 6px 18px rgb(0 0 0 / 0.25);
+    transition: transform var(--dur-rapida) var(--ease);
+}
+.whatsapp-flutuante:hover { transform: scale(1.06); }
+.whatsapp-flutuante svg { width: 1.75rem; height: 1.75rem; fill: currentColor; }
+
+/* ==================== 4. SEÇÕES ==================== */
+/* --- Aviso no topo + cabeçalho fixo --- */
+.cabecalho { position: sticky; top: 0; z-index: 30; }
+.barra-aviso { padding: var(--esp-2) var(--gutter); background: var(--grad-aviso); color: var(--cor-escura); font-size: var(--fs-pequeno); font-weight: var(--peso-forte); text-align: center; line-height: 1.3; }
+.cabecalho__barra { background: color-mix(in srgb, #fff 82%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid color-mix(in srgb, var(--cor-escura) 6%, transparent); }
+.cabecalho__barra .container { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-5); min-height: 4rem; }
+.cabecalho__menu { display: none; gap: var(--esp-6); margin: 0; padding: 0; list-style: none; font-size: var(--fs-pequeno); }
+.cabecalho__menu a { text-decoration: none; color: var(--cor-texto); }
+.cabecalho__menu a:hover { color: var(--cor-destaque); }
+
+/* --- Hero: foto de fundo no computador, foto embaixo do texto no celular --- */
+.hero { position: relative; display: flex; flex-direction: column; background: var(--cor-fundo); overflow: clip; }
+.hero__imagem { order: 2; }   /* celular: foto depois do texto */
+.hero__conteudo { position: relative; z-index: 1; display: grid; justify-items: start; gap: var(--esp-5); padding-top: var(--esp-7); }
+.hero h1 { font-size: var(--fs-h1); }
+.hero__subtitulo { font-size: var(--fs-lead); color: var(--cor-texto); max-width: 34rem; }
+.hero__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-4) var(--esp-6); margin-top: var(--esp-2); }
+.hero__imagem img { width: 100%; margin-top: clamp(-6rem, -12vw, -3rem); -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%); mask-image: linear-gradient(to bottom, transparent 0, #000 18%); }
+
+/* --- Autoridade: números --- */
+.autoridade__titulo { font-family: var(--fonte-texto); font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); font-weight: var(--peso-forte); letter-spacing: 0.01em; text-transform: uppercase; text-align: center; color: var(--cor-titulo); }
+.autoridade__lista { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--esp-6) var(--esp-4); margin-top: var(--esp-6); padding: var(--esp-6) 0 0; border-top: 1px solid var(--cor-borda); list-style: none; text-align: center; }
+.autoridade__valor { display: block; font-size: var(--fs-numero); font-weight: var(--peso-forte); line-height: 1.1; color: var(--cor-destaque); }
+.autoridade__legenda { display: block; margin-top: var(--esp-2); color: var(--cor-texto-suave); }
+.autoridade__lista li:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* celular: número ímpar fica centralizado embaixo */
+
+/* --- Método: bloco escuro --- */
+.metodo { position: relative; padding-top: var(--esp-6); }
+.metodo .bloco-escuro p + p { margin-top: var(--esp-4); }
+
+/* --- Benefícios --- */
+.beneficios__grade { display: grid; gap: var(--esp-5); max-width: 58rem; margin: var(--esp-7) auto 0; }
+
+/* --- Avaliações do Google --- */
+.avaliacoes { background: var(--cor-fundo-branco); }
+.avaliacoes .prova { justify-content: center; margin-top: var(--esp-3); }
+
+/* --- O que é e o que não é --- */
+.definicao__grade { display: grid; gap: var(--esp-5); max-width: 52rem; margin-inline: auto; }
+.definicao__card { padding: var(--esp-6) var(--esp-5); border-radius: 2px; }
+.definicao__card h2 { font-family: var(--fonte-texto); font-size: var(--fs-h3); font-weight: var(--peso-forte); margin-bottom: var(--esp-5); }
+.definicao__card--nao { border-top: 3px solid var(--cor-alerta); background: var(--cor-card-neutro); color: var(--cor-texto-suave); }
+.definicao__card--nao h2 { color: var(--cor-texto-suave); }
+.definicao__card--sim { border: 1px solid var(--cor-principal); border-top-width: 3px; background: var(--cor-escura); color: var(--cor-texto-claro); }
+.definicao__card--sim h2 { color: var(--cor-clara); }
+.definicao__card--sim strong { color: var(--cor-clara); }
+
+/* --- Faixa escura arredondada: processo + para quem é --- */
+.faixa-escura { border-radius: var(--raio-bloco); background: var(--grad-bloco); color: var(--cor-texto-claro); overflow: clip; }
+.faixa-escura h2 { color: var(--cor-clara); }
+.processo__lista { display: grid; gap: var(--esp-6); }
+.para-quem { border-top: 1px solid var(--cor-borda-escura); }
+.para-quem__subtitulo { margin-top: var(--esp-5); padding-top: var(--esp-5); border-top: 1px solid var(--cor-borda-escura); font-weight: var(--peso-forte); letter-spacing: 0.02em; text-transform: uppercase; color: var(--cor-texto-claro); }
+
+/* --- Comparativo --- */
+.comparativo .titulo-secao { max-width: none; }
+
+
+/* --- Fotos do consultório --- */
+.consultorio { overflow: clip; }
+.consultorio__trilho { display: flex; width: max-content; }
+.consultorio img { flex: none; width: var(--faixa-foto); aspect-ratio: 1; object-fit: cover; }
+/* Faixa rotativa: o JS duplica as fotos e liga a animação; ela anda para a esquerda sem parar e recomeça sem emenda.
+   Para com o mouse em cima, fora da tela (.pausada) e com movimento reduzido. Sem JS, as fotos ficam paradas. */
+.consultorio__trilho.rodando { animation: faixa-fotos var(--dur-faixa-fotos) linear infinite; }
+.consultorio:hover .consultorio__trilho, .consultorio__trilho.pausada { animation-play-state: paused; }
+@keyframes faixa-fotos { to { transform: translateX(-50%); } }
+
+/* --- Sobre: gradiente da paleta e retrato com transparência --- */
+.sobre { position: relative; background: radial-gradient(ellipse at 85% 75%, color-mix(in srgb, var(--cor-principal) 65%, var(--cor-escura)), transparent 65%), linear-gradient(120deg, var(--cor-escura), color-mix(in srgb, var(--cor-escura) 80%, var(--cor-principal))); color: var(--cor-texto-claro); overflow: clip; }
+.sobre__grade { display: grid; align-items: center; gap: 0; }
+.sobre__imagem { display: block; width: min(100%, 32rem); margin-top: -0.75rem; justify-self: center; align-self: end; }
+.sobre__imagem img { width: 100%; height: auto; }
+.sobre__conteudo { position: relative; z-index: 1; padding-top: var(--secao-y); }
+.sobre h2 { font-size: var(--fs-h2); color: var(--cor-clara); }
+.sobre__texto { margin-top: var(--esp-5); }
+.sobre__texto p + p { margin-top: var(--esp-4); }
+.sobre__texto strong { color: var(--cor-clara); }
+.sobre__citacao { margin-top: var(--esp-5); font-style: italic; color: var(--cor-clara); }
+.sobre .rotulo { color: var(--cor-destaque-claro); }
+
+/* --- Perguntas frequentes --- */
+.faq-secao .titulo-secao { max-width: none; }
+
+/* --- Endereço com mapa --- */
+.endereco { display: grid; }
+.endereco__mapa { min-height: 20rem; background: var(--cor-card-neutro); }
+.endereco__mapa iframe { display: block; width: 100%; height: 100%; min-height: 20rem; border: 0; }
+.endereco__conteudo { position: relative; isolation: isolate; display: grid; align-content: center; justify-items: start; gap: var(--esp-3); padding: var(--esp-8) var(--gutter); color: var(--cor-texto-claro); overflow: clip; }
+.endereco__fundo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.endereco__conteudo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--cor-escura) 88%, transparent); }
+.endereco h2 { font-size: var(--fs-h2); color: var(--cor-clara); }
+.endereco h3 { margin-top: var(--esp-4); font-size: 1.125rem; color: var(--cor-clara); }
+.endereco__rua { color: var(--cor-texto-claro); }
+.endereco .botao { margin-top: var(--esp-5); }
+/* Celular: botões de agendamento ocupam a largura toda (hero e endereço; os outros já usam .botao-area) */
+.hero__acoes, .hero__acoes .botao, .endereco .botao { width: 100%; }
+
+/* --- Rodapé --- */
+.rodape { padding: var(--esp-7) 0 calc(var(--esp-7) + 4rem); background: var(--cor-escura); color: var(--cor-texto-claro); font-size: var(--fs-mini); }
+.rodape .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-5); }
+.rodape .marca { color: var(--cor-clara); }
+.rodape .marca__sub { color: var(--cor-destaque-claro); }
+.rodape__marca { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-5); }
+.rodape__rede { display: inline-flex; align-items: center; gap: var(--esp-2); min-height: 3rem; text-decoration: none; }
+.rodape__rede svg { width: 1.375rem; height: 1.375rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.rodape__links { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-5); margin: 0; padding: 0; list-style: none; }
+.rodape__links a { display: inline-flex; min-height: 2.75rem; align-items: center; color: var(--cor-clara); text-decoration: none; }
+.rodape__links a:hover { text-decoration: underline; }
+
+/* --- Telas a partir de 768 px --- */
+@media (min-width: 768px) {
+    .hero__acoes, .hero__acoes .botao, .endereco .botao { width: auto; }
+    .botao-area .botao { max-width: 22rem; }
+    :root { --carrossel-card: 13rem; }
+    .autoridade__lista { grid-template-columns: repeat(3, 1fr); }
+    .autoridade__lista li:last-child:nth-child(odd) { grid-column: auto; }
+    .beneficios__grade { grid-template-columns: repeat(2, 1fr); }
+    .definicao__grade { grid-template-columns: 1fr 1fr; gap: var(--esp-8); }
+    .processo__lista { grid-template-columns: repeat(3, 1fr); gap: var(--esp-7); }
+    .linha-tempo__trilho { top: calc(var(--ponto-linha) / 2 - 1px); bottom: auto; left: 0; right: calc(50% - 50vw); width: auto; height: 2px; }
+    .linha-tempo__preenchida { transform-origin: left; background: linear-gradient(90deg, color-mix(in srgb, var(--cor-principal) 30%, transparent), var(--cor-destaque-claro) 60%, color-mix(in srgb, var(--cor-destaque-claro) 15%, transparent)); }
+    .js .linha-tempo__preenchida { transform: scaleX(var(--linha, 0)); }
+    .linha-tempo .processo__lista { padding-left: 0; padding-top: calc(var(--ponto-linha) + var(--esp-6)); }
+    .passo__ponto { left: 0; top: calc((var(--ponto-linha) + var(--esp-6)) * -1); }
+    :root { --faixa-foto: 40vw; }
+    .endereco { grid-template-columns: 1fr 1fr; }
+    .endereco__mapa iframe { min-height: 26rem; }
+    .endereco__conteudo { padding-inline: clamp(2rem, 5vw, 4rem); }
+    .rodape { padding-bottom: var(--esp-7); }
+}
+
+/* --- Telas a partir de 1024 px --- */
+@media (min-width: 1024px) {
+    :root { --lh-titulo: 1.1; --faixa-foto: 25vw; }
+    .cabecalho__menu { display: flex; }
+    .bloco-escuro__grade { grid-template-columns: 1fr 1fr; gap: var(--esp-9); }
+    .beneficios__grade { grid-template-columns: repeat(3, 1fr); }
+    .sobre__grade { grid-template-columns: 1.1fr 1fr; gap: var(--esp-8); min-height: 40rem; }
+    .sobre__conteudo { max-width: 34rem; padding-block: var(--secao-y); }
+    .sobre__imagem { width: 100%; max-width: 32rem; margin-top: 0; }
+}
+
+@media (min-width: 1280px) {
+    .hero { flex-direction: row; align-items: center; min-height: clamp(36rem, calc(100svh - var(--cabecalho-altura)), 50rem); }
+    .hero .container { width: 100%; }
+    .hero__conteudo { max-width: 34rem; padding-block: var(--esp-8) var(--esp-9); }
+    .hero__imagem { position: absolute; inset: 0; }
+    .hero__imagem img { height: 100%; margin: 0; object-fit: cover; object-position: 62% center; -webkit-mask-image: none; mask-image: none; }
+}
+
+/* ==================== 5. ANIMAÇÕES ==================== */
+/* Entrada de elementos: entra uma vez, desfocado, vindo de um dos lados ([data-entrada="esquerda|direita|baixo|cima"]). */
+[data-entrada], [data-entrada-grupo] > * { --dx: 0px; --dy: var(--deslocamento); }
+:is([data-entrada="esquerda"], [data-entrada-grupo="esquerda"] > *) { --dx: calc(var(--deslocamento) * -1); --dy: 0px; }
+:is([data-entrada="direita"], [data-entrada-grupo="direita"] > *) { --dx: var(--deslocamento); --dy: 0px; }
+:is([data-entrada="cima"], [data-entrada-grupo="cima"] > *) { --dx: 0px; --dy: calc(var(--deslocamento) * -1); }
+.js :is([data-entrada], [data-entrada-grupo] > *) {
+    opacity: 0; filter: blur(var(--desfoque)); transform: translate(var(--dx), var(--dy));
+    transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+    transition-delay: var(--atraso, 0ms);
+}
+.js :is([data-entrada], [data-entrada-grupo] > *).entrou { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+    .js :is([data-entrada], [data-entrada-grupo] > *) { opacity: 1; filter: none; transform: none; }
+    .consultorio__trilho.rodando { animation: none; }
+    .botao::before { display: none; }
+    .botao--pulso { animation: none; }
+    .js .linha-tempo__preenchida { transform: none; }
+}
+
+</style>
+</head>
+
+<body>
+<!-- Ícones usados mais de uma vez -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icone-whatsapp" viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.4 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5zM12 20a8.9 8.9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-2.9-.2-.3A9 9 0 1 1 12 20zm4.9-6.7c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6.1a7.3 7.3 0 0 1-3.6-3.2c-.3-.5.3-.4.8-1.3a.5.5 0 0 0 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></symbol>
+    <symbol id="icone-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></symbol>
+    <symbol id="icone-x" viewBox="0 0 24 24"><path d="M4.2 7.1l2.9-2.9L12 9.1l4.9-4.9 2.9 2.9-4.9 4.9 4.9 4.9-2.9 2.9-4.9-4.9-4.9 4.9-2.9-2.9 4.9-4.9z"/></symbol>
+    <symbol id="icone-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="icone-xis" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="icone-traco" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icone-divisa-baixo" viewBox="0 0 98 22"><path d="M2 22C22.2 22 29.5 0 49.5 0S72.2 22 97 22C121.9 22-18.2 22 2 22Z" fill="currentColor"/><path d="M42 13l7 8 7-8" fill="none" style="stroke: var(--cor-divisa-seta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icone-divisa-cima" viewBox="0 0 98 22"><path d="M98 0C77.8 0 70.5 22 50.5 22S27.8 0 3 0C-21.9 0 118.2 0 98 0Z" fill="currentColor"/><path d="M43 3l7 8 7-8" fill="none" style="stroke: var(--cor-divisa-seta)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icone-anterior" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="icone-proxima" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+    <symbol id="icone-aspas" viewBox="0 0 24 24"><path d="M9.6 5.5C5.9 6.6 3.5 9.4 3.5 13.6V19H10v-6.5H6.9c.1-2.4 1.2-3.9 3.4-4.7zm10.5 0c-3.7 1.1-6.1 3.9-6.1 8.1V19h6.5v-6.5h-3.1c.1-2.4 1.2-3.9 3.4-4.7z"/></symbol>
+</svg>
+
+<!-- ================= AVISO NO TOPO + CABEÇALHO ================= -->
+<header class="cabecalho">
+    <p class="barra-aviso" data-campo="aviso_topo">Atendimento em Sua cidade/UF</p>
+    <div class="cabecalho__barra">
+        <div class="container">
+            <!-- Marca em texto (também no rodapé). Para usar a logo do usuário, troque o <a class="marca"> por
+                 <img src="img/logo.webp" width="..." height="..." alt="Nome da marca"> nos dois lugares
+                 (no rodapé, use uma versão clara da logo). -->
+            <a class="marca" href="#topo" aria-label="Início">
+                <span class="marca__nome" data-campo="logo">Sua Marca</span>
+                <span class="marca__sub" data-campo="logo_subtitulo">Sua especialidade</span>
+            </a>
+            <ul class="cabecalho__menu">
+                <li><a href="#metodo" data-campo="menu_1">O seu método</a></li>
+                <li><a href="#beneficios" data-campo="menu_2">Benefícios</a></li>
+                <li><a href="#como-funciona" data-campo="menu_3">Como funciona</a></li>
+                <li><a href="#avaliacoes" data-campo="menu_4">Depoimentos</a></li>
+            </ul>
+            <a class="botao botao--pilula" href="#" data-whatsapp target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                <span data-campo="botao_cabecalho">Fale comigo</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main id="topo">
+
+<!-- ================= SEÇÃO 1 · HERO ================= -->
+<section class="hero">
+    <!-- ORIENTAÇÃO DE TROCA · Retratos gerados com Google Nano Banana 2.1 no Magnific.
+         Arquivos: img/hero-fundo.webp (2500 × 1000, desktop, olhar à esquerda)
+         e img/hero-fundo-celular.webp (1440 × 1080, mobile/tablet, olhar frontal).
+         Para personalizar, siga gerar-imagens.md desta pasta. Preserve identidade da referência,
+         enquadramento da cintura para cima, data-campo e área livre para texto. -->
+    <picture class="hero__imagem">
+        <source media="(min-width: 1280px)" srcset="img/hero-fundo.webp" width="2500" height="1000" data-campo="hero_imagem">
+        <img src="img/hero-fundo-celular.webp" width="1440" height="1080" alt="Mulher de cabelos castanhos longos, com blazer verde-sálvia, em consultório claro" fetchpriority="high" data-campo="hero_imagem_celular">
+    </picture>
+
+    <div class="container">
+        <div class="hero__conteudo">
+            <span class="tag-pilula" data-entrada="cima" data-campo="hero_tag">Seu nome | <strong>Sua especialidade em Sua cidade</strong></span>
+            <h1 data-entrada data-campo="hero_titulo"><strong>Frase principal com a transformação</strong> que o seu serviço entrega e <span class="destaque">o resultado que o cliente quer</span> com um especialista no assunto</h1>
+            <p class="hero__subtitulo" data-entrada style="--atraso: 100ms" data-campo="hero_subtitulo">Apresente a sua abordagem em uma frase e diga o que ela faz: <strong>o problema que resolve e em quanto tempo.</strong></p>
+            <div class="hero__acoes" data-entrada style="--atraso: 200ms">
+                <a class="botao botao--pulso" href="#" data-whatsapp target="_blank" rel="noopener" data-campo="botao_texto_1">Quero agendar avaliação</a>
+            </div>
+            <div class="prova" data-entrada style="--atraso: 300ms">
+                <!-- ORIENTAÇÃO DE TROCA · img/cliente-1.webp a cliente-5.webp (120 × 120, exibidas em círculos de 36px): fotos de banco de imagens (Magnific/Freepik).
+                     Troque por fotos autorizadas de clientes reais, se tiver, ou mantenha. Sobra foto? Apague o <li>. -->
+                <ul class="prova__avatares" aria-hidden="true">
+                    <li><img src="img/cliente-1.webp" width="36" height="36" alt="" data-campo="hero_avatar_1"></li>
+                    <li><img src="img/cliente-2.webp" width="36" height="36" alt="" data-campo="hero_avatar_2"></li>
+                    <li><img src="img/cliente-3.webp" width="36" height="36" alt="" data-campo="hero_avatar_3"></li>
+                    <li><img src="img/cliente-4.webp" width="36" height="36" alt="" data-campo="hero_avatar_4"></li>
+                    <li><img src="img/cliente-5.webp" width="36" height="36" alt="" data-campo="hero_avatar_5"></li>
+                </ul>
+                <span class="prova__google"><svg aria-hidden="true"><use href="#icone-google"/></svg><span class="estrelas" aria-hidden="true">★★★★★</span></span>
+                <span><strong data-campo="hero_nota">5/5</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="divisa" aria-hidden="true"><svg viewBox="0 0 98 22"><use href="#icone-divisa-baixo"/></svg></div>
+</section>
+
+<!-- ================= SEÇÃO 2 · AUTORIDADE (NÚMEROS) ================= -->
+<!-- Números de EXEMPLO: troque pelos números reais do profissional (depoimentos, avaliações, horas ou anos de
+     atendimento). Não use número que não possa ser comprovado; sem o dado, apague o item (com 2 itens, troque
+     repeat(3, 1fr) por repeat(2, 1fr) em .autoridade__lista). -->
+<section class="secao autoridade" aria-label="Números do atendimento">
+    <div class="container">
+        <h2 class="autoridade__titulo" data-entrada data-campo="autoridade_titulo">Frase de autoridade: o que faz de você uma referência na sua área</h2>
+        <ul class="autoridade__lista" data-entrada-grupo>
+            <li><span class="autoridade__valor" data-campo="numero_1_valor">+000</span><span class="autoridade__legenda" data-campo="numero_1_legenda">depoimentos em vídeo</span></li>
+            <li><span class="autoridade__valor" data-campo="numero_2_valor">+00</span><span class="autoridade__legenda" data-campo="numero_2_legenda">avaliações 5 estrelas</span></li>
+            <li><span class="autoridade__valor" data-campo="numero_3_valor">+0000</span><span class="autoridade__legenda" data-campo="numero_3_legenda">horas de atendimento</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 3 · MÉTODO (BLOCO ESCURO) ================= -->
+<section class="metodo" id="metodo">
+    <div class="bloco-escuro">
+        <div class="divisa divisa--topo" aria-hidden="true"><svg viewBox="0 0 98 22"><use href="#icone-divisa-cima"/></svg></div>
+        <div class="container bloco-escuro__grade">
+            <h2 data-entrada="esquerda" data-campo="metodo_bloco_titulo">Uma frase que posiciona o seu método como <span class="destaque">a nova geração</span> da sua área</h2>
+            <div data-entrada="direita">
+                <p data-campo="metodo_bloco_texto_1">Explique o que o seu método tem de diferente do caminho tradicional e <strong>em que ele se baseia</strong> para entregar resultado rápido e duradouro.</p>
+                <p data-campo="metodo_bloco_texto_2">Conte o que o cliente consegue fazer em poucos encontros e feche com <strong>o resultado final que ele vai viver.</strong></p>
+            </div>
+        </div>
+        <div class="divisa" aria-hidden="true"><svg viewBox="0 0 98 22"><use href="#icone-divisa-baixo"/></svg></div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 4 · BENEFÍCIOS ================= -->
+<section class="secao beneficios" id="beneficios">
+    <div class="container">
+        <h2 class="titulo-secao centro" data-entrada data-campo="beneficios_titulo">Veja o que este processo <strong>pode proporcionar</strong> <span class="destaque">para o cliente:</span></h2>
+        <!-- ORIENTAÇÃO DE TROCA · img/bem-estar-1.webp a bem-estar-6.webp (872 × 600, a parte de baixo se funde ao escuro):
+             fotos de banco de imagens (Magnific/Freepik) de pessoas em momentos de leveza ao ar livre. Troque por fotos do seu tema, se quiser. -->
+        <div class="beneficios__grade" data-entrada-grupo>
+            <article class="card-beneficio">
+                <img src="img/bem-estar-1.webp" width="872" height="600" alt="" loading="lazy" data-campo="beneficio_imagem_1">
+                <div class="card-beneficio__conteudo">
+                    <span class="card-beneficio__check" aria-hidden="true"><svg><use href="#icone-check"/></svg></span>
+                    <h3 data-campo="beneficio_titulo_1">Benefício 1</h3>
+                    <p data-campo="beneficio_texto_1">Uma frase com o que o cliente sente ou conquista com este benefício.</p>
+                </div>
+            </article>
+            <article class="card-beneficio">
+                <img src="img/bem-estar-2.webp" width="872" height="600" alt="" loading="lazy" data-campo="beneficio_imagem_2">
+                <div class="card-beneficio__conteudo">
+                    <span class="card-beneficio__check" aria-hidden="true"><svg><use href="#icone-check"/></svg></span>
+                    <h3 data-campo="beneficio_titulo_2">Benefício 2</h3>
+                    <p data-campo="beneficio_texto_2">Uma frase com o que o cliente sente ou conquista com este benefício.</p>
+                </div>
+            </article>
+            <article class="card-beneficio">
+                <img src="img/bem-estar-3.webp" width="872" height="600" alt="" loading="lazy" data-campo="beneficio_imagem_3">
+                <div class="card-beneficio__conteudo">
+                    <span class="card-beneficio__check" aria-hidden="true"><svg><use href="#icone-check"/></svg></span>
+                    <h3 data-campo="beneficio_titulo_3">Benefício 3</h3>
+                    <p data-campo="beneficio_texto_3">Uma frase com o que o cliente sente ou conquista com este benefício.</p>
+                </div>
+            </article>
+            <article class="card-beneficio">
+                <img src="img/bem-estar-4.webp" width="872" height="600" alt="" loading="lazy" data-campo="beneficio_imagem_4">
+                <div class="card-beneficio__conteudo">
+                    <span class="card-beneficio__check" aria-hidden="true"><svg><use href="#icone-check"/></svg></span>
+                    <h3 data-campo="beneficio_titulo_4">Benefício 4</h3>
+                    <p data-campo="beneficio_texto_4">Uma frase com o que o cliente sente ou conquista com este benefício.</p>
+                </div>
+            </article>
+            <article class="card-beneficio">
+                <img src="img/bem-estar-5.webp" width="872" height="600" alt="" loading="lazy" data-campo="beneficio_imagem_5">
+                <div class="card-beneficio__conteudo">
+                    <span class="card-beneficio__check" aria-hidden="true"><svg><use href="#icone-check"/></svg></span>
+                    <h3 data-campo="beneficio_titulo_5">Benefício 5</h3>
+                    <p data-campo="beneficio_texto_5">Uma frase com o que o cliente sente ou conquista com este benefício.</p>
+                </div>
+            </article>
+            <article class="card-beneficio">
+                <img src="img/bem-estar-6.webp" width="872" height="600" alt="" loading="lazy" data-campo="beneficio_imagem_6">
+                <div class="card-beneficio__conteudo">
+                    <span class="card-beneficio__check" aria-hidden="true"><svg><use href="#icone-check"/></svg></span>
+                    <h3 data-campo="beneficio_titulo_6">Benefício 6</h3>
+                    <p data-campo="beneficio_texto_6">Uma frase com o que o cliente sente ou conquista com este benefício.</p>
+                </div>
+            </article>
+        </div>
+        <div class="botao-area" data-entrada>
+            <a class="botao botao--pulso" href="#" data-whatsapp target="_blank" rel="noopener" data-campo="botao_texto_2">Eu preciso disso</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 5 · AVALIAÇÕES DO GOOGLE ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     Os 10 cards são avaliações de EXEMPLO, escritos à mão (sem widget de terceiros). Antes de entregar, AVISE a pessoa e PERGUNTE:
+       1. Quais avaliações reais do Google ela quer mostrar (nome, quando foi feita e o texto)?
+       2. Tem autorização para usar a foto de quem avaliou? Sem foto, mantenha as fotos de banco (Magnific/Freepik) que já estão aqui.
+     Não invente avaliações. Com a resposta: troque nome, data e texto de cada .card-avaliacao e a foto
+     (img/avaliacao-avatar-NN.webp, 120 × 120, exibida em círculo de 48px); apague ou duplique <li> conforme a quantidade
+     (os pontos embaixo são gerados pelo JS). -->
+<section class="secao avaliacoes" id="avaliacoes">
+    <div class="container centro">
+        <span class="rotulo" data-entrada data-campo="avaliacoes_rotulo">Depoimentos</span>
+        <h2 class="titulo-secao" data-entrada data-campo="avaliacoes_titulo">Conheça algumas histórias de <strong>quem teve o resultado</strong> ao passar pelo <span class="destaque">seu método</span> no seu consultório</h2>
+    </div>
+
+    <div class="trilho" data-trilho aria-roledescription="carrossel" aria-label="Avaliações do Google">
+        <ul class="trilho__lista" role="list" data-trilho-lista>
+            <li>
+                <article class="card-avaliacao">
+                    <svg class="card-avaliacao__aspas" aria-hidden="true"><use href="#icone-aspas"/></svg>
+                    <div class="card-avaliacao__topo">
+                        <img src="img/avaliacao-avatar-01.webp" width="48" height="48" alt="" loading="lazy" data-campo="avaliacao_foto_1">
+                        <div><span class="card-avaliacao__nome" data-campo="avaliacao_nome_1">Nome do cliente</span><span class="card-avaliacao__data" data-campo="avaliacao_data_1">há 1 mês</span></div>
+                    </div>
+                    <div class="card-avaliacao__nota"><svg aria-hidden="true"><use href="#icone-google"/></svg><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+                    <p class="card-avaliacao__texto" data-campo="avaliacao_texto_1">Cole aqui o texto de uma avaliação real do Google: o que o cliente sentia antes, como foi o atendimento e o que mudou depois. Textos longos ficam com cinco linhas e o botão “Leia mais”, que abre o texto inteiro.</p>
+                    <button class="card-avaliacao__mais" type="button" data-leia-mais>Leia mais</button>
+                </article>
+            </li>
+            <li>
+                <article class="card-avaliacao">
+                    <svg class="card-avaliacao__aspas" aria-hidden="true"><use href="#icone-aspas"/></svg>
+                    <div class="card-avaliacao__topo">
+                        <img src="img/avaliacao-avatar-02.webp" width="48" height="48" alt="" loading="lazy" data-campo="avaliacao_foto_2">
+                        <div><span class="card-avaliacao__nome" data-campo="avaliacao_nome_2">Nome do cliente</span><span class="card-avaliacao__data" data-campo="avaliacao_data_2">há 2 meses</span></div>
+                    </div>
+                    <div class="card-avaliacao__nota"><svg aria-hidden="true"><use href="#icone-google"/></svg><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+                    <p class="card-avaliacao__texto" data-campo="avaliacao_texto_2">Texto de uma avaliação real do Google sobre o profissionalismo e o cuidado no atendimento.</p>
+                    <button class="card-avaliacao__mais" type="button" data-leia-mais>Leia mais</button>
+                </article>
+            </li>
+            <li>
+                <article class="card-avaliacao">
+                    <svg class="card-avaliacao__aspas" aria-hidden="true"><use href="#icone-aspas"/></svg>
+                    <div class="card-avaliacao__topo">
+                        <img src="img/avaliacao-avatar-03.webp" width="48" height="48" alt="" loading="lazy" data-campo="avaliacao_foto_3">
+                        <div><span class="card-avaliacao__nome" data-campo="avaliacao_nome_3">Nome do cliente</span><span class="card-avaliacao__data" data-campo="avaliacao_data_3">há 3 meses</span></div>
+                    </div>
+                    <div class="card-avaliacao__nota"><svg aria-hidden="true"><use href="#icone-google"/></svg><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+                    <p class="card-avaliacao__texto" data-campo="avaliacao_texto_3">Texto de uma avaliação real do Google sobre o que o cliente descobriu durante o processo e como se sente hoje.</p>
+                    <button class="card-avaliacao__mais" type="button" data-leia-mais>Leia mais</button>
+                </article>
+            </li>
+            <li>
+                <article class="card-avaliacao">
+                    <svg class="card-avaliacao__aspas" aria-hidden="true"><use href="#icone-aspas"/></svg>
+                    <div class="card-avaliacao__topo">
+                        <img src="img/avaliacao-avatar-04.webp" width="48" height="48" alt="" loading="lazy" data-campo="avaliacao_foto_4">
+                        <div><span class="card-avaliacao__nome" data-campo="avaliacao_nome_4">Nome do cliente</span><span class="card-avaliacao__data" data-campo="avaliacao_data_4">há 4 meses</span></div>
+                    </div>
+                    <div class="card-avaliacao__nota"><svg aria-hidden="true"><use href="#icone-google"/></svg><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+                    <p class="card-avaliacao__texto" data-campo="avaliacao_texto_4">Texto de uma avaliação real do Google sobre um momento difícil que o cliente atravessou com a sua ajuda.</p>
+                    <button class="card-avaliacao__mais" type="button" data-leia-mais>Leia mais</button>
+                </article>
+            </li>
+            <li>
+                <article class="card-avaliacao">
+                    <svg class="card-avaliacao__aspas" aria-hidden="true"><use href="#icone-aspas"/></svg>
+                    <div class="card-avaliacao__topo">
+                        <img src="img/avaliacao-avatar-05.webp" width="48" height="48" alt="" loading="lazy" data-campo="avaliacao_foto_5">
+                        <div><span class="card-avaliacao__nome" data-campo="avaliacao_nome_5">Nome do cliente</span><span class="card-avaliacao__data" data-campo="avaliacao_data_5">há 5 meses</span></div>
+                    </div>
+                    <div class="card-avaliacao__nota"><svg aria-hidden="true"><use href="#icone-google"/></svg><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+                    <p class="card-avaliacao__texto" data-campo="avaliacao_texto_5">Texto de uma avaliação real do Google sobre a rapidez do resultado.</p>
+                    <button class="card-avaliacao__mais" type="button" data-leia-mais>Leia mais</button>
+                </article>
+            </li>
+            <li>
+                <article class="card-avaliacao">
+                    <svg class="card-avaliacao__aspas" aria-hidden="true"><use href="#icone-aspas"/></svg>
+                    <div class="card-avaliacao__topo">
+                        <img src="img/avaliacao-avatar-06.webp" width="48" height="48" alt="" loading="lazy" data-campo="avaliacao_foto_6">
+                        <div><span class="card-avaliacao__nome" data-campo="avaliacao_nome_6">Nome do cliente</span><span class="card-avaliacao__data" data-campo="avaliacao_data_6">há 6 meses</span></div>
+                    </div>
+                    <div class="card-avaliacao__nota"><svg aria-hidden="true"><use href="#icone-google"/></svg><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+                    <p class="card-avaliacao__texto" data-campo="avaliacao_texto_6">Texto de uma avaliação real do Google sobre a recomendação do seu trabalho para outras pessoas.</p>
+                    <button class="card-avaliacao__mais" type="button" data-leia-mais>Leia mais</button>
+                </article>
+            </li>
+            <li>
+                <article class="card-avaliacao">
+                    <svg class="card-avaliacao__aspas" aria-hidden="true"><use href="#icone-aspas"/></svg>
+                    <div class="card-avaliacao__topo">
+                        <img src="img/avaliacao-avatar-07.webp" width="48" height="48" alt="" loading="lazy" data-campo="avaliacao_foto_7">
+                        <div><span class="card-avaliacao__nome" data-campo="avaliacao_nome_7">Nome do cliente</span><span class="card-avaliacao__data" data-campo="avaliacao_data_7">há 7 meses</span></div>
+                    </div>
+                    <div class="card-avaliacao__nota"><svg aria-hidden="true"><use href="#icone-google"/></svg><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+                    <p class="card-avaliacao__texto" data-campo="avaliacao_texto_7">Texto de uma avaliação real do Google sobre o acolhimento desde o primeiro contato.</p>
+                    <button class="card-avaliacao__mais" type="button" data-leia-mais>Leia mais</button>
+                </article>
+            </li>
+            <li>
+                <article class="card-avaliacao">
+                    <svg class="card-avaliacao__aspas" aria-hidden="true"><use href="#icone-aspas"/></svg>
+                    <div class="card-avaliacao__topo">
+                        <img src="img/avaliacao-avatar-08.webp" width="48" height="48" alt="" loading="lazy" data-campo="avaliacao_foto_8">
+                        <div><span class="card-avaliacao__nome" data-campo="avaliacao_nome_8">Nome do cliente</span><span class="card-avaliacao__data" data-campo="avaliacao_data_8">há 8 meses</span></div>
+                    </div>
+                    <div class="card-avaliacao__nota"><svg aria-hidden="true"><use href="#icone-google"/></svg><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+                    <p class="card-avaliacao__texto" data-campo="avaliacao_texto_8">Texto de uma avaliação real do Google sobre a mudança que o cliente percebeu na rotina.</p>
+                    <button class="card-avaliacao__mais" type="button" data-leia-mais>Leia mais</button>
+                </article>
+            </li>
+            <li>
+                <article class="card-avaliacao">
+                    <svg class="card-avaliacao__aspas" aria-hidden="true"><use href="#icone-aspas"/></svg>
+                    <div class="card-avaliacao__topo">
+                        <img src="img/avaliacao-avatar-09.webp" width="48" height="48" alt="" loading="lazy" data-campo="avaliacao_foto_9">
+                        <div><span class="card-avaliacao__nome" data-campo="avaliacao_nome_9">Nome do cliente</span><span class="card-avaliacao__data" data-campo="avaliacao_data_9">há 9 meses</span></div>
+                    </div>
+                    <div class="card-avaliacao__nota"><svg aria-hidden="true"><use href="#icone-google"/></svg><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+                    <p class="card-avaliacao__texto" data-campo="avaliacao_texto_9">Texto de uma avaliação real do Google de quem chegou desconfiado e se surpreendeu.</p>
+                    <button class="card-avaliacao__mais" type="button" data-leia-mais>Leia mais</button>
+                </article>
+            </li>
+            <li>
+                <article class="card-avaliacao">
+                    <svg class="card-avaliacao__aspas" aria-hidden="true"><use href="#icone-aspas"/></svg>
+                    <div class="card-avaliacao__topo">
+                        <img src="img/avaliacao-avatar-10.webp" width="48" height="48" alt="" loading="lazy" data-campo="avaliacao_foto_10">
+                        <div><span class="card-avaliacao__nome" data-campo="avaliacao_nome_10">Nome do cliente</span><span class="card-avaliacao__data" data-campo="avaliacao_data_10">há 10 meses</span></div>
+                    </div>
+                    <div class="card-avaliacao__nota"><svg aria-hidden="true"><use href="#icone-google"/></svg><span class="estrelas" role="img" aria-label="5 estrelas">★★★★★</span></div>
+                    <p class="card-avaliacao__texto" data-campo="avaliacao_texto_10">Texto de uma avaliação real do Google sobre o que o cliente diria a quem ainda está em dúvida.</p>
+                    <button class="card-avaliacao__mais" type="button" data-leia-mais>Leia mais</button>
+                </article>
+            </li>
+        </ul>
+        <div class="trilho__controles">
+            <button class="trilho__seta" type="button" aria-label="Avaliação anterior" data-trilho-anterior><svg aria-hidden="true"><use href="#icone-anterior"/></svg></button>
+            <ul class="trilho__dots" role="list" data-trilho-dots></ul>
+            <button class="trilho__seta" type="button" aria-label="Próxima avaliação" data-trilho-proxima><svg aria-hidden="true"><use href="#icone-proxima"/></svg></button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="prova" data-entrada>
+            <span class="prova__google"><svg aria-hidden="true"><use href="#icone-google"/></svg><span class="estrelas" aria-hidden="true">★★★★★</span></span>
+            <span><strong data-campo="avaliacoes_nota">5/5</strong> - <span data-campo="avaliacoes_nota_legenda">Frase curta sobre as suas avaliações</span></span>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 6 · O QUE É E O QUE NÃO É ================= -->
+<section class="secao definicao">
+    <div class="container definicao__grade">
+        <div class="definicao__card definicao__card--nao" data-entrada="esquerda">
+            <h2 data-campo="nao_titulo">O que o seu método NÃO é:</h2>
+            <ul class="lista-marcada lista-marcada--x">
+                <li data-campo="nao_item_1">Algo com que o cliente costuma confundir o seu trabalho</li>
+                <li data-campo="nao_item_2">Outra abordagem parecida, mas diferente</li>
+                <li data-campo="nao_item_3">Um tipo de serviço que você não oferece</li>
+                <li data-campo="nao_item_4">Uma prática com que você não quer ser associado</li>
+                <li data-campo="nao_item_5">Uma promessa que você não faz</li>
+                <li data-campo="nao_item_6">Um preconceito comum sobre a sua área</li>
+            </ul>
+        </div>
+        <div class="definicao__card definicao__card--sim" data-entrada="direita">
+            <h2 data-campo="sim_titulo">O que o seu método É:</h2>
+            <ul class="lista-marcada lista-marcada--check">
+                <li data-campo="sim_item_1">O que o seu método é, em poucas palavras</li>
+                <li data-campo="sim_item_2">Em que ele se baseia</li>
+                <li data-campo="sim_item_3">Qual problema ele resolve</li>
+                <li data-campo="sim_item_4">Como ele chega na causa do problema</li>
+                <li data-campo="sim_item_5">Onde <strong>a maioria dos clientes</strong> percebe resultado em pouco tempo</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FAIXA ESCURA · SEÇÕES 7 E 8 ================= -->
+<div class="faixa-escura">
+
+<!-- ================= SEÇÃO 7 · PROCESSO EM 3 PASSOS ================= -->
+<section class="secao processo" id="como-funciona">
+    <div class="container">
+        <h2 class="titulo-secao centro" data-entrada data-campo="processo_titulo">Como será o <strong>processo do cliente:</strong></h2>
+        <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+             Cada passo começa com uma PÍLULA (.passo__pill): o número (campo passo_numero_N) e, ao lado, uma MINI ANIMAÇÃO
+             (.tema, campo passo_cena_N) que conta a etapa: 1 prancheta marcando itens, 2 anel de progresso, 3 calendário
+             com o dia do retorno marcado.
+             Se a pessoa mudar os passos, AVISE e PERGUNTE se quer as cenas refeitas para as novas etapas. Com o sim:
+               · Mesmo tipo de etapa: mantenha a animação e troque só o número.
+               · Etapa diferente: crie uma mini animação nova (objeto simples: lista, gráfico, agenda, mensagem…), sem texto,
+                 do tamanho do .tema. Não volte para imagem. 3 a 5 etapas no data-sequencia="etapa:ms,…", terminando em
+                 "pronto" com o .tema__ok; o HTML nasce em data-etapa="pronto" (estado final, que aparece sem JS e com
+                 movimento reduzido). Visual de cada etapa só no CSS por [data-etapa="…"], no bloco "Pílula do passo";
+                 medidas em em, anime só opacity, translate, scale, rotate e filter. Confira em 360 px e no computador.
+             O condutor das etapas é o script "Cenas dos passos"; não precisa mexer nele.
+             Linha do tempo: a linha se preenche com a rolagem e acende o ponto (.passo__ponto) de cada passo; cada passo novo leva o seu ponto. -->
+        <div class="linha-tempo" data-linha-tempo>
+        <div class="linha-tempo__trilho" aria-hidden="true"><div class="linha-tempo__preenchida"></div></div>
+        <div class="processo__lista" data-entrada-grupo data-passo="150">
+            <article class="passo">
+                <span class="passo__ponto" aria-hidden="true"></span>
+                <div class="passo__pill" aria-hidden="true">
+                    <span class="passo__numero" data-campo="passo_numero_1">1</span>
+                    <div class="tema" data-campo="passo_cena_1">
+                        <div class="anim-av" data-etapa="pronto" data-final="pronto" data-sequencia="inicio:500,item1:600,item2:600,item3:700,pronto:2400">
+                            <span class="tema__cartao"></span><span class="anim-av__prendedor"></span>
+                            <span class="anim-av__lista"><span class="anim-av__item anim-av__item--1"></span><span class="anim-av__item anim-av__item--2"></span><span class="anim-av__item anim-av__item--3"></span></span>
+                            <span class="tema__ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                        </div>
+                    </div>
+                </div>
+                <span class="passo__selo" data-campo="passo_selo_1">Passo 1</span>
+                <h3 data-campo="passo_titulo_1">Nome da primeira etapa</h3>
+                <p data-campo="passo_texto_1">Descreva o primeiro encontro: o que você avalia, o que explica ao cliente e como alinham as expectativas. <strong>Diga por que esse passo é essencial.</strong></p>
+            </article>
+            <article class="passo">
+                <span class="passo__ponto" aria-hidden="true"></span>
+                <div class="passo__pill" aria-hidden="true">
+                    <span class="passo__numero" data-campo="passo_numero_2">2</span>
+                    <div class="tema" data-campo="passo_cena_2">
+                        <div class="anim-se" data-etapa="pronto" data-final="pronto" data-sequencia="inicio:500,entender:900,trabalhar:900,concluir:700,pronto:2400">
+                            <span class="anim-se__disco">
+                                <svg class="anim-se__anel" viewBox="0 0 40 40"><circle class="anim-se__trilho" cx="20" cy="20" r="16"/><circle class="anim-se__progresso" cx="20" cy="20" r="16" pathLength="100"/></svg>
+                                <span class="anim-se__pct"><span class="anim-se__p0">0%</span><span class="anim-se__p33">33%</span><span class="anim-se__p66">66%</span><span class="anim-se__p100">100%</span></span>
+                            </span>
+                            <span class="tema__ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                        </div>
+                    </div>
+                </div>
+                <span class="passo__selo" data-campo="passo_selo_2">Passo 2</span>
+                <h3 data-campo="passo_titulo_2">Nome da etapa principal</h3>
+                <p data-campo="passo_texto_2">Descreva a etapa principal: como ela é feita, <strong>o que o cliente vive nela</strong> e por que é aqui que o resultado acontece.</p>
+            </article>
+            <article class="passo">
+                <span class="passo__ponto" aria-hidden="true"></span>
+                <div class="passo__pill" aria-hidden="true">
+                    <span class="passo__numero" data-campo="passo_numero_3">3</span>
+                    <div class="tema" data-campo="passo_cena_3">
+                        <div class="anim-ac" data-etapa="pronto" data-final="pronto" data-sequencia="inicio:600,mes:700,marca:1000,pronto:2400">
+                            <span class="tema__cartao"></span><span class="anim-ac__topo"></span><span class="anim-ac__argola anim-ac__argola--1"></span><span class="anim-ac__argola anim-ac__argola--2"></span>
+                            <span class="anim-ac__dias"><span class="anim-ac__dia"></span><span class="anim-ac__dia"></span><span class="anim-ac__dia"></span><span class="anim-ac__dia"></span><span class="anim-ac__dia"></span><span class="anim-ac__dia anim-ac__dia--retorno"></span></span>
+                            <span class="tema__ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                        </div>
+                    </div>
+                </div>
+                <span class="passo__selo" data-campo="passo_selo_3">Passo 3</span>
+                <h3 data-campo="passo_titulo_3">Nome da última etapa</h3>
+                <p data-campo="passo_texto_3">Descreva o acompanhamento: depois de quanto tempo acontece, <strong>o que está incluso</strong> e em quantos encontros o processo costuma terminar.</p>
+            </article>
+        </div>
+        </div>
+        <div class="botao-area" data-entrada>
+            <a class="botao botao--claro botao--pulso" href="#" data-whatsapp target="_blank" rel="noopener" data-campo="botao_texto_3">Quero agendar a avaliação</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 8 · PARA QUEM É (CARROSSEL) ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     O carrossel tem 10 cards com imagem PROVISÓRIA (um bloco escrito "Sua imagem aqui") e título em texto.
+     Antes de entregar, AVISE a pessoa e PERGUNTE:
+       1. Quais problemas, situações ou perfis ela atende (e quantos)?
+       2. Vai mandar as próprias imagens ou quer que sejam geradas/adaptadas com IA (veja gerar-imagens.md)?
+     Não invente os temas. Com a resposta: troque cada <div class="carrossel__imagem"> por
+     <img class="carrossel__imagem" src="img/problema-01.webp" width="602" height="1070" alt="..." loading="lazy">
+     (proporção vertical 602 × 1070, com a parte de baixo mais limpa porque o título fica por cima), mantendo o data-campo;
+     troque o texto de cada .carrossel__titulo e apague ou duplique <li> conforme a quantidade. -->
+<section class="secao para-quem">
+    <div class="container centro">
+        <h2 class="titulo-secao" data-entrada data-campo="para_quem_titulo"><strong>Para quem é</strong> o atendimento</h2>
+        <p class="para-quem__subtitulo" data-entrada data-campo="para_quem_subtitulo">O seu método é indicado para quem sente algum destes problemas:</p>
+    </div>
+
+    <div class="carrossel" data-carrossel aria-roledescription="carrossel" aria-label="Problemas atendidos">
+        <button class="carrossel__seta carrossel__seta--anterior" type="button" aria-label="Item anterior" data-carrossel-anterior><svg aria-hidden="true"><use href="#icone-anterior"/></svg></button>
+        <div class="carrossel__janela">
+            <ul class="carrossel__trilho" role="list" data-carrossel-trilho>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_1"></div><p class="carrossel__titulo" data-campo="carrossel_titulo_1">Problema 01</p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_2"></div><p class="carrossel__titulo" data-campo="carrossel_titulo_2">Problema 02</p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_3"></div><p class="carrossel__titulo" data-campo="carrossel_titulo_3">Problema 03</p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_4"></div><p class="carrossel__titulo" data-campo="carrossel_titulo_4">Problema 04</p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_5"></div><p class="carrossel__titulo" data-campo="carrossel_titulo_5">Problema 05</p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_6"></div><p class="carrossel__titulo" data-campo="carrossel_titulo_6">Problema 06</p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_7"></div><p class="carrossel__titulo" data-campo="carrossel_titulo_7">Problema 07</p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_8"></div><p class="carrossel__titulo" data-campo="carrossel_titulo_8">Problema 08</p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_9"></div><p class="carrossel__titulo" data-campo="carrossel_titulo_9">Problema 09</p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_10"></div><p class="carrossel__titulo" data-campo="carrossel_titulo_10">Problema 10</p></li>
+            </ul>
+        </div>
+        <button class="carrossel__seta carrossel__seta--proxima" type="button" aria-label="Próximo item" data-carrossel-proxima><svg aria-hidden="true"><use href="#icone-proxima"/></svg></button>
+    </div>
+</section>
+
+</div>
+
+<!-- ================= SEÇÃO 9 · COMPARATIVO ================= -->
+<!-- Tabela com marcas em vez de texto. Cada linha é um benefício (campos tabela_aspecto_N); nas colunas, troque a marca
+     pela classe + ícone + aria-label: marca-tabela--check / #icone-check / "Sim", marca-tabela--parcial / #icone-traco / "Em parte"
+     ou marca-tabela--x / #icone-xis / "Não". A coluna do seu método fica toda em check. Sobra linha? Apague o <tr>. -->
+<section class="secao comparativo">
+    <div class="container">
+        <div class="centro">
+            <span class="rotulo" data-entrada data-campo="comparativo_rotulo">Jeito comum vs. seu método</span>
+            <h2 class="titulo-secao" data-entrada data-campo="comparativo_titulo">Veja <strong>por que escolher</strong> o <span class="destaque">seu método</span>:</h2>
+        </div>
+        <div class="tabela-rolagem" data-entrada>
+            <table class="tabela-comparativa">
+                <thead>
+                    <tr>
+                        <th scope="col" data-campo="tabela_coluna_1">O que o cliente ganha</th>
+                        <th scope="col" data-campo="tabela_coluna_2">Jeito comum</th>
+                        <th scope="col" data-campo="tabela_coluna_3">Seu método</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-campo="tabela_aspecto_1">Resultado em poucos encontros</td>
+                        <td><span class="marca-tabela marca-tabela--x" role="img" aria-label="Não" data-campo="tabela_tradicional_1"><svg aria-hidden="true"><use href="#icone-xis"/></svg></span></td>
+                        <td><span class="marca-tabela marca-tabela--check" role="img" aria-label="Sim" data-campo="tabela_metodo_1"><svg aria-hidden="true"><use href="#icone-check"/></svg></span></td>
+                    </tr>
+                    <tr>
+                        <td data-campo="tabela_aspecto_2">Vai direto na causa do problema</td>
+                        <td><span class="marca-tabela marca-tabela--parcial" role="img" aria-label="Em parte" data-campo="tabela_tradicional_2"><svg aria-hidden="true"><use href="#icone-traco"/></svg></span></td>
+                        <td><span class="marca-tabela marca-tabela--check" role="img" aria-label="Sim" data-campo="tabela_metodo_2"><svg aria-hidden="true"><use href="#icone-check"/></svg></span></td>
+                    </tr>
+                    <tr>
+                        <td data-campo="tabela_aspecto_3">Atendimento personalizado para a sua história</td>
+                        <td><span class="marca-tabela marca-tabela--parcial" role="img" aria-label="Em parte" data-campo="tabela_tradicional_3"><svg aria-hidden="true"><use href="#icone-traco"/></svg></span></td>
+                        <td><span class="marca-tabela marca-tabela--check" role="img" aria-label="Sim" data-campo="tabela_metodo_3"><svg aria-hidden="true"><use href="#icone-check"/></svg></span></td>
+                    </tr>
+                    <tr>
+                        <td data-campo="tabela_aspecto_4">Encontros focados em mudança, não só em conversa</td>
+                        <td><span class="marca-tabela marca-tabela--x" role="img" aria-label="Não" data-campo="tabela_tradicional_4"><svg aria-hidden="true"><use href="#icone-xis"/></svg></span></td>
+                        <td><span class="marca-tabela marca-tabela--check" role="img" aria-label="Sim" data-campo="tabela_metodo_4"><svg aria-hidden="true"><use href="#icone-check"/></svg></span></td>
+                    </tr>
+                    <tr>
+                        <td data-campo="tabela_aspecto_5">Acompanhamento depois do atendimento</td>
+                        <td><span class="marca-tabela marca-tabela--x" role="img" aria-label="Não" data-campo="tabela_tradicional_5"><svg aria-hidden="true"><use href="#icone-xis"/></svg></span></td>
+                        <td><span class="marca-tabela marca-tabela--check" role="img" aria-label="Sim" data-campo="tabela_metodo_5"><svg aria-hidden="true"><use href="#icone-check"/></svg></span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="tabela-legenda" data-entrada>
+            <span><span class="marca-tabela marca-tabela--check"><svg aria-hidden="true"><use href="#icone-check"/></svg></span> <span data-campo="tabela_legenda_sim">Sim</span></span>
+            <span><span class="marca-tabela marca-tabela--parcial"><svg aria-hidden="true"><use href="#icone-traco"/></svg></span> <span data-campo="tabela_legenda_parcial">Em parte</span></span>
+            <span><span class="marca-tabela marca-tabela--x"><svg aria-hidden="true"><use href="#icone-xis"/></svg></span> <span data-campo="tabela_legenda_nao">Não</span></span>
+        </p>
+        <div class="botao-area" data-entrada>
+            <a class="botao botao--pulso" href="#" data-whatsapp target="_blank" rel="noopener" data-campo="botao_texto_4">Quero agendar a avaliação</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 10 · FOTOS DO CONSULTÓRIO ================= -->
+<!-- ORIENTAÇÃO DE TROCA · img/escritorio-1.webp a escritorio-4.webp (720 × 720): fotos de banco de imagens (Magnific/Freepik)
+     de um escritório genérico (parede verde, poltrona, sala de espera e mesa de trabalho). Troque por fotos do seu espaço, se tiver.
+     A faixa roda sozinha em loop (o JS duplica as fotos): pode pôr quantas fotos quiser dentro de .consultorio__trilho.
+     Atendimento só online: apague a seção ou use fotos do seu ambiente de trabalho. -->
+<section class="consultorio" aria-label="Fotos do consultório">
+    <div class="consultorio__trilho" data-faixa-fotos>
+        <img src="img/escritorio-1.webp" width="720" height="720" alt="Escritório com parede de plantas, piso de madeira e sofá" loading="lazy" data-campo="consultorio_foto_1">
+        <img src="img/escritorio-2.webp" width="720" height="720" alt="Sala com poltrona branca, planta e piso de madeira" loading="lazy" data-campo="consultorio_foto_2">
+        <img src="img/escritorio-3.webp" width="720" height="720" alt="Poltrona de couro claro ao lado de uma mesa de centro de vidro" loading="lazy" data-campo="consultorio_foto_3">
+        <img src="img/escritorio-4.webp" width="720" height="720" alt="Mesa de trabalho com computador cercada de plantas" loading="lazy" data-campo="consultorio_foto_4">
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 11 · SOBRE ================= -->
+<section class="sobre" id="sobre">
+    <div class="container sobre__grade">
+        <div class="sobre__conteudo" data-entrada="esquerda">
+            <span class="rotulo" data-campo="sobre_rotulo">Quem será o seu especialista?</span>
+            <h2 data-campo="sobre_titulo">Seu nome é <strong>uma das maiores referências na sua área.</strong></h2>
+            <div class="sobre__texto">
+                <p data-campo="sobre_texto_1">Quantas horas ou anos de atendimento você tem, <strong>o que diferencia o seu trabalho</strong> e as suas principais especializações.</p>
+                <p data-campo="sobre_texto_2">Outras formações e certificações, onde estudou e há quanto tempo se dedica à área.</p>
+            </div>
+            <p class="sobre__citacao" data-campo="sobre_citacao">“Uma frase sua sobre o que você acredita e por que faz esse trabalho.<br><br>Feche com um convite para fazer parte da jornada do cliente.”</p>
+        </div>
+        <!-- ORIENTAÇÃO DE TROCA · img/especialista.webp: retrato da personagem da hero,
+             gerado com Google Nano Banana 2.1 e fundo removido no Magnific.
+             Siga gerar-imagens.md; preserve identidade, transparência real, proporção e data-campo.
+             O mesmo enquadramento é exibido inteiro em desktop e mobile. -->
+        <picture class="sobre__imagem">
+            <source media="(min-width: 1024px)" srcset="img/especialista.webp" width="1856" height="2304" data-campo="sobre_imagem">
+            <img src="img/especialista.webp" width="1856" height="2304" alt="Especialista de blazer verde-sálvia, sorrindo com as mãos unidas" loading="lazy" data-campo="sobre_imagem_celular">
+        </picture>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 12 · PERGUNTAS FREQUENTES ================= -->
+<section class="secao faq-secao">
+    <div class="container centro">
+        <span class="rotulo" data-entrada data-campo="faq_rotulo">FAQ</span>
+        <h2 class="titulo-secao" data-entrada data-campo="faq_titulo">Veja algumas <strong>Perguntas Frequentes</strong></h2>
+    </div>
+    <div class="container">
+        <div class="faq" data-entrada-grupo data-passo="60">
+            <details class="faq__item">
+                <summary class="faq__pergunta" data-campo="faq_pergunta_1">Uma dúvida comum sobre como o método funciona?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_1">Explique de forma simples o que acontece durante o atendimento e o que o cliente sente.</p>
+            </details>
+            <details class="faq__item">
+                <summary class="faq__pergunta" data-campo="faq_pergunta_2">Quanto custa o atendimento?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_2">Diga como você cobra (por encontro ou pelo processo completo) e onde o cliente fica sabendo o valor.</p>
+            </details>
+            <details class="faq__item">
+                <summary class="faq__pergunta" data-campo="faq_pergunta_3">Existe garantia de resultado?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_3">Diga o que depende de você e o que depende do cliente, sem prometer o que não pode cumprir.</p>
+            </details>
+            <details class="faq__item">
+                <summary class="faq__pergunta" data-campo="faq_pergunta_4">O atendimento pode ser online?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_4">Diga se você atende online, presencialmente ou dos dois jeitos, e onde fica o seu espaço.</p>
+            </details>
+            <details class="faq__item">
+                <summary class="faq__pergunta" data-campo="faq_pergunta_5">Quais são as formas de pagamento?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_5">Liste as formas de pagamento aceitas e se é possível parcelar.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 13 · ENDEREÇO COM MAPA ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     O mapa aponta para um endereço de EXEMPLO. Antes de entregar, AVISE a pessoa e PERGUNTE o endereço completo do
+     atendimento (ou se o atendimento é só online). Não invente endereço. Com a resposta: troque o texto da seção e,
+     no src do <iframe> (campo mapa_link), troque o que vem depois de "q=" pelo endereço com espaços trocados por "+"
+     (mantenha "&output=embed"). Atendimento só online: apague a <section class="endereco"> inteira.
+     Fundo do texto: img/endereco-fachada.webp (800 × 1200, foto de banco de um prédio comercial genérico, coberta pela cor escura):
+     troque pela fachada do seu espaço, se tiver. -->
+<section class="endereco" aria-label="Endereço de atendimento">
+    <div class="endereco__mapa">
+        <iframe src="https://maps.google.com/maps?q=Avenida+Paulista,+1000,+S%C3%A3o+Paulo&amp;output=embed" title="Mapa do local de atendimento" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-campo="mapa_link"></iframe>
+    </div>
+    <div class="endereco__conteudo" data-entrada="direita">
+        <img class="endereco__fundo" src="img/endereco-fachada.webp" width="800" height="1200" alt="" loading="lazy" data-campo="endereco_fundo">
+        <h2 data-campo="endereco_titulo">Atendimento em Sua cidade/UF</h2>
+        <h3 data-campo="endereco_local">Nome do prédio ou do local</h3>
+        <p class="endereco__rua" data-campo="endereco_rua">Endereço completo com número, sala, bairro, cidade e CEP</p>
+        <a class="botao botao--claro botao--pulso" href="#" data-whatsapp target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+            <span data-campo="botao_texto_5">Fale comigo</span>
+        </a>
+    </div>
+</section>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape">
+    <div class="container">
+        <div class="rodape__marca">
+            <span class="marca">
+                <span class="marca__nome" data-campo="logo_rodape">Sua Marca</span>
+                <span class="marca__sub" data-campo="logo_rodape_subtitulo">Sua especialidade</span>
+            </span>
+            <a class="rodape__rede" href="#" target="_blank" rel="noopener" data-campo="rodape_instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg>
+                Instagram
+            </a>
+        </div>
+        <p data-campo="rodape_copyright">Copyright © 2027 Sua Marca ✦ TODOS OS DIREITOS RESERVADOS.</p>
+        <ul class="rodape__links">
+            <li><a href="#" data-campo="rodape_politica">Política de Privacidade</a></li>
+            <li><a href="#" data-campo="rodape_termos">Termos de uso</a></li>
+        </ul>
+    </div>
+</footer>
+
+<!-- Botão flutuante do WhatsApp (usa o número do CONFIG_PAGINA) -->
+<a class="whatsapp-flutuante" href="#" data-whatsapp target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg aria-hidden="true"><use href="#icone-whatsapp"/></svg></a>
+
+<script>
+/* ==================== WhatsApp (todos os botões [data-whatsapp]) ==================== */
+/* Monta o link com o número e a mensagem do CONFIG_PAGINA (no <head>). */
+(() => {
+    const { whatsapp, mensagem } = window.CONFIG_PAGINA || {};
+    if (!whatsapp) return;
+    const link = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem || '')}`;
+    document.querySelectorAll('[data-whatsapp]').forEach((a) => { a.href = link; });
+})();
+
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada="lado"] entra uma vez ao chegar na tela. [data-entrada-grupo="lado"]: os filhos entram em escada.
+   Atraso manual: style="--atraso: 150ms". Passo da escada no grupo: data-passo="100" (ms). */
+(() => {
+    document.querySelectorAll('[data-entrada-grupo]').forEach((g) => {
+        const passo = +(g.dataset.passo || 100);
+        [...g.children].forEach((f, i) => f.style.setProperty('--atraso', `${i * passo}ms`));
+    });
+    const alvos = document.querySelectorAll('[data-entrada], [data-entrada-grupo] > *');
+    if (!('IntersectionObserver' in window)) { alvos.forEach((el) => el.classList.add('entrou')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+/* ==================== Carrossel de avaliações (trilho) ==================== */
+/* [data-trilho]: a lista rola para os lados (arrastar no celular, setas e pontos embaixo). Cada clique numa seta
+   anda um card; os pontos são gerados pelo JS (um por card) e mostram onde a lista está. As setas apagam no começo e no fim. */
+(() => {
+    document.querySelectorAll('[data-trilho]').forEach((t) => {
+        const lista = t.querySelector('[data-trilho-lista]');
+        const ant = t.querySelector('[data-trilho-anterior]');
+        const prox = t.querySelector('[data-trilho-proxima]');
+        const dotsBox = t.querySelector('[data-trilho-dots]');
+        const itens = [...lista.children];
+        const inicio = () => parseFloat(getComputedStyle(lista).paddingLeft) || 0;
+        const ir = (i) => lista.scrollTo({ left: itens[Math.max(0, Math.min(itens.length - 1, i))].offsetLeft - inicio(), behavior: 'smooth' });
+        const atual = () => {
+            const x = lista.scrollLeft + inicio();
+            let melhor = 0;
+            itens.forEach((it, i) => { if (Math.abs(it.offsetLeft - x) < Math.abs(itens[melhor].offsetLeft - x)) melhor = i; });
+            return melhor;
+        };
+        const dots = itens.map((_, i) => {
+            const li = document.createElement('li');
+            const d = document.createElement('button');
+            d.type = 'button'; d.className = 'trilho__dot';
+            d.setAttribute('aria-label', `Ir para a avaliação ${i + 1}`);
+            d.addEventListener('click', () => ir(i));
+            li.append(d); dotsBox.append(li);
+            return d;
+        });
+        const atualizar = () => {
+            const fim = lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 4;
+            const i = fim ? itens.length - 1 : atual();
+            dots.forEach((d, n) => d.setAttribute('aria-current', n === i ? 'true' : 'false'));
+            ant.disabled = lista.scrollLeft <= 4;
+            prox.disabled = fim;
+        };
+        ant.addEventListener('click', () => ir(atual() - 1));
+        prox.addEventListener('click', () => ir(atual() + 1));
+        lista.addEventListener('scroll', atualizar, { passive: true });
+        addEventListener('resize', atualizar);
+        atualizar();
+    });
+})();
+
+/* ==================== Leia mais (avaliações) ==================== */
+/* [data-leia-mais] abre e fecha o texto do card. Some quando o texto cabe nas 5 linhas. */
+(() => {
+    document.querySelectorAll('[data-leia-mais]').forEach((bt) => {
+        const card = bt.closest('.card-avaliacao');
+        const texto = card.querySelector('.card-avaliacao__texto');
+        const conferir = () => { if (!card.classList.contains('card-avaliacao--aberto')) bt.hidden = texto.scrollHeight <= texto.clientHeight + 1; };
+        bt.addEventListener('click', () => {
+            const aberto = card.classList.toggle('card-avaliacao--aberto');
+            bt.textContent = aberto ? 'Mostrar menos' : 'Leia mais';
+        });
+        addEventListener('load', conferir);
+        addEventListener('resize', conferir);
+        conferir();
+    });
+})();
+
+/* ==================== Carrossel "para quem é" (loop infinito) ==================== */
+/* [data-carrossel]: o card do meio fica centralizado; os 3 centrais (1 no celular) ganham .central e os outros
+   ficam apagados (--carrossel-apagado). Passa sozinho a cada --carrossel-intervalo ms enquanto está na tela,
+   pausa com o mouse em cima ou com foco dentro, e não passa sozinho com movimento reduzido.
+   Loop: depois de cada passagem, os cards que saíram de um lado vão para o outro. */
+(() => {
+    document.querySelectorAll('[data-carrossel]').forEach((car) => {
+        const janela = car.querySelector('.carrossel__janela');
+        const trilho = car.querySelector('[data-carrossel-trilho]');
+        const itens = [...trilho.children];
+        const total = itens.length;
+        if (!total) return;
+        const meio = Math.floor(total / 2);
+        const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let ocupado = false;
+
+        // começa com o item 1 no centro: gira o DOM para o item 0 cair na posição do meio
+        for (let i = 0; i < meio; i++) trilho.prepend(trilho.lastElementChild);
+
+        const passo = () => itens[0].getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 0);
+        const centrar = () => {
+            const w = itens[0].getBoundingClientRect().width;
+            trilho.style.setProperty('--base', `${janela.clientWidth / 2 - (meio * passo() + w / 2)}px`);
+        };
+        const marcar = (centro) => {
+            const raio = janela.clientWidth >= passo() * 3 + 80 ? 1 : 0;   // 3 centrais; 1 se a tela não comporta 3
+            car.style.setProperty('--carrossel-centrais', raio * 2 + 1);    // usado pelo CSS para posicionar as setas
+            [...trilho.children].forEach((it, pos) => it.classList.toggle('central', Math.abs(pos - centro) <= raio));
+        };
+
+        const ir = (n) => {   // n > 0: anda n cards para a direita (o próximo vem para o centro)
+            if (!n || ocupado) return;
+            ocupado = true;
+            marcar(meio + n);
+            trilho.classList.toggle('anda', !reduzido);
+            trilho.style.setProperty('--desloc', `${-n * passo()}px`);
+            const fim = () => {
+                trilho.classList.remove('anda');
+                for (let i = 0; i < Math.abs(n); i++) {
+                    if (n > 0) trilho.append(trilho.firstElementChild); else trilho.prepend(trilho.lastElementChild);
+                }
+                trilho.style.setProperty('--desloc', '0px');
+                marcar(meio);
+                ocupado = false;
+            };
+            if (reduzido) return fim();
+            const aoTerminar = (e) => {   // só a transição do próprio trilho (a opacidade dos cards também dispara transitionend)
+                if (e.target !== trilho || e.propertyName !== 'transform') return;
+                trilho.removeEventListener('transitionend', aoTerminar);
+                fim();
+            };
+            trilho.addEventListener('transitionend', aoTerminar);
+        };
+
+        car.querySelector('[data-carrossel-anterior]').addEventListener('click', () => { ir(-1); reiniciar(); });
+        car.querySelector('[data-carrossel-proxima]').addEventListener('click', () => { ir(1); reiniciar(); });
+
+        // passagem automática
+        const intervalo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--carrossel-intervalo')) || 3500;
+        let timer = null, visivel = false, pausado = false;
+        const reiniciar = () => {
+            clearInterval(timer); timer = null;
+            if (!reduzido && visivel && !pausado) timer = setInterval(() => ir(1), intervalo);
+        };
+        car.addEventListener('mouseenter', () => { pausado = true; reiniciar(); });
+        car.addEventListener('mouseleave', () => { pausado = false; reiniciar(); });
+        car.addEventListener('focusin', () => { pausado = true; reiniciar(); });
+        car.addEventListener('focusout', () => { pausado = false; reiniciar(); });
+        new IntersectionObserver(([e]) => { visivel = e.isIntersecting; reiniciar(); }, { threshold: 0.3 }).observe(car);
+
+        // arrastar no celular
+        let x0 = null;
+        janela.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+        janela.addEventListener('touchend', (e) => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0; x0 = null;
+            if (Math.abs(dx) > 40) { ir(dx < 0 ? 1 : -1); reiniciar(); }
+        });
+
+        centrar(); marcar(meio);
+        addEventListener('resize', () => { centrar(); marcar(meio); });
+        addEventListener('load', () => { centrar(); marcar(meio); });
+    });
+})();
+
+/* ==================== Parallax da foto do hero (computador) ==================== */
+/* A partir de 1280 px, a foto do hero desce um pouco e some aos poucos enquanto a pessoa rola para fora do hero.
+   Só a posição da rolagem define o progresso. Parado com movimento reduzido. */
+(() => {
+    const hero = document.querySelector('.hero');
+    const foto = hero && hero.querySelector('.hero__imagem');
+    if (!foto) return;
+    const mq = matchMedia('(min-width: 1280px) and (prefers-reduced-motion: no-preference)');
+    let frame = 0;
+    const atualizar = () => {
+        frame = 0;
+        if (!mq.matches) { foto.style.transform = ''; foto.style.opacity = ''; return; }
+        const caixa = hero.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, -caixa.top / caixa.height));
+        foto.style.transform = `translateY(${(caixa.height * 0.1 * p).toFixed(1)}px)`;
+        foto.style.opacity = (1 - p).toFixed(3);
+    };
+    const pedir = () => { if (!frame) frame = requestAnimationFrame(atualizar); };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    mq.addEventListener('change', pedir);
+    atualizar();
+})();
+
+/* ==================== Linha do tempo do processo ==================== */
+/* [data-linha-tempo]: a linha se preenche conforme a rolagem (--linha de 0 a 1) e acende o ponto de cada passo que ela
+   alcança. Com movimento reduzido, a linha fica cheia e os pontos acesos. */
+(() => {
+    document.querySelectorAll('[data-linha-tempo]').forEach((linha) => {
+        const trilho = linha.querySelector('.linha-tempo__trilho');
+        const preenchida = linha.querySelector('.linha-tempo__preenchida');
+        const pontos = [...linha.querySelectorAll('.passo__ponto')];
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pontos.forEach((p) => p.classList.add('aceso')); return; }
+        let pendente = false;
+        const atualizar = () => {
+            pendente = false;
+            const caixa = linha.getBoundingClientRect();
+            const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - caixa.top) / (caixa.height * 0.9)));
+            preenchida.style.setProperty('--linha', p.toFixed(4));
+            const t = trilho.getBoundingClientRect();
+            const horizontal = t.width > t.height;
+            pontos.forEach((ponto) => {
+                const r = ponto.getBoundingClientRect();
+                const pos = horizontal ? (r.left + r.width / 2 - t.left) / t.width : (r.top + r.height / 2 - t.top) / t.height;
+                ponto.classList.toggle('aceso', pos <= p + 0.001);
+            });
+        };
+        const pedir = () => { if (!pendente) { pendente = true; requestAnimationFrame(atualizar); } };
+        addEventListener('scroll', pedir, { passive: true });
+        addEventListener('resize', pedir);
+        atualizar();
+    });
+})();
+
+/* ==================== Cenas dos passos ==================== */
+/* Em toda cena com data-sequencia="etapa:ms,…": roda as etapas em loop (troca o data-etapa; o CSS anima) a partir da 1ª
+   quando a cena entra na tela e, ao sair, para e volta à 1ª etapa. Sem JS ou com movimento reduzido, a cena fica na etapa
+   escrita no HTML (a final). Mesmo condutor das cenas da página de vendas 02. */
+(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    document.querySelectorAll('.tema [data-sequencia]').forEach((cena) => {
+        const etapas = cena.dataset.sequencia.split(',').map((par) => {
+            const [nome, ms] = par.split(':');
+            return { nome: nome.trim(), ms: Number(ms) };
+        });
+        const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+        const ir = (i) => { cena.dataset.etapa = etapas[i].nome; };
+        let rodada = 0;
+        ir(0);
+        async function loop() {
+            const minha = ++rodada;
+            for (;;) {
+                for (let i = 0; i < etapas.length; i++) {
+                    if (minha !== rodada) return;
+                    ir(i);
+                    await espera(etapas[i].ms);
+                }
+            }
+        }
+        new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) loop();
+            else { rodada++; ir(0); }
+        }, { threshold: 0.35 }).observe(cena);
+    });
+})();
+
+/* ==================== Faixa de fotos rotativa (consultório) ==================== */
+/* [data-faixa-fotos]: duplica as fotos (cópias escondidas de leitores de tela) para o loop não ter emenda e liga a
+   animação (.rodando). Fica parada fora da tela (.pausada) e não roda com movimento reduzido (CSS). */
+(() => {
+    document.querySelectorAll('[data-faixa-fotos]').forEach((trilho) => {
+        [...trilho.children].forEach((foto) => {
+            const copia = foto.cloneNode(true);
+            copia.alt = ''; copia.setAttribute('aria-hidden', 'true'); copia.removeAttribute('data-campo');
+            trilho.append(copia);
+        });
+        trilho.classList.add('rodando');
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([e]) => trilho.classList.toggle('pausada', !e.isIntersecting)).observe(trilho);
+        }
+    });
+})();
+
+</script>
+</body>
+</html>

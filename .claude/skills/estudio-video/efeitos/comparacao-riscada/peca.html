@@ -1,0 +1,88 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- comparacao-riscada (Custos riscados + carimbo). Sobreposição 1080 x 1920 com alfa. Cada linha (o que a pessoa
+     pagaria) é revelada por uma máscara que corre da esquerda na sua palavra; na palavra do risco, um traço cresce
+     sobre cada valor (só sobre o valor, nunca sobre o rótulo). O carimbo bate na sua palavra numa faixa reservada
+     abaixo das linhas, que fica vazia até ele chegar: o carimbo nunca cobre valor nem rótulo.
+     Na saída, a máscara corre de novo e leva tudo junto (caixa, linhas e carimbo). -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .cr { position: absolute; opacity: 0; }
+    .cr-tit { font: var(--w-rotulo) 26px/1 var(--f-rotulo), monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--numero);
+      display: inline-block; margin-bottom: 14px; padding: 12px 18px; border-radius: var(--raio);
+      background: rgba(var(--bg-rgb), .88); border: var(--fio) solid var(--line); }
+    .cr-ln { position: relative; display: flex; align-items: center; gap: 24px; margin-bottom: 16px; padding: 20px 28px; border-radius: var(--raio);
+      background: rgba(var(--panel-rgb), .96); border: var(--fio) solid var(--line); box-shadow: 0 14px 34px rgba(var(--bg-rgb), .5);
+      clip-path: inset(0% 100% 0% 0%); }
+    .cr-txt { flex: 1; min-width: 0; }
+    .cr-ln b { display: block; font: var(--w-apoio) 30px/1.15 var(--f-apoio), sans-serif; color: var(--ink2); }
+    .cr-v { position: relative; display: inline-block; flex: none; font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo);
+      letter-spacing: var(--ls-titulo); font-size: 58px; line-height: 1; color: var(--ink); white-space: nowrap; text-align: right; }
+    .cr-v small { font-size: .5em; letter-spacing: 0; color: var(--dim); }
+    .cr-risco { position: absolute; left: -3%; right: -3%; top: 50%; height: 8px; margin-top: -4px; border-radius: 4px; background: var(--numero);
+      box-shadow: 0 0 14px rgba(var(--numero-rgb), .55); transform-origin: 0 50%; transform: scaleX(0); }
+    .cr-det { display: block; margin-top: 8px; font: var(--w-rotulo) 24px/1.15 var(--f-rotulo), monospace; color: var(--destaque); opacity: 0; }
+    /* Faixa reservada do carimbo: nada mais mora aqui. */
+    .cr-faixa { position: relative; height: var(--faixa); display: flex; align-items: center; justify-content: center; }
+    .cr-car { padding: 14px 26px; border: 7px solid var(--destaque); border-radius: calc(var(--raio) + 8px); background: rgba(var(--bg-rgb), .88);
+      font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); font-size: 50px; line-height: 1; color: var(--destaque);
+      text-transform: uppercase; white-space: nowrap; text-align: center; transform: rotate(-7deg); opacity: 0;
+      box-shadow: 0 0 40px rgba(var(--destaque-rgb), .35); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-cr" class="cr"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ revela: 0.32, risco: 0.28, entre_riscos: 0.12, carimbo: 0.2, sai: 0.35 }, P.ritmo);
+    const LARG = 800, FAIXA = P.carimbo ? 150 : 0;
+    const box = FX.$("#" + ID + "-cr");
+    box.style.setProperty("--faixa", FAIXA + "px");
+    const linhas = P.linhas || [];
+    const valor = (l) => `${FX.esc(l.valor)}${l.sufixo ? `<small> ${FX.esc(l.sufixo)}</small>` : ""}`;
+    box.innerHTML = (P.titulo ? `<div class="cr-tit">${FX.esc(P.titulo)}</div>` : "") +
+      linhas.map((l) => `<div class="cr-ln"><div class="cr-txt"><b>${FX.esc(l.rotulo)}</b>${l.detalhe ? `<span class="cr-det">${FX.esc(l.detalhe)}</span>` : ""}</div>` +
+        `<span class="cr-v">${valor(l)}<i class="cr-risco"></i></span></div>`).join("") +
+      (P.carimbo ? `<div class="cr-faixa"><div class="cr-car">${FX.esc(P.carimbo.texto).replace(/\n/g, "<br>")}</div></div>` : "");
+    // Altura medida no próprio quadro (largura de referência), com folga para a fonte que ainda carrega.
+    box.style.width = LARG + "px";
+    const alt = Math.ceil(box.offsetHeight * 1.04);
+    FX.poe(box, LARG, alt, P.lugar);
+    // O carimbo cabe na faixa: encolhe até caber na largura (medido de novo quando a fonte carrega).
+    const car = box.querySelector(".cr-car");
+    const cabe = () => { if (!car) return; car.style.fontSize = "50px"; if (car.scrollWidth > LARG - 60) car.style.fontSize = Math.floor((50 * (LARG - 60)) / car.scrollWidth) + "px"; };
+    cabe();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe);
+
+    const lns = [...box.querySelectorAll(".cr-ln")];
+    const t0 = FX.nP(P.titulo && "titulo" in T ? "titulo" : linhas[0].palavra);
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    tl.set(box, { opacity: 1, clipPath: "inset(-6% -6% -6% -6%)" }, t0);
+    const tit = box.querySelector(".cr-tit");
+    if (tit) FX.ft(tl, tit, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25 }, t0);
+    // Cada linha: a máscara corre da esquerda para a direita.
+    lns.forEach((el, i) => {
+      FX.ft(tl, el, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: RITMO.revela, ease: "power3.inOut" }, FX.nP(linhas[i].palavra));
+      const det = el.querySelector(".cr-det");
+      if (det) FX.ft(tl, det, { opacity: 0 }, { opacity: 1, duration: 0.25 }, FX.nP(linhas[i].palavra_detalhe || linhas[i].palavra) + (linhas[i].palavra_detalhe ? 0 : RITMO.revela));
+    });
+    // Riscos: cada linha na sua palavra (risca), ou todas juntas em escada na palavra do risco (T.risca).
+    const tRisca = FX.nP("risca" in T ? "risca" : P.carimbo ? P.carimbo.palavra : linhas[linhas.length - 1].palavra) - ("risca" in T ? 0 : 0.5);
+    lns.forEach((el, i) => {
+      if (linhas[i].riscar === false) return;
+      const t = linhas[i].risca ? FX.nP(linhas[i].risca) : tRisca + i * RITMO.entre_riscos;
+      FX.ft(tl, el.querySelector(".cr-risco"), { scaleX: 0 }, { scaleX: 1, duration: RITMO.risco, ease: "power2.out" }, t);
+      FX.ft(tl, el.querySelector(".cr-v"), { opacity: 1 }, { opacity: 0.6, duration: RITMO.risco }, t);
+    });
+    if (car) FX.ft(tl, car, { opacity: 0, scale: 2.2, rotation: -2 }, { opacity: 1, scale: 1, rotation: -7, duration: RITMO.carimbo, ease: "power4.in" }, FX.nP(P.carimbo.palavra));
+    // Saída: a máscara corre de novo (da esquerda para a direita) e leva a caixa inteira.
+    tl.to(box, { clipPath: "inset(-6% -6% -6% 106%)", duration: RITMO.sai, ease: "power3.in" }, tS);
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai + 0.02);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

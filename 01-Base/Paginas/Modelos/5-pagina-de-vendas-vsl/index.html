@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-campo="titulo_pagina">Curso Gestação Saudável · Sua Marca</title>
+<meta name="description" content="Curso online com orientações de nutrição, suplementação, exercícios e rotina para tentantes, gestantes e lactantes." data-campo="descricao_pagina">
+<meta name="theme-color" content="#f6f0ea">
+
+<!-- ================= CONFIGURAÇÃO DA PÁGINA =================
+     Troque aqui o link do checkout: todos os botões de compra ([data-checkout]) usam este endereço.
+     ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     Antes de entregar, AVISE a pessoa e PERGUNTE qual é o link do checkout (Hotmart, Kiwify, Eduzz, Stripe…).
+     Não invente link. Com a resposta, troque o valor de `checkout` abaixo. -->
+<script data-campo="checkout_link">
+  document.documentElement.classList.add('js');
+  window.CONFIG_PAGINA = {
+    checkout: '#oferta' // campo checkout_link: link do checkout (todos os botões de compra)
+  };
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Página de vendas com VSL 05 (creme, verde-musgo e rosa, curso para gestantes)
+   Página de vendas de curso online com VSL horizontal logo depois do hero. Fundo creme nas seções claras;
+   vídeo, oferta e rodapé em verde-musgo escuro com cantos superiores arredondados e um padrão
+   de flores e folhas bem sutil.
+
+   Tokens:      cores que o aluno troca (--cor-fundo, --cor-fundo-2, --cor-principal, --cor-escura, --cor-destaque,
+                --cor-destaque-clara), tons derivados (--cor-texto, --cor-mudo, --cor-linha, --cor-icone-fundo,
+                --cor-principal-media, --cor-sage, --cor-card-escuro),
+                fontes (--fonte-titulo, --fonte-texto), tamanhos (--fs-*), espaçamento (--secao-y, --container),
+                raios (--raio-*), sombras (--sombra-*), movimento (--ease, --dur*), padrões de fundo (--padrao nas seções escuras, --padrao-claro no hero)
+   Fontes:      Instrument Serif (títulos, preço, números; normal e itálico) e Figtree (texto e botões: 400 e 600), do Google Fonts
+   Componentes: .pilula (etiqueta com ponto), .botao (+ --escuro, --rosa, --largo), .moldura-arco (foto em arco
+                com borda branca), .credencial (selo flutuante sobre a foto), .icone-circulo, .video + .play (capa que
+                vira player no clique), .cabecalho (etiqueta + título + texto de seção), .rv (entrada ao rolar)
+   Seções:      .hero, .secao-video, .pilares, .jornada (fases ligadas por um fio que se desenha com a rolagem),
+                .especialista, .oferta (+ .card-preco e .garantia), .faq, .rodape
+   Animações:   CSS e JS puro, sem bibliotecas. Entrada ao rolar, play com texto girando, fio da jornada que se
+                desenha com a rolagem e acende os pontos, coração que pulsa no fim do fio, selo da especialista
+                girando. Com movimento reduzido tudo fica parado no estado
+                final. Sem JavaScript a página aparece inteira.
+   Pontos de quebra: 760 px (três colunas dos pilares) e 1000 px (layout de computador); 1280 px só afasta a credencial da direita do hero.
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root{
+  /* Cores que o aluno troca (as outras cores da página saem destas) */
+  --cor-fundo:#f6f0ea;            /* data-campo="cor_fundo": creme das seções claras */
+  --cor-fundo-2:#efe5db;          /* data-campo="cor_fundo_2": creme mais escuro das etiquetas das fases */
+  --cor-principal:#1f2c25;        /* data-campo="cor_principal": verde-musgo dos botões escuros e do FAQ aberto */
+  --cor-escura:#131c17;           /* data-campo="cor_escura": fundo das seções escuras (vídeo, oferta, rodapé) */
+  --cor-destaque:#a85a50;         /* data-campo="cor_destaque": rosa queimado das palavras em itálico, etiquetas e fio da jornada */
+  --cor-destaque-clara:#efc7bf;   /* data-campo="cor_destaque_clara": rosa claro dos destaques sobre o fundo escuro e do preço */
+
+  /* Tons derivados */
+  --cor-texto:#2b2a27;
+  --cor-texto-bio:#3d3a35;
+  --cor-mudo:#6b665f;
+  --cor-linha:#e4d8cc;
+  --cor-branco:#fff;
+  --cor-icone-fundo:#f3d6d0;      /* círculo rosado atrás dos ícones e das credenciais */
+  --cor-selo-fundo:#f7e6e1;
+  --cor-principal-media:#34493d;  /* topo do degradê dos botões escuros */
+  --cor-sage:#6f8a78;             /* traço embaixo dos cards dos pilares */
+  --cor-card-escuro:#1a2420;      /* card de preço */
+  --cor-sobre-rosa:#3a211d;       /* texto em cima do botão rosa */
+  --cor-rosa-botao-1:#f6d9d3;     /* degradê do botão rosa da oferta */
+  --cor-rosa-botao-2:#e8b3a8;
+  --cor-selo-texto:#8a463e;       /* texto dentro do selo de garantia */
+  --cor-whats:#2f7d4f;
+  --branco-78:rgba(255,255,255,.78);
+  --branco-72:rgba(255,255,255,.72);
+  --branco-14:rgba(255,255,255,.14);
+
+  /* Fontes */
+  --fonte-titulo:'Instrument Serif',Georgia,serif;
+  --fonte-texto:'Figtree',system-ui,sans-serif;
+
+  /* Tamanhos de texto (celular → computador) */
+  --fs-h1:clamp(40px,11.2vw,80px);      /* 40 → 80  headline */
+  --fs-h2:clamp(40px,5.8vw,70px);       /* 40 → 70  título de seção */
+  --fs-h2-menor:clamp(36px,3.6vw,46px); /* 36 → 46  título da oferta */
+  --fs-h3:32px;                         /* títulos dos pilares */
+  --fs-fase:clamp(38px,4.6vw,56px);     /* nome de cada fase */
+  --fs-lead:clamp(17px,2vw,19px);       /* subtítulo do hero */
+  --fs-corpo:17px;                      /* texto corrido */
+  --fs-card:15.5px;                     /* texto dos cards, listas e preços */
+  --fs-pequeno:13.5px;                  /* legendas */
+  --fs-etiqueta:12px;                   /* pílulas e etiquetas em caixa alta */
+  --fs-botao:16px;
+
+  /* Espaçamento */
+  --secao-y:64px;                       /* em cima e embaixo de cada seção (120 no computador) */
+  --container:1180px;
+  --container-estreito:960px;
+  --gutter:24px;
+
+  /* Raios */
+  --raio-pilula:99px;
+  --raio-arco:999px 999px 34px 34px;    /* foto em arco do hero e da especialista */
+  --raio-secao:36px;                    /* canto superior das seções escuras (56 no computador) */
+  --raio-card:24px;
+  --raio-grande:30px;
+
+  /* Sombras */
+  --sombra-foto:0 0 0 1px var(--cor-linha),0 40px 70px -40px rgba(80,50,40,.4);
+  --sombra-card:0 22px 40px -22px rgba(60,45,35,.35),inset 0 1px 0 #fff;
+  --sombra-escura:0 50px 90px -40px rgba(0,0,0,.8);
+  --sombra-botao:0 18px 30px -14px rgba(19,28,23,.7);
+  --sombra-flutuante:0 20px 40px -22px rgba(60,40,30,.45);
+
+  /* Movimento */
+  --ease:cubic-bezier(.2,.75,.2,1);
+  --dur-rapida:.3s;
+  --dur:.35s;
+  --dur-lenta:.9s;
+
+  /* Padrão de flores e folhas ao fundo das seções escuras (rosa claro a 5%) */
+  --padrao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23efc7bf' stroke-opacity='.05' stroke-width='1' stroke-linecap='round'%3E%3Ccircle cx='36.0' cy='32.0' r='3.7'/%3E%3Ccircle cx='41.7' cy='36.1' r='3.7'/%3E%3Ccircle cx='39.5' cy='42.9' r='3.7'/%3E%3Ccircle cx='32.5' cy='42.9' r='3.7'/%3E%3Ccircle cx='30.3' cy='36.1' r='3.7'/%3E%3Ccircle cx='36' cy='38' r='1.7'/%3E%3Cpath d='M96 112c10-14 22-24 40-30'/%3E%3Cpath d='M108 100c-8-2-12-8-12-14 8 0 12 6 12 14z'/%3E%3Cpath d='M122 90c-5-6-4-13 1-18 5 6 4 13-1 18z'/%3E%3Cpath d='M132 84c7 0 12-4 14-10-7-1-13 3-14 10z'/%3E%3Ccircle cx='112.0' cy='22.5' r='2.2'/%3E%3Ccircle cx='115.3' cy='24.9' r='2.2'/%3E%3Ccircle cx='114.1' cy='28.8' r='2.2'/%3E%3Ccircle cx='109.9' cy='28.8' r='2.2'/%3E%3Ccircle cx='108.7' cy='24.9' r='2.2'/%3E%3Ccircle cx='112' cy='26' r='1.0'/%3E%3C/g%3E%3Cg fill='%23efc7bf' fill-opacity='.05'%3E%3Ccircle cx='70' cy='78' r='1.3'/%3E%3Ccircle cx='20' cy='110' r='1.3'/%3E%3Ccircle cx='140' cy='132' r='1.3'/%3E%3Ccircle cx='60' cy='136' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  /* Mesmo padrão nas seções claras (hero), em rosa queimado a 9% */
+  --padrao-claro:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%23a85a50' stroke-opacity='.09' stroke-width='1' stroke-linecap='round'%3E%3Ccircle cx='36.0' cy='32.0' r='3.7'/%3E%3Ccircle cx='41.7' cy='36.1' r='3.7'/%3E%3Ccircle cx='39.5' cy='42.9' r='3.7'/%3E%3Ccircle cx='32.5' cy='42.9' r='3.7'/%3E%3Ccircle cx='30.3' cy='36.1' r='3.7'/%3E%3Ccircle cx='36' cy='38' r='1.7'/%3E%3Cpath d='M96 112c10-14 22-24 40-30'/%3E%3Cpath d='M108 100c-8-2-12-8-12-14 8 0 12 6 12 14z'/%3E%3Cpath d='M122 90c-5-6-4-13 1-18 5 6 4 13-1 18z'/%3E%3Cpath d='M132 84c7 0 12-4 14-10-7-1-13 3-14 10z'/%3E%3Ccircle cx='112.0' cy='22.5' r='2.2'/%3E%3Ccircle cx='115.3' cy='24.9' r='2.2'/%3E%3Ccircle cx='114.1' cy='28.8' r='2.2'/%3E%3Ccircle cx='109.9' cy='28.8' r='2.2'/%3E%3Ccircle cx='108.7' cy='24.9' r='2.2'/%3E%3Ccircle cx='112' cy='26' r='1.0'/%3E%3C/g%3E%3Cg fill='%23a85a50' fill-opacity='.09'%3E%3Ccircle cx='70' cy='78' r='1.3'/%3E%3Ccircle cx='20' cy='110' r='1.3'/%3E%3Ccircle cx='140' cy='132' r='1.3'/%3E%3Ccircle cx='60' cy='136' r='1'/%3E%3C/g%3E%3C/svg%3E");
+}
+@media (min-width:1000px){
+  :root{--secao-y:120px;--raio-secao:56px}
+}
+
+/* ==================== 2. BASE ==================== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font:400 var(--fs-corpo)/1.65 var(--fonte-texto);color:var(--cor-texto);background:var(--cor-fundo);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+b,strong{font-weight:600}
+h1,h2,h3{font-family:var(--fonte-titulo);font-weight:400;line-height:1.08;letter-spacing:-.005em;text-wrap:balance}
+p{text-wrap:pretty}
+em{font-style:italic;color:var(--cor-destaque)}
+.escura{color:var(--cor-branco)}
+.escura em{color:var(--cor-destaque-clara)}
+:focus-visible{outline:2px solid var(--cor-destaque);outline-offset:3px;border-radius:10px}
+.container{width:min(var(--container),100% - var(--gutter)*2);margin-inline:auto}
+section{position:relative}
+.icones-svg{position:absolute;width:0;height:0}
+
+/* ==================== 3. COMPONENTES ==================== */
+/* --- Pílula: etiqueta com ponto (topo de todas as seções) --- */
+.pilula{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:36px;padding:8px 18px;text-align:center;border-radius:var(--raio-pilula);border:1px solid var(--cor-linha);background:rgba(255,255,255,.6);font:600 var(--fs-etiqueta)/1.2 var(--fonte-texto);letter-spacing:.14em;text-transform:uppercase;color:var(--cor-destaque)}
+.escura .pilula{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:var(--cor-destaque-clara)}
+.pilula i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+
+/* --- Botão: pílula com seta num círculo (hero, pilares, oferta) --- */
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:58px;padding:0 8px 0 30px;border-radius:var(--raio-pilula);font:600 var(--fs-botao)/1 var(--fonte-texto);transition:transform var(--dur) var(--ease);white-space:nowrap;max-width:100%}
+.botao::after{content:"→";display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;font-size:18px;transition:transform var(--dur) var(--ease)}
+.botao:hover{transform:translateY(-2px)}
+.botao:hover::after{transform:translateX(3px)}
+.botao:active{transform:scale(.98)}
+.botao--escuro{background:linear-gradient(180deg,var(--cor-principal-media),var(--cor-principal));color:var(--cor-branco);box-shadow:var(--sombra-botao)}
+.botao--escuro::after{background:var(--cor-branco);color:var(--cor-principal)}
+.botao--rosa{background:linear-gradient(180deg,var(--cor-rosa-botao-1),var(--cor-rosa-botao-2));color:var(--cor-sobre-rosa);box-shadow:0 18px 30px -14px rgba(232,179,168,.45)}
+.botao--rosa::after{background:var(--cor-sobre-rosa);color:var(--cor-branco)}
+.botao--largo{width:100%;padding:0 28px}
+.botao--largo::after{display:none}
+
+/* --- Moldura em arco: foto com topo redondo e borda branca (hero e especialista) --- */
+.moldura-arco{aspect-ratio:4/5;border-radius:var(--raio-arco);overflow:hidden;background:var(--cor-branco);border:9px solid var(--cor-branco);box-shadow:var(--sombra-foto)}
+.moldura-arco img{width:100%;height:100%;object-fit:cover;border-radius:999px 999px 26px 26px}
+
+/* --- Ícone em círculo rosado (pilares e credenciais) --- */
+.icone-circulo{display:grid;place-items:center;flex:none;border-radius:50%;background:var(--cor-icone-fundo);color:var(--cor-destaque)}
+
+/* --- Credencial: selo branco flutuando sobre a foto do hero --- */
+.credencial{z-index:3;position:absolute;display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;border-radius:var(--raio-pilula);background:var(--cor-branco);border:1px solid var(--cor-linha);box-shadow:var(--sombra-flutuante);font-size:12.5px;line-height:1.3;text-align:left}
+.credencial .icone-circulo{width:34px;height:34px}
+.credencial svg{width:22px;height:22px}
+.credencial b{display:block;font-size:13.5px}
+
+/* --- Vídeo: capa com play; no clique vira o player (seção do vídeo) --- */
+.video{max-width:var(--container-estreito);margin:0 auto;border-radius:var(--raio-grande);overflow:hidden;aspect-ratio:16/9;position:relative;background:var(--cor-escura);border:6px solid rgba(255,255,255,.92);box-shadow:var(--sombra-escura);cursor:pointer}
+.video>img,.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.video.tocando{cursor:default}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:rgba(34,46,39,.92);display:grid;place-items:center;transition:transform .4s var(--ease);box-shadow:0 22px 44px -14px rgba(0,0,0,.55)}
+.play svg{width:100%;height:100%}
+.play .play__texto{transform-origin:50% 50%;animation:gira 14s linear infinite}
+.play .play__texto text{font:600 9.4px var(--fonte-texto);letter-spacing:.2em;fill:rgba(255,255,255,.55)}
+.video:hover .play{transform:translate(-50%,-50%) scale(1.07)}
+.video.tocando .play{display:none}
+
+/* --- Cabeçalho de seção: etiqueta + título + texto (jornada) --- */
+.cabecalho{text-align:center;max-width:760px;margin:0 auto 20px}
+.cabecalho h2{font-size:var(--fs-h2);margin:20px 0}
+.cabecalho p{color:var(--cor-mudo);font-size:18px;max-width:58ch;margin:0 auto}
+
+/* --- Entrada ao rolar (usado na página toda; --d atrasa) --- */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity var(--dur-lenta) var(--ease) var(--d,0s),transform var(--dur-lenta) var(--ease) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* ==================== 4. SEÇÕES ==================== */
+/* --- Hero: texto à esquerda, foto em arco com a cabeça saindo da moldura --- */
+.hero{padding:70px 0 0;background:var(--cor-fundo) var(--padrao-claro);overflow:clip}
+.hero__grade{display:grid;gap:64px;padding-bottom:84px}
+.hero__texto{text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero__texto .pilula{margin-bottom:18px}
+.hero h1{font-size:var(--fs-h1);line-height:1.02;margin-bottom:24px}
+.hero h1 span{display:block}
+.hero__lead{font-size:var(--fs-lead);color:var(--cor-mudo);max-width:46ch;margin-bottom:34px}
+.hero__lead b{color:var(--cor-texto)}
+.arco{position:relative;max-width:460px;width:100%;margin:0 auto;
+  /* Enquadramento da foto: os dois arquivos (foto e recorte) usam o mesmo, para o recorte casar com a foto */
+  --foto-posicao:50% 100%;--foto-escala:1.45;--foto-origem:50% 0%;--foto-desloca:0%,-43%}
+/* a foto precisa cobrir até a base da moldura: --foto-escala menos o deslocamento (em %) tem que dar 1 ou mais */
+.arco .moldura-arco img,.arco__recorte img{object-position:var(--foto-posicao);transform:translate(var(--foto-desloca)) scale(var(--foto-escala));transform-origin:var(--foto-origem)}
+.arco__recorte{position:absolute;inset:9px;pointer-events:none;clip-path:inset(-40% 0 0 0);z-index:2}
+.arco__recorte img{width:100%;height:100%;object-fit:cover}
+.credencial--1{left:-3%;bottom:12%}
+.credencial--2{right:-3%;top:52%}
+
+/* --- Vídeo: faixa escura que sobe sobre o creme; o vídeo invade a seção seguinte --- */
+.secao-video{background:var(--cor-escura) var(--padrao);padding:0 0 1px;border-radius:var(--raio-secao) var(--raio-secao) 0 0;z-index:2}
+.secao-video__topo{text-align:center;padding:76px 0 34px}
+.secao-video__topo h2{font-size:clamp(40px,6vw,72px);margin-top:20px}
+.secao-video .video{margin-bottom:-100px}
+
+/* --- Pilares: três cards com ícone + botão --- */
+.pilares{padding:170px 0 70px;background:var(--cor-fundo)}
+.pilares__grade{display:grid;gap:18px;max-width:var(--container-estreito);margin:0 auto}
+.pilar{background:linear-gradient(180deg,#fcf9f6,#f0e9e1);border:1px solid var(--cor-branco);border-radius:var(--raio-card);padding:28px 26px 34px;text-align:center;box-shadow:var(--sombra-card);position:relative}
+.pilar .icone-circulo{width:60px;height:60px;margin:0 auto 16px}
+.pilar .icone-circulo svg{width:32px;height:32px}
+.pilar h3{font-size:var(--fs-h3);margin-bottom:8px}
+.pilar p{font-size:var(--fs-card);color:var(--cor-mudo);line-height:1.55}
+.pilar::after{content:"";position:absolute;left:50%;bottom:0;width:64px;height:3px;border-radius:3px;background:var(--cor-sage);transform:translateX(-50%)}
+.pilares__acao{text-align:center;margin-top:48px}
+
+/* --- Jornada: três fases ligadas por um fio que se desenha com a rolagem --- */
+.jornada{padding-block:var(--secao-y)}
+.jornada__trilha{position:relative;max-width:var(--container-estreito);margin:70px auto 0;display:grid;gap:70px}
+.jornada__fio{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:visible}
+.jornada__fio path{fill:none;stroke-width:2;stroke-linecap:round}
+.jornada__fio .fio-base{stroke:var(--cor-linha)}
+.jornada__fio .fio-vivo{stroke:var(--cor-destaque)}
+.ponto{position:absolute;z-index:1;width:20px;height:20px;border-radius:50%;background:var(--cor-fundo);border:2px solid var(--cor-linha);transition:background .5s,border-color .5s,transform .5s var(--ease)}
+.ponto.on{background:var(--cor-destaque);border-color:var(--cor-destaque);transform:scale(1.15)}
+.ponto--fim{width:60px;height:60px;display:grid;place-items:center;transition:all .8s var(--ease)}
+.ponto--fim img{width:40px;height:auto;filter:grayscale(1) opacity(.45);transition:filter .8s var(--ease)}
+.ponto--fim.on{background:var(--cor-branco);border-color:var(--cor-destaque-clara);transform:none;box-shadow:0 0 0 12px rgba(168,90,80,.14),0 0 60px 14px rgba(239,199,191,.9);animation:bate 1.8s ease-in-out infinite}
+.ponto--fim.on img{filter:drop-shadow(0 8px 10px rgba(120,50,45,.35))}
+.jornada__fim{height:56px}
+.fase{position:relative;z-index:2;display:grid;gap:26px;align-items:center;padding-left:64px}
+.fase .moldura-arco{border-width:7px;border-radius:999px 999px 28px 28px;max-width:380px;width:100%;box-shadow:0 0 0 1px var(--cor-linha),0 30px 50px -34px rgba(80,50,40,.4)}
+.fase .moldura-arco img{border-radius:999px 999px 20px 20px;transition:transform 1.6s var(--ease)}
+.fase.in .moldura-arco img{transform:scale(1.04)}
+.fase__numero{font:italic 400 24px/1 var(--fonte-titulo);color:var(--cor-destaque);margin-bottom:10px;display:block}
+.fase h3{font-size:var(--fs-fase);margin-bottom:14px}
+.fase p{color:var(--cor-mudo);max-width:40ch}
+.fase__tag{display:inline-block;margin-top:18px;font:600 var(--fs-etiqueta)/1 var(--fonte-texto);letter-spacing:.16em;text-transform:uppercase;color:var(--cor-principal);padding:10px 16px;border-radius:var(--raio-pilula);background:var(--cor-fundo-2)}
+/* no celular cada fase entra pela direita, desfocada */
+.js .fase .moldura-arco,.js .fase__texto{opacity:0;transform:translateX(44px);filter:blur(10px);transition:opacity var(--dur-lenta) var(--ease),transform var(--dur-lenta) var(--ease),filter var(--dur-lenta) var(--ease)}
+.js .fase.in .moldura-arco,.js .fase.in .fase__texto{opacity:1;transform:none;filter:none}
+
+/* --- Especialista: foto em arco com selo girando + texto --- */
+.especialista{padding:40px 0 70px;position:relative;z-index:1}
+.especialista__grade{display:flex;flex-direction:column;align-items:center;max-width:var(--container);margin:0 auto}
+.especialista__foto{position:relative;max-width:340px;width:100%;order:3;margin:22px auto 30px}
+.especialista__foto .moldura-arco{box-shadow:0 0 0 1px var(--cor-linha),0 36px 70px -38px rgba(80,50,40,.55)}
+.especialista__foto img{object-position:50% 18%}
+.especialista__texto{display:contents;text-align:center}
+.especialista__texto .pilula{order:1;margin:0 auto 14px}
+.especialista__texto h2{order:2;text-align:center;font-size:clamp(46px,5.6vw,70px);margin-bottom:20px}
+.especialista__bio{order:4;text-align:center}
+.especialista__bio p{color:var(--cor-texto-bio);margin:0 auto 16px;max-width:54ch}
+.especialista__bio b{color:var(--cor-texto)}
+.selo-giro{position:absolute;right:-6px;top:12px;width:76px;height:76px;border-radius:50%;background:var(--cor-selo-fundo);color:var(--cor-destaque);display:grid;place-items:center;box-shadow:0 14px 28px -16px rgba(120,70,60,.35);border:3px solid var(--cor-branco)}
+.selo-giro svg{position:absolute;inset:0;width:100%;height:100%;animation:gira 26s linear infinite}
+.selo-giro text{font:600 8.6px var(--fonte-texto);letter-spacing:.14em;fill:var(--cor-destaque)}
+.selo-giro b{font:italic 400 21px/1 var(--fonte-titulo);color:var(--cor-destaque)}
+
+/* --- Oferta: chamada, card de preço e o que está incluso; garantia embaixo --- */
+.oferta{isolation:isolate;background:var(--cor-escura);border-radius:var(--raio-secao) var(--raio-secao) 0 0;padding:84px 0 100px}
+.oferta__grade{display:grid;gap:36px;align-items:center;max-width:var(--container);margin:0 auto}
+.oferta__chamada{text-align:center}
+.oferta__chamada h2{font-size:var(--fs-h2-menor);margin:20px 0 16px}
+.oferta__chamada p{color:var(--branco-78);max-width:38ch;margin-inline:auto}
+.card-preco{background:var(--cor-card-escuro);border:1px solid var(--branco-14);border-radius:var(--raio-grande);padding:34px clamp(22px,6vw,30px) 30px;text-align:center;box-shadow:var(--sombra-escura)}
+.card-preco__marca{font:italic 400 32px/1 var(--fonte-titulo);color:var(--cor-branco)}
+.card-preco__tag{display:inline-block;margin-top:18px;padding:9px 16px;border-radius:var(--raio-pilula);border:1px solid rgba(255,255,255,.22);font:600 11.5px/1 var(--fonte-texto);letter-spacing:.1em;text-transform:uppercase}
+.card-preco__valor{display:flex;align-items:last baseline;justify-content:center;gap:10px;margin:30px 0 8px;line-height:1}
+.card-preco__valor small{display:flex;flex-direction:column;align-items:flex-start;text-align:left;font:400 14px/1.1 var(--fonte-texto);color:rgba(255,255,255,.8)}
+.card-preco__valor small b{font:400 28px/1.1 var(--fonte-titulo);color:var(--cor-branco);margin-top:4px;white-space:nowrap}
+.card-preco__inteiro{font:400 clamp(84px,24vw,118px)/.82 var(--fonte-titulo);color:var(--cor-destaque-clara)}
+.card-preco__centavos{font:400 34px/1 var(--fonte-titulo);color:var(--cor-branco)}
+.card-preco__avista{color:rgba(255,255,255,.8);margin-bottom:28px;font-size:var(--fs-card)}
+.card-preco__seguro{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font:600 11.5px/1 var(--fonte-texto);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.inclusos{display:grid;gap:14px}
+.inclusos__item{display:flex;gap:14px;align-items:center;font-size:var(--fs-card)}
+.inclusos__item svg{flex:none;width:22px;height:22px;color:var(--cor-destaque-clara)}
+.inclusos__selo{display:flex;gap:16px;align-items:center;margin-top:18px}
+.inclusos__selo i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--cor-destaque-clara);color:var(--cor-sobre-rosa)}
+.inclusos__selo i svg{width:22px;height:22px}
+.inclusos__selo b{display:block;font:400 24px/1.1 var(--fonte-titulo)}
+.inclusos__selo span{font-size:var(--fs-pequeno);color:var(--branco-72);line-height:1.4;display:block}
+.garantia{text-align:center;margin:90px auto 0;max-width:620px;position:relative}
+.garantia::before{content:"";position:absolute;top:95px;left:50%;width:100vw;transform:translateX(-50%);height:1px;background:rgba(255,255,255,.16)}
+.garantia::after{content:"";position:absolute;z-index:-1;top:95px;bottom:-100px;left:50%;width:100vw;transform:translateX(-50%);background:var(--padrao)}
+.garantia__selo{position:relative;z-index:1;width:190px;margin:0 auto 26px}
+.garantia__selo img{width:100%;height:auto;filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}
+.garantia__selo span{position:absolute;left:50%;top:38.5%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;color:var(--cor-selo-texto);line-height:1}
+.garantia__selo small{font:600 7.5px/1 var(--fonte-texto);letter-spacing:.16em;text-transform:uppercase}
+.garantia__selo b{font:400 46px/.9 var(--fonte-titulo);margin:2px 0 1px}
+.garantia h3{font-size:clamp(38px,5vw,54px);margin-bottom:14px}
+.garantia p{color:var(--branco-78);text-wrap:balance}
+
+/* --- Perguntas frequentes: título fixo à esquerda, perguntas à direita --- */
+.faq{padding-block:var(--secao-y)}
+.faq__grade{display:flex;flex-direction:column;max-width:var(--container);margin:0 auto}
+.faq__intro{text-align:center}
+.faq__intro h2{font-size:clamp(42px,5.4vw,66px);margin:20px 0 16px}
+.faq__intro p{color:var(--cor-mudo);max-width:34ch;margin-inline:auto}
+.faq__lista{border-top:1px solid var(--cor-linha);margin-top:30px}
+.faq__item{border-bottom:1px solid var(--cor-linha)}
+.faq__item button{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 0;font:400 clamp(22px,2.4vw,27px)/1.2 var(--fonte-titulo)}
+.faq__item button i{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--cor-texto);display:grid;place-items:center;transition:background var(--dur-rapida),color var(--dur-rapida),transform .4s var(--ease)}
+.faq__item button i::before{content:"+";font:400 22px/1 var(--fonte-texto)}
+.faq__item.on button i{background:var(--cor-principal);color:var(--cor-branco);border-color:var(--cor-principal);transform:rotate(45deg)}
+.faq__resposta{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.faq__item.on .faq__resposta{grid-template-rows:1fr}
+.faq__resposta>div{overflow:hidden}
+.faq__resposta p{padding:0 58px 26px 0;color:var(--cor-mudo);max-width:60ch}
+
+/* --- Rodapé --- */
+.rodape{background:var(--cor-escura);color:rgba(255,255,255,.75);padding:70px 0 0;text-align:center;border-radius:var(--raio-secao) var(--raio-secao) 0 0}
+.rodape__marca{font:italic 400 36px/1 var(--fonte-titulo);color:var(--cor-branco);margin-bottom:12px}
+.rodape p{font-size:14.5px;max-width:52ch;margin:0 auto}
+.rodape__copy{margin-top:40px;padding:24px 0;border-top:1px solid var(--branco-14);font-size:var(--fs-pequeno);color:rgba(255,255,255,.6)}
+
+/* --- Animações (keyframes) --- */
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes bate{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+/* --- Telas a partir de 760 px --- */
+@media (min-width:760px){
+  .pilares__grade{grid-template-columns:repeat(3,1fr)}
+}
+
+/* --- Telas a partir de 1000 px (computador) --- */
+@media (min-width:1000px){
+  .hero{padding-top:90px}
+  .hero__grade{grid-template-columns:1.2fr .8fr;gap:70px;padding-bottom:110px;align-items:stretch}
+  .hero__texto{text-align:left;align-items:flex-start;justify-content:center}
+  .hero__texto .pilula{margin-bottom:22px}
+  .hero h1 span{white-space:nowrap}
+  .arco{margin:0 0 0 auto}
+  .credencial{padding:14px 24px 14px 14px;font-size:14px}
+  .credencial .icone-circulo{width:44px;height:44px}
+  .credencial svg{width:26px;height:26px}
+  .credencial b{font-size:15px}
+  .credencial--1{left:-8%;bottom:18%}
+  .credencial--2{right:-6%;top:26%}
+  .secao-video__topo{padding:96px 0 44px}
+  .secao-video .video{margin-bottom:-120px}
+  .play{width:112px;height:112px}
+  .pilares{padding:210px 0 100px}
+  .jornada__trilha{gap:110px}
+  .jornada__fim{height:110px}
+  .ponto--fim{width:84px;height:84px}
+  .ponto--fim img{width:54px}
+  .fase{grid-template-columns:1fr 1fr;gap:110px;padding-left:0}
+  .fase:nth-child(odd) .moldura-arco{justify-self:end}
+  .fase:nth-child(even) .moldura-arco{order:2;justify-self:start}
+  .fase:nth-child(even) .fase__texto{order:1;text-align:right}
+  .fase:nth-child(even) .fase__texto p{margin-left:auto}
+  .js .fase .moldura-arco,.js .fase__texto{opacity:1;transform:none;filter:none}
+  .especialista{padding:110px 0 120px}
+  .especialista__grade{display:grid;grid-template-columns:340px 1fr;gap:84px;align-items:center;max-width:var(--container-estreito)}
+  .especialista__foto{margin:0;order:0}
+  .especialista__texto{display:block;text-align:left}
+  .especialista__texto h2{text-align:left}
+  .especialista__bio{text-align:left}
+  .especialista__bio p{margin:0 0 16px}
+  .selo-giro{right:-18px;top:46px;width:88px;height:88px}
+  .selo-giro b{font-size:24px}
+  .oferta{padding-top:110px}
+  .oferta__grade{grid-template-columns:1fr 440px 1fr;gap:50px}
+  .oferta__chamada{text-align:left}
+  .oferta__chamada p{margin-inline:0}
+  .faq__grade{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px}
+  .faq__intro{text-align:left;align-self:start;position:sticky;top:calc(50vh - 150px)}
+  .faq__intro p{margin-inline:0}
+  .faq__lista{margin-top:0}
+}
+
+@media (min-width:1280px){
+  .credencial--2{right:-24%}
+}
+
+/* --- Movimento reduzido: tudo parado no estado final --- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
+  html{scroll-behavior:auto}
+  .js .rv,.js .fase .moldura-arco,.js .fase__texto{opacity:1;transform:none;filter:none}
+}
+
+/* ==================== 5. UTILITÁRIOS ==================== */
+.some{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- Ícones usados na página (desenhados em SVG, chamados com <use href="#...">) -->
+<svg class="icones-svg" aria-hidden="true">
+  <symbol id="i-diploma" viewBox="0 0 24 24"><path d="M12 4.5L2.5 9.5 12 14.5l9.5-5z" fill="currentColor" opacity=".2"/><path d="M12 4.5L2.5 9.5 12 14.5l9.5-5zM6.5 12.2v4.3c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4.3M21.5 9.5v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-certificado" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="12" rx="2" fill="currentColor" opacity=".18"/><rect x="3.5" y="4" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 8.5h10M7 11.5h5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="16.5" cy="16.5" r="3" fill="#f3d6d0" stroke="currentColor" stroke-width="1.5"/><path d="M15.2 19.3l-.7 2.7 2-1 2 1-.7-2.7" fill="#f3d6d0" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-maca" viewBox="0 0 24 24"><path d="M12 8.6C10.6 7.4 8.5 7 7 8c-2 1.3-2.2 4.4-1 7.2 1 2.4 2.7 4.8 4.3 4.8.9 0 1.2-.5 1.7-.5s.8.5 1.7.5c1.6 0 3.3-2.4 4.3-4.8 1.2-2.8 1-5.9-1-7.2-1.5-1-3.6-.6-5 .6zM12 8.6c0-2 1-3.7 3-4.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-capsula" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="2" y="7.5" width="20" height="9" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5h5.5a4.5 4.5 0 0 1 0 9H12z" fill="currentColor" opacity=".28"/></g></symbol>
+  <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M12 20.5C5 15.5 3 11.5 3 8.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 1.5c0 3-2 7-9 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 12h3l1.5-2.5 2 4.5 1.5-2h3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.2l3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+
+<main id="topo">
+
+<!-- ================= SEÇÃO 1 · HERO ================= -->
+<section class="hero">
+  <div class="container hero__grade">
+    <div class="hero__texto">
+      <span class="pilula rv"><i></i><span data-campo="hero_tag">Tentantes, gestantes e lactantes</span></span>
+      <div>
+        <h1 class="rv" style="--d:.05s" data-campo="hero_titulo"><span>Tenha uma gravidez</span><span><em>saudável e tranquila</em></span></h1>
+        <p class="hero__lead rv" style="--d:.1s" data-campo="hero_subtitulo">Saiba o que comer, quais suplementos tomar e como se movimentar em cada fase, <b>da tentativa ao pós-parto</b>. Orientações claras de uma nutricionista para você oferecer <b>o melhor ao desenvolvimento do seu bebê</b>.</p>
+        <a class="botao botao--escuro rv" style="--d:.15s" href="#oferta" data-checkout><span data-campo="hero_botao">Começar agora</span></a>
+      </div>
+    </div>
+
+    <!-- ORIENTAÇÃO DE TROCA · Foto da especialista no arco (img/especialista-hero.webp, 920 × 1227, 3:4) e o recorte da
+         mesma foto sem fundo (img/especialista-hero-recorte.webp, mesmo tamanho, fundo transparente): o recorte fica por cima
+         e deixa a cabeça sair da moldura. Os dois precisam ser a MESMA foto, com o mesmo enquadramento.
+         As atuais são ilustrativas, geradas com IA (pessoa fictícia). Para personalizar, siga o gerar-imagens.md desta pasta:
+         foto própria (com autorização) ou imagem gerada com IA a partir de uma foto de referência. Deixe espaço livre acima da
+         cabeça, fundo liso e claro, e gere o recorte removendo o fundo da foto final.
+         Se o enquadramento mudar, ajuste --foto-escala, --foto-origem e --foto-desloca em .arco no CSS. -->
+    <div class="arco rv" style="--d:.1s">
+      <div class="moldura-arco"><img src="img/especialista-hero.webp" width="920" height="1227" alt="Nutricionista sorrindo e segurando o ultrassom de um bebê" data-campo="hero_foto"></div>
+      <div class="arco__recorte" aria-hidden="true"><img src="img/especialista-hero-recorte.webp" width="920" height="1227" alt="" data-campo="hero_foto_recorte"></div>
+      <div class="credencial credencial--2"><i class="icone-circulo"><svg><use href="#i-diploma"/></svg></i><span data-campo="credencial_1"><b>Nutricionista</b>CRN [número]</span></div>
+      <div class="credencial credencial--1"><i class="icone-circulo"><svg><use href="#i-certificado"/></svg></i><span data-campo="credencial_2"><b>[número] anos</b>cuidando de gestantes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEÇÃO 2 · VÍDEO DE VENDAS ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     O vídeo está VAZIO (data-video="") e a capa é PROVISÓRIA. Antes de entregar, AVISE a pessoa e PERGUNTE:
+       1. Qual é o link do vídeo de vendas? (YouTube, Vimeo ou arquivo .mp4)
+       2. Tem uma capa própria para o vídeo? (imagem 16:9, 1600 × 900)
+     Não invente link. Com a resposta: cole o link em data-video da .video abaixo (campo video_url) e troque img/video-capa.webp.
+     ORIENTAÇÃO DE TROCA · Capa do vídeo (img/video-capa.webp, 1600 × 900, 16:9): imagem ilustrativa, gerada com IA, da mesma
+     pessoa fictícia do hero falando para a câmera numa cozinha clara. Para personalizar, use um quadro do próprio vídeo ou
+     siga o gerar-imagens.md desta pasta. Deixe o centro livre para o botão de play. -->
+<section class="secao-video escura" id="video">
+  <div class="container">
+    <div class="secao-video__topo rv"><span class="pilula"><i></i><span data-campo="video_tag">Assista ao vídeo</span></span><h2 data-campo="video_titulo">Conheça o curso <em>em poucos minutos</em></h2></div>
+    <div class="video rv" data-video="" data-titulo="Vídeo de apresentação do curso" data-campo="video_url" role="button" tabindex="0" aria-label="Assistir ao vídeo do curso">
+      <img src="img/video-capa.webp" width="1600" height="900" alt="Nutricionista explicando o curso numa cozinha clara" loading="lazy" data-campo="video_capa">
+      <span class="play" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="circulo-play" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0"/></defs>
+          <g class="play__texto"><text><textPath href="#circulo-play" textLength="290" lengthAdjust="spacing">ASSISTA AO VÍDEO · ASSISTA AO VÍDEO · </textPath></text></g>
+          <path d="M51 44v32l26-16z" fill="#fff"/>
+        </svg>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEÇÃO 3 · PILARES (três cards + botão) ================= -->
+<section class="pilares">
+  <div class="container">
+    <div class="pilares__grade">
+      <div class="pilar rv"><i class="icone-circulo"><svg><use href="#i-maca"/></svg></i><h3 data-campo="pilar_titulo_1">Nutrição</h3><p data-campo="pilar_texto_1">O que comer em cada trimestre, com cardápios simples e sem proibições exageradas.</p></div>
+      <div class="pilar rv" style="--d:.08s"><i class="icone-circulo"><svg><use href="#i-capsula"/></svg></i><h3 data-campo="pilar_titulo_2">Suplementação</h3><p data-campo="pilar_texto_2">Quais nutrientes você e o bebê precisam, em que dose e em que momento.</p></div>
+      <div class="pilar rv" style="--d:.16s"><i class="icone-circulo"><svg><use href="#i-pulso"/></svg></i><h3 data-campo="pilar_titulo_3">Exercícios e rotina</h3><p data-campo="pilar_texto_3">Movimento seguro, sono de qualidade, controle do estresse e saúde intestinal.</p></div>
+    </div>
+    <div class="pilares__acao rv"><a class="botao botao--escuro" href="#oferta" data-checkout><span data-campo="pilares_botao">Quero começar hoje</span></a></div>
+  </div>
+</section>
+
+<!-- ================= SEÇÃO 4 · JORNADA (três fases ligadas por um fio) ================= -->
+<!-- ORIENTAÇÃO DE TROCA · Fotos das fases (img/fase-1.webp a fase-3.webp, 760 × 950, 4:5) e o coração no fim do fio
+     (img/icone-coracao.webp, 240 × 240, fundo transparente): ilustrativas, geradas com IA, sem pessoas (mesa de café,
+     frutas, sapatinhos de tricô). Para personalizar, siga o gerar-imagens.md desta pasta, mantendo a proporção 4:5 e a
+     luz clara e quente. Para mais ou menos fases, copie ou apague um <article class="fase">: o fio se ajusta sozinho. -->
+<section class="jornada" id="conteudo">
+  <div class="container">
+    <div class="cabecalho rv"><span class="pilula"><i></i><span data-campo="jornada_tag">Sobre o conteúdo</span></span><h2 data-campo="jornada_titulo">Um passo de cada vez, <em>do plano ao colo</em></h2>
+      <p data-campo="jornada_texto">O curso acompanha você em três fases. Em cada uma, você sabe exatamente o que fazer pelo crescimento e pelo desenvolvimento do seu bebê.</p></div>
+    <div class="jornada__trilha" id="trilha">
+      <svg class="jornada__fio" id="fio" aria-hidden="true"><path class="fio-base" id="fio-base"/><path class="fio-vivo" id="fio-vivo"/></svg>
+      <article class="fase rv">
+        <div class="moldura-arco"><img src="img/fase-1.webp" width="760" height="950" alt="Mesa de manhã com água, frutas vermelhas e um ramo de oliveira" loading="lazy" data-campo="fase_foto_1"></div>
+        <div class="fase__texto"><span class="fase__numero" data-campo="fase_numero_1">1 · Antes</span><h3 data-campo="fase_titulo_1">Pré-concepção</h3><p data-campo="fase_texto_1">Prepare o corpo antes de engravidar: os exames certos, os nutrientes essenciais e os hábitos que aumentam suas chances.</p><span class="fase__tag" data-campo="fase_tag_1">Para tentantes</span></div>
+      </article>
+      <article class="fase rv">
+        <div class="moldura-arco"><img src="img/fase-2.webp" width="760" height="950" alt="Figos, pêssego e abacate sobre uma tábua clara" loading="lazy" data-campo="fase_foto_2"></div>
+        <div class="fase__texto"><span class="fase__numero" data-campo="fase_numero_2">2 · Durante</span><h3 data-campo="fase_titulo_2">Gestação</h3><p data-campo="fase_texto_2">Alimentação, exercícios, sono e controle do estresse, trimestre a trimestre, para o bebê crescer forte.</p><span class="fase__tag" data-campo="fase_tag_2">Para gestantes</span></div>
+      </article>
+      <article class="fase rv">
+        <div class="moldura-arco"><img src="img/fase-3.webp" width="760" height="950" alt="Sapatinhos de tricô de bebê ao lado de uma xícara de chá" loading="lazy" data-campo="fase_foto_3"></div>
+        <div class="fase__texto"><span class="fase__numero" data-campo="fase_numero_3">3 · Depois</span><h3 data-campo="fase_titulo_3">Pós-parto e amamentação</h3><p data-campo="fase_texto_3">Recupere a energia, amamente com tranquilidade e cuide de você enquanto cuida do bebê.</p><span class="fase__tag" data-campo="fase_tag_3">Para lactantes</span></div>
+      </article>
+      <div class="jornada__fim"></div>
+      <span class="ponto ponto--fim" id="ponto-fim" aria-hidden="true"><img src="img/icone-coracao.webp" width="240" height="240" alt="" loading="lazy"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEÇÃO 5 · QUEM SOU EU (especialista) ================= -->
+<!-- ORIENTAÇÃO DE TROCA · Foto da especialista (img/especialista-bio.webp, 680 × 850, 4:5): ilustrativa, gerada com IA, a
+     mesma pessoa fictícia do hero. Para personalizar, use a foto de quem ensina (com autorização) ou siga o gerar-imagens.md
+     desta pasta, mantendo a proporção 4:5 e o rosto no terço de cima. O selo girando usa o nome (campo selo_texto) e as
+     iniciais (campo selo_iniciais). -->
+<section class="especialista" id="quem">
+  <div class="container especialista__grade">
+    <div class="especialista__foto rv">
+      <div class="moldura-arco"><img src="img/especialista-bio.webp" width="680" height="850" alt="Nutricionista sentada à mesa do consultório" loading="lazy" data-campo="especialista_foto"></div>
+      <div class="selo-giro" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="circulo-selo" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><text><textPath href="#circulo-selo" textLength="262" lengthAdjust="spacing" data-campo="selo_texto">NUTRICIONISTA · SEU NOME · </textPath></text></svg><b data-campo="selo_iniciais">SN</b></div>
+    </div>
+    <div class="especialista__texto rv">
+      <span class="pilula"><i></i><span data-campo="especialista_nome">Seu Nome Completo</span></span>
+      <h2 data-campo="especialista_titulo">Quem <em>sou eu?</em></h2>
+      <div class="especialista__bio" data-campo="especialista_bio">
+        <p>Sou nutricionista há <b>[número] anos</b>, com experiência em <b>atendimento clínico e hospitalar</b> e especialização em nutrição materno-infantil.</p>
+        <p>Já orientei <b>mais de [número] mulheres</b> da tentativa ao pós-parto. Meu trabalho é tornar a alimentação <b>simples, equilibrada e sem terrorismo</b>, para que os bons hábitos virem estilo de vida e o resultado dure <b>para você e para o seu filho</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEÇÃO 6 · OFERTA (preço, inclusos e garantia) ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     Preço, parcelas e valor à vista são EXEMPLOS (00,00). Antes de entregar, AVISE a pessoa e PERGUNTE:
+       1. Qual é o preço à vista e em quantas parcelas, de quanto cada uma?
+       2. Qual é o prazo da garantia? (o selo, o título e os selos da oferta mostram "7 dias")
+     Não invente preço. O link do botão vem do checkout da CONFIGURAÇÃO DA PÁGINA, no <head>.
+     ORIENTAÇÃO DE TROCA · Selo de garantia (img/selo-garantia.webp, 380 × 475, fundo transparente): o número e o texto
+     ficam por cima, em HTML (campo garantia_selo), então o selo serve para qualquer prazo. -->
+<section class="oferta escura" id="oferta">
+  <div class="container">
+    <div class="oferta__grade">
+      <div class="oferta__chamada rv"><span class="pilula"><i></i><span data-campo="oferta_tag">Investimento</span></span><h2 data-campo="oferta_titulo">Quanto antes você começar, <em>melhor para você e para o seu bebê</em></h2><p data-campo="oferta_texto">Orientações completas para tentantes, gestantes e lactantes, no seu ritmo e no seu tempo.</p></div>
+      <div class="card-preco rv" style="--d:.08s">
+        <div class="card-preco__marca" data-campo="marca_nome">Sua Marca</div>
+        <span class="card-preco__tag" data-campo="oferta_preco_tag">Tudo isso por apenas</span>
+        <div class="card-preco__valor"><small>Em até<b data-campo="oferta_parcelas">12x de R$</b></small><span class="card-preco__inteiro" data-campo="oferta_preco">00</span><span class="card-preco__centavos" data-campo="oferta_centavos">,00</span></div>
+        <div class="card-preco__avista" data-campo="oferta_avista">ou R$ 000,00 à vista</div>
+        <a class="botao botao--rosa botao--largo" href="#oferta" data-checkout><span data-campo="oferta_botao">Quero meu acesso agora</span></a>
+        <div class="card-preco__seguro" data-campo="oferta_seguro">Pagamento 100% seguro</div>
+      </div>
+      <div class="inclusos rv" style="--d:.16s">
+        <div class="inclusos__item"><svg><use href="#i-ok"/></svg><span data-campo="incluso_1">Acesso imediato por e-mail</span></div>
+        <div class="inclusos__item"><svg><use href="#i-ok"/></svg><span data-campo="incluso_2">Assista no computador, celular ou tablet</span></div>
+        <div class="inclusos__item"><svg><use href="#i-ok"/></svg><span data-campo="incluso_3">Aulas para cada fase, da tentativa ao pós-parto</span></div>
+        <div class="inclusos__item"><svg><use href="#i-ok"/></svg><span data-campo="incluso_4">Certificado digital de conclusão</span></div>
+        <div class="inclusos__selo"><i><svg><use href="#i-escudo"/></svg></i><p data-campo="oferta_selo_1"><b>Garantia de 7 dias</b><span>Seu dinheiro de volta, sem perguntas.</span></p></div>
+        <div class="inclusos__selo"><i><svg><use href="#i-cadeado"/></svg></i><p data-campo="oferta_selo_2"><b>Compra 100% segura</b><span>Seus dados pessoais e de pagamento protegidos.</span></p></div>
+      </div>
+    </div>
+    <div class="garantia rv">
+      <div class="garantia__selo"><img src="img/selo-garantia.webp" width="380" height="475" alt="Selo de garantia" loading="lazy"><span data-campo="garantia_selo"><small>Garantia</small><b>7</b><small>dias</small></span></div>
+      <h3 data-campo="garantia_titulo">Garantia de <em>7 dias</em></h3>
+      <p data-campo="garantia_texto">Assista às aulas e aplique as orientações. Se em até 7 dias você sentir que o curso não serve para você, peça o reembolso e receba 100% do valor de volta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEÇÃO 7 · PERGUNTAS FREQUENTES ================= -->
+<section class="faq" id="faq">
+  <div class="container faq__grade">
+    <div class="faq__intro rv"><span class="pilula"><i></i><span data-campo="faq_tag">Dúvidas</span></span><h2 data-campo="faq_titulo">Perguntas <em>frequentes</em></h2><p data-campo="faq_texto">As respostas para as dúvidas mais comuns sobre o curso.</p></div>
+    <div class="faq__lista rv" id="faq-lista" data-campo="faq_perguntas">
+      <div class="faq__item on"><button type="button" aria-expanded="true">Para quem é o curso?<i></i></button><div class="faq__resposta"><div><p>Para mulheres que querem engravidar, que estão grávidas ou amamentando. Também serve para estudantes e profissionais de nutrição que querem aprender sobre nutrição no pré-natal.</p></div></div></div>
+      <div class="faq__item"><button type="button" aria-expanded="false">Como funciona a garantia?<i></i></button><div class="faq__resposta"><div><p>Você tem 7 dias depois da compra para pedir o reembolso integral, caso o curso não seja o que você esperava. Basta um pedido, sem justificativa.</p></div></div></div>
+      <div class="faq__item"><button type="button" aria-expanded="false">Recebo certificado?<i></i></button><div class="faq__resposta"><div><p>Sim. Ao terminar as aulas, você emite um certificado digital de conclusão, que pode ser compartilhado nas redes sociais e incluído no currículo.</p></div></div></div>
+      <div class="faq__item"><button type="button" aria-expanded="false">Como acesso as aulas?<i></i></button><div class="faq__resposta"><div><p>Logo após a confirmação do pagamento, você recebe o acesso por e-mail e pode assistir pelo computador, celular ou tablet, quando e quantas vezes quiser.</p></div></div></div>
+      <div class="faq__item"><button type="button" aria-expanded="false">Posso parcelar?<i></i></button><div class="faq__resposta"><div><p>Sim. Clique no botão de compra, escolha a forma de pagamento e parcele em até 12 vezes no cartão. O acesso é liberado na hora.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape__marca" data-campo="rodape_marca">Sua Marca</div>
+    <p data-campo="rodape_texto">Curso Gestação Saudável: curso online para tentantes, gestantes e lactantes, com a nutricionista Seu Nome.</p>
+    <div class="rodape__copy" data-campo="rodape_copy">© Sua Marca. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<script>
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches,arquivo=location.protocol==='file:';
+
+/* ==================== Checkout (todos os botões de compra usam o link da CONFIGURAÇÃO DA PÁGINA) ==================== */
+(function(){
+  var link=(window.CONFIG_PAGINA||{}).checkout;
+  if(link)$$('[data-checkout]').forEach(function(a){a.href=link});
+})();
+
+/* ==================== Entrada ao rolar (.rv) ==================== */
+(function(){
+  var els=$$('.rv');
+  if(reduz||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  els.forEach(function(e){if(!e.classList.contains('fase'))io.observe(e)});
+})();
+
+/* ==================== Vídeo (o player só carrega no clique) ==================== */
+/* data-video aceita link do YouTube (watch, youtu.be, shorts ou só o ID), do Vimeo ou de um arquivo .mp4/.webm.
+   Vazio: o clique não faz nada (vídeo ainda não definido). */
+function linkVideo(v){
+  v=(v||'').trim();if(!v)return null;
+  var m=v.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([\w-]{11})/)||(/^[\w-]{11}$/.test(v)?[0,v]:null);
+  if(m)return {tipo:'yt',src:'https://www.youtube.com/embed/'+m[1]+'?autoplay=1&rel=0&playsinline=1&modestbranding=1',ver:'https://www.youtube.com/watch?v='+m[1]};
+  m=v.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if(m)return {tipo:'vimeo',src:'https://player.vimeo.com/video/'+m[1]+'?autoplay=1',ver:v};
+  if(/\.(mp4|webm|mov)(\?|$)/i.test(v))return {tipo:'arquivo',src:v};
+  return {tipo:'outro',src:v,ver:v};
+}
+function tocarVideo(tela){
+  var l=linkVideo(tela.dataset.video);if(!l||tela.classList.contains('tocando'))return;
+  if(arquivo&&l.tipo==='yt'){window.open(l.ver,'_blank','noopener');return} /* YouTube não toca embutido em arquivo aberto direto do computador */
+  var el;
+  if(l.tipo==='arquivo'){el=document.createElement('video');el.src=l.src;el.controls=true;el.autoplay=true;el.playsInline=true}
+  else{el=document.createElement('iframe');el.src=l.src;el.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';el.allowFullscreen=true}
+  el.title=tela.dataset.titulo||'Vídeo';
+  tela.classList.add('tocando');tela.appendChild(el);
+}
+$$('.video').forEach(function(t){
+  t.addEventListener('click',function(){tocarVideo(t)});
+  t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tocarVideo(t)}});
+});
+
+/* ==================== Perguntas frequentes (abre uma de cada vez) ==================== */
+(function(){
+  var itens=$$('#faq-lista .faq__item');
+  itens.forEach(function(it){
+    $('button',it).addEventListener('click',function(){
+      var abre=!it.classList.contains('on');
+      itens.forEach(function(o){o.classList.remove('on');$('button',o).setAttribute('aria-expanded','false')});
+      if(abre){it.classList.add('on');$('button',it).setAttribute('aria-expanded','true')}
+    });
+  });
+})();
+
+/* ==================== Jornada: o fio se desenha com a rolagem e acende os pontos ==================== */
+/* O caminho é calculado pela posição de cada foto; no computador o fio passa no meio, no celular à esquerda. */
+(function(){
+  var trilha=$('#trilha');if(!trilha)return;
+  var svg=$('#fio'),base=$('#fio-base'),vivo=$('#fio-vivo'),fim=$('#ponto-fim'),fases=$$('.fase',trilha),pontos=[];
+  var L=0,amostras=[],marcas=[],alvo=0,atual=0,rodando=false;
+  fases.forEach(function(){var p=document.createElement('span');p.className='ponto';p.setAttribute('aria-hidden','true');trilha.appendChild(p);pontos.push(p)});
+  function desenha(){
+    var W=trilha.offsetWidth,H=trilha.offsetHeight,desk=innerWidth>=1000,tr=trilha.getBoundingClientRect(),pts=[];
+    svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var x=desk?W/2:30,curva=desk?84:14,raioFim=fim.offsetWidth/2||42;
+    fases.forEach(function(f,i){var r=$('.moldura-arco',f).getBoundingClientRect(),y=r.top-tr.top+r.height*.5;pts.push([x,y]);pontos[i].style.left=(x-10)+'px';pontos[i].style.top=(y-10)+'px'});
+    var rf=$('.jornada__fim',trilha).getBoundingClientRect(),yf=rf.top-tr.top+rf.height*.5+10;
+    fim.style.left=(x-raioFim)+'px';fim.style.top=(yf-raioFim)+'px';pts.push([x,yf-raioFim]);
+    var y0=pts[0][1],d='M '+x+' '+(y0-150)+' C '+x+' '+(y0-100)+' '+(x-curva)+' '+(y0-60)+' '+x+' '+y0;
+    for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],dy=b[1]-a[1],ultimo=i===pts.length-1;
+      d+=' C '+(a[0]+curva)+' '+(a[1]+dy*.4)+' '+(ultimo?b[0]:b[0]-curva)+' '+(b[1]-dy*.4)+' '+b[0]+' '+b[1]}
+    base.setAttribute('d',d);vivo.setAttribute('d',d);
+    L=vivo.getTotalLength();vivo.style.strokeDasharray=L;
+    amostras=[];for(var l=0;l<=L;l+=6){amostras.push([vivo.getPointAtLength(l).y,l])}
+    marcas=pts.map(function(p){for(var q=0;q<amostras.length;q++){if(amostras[q][0]>=p[1]-2)return amostras[q][1]}return L});
+    if(reduz){vivo.style.strokeDashoffset=0;pontos.forEach(function(p){p.classList.add('on')});fim.classList.add('on');return}
+    atualiza();
+  }
+  function comprimentoEm(y){
+    if(!amostras.length||y<=amostras[0][0])return 0;
+    for(var q=1;q<amostras.length;q++){if(amostras[q][0]>=y){var a=amostras[q-1],b=amostras[q];return a[1]+(b[1]-a[1])*((y-a[0])/Math.max(1,b[0]-a[0]))}}
+    return L;
+  }
+  function atualiza(){
+    if(reduz)return;
+    var tr=trilha.getBoundingClientRect(),gatilho=innerHeight*.62;
+    alvo=comprimentoEm(gatilho-tr.top);
+    fases.forEach(function(f){if(f.getBoundingClientRect().top<gatilho)f.classList.add('in')});
+    if(!rodando){rodando=true;requestAnimationFrame(passo)}
+  }
+  function passo(){
+    atual+=(alvo-atual)*.14;if(Math.abs(alvo-atual)<.5)atual=alvo;
+    vivo.style.strokeDashoffset=L-atual;
+    pontos.forEach(function(p,i){p.classList.toggle('on',atual>=marcas[i]-2)});
+    fim.classList.toggle('on',atual>=L-4);
+    if(atual!==alvo)requestAnimationFrame(passo);else rodando=false;
+  }
+  if(reduz)fases.forEach(function(f){f.classList.add('in')});
+  desenha();
+  addEventListener('load',desenha);
+  addEventListener('resize',desenha);
+  addEventListener('scroll',atualiza,{passive:true});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(desenha);
+})();
+
+</script>
+</body>
+</html>

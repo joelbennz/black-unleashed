@@ -1,0 +1,39 @@
+<!--
+  Efeito 03 · Sequência quadro a quadro (Rolagem como controle)
+  A rolagem vira a linha do tempo de uma animação desenhada na tela. Girar o objeto depende de quanto você rolou, não do relógio.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.frames(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage vm-stage--scroll" data-fx="frames">
+        <div style="height:1000px"><div style="position:sticky;top:0;height:290px">
+          <canvas class="vm-cv"></canvas>
+          <span class="vm-cv-note" data-frame="">quadro 1 de 90</span>
+        </div></div>
+      </div>
+
+<script>
+FX.frames = function (box) {
+    var cv = box.querySelector("canvas"), label = box.querySelector("[data-frame]");
+    var s = fitCanvas(cv), TOTAL = 90;
+    window.addEventListener("resize", function () { s = fitCanvas(cv); draw(prog(box)); });
+    function draw(p) {
+      var f = Math.round(p * (TOTAL - 1));
+      label.textContent = "quadro " + (f + 1) + " de " + TOTAL;
+      var c = s.ctx, cx = s.w / 2, cy = s.h / 2, R = Math.min(s.w, s.h) * 0.28;
+      var ang = (f / TOTAL) * Math.PI * 2;
+      c.clearRect(0, 0, s.w, s.h);
+      for (var i = 0; i < 7; i++) {
+        var a = ang + (i / 7) * Math.PI * 2;
+        var x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R * 0.42;
+        var scale = 0.55 + 0.45 * (Math.sin(a) + 1) / 2;
+        c.fillStyle = i % 2 ? ORANGE : T.ink;
+        c.globalAlpha = 0.28 + scale * 0.72;
+        c.beginPath(); c.arc(x, y, 10 * scale + 4, 0, 6.284); c.fill();
+      }
+      c.globalAlpha = 1;
+      c.strokeStyle = ink(".14"); c.lineWidth = 1;
+      c.beginPath(); c.ellipse(cx, cy, R, R * 0.42, 0, 0, 6.284); c.stroke();
+    }
+    onScroll(box, function () { draw(prog(box)); });
+  };
+// ligar: document.querySelectorAll('[data-fx="frames"]').forEach(function (el) { FX.frames(el, { replay: function () {} }); });
+</script>

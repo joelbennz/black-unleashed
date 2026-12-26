@@ -1,0 +1,151 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- ui-world (A pessoa na frente da tela do programa). Cena cheia 1080 x 1920 com o bruto e o recorte dentro.
+     Uma tela da marca desce do topo e ocupa a parte de cima até o meio do peito; a pessoa (recortada) fica na
+     frente; embaixo, a sala real. A tela trabalha com a fala: mensagens entram, uma linha é digitada e enviada,
+     chega a resposta, passos são marcados, um cartão de resultado aparece ao lado da cabeça. Opcional: a tela
+     sobe e vai embora no mesmo plano (o último quadro volta a ser o bruto). -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .uw-plano { position: absolute; inset: 0; }
+    .uw-tela { position: absolute; left: 0; top: 0; width: 1080px; overflow: hidden; background: linear-gradient(180deg, var(--bg2), var(--bg));
+      border-bottom: calc(var(--fio) * 2) solid var(--line2); box-shadow: 0 30px 70px rgba(var(--bg-rgb), .6); }
+    .uw-tela .fx-barra { position: absolute; top: 0; height: 72px; padding-left: 140px; }
+    .uw-chat { left: 140px; top: 100px; width: 800px; }
+    .uw-bolhas { position: absolute; left: 24px; right: 24px; top: 24px; bottom: 104px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
+    .uw-bolha { align-self: flex-start; max-width: 80%; padding: 16px 22px; border-radius: var(--raio); background: var(--panel2); border: var(--fio) solid var(--line);
+      font: var(--w-apoio) 28px/1.3 var(--f-apoio), sans-serif; color: var(--ink2); opacity: 0; display: flex; gap: 12px; align-items: center; }
+    .uw-bolha.uw-eu { align-self: flex-end; background: var(--panel); border-color: var(--destaque); color: var(--ink); }
+    .uw-entrada { position: absolute; left: 24px; right: 24px; bottom: 22px; height: 64px; display: flex; gap: 14px; align-items: center; }
+    .uw-campo { flex: 1; height: 64px; border-radius: var(--raio); border: var(--fio) solid var(--line2); background: var(--bg2); padding: 0 22px;
+      display: flex; align-items: center; font: var(--w-apoio) 28px/1 var(--f-apoio), sans-serif; color: var(--ink); white-space: nowrap; overflow: hidden; }
+    .uw-cursor { display: inline-block; width: 3px; height: 32px; margin-left: 3px; background: var(--destaque); }
+    .uw-enviar { width: 64px; height: 64px; border-radius: var(--raio); background: var(--destaque); display: flex; align-items: center; justify-content: center; }
+    .uw-col { position: absolute; display: flex; flex-direction: column; gap: 16px; }
+    .uw-passo { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: var(--raio); background: var(--panel); border: var(--fio) solid var(--line);
+      font: var(--w-apoio) 26px/1.2 var(--f-apoio), sans-serif; color: var(--dim); opacity: 0; }
+    .uw-passo .pb-ic { position: relative; width: 34px; height: 34px; flex: none; }
+    .uw-passo .pb-ic > * { position: absolute; left: 0; top: 0; }
+    .uw-res { position: absolute; padding: 22px 24px; border-radius: var(--raio); background: var(--panel); border: var(--fio) solid var(--line2); opacity: 0;
+      box-shadow: 0 18px 40px rgba(var(--bg-rgb), .6); }
+    .uw-res .fx-num { font-size: 76px; line-height: 1; margin-top: 8px; }
+    .uw-res .uw-rt { font: var(--w-apoio) 24px/1.25 var(--f-apoio), sans-serif; color: var(--ink2); margin-top: 6px; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-plano" class="uw-plano">
+        <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      </div>
+      <div id="__ID__-tela" class="uw-tela">
+        <div class="fx-barra"><i></i><i></i><i></i><span id="__ID__-titulo"></span></div>
+        <div id="__ID__-chat" class="fx-janela uw-chat">
+          <div id="__ID__-bolhas" class="uw-bolhas"></div>
+          <div class="uw-entrada"><div class="uw-campo"><span id="__ID__-dig"></span><i id="__ID__-car" class="uw-cursor"></i></div><div id="__ID__-env" class="uw-enviar"></div></div>
+        </div>
+        <div id="__ID__-passos" class="uw-col"></div>
+        <div id="__ID__-res" class="uw-res"><div id="__ID__-rrot" class="fx-rotulo"></div><div id="__ID__-rnum" class="fx-num"></div><div id="__ID__-rtx" class="uw-rt"></div></div>
+      </div>
+      <div id="__ID__-plano2" class="uw-plano">
+        <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ desce: 0.62, sobe: 0.5 }, P.ritmo);
+    const C = M.cores, R = FX.R;
+    // Enquadramento: cabeça pequena aproxima um pouco; o plano desce para sobrar tela acima da cabeça.
+    const E = P.enquadramento || {};
+    const esc = E.escala || (R.h < 300 ? 1.12 : 1);
+    const dy = E.dy != null ? E.dy : FX.prende(760 - R.topo * esc, 0, 420);
+    const mapa = ([x, y]) => [540 + (x - 540) * esc, y * esc + dy];
+    const topo = mapa([R.cx, R.topo])[1], queixo = mapa([R.cx, R.queixo])[1];
+    const zx0 = mapa([R.zona[0], 0])[0], zx1 = mapa([R.zona[2], 0])[0];
+    const emenda = P.emenda || FX.prende(queixo + 0.9 * R.h * esc, 900, 1450);    // meio do peito
+    const tela = FX.$("#" + ID + "-tela");
+    tela.style.height = emenda + "px";
+    FX.$("#" + ID + "-titulo").textContent = P.titulo || "";
+    FX.$("#" + ID + "-env").innerHTML = FX.icone("enviar", C.paper_ink, 34);
+    const chat = FX.$("#" + ID + "-chat");
+    const chatAlt = Math.max(300, topo - 30 - 100);
+    chat.style.height = chatAlt + "px";
+    if (topo - 30 - 100 < 300) console.warn("ui-world: pouco espaço acima da cabeça para a caixa de mensagem (aumente dy ou use plano mais aberto)");
+
+    // Entrada da tela: desce com peso e assenta sem quicar, junto com o reenquadramento.
+    const tE = FX.nP("tela");
+    tl.fromTo(tela, { y: -emenda - 40 }, { y: 0, duration: RITMO.desce, ease: "power3.out" }, tE);
+    [`#${ID}-plano`, `#${ID}-plano2`].forEach((s) =>
+      tl.fromTo(s, { scale: 1, y: 0, transformOrigin: "540px 0px" }, { scale: esc, y: dy, duration: RITMO.desce, ease: "power3.inOut" }, tE));
+
+    // Mensagens que entram na caixa.
+    const bolhas = FX.$("#" + ID + "-bolhas");
+    const bolha = (texto, eu, k, icone) => {
+      const b = FX.cria("div", "uw-bolha" + (eu ? " uw-eu" : ""), (icone ? FX.icone(icone, FX.assunto(null, k), 30) : "") + `<span>${FX.esc(texto)}</span>`, bolhas);
+      b.id = `${ID}-b${k}`;
+      return b;
+    };
+    let nb = 0;
+    (P.mensagens || []).forEach((m) => {
+      const b = bolha(m.texto, false, nb++, m.icone || "mensagem");
+      tl.fromTo(b, { opacity: 0, scale: 0.9, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "back.out(1.8)" }, FX.nP(m.palavra));
+    });
+
+    // Linha digitada caractere a caractere no ritmo da fala, enviada na palavra, e a resposta.
+    const dig = FX.$("#" + ID + "-dig");
+    if (P.digitado) {
+      const tD = FX.nP(P.digitado.palavra), tS = FX.nP(P.digitado.envia);
+      const texto = P.digitado.texto;
+      // O texto é função do tempo da cena (seek em qualquer direção dá o mesmo quadro).
+      const dur = Math.max(0.2, tS - tD - 0.1);
+      const rel = { s: 0 };
+      tl.fromTo(rel, { s: 0 }, { s: DUR, duration: DUR, ease: "none", onUpdate: () => {
+        const s = rel.s;
+        dig.textContent = s < tD || s >= tS + 0.08 ? "" : texto.slice(0, Math.round(texto.length * Math.min(1, (s - tD) / dur)));
+      } }, 0);
+      tl.fromTo(`#${ID}-env`, { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, tS);
+      const b = bolha(texto, true, nb++);
+      tl.fromTo(b, { opacity: 0, scale: 0.9, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: "back.out(1.8)" }, tS + 0.08);
+    }
+    if (P.resposta) {
+      const b = bolha(P.resposta.texto, false, nb++, "brilho");
+      tl.fromTo(b, { opacity: 0, scale: 0.9, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.25, ease: "back.out(1.8)" }, FX.nP(P.resposta.palavra));
+    }
+    tl.fromTo(`#${ID}-car`, { opacity: 1 }, { opacity: 0.2, duration: 0.4, yoyo: true, repeat: Math.max(1, Math.floor(DUR / 0.4) - 1), ease: "steps(1)" }, 0);
+
+    // Passos ao lado do corpo (esquerda) e cartão de resultado ao lado da cabeça (direita).
+    const ladoEsq = [140, Math.max(140, zx0 - 24)], ladoDir = [Math.min(940, zx1 + 24), 940];
+    const col = FX.$("#" + ID + "-passos");
+    Object.assign(col.style, { left: ladoEsq[0] + "px", width: ladoEsq[1] - ladoEsq[0] + "px", top: topo + 10 + "px" });
+    // Sem largura ao lado da pessoa (plano fechado), os passos entram na caixa de mensagem.
+    const naCaixa = ladoEsq[1] - ladoEsq[0] < 200;
+    (P.passos || []).forEach((p, i) => {
+      const el = FX.cria("div", "uw-passo", `<div class="pb-ic"><span>${FX.icone("vazio", C.dim, 34)}</span><span class="uw-f">${FX.icone("feito", C.destaque, 34)}</span></div><span class="uw-tx">${FX.esc(p.texto)}</span>`, naCaixa ? bolhas : col);
+      if (naCaixa) el.style.alignSelf = "flex-start";
+      const f = el.querySelector(".uw-f");
+      gsap.set(f, { opacity: 0 });
+      tl.fromTo(el, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.22, ease: "power3.out" }, FX.nP(p.entra || p.palavra) - (p.entra ? 0 : 0.35));
+      tl.fromTo(f, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(3)" }, FX.nP(p.palavra));
+      tl.fromTo(el.querySelector(".uw-tx"), { color: C.dim }, { color: C.ink, duration: 0.2 }, FX.nP(p.palavra));
+    });
+    if (P.resultado) {
+      const r = FX.$("#" + ID + "-res");
+      FX.$("#" + ID + "-rrot").textContent = P.resultado.rotulo || "";
+      FX.$("#" + ID + "-rnum").textContent = P.resultado.valor || "";
+      FX.$("#" + ID + "-rtx").textContent = P.resultado.texto || "";
+      Object.assign(r.style, { left: ladoDir[0] + "px", width: ladoDir[1] - ladoDir[0] + "px", top: topo + 10 + "px" });
+      tl.fromTo(r, { opacity: 0, scale: 0.85, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)" }, FX.nP(P.resultado.palavra));
+    }
+
+    // Saída opcional: a tela sobe e vai embora, o plano volta ao enquadramento do bruto.
+    if ("sobe" in T) {
+      const tS = FX.nP("sobe");
+      tl.to(tela, { y: -emenda - 60, duration: 0.45, ease: "power3.in" }, tS);
+      [`#${ID}-plano`, `#${ID}-plano2`].forEach((s) => tl.to(s, { scale: 1, y: 0, duration: RITMO.sobe, ease: "power3.inOut" }, tS));
+    }
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

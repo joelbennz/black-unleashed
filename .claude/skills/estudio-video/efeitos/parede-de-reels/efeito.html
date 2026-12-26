@@ -1,0 +1,113 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- parede-de-reels (Capas em grade na parede · ESPEC §27, variante do manchetes-na-parede). Cena cheia 1080 x 1920 com o
+     bruto e o recorte dentro: primeiro e último quadro são o bruto intocado. A parede acima e atrás da pessoa se enche,
+     uma a uma, com as capas dos reels do próprio cliente, em grade, como pôsteres; cada capa assenta com um toque de
+     escala. A pessoa (recorte) fica na frente. Número de visualizações em cada capa só se o cliente der. Da palavra
+     "entra" (primeira capa) à palavra "cheia" (última capa); na palavra "sai" as capas somem e volta o bruto. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .pr-guarda { display: none; }
+    .pr-capa { position: absolute; opacity: 0; border-radius: var(--raio); overflow: hidden; background: var(--panel);
+      box-shadow: 0 8px 18px rgba(0,0,0,.34), 0 1px 3px rgba(0,0,0,.28); transform-origin: 50% 50%; }
+    .pr-capa img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .pr-num { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 12px 10px; text-align: left; white-space: nowrap;
+      background: linear-gradient(180deg, rgba(var(--bg-rgb), 0), rgba(var(--bg-rgb), .82)); color: var(--destaque); line-height: 1;
+      font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo); font-variant-numeric: tabular-nums; }
+    .pr-num svg { vertical-align: -0.12em; margin-right: 5px; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-parede" class="fx-cheio"></div>
+      <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      <div id="__ID__-guarda" class="pr-guarda">
+        <img id="__ID__-c1" src="{{midia.capa1}}" alt=""><img id="__ID__-c2" src="{{midia.capa2}}" alt="">
+        <img id="__ID__-c3" src="{{midia.capa3}}" alt=""><img id="__ID__-c4" src="{{midia.capa4}}" alt="">
+        <img id="__ID__-c5" src="{{midia.capa5}}" alt=""><img id="__ID__-c6" src="{{midia.capa6}}" alt="">
+        <img id="__ID__-c7" src="{{midia.capa7}}" alt=""><img id="__ID__-c8" src="{{midia.capa8}}" alt="">
+        <img id="__ID__-c9" src="{{midia.capa9}}" alt=""><img id="__ID__-c10" src="{{midia.capa10}}" alt="">
+        <img id="__ID__-c11" src="{{midia.capa11}}" alt=""><img id="__ID__-c12" src="{{midia.capa12}}" alt="">
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    // entra = s do assentamento de cada capa; some = s da saída; vao = px entre as capas.
+    const RITMO = Object.assign({ entra: 0.32, some: 0.22, vao: 18 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+
+    // ---------- as capas: as que a cena trouxe (capa1 a capa12), na ordem ----------
+    const imgs = [];
+    for (let i = 1; i <= 12; i++) { const im = document.getElementById(`${ID}-c${i}`); if (im) imgs.push(im); }
+    if (imgs.length < 4) throw new Error(`parede-de-reels: ${imgs.length} capa(s): o ESPEC pede pelo menos 4 capas do cliente; sem elas não entra`);
+    const N = imgs.length;
+    const nums = (P.capas || []).map((c) => (c && typeof c === "object" ? c.numero : c));
+    const tE = FX.nP("entra"), tC = FX.nP("cheia"), tS = FX.nP("sai");
+    if (!(tE < tC && tC < tS)) throw new Error("parede-de-reels: a ordem é entra, cheia, sai");
+
+    // ---------- a grade: testa de 2 a 4 colunas e fica com a que deixa as capas mais à vista ----------
+    // A pessoa (aproximada pela cabeça e por um tronco) tampa parte das vagas. As N capas vão nas vagas mais livres; as
+    // vagas que sobram têm de estar atrás da pessoa, para a grade não ficar com buraco à vista.
+    const x0 = Z.x0, y0 = Z.y0, x1 = Z.x1, y1 = FX.BAIXO, vao = RITMO.vao;
+    const corpo = [R.zona, [R.cx - 1.25 * R.w, R.queixo, R.cx + 1.25 * R.w, 1920]];
+    const inter = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+    let grade = null;
+    for (let cols = 2; cols <= 4; cols++) for (let rows = 1; rows <= 4; rows++) {
+      if (cols * rows < N) continue;
+      const cw = Math.floor(Math.min((x1 - x0 - (cols - 1) * vao) / cols, (((y1 - y0 - (rows - 1) * vao) / rows) * 9) / 16));
+      const ch = Math.round((cw * 16) / 9);
+      const gx = x0 + (x1 - x0 - (cols * cw + (cols - 1) * vao)) / 2;
+      const vagas = [];
+      for (let l = 0; l < rows; l++) for (let c = 0; c < cols; c++) {
+        const cx0 = gx + c * (cw + vao), cy0 = y0 + l * (ch + vao), caixa = [cx0, cy0, cx0 + cw, cy0 + ch];
+        const tampa = Math.min(1, corpo.reduce((s, b) => s + inter(caixa, b), 0) / (cw * ch));
+        vagas.push({ c, l, x: cx0, y: cy0, tampa });
+      }
+      vagas.sort((a, b) => a.tampa - b.tampa);
+      const usadas = vagas.slice(0, N), sobram = vagas.slice(N);
+      const buraco = sobram.filter((v) => v.tampa < 0.5).length;
+      const nota = usadas.reduce((s, v) => s + (1 - v.tampa) * cw * ch, 0) - buraco * cw * ch * 2;
+      if (!grade || nota > grade.nota) grade = { nota, cols, rows, cw, ch, usadas, buraco };
+    }
+    const media = grade.usadas.reduce((s, v) => s + 1 - v.tampa, 0) / N;
+    if (media < 0.4) console.warn(`parede-de-reels: a pessoa tampa a maior parte das capas (${Math.round(media * 100)}% à vista): pouca parede`);
+    if (grade.buraco) console.warn(`parede-de-reels: ${grade.buraco} vaga(s) da grade sem capa à vista: mande mais capas`);
+    // entram por linha, de cima para baixo, da esquerda para a direita
+    grade.usadas.sort((a, b) => a.l - b.l || a.c - b.c);
+    FX.CENA.dataset.grade = `${N} capas, ${grade.cols} x ${grade.rows}, capa ${grade.cw} x ${grade.ch} px, ${Math.round(media * 100)}% à vista`;
+
+    const acaso = FX.acaso(N * 13 + 7);
+    const parede = FX.$(`#${ID}-parede`);
+    const capas = grade.usadas.map((v, i) => {
+      const el = FX.cria("div", "pr-capa", "", parede);
+      Object.assign(el.style, { left: Math.round(v.x) + "px", top: Math.round(v.y) + "px", width: grade.cw + "px", height: grade.ch + "px", zIndex: i + 1 });
+      el.appendChild(imgs[i]);
+      if (nums[i] != null && String(nums[i]).trim() !== "") {
+        const n = FX.cria("div", "pr-num", FX.icone("play", M.cores.destaque, Math.round(grade.cw * 0.13)) + FX.esc(nums[i]), el);
+        n.style.fontSize = Math.round(grade.cw * 0.16) + "px";
+      }
+      return { el, rot: (acaso() - 0.5) * 1.4 };
+    });
+
+    // ---------- tempos presos à palavra ----------
+    const rec = FX.$(`#${ID}-rec`);
+    tl.set(rec, { opacity: 0 }, 0);
+    tl.set(rec, { opacity: 1 }, tE);
+    const passo = (tC - tE) / (N - 1);
+    if (passo < 0.08) console.warn(`parede-de-reels: as capas entram ${passo.toFixed(2)} s uma da outra: não dá para ver uma a uma`);
+    capas.forEach(({ el, rot }, i) => {
+      tl.fromTo(el, { opacity: 0, scale: 1.1, y: -16, rotation: rot * 3 },
+        { opacity: 1, scale: 1, y: 0, rotation: rot, duration: RITMO.entra, ease: "back.out(1.6)", immediateRender: false }, tE + i * passo);
+    });
+    if (tS - tC < 0.6) console.warn(`parede-de-reels: a grade cheia fica ${(tS - tC).toFixed(2)} s`);
+    tl.to(capas.map((c) => c.el), { opacity: 0, duration: RITMO.some, ease: "power2.in" }, tS);
+    tl.set(rec, { opacity: 0 }, tS + RITMO.some);
+    if (tS + RITMO.some > DUR) console.warn("parede-de-reels: as capas não somem antes do fim da cena");
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

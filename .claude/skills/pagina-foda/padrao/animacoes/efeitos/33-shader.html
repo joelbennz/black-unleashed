@@ -1,0 +1,68 @@
+<!--
+  Efeito 33 · Fundo com shader (Onde a página vira outra coisa)
+  O desenho não é feito pelo processador, e sim pela placa de vídeo: um programinha calcula a cor de todos os pixels ao mesmo tempo. Fundo fluido em tela cheia sem travar nada.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.shader(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="shader"><canvas class="vm-cv"></canvas><span class="vm-cv-note">WebGL puro, sem Three.js</span></div>
+
+<script>
+FX.shader = function (box) {
+    var cv = box.querySelector("canvas");
+    var gl = cv.getContext("webgl") || cv.getContext("experimental-webgl");
+    if (!gl) { box.querySelector(".vm-cv-note").textContent = "WebGL indisponível neste navegador"; return; }
+    var VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+    var FS = [
+      "precision mediump float;",
+      "uniform vec2 r;uniform float t;uniform vec2 m;uniform vec3 bg;",
+      "void main(){",
+      " vec2 uv=(gl_FragCoord.xy-0.5*r)/r.y;",
+      " vec2 mo=(m-0.5*r)/r.y;",
+      " float d=length(uv-mo);",
+      " float w=sin(uv.x*4.0+t)*0.35+cos(uv.y*5.0-t*0.8)*0.35;",
+      " float f=smoothstep(0.9,0.0,length(uv)+w*0.4);",
+      " float glow=smoothstep(0.55,0.0,d);",
+      " vec3 a=vec3(0.106,0.075,0.235);",
+      " vec3 b=vec3(0.976,0.451,0.086);",
+      " vec3 c=vec3(0.424,0.294,0.957);",
+      " vec3 col=mix(bg,mix(a,c,f),f*0.85);",
+      " col=mix(col,b,glow*0.55);",
+      " gl_FragColor=vec4(col,1.0);",
+      "}"
+    ].join("\n");
+    function sh(type, src) {
+      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s;
+    }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, "p");
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uM = gl.getUniformLocation(pr, "m"), uBg = gl.getUniformLocation(pr, "bg");
+    var mx = 0, my = 0;
+    function size() {
+      var b = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = b.width * dpr; cv.height = b.height * dpr;
+      gl.viewport(0, 0, cv.width, cv.height);
+      mx = cv.width / 2; my = cv.height / 2;
+    }
+    size(); window.addEventListener("resize", size);
+    pointer(box, function (x, y, on) {
+      if (!on) { mx = cv.width / 2; my = cv.height / 2; return; }
+      var dpr = Math.min(devicePixelRatio || 1, 2);
+      mx = x * dpr; my = cv.height - y * dpr;
+    });
+    loop(box, function (t) {
+      gl.uniform2f(uR, cv.width, cv.height);
+      gl.uniform1f(uT, t / 1400);
+      gl.uniform2f(uM, mx, my);
+      var bg = T.paperRGB.split(",");
+      gl.uniform3f(uBg, bg[0] / 255, bg[1] / 255, bg[2] / 255);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    });
+  };
+// ligar: document.querySelectorAll('[data-fx="shader"]').forEach(function (el) { FX.shader(el, { replay: function () {} }); });
+</script>

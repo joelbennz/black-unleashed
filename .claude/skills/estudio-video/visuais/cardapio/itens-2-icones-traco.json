@@ -1,0 +1,3014 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Ícones de traço",
+ "ordem_categorias": [
+  "Lucide (traço)"
+ ],
+ "fonte": "estudio-video/acervo/icones-traco",
+ "ticket": "OPR-78",
+ "itens": [
+  {
+   "codigo": "video:icone-traco:apple",
+   "nome": "Apple",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de apple; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/apple.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/apple.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/apple.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:arrow-down",
+   "nome": "Arrow down",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de arrow down; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/arrow-down.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/arrow-down.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/arrow-down.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:arrow-right",
+   "nome": "Arrow right",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de arrow right; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/arrow-right.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/arrow-right.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/arrow-right.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:arrow-up-right",
+   "nome": "Arrow up right",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de arrow up right; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/arrow-up-right.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/arrow-up-right.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/arrow-up-right.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:audio-waveform",
+   "nome": "Audio waveform",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de audio waveform; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/audio-waveform.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/audio-waveform.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/audio-waveform.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:award",
+   "nome": "Award",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de award; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/award.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/award.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/award.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:baby",
+   "nome": "Baby",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de baby; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/baby.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/baby.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/baby.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:badge-check",
+   "nome": "Badge check",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de badge check; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/badge-check.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/badge-check.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/badge-check.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:bell",
+   "nome": "Bell",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de bell; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/bell.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/bell.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/bell.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:book-open",
+   "nome": "Book open",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de book open; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/book-open.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/book-open.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/book-open.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:bookmark",
+   "nome": "Bookmark",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de bookmark; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/bookmark.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/bookmark.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/bookmark.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:brain",
+   "nome": "Brain",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de brain; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/brain.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/brain.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/brain.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:briefcase",
+   "nome": "Briefcase",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de briefcase; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/briefcase.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/briefcase.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/briefcase.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:brush",
+   "nome": "Brush",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de brush; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/brush.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/brush.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/brush.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:building-2",
+   "nome": "Building 2",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de building 2; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/building-2.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/building-2.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/building-2.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:cake",
+   "nome": "Cake",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de cake; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/cake.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/cake.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/cake.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:calculator",
+   "nome": "Calculator",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de calculator; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/calculator.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/calculator.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/calculator.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:calendar",
+   "nome": "Calendar",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de calendar; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/calendar.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/calendar.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/calendar.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:camera",
+   "nome": "Camera",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de camera; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/camera.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/camera.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/camera.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:captions",
+   "nome": "Captions",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de captions; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/captions.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/captions.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/captions.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:car",
+   "nome": "Car",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de car; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/car.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/car.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/car.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:chart-bar",
+   "nome": "Chart bar",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de chart bar; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/chart-bar.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/chart-bar.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/chart-bar.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:chart-line",
+   "nome": "Chart line",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de chart line; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/chart-line.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/chart-line.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/chart-line.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:chart-pie",
+   "nome": "Chart pie",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de chart pie; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/chart-pie.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/chart-pie.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/chart-pie.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:check",
+   "nome": "Check",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de check; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/check.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/check.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/check.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:circle-check",
+   "nome": "Circle check",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de circle check; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/circle-check.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/circle-check.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/circle-check.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:circle-help",
+   "nome": "Circle help",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de circle help; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/circle-help.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/circle-help.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/circle-help.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:circle-pause",
+   "nome": "Circle pause",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de circle pause; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/circle-pause.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/circle-pause.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/circle-pause.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:circle-play",
+   "nome": "Circle play",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de circle play; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/circle-play.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/circle-play.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/circle-play.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:circle-x",
+   "nome": "Circle x",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de circle x; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/circle-x.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/circle-x.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/circle-x.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:clipboard-list",
+   "nome": "Clipboard list",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de clipboard list; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/clipboard-list.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/clipboard-list.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/clipboard-list.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:clock",
+   "nome": "Clock",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de clock; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/clock.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/clock.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/clock.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:cloud-upload",
+   "nome": "Cloud upload",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de cloud upload; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/cloud-upload.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/cloud-upload.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/cloud-upload.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:coffee",
+   "nome": "Coffee",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de coffee; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/coffee.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/coffee.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/coffee.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:coins",
+   "nome": "Coins",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de coins; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/coins.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/coins.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/coins.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:corner-down-right",
+   "nome": "Corner down right",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de corner down right; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/corner-down-right.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/corner-down-right.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/corner-down-right.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:credit-card",
+   "nome": "Credit card",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de credit card; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/credit-card.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/credit-card.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/credit-card.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:crop",
+   "nome": "Crop",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de crop; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/crop.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/crop.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/crop.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:crown",
+   "nome": "Crown",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de crown; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/crown.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/crown.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/crown.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:dollar-sign",
+   "nome": "Dollar sign",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de dollar sign; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/dollar-sign.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/dollar-sign.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/dollar-sign.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:download",
+   "nome": "Download",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de download; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/download.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/download.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/download.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:droplet",
+   "nome": "Droplet",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de droplet; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/droplet.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/droplet.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/droplet.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:dumbbell",
+   "nome": "Dumbbell",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de dumbbell; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/dumbbell.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/dumbbell.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/dumbbell.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:eye",
+   "nome": "Eye",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de eye; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/eye.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/eye.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/eye.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:fast-forward",
+   "nome": "Fast forward",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de fast forward; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/fast-forward.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/fast-forward.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/fast-forward.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:file-text",
+   "nome": "File text",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de file text; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/file-text.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/file-text.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/file-text.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:file",
+   "nome": "File",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de file; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/file.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/file.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/file.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:film",
+   "nome": "Film",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de film; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/film.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/film.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/film.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:flame",
+   "nome": "Flame",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de flame; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/flame.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/flame.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/flame.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:folder-open",
+   "nome": "Folder open",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de folder open; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/folder-open.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/folder-open.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/folder-open.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:folder",
+   "nome": "Folder",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de folder; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/folder.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/folder.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/folder.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:frown",
+   "nome": "Frown",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de frown; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/frown.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/frown.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/frown.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:gavel",
+   "nome": "Gavel",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de gavel; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/gavel.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/gavel.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/gavel.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:gift",
+   "nome": "Gift",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de gift; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/gift.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/gift.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/gift.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:globe",
+   "nome": "Globe",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de globe; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/globe.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/globe.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/globe.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:graduation-cap",
+   "nome": "Graduation cap",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de graduation cap; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/graduation-cap.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/graduation-cap.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/graduation-cap.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:hand",
+   "nome": "Hand",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de hand; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/hand.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/hand.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/hand.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:handshake",
+   "nome": "Handshake",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de handshake; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/handshake.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/handshake.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/handshake.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:headphones",
+   "nome": "Headphones",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de headphones; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/headphones.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/headphones.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/headphones.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:heart-pulse",
+   "nome": "Heart pulse",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de heart pulse; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/heart-pulse.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/heart-pulse.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/heart-pulse.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:heart",
+   "nome": "Heart",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de heart; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/heart.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/heart.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/heart.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:hospital",
+   "nome": "Hospital",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de hospital; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/hospital.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/hospital.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/hospital.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:hourglass",
+   "nome": "Hourglass",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de hourglass; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/hourglass.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/hourglass.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/hourglass.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:house",
+   "nome": "House",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de house; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/house.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/house.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/house.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:image",
+   "nome": "Image",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de image; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/image.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/image.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/image.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:info",
+   "nome": "Info",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de info; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/info.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/info.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/info.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:key",
+   "nome": "Key",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de key; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/key.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/key.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/key.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:keyboard",
+   "nome": "Keyboard",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de keyboard; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/keyboard.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/keyboard.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/keyboard.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:landmark",
+   "nome": "Landmark",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de landmark; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/landmark.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/landmark.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/landmark.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:laptop",
+   "nome": "Laptop",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de laptop; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/laptop.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/laptop.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/laptop.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:layers",
+   "nome": "Layers",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de layers; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/layers.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/layers.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/layers.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:layout-template",
+   "nome": "Layout template",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de layout template; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/layout-template.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/layout-template.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/layout-template.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:leaf",
+   "nome": "Leaf",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de leaf; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/leaf.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/leaf.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/leaf.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:lightbulb",
+   "nome": "Lightbulb",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de lightbulb; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/lightbulb.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/lightbulb.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/lightbulb.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:link",
+   "nome": "Link",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de link; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/link.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/link.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/link.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:list-checks",
+   "nome": "List checks",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de list checks; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/list-checks.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/list-checks.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/list-checks.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:loader-circle",
+   "nome": "Loader circle",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de loader circle; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/loader-circle.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/loader-circle.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/loader-circle.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:lock",
+   "nome": "Lock",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de lock; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/lock.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/lock.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/lock.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:magnet",
+   "nome": "Magnet",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de magnet; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/magnet.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/magnet.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/magnet.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:map-pin",
+   "nome": "Map pin",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de map pin; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/map-pin.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/map-pin.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/map-pin.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:maximize",
+   "nome": "Maximize",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de maximize; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/maximize.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/maximize.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/maximize.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:medal",
+   "nome": "Medal",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de medal; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/medal.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/medal.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/medal.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:megaphone",
+   "nome": "Megaphone",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de megaphone; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/megaphone.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/megaphone.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/megaphone.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:menu",
+   "nome": "Menu",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de menu; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/menu.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/menu.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/menu.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:message-circle",
+   "nome": "Message circle",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de message circle; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/message-circle.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/message-circle.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/message-circle.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:mic",
+   "nome": "Mic",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de mic; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/mic.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/mic.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/mic.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:minimize",
+   "nome": "Minimize",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de minimize; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/minimize.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/minimize.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/minimize.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:monitor",
+   "nome": "Monitor",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de monitor; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/monitor.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/monitor.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/monitor.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:moon",
+   "nome": "Moon",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de moon; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/moon.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/moon.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/moon.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:mouse-pointer-2",
+   "nome": "Mouse pointer 2",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de mouse pointer 2; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/mouse-pointer-2.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/mouse-pointer-2.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/mouse-pointer-2.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:move-right",
+   "nome": "Move right",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de move right; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/move-right.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/move-right.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/move-right.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:move",
+   "nome": "Move",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de move; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/move.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/move.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/move.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:music",
+   "nome": "Music",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de music; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/music.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/music.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/music.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:notebook-pen",
+   "nome": "Notebook pen",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de notebook pen; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/notebook-pen.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/notebook-pen.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/notebook-pen.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:palette",
+   "nome": "Palette",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de palette; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/palette.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/palette.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/palette.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:paperclip",
+   "nome": "Paperclip",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de paperclip; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/paperclip.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/paperclip.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/paperclip.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:party-popper",
+   "nome": "Party popper",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de party popper; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/party-popper.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/party-popper.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/party-popper.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:pen-tool",
+   "nome": "Pen tool",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de pen tool; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/pen-tool.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/pen-tool.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/pen-tool.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:percent",
+   "nome": "Percent",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de percent; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/percent.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/percent.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/percent.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:pill",
+   "nome": "Pill",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de pill; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/pill.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/pill.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/pill.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:play",
+   "nome": "Play",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de play; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/play.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/play.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/play.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:plus",
+   "nome": "Plus",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de plus; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/plus.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/plus.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/plus.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:pointer",
+   "nome": "Pointer",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de pointer; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/pointer.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/pointer.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/pointer.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:presentation",
+   "nome": "Presentation",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de presentation; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/presentation.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/presentation.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/presentation.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:receipt",
+   "nome": "Receipt",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de receipt; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/receipt.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/receipt.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/receipt.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:refresh-cw",
+   "nome": "Refresh cw",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de refresh cw; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/refresh-cw.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/refresh-cw.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/refresh-cw.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:repeat",
+   "nome": "Repeat",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de repeat; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/repeat.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/repeat.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/repeat.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:rewind",
+   "nome": "Rewind",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de rewind; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/rewind.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/rewind.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/rewind.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:rocket",
+   "nome": "Rocket",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de rocket; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/rocket.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/rocket.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/rocket.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:ruler",
+   "nome": "Ruler",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de ruler; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/ruler.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/ruler.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/ruler.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:scale",
+   "nome": "Scale",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de scale; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/scale.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/scale.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/scale.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:school",
+   "nome": "School",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de school; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/school.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/school.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/school.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:scissors",
+   "nome": "Scissors",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de scissors; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/scissors.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/scissors.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/scissors.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:search",
+   "nome": "Search",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de search; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/search.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/search.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/search.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:send",
+   "nome": "Send",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de send; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/send.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/send.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/send.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:settings",
+   "nome": "Settings",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de settings; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/settings.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/settings.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/settings.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:share-2",
+   "nome": "Share 2",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de share 2; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/share-2.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/share-2.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/share-2.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:shield",
+   "nome": "Shield",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de shield; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/shield.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/shield.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/shield.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:shopping-bag",
+   "nome": "Shopping bag",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de shopping bag; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/shopping-bag.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/shopping-bag.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/shopping-bag.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:shuffle",
+   "nome": "Shuffle",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de shuffle; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/shuffle.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/shuffle.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/shuffle.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:sliders-horizontal",
+   "nome": "Sliders horizontal",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de sliders horizontal; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/sliders-horizontal.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/sliders-horizontal.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/sliders-horizontal.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:smartphone",
+   "nome": "Smartphone",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de smartphone; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/smartphone.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/smartphone.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/smartphone.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:smile",
+   "nome": "Smile",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de smile; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/smile.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/smile.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/smile.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:sparkles",
+   "nome": "Sparkles",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de sparkles; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/sparkles.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/sparkles.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/sparkles.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:square-check",
+   "nome": "Square check",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de square check; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/square-check.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/square-check.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/square-check.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:star",
+   "nome": "Star",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de star; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/star.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/star.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/star.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:stethoscope",
+   "nome": "Stethoscope",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de stethoscope; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/stethoscope.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/stethoscope.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/stethoscope.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:store",
+   "nome": "Store",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de store; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/store.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/store.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/store.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:sun",
+   "nome": "Sun",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de sun; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/sun.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/sun.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/sun.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:syringe",
+   "nome": "Syringe",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de syringe; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/syringe.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/syringe.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/syringe.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:tag",
+   "nome": "Tag",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de tag; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/tag.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/tag.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/tag.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:target",
+   "nome": "Target",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de target; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/target.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/target.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/target.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:thumbs-up",
+   "nome": "Thumbs up",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de thumbs up; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/thumbs-up.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/thumbs-up.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/thumbs-up.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:ticket",
+   "nome": "Ticket",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de ticket; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/ticket.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/ticket.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/ticket.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:timer",
+   "nome": "Timer",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de timer; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/timer.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/timer.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/timer.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:train-front",
+   "nome": "Train front",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de train front; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/train-front.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/train-front.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/train-front.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:trending-up",
+   "nome": "Trending up",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de trending up; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/trending-up.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/trending-up.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/trending-up.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:triangle-alert",
+   "nome": "Triangle alert",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de triangle alert; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/triangle-alert.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/triangle-alert.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/triangle-alert.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:trophy",
+   "nome": "Trophy",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de trophy; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/trophy.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/trophy.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/trophy.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:type",
+   "nome": "Type",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de type; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/type.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/type.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/type.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:upload",
+   "nome": "Upload",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de upload; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/upload.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/upload.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/upload.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:users",
+   "nome": "Users",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de users; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/users.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/users.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/users.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:utensils",
+   "nome": "Utensils",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de utensils; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/utensils.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/utensils.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/utensils.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:video",
+   "nome": "Video",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de video; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/video.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/video.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/video.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:volume-2",
+   "nome": "Volume 2",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de volume 2; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/volume-2.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/volume-2.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/volume-2.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:wallet",
+   "nome": "Wallet",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de wallet; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/wallet.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/wallet.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/wallet.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:wand-sparkles",
+   "nome": "Wand sparkles",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de wand sparkles; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/wand-sparkles.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/wand-sparkles.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/wand-sparkles.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:x",
+   "nome": "X",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de x; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/x.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/x.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/x.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:zap",
+   "nome": "Zap",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de zap; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/zap.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/zap.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/zap.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  },
+  {
+   "codigo": "video:icone-traco:zoom-in",
+   "nome": "Zoom in",
+   "categoria": "Lucide (traço)",
+   "o_que_faz": "SVG de traço (24 px, cor = currentColor: pinta na cor da marca) · Lucide · ISC",
+   "quando_usar": "lista, passo ou rótulo que fala de zoom in; fica limpo em vídeo de marca e em página",
+   "estado": "pronto (acervo)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/acervo/icones-traco/zoom-in.svg",
+   "aviso": "",
+   "licenca": ".claude/skills/estudio-video/acervo/icones-traco/zoom-in.svg.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "arquivo": ".claude/skills/estudio-video/acervo/icones-traco/zoom-in.svg",
+    "externo": true,
+    "formato": "quadrado",
+    "traco": true
+   },
+   "subaba": "Ícones de traço"
+  }
+ ]
+}

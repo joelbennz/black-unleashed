@@ -1,0 +1,5 @@
+Família: manrope
+Fonte: https://github.com/google/fonts/tree/main/ofl/manrope (repositório oficial do Google Fonts)
+Licença: OFL.txt (SIL Open Font License 1.1), texto ao lado
+Baixado em: 2027-10-26
+sha256 Manrope[wght].ttf: 3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6

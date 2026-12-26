@@ -1,0 +1,78 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- cards-categoria (Categorias com contagem e chips). Sobreposição 1080 x 1920 com alfa. Os cards ficam numa grade
+     (2 colunas por padrão). Cada card vira como uma carta (de lado para de frente) na sua palavra; a contagem conta de
+     0 até o número e os chips (os nomes da categoria) entram em cascata curta. Num `acende` opcional, as bordas
+     acendem uma a uma. Na saída, as cartas viram de volta, em escada, e a caixa some com elas. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .cc { position: absolute; opacity: 0; }
+    .cc-tit { display: inline-block; margin-bottom: 16px; padding: 12px 18px; border-radius: var(--raio); background: rgba(var(--bg-rgb), .88);
+      border: var(--fio) solid var(--line); font: var(--w-rotulo) 26px/1 var(--f-rotulo), monospace; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--numero); opacity: 0; }
+    .cc-grade { display: grid; gap: 16px; perspective: 1400px; align-items: start; }
+    .cc-card { padding: 20px 22px 22px; border-radius: calc(var(--raio) + 4px); background: rgba(var(--panel-rgb), .97);
+      border: var(--fio) solid var(--line2); box-shadow: 0 16px 36px rgba(var(--bg-rgb), .55); opacity: 0;
+      transform-origin: 0% 50%; backface-visibility: hidden; }
+    .cc-cab { display: flex; align-items: center; gap: 14px; }
+    .cc-cab svg, .cc-cab img { flex: none; }
+    .cc-nome { flex: 1; min-width: 0; font: var(--w-apoio) 30px/1.1 var(--f-apoio), sans-serif; color: var(--ink); }
+    .cc-cont { flex: none; font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); font-size: 44px; line-height: 1;
+      color: var(--destaque); font-variant-numeric: tabular-nums; }
+    .cc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .cc-chips span { padding: 8px 14px; border-radius: 999px; border: var(--fio) solid rgba(var(--ink-rgb), .28); background: rgba(var(--bg-rgb), .35);
+      font: var(--w-apoio) 24px/1 var(--f-apoio), sans-serif; color: var(--ink2); white-space: nowrap; opacity: 0; }
+    .cc-chips span.cc-mais { border-style: dashed; color: var(--dim); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-cc" class="cc"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ vira: 0.42, conta: 0.6, chip: 0.18, entre_chips: 0.07, acende: 0.25, sai: 0.3, entre_saidas: 0.06 }, P.ritmo);
+    const C = M.cores, LARG = 840;
+    const box = FX.$("#" + ID + "-cc");
+    const cats = P.categorias || [];
+    const cols = Math.max(1, Math.min(3, P.colunas || (cats.length > 1 ? 2 : 1)));
+    box.innerHTML = (P.titulo ? `<div class="cc-tit">${FX.esc(P.titulo)}</div>` : "") +
+      `<div class="cc-grade" style="grid-template-columns:repeat(${cols}, 1fr)">` +
+      cats.map((c, i) => `<div class="cc-card"><div class="cc-cab">${c.icone ? FX.icone(c.icone, FX.assunto(c.assunto, i), 44) : ""}` +
+        `<div class="cc-nome">${FX.esc(c.nome)}</div>${c.contagem != null ? `<div class="cc-cont">${typeof c.contagem === "number" ? 0 : FX.esc(c.contagem)}</div>` : ""}</div>` +
+        `<div class="cc-chips">${(c.chips || []).map((t) => `<span>${FX.esc(t)}</span>`).join("")}${(c.mais || P.mais) ? `<span class="cc-mais">${FX.esc(c.mais || P.mais)}</span>` : ""}</div></div>`).join("") +
+      "</div>";
+    box.style.width = LARG + "px";
+    const alt = Math.ceil(box.offsetHeight * 1.04);
+    FX.poe(box, LARG, alt, P.lugar);
+
+    const cards = [...box.querySelectorAll(".cc-card")];
+    const t0 = FX.nP(P.titulo && "titulo" in T ? "titulo" : cats[0].palavra);
+    const tS = Math.min(FX.tOu("sai", DUR - 0.6), DUR - RITMO.sai - cards.length * RITMO.entre_saidas - 2 / 30);
+    tl.set(box, { opacity: 1 }, t0);
+    const tit = box.querySelector(".cc-tit");
+    if (tit) FX.ft(tl, tit, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.25 }, t0);
+    cards.forEach((el, i) => {
+      const c = cats[i], t = FX.nP(c.palavra);
+      // Entrada marcante: a carta vira de lado para de frente, presa pela borda esquerda.
+      FX.ft(tl, el, { opacity: 0, rotationY: 90 }, { opacity: 1, rotationY: 0, duration: RITMO.vira, ease: "back.out(1.4)" }, t);
+      const cont = el.querySelector(".cc-cont");
+      if (cont && typeof c.contagem === "number") {
+        const o = { v: 0 };
+        FX.ft(tl, o, { v: 0 }, { v: c.contagem, duration: RITMO.conta, ease: "power2.out", onUpdate: () => { cont.textContent = String(Math.round(o.v)); } }, t + 0.15);
+      }
+      [...el.querySelectorAll(".cc-chips span")].forEach((ch, k) =>
+        FX.ft(tl, ch, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: RITMO.chip, ease: "power2.out" }, t + 0.25 + k * RITMO.entre_chips));
+    });
+    // Opcional: as bordas acendem uma a uma (a contagem total, "tudo isso").
+    if ("acende" in T) cards.forEach((el, i) => tl.to(el, { borderColor: C.destaque, boxShadow: `0 0 30px ${FX.rgba(C.destaque, 0.35)}`, duration: RITMO.acende }, FX.nP("acende") + i * 0.12));
+    // Saída: as cartas viram de volta em escada; a caixa some com a última.
+    cards.forEach((el, i) => tl.to(el, { opacity: 0, rotationY: -90, duration: RITMO.sai, ease: "power2.in" }, tS + i * RITMO.entre_saidas));
+    if (tit) tl.to(tit, { opacity: 0, duration: RITMO.sai }, tS);
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai + cards.length * RITMO.entre_saidas);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

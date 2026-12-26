@@ -1,0 +1,45 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L13 caixa-e-serifa. Sobreposição 1080 x 1920 com alfa. A frase em caixa-alta minúscula e bem espaçada (rótulo da marca) em cima de uma palavra grande em serifa pesada (Playfair Display 900, OFL): a palavra-chave do grupo (ou, sem chave, a última). A grande sobe no tempo dela; a marcada pelo plano fica na cor de destaque. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-cs .lg-cs-linha { white-space: nowrap; font-family: var(--f-rotulo), sans-serif; font-weight: 600; line-height: 1.2; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--ink); text-shadow: 0 2px 4px rgba(var(--bg-rgb), .9), 0 0 14px rgba(var(--bg-rgb), .55); }
+    .lg-cs .lg-cs-grande { margin-top: 6px; white-space: nowrap; font-family: var(--fe-serifa), serif; font-weight: 900; line-height: 1;
+      letter-spacing: -0.02em; color: var(--ink); text-shadow: 0 6px 28px rgba(var(--bg-rgb), .65), 0 2px 4px rgba(var(--bg-rgb), .5); }
+    .lg-cs .lg-cs-grande.lg3-k { color: var(--destaque); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const TAM = P.tamanho || 28, GRANDE = P.tamanho_grande || 140;
+    LEG(tl, {
+      classe: "lg-cs",
+      ritmo: { max_palavras: 5, max_car: 30 },
+      lugar: (caixa, geo) => { caixa.style.top = (P.y != null ? P.y : geo.abaixo(TAM * 1.3 + 6 + GRANDE, P.folga == null ? 50 : P.folga)) + "px"; },
+      monta: (el, g) => {
+        // em cima: a frase em caixa-alta minúscula e espaçada · embaixo: a palavra do grupo grande em serifa pesada
+        const linha = FX.cria("div", "lg-cs-linha", null, el);
+        g.palavras.forEach((w, i) => { w.span = FX.cria("span", "lg3-p", FX.esc(w.limpa), linha); if (i < g.palavras.length - 1) linha.appendChild(document.createTextNode(" ")); });
+        LEG_CABE(linha, 800, TAM, 20);
+        const alvo = g.chave || g.palavras[g.palavras.length - 1];
+        const marcada = !!g.chave && (P.chaves || []).length > 0 && (P.chaves || []).some((c) => String(c).toLowerCase() === alvo.limpa.toLowerCase());
+        g.grande = FX.cria("div", "lg-cs-grande" + (marcada ? " lg3-k" : ""), FX.esc(alvo.limpa.toLowerCase()), el);
+        g.alvo = alvo;
+        LEG_CABE(g.grande, 800, GRANDE, 70);
+      },
+      entra: (tl, el, g, t0) => {
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", immediateRender: false }, t0);
+        tl.fromTo(g.grande, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out", immediateRender: false }, Math.max(t0, g.alvo.t - 2 / 30));
+      },
+      sai: (tl, el, g) => tl.to(el, { opacity: 0, duration: 0.1, ease: "none" }, Math.max(g.ini + 0.1, g.fim - 0.1)),
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

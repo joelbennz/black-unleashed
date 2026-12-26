@@ -1,0 +1,46 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L16 fliperama. Sobreposição 1080 x 1920 com alfa. Letra de pixel (Silkscreen, OFL, licença em
+     licencas/OFL-Silkscreen.txt), caixa-alta, como menu de jogo antigo: sombra dura deslocada (sem desfoque) na cor
+     de destaque, cada palavra surge seca no tempo dela, e a palavra-chave fica "selecionada" com uma seta ▶ que pisca
+     ao lado, como opção de menu. Movimento em passos (nada de suavizar: é pixel). -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-fl .lg3-grupo { white-space: nowrap; font-family: var(--fe-pixel), monospace; font-weight: 700; line-height: 1.25; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--ink); -webkit-font-smoothing: none; font-smooth: never;
+      text-shadow: 0.09em 0.09em 0 var(--sombra-pixel), -0.04em -0.04em 0 rgba(var(--bg-rgb), .9), 0.04em -0.04em 0 rgba(var(--bg-rgb), .9), -0.04em 0.04em 0 rgba(var(--bg-rgb), .9); }
+    .lg-fl .lg3-p { visibility: hidden; }
+    .lg-fl .lg3-k { color: var(--destaque); text-shadow: 0.09em 0.09em 0 rgba(var(--bg-rgb), .95); }
+    .lg-fl .lg-fl-seta { color: var(--destaque); margin-right: .25em; visibility: hidden; text-shadow: 0.09em 0.09em 0 rgba(var(--bg-rgb), .95); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const TAM = P.tamanho || 52, PISCA = 0.267;            // 8 quadros a 30 q/s
+    FX.CENA.style.setProperty("--sombra-pixel", FX.mistura(M.cores.destaque, M.cores.bg, 0.45));
+    LEG(tl, {
+      classe: "lg-fl",
+      ritmo: { max_palavras: 4, max_car: 20 },
+      lugar: (caixa, geo) => { caixa.style.top = (P.y != null ? P.y : geo.abaixo(TAM * 1.3, P.folga == null ? 56 : P.folga)) + "px"; },
+      monta: (el, g) => {
+        if (g.chave) g.seta = FX.cria("span", "lg-fl-seta", "&#9654;", el);
+        g.palavras.forEach((w, i) => { w.span = FX.cria("span", "lg3-p" + (w.chave ? " lg3-k" : ""), FX.esc(w.limpa), el); if (i < g.palavras.length - 1) el.appendChild(document.createTextNode(" ")); });
+        // tamanho em múltiplos de 4 px: o pixel da fonte cai inteiro na grade
+        const px = LEG_CABE(el, 800, TAM, 28);
+        el.style.fontSize = Math.floor(px / 4) * 4 + "px";
+      },
+      entra: (tl, el, g, t0) => tl.set(el, { opacity: 1 }, t0),
+      palavra: (tl, s, w, g, t) => {
+        tl.set(s, { visibility: "visible" }, t);
+        if (w.chave && g.seta) for (let tt = t, on = true; tt < g.fim - 0.05; tt += PISCA, on = !on) tl.set(g.seta, { visibility: on ? "visible" : "hidden" }, tt);
+      },
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

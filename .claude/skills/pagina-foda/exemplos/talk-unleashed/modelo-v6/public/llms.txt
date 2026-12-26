@@ -1,0 +1,26 @@
+# Talk Unleashed IA
+
+> Agentes de venda com IA que conversam com cada pessoa do Instagram e do WhatsApp de um negócio, o ano inteiro. O dono fala por cerca de 2 minutos (um áudio) e o agente nasce. Produto do Fractal de Vendas. Roda dentro do Claude.
+
+## O que é
+- Público: quem vende serviço, mentoria, consultoria, curso ou produto pelo Instagram ou WhatsApp; estrategistas, experts e agências que não querem depender de técnico.
+- Mecanismo: o Fractal de Vendas, um agente para cada momento da jornada (quem não te conhece, quem te segue, quem deixou o contato, quem já comprou), um cérebro só, ninguém descartado.
+
+## Os três agentes
+- Agente Criador: recebe o áudio, faz as perguntas que faltam, desenha o Mapa do agente, roda dezenas de simulações e coloca no ar.
+- Vigia: olha cada conversa a cada minuto, socorre a que travou e conserta a instrução para o erro não voltar.
+- Oráculo: cruza conversas, Instagram, contatos e compras; aponta gargalo, padrão e oportunidade.
+
+## Oferta
+- Licença de 1 ano: 12x de R$ 49,70 ou R$ 497 à vista.
+- Garantia do primeiro agente: se em 7 dias o primeiro agente não estiver no ar, ou se não for para você, devolução integral.
+- Requisitos: uma assinatura do Claude e os canais (Instagram profissional; WhatsApp Web ou API oficial).
+
+## Perguntas frequentes
+- Preciso saber criar agente? Não. Escolhe o objetivo, parte de um modelo pronto e conversa com o Agente Criador.
+- Vai parecer robô? Não. O agente escuta a resposta, muda o caminho e manda o áudio do dono.
+- Substitui o CRM? Para a conversa, sim (Kanban, ficha, histórico, etiquetas).
+- Dados: ficam nas contas do cliente.
+
+## Páginas
+- [Página de vendas](/): oferta completa, comparação e perguntas.

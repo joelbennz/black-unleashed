@@ -1,0 +1,149 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- paineis-de-vidro (Três vidros em profundidade, um por passo). Cena cheia 1080 x 1920 com o bruto e o recorte
+     dentro: primeiro e último quadro são o bruto intocado. Painéis de vidro fosco flutuam em alturas e profundidades
+     diferentes ao redor da pessoa; um fica ATRÁS dela (o recorte passa na frente). Cada painel entra na palavra do
+     passo que mostra (número + frase curta), vindo de um pouco mais longe para o lugar, e flutua devagar; o vidro
+     desfoca e clareia o que está atrás. Na palavra "sai" saem juntos. Em close, só dois painéis menores. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .pv-camada { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .pv-painel { position: absolute; opacity: 0; transform-origin: 50% 50%; }
+    .pv-vidro { position: relative; box-sizing: border-box; padding: 26px 30px 30px; border-radius: var(--raio);
+      background: linear-gradient(140deg, rgba(var(--ink-rgb), .20), rgba(var(--ink-rgb), .06) 46%, rgba(var(--panel-rgb), .22));
+      border: var(--fio) solid rgba(var(--line2-rgb), .9);
+      -webkit-backdrop-filter: blur(22px) brightness(1.18) saturate(1.08); backdrop-filter: blur(22px) brightness(1.18) saturate(1.08);
+      box-shadow: 0 24px 60px rgba(var(--bg-rgb), .45), inset 0 1px 0 rgba(var(--ink-rgb), .35); overflow: hidden; }
+    .pv-num { font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo);
+      color: var(--destaque); line-height: 1; font-variant-numeric: tabular-nums; }
+    .pv-frase { font-family: var(--f-apoio), sans-serif; font-weight: var(--w-apoio); color: var(--ink); line-height: 1.18;
+      margin-top: 12px; }
+    .pv-atras .pv-vidro { box-shadow: 0 12px 30px rgba(var(--bg-rgb), .35), inset 0 1px 0 rgba(var(--ink-rgb), .25); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-atras" class="pv-camada"></div>
+      <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      <div id="__ID__-frente" class="pv-camada"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ entra: 0.55, sai: 0.4, boia: 7, periodo: 3.2, longe: 0.72 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+
+    // ---------- close: só dois painéis, menores (ESPEC §25, Dados da cena) ----------
+    const close = P.close != null ? !!P.close : R.h / 1920 >= 0.36;
+    let passos = (P.passos || []).slice(0, 3);
+    if (close && passos.length > 2) {
+      console.warn(`paineis-de-vidro: close (rosto ${Math.round(R.h)} px): ficam 2 painéis de ${passos.length}`);
+      passos = passos.slice(0, 2);
+    }
+    if (!passos.length) throw new Error("paineis-de-vidro: sem passos");
+    const PW = close ? 380 : 460;                                  // largura do painel
+    const NUM = close ? 62 : 76, FR = close ? 32 : 38;             // corpo do número e da frase
+    const PH = 26 + NUM + 12 + 2 * FR * 1.18 + 30;                 // altura com frase de até 2 linhas
+    const ATRAS = 0.86;                                            // o painel de trás é menor (mais fundo)
+
+    // ---------- onde cada painel mora ----------
+    // Lado 1 = o lado com mais parede livre ao lado do rosto; lado 2 = o outro. Painel 1 na frente, acima da cabeça, no
+    // lado 1; painel 3 na frente, abaixo do queixo, no lado 1. Painel 2 ATRÁS da pessoa, no lugar em que mais dele fica
+    // à vista: encostado ao lado da cabeça (a borda de dentro passa por trás dela) ou acima da cabeça. O corpo é
+    // estimado pela caixa do rosto (cabeça + tronco). Painel da frente nunca sobre olhos e boca.
+    const livreEsq = R.zona[0] - Z.x0, livreDir = Z.x1 - R.zona[2];
+    const lado1 = P.lado || (livreEsq >= livreDir ? "esq" : "dir");
+    const lado2 = lado1 === "esq" ? "dir" : "esq";
+    const xLado = (lado, w, recuo) => (lado === "esq" ? Z.x0 + (recuo || 0) : Z.x1 - w - (recuo || 0));
+    const yTopo = Math.max(Z.y0 + 20, R.topo - PH - 80);
+    const yBaixo = Math.min(Z.y1 - PH, Math.max(R.queixo + 0.45 * R.h, yTopo + PH + 40));
+    const corpoEst = [[R.zona[0], R.topo, R.zona[2], R.queixo + 0.3 * R.h],
+      [R.cx - 1.6 * R.w, R.queixo + 0.25 * R.h, R.cx + 1.6 * R.w, 1920]];
+    const cobre = (b) => corpoEst.reduce((s, c) => s + Math.max(0, Math.min(b[2], c[2]) - Math.max(b[0], c[0])) *
+      Math.max(0, Math.min(b[3], c[3]) - Math.max(b[1], c[1])), 0) / ((b[2] - b[0]) * (b[3] - b[1]));
+    const w2 = PW * ATRAS, h2 = PH * ATRAS;
+    const candidatos = [];
+    [lado2, lado1].forEach((l) => {
+      const x = l === "esq" ? Math.max(Z.x0, R.zona[0] + 0.2 * w2 - w2) : Math.min(Z.x1 - w2, R.zona[2] - 0.2 * w2);
+      [R.y - 0.1 * R.h, R.topo + 0.05 * R.h].forEach((y) => candidatos.push({ lado: l, x, y: FX.prende(y, Z.y0, Z.y1 - h2) }));
+    });
+    candidatos.push({ lado: lado2, x: R.cx - w2 / 2, y: FX.prende(R.topo - 0.55 * h2, Z.y0, Z.y1 - h2) });
+    const naFrente = [[xLado(lado1, PW), yTopo, xLado(lado1, PW) + PW, yTopo + PH], [xLado(lado1, PW), yBaixo, xLado(lado1, PW) + PW, yBaixo + PH]];
+    const bateFrente = (b) => naFrente.some((f) => !(b[2] < f[0] || f[2] < b[0] || b[3] < f[1] || f[3] < b[1]));
+    candidatos.forEach((c) => {
+      const b = [c.x, c.y, c.x + w2, c.y + h2];
+      c.visivel = 1 - Math.min(1, cobre(b)) - (bateFrente(b) ? 0.35 : 0);
+    });
+    const tras = candidatos.reduce((a, c) => (c.visivel > a.visivel + 0.02 ? c : a));
+    if (tras.visivel < 0.5) console.warn(`paineis-de-vidro: pouca parede livre: só ${Math.round(tras.visivel * 100)}% do painel de trás fica à vista`);
+    const vagas = [
+      { lado: lado1, x: xLado(lado1, PW, 0), y: yTopo, atras: false, esc: 1 },
+      { lado: tras.lado, x: tras.x, y: tras.y, atras: true, esc: ATRAS },
+      { lado: lado1, x: xLado(lado1, PW, close ? 0 : 30), y: yBaixo, atras: false, esc: 1 },
+    ];
+    const ordem = close ? [0, 1] : [0, 1, 2];
+    const ocupa = [];
+    const paineis = passos.map((p, i) => {
+      const v = vagas[ordem[i]];
+      const w = PW * v.esc, h = PH * v.esc;
+      let y = v.y;
+      if (!v.atras) {
+        const caixa = () => [v.x, y, v.x + w, y + h];
+        if (FX.tocaRosto(caixa())) y = Math.max(Z.y0, R.olhos_boca[1] - h - 24);
+        if (FX.tocaRosto(caixa())) y = Math.min(Z.y1 - h, R.olhos_boca[3] + 24);
+        if (FX.tocaRosto(caixa())) console.warn(`paineis-de-vidro: o painel ${i + 1} toca olhos ou boca (plano fechado demais)`);
+      }
+      ocupa.push([v.x, y, v.x + w, y + h]);
+      const el = FX.cria("div", "pv-painel" + (v.atras ? " pv-atras" : ""), "", FX.$(`#${ID}-${v.atras ? "atras" : "frente"}`));
+      el.id = `${ID}-p${i + 1}`;
+      const boia = FX.cria("div", "pv-boia", "", el);
+      const vidro = FX.cria("div", "pv-vidro",
+        `<div class="pv-num">${FX.esc(p.numero != null ? p.numero : String(i + 1).padStart(2, "0"))}</div>` +
+        `<div class="pv-frase">${FX.esc(p.texto || "")}</div>`, boia);
+      Object.assign(el.style, { left: v.x + "px", top: y + "px", width: PW + "px" });
+      gsap.set(el, { scale: v.esc, transformOrigin: "0% 0%" });
+      if (v.atras && v.lado === "dir") vidro.style.textAlign = "right";   // texto do lado que fica à vista
+      Object.assign(vidro.style, { width: PW + "px", minHeight: PH + "px" });
+      vidro.querySelector(".pv-num").style.fontSize = NUM + "px";
+      vidro.querySelector(".pv-frase").style.fontSize = FR + "px";
+      if (String(p.texto || "").length > 46) console.warn(`paineis-de-vidro: frase do passo ${i + 1} longa (${p.texto.length} car.): passa de 2 linhas`);
+      return { el, boia, v, p };
+    });
+    // painéis da frente que se cruzam: avisa (a cena pede menos passos ou outro lado)
+    for (let a = 0; a < ocupa.length; a++) for (let b = a + 1; b < ocupa.length; b++) {
+      const A = ocupa[a], B = ocupa[b];
+      if (!paineis[a].v.atras && !paineis[b].v.atras && !(A[2] < B[0] || B[2] < A[0] || A[3] < B[1] || B[3] < A[1]))
+        console.warn(`paineis-de-vidro: os painéis ${a + 1} e ${b + 1} se cruzam`);
+    }
+    FX.CENA.dataset.paineis = `${paineis.length} painel(is), lado ${lado1}, ${close ? "close" : "médio/aberto"}`;
+
+    // ---------- tempos presos à palavra ----------
+    const tS = FX.nP("sai");
+    const t0 = FX.nP(paineis[0].p.palavra);
+    // O recorte só aparece enquanto há vidro (fora disso o quadro é o bruto puro, sem a compressão do recorte).
+    const rec = FX.$(`#${ID}-rec`);
+    tl.set(rec, { opacity: 0 }, 0);
+    tl.set(rec, { opacity: 1 }, t0);
+    paineis.forEach(({ el, boia, v, p }, i) => {
+      const tE = FX.nP(p.palavra);
+      // entra de um pouco mais longe: menor, mais fundo (desfocado) e deslocado para fora, assentando sem quicar
+      const fora = (v.lado === "esq" ? -1 : 1) * 40;
+      tl.fromTo(el, { opacity: 0, scale: v.esc * RITMO.longe, x: fora, y: 30, filter: "blur(8px)" },
+        { opacity: v.atras ? 0.92 : 1, scale: v.esc, x: 0, y: 0, filter: "blur(0px)", duration: RITMO.entra, ease: "power3.out" }, tE);
+      // flutuação lenta e contínua, defasada por painel
+      if (tS - (tE + RITMO.entra) > 0.4) FX.flutua(tl, boia, tE + RITMO.entra * 0.6, tS, RITMO.boia * (v.atras ? 0.6 : 1), RITMO.periodo + i * 0.45);
+      // saem juntos
+      tl.to(el, { opacity: 0, scale: v.esc * 0.92, y: -20, filter: "blur(6px)", duration: RITMO.sai, ease: "power2.in" }, tS);
+      const leitura = 0.5 + 0.3 * String(p.texto || "").split(/\s+/).length;
+      if (tS - (tE + RITMO.entra) < leitura) console.warn(`paineis-de-vidro: passo ${i + 1} fica ${(tS - tE - RITMO.entra).toFixed(2)} s (leitura pede ${leitura.toFixed(2)} s)`);
+    });
+    tl.set(rec, { opacity: 0 }, tS + RITMO.sai);
+    tl.set(paineis.map((o) => o.boia), { y: 0 }, tS + RITMO.sai);
+    if (tS + RITMO.sai > DUR) console.warn("paineis-de-vidro: a saída não termina antes do fim da cena");
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

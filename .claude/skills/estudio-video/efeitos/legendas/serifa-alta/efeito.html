@@ -1,0 +1,38 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L11 serifa-alta. Sobreposição 1080 x 1920 com alfa. Serifa alta e fina (Instrument Serif, OFL) em tom creme (o ink da marca levemente aquecido); as palavras-chave em itálico na cor de destaque. Cada palavra sobe e aparece no tempo dela; a chave entra um pouco maior e assenta. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-sa .lg3-grupo { white-space: nowrap; font-family: var(--fe-serifa), serif; font-weight: 400; line-height: 1.02; letter-spacing: -0.01em;
+      color: var(--cor-creme); text-shadow: 0 4px 24px rgba(var(--bg-rgb), .7), 0 1px 3px rgba(var(--bg-rgb), .6); }
+    .lg-sa .lg3-p { display: inline-block; }
+    .lg-sa .lg3-k { font-style: italic; color: var(--destaque); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const TAM = P.tamanho || 92;
+    FX.CENA.style.setProperty("--cor-creme", LEG_QUENTE(0.12));
+    LEG(tl, {
+      classe: "lg-sa",
+      ritmo: { max_palavras: 4, max_car: 18 },
+      lugar: (caixa, geo) => { caixa.style.top = (P.y != null ? P.y : geo.abaixo(TAM * 1.05, P.folga == null ? 50 : P.folga)) + "px"; },
+      monta: (el, g) => {
+        g.palavras.forEach((w, i) => { w.span = FX.cria("span", "lg3-p" + (w.chave ? " lg3-k" : ""), FX.esc(w.limpa), el); if (i < g.palavras.length - 1) el.appendChild(document.createTextNode(" ")); });
+        LEG_CABE(el, 800, TAM, 56);
+      },
+      entra: (tl, el, g, t0) => tl.set(el, { opacity: 1 }, t0),
+      palavra: (tl, s, w, g, t) => w.chave
+        ? tl.fromTo(s, { opacity: 0, y: 14, scale: 1.12 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, t)
+        : tl.fromTo(s, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, t),
+      sai: (tl, el, g) => tl.to(el, { opacity: 0, duration: 0.12, ease: "power1.in" }, Math.max(g.ini + 0.1, g.fim - 0.12)),
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

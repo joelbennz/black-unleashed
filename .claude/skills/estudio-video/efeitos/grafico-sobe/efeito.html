@@ -1,0 +1,147 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- grafico-sobe (A linha que dispara). Cena cheia 1080 x 1920 com o bruto e o recorte dentro: primeiro e último
+     quadro são o bruto intocado. Na palavra "inicio", atrás da pessoa, uma grade fina aparece e uma linha de gráfico
+     se desenha devagar da esquerda para a direita, quase plana. Na palavra "dispara" ela sobe rápido, assenta, e um
+     ponto brilha e pulsa na ponta; um rótulo curto aparece no alto. Números no eixo só se reais (P.eixo). A pessoa
+     (recorte) fica na frente: a linha passa atrás dela. Na palavra "sai" tudo some e volta o bruto. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .gs-escuro { background: var(--bg); opacity: 0; }
+    .gs-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .gs-grade line { stroke: var(--line); stroke-width: 1.5; }
+    .gs-linha { fill: none; stroke: var(--destaque); stroke-linecap: round; stroke-linejoin: round; }
+    .gs-area { opacity: 0; }
+    .gs-ponto { fill: var(--destaque); }
+    .gs-anel { fill: none; stroke: var(--destaque); stroke-width: 3; }
+    .gs-eixo { position: absolute; font-family: var(--f-rotulo), monospace; font-weight: var(--w-rotulo); color: var(--dim);
+      letter-spacing: .04em; white-space: nowrap; opacity: 0; }
+    .gs-rotulo { position: absolute; white-space: nowrap; opacity: 0; display: flex; align-items: center; gap: 12px;
+      font-family: var(--f-rotulo), monospace; font-weight: var(--w-rotulo); letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink); background: rgba(var(--panel-rgb), .82); border: var(--fio) solid var(--line2); border-radius: var(--raio); }
+    .gs-rotulo i { width: 12px; height: 12px; border-radius: 50%; background: var(--destaque); flex: none; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-escuro" class="fx-cheio gs-escuro"></div>
+      <div id="__ID__-grafico" class="fx-cheio"></div>
+      <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      <div id="__ID__-frente" class="fx-cheio"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    // grade = s da grade aparecendo; sobe = s da subida (rápida, assenta); pulsos = vezes que o ponto pulsa;
+    // pulso = s de cada pulso; rotulo = s depois do disparo; some = s da saída.
+    const RITMO = Object.assign({ grade: 0.35, sobe: 0.55, pulsos: 3, pulso: 0.7, rotulo: 0.3, some: 0.25 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+    const tI = FX.nP("inicio"), tD = FX.nP("dispara"), tS = FX.nP("sai");
+    if (!(tI < tD && tD < tS)) throw new Error("grafico-sobe: a ordem é inicio < dispara < sai");
+
+    // ---------- a área do gráfico: a largura da zona segura; da altura do alto da zona até os ombros ----------
+    const gx0 = Z.x0, gx1 = Z.x1;
+    const gy0 = Z.y0 + 120;                                                   // o topo da subida (abaixo do rótulo)
+    const gy1 = Math.min(FX.BAIXO - 40, Math.max(R.queixo + 0.5 * R.h, gy0 + 520));   // a base: altura dos ombros
+    const larg = gx1 - gx0, alt = gy1 - gy0;
+    // a linha: plana com um tremor pequeno até o ponto de virada, depois sobe até o canto de cima
+    const virada = FX.prende(P.virada || 0.68, 0.45, 0.85);
+    const acaso = FX.acaso(17);
+    const pts = [];
+    const nPlano = 9;
+    for (let i = 0; i <= nPlano; i++) {
+      const u = (i / nPlano) * virada;
+      pts.push([gx0 + u * larg, gy1 - 0.08 * alt * (i / nPlano) - (i && i < nPlano ? (acaso() - 0.5) * 0.06 * alt : 0)]);
+    }
+    const plano = pts.slice();
+    // subida: curva que acelera para cima (o "disparo")
+    const [vx, vy] = pts[pts.length - 1];
+    const fimX = gx0 + larg * 0.97, fimY = gy0;
+    const nSobe = 8;
+    for (let i = 1; i <= nSobe; i++) {
+      const u = i / nSobe;
+      pts.push([vx + (fimX - vx) * u, vy + (fimY - vy) * Math.pow(u, 1.9)]);
+    }
+    const d = (lista) => lista.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = (pai, html) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("class", "gs-svg"); s.setAttribute("viewBox", "0 0 1080 1920"); s.innerHTML = html; pai.appendChild(s); return s; };
+    const espessura = Math.max(6, (M.forma.fio || 1.5) * 4);
+    let grade = "";
+    for (let i = 0; i <= 4; i++) { const y = gy0 + (alt * i) / 4; grade += `<line x1="${gx0}" y1="${y}" x2="${gx1}" y2="${y}"/>`; }
+    for (let i = 0; i <= 6; i++) { const x = gx0 + (larg * i) / 6; grade += `<line x1="${x}" y1="${gy0}" x2="${x}" y2="${gy1}"/>`; }
+    const s = svg(FX.$(`#${ID}-grafico`), `
+      <defs><linearGradient id="${ID}-gsdeg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${M.cores.destaque}" stop-opacity=".28"/><stop offset="1" stop-color="${M.cores.destaque}" stop-opacity="0"/>
+      </linearGradient></defs>
+      <g class="gs-grade" opacity="0">${grade}</g>
+      <path class="gs-area" d="${d(pts)} L ${fimX} ${gy1} L ${gx0} ${gy1} Z" fill="url(#${ID}-gsdeg)"/>
+      <path class="gs-linha" d="${d(pts)}" stroke-width="${espessura}" style="filter:${FX.brilho(M.cores.destaque)}"/>
+      <circle class="gs-anel" r="${espessura * 1.6}" opacity="0"/>
+      <circle class="gs-ponto" r="${espessura * 1.35}" opacity="0" style="filter:${FX.brilho(M.cores.destaque, 1.2)}"/>`);
+    const gGrade = s.querySelector(".gs-grade"), linha = s.querySelector(".gs-linha"), area = s.querySelector(".gs-area");
+    const ponto = s.querySelector(".gs-ponto"), anel = s.querySelector(".gs-anel");
+    const L = linha.getTotalLength();
+    const tmp = document.createElementNS(NS, "path"); tmp.setAttribute("d", d(plano)); s.appendChild(tmp);
+    const Lp = tmp.getTotalLength(); tmp.remove();
+    linha.style.strokeDasharray = `${L} ${L + 10}`;
+    linha.style.strokeDashoffset = L;
+    const prog = { u: 0 };
+    const desenha = () => {
+      linha.style.strokeDashoffset = L - prog.u;
+      const p = linha.getPointAtLength(Math.max(0.01, prog.u));
+      ponto.setAttribute("cx", p.x); ponto.setAttribute("cy", p.y);
+      anel.setAttribute("cx", p.x); anel.setAttribute("cy", p.y);
+    };
+    desenha();
+
+    // ---------- eixo (só números reais) e rótulo ----------
+    const frente = FX.$(`#${ID}-frente`);
+    const eixo = (P.eixo || []).map((txt, i, a) => {
+      const el = FX.cria("div", "gs-eixo", FX.esc(txt), FX.$(`#${ID}-grafico`));
+      const y = gy1 - (alt * i) / Math.max(1, a.length - 1);
+      Object.assign(el.style, { left: gx0 + 10 + "px", top: Math.round(y - 34) + "px", fontSize: "24px" });
+      return el;
+    });
+    let rot = null;
+    if (P.rotulo) {
+      rot = FX.cria("div", "gs-rotulo", `<i></i>${FX.esc(P.rotulo)}`, frente);
+      const fz = 30, w = FX.largEtiqueta(P.rotulo, false, fz) + 30;
+      const x = FX.prende(fimX - w + 20, Z.x0, Z.x1 - w), y = Math.max(Z.y0, fimY - 110);
+      Object.assign(rot.style, { left: Math.round(x) + "px", top: Math.round(y) + "px", height: "70px", padding: "0 24px", fontSize: fz + "px" });
+      if (FX.tocaRosto([x, y, x + w, y + 70])) console.warn("grafico-sobe: o rótulo toca olhos ou boca");
+    }
+    if (R.topo < gy0 + 0.3 * alt && R.cx > gx0 + virada * larg - 60) console.warn("grafico-sobe: a cabeça está no caminho da subida: o disparo fica escondido atrás da pessoa");
+
+    // ---------- tempos presos à palavra ----------
+    const rec = FX.$(`#${ID}-rec`), escuro = FX.$(`#${ID}-escuro`);
+    tl.set(rec, { opacity: 0 }, 0);
+    tl.set(rec, { opacity: 1 }, tI);
+    tl.fromTo(escuro, { opacity: 0 }, { opacity: P.escurece != null ? P.escurece : 0.3, duration: RITMO.grade, ease: "power1.out", immediateRender: false }, tI);
+    tl.fromTo(gGrade, { attr: { opacity: 0 } }, { attr: { opacity: 0.55 }, duration: RITMO.grade, ease: "power1.out", immediateRender: false }, tI);
+    tl.set(ponto, { attr: { opacity: 1 } }, tI);
+    eixo.forEach((el) => tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: RITMO.grade, immediateRender: false }, tI));
+    // desenho lento e plano até a palavra; subida rápida que assenta
+    tl.fromTo(prog, { u: 0 }, { u: Lp, duration: tD - tI, ease: "none", onUpdate: desenha, immediateRender: false }, tI);
+    tl.fromTo(prog, { u: Lp }, { u: L, duration: RITMO.sobe, ease: "expo.out", onUpdate: desenha, immediateRender: false }, tD);
+    tl.fromTo(area, { opacity: 0 }, { opacity: 1, duration: RITMO.sobe, ease: "power2.out", immediateRender: false }, tD + RITMO.sobe * 0.5);
+    tl.fromTo(ponto, { attr: { r: espessura * 1.35 } }, { attr: { r: espessura * 2.1 }, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, tD + RITMO.sobe * 0.8);
+    for (let i = 0; i < RITMO.pulsos; i++) {
+      const t0 = tD + RITMO.sobe + i * RITMO.pulso;
+      if (t0 + RITMO.pulso > tS) break;
+      tl.fromTo(anel, { attr: { r: espessura * 1.6, opacity: 0.9 } }, { attr: { r: espessura * 5, opacity: 0 }, duration: RITMO.pulso, ease: "power2.out", immediateRender: false }, t0);
+    }
+    if (rot) tl.fromTo(rot, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out", immediateRender: false }, tD + RITMO.rotulo);
+    if (tD - tI < 1.0) console.warn(`grafico-sobe: o desenho plano dura só ${(tD - tI).toFixed(2)} s antes do disparo`);
+    if (rot && tS - (tD + RITMO.rotulo) < 1.0) console.warn("grafico-sobe: o rótulo fica pouco tempo para ler");
+    // sai
+    tl.to([s, ...eixo, ...(rot ? [rot] : []), escuro], { opacity: 0, duration: RITMO.some, ease: "power2.in" }, tS);
+    tl.set(rec, { opacity: 0 }, tS + RITMO.some);
+    if (tS + RITMO.some > DUR) console.warn("grafico-sobe: não sai antes do fim da cena");
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

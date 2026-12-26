@@ -1,0 +1,28 @@
+<!--
+  Efeito 15 · Embaralhar letras (Texto tratado por partes)
+  As letras giram como painel de aeroporto e vão travando da esquerda para a direita. Combina com tecnologia, contagem e revelação de nome.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.scramble(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="scramble">
+        <div class="vm-text-zone"><div class="vm-scramble" data-final="EM MOVIMENTO">EM MOVIMENTO</div></div>
+      </div>
+
+<script>
+/* 15 */ FX.scramble = function (box, api) {
+    var el = box.querySelector(".vm-scramble"), fin = el.getAttribute("data-final");
+    var pool = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&/*+", raf;
+    function run() {
+      cancelAnimationFrame(raf);
+      var t0 = performance.now();
+      (function step(t) {
+        var locked = Math.floor((t - t0) / 90), out = "";
+        for (var i = 0; i < fin.length; i++)
+          out += fin[i] === " " ? " " : (i < locked ? fin[i] : pool[(Math.random() * pool.length) | 0]);
+        el.textContent = out;
+        if (locked <= fin.length) raf = requestAnimationFrame(step);
+      })(t0);
+    }
+    api.replay(onEnter(box, run));
+  };
+// ligar: document.querySelectorAll('[data-fx="scramble"]').forEach(function (el) { FX.scramble(el, { replay: function () {} }); });
+</script>

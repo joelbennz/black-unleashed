@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-campo="titulo_pagina">Sua Marca ✦ Sua profissão em Sua cidade</title>
+    <meta name="description" content="Descrição curta do seu serviço, com o que você faz, para quem e onde atende." data-campo="descricao_pagina">
+
+    <!-- ================= CONFIGURAÇÃO DA PÁGINA =================
+         Troque aqui o número e a mensagem do WhatsApp: todos os botões com [data-whatsapp] usam estes dois valores. -->
+    <script data-campo="whatsapp_numero">
+        document.documentElement.classList.add('js');
+        window.CONFIG_PAGINA = {
+            whatsapp: '5500000000000', // campo whatsapp_numero: DDI + DDD + número, só dígitos (ex.: 5511999999999)
+        };
+    </script>
+    <script data-campo="whatsapp_mensagem">
+        window.CONFIG_PAGINA.mensagem = 'Olá! Vim pelo site e quero saber mais sobre o atendimento.'; // campo whatsapp_mensagem: texto que já aparece escrito no WhatsApp
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Site de prestação de serviço 01 (claro azulado e preto, destaques em itálico)
+   Site de uma página para profissional que atende por agendamento (consultório, escritório,
+   clínica, consultoria): cabeçalho fixo, hero com foto, faixa de números, para quem é,
+   serviços em carrossel, tabela comparativa, depoimentos em vídeo, processo em 3 passos,
+   sobre, endereço com mapa, perguntas frequentes e rodapé. Os textos são descritivos:
+   cada um diz o que deve ser escrito no lugar dele.
+
+   Tokens:      cores (--cor-principal = cor_principal, --cor-clara = cor_clara e derivadas por color-mix),
+                degradês de destaque, fontes, escala de texto (--fs-*), espaçamento (--esp-*, --secao-y,
+                --gutter), larguras, raios (--raio-*), sombras, movimento (--dur-*, --ease, --deslocamento, --desfoque)
+   Fontes:      Manrope (títulos, texto e botões: 400, 600 e 700) e Playfair Display (itálico 600 nos trechos
+                em destaque; 600 nos títulos do carrossel), do Google Fonts
+   Componentes: .marca, .botao (--claro), .destaque (--claro), .tag-pilula, .estrela, .titulo-secao, .subtitulo-secao,
+                .card, .icone-redondo, .selo-divisor, .carrossel, .tabela-comparativa, .card-video,
+                .passo, .selo-passo, .numeros (--linhas), .faq
+   Seções:      .cabecalho, .hero, .faixa-numeros, .para-quem, .solucoes, .comparativo, .depoimentos,
+                .processo, .sobre, .endereco, .faq-secao, .rodape (.secao-escura = fundo preto)
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores que o aluno troca */
+    --cor-principal: #0C0C0D;   /* data-campo="cor_principal": títulos, botões, fundos escuros, selos e tabela */
+    --cor-clara: #F1F5FF;       /* data-campo="cor_clara": fundo da página e textos sobre o fundo escuro */
+    --cor-principal-suave: #2B2C2E;  /* fim do degradê dos destaques e dos botões */
+
+    /* Derivadas */
+    --cor-fundo: var(--cor-clara);
+    --cor-superficie: #fff;                                                              /* cards, tabela, perguntas */
+    --cor-card: color-mix(in srgb, var(--cor-clara) 55%, #fff);                       /* cards (para quem é, depoimentos, perguntas): a cor da página um pouco mais clara */
+    --cor-borda-card: color-mix(in srgb, var(--cor-principal) 6%, transparent);          /* borda quase transparente dos cards */
+    --cor-fundo-escuro: var(--cor-principal);                                            /* soluções, sobre */
+    --cor-fundo-escuro-2: color-mix(in srgb, var(--cor-principal) 94%, var(--cor-clara)); /* faixa de números, endereço, rodapé */
+    --cor-borda: color-mix(in srgb, var(--cor-principal) 12%, var(--cor-clara));
+    --cor-borda-escura: color-mix(in srgb, var(--cor-clara) 16%, transparent);           /* linhas sobre fundo escuro */
+    --cor-titulo: var(--cor-principal);
+    --cor-texto: color-mix(in srgb, var(--cor-principal) 72%, var(--cor-clara));
+    --cor-texto-claro: color-mix(in srgb, var(--cor-clara) 78%, var(--cor-principal));   /* texto corrido sobre fundo escuro */
+    --cor-cinza-tabela: color-mix(in srgb, var(--cor-principal) 38%, var(--cor-clara));  /* coluna "jeito comum" da tabela */
+    --cor-texto-tabela: color-mix(in srgb, var(--cor-principal) 55%, var(--cor-clara));
+
+    /* Degradês */
+    --grad-destaque: linear-gradient(110deg, var(--cor-principal) 0%, var(--cor-principal-suave) 100%);
+    --grad-destaque-claro: linear-gradient(110deg, var(--cor-clara) 0%, color-mix(in srgb, var(--cor-clara) 72%, var(--cor-principal)) 100%); /* destaques sobre fundo escuro */
+    --grad-botao: linear-gradient(110deg, var(--cor-principal) 0%, var(--cor-principal-suave) 100%);
+
+    /* Fontes */
+    --fonte-titulo: "Manrope", system-ui, sans-serif;
+    --fonte-texto: "Manrope", system-ui, sans-serif;
+    --fonte-destaque: "Playfair Display", Georgia, serif;   /* trechos em destaque: itálico 600 */
+    --peso-destaque: 600;
+
+    /* Tamanhos de texto */
+    --fs-h1: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);          /* 32 → 44   headline do hero */
+    --fs-h2: clamp(1.75rem, 1.35rem + 1.2vw, 2.375rem);     /* 28 → 38   títulos de seção */
+    --fs-faq: clamp(2.125rem, 1.6rem + 1.6vw, 3rem);        /* 34 → 48   "Perguntas Frequentes" */
+    --fs-numero: clamp(1rem, 0.6rem + 1.6vw, 2rem);         /* 16 → 32   números da faixa */
+    --fs-h3: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);    /* 19 → 22   título de passo e de card */
+    --fs-passo-numero: clamp(3.5rem, 2.8rem + 2.4vw, 5rem);  /* 56 → 80   números 01, 02, 03 do processo */
+    --fs-carrossel: 1.75rem;                                /* 28        títulos dos cards do carrossel */
+    --fs-marca: 1.375rem;                                   /* 22        marca em texto */
+    --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);   /* 17 → 19   subtítulos */
+    --fs-corpo: 1rem;                                       /* 16        texto corrido */
+    --fs-pequeno: 0.875rem;                                 /* 14        legendas, menu, tabela */
+    --fs-mini: 0.8125rem;                                   /* 13        pílula, selo, rodapé */
+    --fs-botao: 1rem;                                       /* 16        botões */
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  --esp-2: 0.5rem;  --esp-3: 0.75rem; --esp-4: 1rem;   --esp-5: 1.5rem;
+    --esp-6: 2rem;     --esp-7: 3rem;    --esp-8: 4rem;    --esp-9: 6rem;
+    --secao-y: clamp(4rem, 2.8rem + 3vw, 6rem);             /* 64 → 96: em cima e embaixo de cada seção */
+    --gutter: clamp(1.25rem, 0.5rem + 2.5vw, 4rem);         /* 20 → 64: margem lateral */
+    --container: 80rem;                                     /* 1280 */
+    --container-medio: 66.5rem;                             /* 1064: tabela */
+    --container-estreito: 52rem;                            /* 832: perguntas */
+    --cabecalho-altura: 5rem;                               /* 80 */
+
+    /* Entrelinha e medida */
+    --lh-titulo: 1.2;
+    --lh-corpo: 1.6;
+    --ls-titulo: -0.03em;     /* títulos mais juntos */
+    --ls-destaque: -0.05em;   /* trechos em itálico nos títulos: 2% mais juntos que o título */
+    --medida-texto: 62ch;
+
+    /* Raios, sombras, botões */
+    --raio-pequeno: 3px;      /* selo do passo */
+    --raio: 10px;             /* botões, perguntas */
+    --raio-card: 20px;        /* cards, tabela, imagens */
+    --raio-pilula: 999px;
+    --carrossel-card: 15rem;      /* 240: largura dos cards do carrossel */
+    --carrossel-apagado: 0.35;    /* opacidade dos cards fora do centro */
+    --sombra-seta: 0 5px 18px rgb(0 0 0 / 0.18);
+    --sombra-card: 0 14px 24px -14px color-mix(in srgb, var(--cor-principal) 22%, transparent); /* sombra suave só embaixo (espalhamento negativo) */
+    --botao-altura: 3.625rem; /* 58 */
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-lenta: 450ms;
+    --dur-entrada: 800ms;
+    --dur-carrossel: 700ms;   /* passagem de um card no carrossel */
+    --carrossel-intervalo: 3500;  /* ms entre uma passagem automática e outra (lido pelo JS) */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 1.875rem;  /* 30 */
+    --desfoque: 10px;
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--cabecalho-altura); }
+body {
+    margin: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { margin: 0; font-family: var(--fonte-titulo); font-weight: 700; line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); color: var(--cor-titulo); }
+p { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+strong, b { font-weight: 700; }
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.secao { padding-block: var(--secao-y); }
+.centro { text-align: center; }
+
+/* ==================== 3. COMPONENTES ==================== */
+/* --- Marca em texto (cabeçalho e rodapé) --- */
+.marca { font-family: var(--fonte-titulo); font-size: var(--fs-marca); font-weight: 700; letter-spacing: var(--ls-titulo); line-height: 1; color: var(--cor-principal); text-decoration: none; white-space: nowrap; }
+.marca em { font-family: var(--fonte-destaque); font-style: italic; font-weight: var(--peso-destaque); }
+
+/* --- Botão de agendamento (hero, para quem, soluções, depoimentos, processo, sobre, endereço) --- */
+.botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-3);
+    min-height: var(--botao-altura);
+    padding: var(--esp-4) var(--esp-6);
+    border: 1px solid color-mix(in srgb, var(--cor-clara) 14%, transparent);
+    border-radius: var(--raio);
+    background: var(--grad-botao);
+    color: var(--cor-clara);
+    font-family: var(--fonte-titulo); font-size: var(--fs-botao); font-weight: 700; line-height: 1.2;
+    text-align: center; text-decoration: none;
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--cor-principal) 8%, transparent);
+    cursor: pointer;
+    transition: transform var(--dur-rapida) var(--ease), filter var(--dur-rapida) var(--ease);
+}
+.botao svg { width: 1.125rem; height: 1.125rem; flex: none; fill: currentColor; }
+.botao:hover { filter: brightness(1.25); }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 4px; }
+.secao-escura .botao { background: var(--cor-clara); color: var(--cor-principal); box-shadow: 0 0 0 5px color-mix(in srgb, var(--cor-clara) 12%, transparent); }
+.secao-escura .botao:hover { filter: brightness(0.94); }
+.secao-escura .botao:focus-visible { outline-color: var(--cor-clara); }
+.botao--claro { background: var(--cor-superficie); border-color: var(--cor-borda); color: var(--cor-principal); box-shadow: none;
+    min-height: 2.25rem; padding: var(--esp-2) var(--esp-5); border-radius: var(--raio-pilula); font-size: var(--fs-mini); font-weight: 600; white-space: nowrap; }
+.botao--claro:hover { filter: brightness(0.96); }
+.botao-area { margin-top: var(--esp-7); display: flex; justify-content: center; }
+.botao-area .botao { width: 100%; max-width: 24rem; }
+
+/* --- Trecho em destaque nos títulos: Playfair itálico com degradê (claro: sobre fundo escuro) --- */
+.destaque {
+    font-family: var(--fonte-destaque); font-style: italic; font-weight: var(--peso-destaque); letter-spacing: var(--ls-destaque);
+    background: var(--grad-destaque); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.destaque--claro { background-image: var(--grad-destaque-claro); }
+.sublinhado { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cor-principal) 35%, transparent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* --- Pílula de identificação (hero) --- */
+.tag-pilula {
+    display: inline-block; padding: var(--esp-2) var(--esp-4);
+    border: 1px solid var(--cor-borda); border-radius: var(--raio-pilula); background: var(--cor-superficie);
+    font-size: var(--fs-mini); font-weight: 600; color: var(--cor-titulo); line-height: 1.4;
+}
+
+/* --- Estrela de 4 pontas antes dos títulos (para quem, processo) --- */
+.estrela { display: block; width: 1.5rem; height: 1.5rem; margin-bottom: var(--esp-3); fill: var(--cor-titulo); }
+.centro .estrela { margin-inline: auto; }
+
+/* --- Título e subtítulo de seção --- */
+.titulo-secao { font-size: var(--fs-h2); max-width: 24ch; }
+.centro .titulo-secao { margin-inline: auto; }
+.subtitulo-secao { margin-top: var(--esp-4); font-size: var(--fs-lead); max-width: 46ch; }
+.centro .subtitulo-secao { margin-inline: auto; }
+
+/* --- Card com ícone (para quem é) --- */
+.card { padding: var(--esp-6); border: 1px solid var(--cor-borda-card); border-radius: var(--raio-card); background: var(--cor-card); box-shadow: var(--sombra-card); }
+.card__titulo { margin-top: var(--esp-5); font-size: var(--fs-h3); }
+.card__texto { margin-top: var(--esp-3); }
+.icone-redondo { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--cor-principal); color: var(--cor-clara); }
+.icone-redondo svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* --- Selo da marca na divisa entre seções (antes de soluções e antes de sobre) --- */
+.selo-divisor { position: relative; z-index: 2; height: 0; }
+.selo-divisor__circulo {
+    position: absolute; left: 50%; top: 0; translate: -50% -50%;
+    display: grid; place-items: center; width: 6.5rem; height: 6.5rem; border-radius: 50%;
+    background: var(--cor-fundo); outline: 1px solid var(--cor-borda); outline-offset: -0.5rem;
+    font-family: var(--fonte-destaque); font-style: italic; font-weight: var(--peso-destaque); font-size: 1.75rem; line-height: 1; color: var(--cor-principal);
+}
+
+/* --- Carrossel de serviços em loop (soluções): 3 cards centrais em destaque, laterais apagadas, dots embaixo --- */
+.carrossel { position: relative; margin-top: var(--esp-7); }
+.carrossel__janela {
+    overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);   /* some nas extremidades da página */
+}
+.carrossel__janela::-webkit-scrollbar { display: none; }
+.carrossel__trilho { display: flex; gap: var(--esp-5); width: max-content; margin: 0; padding: 0 var(--gutter); list-style: none; }
+.js .carrossel__janela { overflow: hidden; }
+.js .carrossel__trilho { padding: 0; transform: translateX(calc(var(--base, 0px) + var(--desloc, 0px))); }
+.js .carrossel__trilho.anda { transition: transform var(--dur-carrossel) var(--ease); }
+.carrossel__item {
+    position: relative; flex: 0 0 auto; width: var(--carrossel-card); overflow: hidden;
+    border-radius: var(--raio-card); border: 1px solid var(--cor-borda-escura);
+    transition: opacity var(--dur-carrossel) var(--ease);
+}
+.js .carrossel__item { opacity: var(--carrossel-apagado); }
+.js .carrossel__item.central { opacity: 1; }
+.carrossel__imagem { display: block; width: 100%; aspect-ratio: 602 / 1070; object-fit: cover; }
+/* Placeholder: some quando a <div> vira <img> */
+div.carrossel__imagem {
+    display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 35%, var(--cor-principal-suave) 0%, var(--cor-principal) 80%);
+}
+div.carrossel__imagem::before { content: "Sua imagem aqui · 602 × 1070"; padding-bottom: 40%; font-size: var(--fs-mini); color: color-mix(in srgb, var(--cor-clara) 55%, transparent); }
+.carrossel__titulo {
+    position: absolute; inset: auto 0 0; margin: 0; padding: var(--esp-8) var(--esp-4) var(--esp-6);
+    background: linear-gradient(to top, color-mix(in srgb, var(--cor-principal) 85%, transparent), transparent);
+    font-size: var(--fs-carrossel); line-height: 1.1; text-align: center;
+}
+.carrossel__seta {
+    position: absolute; top: calc(50% - 1.5rem); translate: 0 -50%; z-index: 1;   /* meio dos cards (sem contar os dots) */
+    display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
+    border: 1px solid var(--cor-borda); background: var(--cor-clara);
+    color: var(--cor-principal); box-shadow: var(--sombra-seta); cursor: pointer;
+    transition: transform var(--dur-rapida) var(--ease);
+}
+.carrossel__seta:hover { transform: scale(1.06); }
+.carrossel__seta:focus-visible { outline: 2px solid var(--cor-clara); outline-offset: 3px; }
+.carrossel__seta svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* Setas coladas no bloco dos cards centrais (--carrossel-centrais: 3, ou 1 no celular, definido pelo JS),
+   sem passar da margem lateral da página */
+.carrossel {
+    --largura-centro: calc(var(--carrossel-centrais, 3) * var(--carrossel-card) + (var(--carrossel-centrais, 3) - 1) * var(--esp-5));
+    --seta-x: max(var(--gutter), calc(50% - var(--largura-centro) / 2 - var(--esp-4) - 3rem));
+}
+.carrossel__seta--anterior { left: var(--seta-x); }
+.carrossel__seta--proxima { right: var(--seta-x); }
+.carrossel__dots { display: flex; flex-wrap: wrap; justify-content: center; margin-top: var(--esp-5); padding: 0; list-style: none; }
+.carrossel__dot { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.carrossel__dot::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: var(--raio-pilula); background: color-mix(in srgb, var(--cor-clara) 30%, transparent); transition: width var(--dur) var(--ease), background-color var(--dur) var(--ease); }
+.carrossel__dot[aria-current="true"]::before { width: 1.375rem; background: var(--cor-clara); }
+.carrossel__dot:focus-visible { outline: 2px solid var(--cor-clara); outline-offset: -2px; border-radius: var(--raio-pilula); }
+.carrossel__dots:not(:has(button)) { display: none; }
+
+/* --- Tabela comparativa (comparativo) --- */
+.tabela-comparativa {
+    width: 100%; max-width: var(--container-medio); margin: var(--esp-7) auto 0;
+    table-layout: fixed; border-collapse: separate; border-spacing: 0; border: 1px solid var(--cor-borda); border-radius: var(--raio-card); overflow: hidden;
+    font-size: var(--fs-pequeno); line-height: 1.55; background: var(--cor-superficie);
+}
+.tabela-comparativa th, .tabela-comparativa td { padding: var(--esp-5); border-bottom: 1px solid var(--cor-borda); vertical-align: middle; }
+.tabela-comparativa tr:last-child td { border-bottom: 0; }
+.tabela-comparativa th { padding-block: var(--esp-6); font-size: var(--fs-corpo); font-weight: 700; text-align: center; }
+.tabela-comparativa :is(th, td):first-child { background: color-mix(in srgb, var(--cor-clara) 55%, #fff); color: var(--cor-principal); font-weight: 600; }
+.tabela-comparativa th:nth-child(2) { background: var(--cor-cinza-tabela); color: #fff; }
+.tabela-comparativa th:nth-child(3) { background: var(--cor-principal); color: var(--cor-clara); }
+.tabela-comparativa td:nth-child(2) { color: var(--cor-texto-tabela); text-align: center; border-left: 1px solid var(--cor-borda); }
+.tabela-comparativa td:nth-child(3) { color: var(--cor-principal); font-weight: 600; text-align: center; border-left: 1px solid var(--cor-borda); }
+
+/* --- Card de vídeo de depoimento (depoimentos) --- */
+.card-video { overflow: hidden; border: 1px solid var(--cor-borda-card); border-radius: var(--raio-card); background: var(--cor-card); box-shadow: var(--sombra-card); }  /* mesmo padrão do .card */
+.card-video__video {
+    position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0;
+    background: radial-gradient(circle at 50% 40%, var(--cor-principal-suave) 0%, var(--cor-principal) 75%); color: var(--cor-clara); cursor: pointer;
+    font: inherit;
+}
+.card-video__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.card-video__play { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--cor-clara); color: var(--cor-principal); box-shadow: var(--sombra-seta); transition: transform var(--dur) var(--ease); }
+.card-video__play svg { width: 1.25rem; height: 1.25rem; margin-left: 3px; fill: currentColor; }
+.card-video__video:hover .card-video__play { transform: scale(1.08); }
+.card-video__video:focus-visible { outline: 2px solid var(--cor-clara); outline-offset: -4px; }
+.card-video__legenda { padding: var(--esp-5); font-size: var(--fs-pequeno); }
+.card-video__nome { display: block; margin-top: var(--esp-2); font-weight: 700; color: var(--cor-titulo); }
+
+/* --- Passo do processo (processo) --- */
+.passo { display: grid; gap: var(--esp-4); padding-block: var(--esp-6); border-top: 1px solid var(--cor-borda); }
+.passo:last-child { border-bottom: 1px solid var(--cor-borda); }
+.passo__numero { font-size: var(--fs-passo-numero); line-height: 1; padding-right: 0.1em; }  /* número em itálico com degradê (.destaque) */
+.passo__titulo { margin-top: var(--esp-4); font-size: var(--fs-h3); }
+.selo-passo {
+    display: inline-flex; align-items: center; gap: var(--esp-1); min-height: 2.25rem; padding: var(--esp-2) var(--esp-3);
+    border-radius: var(--raio-pequeno); background: var(--cor-principal);
+    color: var(--cor-clara); font-size: var(--fs-pequeno); font-weight: 700; line-height: 1;
+}
+
+/* --- Números em colunas (faixa do topo e sobre) --- */
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--esp-4); }
+.numeros__valor { font-family: var(--fonte-titulo); font-size: var(--fs-numero); font-weight: 700; letter-spacing: var(--ls-titulo); line-height: 1.2; color: var(--cor-clara); }
+.numeros__legenda { font-size: var(--fs-mini); color: var(--cor-texto-claro); line-height: 1.4; }
+.numeros--linhas { grid-template-columns: repeat(2, 1fr); padding-block: var(--esp-5); border-block: 1px solid var(--cor-borda-escura); text-align: center; }
+.numeros--linhas > * { padding: var(--esp-3); }
+.numeros--linhas .numeros__valor { font-size: var(--fs-h3); }
+
+/* --- Perguntas frequentes (faq) --- */
+.faq { max-width: var(--container-estreito); margin: var(--esp-7) auto 0; display: grid; gap: var(--esp-3); }
+.faq__item { border: 1px solid var(--cor-borda-card); border-radius: var(--raio); background: var(--cor-card); box-shadow: var(--sombra-card); }  /* mesmo padrão do .card */
+.faq__pergunta {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--esp-4);
+    min-height: 3.5rem; padding: var(--esp-5); cursor: pointer; list-style: none;
+    font-weight: 700; color: var(--cor-principal); line-height: 1.4;
+}
+.faq__pergunta::-webkit-details-marker { display: none; }
+.faq__pergunta:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 2px; border-radius: var(--raio); }
+.faq__pergunta::after { content: "+"; flex: none; font-size: 1.5rem; font-weight: 400; line-height: 1; transition: transform var(--dur) var(--ease); }
+.faq__item[open] .faq__pergunta::after { transform: rotate(45deg); }
+.faq__resposta { padding: 0 var(--esp-5) var(--esp-5); }
+
+/* ==================== 4. SEÇÕES ==================== */
+/* --- Fundo escuro (soluções, sobre, endereço) --- */
+.secao-escura { background: var(--cor-fundo-escuro); color: var(--cor-texto-claro); }
+.secao-escura :is(h2, h3, strong) { color: var(--cor-clara); }
+
+/* --- Cabeçalho fixo: transparente no topo, preto translúcido depois de rolar --- */
+.cabecalho { position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent; transition: background-color var(--dur-lenta) var(--ease), border-color var(--dur-lenta) var(--ease); }
+.cabecalho__barra { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-5); min-height: var(--cabecalho-altura); }
+.cabecalho .marca { transition: color var(--dur) var(--ease); }
+.cabecalho__menu { display: none; gap: var(--esp-6); margin: 0 0 0 auto; padding: 0; list-style: none; }
+.cabecalho__menu a { display: inline-flex; align-items: center; min-height: 3rem; font-size: var(--fs-pequeno); color: var(--cor-titulo); text-decoration: none; letter-spacing: -0.02em; transition: color var(--dur) var(--ease), opacity var(--dur) var(--ease); }
+.cabecalho__menu a:hover { opacity: 0.65; }
+.cabecalho--rolado { background: color-mix(in srgb, var(--cor-principal) 86%, transparent); border-color: var(--cor-borda-escura); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.cabecalho--rolado :is(.marca, .cabecalho__menu a) { color: var(--cor-clara); }
+
+/* --- Hero: foto de fundo no computador, foto embaixo do texto no celular --- */
+.hero { position: relative; overflow: clip; display: flex; flex-direction: column; padding-top: calc(var(--cabecalho-altura) + var(--esp-6)); background: var(--cor-fundo); text-align: center; }
+.hero__imagem { order: 2; }
+.hero__conteudo { position: relative; z-index: 1; display: grid; justify-items: center; gap: var(--esp-5); }
+.hero__titulo { font-size: var(--fs-h1); max-width: 20ch; }
+.hero__subtitulo { font-size: var(--fs-lead); max-width: 36ch; }
+.hero__subtitulo strong { color: var(--cor-principal); }
+.hero__botao { width: 100%; max-width: 24rem; }
+.hero__imagem img { width: 100%; max-width: 42rem; height: auto; margin: clamp(-4.5rem, -8vw, -1.75rem) auto 0; mask-image: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / .15) 3%, rgb(0 0 0 / .65) 7%, #000 11%), linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
+
+/* --- Faixa de números --- */
+.faixa-numeros { background: var(--cor-fundo-escuro-2); padding-block: var(--esp-5); }
+.faixa-numeros__lista { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; padding: 0; list-style: none; }
+/* Itens alinhados à esquerda, colados na margem do .container (o mesmo grid dos títulos e cards) */
+.faixa-numeros__item { display: grid; align-content: start; justify-items: start; gap: var(--esp-1); padding: var(--esp-5) var(--esp-4) var(--esp-5) 0; text-align: left; }
+.faixa-numeros__item:nth-child(even) { padding-left: var(--esp-5); border-left: 1px solid var(--cor-borda-escura); }
+.faixa-numeros__item:nth-child(n+3) { border-top: 1px solid var(--cor-borda-escura); }
+.faixa-numeros__valor { display: inline-flex; align-items: center; gap: var(--esp-2); font-size: var(--fs-numero); font-weight: 700; letter-spacing: var(--ls-titulo); line-height: 1.1; color: var(--cor-clara); }
+.faixa-numeros__valor img { width: 0.85em; height: auto; }
+.faixa-numeros__estrelas { display: none; font-size: var(--fs-pequeno); letter-spacing: 0.08em; color: var(--cor-clara); }
+.faixa-numeros__legenda { max-width: 18ch; font-size: var(--fs-mini); line-height: 1.4; color: var(--cor-texto-claro); }
+
+/* --- Para quem é --- */
+.para-quem__topo { display: grid; gap: var(--esp-5); align-items: center; }
+.para-quem__texto { max-width: var(--medida-texto); }
+.para-quem__grade { display: grid; gap: var(--esp-5); margin-top: var(--esp-7); }
+
+/* --- Soluções (fundo escuro, carrossel) --- */
+.solucoes { overflow-x: clip; }
+.solucoes__fechamento { max-width: 46ch; margin: var(--esp-7) auto 0; }
+
+/* --- Comparativo --- */
+.comparativo .titulo-secao { max-width: 26ch; }
+
+/* --- Depoimentos --- */
+.depoimentos__prova { display: grid; justify-items: center; gap: var(--esp-1); margin-bottom: var(--esp-5); }
+.depoimentos__avatares { display: flex; margin: 0 0 var(--esp-1); padding: 0; list-style: none; }
+.depoimentos__avatares li + li { margin-left: -0.625rem; }  /* círculos sobrepostos */
+.depoimentos__avatares img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--cor-fundo); box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--cor-principal) 25%, transparent); }
+.depoimentos__nota { font-weight: 700; color: var(--cor-titulo); }
+.depoimentos__estrelas { color: var(--cor-principal); letter-spacing: 0.05em; }
+.depoimentos__legenda { font-size: var(--fs-mini); }
+.depoimentos__grade { display: grid; gap: var(--esp-5); margin-top: var(--esp-7); }
+
+/* --- Processo --- */
+.processo { border-top: 1px solid var(--cor-borda); }
+.processo__lista { margin-top: var(--esp-7); }
+
+/* --- Sobre (fundo escuro) --- */
+.sobre__topo { display: flex; justify-content: space-between; gap: var(--esp-4); padding-bottom: var(--esp-5); border-bottom: 1px solid var(--cor-borda-escura); font-size: var(--fs-mini); color: var(--cor-clara); }
+.sobre__topo span:last-child { text-align: right; }
+.sobre__grade { display: grid; gap: var(--esp-6); margin-top: var(--esp-7); grid-template-areas: "titulo" "foto" "texto"; }
+.sobre__titulo { grid-area: titulo; font-size: var(--fs-h2); max-width: 22ch; }
+.sobre__foto { grid-area: foto; }
+.sobre__foto img { width: 100%; border-radius: var(--raio-card); }
+.sobre__texto { grid-area: texto; display: grid; gap: var(--esp-5); align-content: start; }
+.sobre__texto p { max-width: var(--medida-texto); }
+.sobre__texto .botao { justify-self: start; }
+.sobre .numeros { margin-top: var(--esp-7); }
+
+/* --- Endereço com mapa --- */
+.endereco { display: grid; background: var(--cor-fundo-escuro-2); }
+.endereco__mapa { position: relative; min-height: 20rem; background: var(--cor-borda); }
+.endereco__mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.endereco__conteudo { display: grid; gap: var(--esp-4); align-content: center; padding: var(--secao-y) var(--gutter); }
+.endereco__titulo { font-size: var(--fs-h3); }
+.endereco__local { font-size: var(--fs-corpo); }
+.endereco__rua { font-size: var(--fs-pequeno); max-width: 36ch; }
+.endereco .botao { justify-self: start; margin-top: var(--esp-3); }
+
+/* --- Perguntas frequentes --- */
+.faq-secao__rotulo { font-family: var(--fonte-destaque); font-style: italic; font-weight: var(--peso-destaque); font-size: var(--fs-lead); color: var(--cor-titulo); }
+.faq-secao__titulo { font-size: var(--fs-faq); }
+
+/* --- Rodapé --- */
+.rodape { background: var(--cor-fundo-escuro-2); padding-block: var(--esp-7); color: var(--cor-texto-claro); text-align: center; font-size: var(--fs-mini); }
+.rodape .marca { display: inline-block; font-size: 1.75rem; color: var(--cor-clara); }
+.rodape__rede { display: flex; justify-content: center; align-items: center; gap: var(--esp-2); min-height: 3rem; margin-top: var(--esp-3); color: var(--cor-clara); text-decoration: none; }
+.rodape__rede svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.rodape__rede:hover { text-decoration: underline; }
+.rodape p + p { margin-top: var(--esp-3); }
+
+/* --- Telas a partir de 768 px --- */
+@media (min-width: 768px) {
+    .numeros { gap: var(--esp-7); }
+    .faixa-numeros__lista { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+    .faixa-numeros__item { padding: var(--esp-4) var(--esp-5) var(--esp-4) var(--esp-6); }
+    .faixa-numeros__item:first-child { padding-left: 0; }
+    .faixa-numeros__item:nth-child(n+3) { border-top: 0; }
+    .faixa-numeros__item + .faixa-numeros__item { border-left: 1px solid var(--cor-borda-escura); }
+    .faixa-numeros__estrelas { display: inline; }
+    .faixa-numeros__legenda { max-width: 26ch; }
+    .para-quem__grade { grid-template-columns: repeat(2, 1fr); }
+    .depoimentos__grade { grid-template-columns: repeat(2, 1fr); }
+    .passo { grid-template-columns: 7rem 1fr; column-gap: var(--esp-7); align-items: center; }
+    .passo__texto { grid-column: 2; }
+    .numeros--linhas { grid-template-columns: repeat(4, 1fr); }
+    .numeros--linhas > * + * { border-left: 1px solid var(--cor-borda-escura); }
+    .endereco { grid-template-columns: 1fr 1fr; }
+    .endereco__mapa { min-height: 36rem; }
+    .endereco__conteudo { padding-inline: clamp(2rem, 6vw, 6rem); }
+}
+
+/* --- Telas a partir de 1024 px --- */
+@media (min-width: 1024px) {
+    .cabecalho__menu { display: flex; }
+    .hero { min-height: clamp(40rem, 51.5vw, 52rem); flex-direction: row; align-items: center; padding-block: calc(var(--cabecalho-altura) + var(--esp-7)) var(--esp-9); text-align: left; }
+    .hero__conteudo { justify-items: start; max-width: min(46%, 37rem); }
+    .hero__botao { width: auto; }
+    .hero__imagem { position: absolute; inset: 0; mask-image: none; }
+    .hero__imagem img { width: 100%; max-width: none; height: 100%; margin: 0; object-fit: cover; object-position: center top; mask-image: none; }
+    .para-quem__topo { grid-template-columns: 1fr 1fr; gap: var(--esp-9); }
+    .para-quem__texto { justify-self: end; max-width: 32rem; }
+    .para-quem__grade { grid-template-columns: repeat(3, 1fr); }
+    .depoimentos__grade { grid-template-columns: repeat(4, 1fr); }
+    .passo { grid-template-columns: 7rem minmax(14rem, 22rem) 1fr; }
+    .passo__texto { grid-column: 3; }
+    .sobre__grade { grid-template-columns: 1fr 1fr; column-gap: var(--esp-7); row-gap: var(--esp-5); grid-template-areas: "foto titulo" "foto texto"; }
+    .sobre__titulo { align-self: end; }
+    .sobre__texto { font-size: var(--fs-pequeno); }
+}
+
+/* --- Celular: tabela vira linhas com rótulo em cima --- */
+@media (max-width: 767px) {
+    .tabela-comparativa tr { display: grid; grid-template-columns: 1fr 1fr; }
+    .tabela-comparativa th:first-child { display: none; }
+    .tabela-comparativa :is(th, td) { padding: var(--esp-4); }
+    .tabela-comparativa th { padding-block: var(--esp-5); font-size: var(--fs-pequeno); }
+    .tabela-comparativa td:first-child { grid-column: 1 / -1; text-align: center; }
+    .tabela-comparativa td:nth-child(2) { border-left: 0; }
+    .tabela-comparativa tr:last-child td:first-child { border-bottom: 1px solid var(--cor-borda); }
+}
+
+/* ==================== 5. ANIMAÇÕES ==================== */
+/* Entrada de elementos: entra uma vez, desfocado, vindo de um dos lados ([data-entrada="esquerda|direita|baixo|cima"]). */
+[data-entrada], [data-entrada-grupo] > * { --dx: 0px; --dy: var(--deslocamento); }
+:is([data-entrada="esquerda"], [data-entrada-grupo="esquerda"] > *) { --dx: calc(var(--deslocamento) * -1); --dy: 0px; }
+:is([data-entrada="direita"], [data-entrada-grupo="direita"] > *) { --dx: var(--deslocamento); --dy: 0px; }
+:is([data-entrada="cima"], [data-entrada-grupo="cima"] > *) { --dx: 0px; --dy: calc(var(--deslocamento) * -1); }
+.js :is([data-entrada], [data-entrada-grupo] > *) {
+    opacity: 0; filter: blur(var(--desfoque)); transform: translate(var(--dx), var(--dy));
+    transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+    transition-delay: var(--atraso, 0ms);
+}
+.js :is([data-entrada], [data-entrada-grupo] > *).entrou { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+    .js :is([data-entrada], [data-entrada-grupo] > *) { opacity: 1; filter: none; transform: none; }
+}
+
+/* ==================== REVISÃO · SUBSTITUIR (tirar antes de entregar) ==================== */
+[data-substituir] { outline: 3px dashed #ff7a00; outline-offset: 4px; }
+.painel-substituir { position: fixed; right: 12px; bottom: 12px; z-index: 9999; max-width: 320px; max-height: 50vh; overflow: auto;
+    padding: 12px 14px; border-radius: 12px; background: #1a1a1a; color: #fff; font: 13px/1.4 system-ui, sans-serif; box-shadow: 0 8px 24px rgb(0 0 0 / .3); }
+.painel-substituir b { color: #ff9a3d; }
+.painel-substituir button { display: block; width: 100%; margin-top: 6px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.painel-substituir button:hover { text-decoration: underline; }
+</style>
+</head>
+
+<body>
+<!-- Ícones usados mais de uma vez -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icone-whatsapp" viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.4 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5zM12 20a8.9 8.9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-2.9-.2-.3A9 9 0 1 1 12 20zm4.9-6.7c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6.1a7.3 7.3 0 0 1-3.6-3.2c-.3-.5.3-.4.8-1.3a.5.5 0 0 0 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></symbol>
+    <symbol id="icone-estrela" viewBox="0 0 24 24"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></symbol>
+</svg>
+
+<!-- ================= CABEÇALHO ================= -->
+<header class="cabecalho" data-cabecalho>
+    <div class="container cabecalho__barra">
+        <!-- Marca em texto (também no rodapé). Para usar a logo do usuário, troque o <span class="marca"> por
+             <img src="img/logo.webp" width="..." height="..." alt="Nome da marca"> nos dois lugares. No cabeçalho a marca
+             fica escura no topo e clara depois de rolar: com logo em imagem, use duas versões (escura e clara). -->
+        <a class="marca" href="#topo" aria-label="Início"><span data-campo="logo">Sua <em>Marca</em></span></a>
+        <ul class="cabecalho__menu">
+            <li><a href="#servico" data-campo="menu_1">O serviço</a></li>
+            <li><a href="#solucoes" data-campo="menu_2">Serviços</a></li>
+            <li><a href="#depoimentos" data-campo="menu_3">Depoimentos</a></li>
+            <li><a href="#como-funciona" data-campo="menu_4">Como funciona</a></li>
+            <li><a href="#sobre" data-campo="menu_5">Sobre mim</a></li>
+        </ul>
+        <a class="botao botao--claro" href="#" data-whatsapp target="_blank" rel="noopener" data-campo="botao_cabecalho">Fale comigo</a>
+    </div>
+</header>
+
+<main id="topo">
+
+<!-- ================= SEÇÃO 1 · HERO ================= -->
+<section class="hero">
+    <!-- ORIENTAÇÃO DE TROCA · Foto do profissional (é a imagem do topo).
+         Arquivos: img/hero-fundo.webp (computador a partir de 1024 px, 2560 × 1600, fundo panorâmico da seção inteira,
+         pessoa na metade direita e área clara à esquerda para o texto) e img/hero-fundo-celular.webp
+         (celular e tablet, 1440 × 1560, abaixo do botão, pessoa centralizada).
+         Use foto própria ou gere/adapte com IA seguindo gerar-imagens.md desta pasta; para pessoa real,
+         use referência e autorização. Preserve proporções, data-campo e a área de leitura à esquerda. -->
+    <picture class="hero__imagem">
+        <source media="(min-width: 1024px)" srcset="img/hero-fundo.webp" width="2560" height="1600" data-campo="hero_imagem">
+        <img src="img/hero-fundo-celular.webp" width="1440" height="1560" alt="Retrato do umbigo para cima de um homem de blazer preto" fetchpriority="high" data-campo="hero_imagem_celular">
+    </picture>
+
+    <div class="container">
+        <div class="hero__conteudo">
+            <span class="tag-pilula" data-entrada="cima" data-campo="hero_tag">Seu nome ✦ <strong>Sua profissão em Sua cidade/UF</strong></span>
+            <h1 class="hero__titulo" data-entrada data-campo="hero_titulo">Frase principal com a transformação que o seu serviço entrega, <span class="destaque">destacando o seu diferencial</span></h1>
+            <p class="hero__subtitulo" data-entrada style="--atraso: 100ms" data-campo="hero_subtitulo">Explique em uma frase como o atendimento funciona e <strong>o resultado que o cliente pode esperar</strong></p>
+            <a class="botao hero__botao" href="#" data-whatsapp target="_blank" rel="noopener" data-entrada style="--atraso: 200ms">
+                <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                <span data-campo="botao_texto_1">Quero agendar um horário</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 2 · FAIXA DE NÚMEROS ================= -->
+<!-- Números de EXEMPLO: troque pelos números reais do profissional (nota e avaliações do Google, clientes,
+     anos de experiência, índice de satisfação ou indicação). Não use número que não possa ser comprovado;
+     sem o dado, apague o item (a faixa se ajusta para 3 colunas no computador). -->
+<section class="faixa-numeros" aria-label="Números do atendimento">
+    <div class="container">
+        <ul class="faixa-numeros__lista" role="list">
+            <li class="faixa-numeros__item">
+                <span class="faixa-numeros__valor">
+                    <img src="img/google-logo.webp" width="96" height="101" alt="Google">
+                    <span data-campo="numero_1_valor">5,0</span>
+                    <span class="faixa-numeros__estrelas" aria-hidden="true">★★★★★</span>
+                </span>
+                <span class="faixa-numeros__legenda" data-campo="numero_1_legenda">em +80 avaliações no Google</span>
+            </li>
+            <li class="faixa-numeros__item">
+                <span class="faixa-numeros__valor" data-campo="numero_2_valor">+500</span>
+                <span class="faixa-numeros__legenda" data-campo="numero_2_legenda">clientes atendidos</span>
+            </li>
+            <li class="faixa-numeros__item">
+                <span class="faixa-numeros__valor" data-campo="numero_3_valor">10 anos</span>
+                <span class="faixa-numeros__legenda" data-campo="numero_3_legenda">de experiência na área</span>
+            </li>
+            <li class="faixa-numeros__item">
+                <span class="faixa-numeros__valor" data-campo="numero_4_valor">98%</span>
+                <span class="faixa-numeros__legenda" data-campo="numero_4_legenda">dos clientes indicam</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 3 · PARA QUEM É ================= -->
+<section class="secao para-quem" id="servico">
+    <div class="container">
+        <div class="para-quem__topo">
+            <h2 class="titulo-secao" data-entrada="esquerda">
+                <svg class="estrela" aria-hidden="true"><use href="#icone-estrela"/></svg>
+                <span data-campo="para_quem_titulo">Título que mostra que você entende a dor do cliente, <span class="destaque">com a parte mais forte em destaque.</span></span>
+            </h2>
+            <p class="para-quem__texto" data-entrada="direita" data-campo="para_quem_texto">Primeiro parágrafo: explique por que o problema acontece e <strong>o que o cliente ainda não percebeu.</strong><br><br>Segundo parágrafo: mostre por que tentar resolver sozinho <span class="sublinhado">não costuma funcionar</span>.<br><br>Terceiro parágrafo: diga como o seu serviço atua <strong>na causa do problema</strong> e qual é o <strong>resultado esperado.</strong></p>
+        </div>
+
+        <div class="para-quem__grade" data-entrada-grupo>
+            <article class="card">
+                <span class="icone-redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 7h16a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a1 1 0 0 1 1-1zM3 12h18"/></svg></span>
+                <h3 class="card__titulo" data-campo="card_titulo_1">Perfil de cliente 1</h3>
+                <p class="card__texto" data-campo="card_texto_1">Descreva quem é esse cliente: profissão, rotina e o que ele sente hoje.</p>
+            </article>
+            <article class="card">
+                <span class="icone-redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
+                <h3 class="card__titulo" data-campo="card_titulo_2">Perfil de cliente 2</h3>
+                <p class="card__texto" data-campo="card_texto_2">Descreva outro tipo de cliente e a situação que faz ele procurar você.</p>
+            </article>
+            <article class="card">
+                <span class="icone-redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg></span>
+                <h3 class="card__titulo" data-campo="card_titulo_3">Perfil de cliente 3</h3>
+                <p class="card__texto" data-campo="card_texto_3">Descreva quem enfrenta um problema que se repete e ainda não conseguiu resolver.</p>
+            </article>
+            <article class="card">
+                <span class="icone-redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5A2.5 2.5 0 0 1 4 18.5"/></svg></span>
+                <h3 class="card__titulo" data-campo="card_titulo_4">Perfil de cliente 4</h3>
+                <p class="card__texto" data-campo="card_texto_4">Descreva quem já tentou outras soluções e não teve o resultado que esperava.</p>
+            </article>
+            <article class="card">
+                <span class="icone-redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>
+                <h3 class="card__titulo" data-campo="card_titulo_5">Perfil de cliente 5</h3>
+                <p class="card__texto" data-campo="card_texto_5">Descreva quem valoriza um processo objetivo, com começo, meio e fim.</p>
+            </article>
+            <article class="card">
+                <span class="icone-redondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10 0 9-4 17-9 17zM4 20c4-4 7-7 10-9"/></svg></span>
+                <h3 class="card__titulo" data-campo="card_titulo_6">Perfil de cliente 6</h3>
+                <p class="card__texto" data-campo="card_texto_6">Descreva quem busca o benefício final que o seu serviço entrega.</p>
+            </article>
+        </div>
+
+        <div class="botao-area" data-entrada>
+            <a class="botao" href="#" data-whatsapp target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                <span data-campo="botao_texto_2">Quero agendar um horário</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Selo da marca na divisa: iniciais da marca (ou apague este bloco) -->
+<div class="selo-divisor" aria-hidden="true">
+    <span class="selo-divisor__circulo" data-campo="selo_marca_1">SM</span>
+</div>
+
+<!-- ================= SEÇÃO 4 · SERVIÇOS (CARROSSEL) ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     O carrossel tem 12 cards com imagem PROVISÓRIA (um bloco escuro escrito "Sua imagem aqui") e título em texto.
+     Antes de entregar, AVISE a pessoa e PERGUNTE:
+       1. Quais serviços, problemas ou áreas de atuação ela quer mostrar (e quantos)?
+       2. Vai mandar as próprias imagens ou quer que sejam geradas/adaptadas com IA (veja gerar-imagens.md)?
+     Não invente os temas. Com a resposta: troque cada <div class="carrossel__imagem"> por
+     <img class="carrossel__imagem" src="img/servico-01.webp" width="602" height="1070" alt="..." loading="lazy">
+     (proporção vertical 602 × 1070, com a parte de baixo mais limpa porque o título fica por cima), mantendo o data-campo;
+     troque o texto de cada .carrossel__titulo e apague ou duplique <li> conforme a quantidade. -->
+<section class="secao secao-escura solucoes" id="solucoes">
+    <div class="container centro">
+        <h2 class="titulo-secao" data-entrada="cima" data-campo="solucoes_titulo">Título que apresenta os serviços ou problemas que você atende, <span class="destaque destaque--claro">com destaque no resultado</span></h2>
+        <p class="subtitulo-secao" data-entrada data-campo="solucoes_subtitulo">Explique em uma ou duas frases o que esses serviços têm em comum e <strong>como você atua em cada um deles.</strong><br><br>Feche com uma frase curta sobre <strong>o seu jeito de trabalhar.</strong></p>
+    </div>
+
+    <div class="carrossel" data-carrossel aria-roledescription="carrossel" aria-label="Serviços">
+        <button class="carrossel__seta carrossel__seta--anterior" type="button" aria-label="Item anterior" data-carrossel-anterior>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="carrossel__janela">
+            <ul class="carrossel__trilho" role="list" data-carrossel-trilho>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_1"></div><p class="carrossel__titulo"><span class="destaque destaque--claro" data-campo="carrossel_titulo_1">Nome do serviço 01</span></p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_2"></div><p class="carrossel__titulo"><span class="destaque destaque--claro" data-campo="carrossel_titulo_2">Nome do serviço 02</span></p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_3"></div><p class="carrossel__titulo"><span class="destaque destaque--claro" data-campo="carrossel_titulo_3">Nome do serviço 03</span></p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_4"></div><p class="carrossel__titulo"><span class="destaque destaque--claro" data-campo="carrossel_titulo_4">Nome do serviço 04</span></p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_5"></div><p class="carrossel__titulo"><span class="destaque destaque--claro" data-campo="carrossel_titulo_5">Nome do serviço 05</span></p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_6"></div><p class="carrossel__titulo"><span class="destaque destaque--claro" data-campo="carrossel_titulo_6">Nome do serviço 06</span></p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_7"></div><p class="carrossel__titulo"><span class="destaque destaque--claro" data-campo="carrossel_titulo_7">Nome do serviço 07</span></p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_8"></div><p class="carrossel__titulo"><span class="destaque destaque--claro" data-campo="carrossel_titulo_8">Nome do serviço 08</span></p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_9"></div><p class="carrossel__titulo"><span class="destaque destaque--claro" data-campo="carrossel_titulo_9">Nome do serviço 09</span></p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_10"></div><p class="carrossel__titulo"><span class="destaque destaque--claro" data-campo="carrossel_titulo_10">Nome do serviço 10</span></p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_11"></div><p class="carrossel__titulo"><span class="destaque destaque--claro" data-campo="carrossel_titulo_11">Nome do serviço 11</span></p></li>
+                <li class="carrossel__item"><div class="carrossel__imagem" data-campo="carrossel_imagem_12"></div><p class="carrossel__titulo"><span class="destaque destaque--claro" data-campo="carrossel_titulo_12">Nome do serviço 12</span></p></li>
+            </ul>
+        </div>
+        <button class="carrossel__seta carrossel__seta--proxima" type="button" aria-label="Próximo item" data-carrossel-proxima>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <ul class="carrossel__dots" role="list" data-carrossel-dots></ul>
+    </div>
+
+    <div class="container centro">
+        <p class="solucoes__fechamento" data-entrada data-campo="solucoes_fechamento">Frase que convida quem se identificou com algum item acima a <strong>dar o primeiro passo e falar com você.</strong></p>
+        <div class="botao-area" data-entrada>
+            <a class="botao" href="#" data-whatsapp target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                <span data-campo="botao_texto_3">Quero agendar um horário</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 5 · COMPARATIVO ================= -->
+<section class="secao comparativo">
+    <div class="container centro">
+        <h2 class="titulo-secao" data-entrada data-campo="comparativo_titulo">Diferença entre o jeito comum de resolver e o <span class="destaque">seu método</span></h2>
+        <table class="tabela-comparativa" data-entrada>
+            <thead>
+                <tr>
+                    <th scope="col" data-campo="tabela_coluna_1">Aspecto</th>
+                    <th scope="col" data-campo="tabela_coluna_2">Jeito comum</th>
+                    <th scope="col" data-campo="tabela_coluna_3">Seu método</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td data-campo="tabela_aspecto_1">Prazo</td>
+                    <td data-campo="tabela_tradicional_1">Quanto tempo o caminho comum costuma levar até dar resultado.</td>
+                    <td data-campo="tabela_metodo_1">Em quanto tempo o cliente vê resultado com você.</td>
+                </tr>
+                <tr>
+                    <td data-campo="tabela_aspecto_2">Foco</td>
+                    <td data-campo="tabela_tradicional_2">No que o atendimento comum costuma se concentrar.</td>
+                    <td data-campo="tabela_metodo_2">Onde o seu atendimento atua e por que isso resolve.</td>
+                </tr>
+                <tr>
+                    <td data-campo="tabela_aspecto_3">Personalização</td>
+                    <td data-campo="tabela_tradicional_3">Como o atendimento comum trata cada cliente.</td>
+                    <td data-campo="tabela_metodo_3">Como você adapta o atendimento à história de cada cliente.</td>
+                </tr>
+                <tr>
+                    <td data-campo="tabela_aspecto_4">Formato</td>
+                    <td data-campo="tabela_tradicional_4">Como são os encontros ou as entregas no modelo comum.</td>
+                    <td data-campo="tabela_metodo_4">Como são os seus encontros ou as suas entregas.</td>
+                </tr>
+                <tr>
+                    <td data-campo="tabela_aspecto_5">Escopo</td>
+                    <td data-campo="tabela_tradicional_5">Como o processo comum começa e quando termina.</td>
+                    <td data-campo="tabela_metodo_5">Como o seu processo é definido do começo ao fim.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 6 · DEPOIMENTOS ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     Os 4 cards de depoimento têm só um espaço PROVISÓRIO para o vídeo (sem link). Antes de entregar, AVISE a pessoa e PERGUNTE:
+       1. Quais vídeos serão usados? (links do YouTube; outro player exige trocar o bloco "Vídeos de depoimento" do <script>)
+       2. Os vídeos são verticais ou horizontais?
+       3. Nome e frase curta de cada cliente (com autorização para publicar)?
+     Não invente links nem nomes. Com a resposta: coloque cada link no atributo data-video do botão .card-video__video
+     (campos depoimento_video_1 a 4); para vídeos verticais, troque aspect-ratio: 16 / 9 por 9 / 16 em .card-video__video.
+     Sobra card? Apague o <article>. -->
+<section class="secao depoimentos" id="depoimentos">
+    <div class="container centro">
+        <div class="depoimentos__prova" data-entrada>
+            <!-- ORIENTAÇÃO DE TROCA · img/cliente-1.webp a cliente-5.webp (120 × 120, exibidas em círculos de 40px): fotos de banco de imagens (Magnific/Freepik).
+                 Troque por fotos autorizadas de clientes reais, se tiver, ou mantenha. Sobra foto? Apague o <li>. -->
+            <ul class="depoimentos__avatares" aria-hidden="true">
+                <li><img src="img/cliente-1.webp" width="40" height="40" alt="" loading="lazy" data-campo="depoimentos_avatar_1"></li>
+                <li><img src="img/cliente-2.webp" width="40" height="40" alt="" loading="lazy" data-campo="depoimentos_avatar_2"></li>
+                <li><img src="img/cliente-3.webp" width="40" height="40" alt="" loading="lazy" data-campo="depoimentos_avatar_3"></li>
+                <li><img src="img/cliente-4.webp" width="40" height="40" alt="" loading="lazy" data-campo="depoimentos_avatar_4"></li>
+                <li><img src="img/cliente-5.webp" width="40" height="40" alt="" loading="lazy" data-campo="depoimentos_avatar_5"></li>
+            </ul>
+            <span class="depoimentos__nota"><span class="depoimentos__estrelas" aria-hidden="true">★★★★★</span> <span data-campo="depoimentos_nota">0.0 no Google</span></span>
+            <span class="depoimentos__legenda" data-campo="depoimentos_legenda">Número de avaliações dos seus clientes</span>
+        </div>
+        <h2 class="titulo-secao" data-entrada data-campo="depoimentos_titulo">Título que apresenta as histórias dos clientes e <span class="destaque">o resultado que eles tiveram</span></h2>
+        <p class="subtitulo-secao" data-entrada data-campo="depoimentos_subtitulo">Uma frase com quantas pessoas você já atendeu e desde quando, apresentando os depoimentos abaixo.</p>
+
+        <div class="depoimentos__grade" data-entrada-grupo data-passo="120">
+            <article class="card-video">
+                <button class="card-video__video" type="button" data-video="" data-campo="depoimento_video_1" aria-label="Assistir ao depoimento 1">
+                    <span class="card-video__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+                </button>
+                <p class="card-video__legenda"><span data-campo="depoimento_texto_1">“Frase curta do cliente sobre o resultado que ele teve.”</span><span class="card-video__nome" data-campo="depoimento_nome_1">Nome do cliente</span></p>
+            </article>
+            <article class="card-video">
+                <button class="card-video__video" type="button" data-video="" data-campo="depoimento_video_2" aria-label="Assistir ao depoimento 2">
+                    <span class="card-video__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+                </button>
+                <p class="card-video__legenda"><span data-campo="depoimento_texto_2">“Frase curta do cliente sobre como foi passar pelo processo.”</span><span class="card-video__nome" data-campo="depoimento_nome_2">Nome do cliente</span></p>
+            </article>
+            <article class="card-video">
+                <button class="card-video__video" type="button" data-video="" data-campo="depoimento_video_3" aria-label="Assistir ao depoimento 3">
+                    <span class="card-video__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+                </button>
+                <p class="card-video__legenda"><span data-campo="depoimento_texto_3">“Frase curta do cliente sobre o primeiro atendimento.”</span><span class="card-video__nome" data-campo="depoimento_nome_3">Nome do cliente</span></p>
+            </article>
+            <article class="card-video">
+                <button class="card-video__video" type="button" data-video="" data-campo="depoimento_video_4" aria-label="Assistir ao depoimento 4">
+                    <span class="card-video__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+                </button>
+                <p class="card-video__legenda"><span data-campo="depoimento_texto_4">“Frase curta do cliente sobre o que mudou na vida dele.”</span><span class="card-video__nome" data-campo="depoimento_nome_4">Nome do cliente</span></p>
+            </article>
+        </div>
+
+        <div class="botao-area" data-entrada>
+            <a class="botao" href="#" data-whatsapp target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                <span data-campo="botao_texto_4">Quero agendar um horário</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 7 · PROCESSO EM 3 PASSOS ================= -->
+<section class="secao processo" id="como-funciona">
+    <div class="container">
+        <div class="centro">
+            <svg class="estrela" aria-hidden="true" data-entrada><use href="#icone-estrela"/></svg>
+            <h2 class="titulo-secao" data-entrada data-campo="processo_titulo">Título que apresenta as <span class="destaque">etapas do seu atendimento</span></h2>
+            <p class="subtitulo-secao" data-entrada data-campo="processo_subtitulo">Uma frase dizendo quantas etapas são e que o cliente <strong>sabe o que acontece em cada uma delas.</strong></p>
+        </div>
+
+        <div class="processo__lista">
+            <article class="passo" data-entrada="esquerda">
+                <span class="passo__numero destaque" aria-hidden="true" data-campo="passo_numero_1">01</span>
+                <div>
+                    <span class="selo-passo">✦ <span data-campo="passo_selo_1">Passo 01</span></span>
+                    <h3 class="passo__titulo" data-campo="passo_titulo_1">Nome da primeira etapa</h3>
+                </div>
+                <p class="passo__texto" data-campo="passo_texto_1">Descreva a primeira etapa: onde acontece (online ou presencial), o que é feito nela, quanto tempo leva e o que o cliente leva dela para casa.</p>
+            </article>
+            <article class="passo" data-entrada="esquerda">
+                <span class="passo__numero destaque" aria-hidden="true" data-campo="passo_numero_2">02</span>
+                <div>
+                    <span class="selo-passo">✦ <span data-campo="passo_selo_2">Passo 02</span></span>
+                    <h3 class="passo__titulo" data-campo="passo_titulo_2">Nome da etapa principal</h3>
+                </div>
+                <p class="passo__texto" data-campo="passo_texto_2">Descreva a etapa principal: como ela é feita, o que o cliente vive nela e por que é aqui que o resultado acontece.</p>
+            </article>
+            <article class="passo" data-entrada="esquerda">
+                <span class="passo__numero destaque" aria-hidden="true" data-campo="passo_numero_3">03</span>
+                <div>
+                    <span class="selo-passo">✦ <span data-campo="passo_selo_3">Passo 03</span></span>
+                    <h3 class="passo__titulo" data-campo="passo_titulo_3">Nome da última etapa</h3>
+                </div>
+                <p class="passo__texto" data-campo="passo_texto_3">Descreva o que acontece depois: acompanhamento, retornos, prazos e como o resultado é mantido ao longo do tempo.</p>
+            </article>
+        </div>
+
+        <div class="botao-area" data-entrada>
+            <a class="botao" href="#" data-whatsapp target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                <span data-campo="botao_texto_5">Quero começar pela primeira etapa</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Selo da marca na divisa: iniciais da marca (mesmo texto da divisa 1) -->
+<div class="selo-divisor" aria-hidden="true">
+    <span class="selo-divisor__circulo" data-campo="selo_marca_2">SM</span>
+</div>
+
+<!-- ================= SEÇÃO 8 · SOBRE ================= -->
+<section class="secao secao-escura sobre" id="sobre">
+    <div class="container">
+        <div class="sobre__topo">
+            <span data-campo="sobre_rotulo_1">Seu nome · Sua cidade/UF</span>
+            <span data-campo="sobre_rotulo_2">Sua profissão | Sua principal formação</span>
+        </div>
+
+        <div class="sobre__grade">
+            <h2 class="sobre__titulo" data-entrada="direita" data-campo="sobre_titulo">Título que resume a sua trajetória e <span class="destaque destaque--claro">o que move o seu trabalho</span></h2>
+            <div class="sobre__foto" data-entrada="esquerda">
+                <!-- ORIENTAÇÃO DE TROCA · img/sobre-fotos.webp (1600 × 1800): personagem ilustrativo da hero em agência de publicidade,
+                     braços cruzados e pernas cruzadas sobre mesa de madeira. Para personalizar, siga gerar-imagens.md.
+                     Preserve proporção, data-campo e a foto inteira; para pessoa real, use referência e autorização. -->
+                <img src="img/sobre-fotos.webp" width="1600" height="1800" alt="Homem de blazer preto em uma agência de publicidade, com braços cruzados e pernas cruzadas apoiadas sobre uma mesa de madeira" loading="lazy" data-campo="sobre_foto">
+            </div>
+            <div class="sobre__texto" data-entrada="direita">
+                <p data-campo="sobre_texto">Parágrafo 1: de onde você veio e o momento em que <strong>decidiu trabalhar com isso.</strong><br><br>Parágrafo 2: como chegou ao seu método e <strong>o que mais chamou a sua atenção nele.</strong><br><br>Parágrafo 3: quantas pessoas já atendeu, <strong>as suas formações</strong> e o que diferencia o seu trabalho.<br><br>Parágrafo 4: o seu compromisso com o cliente e <strong>para quem é o seu trabalho.</strong></p>
+                <a class="botao" href="#" data-whatsapp target="_blank" rel="noopener">
+                    <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                    <span data-campo="botao_texto_6">Quero agendar um horário</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="numeros numeros--linhas" data-entrada>
+            <div><span class="numeros__valor" data-campo="sobre_numero_1_valor">+000</span><br><span class="numeros__legenda" data-campo="sobre_numero_1_legenda">clientes atendidos</span></div>
+            <div><span class="numeros__valor" data-campo="sobre_numero_2_valor">0.0</span><br><span class="numeros__legenda" data-campo="sobre_numero_2_legenda">nota no Google</span></div>
+            <div><span class="numeros__valor" data-campo="sobre_numero_3_valor">Sua formação</span><br><span class="numeros__legenda" data-campo="sobre_numero_3_legenda">onde você se formou</span></div>
+            <div><span class="numeros__valor" data-campo="sobre_numero_4_valor">Desde 20XX</span><br><span class="numeros__legenda" data-campo="sobre_numero_4_legenda">tempo de atuação</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 9 · ENDEREÇO COM MAPA ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     O mapa aponta para um endereço de EXEMPLO. Antes de entregar, AVISE a pessoa e PERGUNTE o endereço completo do
+     atendimento (ou se o atendimento é só online). Não invente endereço. Com a resposta: troque o texto da seção e,
+     no src do <iframe> (campo mapa_link), troque o que vem depois de "q=" pelo endereço com espaços trocados por "+"
+     (mantenha "&output=embed"). Atendimento só online: apague a <section class="endereco"> inteira. -->
+<section class="secao-escura endereco" aria-label="Endereço de atendimento">
+    <div class="endereco__mapa">
+        <iframe src="https://maps.google.com/maps?q=Avenida+Paulista,+1000,+S%C3%A3o+Paulo&amp;output=embed" title="Mapa do local de atendimento" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-campo="mapa_link"></iframe>
+    </div>
+    <div class="endereco__conteudo" data-entrada="direita">
+        <h2 class="endereco__titulo" data-campo="endereco_titulo">Atendimento em Sua cidade/UF</h2>
+        <h3 class="endereco__local" data-campo="endereco_local">Nome do prédio ou do local</h3>
+        <p class="endereco__rua" data-campo="endereco_rua">Endereço completo com número, sala, bairro, cidade e CEP</p>
+        <a class="botao" href="#" data-whatsapp target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+            <span data-campo="botao_texto_7">Quero agendar um horário</span>
+        </a>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 10 · PERGUNTAS FREQUENTES ================= -->
+<section class="secao faq-secao">
+    <div class="container centro">
+        <p class="faq-secao__rotulo" data-entrada data-campo="faq_rotulo">FAQ</p>
+        <h2 class="faq-secao__titulo" data-entrada data-campo="faq_titulo">Perguntas Frequentes</h2>
+    </div>
+    <div class="container">
+        <div class="faq" data-entrada-grupo data-passo="60">
+            <details class="faq__item" open>
+                <summary class="faq__pergunta" data-campo="faq_pergunta_1">O atendimento pode ser online?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_1">Diga se você atende online, presencialmente ou dos dois jeitos, e como funciona cada formato.</p>
+            </details>
+            <details class="faq__item">
+                <summary class="faq__pergunta" data-campo="faq_pergunta_2">Quanto tempo leva o processo?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_2">Explique a duração média do processo e do que ela depende.</p>
+            </details>
+            <details class="faq__item">
+                <summary class="faq__pergunta" data-campo="faq_pergunta_3">Como funciona o primeiro atendimento?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_3">Conte o que acontece no primeiro contato e o que o cliente leva dele.</p>
+            </details>
+            <details class="faq__item">
+                <summary class="faq__pergunta" data-campo="faq_pergunta_4">Qual é a sua formação?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_4">Liste a sua formação, as especializações e o registro profissional, se houver.</p>
+            </details>
+            <details class="faq__item">
+                <summary class="faq__pergunta" data-campo="faq_pergunta_5">Para quem o serviço é indicado?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_5">Descreva para quem o serviço é indicado e para quem ele não é.</p>
+            </details>
+            <details class="faq__item">
+                <summary class="faq__pergunta" data-campo="faq_pergunta_6">O serviço substitui outros profissionais?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_6">Explique como o seu serviço se relaciona com outros profissionais que o cliente já tem.</p>
+            </details>
+            <details class="faq__item">
+                <summary class="faq__pergunta" data-campo="faq_pergunta_7">Quais são as formas de pagamento?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_7">Informe os valores ou onde eles são apresentados, as formas de pagamento e se aceita convênio.</p>
+            </details>
+            <details class="faq__item">
+                <summary class="faq__pergunta" data-campo="faq_pergunta_8">Existe garantia de resultado?</summary>
+                <p class="faq__resposta" data-campo="faq_resposta_8">Diga o que você garante e o que depende do cliente, sem prometer o que não pode cumprir.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape">
+    <div class="container">
+        <span class="marca" data-campo="logo_rodape">Sua <em>Marca</em></span>
+        <a class="rodape__rede" href="#" target="_blank" rel="noopener" data-campo="rodape_instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6"/></svg>
+            Instagram
+        </a>
+        <p data-campo="rodape_copyright">Copyright © 2027 Sua Marca ✦ TODOS OS DIREITOS RESERVADOS.</p>
+        <p data-campo="rodape_texto">Onde você atende · Se atende online e para quais regiões</p>
+    </div>
+</footer>
+
+<script>
+/* ==================== WhatsApp (todos os botões [data-whatsapp]) ==================== */
+/* Monta o link com o número e a mensagem do CONFIG_PAGINA (no <head>). */
+(() => {
+    const { whatsapp, mensagem } = window.CONFIG_PAGINA || {};
+    if (!whatsapp) return;
+    const link = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem || '')}`;
+    document.querySelectorAll('[data-whatsapp]').forEach((a) => { a.href = link; });
+})();
+
+/* ==================== Cabeçalho rolado ==================== */
+/* [data-cabecalho] ganha .cabecalho--rolado (fundo escuro e marca clara) depois de sair do topo. */
+(() => {
+    const cab = document.querySelector('[data-cabecalho]');
+    if (!cab) return;
+    const atualizar = () => cab.classList.toggle('cabecalho--rolado', scrollY > 40);
+    addEventListener('scroll', atualizar, { passive: true });
+    atualizar();
+})();
+
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada="lado"] entra uma vez ao chegar na tela. [data-entrada-grupo="lado"]: os filhos entram em escada.
+   Atraso manual: style="--atraso: 150ms". Passo da escada no grupo: data-passo="100" (ms). */
+(() => {
+    document.querySelectorAll('[data-entrada-grupo]').forEach((g) => {
+        const passo = +(g.dataset.passo || 100);
+        [...g.children].forEach((f, i) => f.style.setProperty('--atraso', `${i * passo}ms`));
+    });
+    const alvos = document.querySelectorAll('[data-entrada], [data-entrada-grupo] > *');
+    if (!('IntersectionObserver' in window)) { alvos.forEach((el) => el.classList.add('entrou')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+/* ==================== Carrossel de serviços (loop infinito) ==================== */
+/* [data-carrossel]: o card do meio fica centralizado; os 3 centrais (1 no celular) ganham .central e os outros
+   ficam apagados (--carrossel-apagado). Passa sozinho a cada --carrossel-intervalo ms enquanto está na tela,
+   pausa com o mouse em cima ou com foco dentro, e não passa sozinho com movimento reduzido.
+   Loop: depois de cada passagem, os cards que saíram de um lado vão para o outro. Dots gerados pelo JS. */
+(() => {
+    document.querySelectorAll('[data-carrossel]').forEach((car) => {
+        const janela = car.querySelector('.carrossel__janela');
+        const trilho = car.querySelector('[data-carrossel-trilho]');
+        const dotsBox = car.querySelector('[data-carrossel-dots]');
+        const itens = [...trilho.children];
+        const total = itens.length;
+        if (!total) return;
+        itens.forEach((it, i) => { it.dataset.indice = i; });
+        const meio = Math.floor(total / 2);
+        const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let ocupado = false;
+
+        // começa com o item 1 no centro: gira o DOM para o item 0 cair na posição do meio
+        for (let i = 0; i < meio; i++) trilho.prepend(trilho.lastElementChild);
+
+        const passo = () => itens[0].getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 0);
+        const centrar = () => {
+            const w = itens[0].getBoundingClientRect().width;
+            trilho.style.setProperty('--base', `${janela.clientWidth / 2 - (meio * passo() + w / 2)}px`);
+        };
+        const marcar = (centro) => {
+            const raio = janela.clientWidth >= passo() * 3 + 80 ? 1 : 0;   // 3 centrais; 1 se a tela não comporta 3
+            car.style.setProperty('--carrossel-centrais', raio * 2 + 1);    // usado pelo CSS para posicionar as setas
+            [...trilho.children].forEach((it, pos) => it.classList.toggle('central', Math.abs(pos - centro) <= raio));
+            const atual = +trilho.children[centro].dataset.indice;
+            dotsBox.querySelectorAll('button').forEach((d, i) => d.setAttribute('aria-current', i === atual ? 'true' : 'false'));
+        };
+
+        const ir = (n) => {   // n > 0: anda n cards para a direita (o próximo vem para o centro)
+            if (!n || ocupado) return;
+            ocupado = true;
+            marcar(meio + n);
+            trilho.classList.toggle('anda', !reduzido);
+            trilho.style.setProperty('--desloc', `${-n * passo()}px`);
+            const fim = () => {
+                trilho.classList.remove('anda');
+                for (let i = 0; i < Math.abs(n); i++) {
+                    if (n > 0) trilho.append(trilho.firstElementChild); else trilho.prepend(trilho.lastElementChild);
+                }
+                trilho.style.setProperty('--desloc', '0px');
+                marcar(meio);
+                ocupado = false;
+            };
+            if (reduzido) return fim();
+            const aoTerminar = (e) => {   // só a transição do próprio trilho (a opacidade dos cards também dispara transitionend)
+                if (e.target !== trilho || e.propertyName !== 'transform') return;
+                trilho.removeEventListener('transitionend', aoTerminar);
+                fim();
+            };
+            trilho.addEventListener('transitionend', aoTerminar);
+        };
+
+        // dots
+        itens.forEach((it, i) => {
+            const li = document.createElement('li');
+            const d = document.createElement('button');
+            d.type = 'button'; d.className = 'carrossel__dot';
+            d.setAttribute('aria-label', `Ir para o item ${i + 1}`);
+            d.addEventListener('click', () => {
+                let n = i - +trilho.children[meio].dataset.indice;
+                if (n > total / 2) n -= total; else if (n < -total / 2) n += total;   // caminho mais curto
+                ir(n); reiniciar();
+            });
+            li.append(d); dotsBox.append(li);
+        });
+        car.querySelector('[data-carrossel-anterior]').addEventListener('click', () => { ir(-1); reiniciar(); });
+        car.querySelector('[data-carrossel-proxima]').addEventListener('click', () => { ir(1); reiniciar(); });
+
+        // passagem automática
+        const intervalo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--carrossel-intervalo')) || 3500;
+        let timer = null, visivel = false, pausado = false;
+        const reiniciar = () => {
+            clearInterval(timer); timer = null;
+            if (!reduzido && visivel && !pausado) timer = setInterval(() => ir(1), intervalo);
+        };
+        car.addEventListener('mouseenter', () => { pausado = true; reiniciar(); });
+        car.addEventListener('mouseleave', () => { pausado = false; reiniciar(); });
+        car.addEventListener('focusin', () => { pausado = true; reiniciar(); });
+        car.addEventListener('focusout', () => { pausado = false; reiniciar(); });
+        new IntersectionObserver(([e]) => { visivel = e.isIntersecting; reiniciar(); }, { threshold: 0.3 }).observe(car);
+
+        // arrastar no celular
+        let x0 = null;
+        janela.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+        janela.addEventListener('touchend', (e) => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0; x0 = null;
+            if (Math.abs(dx) > 40) { ir(dx < 0 ? 1 : -1); reiniciar(); }
+        });
+
+        centrar(); marcar(meio);
+        addEventListener('resize', () => { centrar(); marcar(meio); });
+    });
+})();
+
+/* ==================== Vídeos de depoimento ==================== */
+/* .card-video__video[data-video="link do YouTube"]: no clique, troca o espaço pelo player do YouTube.
+   Sem link, não faz nada (espaço provisório). */
+(() => {
+    const idYoutube = (url) => (url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
+    document.querySelectorAll('.card-video__video[data-video]').forEach((bt) => {
+        bt.addEventListener('click', () => {
+            const id = idYoutube(bt.dataset.video || '');
+            if (!id) return;
+            const f = document.createElement('iframe');
+            f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+            f.title = bt.getAttribute('aria-label') || 'Depoimento';
+            f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            f.allowFullscreen = true;
+            bt.replaceChildren(f);
+        });
+    });
+})();
+
+/* ==================== REVISÃO · SUBSTITUIR (tirar antes de entregar) ==================== */
+/* Lista os [data-substituir] num painel fixo. Clicar num item rola até ele. */
+(() => {
+    const itens = [...document.querySelectorAll('[data-substituir]')];
+    if (!itens.length) return;
+    const painel = document.createElement('div');
+    painel.className = 'painel-substituir';
+    painel.innerHTML = `<b>⚠ ${itens.length} ${itens.length === 1 ? 'item' : 'itens'} para substituir</b>`;
+    itens.forEach((el) => {
+        const b = document.createElement('button');
+        b.textContent = '→ ' + el.dataset.substituir;
+        b.onclick = () => el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        painel.append(b);
+    });
+    document.body.append(painel);
+})();
+</script>
+</body>
+</html>

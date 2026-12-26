@@ -1,0 +1,14 @@
+arquivo: riser-2.ogg
+papel: riser
+duracao_s: 0.47
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/digital-audio
+download: https://kenney.nl/media/pages/assets/digital-audio/216eac4753-1677590265/kenney_digital-audio.zip
+pacote: Digital Audio 1.0
+texto_da_licenca_na_fonte: License (Creative Commons Zero, CC0) You may use these assets in personal and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-digital-audio-License.txt
+nome_original: powerUp2.ogg
+sha256: 83786b43d828a399e14ac20604b63a60ca05385977f5477d00304c2adc696204
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

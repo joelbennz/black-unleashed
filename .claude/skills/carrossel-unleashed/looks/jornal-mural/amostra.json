@@ -1,0 +1,24 @@
+{
+ "titulo_do_post": "amostra jornal-mural",
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "Postar todo dia não faz você crescer",
+   "destaque": "não",
+   "rotulo": "mito",
+   "apoio": "O que faz crescer é postar o que as pessoas salvam."
+  },
+  {
+   "tipo": "frase",
+   "titulo": "Constância sem método é só cansaço.",
+   "destaque": "cansaço"
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Concorda ou discorda?",
+   "destaque": "discorda",
+   "chamada": "Comenta aqui",
+   "apoio": "Eu respondo todo mundo."
+  }
+ ]
+}

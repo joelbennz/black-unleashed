@@ -1,0 +1,91 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- pastas (Da bagunça às pastas). Sobreposição 1080 x 1920 com alfa. Arquivos soltos, com nomes bagunçados, caem
+     rodando de cima e param tortos, uns sobre os outros. Na palavra das pastas, a grade de pastas entra (uma por uma,
+     cada uma com o seu ícone). Na palavra de organizar, cada arquivo é sugado para dentro de uma pasta, que incha ao
+     receber. Por fim a busca aparece em cima e é digitada letra a letra; a pasta que a busca acha acende. Na saída,
+     a caixa inteira encolhe e some. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .pa { position: absolute; opacity: 0; overflow: hidden; border-radius: var(--raio); }
+    .pa-fundo { position: absolute; inset: 0; background: rgba(var(--panel-rgb), .92); border: var(--fio) solid var(--line); border-radius: var(--raio);
+      box-shadow: 0 30px 80px rgba(var(--bg-rgb), .6); }
+    .pa-busca { position: absolute; left: 30px; right: 30px; top: 28px; height: 84px; display: flex; align-items: center; gap: 18px; padding: 0 26px;
+      border-radius: 999px; background: var(--panel2); border: 2px solid rgba(var(--destaque-rgb), .5); opacity: 0; }
+    .pa-q { font: var(--w-apoio) 32px/1 var(--f-apoio), sans-serif; color: var(--ink); white-space: nowrap; overflow: hidden; }
+    .pa-car { width: 3px; height: 38px; background: var(--destaque); margin-left: -12px; }
+    .pa-fo { position: absolute; width: 380px; height: 120px; display: flex; align-items: center; gap: 18px; padding: 0 22px; border-radius: var(--raio);
+      background: var(--panel2); border: 2px solid var(--line); opacity: 0; }
+    .pa-fo b { flex: 1; min-width: 0; font: var(--w-apoio) 30px/1.1 var(--f-apoio), sans-serif; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pa-fo.on { border-color: var(--destaque); background: rgba(var(--destaque-rgb), .18); }
+    .pa-fl { position: absolute; display: flex; align-items: center; gap: 12px; height: 74px; padding: 0 20px; border-radius: calc(var(--raio) * .6 + 3px);
+      background: var(--paper); color: var(--paper-ink); box-shadow: 0 12px 26px rgba(0, 0, 0, .35); white-space: nowrap; opacity: 0;
+      font: var(--w-rotulo) 25px/1 var(--f-rotulo), monospace; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-pa" class="pa"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ cai: 0.55, entre_cai: 0.12, pasta: 0.28, entre_pasta: 0.1, suga: 0.45, digita: 0.9, some: 0.35 }, P.ritmo);
+    const C = M.cores, LARG = 860;
+    const box = FX.$("#" + ID + "-pa");
+    const soltos = (P.soltos || []).slice(0, 8), pastas = (P.pastas || []).slice(0, 8);
+    const linhasP = Math.ceil(pastas.length / 2);
+    const TOPO_G = 140, ALT = TOPO_G + linhasP * 140 + 20;
+    const posPasta = (i) => [30 + (i % 2) * 420, TOPO_G + Math.floor(i / 2) * 140];
+    // Onde cada arquivo pousa: espalhado e torto (acaso com semente: o mesmo em todo render).
+    const rnd = FX.acaso(P.semente || 7);
+    const pousos = soltos.map((_, i) => [40 + rnd() * 400, TOPO_G - 20 + (i / Math.max(1, soltos.length - 1)) * (ALT - TOPO_G - 110) + (rnd() - 0.5) * 30, (rnd() - 0.5) * 26]);
+    box.innerHTML = `<div class="pa-fundo"></div>
+      <div class="pa-busca">${FX.icone("busca", C.destaque, 40)}<span class="pa-q"></span><span class="pa-car"></span></div>
+      ${pastas.map((p, i) => `<div class="pa-fo" style="left:${posPasta(i)[0]}px;top:${posPasta(i)[1]}px">${FX.icone(p.icone || "pasta", FX.assunto(p.assunto, i), 60)}<b>${FX.esc(p.nome)}</b></div>`).join("")}
+      ${soltos.map((s, i) => `<div class="pa-fl" style="left:${pousos[i][0]}px;top:${pousos[i][1]}px">${FX.icone("arquivo", C.paper_ink, 34)}<span>${FX.esc(s)}</span></div>`).join("")}`;
+    FX.poe(box, LARG, ALT, P.lugar);
+
+    const tE = FX.nP("entra");
+    const tPa = FX.nP(P.palavra_pastas || "pastas"), tO = FX.nP(P.palavra_organiza || "organiza");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.some - 0.1), DUR - RITMO.some - 2 / 30);
+    tl.set(box, { opacity: 1 }, tE);
+    FX.ft(tl, box.querySelector(".pa-fundo"), { opacity: 0 }, { opacity: 1, duration: 0.25 }, tE);
+    // Entrada: os arquivos caem rodando e param tortos.
+    const fls = [...box.querySelectorAll(".pa-fl")], fos = [...box.querySelectorAll(".pa-fo")];
+    fls.forEach((el, i) => {
+      const r = pousos[i][2];
+      FX.ft(tl, el, { y: -700, rotation: r * 6 + (i % 2 ? 120 : -120), opacity: 1 }, { y: 0, rotation: r, duration: RITMO.cai, ease: "bounce.out" }, tE + i * RITMO.entre_cai);
+      tl.set(el, { opacity: 1 }, tE + i * RITMO.entre_cai);
+    });
+    // As pastas entram, uma por uma, deslizando da esquerda.
+    fos.forEach((el, i) => FX.ft(tl, el, { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: RITMO.pasta, ease: "power3.out" }, tPa + i * RITMO.entre_pasta));
+    // Organizar: cada arquivo é sugado para uma pasta (ou a que o plano mandar), que incha ao receber.
+    if (pastas.length) fls.forEach((el, i) => {
+      const k = P.destino && P.destino[i] != null ? P.destino[i] : i % pastas.length;
+      const [px, py] = posPasta(k);
+      const t0 = tO + i * 0.07;
+      tl.to(el, { x: px + 50 - pousos[i][0], y: py + 30 - pousos[i][1], rotation: 0, scale: 0.15, opacity: 0, duration: RITMO.suga, ease: "power3.in" }, t0);
+      FX.ft(tl, fos[k], { scale: 1 }, { scale: 1.06, duration: 0.09, yoyo: true, repeat: 1 }, t0 + RITMO.suga - 0.05);
+    });
+    // Busca: aparece e digita; a pasta achada acende.
+    const b = P.busca;
+    if (b) {
+      const t0 = FX.nP(b.palavra), barra = box.querySelector(".pa-busca"), q = box.querySelector(".pa-q"), texto = String(b.texto || "");
+      FX.ft(tl, barra, { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, t0);
+      const o = { n: 0 };
+      FX.ft(tl, o, { n: 0 }, { n: texto.length, duration: RITMO.digita, ease: "none", onUpdate: () => { q.textContent = texto.slice(0, Math.round(o.n)); } }, t0 + 0.15);
+      FX.ft(tl, box.querySelector(".pa-car"), { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "steps(1)", yoyo: true, repeat: Math.max(1, Math.floor((tS - t0) / 0.5)) }, t0);
+      const ach = b.acha != null ? b.acha : pastas.findIndex((p) => texto && p.nome.toLowerCase().includes(texto.toLowerCase().split(" ")[0]));
+      if (ach >= 0 && fos[ach]) {
+        tl.set(fos[ach], { attr: { class: "pa-fo on" } }, t0 + 0.15 + RITMO.digita);
+        FX.ft(tl, fos[ach], { scale: 1 }, { scale: 1.06, duration: 0.15, yoyo: true, repeat: 1 }, t0 + 0.15 + RITMO.digita);
+      }
+    }
+    // Saída: a caixa inteira encolhe e some.
+    tl.to(box, { scale: () => parseFloat(box.style.getPropertyValue("--s")) * 0.9, opacity: 0, duration: RITMO.some, ease: "power3.in" }, tS);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

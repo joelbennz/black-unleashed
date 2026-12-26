@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-campo="titulo_pagina">O que os especialistas em sono sabem sobre o ronco · Sua Marca</title>
+
+    <!-- ================= CONFIGURAÇÃO DA PÁGINA =================
+         Todos os botões e links de compra da página usam o mesmo link, definido aqui.
+         ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+         Antes de entregar, AVISE a pessoa e PERGUNTE:
+           1. Para onde os botões levam: página de vendas, checkout (Shopify, Nuvemshop, Yampi, Hotmart…) ou WhatsApp?
+           2. Qual é o desconto real, o preço e o prazo de entrega? (aparecem no aviso do topo, nos botões, na lateral e na oferta)
+         Não invente link, preço nem desconto. Com a resposta, troque o link abaixo e os textos com data-campo. -->
+    <script data-campo="checkout_link">
+        window.CONFIG_PAGINA = {
+            checkout: '#compra', // campo checkout_link: link de todos os botões e links de compra ([data-compra])
+        };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Página advertorial 01 (matéria de blog, clara, laranja nos botões)
+   Advertorial no formato de matéria pessoal: faixa "Publieditorial", topo cinza com logo e "em alta",
+   aviso amarelo de estoque, trilha de navegação, título com marca-texto amarelo, nota com estrelas,
+   fotos com legenda cinza, resultado de busca, vídeos, lista de benefícios com check, comparativo,
+   curso em vídeo, cartões de nota do sono, gráfico de ronco, passo a passo, garantia com selos,
+   perguntas frequentes, avaliações em cartões, caixa de oferta limitada, coluna lateral fixa com
+   oferta especial e notas, e rodapé com aviso legal.
+
+   Tokens:      cores (--cor-principal = cor_principal, --cor-sobre-principal), fundos (aviso, oferta,
+                cinza, rodapé), textos, link, marca-texto, estrela, fontes (título, texto, rodapé),
+                escala de texto (--fs-*), entrelinhas, espaçamento (--esp-*, --gutter), raios, sombras, movimento
+   Componentes: .botao (+ --escala, --pequeno, --destaque), .figura (+ __legenda), .titulo-secao,
+                .texto, .marca-texto, .estrelas, .tarja, .beneficio, .video, .faq, .avaliacao, .selo
+   Seções:      .publieditorial, .topo, .aviso, .trilha, .materia (.artigo + .lateral), .busca,
+                .comparativo, .curso, .ferramentas, .placar, .ronco, .passos, .garantia,
+                .faq-secao, .avaliacoes, .oferta, .rodape
+   JS:          link de compra em todos os [data-compra], data de hoje ([data-hoje]),
+                vídeos que trocam a capa pelo player ([data-video]), perguntas que abrem ([data-faq])
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores */
+    --cor-principal: #e69138;        /* data-campo="cor_principal": laranja dos botões */
+    --cor-sobre-principal: #ffffff;  /* texto em cima da cor principal */
+    --cor-texto: #1c1a1a;
+    --cor-titulo: #000000;
+    --cor-suave: #686868;            /* trilha, data, legendas secundárias */
+    --cor-link: #1e68c4;
+    --cor-alerta: #e00000;           /* "Atenção:" do aviso */
+    --cor-borda: #d5d8dc;
+    --cor-borda-card: #d3d3d3;
+    --cor-estrela: #f5b301;
+    --cor-check: #1fa35b;
+    --cor-erro: #9aa3ab;
+
+    /* Fundos */
+    --fundo: #ffffff;
+    --fundo-cinza: #ececec;          /* topo e legendas */
+    --fundo-aviso: #fff7c1;          /* aviso de estoque */
+    --fundo-oferta: #fffdd8;         /* caixa de oferta limitada */
+    --fundo-escuro: #303030;         /* tarjas da lateral */
+    --fundo-placar: #1b1b1b;
+    --fundo-rodape: #d8d8d8;
+    --marca-texto: linear-gradient(-100deg, #ffe0004d, #ffe000b3 95%, #ffe0001a);
+
+    /* Fontes */
+    --fonte-titulo: "Plus Jakarta Sans", "Open Sans", sans-serif;
+    --fonte-texto: "Open Sans", sans-serif;
+    --fonte-rodape: "Arimo", sans-serif;
+
+    /* Escala de texto */
+    --fs-h1: clamp(1.625rem, 1.3rem + 1.4vw, 2.1875rem);   /* 26 → 35  título da matéria */
+    --fs-h2: clamp(1.5625rem, 1.4rem + 0.6vw, 1.875rem);   /* 25 → 30  títulos das partes */
+    --fs-oferta: clamp(1.875rem, 1.3rem + 2.4vw, 3rem);    /* 30 → 48  "Oferta por tempo limitado" */
+    --fs-oferta-texto: clamp(1.25rem, 1rem + 1vw, 1.75rem);/* 20 → 28  texto da oferta */
+    --fs-corpo: 1.1875rem;                                 /* 19       texto da matéria */
+    --fs-lead: 1.25rem;                                    /* 20       perguntas do FAQ */
+    --fs-cartao: 1rem;                                     /* 16       avaliações, aviso */
+    --fs-pequeno: 0.875rem;                                /* 14       legendas, data, trilha */
+    --fs-mini: 0.75rem;                                    /* 12       rodapé */
+    --fs-botao: 1.125rem;                                  /* 18       botões */
+
+    --lh-titulo: 1.2;
+    --lh-corpo: 1.6;                                       /* 19/30 */
+    --lh-folgada: 1.8;                                     /* 19/34: lista de benefícios e segunda metade */
+
+    /* Espaçamento */
+    --esp-1: 0.25rem; --esp-2: 0.5rem; --esp-3: 0.75rem; --esp-4: 1rem; --esp-5: 1.25rem;
+    --esp-6: 1.5rem; --esp-7: 2rem; --esp-8: 2.5rem; --esp-9: 3rem;
+    --gutter: 1.25rem;                                     /* 20: margem lateral */
+    --container: 68.75rem;                                 /* 1100 */
+    --bloco: var(--esp-5);                                 /* entre parágrafo e imagem */
+    --bloco-grande: var(--esp-8);                          /* antes de um novo título */
+
+    /* Raios, sombras, movimento */
+    --raio: 4px;
+    --raio-card: 8px;
+    --raio-placar: 22px;
+    --sombra: 0 6px 20px rgb(0 0 0 / .12);
+    --botao-altura: 3.25rem;                               /* 52 */
+    --dur-rapida: 150ms; --dur: 200ms; --ease: cubic-bezier(.2,.7,.3,1);
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--fundo); color: var(--cor-texto); font: 400 var(--fs-corpo)/var(--lh-corpo) var(--fonte-texto); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ol, ul, figure, blockquote { margin: 0; }
+h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--cor-titulo); line-height: var(--lh-titulo); }
+img, svg { display: block; max-width: 100%; height: auto; }
+svg:has(> use) { aspect-ratio: 1; } /* ícones do sprite: quadrados, na largura definida no componente */
+a { color: var(--cor-link); }
+strong { font-weight: 700; }
+.container { max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ==================== 3. COMPONENTES ==================== */
+/* --- Botão (meio da matéria, depois da garantia, conclusão, oferta e lateral) --- */
+.botao { display: flex; align-items: center; justify-content: center; width: 100%; min-height: var(--botao-altura); margin-inline: auto; padding: 0.9rem 1.875rem;
+    background: var(--cor-principal); color: var(--cor-sobre-principal); border-radius: var(--raio); font: 600 var(--fs-botao)/1.3 var(--fonte-texto); text-align: center; text-decoration: none;
+    transition: transform var(--dur) var(--ease), filter var(--dur-rapida) var(--ease); }
+.botao:hover { filter: brightness(1.08); }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 3px solid var(--cor-link); outline-offset: 3px; }
+.botao--escala:hover { transform: scale(1.05); }
+.botao--pequeno { min-height: 3rem; padding: 0.5rem 0.75rem; font-size: var(--fs-pequeno); }
+.botao--destaque { border: 4px dashed #e5e5e5; border-radius: 0; font-size: clamp(1.125rem, 0.6rem + 2.2vw, 2rem); padding-block: 1rem; }
+@media (min-width: 768px) {
+    .botao { width: fit-content; }
+    .botao--destaque { padding: 1.875rem 5rem; }
+}
+
+/* --- Figura com legenda cinza (fotos e vídeos da matéria) --- */
+.figura { margin-bottom: var(--bloco); }
+.figura img { width: 100%; }
+.figura--centro img { width: auto; margin-inline: auto; }
+.figura__legenda { margin-top: 0; padding: 10px; background: var(--fundo-cinza); font-size: var(--fs-pequeno); line-height: 1.5; text-align: center; }
+
+/* --- Título das partes da matéria --- */
+.titulo-secao { margin: var(--bloco-grande) 0 var(--esp-5); font-size: var(--fs-h2); font-weight: 700; text-transform: uppercase; text-align: center; }
+@media (min-width: 768px) { .titulo-secao { text-align: left; } }
+
+/* --- Texto corrido --- */
+.texto { margin-bottom: var(--bloco); }
+.texto p + p { margin-top: 1.1em; }
+.texto--folgado { line-height: var(--lh-folgada); }
+.marca-texto { padding-inline: 0.15em; border-radius: 1em 0; background-image: var(--marca-texto); }
+
+/* --- Estrelas (nota da matéria, avaliações e lateral) --- */
+.estrelas { display: inline-flex; gap: 2px; color: var(--cor-estrela); }
+.estrelas svg { width: 18px; height: 18px; }
+
+/* --- Tarja escura (lateral) --- */
+.tarja { display: inline-block; margin-bottom: var(--esp-4); padding: 0.25rem 1rem; background: var(--fundo-escuro); color: #fff; font: 700 1.125rem/1.5 var(--fonte-texto); }
+
+/* --- Benefício com check --- */
+.beneficio { display: flex; gap: var(--esp-4); align-items: flex-start; margin-bottom: var(--bloco); line-height: var(--lh-folgada); }
+.beneficio svg { flex: 0 0 22px; width: 22px; margin-top: 0.45em; color: var(--cor-check); }
+
+/* --- Vídeo (capa com play que vira player ao clicar) --- */
+.video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; }
+.video img { width: 100%; height: 100%; object-fit: cover; opacity: .9; }
+.video__play { position: absolute; inset: 50% auto auto 50%; display: grid; place-items: center; width: 72px; height: 50px; border-radius: 12px; background: #e00000; transform: translate(-50%, -50%); transition: transform var(--dur) var(--ease); }
+.video__play svg { width: 22px; color: #fff; }
+.video:hover .video__play { transform: translate(-50%, -50%) scale(1.08); }
+.video:focus-visible { outline: 3px solid var(--cor-link); outline-offset: 3px; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* --- Pergunta frequente (abre e fecha) --- */
+.faq { border-bottom: 1px solid var(--cor-borda); }
+.faq__pergunta { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-4); width: 100%; min-height: 3.5rem; padding: var(--esp-4) 0 var(--esp-4) var(--esp-4);
+    border: 0; background: none; color: var(--cor-titulo); font: 700 var(--fs-lead)/1.35 var(--fonte-texto); text-align: left; cursor: pointer; }
+.faq__pergunta svg { flex: 0 0 18px; width: 18px; transform: rotate(90deg); transition: transform var(--dur) var(--ease); }
+.faq__pergunta[aria-expanded="true"] svg { transform: rotate(0); }
+.faq__pergunta:focus-visible { outline: 2px solid var(--cor-link); outline-offset: 2px; }
+.faq__resposta { padding: 0 0 var(--esp-5) var(--esp-4); }
+
+/* --- Cartão de avaliação --- */
+.avaliacao { padding: var(--esp-3); border: 1px solid var(--cor-borda-card); border-radius: var(--raio-card); font-size: var(--fs-cartao); line-height: 1.5; }
+.avaliacao__titulo { font-weight: 700; text-align: center; }
+.avaliacao .estrelas { display: flex; justify-content: center; margin: var(--esp-3) 0; }
+.avaliacao img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: var(--esp-2); }
+.avaliacao__texto { margin-bottom: var(--esp-2); }
+
+/* --- Selo redondo (garantia) --- */
+.selo { display: grid; place-items: center; width: 96px; height: 96px; padding: 10px; border: 3px solid #b8892c; border-radius: 50%; background: radial-gradient(circle, #e8c66b, #c9992f); color: #2b1d00; font: 800 0.75rem/1.15 var(--fonte-titulo); text-align: center; text-transform: uppercase; box-shadow: var(--sombra); }
+
+/* ==================== 4. SEÇÕES ==================== */
+/* --- Faixa "Publieditorial" --- */
+.publieditorial { border: 1px solid #dadada; font-size: var(--fs-pequeno); text-align: center; }
+
+/* --- Topo cinza: logo e "em alta" --- */
+.topo { margin-bottom: var(--esp-3); background: var(--fundo-cinza); }
+.topo .container { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-4); min-height: 3rem; }
+.topo__espaco { display: none; width: 142px; }
+.topo__logo { color: var(--cor-titulo); font: 800 1.5rem/1 var(--fonte-titulo); letter-spacing: -0.02em; text-decoration: none; }
+.topo__alta { display: flex; align-items: center; gap: 10px; font-size: 0.75rem; font-weight: 700; line-height: 1.3; }
+.topo__alta svg { width: 34px; flex: none; }
+@media (min-width: 768px) { .topo__espaco { display: block; } .topo__logo { font-size: 1.75rem; } }
+
+/* --- Aviso de estoque e trilha --- */
+.aviso { padding: 5px 15px; background: var(--fundo-aviso); font: 400 var(--fs-cartao)/1.6 var(--fonte-texto); }
+.aviso__alerta { color: var(--cor-alerta); font-weight: 700; }
+.aviso a { font-weight: 700; }
+.trilha { margin: var(--esp-5) 0; color: var(--cor-suave); font-size: var(--fs-pequeno); }
+
+/* --- Matéria: artigo + lateral --- */
+.materia .container { display: grid; gap: var(--esp-6); }
+.artigo h1 { margin-bottom: var(--esp-5); font-size: var(--fs-h1); font-weight: 800; }
+.artigo__nota { display: flex; align-items: center; gap: var(--esp-2); margin-bottom: var(--esp-2); font-size: 1rem; }
+.artigo__data { margin: var(--esp-2) 0 0; font-size: var(--fs-pequeno); }
+.lateral { align-self: start; }
+.lateral__produto { position: relative; max-width: 220px; margin: 0 auto var(--esp-5); }
+.lateral__etiqueta { position: absolute; top: -6px; left: -10px; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: #ff5a1f; color: #fff; font: 800 0.9375rem/1.1 var(--fonte-titulo); text-align: center; transform: rotate(-12deg); box-shadow: var(--sombra); }
+.lateral__etiqueta--frete { background: #2aa7e0; font-size: 0.8125rem; line-height: 1.1; }
+.lateral__nome { margin-bottom: var(--esp-4); font-size: 1.75rem; font-weight: 800; text-align: center; }
+.lateral__notas { max-width: 190px; margin: 0 auto var(--esp-4); font-size: var(--fs-pequeno); }
+.lateral__notas .estrelas { display: flex; justify-content: center; margin-bottom: var(--esp-2); }
+.lateral__media { margin-bottom: var(--esp-2); font: 800 1.75rem/1.2 var(--fonte-titulo); text-align: center; }
+.lateral__linha { display: flex; justify-content: space-between; margin-bottom: var(--esp-2); }
+.lateral .botao { margin-bottom: var(--esp-6); }
+@media (min-width: 768px) {
+    .materia .container { grid-template-columns: 3fr 1fr; }
+    .lateral { position: sticky; top: var(--esp-4); }
+}
+
+/* --- Resultado de busca (recorte de notícia) --- */
+.busca { padding: var(--esp-5); border: 1px solid var(--cor-borda); background: #fff; font-family: Arial, sans-serif; line-height: 1.45; }
+.busca__fonte { display: flex; align-items: center; gap: var(--esp-3); margin-bottom: var(--esp-2); }
+.busca__icone { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: #e8f0f4; color: #2a7f9e; }
+.busca__icone svg { width: 18px; }
+.busca__site { font-size: 0.9375rem; color: #202124; }
+.busca__url { font-size: 0.8125rem; color: #4d5156; overflow-wrap: anywhere; }
+.busca__titulo { display: block; margin-bottom: var(--esp-1); color: #1a0dab; font-size: 1.375rem; text-decoration: none; }
+.busca__trecho { color: #4d5156; font-size: 0.9375rem; }
+
+/* --- Comparativo (com a solução × alternativas) --- */
+.comparativo { display: grid; gap: var(--esp-5); margin-bottom: var(--bloco-grande); padding: var(--esp-6); border: 1px solid var(--cor-borda); border-radius: var(--raio-card); }
+.comparativo ul { display: grid; gap: var(--esp-3); padding: 0; list-style: none; }
+.comparativo li { display: flex; align-items: center; gap: var(--esp-3); font: 600 1.0625rem/1.3 var(--fonte-titulo); }
+.comparativo li svg { flex: 0 0 20px; width: 20px; }
+.comparativo__sim svg { color: var(--cor-check); }
+.comparativo__nao li { color: #6b7280; font-weight: 400; }
+.comparativo__nao svg { color: var(--cor-erro); }
+@media (min-width: 600px) { .comparativo { grid-template-columns: 1fr 1fr; } .comparativo__nao { padding-left: var(--esp-5); border-left: 2px solid #4a4f55; } }
+
+/* --- Curso em vídeo (capa + aulas) --- */
+.curso { display: grid; margin-bottom: var(--bloco-grande); overflow: hidden; border-radius: var(--raio-card); background: #1f5f9f; color: #fff; }
+.curso img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.curso__lista { padding: var(--esp-4); }
+.curso__titulo { margin-bottom: var(--esp-3); color: #fff; font-size: 1rem; font-weight: 800; text-transform: uppercase; }
+.curso ol { display: grid; gap: var(--esp-2); padding: 0; list-style: none; counter-reset: aula; }
+.curso li { display: flex; align-items: center; gap: var(--esp-3); padding: var(--esp-2) var(--esp-3); background: rgb(255 255 255 / .1); font: 700 0.8125rem/1.3 var(--fonte-titulo); text-transform: uppercase; counter-increment: aula; }
+.curso li::before { content: counter(aula); font-size: 1.125rem; }
+.curso li:first-child { background: rgb(255 255 255 / .28); }
+@media (min-width: 600px) { .curso { grid-template-columns: 1.2fr 1fr; } }
+
+/* --- As 5 ferramentas --- */
+.ferramentas { display: grid; gap: var(--esp-4); margin-bottom: var(--bloco); padding: 0; list-style: none; }
+.ferramentas li { padding: var(--esp-4); border-left: 4px solid #5b7f99; background: #f4f7f9; font-size: var(--fs-cartao); line-height: 1.5; }
+.ferramentas strong { display: block; color: #1f4f7a; font-family: var(--fonte-titulo); }
+@media (min-width: 600px) { .ferramentas { grid-template-columns: 1fr 1fr; } }
+
+/* --- Placar do sono (antes × depois) --- */
+.placar { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-4); padding: var(--esp-6) var(--esp-4); background: var(--fundo-placar); }
+.placar__item { text-align: center; color: #fff; }
+.placar__rotulo { margin-bottom: var(--esp-3); color: #fff; font-size: clamp(0.8125rem, 0.6rem + 0.8vw, 1.125rem); }
+.placar__cartao { padding: var(--esp-5) var(--esp-2); border-radius: var(--raio-placar); background: linear-gradient(#1d2b31, #172024); }
+.placar__cartao span { display: block; font: 800 clamp(0.75rem, 0.6rem + 0.5vw, 1rem)/1.3 var(--fonte-titulo); letter-spacing: .08em; text-transform: uppercase; }
+.placar__numero { display: block; font: 800 clamp(3.5rem, 2rem + 6vw, 6.5rem)/1 var(--fonte-titulo); }
+.placar__item--antes .placar__numero { color: #ffd60a; }
+.placar__item--depois .placar__numero { color: #1fd88a; }
+
+/* --- Gráfico do ronco (antes × depois) --- */
+.ronco { padding: var(--esp-5); border: 4px solid #b39b6c; border-radius: 24px; background: #f6f8f8; text-align: center; font-size: 1.0625rem; }
+.ronco svg { width: 100%; height: 70px; color: #2cc79b; }
+.ronco p { margin: var(--esp-2) 0 var(--esp-5); }
+.ronco p:last-child { margin-bottom: 0; }
+
+/* --- Passo a passo --- */
+.passos { margin-bottom: var(--bloco-grande); padding-left: 2.75rem; line-height: var(--lh-folgada); }
+
+/* --- Garantia: produto com selos --- */
+.garantia { display: flex; align-items: center; gap: var(--esp-4); margin-bottom: var(--bloco); }
+.garantia__selos { display: grid; gap: var(--esp-3); flex: none; }
+.garantia img { flex: 1; min-width: 0; }
+@media (max-width: 479px) { .garantia { flex-direction: column-reverse; } .garantia__selos { grid-template-columns: repeat(4, 1fr); } .selo { width: 72px; height: 72px; font-size: 0.5rem; letter-spacing: -0.02em; padding: 4px; } }
+
+/* --- Avaliações --- */
+.avaliacoes { display: grid; gap: var(--esp-2); margin-bottom: var(--bloco-grande); }
+@media (min-width: 768px) { .avaliacoes { grid-template-columns: repeat(3, 1fr); } }
+
+/* --- Oferta por tempo limitado --- */
+.oferta { margin-bottom: var(--bloco-grande); padding: var(--esp-5); background: var(--fundo-oferta); text-align: center; }
+.oferta h2 { margin-bottom: var(--esp-2); font-size: var(--fs-oferta); font-weight: 800; }
+.oferta__data { margin-bottom: var(--esp-2); font-size: 1.25rem; font-weight: 700; }
+.oferta__texto { margin-bottom: var(--esp-5); font-size: var(--fs-oferta-texto); font-weight: 500; line-height: 1.4; }
+@media (min-width: 768px) { .oferta { padding: var(--esp-9); } .oferta h2, .oferta__data, .oferta__texto { margin-bottom: var(--esp-5); } }
+
+/* --- Rodapé --- */
+.rodape { padding: var(--esp-5); background: var(--fundo-rodape); color: #595c5e; font: 400 var(--fs-mini)/1.6 var(--fonte-rodape); text-align: center; }
+.rodape p { margin-bottom: var(--esp-5); }
+.rodape p:last-child { margin-bottom: 0; }
+.rodape a { color: inherit; }
+@media (min-width: 768px) { .rodape { padding: 5rem; font-size: 0.8125rem; } }
+
+/* ==================== 5. UTILITÁRIOS ==================== */
+.centro { text-align: center; }
+.mb-grande { margin-bottom: var(--bloco-grande); }
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-estrela" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6-5.4-3-5.4 3 1.2-6L1.3 7.8l6.1-.7z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+        <symbol id="i-seta" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></symbol>
+    </svg>
+
+    <!-- ================= SEÇÃO 1 · FAIXA "PUBLIEDITORIAL" ================= -->
+    <p class="publieditorial" data-campo="faixa_publieditorial">Publieditorial</p>
+
+    <!-- ================= SEÇÃO 2 · TOPO ================= -->
+    <header class="topo">
+        <div class="container">
+            <span class="topo__espaco" aria-hidden="true"></span>
+            <a class="topo__logo" href="#" data-campo="logo">Sua Marca</a>
+            <div class="topo__alta">
+                <svg viewBox="0 0 34 24" aria-hidden="true"><rect width="34" height="24" rx="2" fill="#009c3b"/><path d="M17 3l13 9-13 9L4 12z" fill="#ffdf00"/><circle cx="17" cy="12" r="5.2" fill="#002776"/><path d="M12 11.2c3.2-.7 6.8-.3 9.9 1.2" stroke="#fff" stroke-width="1" fill="none"/></svg>
+                <p data-campo="topo_alta">Em alta no Brasil</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= SEÇÃO 3 · AVISO DE ESTOQUE E TRILHA ================= -->
+    <section class="container">
+        <p class="aviso" data-campo="aviso_texto"><span class="aviso__alerta">Atenção:</span> o Kit de Treino Respiratório está com um desconto grande, mas a <strong>procura está alta</strong> e o estoque está <strong>acabando rápido</strong>! <a href="#compra" data-compra data-campo="aviso_link">Clique aqui e garanta o envio expresso hoje!</a></p>
+        <p class="trilha" data-campo="trilha">Saúde e bem-estar &gt; Em alta &gt; Melhores ofertas</p>
+    </section>
+
+    <!-- ================= SEÇÃO 4 · MATÉRIA (ARTIGO + LATERAL) ================= -->
+    <main class="materia">
+        <div class="container">
+            <article class="artigo">
+                <h1><span data-campo="titulo">O que os especialistas em sono sabem sobre o ronco e você ainda não sabe? Descubra por que tanta gente está falando</span> <span class="marca-texto" data-campo="titulo_destaque">desta nova invenção</span></h1>
+
+                <div class="artigo__nota">
+                    <span class="estrelas" aria-label="Nota 5 de 5"><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg></span>
+                    <span data-campo="artigo_avaliacoes">10.038 avaliações</span>
+                </div>
+
+                <!-- ORIENTAÇÃO DE TROCA · Foto de abertura: especialista mostrando a caixa do produto.
+                     Arquivo: img/abertura-especialista.webp (16:9). Imagem ilustrativa gerada com IA.
+                     Para personalizar, siga gerar-imagens.md desta pasta. Pode usar foto pronta ou gerar/adaptar
+                     com IA; para especialista real, usar referência e autorização, preservando a identidade.
+                     Preserve a proporção 16:9 e o data-campo; confira o resultado na página. -->
+                <figure class="figura">
+                    <img src="img/abertura-especialista.webp" width="1200" height="679" alt="Dentista mostrando a caixa do kit de treino respiratório" fetchpriority="high" data-campo="abertura_imagem">
+                    <figcaption class="figura__legenda" data-campo="abertura_legenda">Você não vai acreditar em como o seu sono pode ficar bom</figcaption>
+                    <p class="artigo__data"><span data-hoje data-campo="artigo_data">15 de fevereiro de 2027</span> | <span data-campo="artigo_autor">Por Carlos M.</span></p>
+                </figure>
+
+                <div class="texto" data-campo="texto_abertura">
+                    <p>Durante muito tempo, eu deixei de ir ao dentista. A conta simplesmente não fechava.</p>
+                    <p><strong>Um aparelho antirronco sob medida, sem convênio, custa de R$ 2.500 a R$ 10.000…</strong> e fica mais caro quanto mais você espera.</p>
+                    <p>Eu não tinha esse dinheiro, mas sabia que o <strong>meu sono e a minha autoestima</strong> estavam sendo destruídos pelo <strong>barulho que eu fazia dormindo</strong>. Até a minha filha e os meus netos já comentavam o meu <strong>ronco</strong>, e aquilo me deixava arrasado.</p>
+                    <p>E você sabia que o ronco crônico e a apneia do sono sem tratamento <strong>podem esconder um perigo para o coração?</strong></p>
+                    <p>Pois é. Eu lia matéria atrás de matéria dizendo como o meu ronco era sério. E continuava sem dinheiro para o aparelho do dentista.</p>
+                </div>
+
+                <figure class="figura">
+                    <div class="busca">
+                        <div class="busca__fonte">
+                            <span class="busca__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c3-4 6-4 9 0s6 4 9 0M3 9c3-4 6-4 9 0s6 4 9 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                            <span><span class="busca__site" data-campo="busca_site">Portal Saúde do Sono</span><br><span class="busca__url" data-campo="busca_url">https://www.exemplo.com.br › sono › ronco</span></span>
+                        </div>
+                        <a class="busca__titulo" href="#" data-campo="busca_titulo">Roncar pode fazer você envelhecer mais rápido?</a>
+                        <p class="busca__trecho" data-campo="busca_trecho">Um estudo com mais de [número] participantes concluiu que <strong>a respiração desregulada durante o sono pode aumentar a idade biológica</strong>.</p>
+                    </div>
+                    <figcaption class="figura__legenda" data-campo="busca_legenda">Está em todo lugar: o ronco pode prejudicar a saúde e os relacionamentos</figcaption>
+                </figure>
+
+                <div class="texto mb-grande" data-campo="texto_descoberta">
+                    <p>E o que eu fiz? Encontrei um sistema novo (dá até para chamar de segredo) que está surpreendendo dentistas pelo Brasil. Ele se chama <strong>Kit de Treino Respiratório</strong> e usa exercícios de terapia miofuncional para tratar o ronco na origem, sem nada invasivo, <strong>em casa!</strong> Continue lendo, porque eu vou contar <strong>tudo</strong> logo abaixo <em>(inclusive um link com desconto exclusivo)!</em></p>
+                </div>
+
+                <h2 class="titulo-secao" data-campo="titulo_o_que_e">O que é o Kit de Treino Respiratório e o que ele tem de diferente?</h2>
+
+                <!-- ORIENTAÇÃO DE TROCA · Foto de uso: homem usando o treinador respiratório.
+                     Arquivo: img/uso-treinador.webp (4:3), usado também na capa do curso mais abaixo
+                     (troque nas duas ocorrências). Imagem ilustrativa gerada com IA.
+                     Para personalizar, siga gerar-imagens.md desta pasta (foto própria do produto em uso ou geração com IA).
+                     Preserve a proporção e os data-campo; confira o resultado na página. -->
+                <figure class="figura">
+                    <img src="img/uso-treinador.webp" width="1200" height="900" alt="Homem usando o treinador respiratório" loading="lazy" data-campo="o_que_e_imagem">
+                </figure>
+
+                <div class="texto" data-campo="texto_o_que_e">
+                    <p>O Kit de Treino Respiratório é um conjunto de aparelhos e exercícios criado pela Sua Marca junto com especialistas da área.</p>
+                    <p>Ele é feito só com materiais de grau médico e silicone atóxico. Foi pensado para dar um treino profissional dos músculos da boca e da garganta no conforto da sua casa.</p>
+                    <p>O <strong>problema das placas e das outras soluções é que elas disfarçam o sintoma e deixam a causa onde está. São incômodas, quase sempre grandes e desconfortáveis, e podem custar até R$ 2.000.</strong></p>
+                    <p><strong>É caro. Mas o preço de descuidar das vias respiratórias é bem maior.</strong> Quando os músculos que mantêm a respiração aberta durante o sono estão fracos e flácidos, a chance de eles fecharem a passagem do ar à noite é muito alta. Você pode acabar gastando uma fortuna com cirurgia ou com assinaturas de fitas nasais e bucais só para ter um alívio passageiro!</p>
+                    <p>A indústria dos produtos para dormir vende alívio temporário há anos, e muita gente boa paga a conta.</p>
+                </div>
+
+                <!-- ORIENTAÇÃO DE TROCA · Ilustração dos riscos do ronco. Arquivo: img/riscos-ronco.webp (2:1).
+                     Ilustração gerada com IA, sem texto. Para personalizar, siga gerar-imagens.md desta pasta.
+                     Preserve a proporção e o data-campo; confira o resultado na página. -->
+                <figure class="figura">
+                    <img src="img/riscos-ronco.webp" width="1200" height="600" alt="Ilustração de homem roncando e dos riscos à saúde ligados ao ronco" loading="lazy" data-campo="riscos_imagem">
+                    <figcaption class="figura__legenda" data-campo="riscos_legenda">O ronco sem tratamento pode evoluir para problemas mais sérios, como apneia do sono, doenças do coração e cansaço durante o dia.</figcaption>
+                </figure>
+
+                <div class="texto" data-campo="texto_especialista">
+                    <p>Por isso a equipe da Sua Marca trabalhou com especialistas e dentistas para criar um sistema passo a passo que fortalece a musculatura e ajuda a manter a passagem do ar livre.</p>
+                    <p>Antes de testar, eu quis entender como aquilo funcionava. Então procurei a <strong>Dra. Helena Duarte</strong>, dentista em [cidade] que participou do projeto, e ela me explicou em palavras simples por que esse sistema de fortalecimento é diferente.</p>
+                    <p>Com estímulos direcionados, as 5 ferramentas trabalham a força e o tônus dos músculos principais da boca e da garganta.</p>
+                    <p>Os exercícios do kit permitem <strong>um treino feito sob medida para você.</strong> Eles trabalham os músculos fracos e desequilibrados da língua, dos lábios e das bochechas, que passam a sustentar melhor a via respiratória e a evitar a vibração que causa o ronco.</p>
+                </div>
+
+                <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+                     Os dois vídeos desta matéria têm só uma capa PROVISÓRIA (gerada com IA). Antes de entregar, AVISE a pessoa e PERGUNTE:
+                       1. Quais vídeos serão usados? (link do YouTube, Vimeo, Panda ou Vturb)
+                       2. Se a capa deve ser um quadro do próprio vídeo ou outra imagem.
+                     Não invente link. Com a resposta: coloque o link de incorporação no atributo data-video
+                     (campo video_url_1 / video_url_2). Sem link, o clique na capa não faz nada.
+                     ORIENTAÇÃO DE TROCA · Capas: img/capa-video-1.webp e img/capa-video-2.webp (16:9); veja gerar-imagens.md. -->
+                <figure class="figura">
+                    <button class="video" type="button" data-video="" data-campo="video_url_1" aria-label="Assistir ao vídeo">
+                        <img src="img/capa-video-1.webp" width="1200" height="679" alt="" loading="lazy" data-campo="video_capa_1">
+                        <span class="video__play"><svg><use href="#i-play"/></svg></span>
+                    </button>
+                    <figcaption class="figura__legenda" data-campo="video_legenda_1">É muito fácil de usar, e o resultado impressiona</figcaption>
+                </figure>
+
+                <div class="texto mb-grande">
+                    <p data-campo="texto_decisao">Depois de ouvir a explicação e as recomendações da Dra. Helena, eu me convenci a experimentar.</p>
+                </div>
+
+                <h2 class="titulo-secao" data-campo="titulo_recomendado">Recomendado por dentistas como a Dra. Helena Duarte</h2>
+
+                <div class="texto" data-campo="texto_recomendado">
+                    <p>O kit é recomendado por dentistas como a Dra. Helena Duarte, que atua em [cidade] e reforça a importância de cuidar dos músculos da boca antes que o problema fique sério. Para ela, o sistema mudou o tratamento dos pacientes:</p>
+                    <p><strong>“Músculos da boca fracos podem estreitar a passagem do ar, piorar a qualidade do sono e aumentar o risco de ronco.”</strong> A terapia miofuncional é o jeito natural mais eficaz de manter esses músculos saudáveis, e é por isso que eu indico o kit.</p>
+                    <p>Ele também serve para quem tem dentes sensíveis, para idosos e para pacientes de risco. “Com um estímulo suave e um curso guiado passo a passo, você fortalece e reeduca os músculos da boca com conforto, em casa.”</p>
+                </div>
+
+                <figure class="figura">
+                    <button class="video" type="button" data-video="" data-campo="video_url_2" aria-label="Assistir ao vídeo">
+                        <img src="img/capa-video-2.webp" width="1200" height="679" alt="" loading="lazy" data-campo="video_capa_2">
+                        <span class="video__play"><svg><use href="#i-play"/></svg></span>
+                    </button>
+                </figure>
+
+                <div class="texto mb-grande">
+                    <p data-campo="texto_confirmacao">Como a Dra. Helena e outros especialistas confirmam, este é <strong>um jeito fácil, eficiente e barato de melhorar a respiração de forma natural e diminuir o ronco.</strong></p>
+                </div>
+
+                <h2 class="titulo-secao" data-campo="titulo_beneficios">Quais são os principais benefícios do kit e por que os dentistas falam tanto dele?</h2>
+
+                <div class="texto texto--folgado" data-campo="texto_beneficios">
+                    <p>O Kit de Treino Respiratório é a sua melhor arma contra o ronco, o ronco com engasgo e a musculatura flácida da garganta. A invenção, aprovada por dentistas e elogiada por clientes, treina os músculos da boca sem nada invasivo. Com estímulos de nível profissional, ele dá a você uma <strong>base firme</strong> para manter a passagem do ar aberta e construir <strong>noites de sono saudáveis.</strong></p>
+                    <p>Principais recursos e benefícios:</p>
+                </div>
+
+                <div class="beneficio">
+                    <svg><use href="#i-check"/></svg>
+                    <p data-campo="beneficio_1"><strong>Sem nada invasivo e recomendado por dentistas:</strong> um treino de nível profissional no conforto de casa, focado na língua, no palato mole e em outros músculos que influenciam o fechamento da via respiratória.</p>
+                </div>
+
+                <div class="comparativo">
+                    <ul class="comparativo__sim">
+                        <li><svg><use href="#i-check"/></svg><span data-campo="comparativo_sim_1">Sem remédios</span></li>
+                        <li><svg><use href="#i-check"/></svg><span data-campo="comparativo_sim_2">Desenvolvido com especialistas</span></li>
+                        <li><svg><use href="#i-check"/></svg><span data-campo="comparativo_sim_3">Compacto e ajustável</span></li>
+                        <li><svg><use href="#i-check"/></svg><span data-campo="comparativo_sim_4">Fácil de usar</span></li>
+                        <li><svg><use href="#i-check"/></svg><span data-campo="comparativo_sim_5">Para todas as idades</span></li>
+                        <li><svg><use href="#i-check"/></svg><span data-campo="comparativo_sim_6">Suporte on-line</span></li>
+                    </ul>
+                    <ul class="comparativo__nao">
+                        <li><svg><use href="#i-x"/></svg><span data-campo="comparativo_nao_1">Máquina CPAP</span></li>
+                        <li><svg><use href="#i-x"/></svg><span data-campo="comparativo_nao_2">Bombinha</span></li>
+                        <li><svg><use href="#i-x"/></svg><span data-campo="comparativo_nao_3">Nebulizador</span></li>
+                        <li><svg><use href="#i-x"/></svg><span data-campo="comparativo_nao_4">Cilindro de oxigênio</span></li>
+                        <li><svg><use href="#i-x"/></svg><span data-campo="comparativo_nao_5">Difícil de usar</span></li>
+                        <li><svg><use href="#i-x"/></svg><span data-campo="comparativo_nao_6">Desconfortável</span></li>
+                    </ul>
+                </div>
+
+                <div class="beneficio">
+                    <svg><use href="#i-check"/></svg>
+                    <p data-campo="beneficio_2"><strong>Trata o ronco pela raiz, sem esforço:</strong> com só 5 minutos por dia, os exercícios fortalecem os músculos que mantêm a passagem do ar aberta enquanto você dorme.</p>
+                </div>
+
+                <!-- ORIENTAÇÃO DE TROCA · Ilustração das vias respiratórias (antes e depois). Arquivo: img/vias-respiratorias.webp (16:9).
+                     Ilustração gerada com IA, sem texto. Para personalizar, siga gerar-imagens.md desta pasta.
+                     Preserve a proporção e o data-campo; confira o resultado na página. -->
+                <figure class="figura mb-grande">
+                    <img src="img/vias-respiratorias.webp" width="1200" height="679" alt="Ilustração da via respiratória fechada com músculos fracos e aberta com músculos fortalecidos" loading="lazy" data-campo="vias_imagem">
+                    <figcaption class="figura__legenda" data-campo="vias_legenda">À esquerda, músculos fracos fecham a passagem do ar. À direita, músculos treinados mantêm o caminho livre.</figcaption>
+                </figure>
+
+                <div class="beneficio">
+                    <svg><use href="#i-check"/></svg>
+                    <p data-campo="beneficio_3"><strong>Reutilizável, discreto e portátil:</strong> as peças são leves, fáceis de limpar e cabem na mala, então o treino vai com você para qualquer lugar.</p>
+                </div>
+
+                <!-- ORIENTAÇÃO DE TROCA · Foto da caixa e do manual do produto. Arquivo: img/caixa-e-manual.webp (16:9).
+                     Imagem ilustrativa gerada com IA (embalagem sem marca). Troque pela foto real da embalagem
+                     ou gere seguindo gerar-imagens.md desta pasta. Preserve a proporção e o data-campo. -->
+                <figure class="figura mb-grande">
+                    <img src="img/caixa-e-manual.webp" width="1200" height="679" alt="Caixa do kit e manual de treino" loading="lazy" data-campo="caixa_imagem">
+                </figure>
+
+                <div class="beneficio">
+                    <svg><use href="#i-check"/></svg>
+                    <p data-campo="beneficio_4"><strong>Fácil de usar e com efeito desde o início:</strong> o uso é simples e você já acorda mais descansado nas primeiras manhãs, com a tranquilidade de cuidar da sua respiração.</p>
+                </div>
+
+                <div class="curso">
+                    <img src="img/uso-treinador.webp" width="1200" height="900" alt="Aula em vídeo do curso de treino" loading="lazy" data-campo="curso_imagem">
+                    <div class="curso__lista">
+                        <h3 class="curso__titulo" data-campo="curso_titulo">O curso de treino em vídeo</h3>
+                        <ol>
+                            <li data-campo="curso_aula_1">Treino da respiração</li>
+                            <li data-campo="curso_aula_2">Exercícios de língua</li>
+                            <li data-campo="curso_aula_3">Exercícios de mandíbula</li>
+                            <li data-campo="curso_aula_4">Exercícios do palato mole</li>
+                            <li data-campo="curso_aula_5">Exercícios de bochecha</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="beneficio mb-grande">
+                    <svg><use href="#i-check"/></svg>
+                    <p data-campo="beneficio_5"><strong>Economize com soluções caras de assinatura:</strong> com o kit, você deixa de gastar todo mês com fitas e adesivos de alívio passageiro e economiza dinheiro e desconforto.</p>
+                </div>
+
+                <div class="beneficio">
+                    <svg><use href="#i-check"/></svg>
+                    <p data-campo="beneficio_6"><strong>Materiais de primeira, feitos para durar:</strong> silicone de grau médico e peças resistentes garantem anos de uso no seu cuidado diário.</p>
+                </div>
+
+                <!-- ORIENTAÇÃO DE TROCA · Foto das 5 ferramentas do kit. Arquivo: img/ferramentas-do-kit.webp (16:9).
+                     Imagem ilustrativa gerada com IA. Troque pela foto real do produto ou gere seguindo gerar-imagens.md
+                     desta pasta. Preserve a proporção e o data-campo; confira o resultado na página. -->
+                <figure class="figura">
+                    <img src="img/ferramentas-do-kit.webp" width="1200" height="679" alt="As cinco ferramentas do kit em silicone de grau médico" loading="lazy" data-campo="ferramentas_imagem">
+                    <figcaption class="figura__legenda" data-campo="ferramentas_legenda">Silicone de grau médico em todas as peças</figcaption>
+                </figure>
+
+                <div class="beneficio">
+                    <svg><use href="#i-check"/></svg>
+                    <p data-campo="beneficio_7"><strong>Estímulo seguro, com 5 ferramentas direcionadas:</strong> o kit traz <strong>exercícios suaves e seguros</strong>, e ainda assim eficazes, que servem até para gengivas sensíveis.</p>
+                </div>
+
+                <ul class="ferramentas">
+                    <li><strong data-campo="ferramenta_nome_1">Treinador de respiração</strong><span data-campo="ferramenta_texto_1">Fortalece bochechas, garganta e via aérea superior e aumenta o volume de ar que entra nos pulmões.</span></li>
+                    <li><strong data-campo="ferramenta_nome_2">Treinador de língua</strong><span data-campo="ferramenta_texto_2">Melhora a força, a posição e a resistência da língua para ela não bloquear a passagem do ar.</span></li>
+                    <li><strong data-campo="ferramenta_nome_3">Treinador de oclusão</strong><span data-campo="ferramenta_texto_3">Coordena os músculos do rosto para a boca fechar direito, com respiração nasal e via aérea aberta.</span></li>
+                    <li><strong data-campo="ferramenta_nome_4">Treinador do palato mole</strong><span data-campo="ferramenta_texto_4">Fortalece os músculos do fundo da garganta para que eles fiquem firmes durante a noite.</span></li>
+                    <li><strong data-campo="ferramenta_nome_5">Treinador de bochecha</strong><span data-campo="ferramenta_texto_5">Reduz a flacidez das bochechas e estabiliza a via aérea superior.</span></li>
+                </ul>
+
+                <p class="mb-grande"><a class="botao botao--escala" href="#compra" data-compra data-campo="botao_texto_1">Clique aqui, economize e receba o seu kit em 2 a 5 dias úteis</a></p>
+
+                <h2 class="titulo-secao" data-campo="titulo_teste">A hora da verdade: o kit funcionou no meu ronco de urso?</h2>
+
+                <div class="texto texto--folgado" data-campo="texto_teste">
+                    <p>Desde os 20 anos o meu ronco era famoso.</p>
+                    <p><strong>Fita na boca não resolveu, e eu ainda comprei um daqueles travesseiros caros</strong>, que eram confortáveis e não fizeram nada pelo ronco. Cheguei ao ponto em que nem protetor de ouvido abafava o barulho.</p>
+                    <p>Anos de descuido e maus hábitos tinham acabado com o meu sono, com a minha aparência e até com o meu hálito. Para ser sincero, eu não esperava muito desse sistema.</p>
+                    <p>Ele superou todas as minhas expectativas.</p>
+                </div>
+
+                <figure class="figura">
+                    <div class="placar">
+                        <div class="placar__item placar__item--antes">
+                            <p class="placar__rotulo" data-campo="placar_rotulo_antes">Nota do sono sem o kit</p>
+                            <div class="placar__cartao"><span data-campo="placar_titulo_antes">Qualidade do sono</span><b class="placar__numero" data-campo="placar_numero_antes">63%</b></div>
+                        </div>
+                        <div class="placar__item placar__item--depois">
+                            <p class="placar__rotulo" data-campo="placar_rotulo_depois">Nota do sono com o kit</p>
+                            <div class="placar__cartao"><span data-campo="placar_titulo_depois">Qualidade do sono</span><b class="placar__numero" data-campo="placar_numero_depois">91%</b></div>
+                        </div>
+                    </div>
+                    <figcaption class="figura__legenda" data-campo="placar_legenda">Depois de poucos dias de exercícios, o resultado já aparecia</figcaption>
+                </figure>
+
+                <div class="texto texto--folgado" data-campo="texto_primeira_impressao">
+                    <p>Mas deixa eu voltar e contar a minha primeira impressão:</p>
+                    <p>Assim que abri a caixa, <strong>adorei a proposta do sistema.</strong> Tudo é muito fácil de entender e bem explicado, e isso já ganhou pontos comigo.</p>
+                </div>
+
+                <!-- ORIENTAÇÃO DE TROCA · Foto do cliente com a caixa do produto. Arquivo: img/cliente-com-caixa.webp (16:9).
+                     Personagem ilustrativo gerado com IA: não apresente como cliente real. Para usar um cliente real,
+                     peça foto e autorização. Siga gerar-imagens.md desta pasta. Preserve a proporção e o data-campo. -->
+                <figure class="figura">
+                    <img src="img/cliente-com-caixa.webp" width="1200" height="679" alt="Homem no quarto mostrando a caixa do kit" loading="lazy" data-campo="cliente_imagem">
+                </figure>
+
+                <div class="texto texto--folgado" data-campo="texto_experiencia">
+                    <p>Chegou a hora de experimentar…</p>
+                    <p>Logo de cara, <strong>fiquei impressionado com a facilidade de uso e com o resultado.</strong> Senti na hora os músculos da boca trabalhando, e lembro da língua parecer ter saído de um treino.</p>
+                    <p>As peças são leves e têm um formato prático, então dá para levar para qualquer lugar.</p>
+                    <p>Mesmo leves, são firmes. Deu para perceber que eu não tinha nas mãos um pedaço de plástico barato.</p>
+                    <p>Comecei pelo nível mais leve do treinador de respiração e ele funcionou na hora. Achei o melhor ângulo, soprei o ar e parecia um treino de cardio. Em <strong>menos de 5 minutos</strong> eu já sentia os músculos da boca.</p>
+                    <p>Nada de engenhoca ou comprimido. São exercícios de verdade, que fazem sentido e cabem na rotina!</p>
+                    <p>Depois passei a fortalecer o palato mole, e o resultado foi ótimo. Lembrou as massagens no rosto que eu aprendi para aliviar a sinusite. São exercícios simples, mas só funciona quem conhece. Pela diferença na minha nota do sono, desconfio que essa rotina vai mudar a minha vida. O exercício de língua também é muito interessante: deixou a mandíbula e a língua doloridas no dia seguinte.</p>
+                    <p>A diferença aparece até no gráfico. Eu não acreditei (nem os meus netos)!</p>
+                </div>
+
+                <figure class="figura">
+                    <div class="ronco" role="img" aria-label="Gráfico do som do ronco antes e depois do kit">
+                        <svg viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M0 35h20l2-6 2 12 2-8 2 4h14l2-22 2 44 2-30 2 18 2-10 2 6h12l3-30 2 60 2-50 2 40 2-34 2 26 2-14h16l2-12 2 24 2-6h20l2-28 2 56 2-44 2 36 2-30 2 22 2-12 2 8h14l2-30 2 60 2-48 2 40 2-30 2 20 2-10h22l2-8 2 16 2-4h18l2-26 2 52 2-36 2 20 2-8h24l2-10 2 20 2-6h20l2-22 2 44 2-28 2 12h30"/></svg>
+                        <p data-campo="ronco_antes">Ronco antes do kit</p>
+                        <svg viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M0 35h30l2-4 2 8 2-3h40l2-10 2 20 2-14 2 8h50l2-4 2 8h40l2-10 2 20 2-14 2 8h50l2-4 2 8h40l2-10 2 20 2-14 2 8h56"/><circle cx="85" cy="35" r="5" fill="#ff5a1f"/><circle cx="191" cy="35" r="5" fill="#ff5a1f"/><circle cx="297" cy="35" r="5" fill="#ff5a1f"/></svg>
+                        <p data-campo="ronco_depois">Ronco depois do kit</p>
+                    </div>
+                </figure>
+
+                <div class="texto texto--folgado mb-grande">
+                    <p data-campo="texto_confianca"><strong>Voltei a me sentir confiante com a família e os amigos.</strong> E fico tranquilo por saber que diminuí o risco de problemas respiratórios na minha idade. Depois da conversa com a Dra. Helena, confesso que passei a prestar muito mais atenção nisso.</p>
+                </div>
+
+                <h2 class="titulo-secao" data-campo="titulo_como_usar">Como usar o Kit de Treino Respiratório?</h2>
+
+                <div class="texto texto--folgado">
+                    <p data-campo="texto_como_usar">Usar o kit e tratar o ronco na origem é muito simples:</p>
+                </div>
+
+                <ol class="passos">
+                    <li data-campo="passo_1">Leia o manual de uso</li>
+                    <li data-campo="passo_2">Abra as aulas em vídeo</li>
+                    <li data-campo="passo_3">Treine os músculos que precisam de tônus</li>
+                    <li data-campo="passo_4">Depois do treino, lave as peças em água corrente</li>
+                    <li data-campo="passo_5">Deixe secar e está pronto para usar de novo</li>
+                </ol>
+
+                <h2 class="titulo-secao" data-campo="titulo_garantia">Como garantir o kit original antes que o estoque acabe?</h2>
+
+                <!-- ORIENTAÇÃO DE TROCA · Foto do kit completo (caixa e peças). Arquivo: img/kit-completo.webp (16:9).
+                     Imagem ilustrativa gerada com IA (embalagem sem marca). Troque pela foto real do produto ou gere
+                     seguindo gerar-imagens.md desta pasta. Os selos ao lado são HTML (textos editáveis). -->
+                <div class="garantia">
+                    <div class="garantia__selos">
+                        <span class="selo" data-campo="selo_1">Envio rápido</span>
+                        <span class="selo" data-campo="selo_2">Troca fácil</span>
+                        <span class="selo" data-campo="selo_3">Compra 100% segura</span>
+                        <span class="selo" data-campo="selo_4">Ótimo atendimento</span>
+                    </div>
+                    <img src="img/kit-completo.webp" width="1200" height="679" alt="Kit completo com a caixa e as cinco ferramentas" loading="lazy" data-campo="garantia_imagem">
+                </div>
+
+                <div class="texto texto--folgado" data-campo="texto_garantia">
+                    <p>A Sua Marca confia tanto no sistema que tirou todo o risco de quem compra. Cada kit vem com <strong>garantia de 100% do dinheiro de volta</strong>: você testa por [número] dias, sem risco e sem precisar se explicar.</p>
+                    <p>Se você não perceber o seu ronco diminuir com o curso de treino, <strong>eles devolvem cada centavo.</strong></p>
+                    <p>O que eu mais gosto neles é o <strong>cuidado de verdade</strong> com cada cliente. A satisfação de quem compra vem em primeiro lugar.</p>
+                    <p>Agora, uma notícia boa: nesta semana eu conversei com a equipe da Sua Marca, e eles estão com <strong>descontos on-line por tempo limitado.</strong> Vale lembrar que cada pessoa deve ter o próprio kit. Se o seu marido, a sua esposa ou alguém da família também ronca, compre um kit separado para cada um.</p>
+                    <p>E uma notícia ruim: eles <strong>reservaram só [número] unidades para esta oferta on-line, e elas estão acabando MUITO rápido.</strong></p>
+                    <p>Se você ainda consegue fazer o pedido, é porque tem estoque. Por isso, recomendo clicar no botão abaixo e garantir o seu hoje. O link leva ao site oficial, onde você escolhe o pacote que faz mais sentido para você.</p>
+                    <p><strong>Eu recomendo aproveitar os pacotes com mais unidades, como o pacote para casal. São os de melhor custo-benefício.</strong></p>
+                    <p>Assim que você faz o pedido, recebe o e-mail de confirmação e o acesso ao curso guiado passo a passo. Os pedidos saem em até [número] horas, e você recebe o código de rastreio por e-mail para acompanhar a entrega.</p>
+                    <p>Aqui está o <a href="#compra" data-compra data-campo="link_site_oficial">link do site oficial do Kit de Treino Respiratório.</a></p>
+                    <p>Se você ainda consegue comprar, está entre os sortudos que pegam o desconto.</p>
+                    <p><a href="#compra" data-compra data-campo="link_conferir_desconto">Clique agora e veja se o desconto ainda está disponível!</a></p>
+                </div>
+
+                <p class="mb-grande"><a class="botao" href="#compra" data-compra data-campo="botao_texto_2">Quero [número]% de desconto hoje</a></p>
+
+                <h2 class="titulo-secao" data-campo="faq_titulo">Ficou com alguma dúvida? Veja as perguntas frequentes</h2>
+
+                <div class="faq-secao mb-grande" data-faq>
+                    <div class="faq">
+                        <button class="faq__pergunta" type="button" aria-expanded="false"><span data-campo="faq_pergunta_1">O kit é seguro para dentes e gengivas?</span><svg><use href="#i-seta"/></svg></button>
+                        <div class="faq__resposta"><p data-campo="faq_resposta_1">Sim. Todas as peças são de silicone de grau médico, macio e atóxico. Os exercícios são suaves e servem até para quem tem dentes e gengivas sensíveis.</p></div>
+                    </div>
+                    <div class="faq">
+                        <button class="faq__pergunta" type="button" aria-expanded="false"><span data-campo="faq_pergunta_2">Quem usa implante, ponte ou coroa pode usar?</span><svg><use href="#i-seta"/></svg></button>
+                        <div class="faq__resposta"><p data-campo="faq_resposta_2">Pode. Os exercícios trabalham músculos da língua, dos lábios e das bochechas, sem pressão sobre os dentes. Se tiver dúvida, mostre o kit ao seu dentista.</p></div>
+                    </div>
+                    <div class="faq">
+                        <button class="faq__pergunta" type="button" aria-expanded="false"><span data-campo="faq_pergunta_3">Quanto custa?</span><svg><use href="#i-seta"/></svg></button>
+                        <div class="faq__resposta"><p data-campo="faq_resposta_3">O kit sai por R$ [preço] na oferta on-line, com até [número]% de desconto nos pacotes com mais unidades.</p></div>
+                    </div>
+                    <div class="faq">
+                        <button class="faq__pergunta" type="button" aria-expanded="false"><span data-campo="faq_pergunta_4">De onde sai o envio? A entrega é rápida?</span><svg><use href="#i-seta"/></svg></button>
+                        <div class="faq__resposta"><p data-campo="faq_resposta_4">Os pedidos saem de [cidade] em até [número] horas úteis e chegam em [número] a [número] dias úteis, com código de rastreio por e-mail.</p></div>
+                    </div>
+                    <div class="faq">
+                        <button class="faq__pergunta" type="button" aria-expanded="false"><span data-campo="faq_pergunta_5">E se eu não gostar do produto?</span><svg><use href="#i-seta"/></svg></button>
+                        <div class="faq__resposta"><p data-campo="faq_resposta_5">Você tem [número] dias de garantia. Se não ficar satisfeito, fale com o atendimento e receba 100% do valor de volta.</p></div>
+                    </div>
+                    <div class="faq">
+                        <button class="faq__pergunta" type="button" aria-expanded="false"><span data-campo="faq_pergunta_6">Dá para comprar em loja física?</span><svg><use href="#i-seta"/></svg></button>
+                        <div class="faq__resposta"><p data-campo="faq_resposta_6">Não. O kit original é vendido só pelo site oficial, que é onde vale a oferta desta página.</p></div>
+                    </div>
+                </div>
+
+                <h2 class="titulo-secao" data-campo="titulo_avaliacoes">Avaliações do Kit de Treino Respiratório</h2>
+
+                <div class="texto texto--folgado" data-campo="texto_avaliacoes">
+                    <p>O kit virou febre, com mais de [número] clientes e nota 4,9 de 5.</p>
+                    <p>Separei alguns depoimentos para você:</p>
+                </div>
+
+                <!-- ORIENTAÇÃO DE TROCA · Fotos das avaliações: img/avaliacao-1.webp, img/avaliacao-2.webp e img/avaliacao-3.webp (16:9).
+                     Imagens ilustrativas geradas com IA. Não as apresente como clientes reais: para depoimento verdadeiro,
+                     use foto, nome e texto do cliente com autorização. Siga gerar-imagens.md desta pasta. -->
+                <div class="avaliacoes">
+                    <div class="avaliacao">
+                        <p class="avaliacao__titulo" data-campo="avaliacao_titulo_1">“Durmo a noite inteira”</p>
+                        <span class="estrelas" aria-label="Nota 5 de 5"><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg></span>
+                        <img src="img/avaliacao-1.webp" width="600" height="340" alt="" loading="lazy" data-campo="avaliacao_foto_1">
+                        <p class="avaliacao__texto" data-campo="avaliacao_texto_1">“Comecei a usar o kit e em 3 dias já notei diferença. O ronco diminuiu e eu não acordo mais cansado. Já indiquei para amigos com o mesmo problema.”</p>
+                        <p data-campo="avaliacao_nome_1">João, 59</p>
+                    </div>
+                    <div class="avaliacao">
+                        <p class="avaliacao__titulo" data-campo="avaliacao_titulo_2">“Um kit que funciona de verdade!”</p>
+                        <span class="estrelas" aria-label="Nota 5 de 5"><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg></span>
+                        <img src="img/avaliacao-2.webp" width="600" height="340" alt="" loading="lazy" data-campo="avaliacao_foto_2">
+                        <p class="avaliacao__texto" data-campo="avaliacao_texto_2">“Me sinto sortuda por ter encontrado esse conteúdo. Comecei os exercícios ontem, dormi duas noites e já percebi uma diferença enorme. Acordo muito mais descansada. Ainda é cedo, mas sinto que isso vai mudar o meu sono.”</p>
+                        <p data-campo="avaliacao_nome_2">Sílvia, 56</p>
+                    </div>
+                    <div class="avaliacao">
+                        <p class="avaliacao__titulo" data-campo="avaliacao_titulo_3">“Ótimo resultado!”</p>
+                        <span class="estrelas" aria-label="Nota 5 de 5"><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg></span>
+                        <img src="img/avaliacao-3.webp" width="600" height="340" alt="" loading="lazy" data-campo="avaliacao_foto_3">
+                        <p class="avaliacao__texto" data-campo="avaliacao_texto_3">“Merecia ser mais conhecido. Acordo sem dor de cabeça e sem garganta irritada, com a sensação de ter dormido bem, e a língua parece ter feito academia.”</p>
+                        <p data-campo="avaliacao_nome_3">Eduardo, 36</p>
+                    </div>
+                </div>
+
+                <h2 class="titulo-secao" data-campo="titulo_conclusao">Conclusão: vale a pena experimentar hoje</h2>
+
+                <div class="texto texto--folgado" data-campo="texto_conclusao">
+                    <p>Como você viu, no geral eu fiquei <strong>muito impressionado com a rapidez do resultado.</strong> Os exercícios são suaves, o que conta muito para quem tem dentes sensíveis. Não imagino mais a minha rotina sem esse kit. Gastar uma fortuna com aparelho sob medida? Nem pensar!</p>
+                    <p>Ele é <strong>barato</strong> e <strong>muito prático.</strong></p>
+                    <p><strong>Experimente.</strong></p>
+                    <p>No fim das contas, ele vem com garantia de 100% do dinheiro de volta, então você não tem nada a perder.</p>
+                    <p>Teste e sinta como a sua respiração melhora.</p>
+                </div>
+
+                <p class="mb-grande"><a class="botao" href="#compra" data-compra data-campo="botao_texto_3">Quero [número]% de desconto hoje</a></p>
+
+                <div class="oferta" id="compra">
+                    <h2 data-campo="oferta_titulo">Oferta por tempo limitado</h2>
+                    <p class="oferta__data" data-hoje data-campo="oferta_data">15 de fevereiro de 2027</p>
+                    <p class="oferta__texto" data-campo="oferta_texto">Há <strong>[número] unidades</strong> do Kit de Treino Respiratório reservadas para esta oferta on-line (estoque baixo), com até [número]% de desconto e envio rápido. Clique no botão abaixo e economize no seu primeiro pedido.</p>
+                    <a class="botao botao--destaque" href="#compra" data-compra data-campo="oferta_botao">Economize [número]% agora</a>
+                </div>
+            </article>
+
+            <!-- ================= LATERAL · OFERTA ESPECIAL E NOTAS ================= -->
+            <aside class="lateral">
+                <span class="tarja" data-campo="lateral_tarja_1">Oferta especial</span>
+                <!-- ORIENTAÇÃO DE TROCA · Caixa do produto (lateral). Arquivo: img/caixa-produto.webp (3:4), usado duas vezes
+                     nesta coluna (troque nas duas ocorrências). Imagem ilustrativa gerada com IA (embalagem sem marca).
+                     Troque pelo mockup real da embalagem ou gere seguindo gerar-imagens.md desta pasta, de preferência
+                     com fundo branco ou transparente. As etiquetas redondas são HTML (textos editáveis). -->
+                <div class="lateral__produto">
+                    <span class="lateral__etiqueta" data-campo="lateral_etiqueta_1">[número]% OFF</span>
+                    <img src="img/caixa-produto.webp" width="600" height="800" alt="Caixa do Kit de Treino Respiratório" loading="lazy" data-campo="lateral_imagem_1">
+                </div>
+                <a class="botao botao--pequeno" href="#compra" data-compra data-campo="lateral_botao_1">Clique aqui e ganhe [número]% de desconto hoje</a>
+
+                <span class="tarja" data-campo="lateral_tarja_2">Melhor escolha</span>
+                <h2 class="lateral__nome" data-campo="lateral_nome">Kit de Treino Respiratório</h2>
+                <div class="lateral__notas">
+                    <span class="estrelas" aria-label="Nota 5 de 5"><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg></span>
+                    <p class="lateral__media" data-campo="lateral_media">4,9 / 5</p>
+                    <div class="lateral__linha"><span data-campo="lateral_criterio_1">Resultado rápido</span><span data-campo="lateral_nota_1">5</span></div>
+                    <div class="lateral__linha"><span data-campo="lateral_criterio_2">Fácil de usar</span><span data-campo="lateral_nota_2">5</span></div>
+                    <div class="lateral__linha"><span data-campo="lateral_criterio_3">Preço</span><span data-campo="lateral_nota_3">4,9</span></div>
+                    <div class="lateral__linha"><span data-campo="lateral_criterio_4">Rapidez na entrega</span><span data-campo="lateral_nota_4">5</span></div>
+                </div>
+                <div class="lateral__produto">
+                    <span class="lateral__etiqueta lateral__etiqueta--frete" data-campo="lateral_etiqueta_2">Frete grátis</span>
+                    <img src="img/caixa-produto.webp" width="600" height="800" alt="Caixa do Kit de Treino Respiratório" loading="lazy" data-campo="lateral_imagem_2">
+                </div>
+                <a class="botao botao--pequeno" href="#compra" data-compra data-campo="lateral_botao_2">Quero o meu agora &gt;&gt;</a>
+            </aside>
+        </div>
+    </main>
+
+    <!-- ================= RODAPÉ · AVISO LEGAL ================= -->
+    <footer class="rodape">
+        <div class="container">
+            <p data-campo="rodape_aviso_1">ESTE CONTEÚDO É UM ANÚNCIO E NÃO UMA NOTÍCIA, BLOG OU COMUNICADO DE DEFESA DO CONSUMIDOR.</p>
+            <p data-campo="rodape_aviso_2">A HISTÓRIA CONTADA NESTA PÁGINA E A PESSOA RETRATADA NELA NÃO SÃO NOTÍCIA. A HISTÓRIA SE BASEIA NOS RESULTADOS QUE ALGUMAS PESSOAS OBTIVERAM COM ESTES PRODUTOS. OS RESULTADOS MOSTRADOS NA HISTÓRIA E NOS COMENTÁRIOS SÃO ILUSTRATIVOS E PODEM NÃO SER OS QUE VOCÊ VAI OBTER. ESTA PÁGINA PODE RECEBER COMPENSAÇÃO POR CLIQUES OU COMPRAS DOS PRODUTOS APRESENTADOS.</p>
+            <p><span data-campo="rodape_copia">© 2027 Sua Marca. Todos os direitos reservados.</span>
+                <a href="#" data-campo="rodape_link_1">Termos e condições</a> |
+                <a href="#" data-campo="rodape_link_2">Política de privacidade</a> |
+                <a href="#" data-campo="rodape_link_3">Trocas e devoluções</a> |
+                <a href="#" data-campo="rodape_link_4">Perguntas frequentes</a> |
+                <a href="#" data-campo="rodape_link_5">Fale conosco</a>
+            </p>
+        </div>
+    </footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* ==================== Link de compra em todos os botões ==================== */
+(() => {
+    const link = (window.CONFIG_PAGINA || {}).checkout;
+    if (!link) return;
+    document.querySelectorAll('[data-compra]').forEach((a) => { a.href = link; });
+})();
+
+/* ==================== Data de hoje (data do artigo e da oferta) ==================== */
+(() => {
+    const hoje = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.querySelectorAll('[data-hoje]').forEach((el) => { el.textContent = hoje; });
+})();
+
+/* ==================== Vídeos: a capa vira o player ao clicar ==================== */
+document.querySelectorAll('[data-video]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+        const url = botao.dataset.video;
+        if (!url) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = url + (url.includes('?') ? '&' : '?') + 'autoplay=1';
+        iframe.allow = 'autoplay; encrypted-media; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.title = 'Vídeo';
+        botao.replaceChildren(iframe);
+    });
+});
+
+/* ==================== Perguntas frequentes (abre uma de cada vez) ==================== */
+document.querySelectorAll('[data-faq]').forEach((lista) => {
+    const botoes = lista.querySelectorAll('.faq__pergunta');
+    botoes.forEach((b) => { b.nextElementSibling.hidden = true; });
+    botoes.forEach((botao) => {
+        botao.addEventListener('click', () => {
+            const abrir = botao.getAttribute('aria-expanded') !== 'true';
+            botoes.forEach((b) => { b.setAttribute('aria-expanded', 'false'); b.nextElementSibling.hidden = true; });
+            botao.setAttribute('aria-expanded', String(abrir));
+            botao.nextElementSibling.hidden = !abrir;
+        });
+    });
+});
+</script>
+</body>
+
+</html>

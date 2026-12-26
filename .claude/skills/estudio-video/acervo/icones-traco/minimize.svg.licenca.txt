@@ -1,0 +1,13 @@
+arquivo: minimize.svg
+papel: ícone de traço
+autor: Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)
+pagina: https://lucide.dev/icons/minimize
+download: https://registry.npmjs.org/lucide-static/-/lucide-static-1.61.0.tgz
+pacote: lucide-static 1.61.0
+texto_da_licenca_na_fonte: The MIT License (MIT) (for the icons listed above) Copyright (c) 2013-present Cole Bemis
+licenca: MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)
+licenca_original: LICENSE-lucide.txt
+nome_original: minimize.svg
+sha256: 6f64c538d2532e397c55cac40dacf665e52957cc8e9b34dd7f79f612c2a9ebbf
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

@@ -1,0 +1,144 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- painel-de-numeros (Cartões com barras que correm). Cena cheia 1080 x 1920 com o bruto dentro: primeiro e último
+     quadro são o bruto intocado. Na palavra "encolhe" a imagem vira uma janela de cantos arredondados embaixo, que
+     segue a cabeça; em cima, de 1 a 3 cartões empilhados, cada um entra na palavra que diz o seu número: título,
+     rótulo e uma barra que corre junto com o número e freia no fim. Na palavra "volta" os cartões saem e a janela
+     volta à tela cheia. Sem recorte. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .pn-fundo { opacity: 0; background: radial-gradient(120% 70% at 50% 18%, var(--bg2), var(--bg)); }
+    .pn-janela { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    .pn-quadro { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    .pn-quadro video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .pn-fio { position: absolute; inset: 0; border: var(--fio) solid var(--line2); opacity: 0; pointer-events: none; }
+    .pn-cartao { position: absolute; left: 140px; width: 800px; box-sizing: border-box; padding: 22px 30px 26px;
+      background: var(--panel); border: var(--fio) solid var(--line); border-radius: var(--raio); opacity: 0;
+      box-shadow: 0 18px 44px rgba(var(--bg-rgb), .55); }
+    .pn-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; height: 66px; }
+    .pn-tit { font-size: 46px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+    .pn-num { font-size: 68px; line-height: 1; white-space: nowrap; }
+    .pn-rot { font: var(--w-apoio) 26px/1.2 var(--f-apoio), sans-serif; color: var(--dim); margin-top: 6px; height: 32px;
+      white-space: nowrap; overflow: hidden; }
+    .pn-trilho { position: relative; height: 18px; margin-top: 16px; background: var(--line); border-radius: 9px; overflow: hidden; }
+    .pn-barra { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--destaque); border-radius: 9px;
+      transform-origin: 0 50%; transform: scaleX(0); }
+    .pn-barra.pn-deg { background: var(--deg); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-fundo" class="fx-cheio pn-fundo"></div>
+      <div id="__ID__-cartoes" class="fx-cheio"></div>
+      <div id="__ID__-janela" class="pn-janela">
+        <div id="__ID__-quadro" class="pn-quadro">
+          <video id="__ID__-bruto" class="clip" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+        </div>
+        <div id="__ID__-fio" class="pn-fio"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ encolhe: 0.6, entra: 0.32, corre: 0.95, sai: 0.22, volta: 0.55 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+    const BASE = 1800;                                     // base da janela (a pessoa pode passar da zona; texto não)
+    const CH = 178, GAP = 22, TOPO_CARTOES = Z.y0;          // cartão: título + rótulo + barra
+
+    // ---------- tamanho da janela pela caixa do rosto ----------
+    // A janela mostra cabeça e ombros (2,2 alturas de rosto). A imagem só encolhe dentro dela (nunca amplia:
+    // plano aberto ampliado fica mole; nesse caso a janela é que fica menor). Encolher demais some com a pessoa:
+    // o mínimo é 0,55. Close fechado pede janela alta, e aí cabem menos cartões.
+    const VER = 2.2 * R.h;
+    const sV = FX.prende(Math.min(1, 860 / VER), 0.55, 1);
+    const jH = Math.round(FX.prende(VER * sV, 460, BASE - TOPO_CARTOES - CH - 48));
+    const jW = Math.round(Math.min(860, 1080 * sV));
+    const jX = Math.round((1080 - jW) / 2), jY = BASE - jH;
+
+    // ---------- quantos cartões cabem em cima ----------
+    const todos = (P.cartoes || []).slice(0, 3);
+    const livre = jY - 40 - TOPO_CARTOES;
+    const cabem = Math.max(0, Math.floor((livre + GAP) / (CH + GAP)));
+    const cartoes = todos.slice(0, cabem);
+    if (cartoes.length < todos.length) {
+      console.warn(`painel-de-numeros: cabem ${cartoes.length} de ${todos.length} cartões (rosto grande: a janela precisa de ${jH} px)`);
+    }
+    FX.CENA.dataset.cartoes = `${cartoes.length}/${todos.length}`;
+    // Pilha centrada no espaço livre de cima.
+    const altPilha = cartoes.length * CH + Math.max(0, cartoes.length - 1) * GAP;
+    const y0Pilha = Math.round(TOPO_CARTOES + Math.max(0, (livre - altPilha) / 2));
+
+    // ---------- número: nunca arredonda para cima ----------
+    const casasDe = (c) => (c.casas != null ? c.casas : (String(c.valor).split(".")[1] || "").length);
+    const fmt = (c, v, fim) => {
+      const k = Math.pow(10, casasDe(c));
+      const n = fim ? Number(c.valor) : Math.min(Number(c.valor), Math.floor(v * k + 1e-9) / k);   // corta, não arredonda
+      return (c.prefixo || "") + n.toLocaleString("pt-BR", { minimumFractionDigits: casasDe(c), maximumFractionDigits: casasDe(c) }) + (c.sufixo || "");
+    };
+
+    // ---------- janela: encolhe, segue a cabeça, volta ----------
+    const tE = FX.nP("encolhe"), tV = FX.nP("volta");
+    const segue = P.trilha_rosto && P.trilha_rosto.length
+      ? FX.trilha(P.trilha_rosto.map(([t, x, y]) => [t, x, y]))
+      : () => [R.cx, R.cy];
+    const curva = gsap.parseEase("power3.inOut");
+    const mistura = (s) => {
+      if (s <= tE) return 0;
+      if (s < tE + RITMO.encolhe) return curva((s - tE) / RITMO.encolhe);
+      if (s <= tV) return 1;
+      if (s < tV + RITMO.volta) return 1 - curva((s - tV) / RITMO.volta);
+      return 0;
+    };
+    const lerp = (a, b, k) => a + (b - a) * k;
+    const janela = FX.$("#" + ID + "-janela"), quadro = FX.$("#" + ID + "-quadro");
+    const fio = FX.$("#" + ID + "-fio"), fundo = FX.$("#" + ID + "-fundo");
+    const raio = M.forma.raio || 20;
+    const desenha = (s) => {
+      const k = mistura(s);
+      // Imagem dentro da janela: o centro do rosto (um pouco abaixo, para pegar os ombros) no meio da janela,
+      // sem deixar borda vazia.
+      const [fx, fy] = segue(s);
+      let tx = jX + jW / 2 - fx * sV, ty = jY + jH * 0.42 - (fy + 0.25 * R.h) * sV;
+      tx = FX.prende(tx, jX + jW - 1080 * sV, jX);
+      ty = FX.prende(ty, jY + jH - 1920 * sV, jY);
+      const x = lerp(0, jX, k), y = lerp(0, jY, k), w = lerp(1080, jW, k), h = lerp(1920, jH, k);
+      Object.assign(janela.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px", borderRadius: lerp(0, raio, k) + "px" });
+      quadro.style.transform = `translate(${lerp(0, tx, k) - x}px, ${lerp(0, ty, k) - y}px) scale(${lerp(1, sV, k)})`;
+      fio.style.opacity = k;
+      fio.style.borderRadius = lerp(0, raio, k) + "px";
+      fundo.style.opacity = k > 0 ? 1 : 0;
+    };
+    desenha(0);
+    const relogio = { s: 0 };
+    tl.fromTo(relogio, { s: 0 }, { s: DUR, duration: DUR, ease: "none", onUpdate: () => desenha(relogio.s) }, 0);
+
+    // ---------- cartões ----------
+    const pilha = FX.$("#" + ID + "-cartoes");
+    const pronto = tE + RITMO.encolhe * 0.5;
+    cartoes.forEach((c, i) => {
+      const el = FX.cria("div", "pn-cartao",
+        `<div class="pn-topo"><div class="fx-titulo pn-tit">${FX.esc(c.titulo)}</div><div class="fx-num pn-num">${fmt(c, 0)}</div></div>` +
+        `<div class="pn-rot">${FX.esc(c.rotulo || "")}</div>` +
+        `<div class="pn-trilho"><div class="pn-barra${P.barra_degrade ? " pn-deg" : ""}"></div></div>`, pilha);
+      el.id = `${ID}-c${i}`;
+      el.style.top = y0Pilha + i * (CH + GAP) + "px";
+      el.style.height = CH + "px";
+      const t0 = Math.max(FX.nP(c.palavra), pronto);
+      const fr = c.barra != null ? c.barra : c.maximo ? Number(c.valor) / Number(c.maximo) : 1;
+      tl.fromTo(el, { opacity: 0, y: -36 }, { opacity: 1, y: 0, duration: RITMO.entra, ease: "power3.out" }, t0);
+      tl.fromTo(el.querySelector(".pn-barra"), { scaleX: 0 }, { scaleX: FX.prende(fr, 0, 1), duration: RITMO.corre, ease: "power3.out" }, t0 + 0.08);
+      const num = el.querySelector(".pn-num"), o = { v: 0 };
+      tl.fromTo(o, { v: 0 }, { v: Number(c.valor), duration: RITMO.corre, ease: "power3.out",
+        onUpdate: () => { num.textContent = fmt(c, o.v, o.v >= Number(c.valor)); } }, t0 + 0.08);
+      tl.set(num, { textContent: fmt(c, 0, true) }, t0 + 0.08 + RITMO.corre);
+      const leitura = 0.5 + 0.3 * String(c.titulo + " " + (c.rotulo || "")).split(/\s+/).length;
+      if (tV - t0 < leitura) console.warn(`painel-de-numeros: cartão ${i + 1} sem tempo de leitura (${(tV - t0).toFixed(2)} s de ${leitura.toFixed(2)})`);
+      tl.to(el, { opacity: 0, y: -20, duration: RITMO.sai, ease: "power2.in" }, tV);
+    });
+    if (tV + RITMO.volta > DUR) console.warn("painel-de-numeros: a volta não termina antes do fim da cena");
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

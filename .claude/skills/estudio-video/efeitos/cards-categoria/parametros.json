@@ -1,0 +1,29 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "cards-categoria",
+  "duracao": 7.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "titulo": 0.2, "c1": 0.6, "c2": 1.4, "c3": 2.2, "c4": 3.0, "acende": 4.6, "sai": 6.2 },
+  "titulo": "Receitas de bônus",
+  "categorias": [
+    { "nome": "Pães de forma", "contagem": 12, "chips": ["integral", "brioche", "de leite"], "icone": "livro", "palavra": "c1" },
+    { "nome": "Pães rústicos", "contagem": 9, "chips": ["italiano", "centeio"], "icone": "estrela", "palavra": "c2" },
+    { "nome": "Doces", "contagem": 7, "chips": ["sonho", "rosca"], "icone": "coracao", "palavra": "c3" },
+    { "nome": "Fermentos", "contagem": 4, "chips": ["natural", "biga"], "icone": "lampada", "palavra": "c4" }
+  ],
+  "mais": "+ outras",
+  "colunas": 2,
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "titulo (opcional) · uma chave por categoria (a que ela usa em 'palavra') · acende (opcional: as bordas acendem em escada) · sai (opcional). Tempos relativos ao início da peça",
+    "titulo": "opcional: o rótulo em cima da grade",
+    "categorias": "nome (igual à fala) · contagem (número = conta de 0 até ele; texto = aparece como está; sem ela, nada) · chips (os nomes dentro da categoria, curtos) · icone (opcional: nome de ícone da biblioteca ou .svg da marca) · assunto (opcional: cor de assunto da marca para o ícone) · mais (opcional: chip tracejado só deste card) · palavra (chave de T)",
+    "mais": "opcional: chip tracejado no fim de todo card ('+ outras')",
+    "colunas": "1, 2 (padrão) ou 3",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] do layout dividido (uso normal)",
+    "escala_min": "opcional: escala mínima no encaixe automático (padrão 0,72)",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: vira, conta, chip, entre_chips, acende, sai, entre_saidas (s)"
+  }
+}

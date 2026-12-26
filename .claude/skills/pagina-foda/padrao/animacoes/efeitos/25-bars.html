@@ -1,0 +1,33 @@
+<!--
+  Efeito 25 · Gráfico de barras (Dados que se constroem)
+  As barras sobem até a altura proporcional ao valor e o número conta junto. O gráfico inteiro é montado a partir de uma lista.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.bars(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="bars"><div class="vm-bars"></div></div>
+
+<script>
+/* 25 */ FX.bars = function (box, api) {
+    var data = [{ l: "jan", v: 38 }, { l: "fev", v: 62 }, { l: "mar", v: 47 }, { l: "abr", v: 84 }, { l: "mai", v: 71 }, { l: "jun", v: 96 }];
+    var host = box.querySelector(".vm-bars");
+    var maxV = Math.max.apply(null, data.map(function (d) { return d.v; }));
+    host.innerHTML = data.map(function (d) {
+      return '<div class="vm-bar-col"><span class="vm-bar-val">0</span><div class="vm-bar-fill"></div><span class="vm-bar-lab">' + d.l + "</span></div>";
+    }).join("");
+    var fills = host.querySelectorAll(".vm-bar-fill"), vals = host.querySelectorAll(".vm-bar-val");
+    function run() {
+      var t0 = performance.now();
+      fills.forEach(function (f) { f.style.height = "0px"; });
+      (function step(t) {
+        var p = ease(clamp((t - t0) / 1100, 0, 1));
+        data.forEach(function (d, i) {
+          var k = clamp(p * 1.5 - i * 0.08, 0, 1);
+          fills[i].style.height = ((d.v / maxV) * (host.clientHeight - 78) * k) + "px";
+          vals[i].textContent = Math.round(d.v * k);
+        });
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+    api.replay(onEnter(box, run));
+  };
+// ligar: document.querySelectorAll('[data-fx="bars"]').forEach(function (el) { FX.bars(el, { replay: function () {} }); });
+</script>

@@ -1,0 +1,81 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- frase-sobre-broll (Frase sobre b-roll). Cena cheia 1080 x 1920 sobre o bruto. O b-roll real abre num círculo que
+     cresce do meio (íris) e cobre o quadro; o kicker entra no alto e a frase entra letra a letra, cada letra saindo do
+     desfoque para o foco; a palavra-chave fica na cor de destaque. Na saída a íris fecha de volta e o bruto reaparece:
+     primeiro e último quadro 100% transparentes. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .fs-iris { position: absolute; inset: 0; overflow: hidden; clip-path: circle(0% at 50% 45%); }
+    .fs-iris img, .fs-iris video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .fs-veu { position: absolute; inset: 0;
+      background: linear-gradient(rgba(var(--bg-rgb), .55) 0%, rgba(var(--bg-rgb), .25) 40%, rgba(var(--bg-rgb), .1) 60%, rgba(var(--bg-rgb), .45) 100%); }
+    .fs-kick { position: absolute; left: 140px; width: 800px; text-align: center; opacity: 0; }
+    .fs-kick span { display: inline-block; padding: 12px 22px; border-radius: var(--raio); background: rgba(var(--bg-rgb), .72);
+      border: var(--fio) solid rgba(var(--line2-rgb), .8);
+      font: var(--w-rotulo) 28px/1 var(--f-rotulo), monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); font-size: 32px; }
+    .fs-frase { position: absolute; left: 140px; width: 800px; text-align: center; text-wrap: balance; color: var(--ink);
+      font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo); line-height: 1.02;
+      text-shadow: 0 8px 40px rgba(0, 0, 0, .85), 0 2px 6px rgba(0, 0, 0, .6); }
+    .fs-pal { display: inline-block; white-space: nowrap; }
+    .fs-l { display: inline-block; opacity: 0; }
+    .fs-chave .fs-l { color: var(--destaque); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-iris" class="fs-iris">
+        <img id="__ID__-img" src="{{midia.fundo}}" alt="" />
+        <video id="__ID__-vid" class="clip" src="{{midia.fundo_video}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+        <div class="fs-veu"></div>
+      </div>
+      <div id="__ID__-kick" class="fs-kick"></div>
+      <div id="__ID__-frase" class="fs-frase"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ abre: 0.55, kick: 0.25, letra: 0.32, passo: 0.028, fecha: 0.45 }, P.ritmo);
+    const md = P.midia || {};
+    if (!md.fundo && !md.fundo_video) throw new Error("frase-sobre-broll: falta midia.fundo (imagem) ou midia.fundo_video (b-roll real)");
+    const norm = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    const chave = P.chave ? norm(P.chave) : null;
+    // Frase em palavras; cada palavra em letras (a palavra nunca quebra no meio).
+    const fr = FX.$("#" + ID + "-frase");
+    const tam = P.tamanho || 104;
+    fr.style.fontSize = tam + "px";
+    fr.innerHTML = String(P.frase || "").split(/\s+/).filter(Boolean).map((w) =>
+      `<span class="fs-pal${chave && norm(w) === chave ? " fs-chave" : ""}">${[...w].map((c) => `<span class="fs-l">${FX.esc(c)}</span>`).join("")}</span>`
+    ).join(" ");
+    const kick = FX.$("#" + ID + "-kick");
+    if (P.kicker) kick.innerHTML = `<span>${FX.esc(P.kicker)}</span>`;
+    // Lugar: frase no terço de cima da zona segura (y de P.y, padrão 520), nunca abaixo de y 1410.
+    const yK = P.y_kicker || 330, yF = P.y || 520;
+    kick.style.top = yK + "px";
+    fr.style.top = yF + "px";
+    const cabe = () => {
+      fr.style.fontSize = tam + "px";
+      let s = tam;
+      while (s > 48 && (fr.scrollHeight > FX.BAIXO - yF || [...fr.querySelectorAll(".fs-pal")].some((p) => p.offsetWidth > 800))) {
+        s -= 4; fr.style.fontSize = s + "px";
+      }
+    };
+    cabe();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe);
+
+    const tE = FX.nP("entra"), tP = FX.nP("palavra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.fecha - 0.1), DUR - RITMO.fecha - 2 / 30);
+    const iris = FX.$("#" + ID + "-iris");
+    FX.ft(tl, iris, { clipPath: "circle(0% at 50% 45%)" }, { clipPath: "circle(75% at 50% 45%)", duration: RITMO.abre, ease: "power3.inOut" }, tE);
+    if (P.kicker) FX.ft(tl, kick, { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: RITMO.kick, ease: "power2.out" }, tE + RITMO.abre * 0.6);
+    fr.querySelectorAll(".fs-l").forEach((el, i) => {
+      FX.ft(tl, el, { opacity: 0, filter: "blur(18px)", y: 10 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: RITMO.letra, ease: "power2.out" }, tP + i * RITMO.passo);
+    });
+    // Saída: texto some e a íris fecha; o bruto volta.
+    tl.to([fr, kick], { opacity: 0, duration: 0.18, ease: "power2.in" }, tS);
+    tl.to(iris, { clipPath: "circle(0% at 50% 45%)", duration: RITMO.fecha, ease: "power3.in" }, tS + 0.05);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

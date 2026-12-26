@@ -1,0 +1,103 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- grade-time (Líder em cima, time nascendo em grade). Sobreposição 1080 x 1920 com alfa. O líder cai do topo e
+     assenta (um amasso curto); um fio desce dele até a grade; na palavra, o time nasce em onda diagonal (célula a
+     célula, da ponta de cima à esquerda). Com `pulso`, uma onda de brilho percorre a grade na mesma diagonal.
+     Na saída, a grade some na diagonal ao contrário e o líder sobe. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .gt { position: absolute; opacity: 0; }
+    .gt-lider { position: absolute; display: flex; flex-direction: column; align-items: center; opacity: 0; transform-origin: 50% 100%; }
+    .gt-ld-bola { display: flex; align-items: center; justify-content: center; width: 150px; height: 150px; border-radius: 50%;
+      background: var(--panel); border: calc(var(--fio) * 2) solid var(--destaque);
+      box-shadow: 0 0 calc(var(--brilho-px) * 1.6) rgba(var(--destaque-rgb), .5), 0 18px 40px rgba(var(--bg-rgb), .6); }
+    .gt-ld-rot { margin-top: 12px; padding: 8px 18px; border-radius: var(--raio); background: var(--destaque); color: var(--bg);
+      font: 800 26px/1 var(--f-rotulo), monospace; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+    .gt-fio { position: absolute; width: 3px; margin-left: -1.5px; background: linear-gradient(var(--destaque), rgba(var(--destaque-rgb), 0));
+      transform-origin: 50% 0; transform: scaleY(0); }
+    .gt-cel { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      background: rgba(var(--panel-rgb), .94); border: var(--fio) solid var(--line2); border-radius: var(--raio); opacity: 0;
+      box-shadow: 0 12px 28px rgba(var(--bg-rgb), .5); }
+    .gt-cel b { font: var(--w-apoio) 24px/1.1 var(--f-apoio), sans-serif; color: var(--ink); text-align: center; padding: 0 8px; }
+    .gt-luz { position: absolute; inset: -2px; border-radius: var(--raio); border: 3px solid var(--destaque); opacity: 0;
+      box-shadow: 0 0 calc(var(--brilho-px) * 1.4) rgba(var(--destaque-rgb), .7), inset 0 0 20px rgba(var(--destaque-rgb), .25); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-gt" class="gt"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ cai: 0.42, assenta: 0.18, fio: 0.3, nasce: 0.32, passo: 0.07, pulso: 0.36, passo_pulso: 0.06, sai: 0.45 }, P.ritmo);
+    const LARG = 800, GAP = 16;
+    const time = P.time || [];
+    if (!time.length) throw new Error("grade-time: falta time[] (icone, rotulo)");
+    const col = Math.max(1, Math.min(P.colunas || 4, time.length));
+    const lin = Math.ceil(time.length / col);
+    const cw = (LARG - GAP * (col - 1)) / col, ch = Math.min(170, cw * 1.05);
+    const LID = P.lider ? 220 : 0, FIO = P.lider ? 40 : 0;
+    const ALT = LID + FIO + lin * ch + (lin - 1) * GAP;
+    const box = FX.$("#" + ID + "-gt");
+    box.style.setProperty("--brilho-px", FX.brilhoPx + "px");
+    const C = M.cores;
+    const corItem = (it, i) => (it.cor ? (C[it.cor] || FX.assunto(it.cor, i)) : C.destaque);
+    const icPx = Math.round(Math.min(64, ch * 0.42));
+    let html = "";
+    if (P.lider) html += `<div class="gt-lider" style="left:${LARG / 2 - 150}px;top:0;width:300px">
+        <div class="gt-ld-bola">${FX.icone(P.lider.icone || "pessoa", C.destaque, 76)}</div>
+        ${P.lider.rotulo ? `<div class="gt-ld-rot">${FX.esc(P.lider.rotulo)}</div>` : ""}</div>
+      <div class="gt-fio" style="left:${LARG / 2}px;top:${LID - 14}px;height:${FIO + 20}px"></div>`;
+    html += time.map((it, i) => {
+      const r = Math.floor(i / col), c = i % col;
+      // Última linha incompleta: centralizada.
+      const nLinha = r === lin - 1 ? time.length - r * col : col;
+      const x0 = (LARG - (nLinha * cw + (nLinha - 1) * GAP)) / 2;
+      return `<div class="gt-cel" data-d="${r + c}" style="left:${x0 + c * (cw + GAP)}px;top:${LID + FIO + r * (ch + GAP)}px;width:${cw}px;height:${ch}px">
+        ${FX.icone(it.icone || "pessoa", corItem(it, i), icPx)}${it.rotulo ? `<b>${FX.esc(it.rotulo)}</b>` : ""}<i class="gt-luz"></i></div>`;
+    }).join("");
+    box.innerHTML = html;
+    FX.poe(box, LARG, ALT, P.lugar);
+
+    const tE = FX.nP("entra");
+    const tN = Math.max(tE + (P.lider ? RITMO.cai + RITMO.assenta : 0), FX.nP(P.palavra_nasce || "nasce"));
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    tl.set(box, { opacity: 1 }, tE);
+    const ld = box.querySelector(".gt-lider");
+    if (ld) {
+      FX.ft(tl, ld, { opacity: 0, y: -340 }, { opacity: 1, y: 0, duration: RITMO.cai, ease: "power4.in" }, tE);
+      FX.ft(tl, ld, { scaleY: 0.82, scaleX: 1.12 }, { scaleY: 1, scaleX: 1, duration: RITMO.assenta, ease: "back.out(3)" }, tE + RITMO.cai);
+      FX.ft(tl, box.querySelector(".gt-fio"), { scaleY: 0 }, { scaleY: 1, duration: RITMO.fio, ease: "power2.out" }, tE + RITMO.cai + 0.05);
+    }
+    const cels = [...box.querySelectorAll(".gt-cel")];
+    const dMax = Math.max(...cels.map((el) => +el.dataset.d));
+    cels.forEach((el) => {
+      const d = +el.dataset.d;
+      FX.ft(tl, el, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: RITMO.nasce, ease: "back.out(1.8)" }, tN + d * RITMO.passo);
+    });
+    // Pulso: onda de brilho na mesma diagonal, depois que a grade inteira nasceu (ou na chave "pulso").
+    if (P.pulso) {
+      const tP = Math.max(tN + dMax * RITMO.passo + RITMO.nasce, FX.tOu("pulso", 0) - 2 / 30);
+      cels.forEach((el) => {
+        const d = +el.dataset.d, t0 = tP + d * RITMO.passo_pulso;
+        if (t0 + RITMO.pulso > tS) return;
+        FX.ft(tl, el.querySelector(".gt-luz"), { opacity: 0 }, { opacity: 1, duration: RITMO.pulso / 2, ease: "power1.out", yoyo: true, repeat: 1 }, t0);
+        FX.ft(tl, el, { scale: 1 }, { scale: 1.08, duration: RITMO.pulso / 2, ease: "power1.out", yoyo: true, repeat: 1 }, t0);
+      });
+    }
+    // Saída: a grade some na diagonal ao contrário (tudo junto em RITMO.sai) e o líder sobe.
+    cels.forEach((el) => {
+      const d = +el.dataset.d;
+      tl.to(el, { opacity: 0, scale: 0.4, duration: RITMO.sai * 0.5, ease: "power2.in" }, tS + ((dMax - d) / Math.max(1, dMax)) * RITMO.sai * 0.4);
+    });
+    if (ld) {
+      tl.to(box.querySelector(".gt-fio"), { scaleY: 0, duration: RITMO.sai * 0.4 }, tS);
+      tl.to(ld, { y: -200, opacity: 0, duration: RITMO.sai * 0.6, ease: "power3.in" }, tS + RITMO.sai * 0.35);
+    }
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai + 0.03);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

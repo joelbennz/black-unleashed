@@ -1,0 +1,29 @@
+<!--
+  Efeito 30 · Rastro de fluido (Desenho direto na tela)
+  Em vez de limpar a tela a cada quadro, ela é clareada de leve. O que ficou para trás vai sumindo aos poucos, e é isso que vira rastro.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.trail(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="trail"><canvas class="vm-cv"></canvas><span class="vm-cv-note">duas linhas de código</span></div>
+
+<script>
+/* 30 */ FX.trail = function (box) {
+    var cv = box.querySelector("canvas"), s = fitCanvas(cv);
+    window.addEventListener("resize", function () { s = fitCanvas(cv); });
+    var mx = -99, my = -99, px = -99, py = -99, hue = 0;
+    pointer(box, function (x, y) { mx = x; my = y; });
+    loop(box, function () {
+      var c = s.ctx;
+      c.fillStyle = paperA(0.085);   // desbota em vez de limpar
+      c.fillRect(0, 0, s.w, s.h);
+      if (mx > 0) {
+        if (px < 0) { px = mx; py = my; }
+        px = lerp(px, mx.22); py = lerp(py, my.22);
+        hue = (hue + 1.4) % 360;
+        c.strokeStyle = "hsl(" + (255 + Math.sin(hue / 40) * 45) + ",68%," + (T.dark ? 64 : 52) + "%)";
+        c.lineWidth = 5; c.lineCap = "round";
+        c.beginPath(); c.moveTo(px, py); c.lineTo(mx, my); c.stroke();
+      }
+    });
+  };
+// ligar: document.querySelectorAll('[data-fx="trail"]').forEach(function (el) { FX.trail(el, { replay: function () {} }); });
+</script>

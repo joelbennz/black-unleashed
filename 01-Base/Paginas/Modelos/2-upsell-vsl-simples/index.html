@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-campo="titulo_pagina">Lorem ipsum dolor sit amet</title>
+    <meta name="robots" content="noindex">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Upsell VSL simples
+   Página de upsell no formato VSL, de uma tela: título, thumb de vídeo vertical com play e, abaixo,
+   só o botão de compra.
+
+   Tokens:      cores (principal lilás-azulado = cor_principal; degradê lilás → azul = cor_degrade_1 e cor_degrade_2,
+                usado no destaque do título e no botão), fonte, escala de texto, espaçamento, raios, sombras, movimento
+   Componentes: .titulo-destaque, .selo, .botao, .botao--compra
+   Seções:      .brilho (degradê animado do topo), .topo, .video, .cta, .rodape
+   Animações:   degradê animado do topo (.brilho), pulso do botão de compra (.botao--compra), play pulsando na thumb (.video__play),
+                botão que aparece depois de N segundos ([data-revelar-apos])
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores · o aluno troca cor_principal, cor_degrade_1 e cor_degrade_2 */
+    --cor-principal: #c4c6ee;                 /* data-campo="cor_principal": selo, anéis do play, bordas, foco (meio do degradê) */
+    --cor-sobre-principal: #0b0b0b;           /* ícone em cima do play (degradê claro) */
+    --cor-degrade-1: #d7bfee;                 /* data-campo="cor_degrade_1": início do degradê (lilás) */
+    --cor-degrade-2: #aeccee;                 /* data-campo="cor_degrade_2": fim do degradê (azul) */
+    --degrade: linear-gradient(90deg, var(--cor-degrade-1) 0%, var(--cor-degrade-2) 100%);
+    --cor-sobre-degrade: #0b0b0b;             /* texto em cima do degradê (botão de compra) */
+
+    --cor-fundo: #000;
+    --cor-fundo-luz: #181818;                 /* brilho no topo do fundo */
+
+    --cor-texto: #fff;
+    --cor-texto-suave: #d0d0d0;
+    --cor-texto-rodape: rgb(190 190 190 / 0.6);
+
+    /* Fonte */
+    --fonte: "DM Sans", Arial, sans-serif;
+
+    /* Tamanhos de texto (celular → computador) */
+    --fs-h1:      clamp(1.75rem, 1.3rem + 1.9vw, 2.625rem);   /* 28 → 42  título do topo */
+    --fs-lead:    clamp(1rem, 0.92rem + 0.35vw, 1.1875rem);   /* 16 → 19  subtítulo do topo */
+    --fs-botao:   1.125rem;                                   /* 18  botão de compra */
+    --fs-corpo:   1.0625rem;                                  /* 17  texto corrido */
+    --fs-pequeno: 0.9375rem;                                  /* 15  rodapé */
+    --fs-legenda: 0.875rem;                                   /* 14  selo do vídeo */
+
+    --lh-titulo: 1.05;
+    --lh-corpo: 1.5;
+    --ls-titulo: -0.02em;
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+
+    --pagina-topo: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);   /* 28 → 40 */
+    --pagina-base: 3.5rem;                                     /* 56 */
+    --gutter: 1.25rem;                                         /* 20 */
+    --container: 47.5rem;                                      /* 760 */
+    --video-largura: 25rem;                                    /* 400: thumb vertical 9:16 */
+    --play-tamanho: clamp(4.5rem, 4rem + 2vw, 5.5rem);         /* 72 → 88: botão de play */
+    --cta-largura: 30rem;                                      /* 480: largura máxima do botão */
+    --brilho-altura: clamp(20rem, 45vh, 28rem);                /* altura do degradê animado do topo */
+    --brilho-desfoque: 90px;
+
+    /* Raios */
+    --raio-video: 16px;
+    --raio-pilula: 999px;
+
+    /* Sombras */
+    --sombra-botao: 0 0 0 6px color-mix(in srgb, var(--cor-degrade-2) 15%, transparent),
+                    0 8px 24px color-mix(in srgb, var(--cor-degrade-2) 35%, transparent);
+    --sombra-video: 0 0 0 1px color-mix(in srgb, var(--cor-principal) 35%, transparent),
+                    0 18px 50px rgb(0 0 0 / 0.6);
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-lenta: 450ms;
+    --dur-pulso: 1.8s;
+    --dur-brilho: 16s;               /* ciclo do movimento do degradê do topo */
+    --dur-brilho-respira: 10s;       /* ciclo da transparência do degradê do topo */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    --botao-altura: 3.875rem;        /* 62: botão de compra */
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    isolation: isolate;
+    font-family: var(--fonte);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    color: var(--cor-texto);
+    background: radial-gradient(at 50% 0%, var(--cor-fundo-luz) 0%, var(--cor-fundo) 100%);
+    -webkit-font-smoothing: antialiased;
+}
+/* Texturas do fundo: granulado + grade de pixels (img/) */
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before { opacity: 0.8; background: url("img/textura-granulado.webp") 0 0 / 180px 180px repeat; }
+body::after { opacity: 0.1; background: url("img/textura-pixels.svg") 0 0 / 450px 450px repeat; }
+h1, h2, p { margin: 0; text-wrap: balance; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--cor-principal); outline-offset: 3px; }
+
+.pagina {
+    flex: 1;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--esp-5);
+    width: min(100%, var(--container));
+    margin-inline: auto;
+    padding: var(--pagina-topo) var(--gutter) var(--pagina-base);
+    text-align: center;
+}
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Título com degradê (usado no topo) --- */
+.titulo-destaque {
+    background: var(--degrade);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* --- Selo (usado em cima do vídeo) --- */
+.selo {
+    padding: var(--esp-1) var(--esp-3);
+    border: 1px solid color-mix(in srgb, var(--cor-principal) 50%, transparent);
+    border-radius: var(--raio-pilula);
+    background: color-mix(in srgb, var(--cor-principal) 10%, transparent);
+    color: var(--cor-principal);
+    font-size: var(--fs-legenda);
+    font-weight: 700;
+}
+
+/* --- Botão (usado no CTA, embaixo do vídeo) --- */
+.botao {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--esp-3);
+    width: 100%;
+    min-height: var(--botao-altura);
+    padding: var(--esp-3) var(--esp-6);
+    border: 0;
+    border-radius: var(--raio-pilula);
+    color: var(--cor-texto);
+    font: inherit;
+    font-size: var(--fs-botao);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--dur) var(--ease), filter var(--dur-rapida) var(--ease), background-color var(--dur-rapida) var(--ease);
+}
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 3px solid var(--cor-principal); outline-offset: 3px; }
+
+/* Botão de compra: degradê lilás → azul, com pulso */
+.botao--compra {
+    border: 2px solid color-mix(in srgb, var(--cor-degrade-2) 45%, transparent);
+    background: var(--degrade);
+    box-shadow: var(--sombra-botao);
+    color: var(--cor-sobre-degrade);
+}
+.botao--compra:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.08); }
+@media (prefers-reduced-motion: no-preference) {
+    .botao--compra { animation: pulso var(--dur-pulso) ease-in-out infinite; }
+    .botao--compra:hover { animation-play-state: paused; }
+}
+@keyframes pulso {
+    0%, 100% { transform: scale(1);     box-shadow: 0 0 0 0 color-mix(in srgb, var(--cor-degrade-2) 55%, transparent), 0 8px 24px color-mix(in srgb, var(--cor-degrade-2) 35%, transparent); }
+    50%      { transform: scale(1.045); box-shadow: 0 0 0 16px transparent, 0 8px 30px color-mix(in srgb, var(--cor-degrade-2) 50%, transparent); }
+}
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Brilho do topo: duas manchas do degradê que se movem devagar atrás do título --- */
+.brilho {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: var(--brilho-altura);
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 25%, transparent);
+            mask-image: linear-gradient(#000 25%, transparent);
+}
+.brilho::before, .brilho::after {
+    content: "";
+    position: absolute;
+    top: -60%;
+    width: min(70vw, 34rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    filter: blur(var(--brilho-desfoque));
+    opacity: 0.16;
+}
+.brilho::before { left: 12%;  background: var(--cor-degrade-1); }
+.brilho::after  { right: 12%; background: var(--cor-degrade-2); }
+@media (prefers-reduced-motion: no-preference) {
+    .brilho::before { animation: brilho-a var(--dur-brilho) ease-in-out infinite alternate,
+                                 brilho-respira var(--dur-brilho-respira) ease-in-out infinite alternate; }
+    .brilho::after  { animation: brilho-b var(--dur-brilho) ease-in-out infinite alternate,
+                                 brilho-respira var(--dur-brilho-respira) ease-in-out calc(var(--dur-brilho-respira) / -2) infinite alternate; }
+    .brilho.pausado::before, .brilho.pausado::after { animation-play-state: paused; }
+}
+@keyframes brilho-a { from { transform: translate(-10%, 0) scale(1); }    to { transform: translate(35%, 10%) scale(1.15); } }
+@keyframes brilho-b { from { transform: translate(10%, 6%) scale(1.1); }  to { transform: translate(-35%, -4%) scale(0.95); } }
+/* transparência que sobe e desce devagar; as duas manchas ficam fora de fase (uma acende enquanto a outra apaga) */
+@keyframes brilho-respira { from { opacity: 0.1; } to { opacity: 0.3; } }
+
+/* --- Topo --- */
+.topo { display: grid; justify-items: center; gap: var(--esp-4); }
+.topo h1 { font-size: var(--fs-h1); font-weight: 700; line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); }
+.topo p { max-width: 30em; font-size: var(--fs-lead); color: var(--cor-texto-suave); }
+
+/* --- Vídeo --- */
+.video { display: grid; justify-items: center; gap: var(--esp-3); width: 100%; }
+.video__moldura {
+    position: relative;
+    width: 100%;
+    max-width: var(--video-largura);
+    aspect-ratio: 9 / 16;
+    border-radius: var(--raio-video);
+    overflow: hidden;
+    background: var(--cor-fundo);
+    box-shadow: var(--sombra-video);
+}
+.video__thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video__play {
+    position: absolute;
+    top: 50%; left: 50%;
+    display: grid;
+    place-items: center;
+    width: var(--play-tamanho);
+    height: var(--play-tamanho);
+    margin: calc(var(--play-tamanho) / -2) 0 0 calc(var(--play-tamanho) / -2);
+    border-radius: 50%;
+    background: var(--degrade);
+    color: var(--cor-sobre-principal);
+    box-shadow: 0 8px 30px rgb(0 0 0 / 0.45);
+}
+.video__play svg { width: 42%; height: 42%; margin-left: 8%; }
+/* anéis que se espalham em volta do play */
+.video__play::before, .video__play::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--cor-principal);
+    opacity: 0;
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .video__play { animation: play-batida var(--dur-pulso) ease-in-out infinite; }
+    .video__play::before, .video__play::after { animation: play-anel var(--dur-pulso) var(--ease) infinite; }
+    .video__play::after { animation-delay: calc(var(--dur-pulso) / 2); }
+}
+@keyframes play-batida { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes play-anel { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.9); opacity: 0; } }
+
+/* --- CTA --- */
+.cta { width: 100%; max-width: var(--cta-largura); }
+/* aparece depois de N segundos (veja o JS); sem JS, já aparece */
+.js .cta.oculta { display: none; }
+.cta.revelada { animation: revela var(--dur-lenta) var(--ease) both; }
+@keyframes revela { from { opacity: 0; transform: translateY(var(--esp-4)); } to { opacity: 1; transform: none; } }
+
+/* --- Rodapé --- */
+.rodape { display: grid; justify-items: center; gap: var(--esp-4); padding: var(--esp-6) var(--gutter) var(--esp-7); text-align: center; }
+.rodape p { font-size: var(--fs-pequeno); color: var(--cor-texto-rodape); }
+.rodape__marca { font-size: 1.375rem; font-weight: 700; letter-spacing: var(--ls-titulo); color: var(--cor-texto); }
+
+/* ==================== 5. UTILITÁRIOS ==================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+</style>
+</head>
+<body>
+    <!-- Degradê animado do topo (decorativo) -->
+    <div class="brilho" aria-hidden="true"></div>
+
+    <main class="pagina">
+
+        <!-- ================= SEÇÃO 1 · TOPO ================= -->
+        <header class="topo">
+            <h1>
+                <span data-campo="titulo_linha">Seu título deve chamar a atenção do lead para</span>
+                <span class="titulo-destaque" data-campo="titulo_destaque">ver o vídeo</span>
+            </h1>
+            <p data-campo="subtitulo">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+        </header>
+
+        <!-- ================= SEÇÃO 2 · VÍDEO ================= -->
+        <!-- Thumb do vídeo (vertical 9:16) com play pulsando. Não toca vídeo: é só a imagem.
+             Troque img/thumb-video.webp pela thumb da oferta (campo "video_thumb"), no mesmo formato vertical. -->
+        <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+             Esta seção NÃO tem vídeo: é só uma thumb PROVISÓRIA (img/thumb-video.webp) com um play decorativo.
+             Antes de entregar a página, AVISE a pessoa que ela precisa colocar o vídeo da oferta aqui e PERGUNTE:
+               1. Qual vídeo será usado? (link do YouTube, Vimeo, Panda, Vturb ou arquivo .mp4/.webm)
+               2. O vídeo é vertical (9:16) ou horizontal (16:9)?
+               3. O botão de compra (seção 3) deve aparecer só depois de alguns segundos de vídeo? Quantos? (data-revelar-apos)
+             Não invente link nem entregue a página com a thumb provisória sem perguntar.
+             Com o link em mãos, troque o <img class="video__thumb"> e o <span class="video__play"> por um iframe
+             (ou <video controls playsinline>) dentro de .video__moldura, ocupando a moldura inteira:
+               - YouTube: https://www.youtube.com/embed/ID_DO_VIDEO (de watch?v=ID, youtu.be/ID ou shorts/ID, pegue só o ID);
+               - Vimeo: https://player.vimeo.com/video/ID_DO_VIDEO;
+               - Panda, Vturb ou outro player: use o código de incorporação (embed) que a plataforma fornece;
+               - arquivo .mp4/.webm: <video src="..." controls playsinline preload="metadata">.
+             Estilo do iframe/vídeo: position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover.
+             Se o vídeo for horizontal, mude o aspect-ratio de .video__moldura para 16 / 9 e aumente --video-largura.
+             Se a pessoa ainda não tiver o vídeo, ao menos peça a thumb dela para trocar a provisória (imagem vertical, .webp).
+             Obs.: o YouTube só carrega com a página publicada (http/https); aberta direto do arquivo, mostra "Error 153". -->
+        <section class="video" aria-label="Vídeo da oferta">
+            <span class="selo" data-campo="video_selo">▶ 1 min</span>
+            <div class="video__moldura">
+                <img class="video__thumb" src="img/thumb-video.webp" width="800" height="1421" alt="" data-campo="video_thumb">
+                <span class="video__play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+                </span>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 3 · CTA ================= -->
+        <!-- data-revelar-apos: segundos até o botão aparecer (0 = aparece logo). Use quando a página tiver vídeo de verdade. -->
+        <section class="cta" id="cta" data-revelar-apos="0" data-campo="cta_atraso">
+            <a class="botao botao--compra" href="#" data-campo="botao_link">
+                <span data-campo="botao_texto">Garantir acesso</span>
+            </a>
+        </section>
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="rodape">
+        <p data-campo="rodape_texto">Sua Marca • Todos os direitos reservados</p>
+        <span class="rodape__marca" data-campo="logo">Sua Marca</span>
+    </footer>
+
+<script>
+/* ==================== Brilho do topo (pausa fora da tela) ==================== */
+/* .brilho: o degradê animado só roda enquanto o topo da página está visível. */
+(() => {
+    const brilho = document.querySelector('.brilho');
+    if (!brilho) return;
+    new IntersectionObserver(([e]) => brilho.classList.toggle('pausado', !e.isIntersecting)).observe(brilho);
+})();
+
+/* ==================== Botão que aparece depois de N segundos ==================== */
+/* [data-revelar-apos="segundos"]: esconde o botão e mostra depois de N segundos, contados a partir da abertura da página.
+   0 = aparece logo. Sem JS, o botão já aparece (o estado escondido depende da classe .js). */
+(() => {
+    document.querySelectorAll('[data-revelar-apos]').forEach((el) => {
+        const segundos = parseFloat(el.dataset.revelarApos) || 0;
+        if (segundos <= 0) return;
+        el.classList.add('oculta');
+        setTimeout(() => { el.classList.remove('oculta'); el.classList.add('revelada'); }, segundos * 1000);
+    });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- ilha-de-edicao (Mesa de edição). Sobreposição 1080 x 1920 com alfa. A mesa liga como um monitor: uma linha de luz
+     abre na horizontal e depois na vertical. O player mostra os quadros do vídeo um atrás do outro com o tempo no canto;
+     a tira de miniaturas embaixo tem uma agulha que corre; à direita, a onda do som pulsa e a transcrição aparece linha a
+     linha na palavra; caixas com rótulo marcam o que está na imagem. Sai desligando (fecha na vertical, depois some). -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ie { position: absolute; opacity: 0; }
+    .ie-mesa { position: absolute; inset: 0; border-radius: calc(var(--raio) + 4px); background: rgba(var(--panel-rgb), .97); border: var(--fio) solid var(--line2);
+      box-shadow: 0 30px 80px rgba(var(--bg-rgb), .6); overflow: hidden; }
+    .ie-luz { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--destaque); box-shadow: 0 0 24px rgba(var(--destaque-rgb), .9); opacity: 0; }
+    .ie-dentro { position: absolute; inset: 0; opacity: 0; }
+    .ie-pl { position: absolute; left: 22px; top: 22px; width: 290px; height: 516px; border-radius: calc(var(--raio) * .8); overflow: hidden; background: var(--bg); border: var(--fio) solid var(--line); }
+    .ie-pl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+    .ie-tc { position: absolute; left: 12px; bottom: 12px; padding: 7px 11px; border-radius: 8px; background: rgba(var(--bg-rgb), .8); z-index: 3;
+      font: 700 22px/1 var(--f-rotulo), monospace; color: var(--numero); font-variant-numeric: tabular-nums; }
+    .ie-cx { position: absolute; border: 4px solid var(--destaque); border-radius: 10px; opacity: 0; z-index: 2; box-shadow: 0 0 16px rgba(var(--destaque-rgb), .5); }
+    .ie-cx b { position: absolute; left: -4px; top: -34px; padding: 6px 10px; border-radius: 8px 8px 8px 0; background: var(--destaque); color: var(--paper-ink);
+      font: 800 17px/1 var(--f-rotulo), monospace; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+    .ie-col { position: absolute; left: 334px; right: 22px; top: 22px; height: 516px; }
+    .ie-k { font: var(--w-rotulo) 19px/1 var(--f-rotulo), monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--numero); }
+    .ie-onda { display: flex; gap: 5px; align-items: center; height: 70px; margin: 14px 0 18px; }
+    .ie-onda i { flex: 1; border-radius: 4px; background: var(--destaque); transform-origin: 50% 50%; }
+    .ie-tr { padding: 14px 16px; margin-bottom: 12px; border-radius: calc(var(--raio) * .7); background: var(--panel2); border: var(--fio) solid var(--line);
+      font: var(--w-apoio) 26px/1.25 var(--f-apoio), sans-serif; color: var(--ink); opacity: 0; }
+    .ie-tr em { display: block; margin-bottom: 6px; font: 600 17px/1 var(--f-rotulo), monospace; font-style: normal; color: var(--dim); }
+    .ie-tira { position: absolute; left: 22px; right: 22px; bottom: 22px; height: 118px; display: flex; gap: 6px; }
+    .ie-tira div { flex: 1; position: relative; border-radius: 8px; overflow: hidden; background: var(--bg2); }
+    .ie-tira img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ie-tira span { position: absolute; left: 4px; bottom: 4px; padding: 2px 5px; border-radius: 4px; background: rgba(var(--bg-rgb), .75);
+      font: 700 13px/1 var(--f-rotulo), monospace; color: var(--ink); }
+    .ie-agulha { position: absolute; left: 22px; bottom: 12px; width: 4px; height: 138px; border-radius: 2px; background: var(--destaque); box-shadow: 0 0 12px rgba(var(--destaque-rgb), .9); z-index: 3; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-ie" class="ie">
+        <div id="__ID__-mesa" class="ie-mesa">
+          <div id="__ID__-dentro" class="ie-dentro"></div>
+        </div>
+        <div id="__ID__-luz" class="ie-luz"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ luz: 0.22, abre: 0.3, passo: 0.5, linha: 0.25, caixa: 0.22, sai: 0.35 }, P.ritmo);
+    // Volta 1: a mesa encurta (o player acompanha, sempre 9:16) para caber sem ficar abaixo da escala mínima.
+    const LARG = 800, ALT = Math.round(FX.prende(FX.altLivre(800), 520, 700));
+    const PH = ALT - 184, PW = Math.round((PH * 9) / 16);
+    const md = P.midia || {};
+    const quadros = (P.quadros || []).map((q) => md[q] || q).filter(Boolean);
+    if (!quadros.length) throw new Error("ilha-de-edicao: sem quadros (midia com os quadros do bruto ou imagens da cena)");
+    const box = FX.$("#" + ID + "-ie"), mesa = FX.$("#" + ID + "-mesa"), dentro = FX.$("#" + ID + "-dentro"), luz = FX.$("#" + ID + "-luz");
+    // Tempo no formato mm:ss.d a partir do timecode inicial.
+    const tc0 = (() => { const m = /^(\d+):(\d+(?:[.,]\d+)?)$/.exec(P.timecode_inicio || "00:00.0"); return m ? +m[1] * 60 + parseFloat(m[2].replace(",", ".")) : 0; })();
+    const tc = (s) => { const m = Math.floor(s / 60), r = s - m * 60; return `${String(m).padStart(2, "0")}:${r.toFixed(1).padStart(4, "0")}`; };
+    const passo = P.passo || RITMO.passo;
+    const trans = P.transcricao || [];
+    const caixas = P.caixas || [];
+    const ondas = Array.from({ length: 22 }, (_, i) => 18 + Math.round(Math.abs(Math.sin(i * 1.7) * 38 + Math.sin(i * 0.6) * 14)));
+    dentro.innerHTML = `<div class="ie-pl">${quadros.map((q) => `<img src="${q}" alt="">`).join("")}<span class="ie-tc">${tc(tc0)}</span></div>
+      <div class="ie-col"><div class="ie-k">${FX.esc(P.rotulo_transcricao || "o que é falado")}</div>
+        ${P.onda === false ? "" : `<div class="ie-onda">${ondas.map((h) => `<i style="height:${h}px"></i>`).join("")}</div>`}
+        ${trans.map((l) => `<div class="ie-tr">${l.tempo ? `<em>${FX.esc(l.tempo)}</em>` : ""}${FX.esc(l.texto)}</div>`).join("")}</div>
+      <div class="ie-tira">${quadros.map((q, i) => `<div><img src="${q}" alt=""><span>${tc(tc0 + i * passo)}</span></div>`).join("")}</div>
+      <div class="ie-agulha"></div>`;
+    const pl = dentro.querySelector(".ie-pl");
+    Object.assign(pl.style, { width: PW + "px", height: PH + "px" });
+    Object.assign(dentro.querySelector(".ie-col").style, { left: 22 + PW + 22 + "px", height: PH + "px" });
+    caixas.forEach((c, i) => {
+      const [x, y, w, h] = c.caixa || [0.1, 0.12 + i * 0.3, 0.8, 0.22];
+      const el = FX.cria("div", "ie-cx", `<b>${FX.esc(c.rotulo)}</b>`, pl);
+      Object.assign(el.style, { left: x * PW + "px", top: y * PH + "px", width: w * PW + "px", height: h * PH + "px" });
+    });
+    FX.poe(box, LARG, ALT, P.lugar);
+
+    const tE = FX.nP("entra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    tl.set(box, { opacity: 1 }, tE);
+    // Liga: a linha de luz abre na horizontal, a mesa abre na vertical a partir dela, a luz apaga.
+    FX.ft(tl, luz, { opacity: 1, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: RITMO.luz, ease: "power3.out" }, tE);
+    FX.ft(tl, mesa, { scaleY: 0.006, opacity: 1 }, { scaleY: 1, opacity: 1, duration: RITMO.abre, ease: "power3.inOut" }, tE + RITMO.luz);
+    tl.to(luz, { opacity: 0, duration: 0.15 }, tE + RITMO.luz + RITMO.abre * 0.5);
+    FX.ft(tl, dentro, { opacity: 0 }, { opacity: 1, duration: 0.2 }, tE + RITMO.luz + RITMO.abre * 0.7);
+    // Quadros: um atrás do outro a partir de T.quadros; o tempo do canto anda junto; a agulha corre a tira.
+    const tQ = FX.nP("quadros" in T ? "quadros" : tE + RITMO.luz + RITMO.abre);
+    const imgs = pl.querySelectorAll("img"), tcEl = pl.querySelector(".ie-tc");
+    tl.set(imgs[0], { opacity: 1 }, tE + RITMO.luz + RITMO.abre * 0.7);
+    imgs.forEach((im, i) => {
+      if (i) tl.set(im, { opacity: 1 }, tQ + i * passo);
+      if (i < imgs.length - 1) tl.set(im, { opacity: 0 }, tQ + (i + 1) * passo);
+    });
+    // O tempo do canto anda com os quadros (um contador por quadro; vale também quando a folha pula direto para um tempo).
+    const relogio = { i: 0 };
+    FX.ft(tl, relogio, { i: 0 }, { i: imgs.length - 1, duration: Math.max(0.01, (imgs.length - 1) * passo), ease: "none",
+      onUpdate: () => { tcEl.textContent = tc(tc0 + Math.floor(relogio.i + 1e-6) * passo); } }, tQ);
+    FX.ft(tl, dentro.querySelector(".ie-agulha"), { x: 0 }, { x: LARG - 44 - 4, duration: Math.max(0.5, quadros.length * passo), ease: "none" }, tQ);
+    const onda = dentro.querySelectorAll(".ie-onda i");
+    if (onda.length) {
+      const idas = Math.max(1, Math.floor((tS - tQ) / 0.32));
+      FX.ft(tl, onda, { scaleY: 0.35 }, { scaleY: 1, duration: 0.16, yoyo: true, repeat: idas * 2 - 1, ease: "sine.inOut", stagger: { each: 0.025, from: "center" } }, tQ);
+    }
+    dentro.querySelectorAll(".ie-tr").forEach((el, i) => FX.ft(tl, el, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: RITMO.linha, ease: "power2.out" }, FX.nP(trans[i].palavra)));
+    pl.querySelectorAll(".ie-cx").forEach((el, i) => FX.ft(tl, el, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: RITMO.caixa, ease: "power3.out" }, FX.nP(caixas[i].palavra)));
+    // Desliga (volta 1): conteúdo e mesa saem juntos, num gesto só, como um monitor desligando. A mesa inteira
+    // (com tudo dentro) fecha na vertical até a linha de luz; a linha acende e fecha na horizontal até sumir.
+    const tF = tS + RITMO.sai * 0.55;
+    tl.to(mesa, { scaleY: 0.006, duration: RITMO.sai * 0.55, ease: "power3.in" }, tS);
+    tl.set(mesa, { opacity: 0 }, tF);
+    FX.ft(tl, luz, { opacity: 1, scaleX: 1 }, { opacity: 1, scaleX: 0, duration: RITMO.sai * 0.45, ease: "power3.in" }, tF);
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai + 0.02);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

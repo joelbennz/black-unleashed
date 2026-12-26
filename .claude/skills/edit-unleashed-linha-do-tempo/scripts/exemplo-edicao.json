@@ -1,0 +1,127 @@
+{
+  "videoSrc": "base.mp4",
+  "videoInicio": 0,
+  "duracao": 91.7,
+  "itens": [
+    {
+      "tipo": "trilha",
+      "code": "video:trilha:holizna-boredom",
+      "nome": "holizna-boredom",
+      "inicio": 0,
+      "duracao": 91.7,
+      "intensidade": 0.25,
+      "texto": "",
+      "textoGrande": "",
+      "velocidade": 2.5,
+      "arquivo": "trilha-holizna-boredom.mp3"
+    },
+    {
+      "tipo": "lut",
+      "code": "video:lut:avatar-cinematic",
+      "nome": "Avatar cinematic · esfria",
+      "inicio": 0,
+      "duracao": 91.7,
+      "intensidade": 0.7,
+      "texto": "",
+      "textoGrande": "",
+      "velocidade": 2.5,
+      "arquivo": ""
+    },
+    {
+      "tipo": "textura",
+      "code": "video:textura:grao-16mm-14",
+      "nome": "Grao 16mm 14",
+      "inicio": 0,
+      "duracao": 91.7,
+      "intensidade": 0.45,
+      "texto": "",
+      "textoGrande": "",
+      "velocidade": 2.5,
+      "arquivo": ""
+    },
+    {
+      "tipo": "moldura",
+      "code": "video:moldura:moldura-1-frame-cinestill-50d-b-w",
+      "nome": "1 frame cinestill 50d b w",
+      "inicio": 0,
+      "duracao": 91.7,
+      "intensidade": 0.9,
+      "texto": "",
+      "textoGrande": "",
+      "velocidade": 2.5,
+      "arquivo": ""
+    },
+    {
+      "tipo": "legenda",
+      "code": "video:legenda:arcade",
+      "nome": "Fliperama",
+      "inicio": 0,
+      "duracao": 91.7,
+      "intensidade": 1,
+      "texto": "Edite este texto no painel de props para mudar a legenda palavra a palavra",
+      "textoGrande": "",
+      "velocidade": 2.5,
+      "arquivo": ""
+    },
+    {
+      "tipo": "som",
+      "code": "video:som:fs-127197-fast-simple-chop-5",
+      "nome": "fs-127197-fast-simple-chop-5",
+      "inicio": 1,
+      "duracao": 1.5,
+      "intensidade": 1,
+      "texto": "",
+      "textoGrande": "",
+      "velocidade": 2.5,
+      "arquivo": ""
+    },
+    {
+      "tipo": "peca",
+      "code": "video:peca:two",
+      "nome": "two",
+      "inicio": 2,
+      "duracao": 4,
+      "intensidade": 1,
+      "texto": "Frase pequena em cima",
+      "textoGrande": "GIGANTE",
+      "velocidade": 2.5,
+      "arquivo": ""
+    },
+    {
+      "tipo": "efeito",
+      "code": "video:efeito:orbit",
+      "nome": "orbit",
+      "inicio": 16,
+      "duracao": 4,
+      "intensidade": 0.7,
+      "texto": "",
+      "textoGrande": "",
+      "velocidade": 2.5,
+      "arquivo": ""
+    },
+    {
+      "tipo": "overlay",
+      "code": "video:overlay:flare-18",
+      "nome": "Flare 18",
+      "inicio": 66,
+      "duracao": 4,
+      "intensidade": 0.8,
+      "texto": "",
+      "textoGrande": "",
+      "velocidade": 2.5,
+      "arquivo": ""
+    },
+    {
+      "tipo": "transicao",
+      "code": "video:transicao:luz-10",
+      "nome": "luz-10",
+      "inicio": 88.7,
+      "duracao": 1.2,
+      "intensidade": 0.9,
+      "texto": "",
+      "textoGrande": "",
+      "velocidade": 2.5,
+      "arquivo": ""
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "pastas",
+  "duracao": 8.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "entra": 0.2, "pastas": 1.8, "organiza": 3.0, "busca": 4.6, "sai": 7.1 },
+  "soltos": ["receita_final_v3_AGORA.docx", "foto pao (2).png", "aula-editada-ok.mp4", "planilha-NOVA-nova.xlsx", "print.png"],
+  "pastas": [
+    { "nome": "Receitas", "icone": "livro" },
+    { "nome": "Fotos", "icone": "imagem" },
+    { "nome": "Aulas", "icone": "video" },
+    { "nome": "Planilhas", "icone": "grafico" },
+    { "nome": "Clientes", "icone": "grupo" },
+    { "nome": "Anúncios", "icone": "megafone" }
+  ],
+  "palavra_pastas": "pastas",
+  "palavra_organiza": "organiza",
+  "busca": { "texto": "aulas", "palavra": "busca" },
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra (os arquivos caem) · a chave das pastas · a chave de organizar · a chave da busca · sai (opcional). Tempos relativos ao início da peça",
+    "soltos": "até 8 nomes de arquivo bagunçados (o mais real possível: 'v3_AGORA', '(2)', 'NOVO-novo')",
+    "pastas": "até 8 (em 2 colunas): nome, icone (pasta, livro, imagem, video...), assunto (opcional: a cor de um assunto da marca)",
+    "palavra_pastas": "chave de T em que as pastas entram (padrão 'pastas')",
+    "palavra_organiza": "chave de T em que os arquivos são sugados para as pastas (padrão 'organiza')",
+    "destino": "opcional: para cada arquivo solto, o índice da pasta em que ele entra (padrão: um em cada, em ordem)",
+    "busca": "opcional: texto (digitado letra a letra), palavra (chave de T), acha (opcional: índice da pasta que acende; padrão: a pasta cujo nome tem a 1ª palavra da busca)",
+    "semente": "opcional: número que muda o jeito como os arquivos caem (o mesmo em todo render)",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] do layout dividido",
+    "escala_min": "opcional: padrão 0,72",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: cai, entre_cai, pasta, entre_pasta, suga, digita, some (s)"
+  }
+}

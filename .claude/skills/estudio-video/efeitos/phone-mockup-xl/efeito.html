@@ -1,0 +1,145 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- phone-mockup (Celular ao lado da pessoa). Sobreposição 1080 x 1920 com alfa e o recorte da pessoa por cima
+     (cabeça e mão passam na frente do celular). Um celular desenhado (borda de metal, reflexo no vidro, lateral,
+     sombra, flutuando) entra voando ao lado da pessoa e mostra a tela; nas palavras, toques com onda mudam o botão
+     e marcam linhas. Depois sai, mais rápido que entrou. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ph-escuro { position: absolute; width: 1100px; height: 1500px; margin: -750px 0 0 -550px; border-radius: 50%; opacity: 0;
+      background: radial-gradient(closest-side, rgba(var(--bg-rgb), .6), rgba(var(--bg-rgb), 0)); }
+    .ph-voo { position: absolute; left: 0; top: 0; width: 380px; height: 780px; }
+    .ph-flut { position: absolute; inset: 0; }
+    .ph-lado { position: absolute; inset: 0; border-radius: 66px; }
+    .ph-corpo { position: absolute; inset: 0; border-radius: 64px; padding: 12px; }
+    .ph-tela { position: absolute; inset: 12px; border-radius: 52px; overflow: hidden; background: var(--bg); }
+    .ph-tela > img, .ph-tela > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ph-ilha { position: absolute; left: 50%; top: 18px; width: 110px; height: 32px; margin-left: -55px; border-radius: 16px; background: var(--bg); z-index: 3; }
+    .ph-vidro { position: absolute; inset: 12px; border-radius: 52px; pointer-events: none; z-index: 4; }
+    .ph-card { position: absolute; inset: 0; padding: 76px 26px 26px; display: flex; flex-direction: column; gap: 14px;
+      background: linear-gradient(180deg, var(--bg2), var(--bg)); }
+    .ph-app { display: flex; align-items: center; gap: 10px; }
+    .ph-app span { font: var(--w-rotulo) 20px/1 var(--f-rotulo), monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+    .ph-rot { font: var(--w-rotulo) 18px/1 var(--f-rotulo), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--destaque); margin-top: 8px; }
+    .ph-tit { font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo); font-size: 40px; line-height: 1.02; color: var(--ink); }
+    .ph-lin { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: calc(var(--raio) * .7); background: var(--panel); border: var(--fio) solid var(--line);
+      font: var(--w-apoio) 21px/1.2 var(--f-apoio), sans-serif; color: var(--ink2); }
+    .ph-lin .ph-ck { position: relative; width: 28px; height: 28px; flex: none; }
+    .ph-lin .ph-ck > * { position: absolute; left: 0; top: 0; }
+    .ph-bt { margin-top: auto; height: 74px; border-radius: calc(var(--raio) * .9); background: var(--destaque); display: flex; align-items: center; justify-content: center;
+      font: 800 24px/1 var(--f-apoio), sans-serif; color: var(--paper-ink); position: relative; overflow: hidden; }
+    .ph-bt b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .ph-onda { position: absolute; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 4px solid var(--destaque); opacity: 0; z-index: 5; }
+    .ph-dedo { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(var(--ink-rgb), .55); opacity: 0; z-index: 5; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-escuro" class="ph-escuro"></div>
+      <div id="__ID__-voo" class="ph-voo">
+        <div id="__ID__-flut" class="ph-flut">
+          <div id="__ID__-lado" class="ph-lado"></div>
+          <div id="__ID__-corpo" class="ph-corpo">
+            <div id="__ID__-tela" class="ph-tela">
+              <img id="__ID__-cap" src="{{midia.captura}}" alt="" />
+              <video id="__ID__-capv" class="clip" src="{{midia.captura_video}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+            </div>
+            <div class="ph-ilha"></div>
+            <div id="__ID__-vidro" class="ph-vidro"></div>
+          </div>
+        </div>
+      </div>
+      <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ onda: 0.5, sai: 0.34, assenta: 0.8, folga: 0.5 }, P.ritmo);
+    const C = M.cores, R = FX.R;
+    const PW = 380, PH = 780;
+    const md = P.midia || {};
+    // Metal neutro (grafite) tirado da própria marca: bg clareado para o lado da tinta. Reflexo com um toque de destaque.
+    const g1 = FX.mistura(C.bg, C.ink, 0.12), g2 = FX.mistura(C.bg, C.ink, 0.42), g3 = FX.mistura(C.bg, C.ink, 0.22);
+    FX.$("#" + ID + "-corpo").style.background = `linear-gradient(135deg, ${g2}, ${g1} 30%, ${g3} 55%, ${g1} 80%, ${g2})`;
+    FX.$("#" + ID + "-corpo").style.boxShadow = `inset 0 0 0 2px ${FX.rgba(C.ink, 0.18)}, 0 40px 80px ${FX.rgba(C.bg, 0.65)}, 0 0 60px ${FX.rgba(C.destaque, 0.12)}`;
+    FX.$("#" + ID + "-lado").style.background = `linear-gradient(90deg, ${FX.mistura(C.bg, C.ink, 0.06)}, ${g1})`;
+    FX.$("#" + ID + "-vidro").style.background = `linear-gradient(120deg, ${FX.rgba(C.ink, 0.16)} 0%, ${FX.rgba(C.ink, 0.04)} 28%, ${FX.rgba(C.ink, 0)} 42%, ${FX.rgba(C.destaque, 0.06)} 80%, ${FX.rgba(C.ink, 0.1)} 100%)`;
+
+    // Lado e altura: o lado da tela com mais espaço; o celular pode passar um pouco por trás do ombro.
+    const espEsq = R.zona[0] - FX.ZONA.x0, espDir = FX.ZONA.x1 - R.zona[2];
+    const lado = P.lado || (espDir >= espEsq ? "dir" : "esq");
+    const esp = lado === "dir" ? espDir : espEsq;
+    const S = 1.15;
+    const cx = lado === "dir" ? Math.min(FX.ZONA.x1 - (PW * S) / 2, R.zona[2] + esp / 2 + 20) : Math.max(FX.ZONA.x0 + (PW * S) / 2, R.zona[0] - esp / 2 - 20);
+    const cy = R.queixo + 24 + (PH * S) / 2;   // -xl: abaixo do queixo (nunca sobre o rosto), pode descer além da zona
+    const voo = FX.$("#" + ID + "-voo");
+    Object.assign(voo.style, { left: cx - PW / 2 + "px", top: cy - PH / 2 + "px" });
+    Object.assign(FX.$("#" + ID + "-escuro").style, { left: cx + "px", top: cy + "px" });
+
+    // Tela: captura real (imagem ou vídeo) ou o cartão montado com o texto da fala.
+    const tela = FX.$("#" + ID + "-tela");
+    const linhas = [];
+    let botao = null;
+    if (!md.captura && !md.captura_video) {
+      const c = P.cartao || {};
+      const card = FX.cria("div", "ph-card", `<div class="ph-app">${FX.icone(c.icone || "brilho", C.destaque, 28)}<span>${FX.esc(c.app || "")}</span></div>` +
+        (c.rotulo ? `<div class="ph-rot">${FX.esc(c.rotulo)}</div>` : "") + (c.titulo ? `<div class="ph-tit">${FX.esc(c.titulo)}</div>` : ""), tela);
+      (c.linhas || []).slice(0, 4).forEach((tx, i) => {
+        const l = FX.cria("div", "ph-lin", `<div class="ph-ck"><span>${FX.icone("vazio", C.dim, 28)}</span><span class="ph-on">${FX.icone("feito", C.destaque, 28)}</span></div><span>${FX.esc(tx)}</span>`, card);
+        gsap.set(l.querySelector(".ph-on"), { opacity: 0 });
+        linhas.push(l);
+      });
+      if (c.botao) {
+        botao = FX.cria("div", "ph-bt", `<b class="ph-b1">${FX.esc(c.botao)}</b><b class="ph-b2">${FX.esc(c.botao_depois || c.botao)}</b>`, card);
+        gsap.set(botao.querySelector(".ph-b2"), { opacity: 0, y: 30 });
+      }
+    }
+
+    // Entrada com giro curto e mola; flutuação lenta; saída mais rápida.
+    const sinal = lado === "dir" ? 1 : -1;
+    const tE = FX.nP("entra"), tS = "sai" in T ? FX.nP("sai") : DUR - RITMO.sai - 0.1;
+    tl.fromTo(voo, { x: sinal * 620, y: 60, rotation: sinal * 14, rotationY: sinal * -38, scale: S * 0.9, transformPerspective: 1400 },
+      { x: 0, y: 0, rotation: sinal * -3, rotationY: sinal * -10, scale: S, duration: 0.7, ease: "back.out(1.4)" }, tE);
+    if (P.escurece) {
+      tl.fromTo(`#${ID}-escuro`, { opacity: 0 }, { opacity: P.escurece, duration: 0.4 }, tE);
+      tl.to(`#${ID}-escuro`, { opacity: 0, duration: 0.3 }, tS);
+    }
+    FX.flutua(tl, `#${ID}-flut`, tE + 0.7, tS, 9, 2.6);
+    tl.fromTo(`#${ID}-flut`, { rotation: -1 }, { rotation: 1, duration: 1.7, ease: "sine.inOut", yoyo: true, repeat: Math.max(0, Math.floor((tS - tE - 0.7) / 1.7) - 1) }, tE + 0.7);
+    tl.to(voo, { x: sinal * 680, y: -40, rotation: sinal * 18, rotationY: sinal * -40, duration: RITMO.sai, ease: "power3.in" }, tS);
+
+    // Toques: ponto com onda que abre e some; o botão muda de estado; a linha é marcada.
+    const ponto = (alvo) => {
+      // alvo em px dentro da tela do celular (PW x PH) ou "botao" / "linha:N"
+      let el = null;
+      if (alvo === "botao") el = botao;
+      else if (typeof alvo === "string" && alvo.startsWith("linha:")) el = linhas[parseInt(alvo.split(":")[1], 10) - 1];
+      if (el) return [el.offsetLeft + el.offsetWidth / 2 + 12, el.offsetTop + el.offsetHeight / 2 + 12, el];
+      return [...(Array.isArray(alvo) ? alvo : [PW / 2, PH * 0.7]), null];
+    };
+    (P.toques || []).forEach((tq, i) => {
+      const t0 = FX.nP(tq.palavra);
+      if (t0 - tE < RITMO.assenta || tS - t0 < RITMO.folga) console.warn(`phone-mockup: toque ${i} perto demais da entrada ou da saída`);
+      const [x, y, el] = ponto(tq.alvo);
+      const onda = FX.cria("div", "ph-onda", "", FX.$("#" + ID + "-corpo"));
+      const dedo = FX.cria("div", "ph-dedo", "", FX.$("#" + ID + "-corpo"));
+      [onda, dedo].forEach((e) => Object.assign(e.style, { left: x + "px", top: y + "px" }));
+      tl.fromTo(dedo, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 0.85, duration: 0.1, ease: "power2.out" }, t0);
+      tl.to(dedo, { opacity: 0, scale: 1, duration: 0.2 }, t0 + 0.16);
+      tl.fromTo(onda, { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 2.4, duration: RITMO.onda, ease: "power2.out" }, t0);
+      if (el && el === botao) {
+        tl.to(botao.querySelector(".ph-b1"), { opacity: 0, y: -30, duration: 0.18 }, t0 + 0.08);
+        tl.fromTo(botao.querySelector(".ph-b2"), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.18 }, t0 + 0.08);
+        tl.fromTo(botao, { scale: 1 }, { scale: 0.95, duration: 0.08, yoyo: true, repeat: 1 }, t0);
+        tl.fromTo(botao, { backgroundColor: C.destaque }, { backgroundColor: C.numero, duration: 0.2 }, t0 + 0.08);
+      } else if (el) {
+        tl.fromTo(el.querySelector(".ph-on"), { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, t0 + 0.05);
+        tl.fromTo(el, { borderColor: C.line }, { borderColor: C.destaque, duration: 0.2 }, t0 + 0.05);
+      }
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,26 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "frutos-icone",
+  "duracao": 6.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true, "cheia": true },
+  "T": { "entra": 0.2, "f1": 1.0, "f2": 1.4, "f3": 1.8, "f4": 2.2, "f5": 2.6, "f6": 3.0, "sai": 5.2 },
+  "midia": { "fundo": { "src": "$BROLL_ARVORE", "copia": true } },
+  "frutos": [
+    { "icone": "livro", "x": 0.27, "y": 0.27, "palavra": "f1" },
+    { "icone": "video", "x": 0.68, "y": 0.22, "palavra": "f2" },
+    { "icone": "grafico", "x": 0.18, "y": 0.40, "palavra": "f3" },
+    { "icone": "mensagem", "x": 0.80, "y": 0.36, "palavra": "f4" },
+    { "icone": "pagina", "x": 0.45, "y": 0.31, "palavra": "f5" },
+    { "icone": "estrela", "x": 0.58, "y": 0.44, "palavra": "f6" }
+  ],
+  "escurecer": 0.1,
+  "_como_preencher": {
+    "T": "entra (a cortina sobe com o b-roll) · uma chave por fruto (a que o fruto usa em 'palavra') · sai (opcional: a cortina leva tudo)",
+    "midia.fundo": "o b-roll real da árvore em imagem ({ src, copia: true } usa o arquivo como veio). Ou midia.fundo_video = trecho de vídeo real (o montar.py corta e trata). Sem um dos dois, a peça não monta: nada de árvore desenhada",
+    "frutos": "icone (nome da biblioteca ou .svg da marca), x e y em fração do quadro (0 a 1) do ponto de onde o fruto pende (o galho, no b-roll), palavra (chave de T), cor (opcional: chave de cor ou de assunto da marca). O fruto ocupa ~34 px de cabo + 120 px de bola abaixo do ponto: fique acima de y 0,68 (a legenda mora em 1430 a 1580)",
+    "escurecer": "opcional: véu da cor bg por cima do b-roll, 0 a 1 (padrão 0), para os frutos saltarem",
+    "tamanho": "opcional: diâmetro do fruto (padrão 120)",
+    "cabo": "opcional: comprimento do cabinho em px (padrão 34; 0 = sem cabo)",
+    "ritmo": "opcional: cortina, nasce, balanco, angulo (graus), inclina (px da cortina), sai"
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,u=x=>x*S;const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const F="'Helvetica Neue',Arial,sans-serif",SF="Georgia,serif",MO="ui-monospace,Menlo,monospace";
+const K=(t,k,e=E.inOutCubic)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*e((t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const txt=(s,x,y,px,col,w=700,fam=F,al="center")=>{g.font=w+" "+u(px)+"px "+fam;g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()};
+const DUR=6;
+const feat=['Foco total','Metas claras','Resultados reais'];
+function render(t){
+ g.fillStyle='#fdf6e9';g.fillRect(0,0,W,H);
+ // anel de progresso à direita
+ const cx=W*0.76,cy=H*0.5,p=E.inOutCubic(M.seg(t,0.8,4.2));
+ g.lineWidth=u(36);g.lineCap='round';g.strokeStyle='#eadfc8';g.beginPath();g.arc(cx,cy,u(250),0,7);g.stroke();
+ g.strokeStyle='#ff6a3d';g.beginPath();g.arc(cx,cy,u(250),-Math.PI/2,-Math.PI/2+p*6.283*0.92);g.stroke();
+ txt(Math.round(p*92)+'%',cx,cy,150,'#1d1a16',900);
+ // título com máscara
+ ['Faça mais','com menos.'].forEach((s,i)=>{const k=E.outExpo(M.seg(t,0.1+i*0.2,0.8+i*0.2));g.save();g.beginPath();g.rect(0,H*(0.2+i*0.17)-u(70),W*0.55,u(140));g.clip();txt(s,W*0.05,H*(0.2+i*0.17)+(1-k)*u(130),104,i?'#ff6a3d':'#1d1a16',900,F,'left');g.restore()});
+ feat.forEach((s,i)=>{const t0=1.8+i*0.7,k=E.outBack(M.seg(t,t0,t0+0.5));if(k<=0)return;const y=H*(0.6+i*0.12);
+  g.save();g.globalAlpha=Math.min(1,k);g.translate(-(1-k)*u(80),0);g.fillStyle='#1d1a16';g.beginPath();g.arc(W*0.08,y,u(36),0,7);g.fill();
+  g.strokeStyle='#fdf6e9';g.lineWidth=u(10);g.beginPath();g.moveTo(W*0.08-u(16),y);g.lineTo(W*0.08-u(4),y+u(12));g.lineTo(W*0.08+u(18),y-u(12));g.stroke();
+  txt(s,W*0.13,y,60,'#1d1a16',700,F,'left');g.restore()});
+ const b=E.outBack(M.seg(t,4.6,5.2));if(b>0){g.save();g.translate(cx,H*0.9);g.scale(b,b);rr(-u(190),-u(45),u(380),u(90),u(45),'#1d1a16');txt('Comece hoje',0,0,48,'#fdf6e9',800);g.restore()}
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

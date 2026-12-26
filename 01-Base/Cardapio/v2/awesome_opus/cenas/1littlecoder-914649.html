@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,u=x=>x*S;const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const F="'Helvetica Neue',Arial,sans-serif",SF="Georgia,serif",MO="ui-monospace,Menlo,monospace";
+const sg=M.seg,cl=M.clamp;
+const txt=(s,x,y,px,col,w=700,fam=F,al="center",mx=0.9)=>{let p=u(px);g.font=w+" "+p+"px "+fam;const m=g.measureText(s).width;if(m>W*mx){p*=W*mx/m;g.font=w+" "+p+"px "+fam}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,Math.max(0,Math.min(r,w/2,h/2)));g.fillStyle=fill;g.fill()};
+const circ=(x,y,r,fill)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fillStyle=fill;g.fill()};
+const mixc=(a,b,p)=>"rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*p)).join(",")+")";
+const DUR=6;const R=M.rng(11),P=[];for(let i=0;i<160;i++)P.push([R()*6.28,0.2+R()*0.8,R()*2,1+R()*3]);
+function render(t){g.fillStyle="#050816";g.fillRect(0,0,W,H);const cx=W/2,cy=H/2;
+ const form=E.inOutCubic(sg(t,1.8,3.4)),burst=E.outExpo(sg(t,0,1.6)),dis=sg(t,4.6,5.6);
+ P.forEach((p,i)=>{const ang=p[0]+t*0.4*(i%2?1:-1)*(1-form*0.7);const rad=u(60+p[1]*260)*burst*(1-form)+u(60+60*Math.sin(p[0]*3))*form*(1+dis*2.5);
+  const x=cx+Math.cos(ang)*rad,y=cy+Math.sin(ang)*rad*0.78;const a=0.35+0.65*form;g.fillStyle="hsla("+(200+p[1]*120+t*20)+",90%,65%,"+a*(1-dis*0.6)+")";g.beginPath();g.arc(x,y,u(p[3]*1.6),0,7);g.fill()});
+ const core=E.outBack(sg(t,2.6,3.6));const gr=g.createRadialGradient(cx,cy,0,cx,cy,u(150)*core);gr.addColorStop(0,"rgba(180,220,255,.9)");gr.addColorStop(1,"rgba(60,90,255,0)");g.fillStyle=gr;g.fillRect(0,0,W,H);
+ circ(cx,cy,u(40)*core*(1+0.1*Math.sin(t*6)),"#fff");
+ const ta=E.outExpo(sg(t,3.4,4.2))*(1-dis);txt("Olá. Eu sou uma IA.",cx,cy+u(250)+(1-ta)*u(40),80,"rgba(255,255,255,"+ta+")",300,SF);
+ const tb=sg(t,5.4,5.9);if(tb>0){g.fillStyle="rgba(5,8,22,"+tb*0.0+")"}}
+M.boot(render,{dur:DUR});
+</script></body></html>

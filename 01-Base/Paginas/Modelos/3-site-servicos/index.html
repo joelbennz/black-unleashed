@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-campo="titulo_pagina">Sua Marca · Gastronomia para eventos em Sua cidade</title>
+    <meta name="description" content="Gastronomia para casamentos, aniversários e eventos de empresa em Sua cidade, com cardápios feitos sob medida." data-campo="descricao_pagina">
+
+    <!-- ================= CONFIGURAÇÃO DA PÁGINA =================
+         Troque aqui o número e a primeira linha da mensagem do WhatsApp.
+         O formulário de orçamento monta a mensagem com estes dois valores. -->
+    <script data-campo="whatsapp_numero">
+        document.documentElement.classList.add('js');
+        window.CONFIG_PAGINA = {
+            whatsapp: '5500000000000', // campo whatsapp_numero: DDI + DDD + número, só dígitos (ex.: 5511999999999)
+        };
+    </script>
+    <script data-campo="whatsapp_mensagem">
+        window.CONFIG_PAGINA.mensagem = 'Olá! Vim pelo site e gostaria de pedir um orçamento.'; // campo whatsapp_mensagem: primeira linha da mensagem
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Hanken+Grotesk:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Site de prestação de serviço 03 (gastronomia para eventos, vinho, creme e dourado)
+   Site de uma página para quem cozinha para eventos (chef, buffet, confeitaria): capa com prato e vapor,
+   cardápios por ocasião numa mesa que gira, vitrine de fotos em painéis que se abrem, faixa das mãos
+   servindo, quem sou com selo girando, como funciona em três pratos, formulário que monta a mensagem
+   do WhatsApp e rodapé. Seções escuras sobem por cima da capa numa janela em arco.
+
+   Animações:   capa e cardápios presos na rolagem (sticky) com a seção seguinte subindo numa janela em arco,
+                ervas desfocadas que se mexem com a rolagem (parallax), vapor no prato da capa e fumaça nos pratos
+                (canvas), mesa que gira ao trocar de cardápio, painéis que avançam sozinhos com barra de tempo,
+                folhas que caem com a rolagem, selo girando, entrada suave dos passos e passos empilhados no celular.
+                Tudo parado com movimento reduzido.
+   Tokens:      cores (--cor-escura = cor_escura, --cor-destaque = cor_destaque, --cor-principal = cor_principal e
+                derivadas por color-mix), fontes, escala de texto (--fs-*), espaçamento (--esp-*, --secao-y, --gutter),
+                larguras, raios (--raio-*), sombras, movimento (--dur-*, --ease, --ease-painel)
+   Fontes:      Newsreader (títulos, itálicos e números), Hanken Grotesk 400 e 600 (texto e botões),
+                Allura (assinatura), todas do Google Fonts
+   Componentes: .marca, .botao (--cheio, --fio, --principal, --contorno), .selo-mini (--claro), .canto (ervas
+                desfocadas nas bordas), .cai (folha que cai), .fumo (canvas de fumaça), .painel (vitrine),
+                .campo (rótulo flutuante), .escolha + .painel-escolha (lista e calendário do formulário), .lupa
+   Seções:      .capa, .roda (cardápios), .trabalho (vitrine), .onda, .servir, .bio (quem sou), .divisor,
+                .processo (como funciona), .convite (formulário), .rodape
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores que o aluno troca */
+    --cor-escura: #2C141A;      /* data-campo="cor_escura": fundo vinho das seções escuras */
+    --cor-destaque: #E8BD92;    /* data-campo="cor_destaque": dourado dos itálicos, abas, preços e barras */
+    --cor-principal: #5A1F2F;   /* data-campo="cor_principal": títulos sobre o claro, botão do formulário, selo */
+
+    /* Cores fixas */
+    --cor-creme: #F6EFE3;        /* texto sobre o escuro, botão cheio */
+    --cor-fundo-claro: #F4EEE4;  /* fundo das seções claras */
+    --cor-papel: #FBF6ED;        /* cartão do formulário, selo */
+    --cor-branco: #FFFFFF;       /* campos do formulário */
+    --cor-texto: #2E221E;        /* texto corrido sobre o claro */
+    --cor-texto-campo: #7B6A62;  /* rótulo do campo vazio */
+    --cor-borda-campo: #E6D9CA;
+    --cor-borda-clara: #D9CDBD;  /* caixa da mensagem pronta */
+    --cor-hover-claro: #F6ECE0;  /* opção e dia do calendário com o mouse em cima */
+    --cor-noite: #0D0B0A;        /* faixa das mãos servindo e onda */
+    --cor-rodape: #1D0D11;
+    --cor-painel: #1D0D11;       /* fundo dos painéis enquanto a foto carrega */
+    --cor-texto-claro: #EADFD0;  /* texto corrido sobre o escuro */
+    --cor-texto-apagado: #D9CAB8;/* legendas sobre o escuro */
+    --cor-legenda: #CBBBA9;      /* letras miúdas sobre o escuro, rodapé */
+    --cor-botao-escuro: #3B1620; /* texto do botão creme */
+    --cor-erro: #9C2F3F;
+
+    /* Fundo da mesa de cada cardápio (o aluno troca no atributo style de cada .roda-menu) */
+    --fundo-menu-1: #25291B;
+    --fundo-menu-2: #4A1F24;
+    --fundo-menu-3: #33241B;
+
+    /* Derivadas */
+    --cor-principal-medio: color-mix(in srgb, var(--cor-principal), #9A3A4A);              /* rótulos e foco sobre o claro */
+    --cor-principal-hover: color-mix(in srgb, var(--cor-principal) 85%, #FFFFFF);
+    --cor-assinatura: color-mix(in srgb, var(--cor-principal) 70%, #B08A90);
+    --cor-sobre-principal: var(--cor-papel);                                                  /* texto do botão vinho */
+    --cor-destaque-linha: color-mix(in srgb, var(--cor-destaque) 45%, transparent);
+    --cor-destaque-borda: color-mix(in srgb, var(--cor-destaque) 40%, transparent);
+    --cor-creme-borda: color-mix(in srgb, var(--cor-creme) 32%, transparent);
+    --cor-brilho: color-mix(in srgb, var(--cor-principal-medio) 55%, transparent);
+
+    /* Fundos */
+    --textura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --fundo-escuro: radial-gradient(90% 60% at 50% 45%, var(--cor-brilho), transparent 70%), var(--textura), var(--cor-escura);
+
+    /* Fontes */
+    --fonte-titulo: "Newsreader", Georgia, serif;
+    --fonte-texto: "Hanken Grotesk", system-ui, sans-serif;
+    --fonte-assinatura: "Allura", cursive;
+    --peso-normal: 400;
+    --peso-forte: 600;
+
+    /* Tamanhos de texto */
+    --fs-h1: clamp(2.75rem, min(5.4vw, 8svh), 5rem);        /* 44 → 80   título da capa */
+    --fs-h2: clamp(2.25rem, 4.4vw, 3.75rem);                /* 36 → 60   títulos das seções escuras */
+    --fs-h2-claro: clamp(2.5rem, 1.6rem + 2.6vw, 4rem);     /* 40 → 64   títulos das seções claras */
+    --fs-nome: clamp(3.5rem, 6vw, 5.5rem);                  /* 56 → 88   nome em Quem sou */
+    --fs-h3: clamp(1.75rem, 1.5rem + 0.6vw, 2rem);          /* 28 → 32   títulos dos passos, subtítulo */
+    --fs-menu: 2.75rem;                                     /* 44        nome do cardápio */
+    --fs-preco: 2.25rem;                                    /* 36        preço do cardápio */
+    --fs-palavra: clamp(7.75rem, 23vw, 21.25rem);           /* 124 → 340 palavra gigante atrás do prato */
+    --fs-prato: 1.25rem;                                    /* 20        pratos do cardápio, legenda da lupa */
+    --fs-lead: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);       /* 16 → 18   texto de apoio da capa */
+    --fs-corpo: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);      /* 16 → 18   texto corrido */
+    --fs-botao: 1rem;                                       /* 16        botões, campos */
+    --fs-aba: 0.9375rem;                                    /* 15        abas dos cardápios */
+    --fs-pequeno: 0.8125rem;                                /* 13        legendas, rodapé */
+    --fs-rotulo: 0.75rem;                                   /* 12        selos e rótulos em caixa alta */
+    --fs-mini: 0.6875rem;                                   /* 11        rótulo dos painéis, campo preenchido */
+    --fs-marca: 2rem;                                       /* 32        marca em texto */
+    --fs-assinatura: 2.75rem;                               /* 44        assinatura */
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  --esp-2: 0.5rem;  --esp-3: 0.75rem; --esp-4: 1rem;   --esp-5: 1.5rem;
+    --esp-6: 2rem;     --esp-7: 3rem;    --esp-8: 4rem;    --esp-9: 6rem;   --esp-10: 7rem;
+    --secao-y: clamp(5.5rem, 4.4rem + 3vw, 7.5rem);          /* 88 → 120: em cima e embaixo das seções escuras */
+    --bloco-y: clamp(5rem, 4rem + 2.6vw, 7rem);              /* 80 → 112: seções claras */
+    --gutter: 5%;
+    --container: 75rem;                                      /* 1200 */
+    --container-medio: 67.5rem;                              /* 1080: quem sou e como funciona */
+    --container-form: 42.5rem;                               /* 680: cartão do formulário */
+
+    /* Entrelinha */
+    --lh-titulo: 1.15;
+    --lh-corpo: 1.55;
+    --ls-rotulo: 0.2em;
+
+    /* Raios, sombras, botões */
+    --raio-pilula: 999px;
+    --raio-campo: 1rem;        /* 16 */
+    --raio-painel: 1.5rem;     /* 24 */
+    --raio-secao: 2.5rem;      /* 40: bloco do formulário */
+    --raio-arco: 17.5rem;      /* 280: topo em arco do cartão do formulário */
+    --sombra-prato: drop-shadow(0 40px 40px rgb(0 0 0 / .55));
+    --sombra-erva: drop-shadow(0 12px 10px rgb(0 0 0 / .3));
+    --sombra-cartao: 0 40px 80px -32px rgb(0 0 0 / .6);
+    --botao-altura: 3.25rem;   /* 52 */
+    --campo-altura: 3.625rem;  /* 58 */
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 300ms;
+    --dur-lenta: 450ms;
+    --dur-entrada: 600ms;
+    --dur-painel: 800ms;
+    --dur-barra: 5s;           /* tempo de cada painel aberto antes de passar para o próximo */
+    --dur-selo: 28s;           /* uma volta do selo de Quem sou */
+    --ease: cubic-bezier(.22, .8, .2, 1);
+    --ease-painel: cubic-bezier(.7, 0, .2, 1);
+}
+
+/* O fundo da mesa dos cardápios muda de cor com transição suave */
+@property --fundo { syntax: "<color>"; inherits: true; initial-value: #25291B; }
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--cor-fundo-claro); color: var(--cor-texto); font: var(--peso-normal) var(--fs-corpo)/var(--lh-corpo) var(--fonte-texto); }
+h1, h2, h3, p, figure, ul, ol { margin: 0; }
+h1, h2, h3 { font-weight: var(--peso-normal); text-wrap: balance; }
+p { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a, button, input, textarea, select { font: inherit; color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--cor-destaque); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.so-largo { display: none; }
+@media (min-width: 768px) { .so-largo { display: inline; } }
+
+/* ==================== 3. COMPONENTES ==================== */
+/* --- Marca em texto (cabeçalho e rodapé) --- */
+.marca { font: var(--peso-normal) var(--fs-marca)/1 var(--fonte-titulo); text-decoration: none; color: inherit; }
+
+/* --- Botão (capa, cardápios, vitrine e formulário) --- */
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: var(--botao-altura); padding: 0 var(--esp-6);
+    border: 1px solid transparent; border-radius: var(--raio-pilula); font: var(--peso-forte) var(--fs-botao)/1.2 var(--fonte-texto);
+    text-align: center; text-decoration: none; cursor: pointer; transition: transform var(--dur) var(--ease), background var(--dur); }
+.botao:hover { transform: translateY(-2px); }
+.botao:active { transform: scale(.98); }
+.botao--cheio { background: var(--cor-creme); color: var(--cor-botao-escuro); }
+.botao--fio { border-color: var(--cor-creme-borda); color: var(--cor-creme); }
+.botao--principal { min-height: 3.5rem; background: var(--cor-principal); color: var(--cor-sobre-principal); }
+.botao--principal:hover { background: var(--cor-principal-hover); }
+.botao--contorno { min-height: 3.5rem; background: var(--cor-papel); border-color: var(--cor-principal); color: var(--cor-principal); }
+.botao--contorno:hover { background: var(--cor-hover-claro); }
+.botao--principal:focus-visible, .botao--contorno:focus-visible { outline-color: var(--cor-principal-medio); }
+
+/* --- Selo pequeno em cima dos títulos (todas as seções) --- */
+.selo-mini { display: inline-block; padding: var(--esp-1) var(--esp-4); border: 1px solid var(--cor-destaque-borda); border-radius: var(--raio-pilula);
+    font: var(--peso-normal) var(--fs-rotulo)/1.6 var(--fonte-texto); letter-spacing: var(--ls-rotulo); text-transform: uppercase; color: var(--cor-destaque); }
+.selo-mini--claro { color: var(--cor-principal-medio); border-color: color-mix(in srgb, var(--cor-principal-medio) 30%, transparent); }
+
+/* --- Ervas desfocadas nas bordas (capa, cardápios, vitrine, formulário). O JS mexe em --y com a rolagem --- */
+.canto { position: absolute; z-index: 1; height: auto; max-width: none; pointer-events: none; filter: blur(7px) brightness(.85); translate: 0 var(--y, 0px); }
+.canto--se { width: 150px; left: -104px; top: 200px; rotate: 28deg; }
+.canto--sd { width: 104px; right: -62px; top: 90px; rotate: -68deg; filter: blur(5px) brightness(.85); }
+.canto--ie { width: 150px; left: -80px; bottom: -70px; rotate: 42deg; filter: blur(11px) brightness(.8); }
+.canto--id { width: 120px; right: -70px; bottom: -60px; rotate: -24deg; filter: blur(9px) brightness(.8); }
+@media (min-width: 768px) {
+    .canto--se { width: 300px; left: -110px; top: -40px; }
+    .canto--sd { width: 200px; right: -120px; top: 60px; }
+    .canto--ie { width: 280px; left: -110px; }
+    .canto--id { width: 220px; right: -90px; }
+}
+
+/* --- Folha que cai acompanhando a rolagem (vitrine, quem sou, formulário). Posição e giro vêm do JS --- */
+.cai { position: absolute; z-index: 4; width: 56px; height: auto; max-width: none; rotate: 20deg; pointer-events: none; opacity: 0; filter: var(--sombra-erva); will-change: translate, filter; }
+.cai--viaja { z-index: 30; }
+@media (min-width: 768px) { .cai { width: 96px; } }
+
+/* --- Fumaça em canvas (faixa das mãos e pratos de Como funciona). Criado pelo JS --- */
+.fumo { position: absolute; pointer-events: none; }
+
+/* --- Painel da vitrine (abre ao passar o mouse ou tocar; avança sozinho) --- */
+.paineis { position: relative; z-index: 2; display: flex; flex-direction: column; gap: var(--esp-2); height: 760px; }
+.painel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; padding: 0; border: 0; border-radius: 20px; background: var(--cor-painel);
+    color: var(--cor-creme); text-align: left; cursor: pointer; transition: flex-grow var(--dur-painel) var(--ease-painel); }
+.painel.ativo { flex-grow: 5.4; cursor: zoom-in; }
+.painel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.7) saturate(.9); scale: 1.08; transition: filter var(--dur-painel), scale 1.4s var(--ease); }
+.painel.ativo img { filter: none; scale: 1; }
+.painel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(18 7 9 / .8), transparent); }
+.painel.ativo::after { inset: 40% 0 0; background: linear-gradient(transparent, rgb(18 7 9 / .9)); }
+.painel__rotulo { position: absolute; z-index: 1; left: 20px; right: 16px; bottom: 50%; translate: 0 50%; display: grid; justify-items: start; gap: 6px; }
+.painel.ativo .painel__rotulo { bottom: 24px; translate: none; }
+.painel__nome { font: var(--peso-forte) var(--fs-mini)/16px var(--fonte-texto); letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; }
+.painel.ativo .painel__nome { padding-bottom: var(--esp-3); border-bottom: 1px solid color-mix(in srgb, var(--cor-destaque) 60%, transparent); }
+.painel__detalhe { display: none; height: 28px; font: italic var(--peso-normal) 19px/28px var(--fonte-titulo); white-space: nowrap; opacity: 0; translate: 0 10px; transition: opacity var(--dur), translate .5s var(--ease); }
+.painel.ativo .painel__detalhe { display: block; opacity: 1; translate: none; transition-delay: .4s; }
+.painel__barra { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 10px; display: none; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--cor-creme) 22%, transparent); overflow: hidden; }
+.painel.ativo .painel__barra { display: block; }
+.painel__barra::after { content: ""; position: absolute; inset: 0; background: var(--cor-destaque); transform-origin: left center; scale: 0 1; }
+.painel.ativo .painel__barra::after { animation: enche var(--dur-barra) linear forwards paused; }
+.anda .painel.ativo .painel__barra::after { animation-play-state: running; }
+@keyframes enche { from { scale: 0 1; } to { scale: 1 1; } }
+@media (min-width: 768px) {
+    .paineis { flex-direction: row; gap: var(--esp-4); height: min(600px, 74svh); }
+    .painel { border-radius: var(--raio-painel); }
+    .painel.ativo { flex-grow: 4.6; }
+    .painel::after, .painel.ativo::after { inset: 40% 0 0; background: linear-gradient(transparent, rgb(18 7 9 / .9)); }
+    .painel__rotulo, .painel.ativo .painel__rotulo { left: var(--esp-5); bottom: 40px; translate: none; gap: var(--esp-2); }
+    .painel__nome { padding-bottom: var(--esp-3); border-bottom: 1px solid color-mix(in srgb, var(--cor-destaque) 60%, transparent); }
+    .painel__detalhe { display: block; font-size: 22px; }
+    .painel__barra { display: block; bottom: 16px; }
+}
+
+/* --- Lupa: foto ampliada da vitrine --- */
+.lupa { width: min(560px, 92vw); max-height: 92svh; padding: var(--esp-4); border: 0; border-radius: 32px; background: #2F161C; color: var(--cor-creme); text-align: center; overflow: auto; }
+.lupa::backdrop { background: rgb(14 5 7 / .86); backdrop-filter: blur(8px); }
+.lupa img { width: 100%; max-height: calc(92svh - 112px); object-fit: contain; border-radius: 20px; }
+.lupa p { margin-top: var(--esp-3); font: italic var(--peso-normal) var(--fs-prato)/28px var(--fonte-titulo); }
+.lupa__fechar { position: absolute; right: var(--esp-5); top: var(--esp-5); z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(20 8 10 / .7); color: var(--cor-creme); font: var(--peso-normal) 26px/1 var(--fonte-texto); cursor: pointer; }
+.lupa[open] { animation: surge var(--dur-lenta) var(--ease); }
+@keyframes surge { from { opacity: 0; scale: .94; } }
+
+/* --- Campo do formulário com rótulo flutuante --- */
+.campo { position: relative; }
+.campo > label { position: absolute; z-index: 2; left: 17px; top: 17px; margin: 0; font: var(--peso-normal) var(--fs-botao)/22px var(--fonte-texto); color: var(--cor-texto-campo);
+    pointer-events: none; white-space: nowrap; transition: top .2s, font-size .2s, line-height .2s; }
+.campo:is(:focus-within, .tem) > label { top: 7px; font-size: var(--fs-mini); line-height: 16px; color: var(--cor-principal-medio); }
+.campo :is(input, textarea, select, .escolha) { display: block; width: 100%; min-height: var(--campo-altura); padding: 22px 16px 6px; border: 1px solid var(--cor-borda-campo);
+    border-radius: var(--raio-campo); background: var(--cor-branco); font: var(--peso-normal) var(--fs-botao)/24px var(--fonte-texto); color: var(--cor-texto); text-align: left;
+    transition: border-color .2s, box-shadow .2s; appearance: none; }
+.campo textarea { min-height: 96px; padding-top: 26px; resize: vertical; }
+.campo :is(input, textarea, select, .escolha):is(:focus, [aria-expanded="true"]) { outline: 0; border-color: var(--cor-principal-medio); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-principal-medio) 12%, transparent); }
+.campo [aria-invalid="true"], .campo [aria-invalid="true"] + .escolha { border: 2px solid var(--cor-erro); }
+.campo .nativo { position: absolute; left: 0; top: 0; width: 1px; height: 1px; min-height: 0; padding: 0; opacity: 0; pointer-events: none; }
+.campo__erro { margin-top: var(--esp-1); font-size: var(--fs-pequeno); color: var(--cor-erro); }
+.campo:has(.painel-escolha) { z-index: 20; }
+
+/* --- Escolha: botão que abre a lista de ocasiões e o calendário --- */
+.escolha { position: relative; cursor: pointer; }
+.escolha::after { content: ""; position: absolute; right: 20px; top: 23px; width: 7px; height: 7px; border: solid var(--cor-principal-medio); border-width: 0 1px 1px 0; rotate: 45deg; transition: rotate var(--dur), top var(--dur); }
+.escolha[aria-expanded="true"]::after { rotate: 225deg; top: 27px; }
+.painel-escolha { position: absolute; z-index: 20; left: 0; right: 0; top: 66px; padding: var(--esp-2); border: 1px solid var(--cor-borda-campo); border-radius: 20px; background: var(--cor-branco);
+    box-shadow: 0 20px 40px -24px rgb(74 40 24 / .45); animation: abre var(--dur) var(--ease); }
+@keyframes abre { from { opacity: 0; translate: 0 -6px; } }
+.painel-escolha:has(.dias) { left: auto; width: max(100%, 300px); max-width: calc(100vw - 48px); padding: 8px 12px 12px; }
+.painel-escolha button { border: 0; background: none; color: #3B2A26; cursor: pointer; font: var(--peso-normal) var(--fs-botao)/24px var(--fonte-texto); }
+.painel-escolha button:focus { outline: 0; }
+.painel-escolha button:focus-visible { outline: 1px solid var(--cor-principal-medio); outline-offset: -1px; }
+.opcao { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; padding: 0 var(--esp-4); border-radius: 12px; text-align: left; }
+.opcao:hover, .opcao:focus-visible { background: var(--cor-hover-claro) !important; }
+.painel-escolha .opcao[aria-selected="true"] { background: var(--cor-principal); color: var(--cor-sobre-principal); }
+.opcao[aria-selected="true"]::after { content: "✓"; }
+.mes { display: flex; align-items: center; justify-content: space-between; }
+.mes strong { font: italic var(--peso-normal) 19px/28px var(--fonte-titulo); color: var(--cor-principal); white-space: nowrap; }
+.mes button { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; font-size: 22px !important; }
+.mes button:hover { background: var(--cor-hover-claro); }
+.dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin-top: var(--esp-1); text-align: center; }
+.dias span { padding: var(--esp-1) 0; font: var(--peso-forte) var(--fs-mini)/16px var(--fonte-texto); color: #8F5E48; }
+.dias button { width: 100%; height: 38px; padding: 0; border-radius: 50%; font-size: 15px; }
+.dias button:hover:not(:disabled) { background: var(--cor-hover-claro); }
+.dias button:disabled { opacity: .28; cursor: default; }
+.painel-escolha .dias button[aria-pressed="true"] { background: var(--cor-principal); color: var(--cor-sobre-principal); }
+
+/* ==================== 4. SEÇÕES ==================== */
+/* --- Palcos: grupos de seções que se empilham na rolagem --- */
+.palco { position: relative; z-index: 2; }
+.escura { position: relative; overflow: hidden; isolation: isolate; color: var(--cor-creme); text-align: center; }
+.janela { clip-path: inset(0 var(--ix, 0px) 0 var(--ix, 0px) round var(--r, 0px) var(--r, 0px) 0 0); }
+
+/* --- Seção 1 · Capa --- */
+.capa { position: sticky; top: var(--topo, 0px); z-index: 0; min-height: 100svh; display: flex; flex-direction: column; background: var(--fundo-escuro); }
+.topo { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; width: min(var(--container), 90%); margin-inline: auto; padding: var(--esp-4) 0; }
+.topo__cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--esp-5); border: 1px solid color-mix(in srgb, var(--cor-creme) 30%, transparent); border-radius: var(--raio-pilula); font-size: var(--fs-botao); text-decoration: none; }
+.capa__palco { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; padding: var(--esp-2) var(--gutter) 56px; }
+.capa__olho { font: var(--peso-forte) var(--fs-rotulo)/20px var(--fonte-texto); letter-spacing: .24em; text-transform: uppercase; color: var(--cor-destaque); }
+.capa h1 { margin-top: var(--esp-2); font: var(--peso-normal) var(--fs-h1)/1.12 var(--fonte-titulo); color: var(--cor-creme); }
+.capa h1 span { display: block; }
+.capa h1 em { font-style: italic; color: var(--cor-destaque); }
+.capa__prato { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.15 / 1; margin-top: var(--esp-2); }
+.capa__palavra { position: absolute; top: 0; left: 50%; z-index: -1; translate: -50%; white-space: nowrap; font: italic var(--peso-normal) var(--fs-palavra)/1 var(--fonte-titulo); color: color-mix(in srgb, var(--cor-destaque) 13%, transparent); }
+.capa__prato img { width: 100%; height: 100%; object-fit: contain; filter: var(--sombra-prato); }
+.capa__vapor { position: absolute; left: 0; top: -14%; z-index: 2; width: 100%; height: 80%; pointer-events: none; filter: blur(14px); }
+.capa__apoio { max-width: 480px; margin-top: var(--esp-2); font-size: var(--fs-lead); line-height: 1.65; color: var(--cor-texto-claro); text-wrap: balance; }
+.capa__acoes { display: flex; flex-direction: column; align-self: stretch; gap: var(--esp-4); margin-top: var(--esp-5); }
+.capa > .canto--sd { top: -15px; }
+@media (min-width: 768px) {
+    .topo { padding: 20px 0; }
+    .capa__palco { padding-block: var(--esp-4); }
+    .capa h1 { margin-top: 0; }
+    .capa__prato { width: min(640px, 100%, 58svh); aspect-ratio: 1.65 / 1; margin-top: 0; }
+    .capa__palavra { top: -8%; }
+    .capa__apoio { margin-top: var(--esp-5); }
+    .capa__acoes { flex-direction: row; flex-wrap: wrap; justify-content: center; align-self: auto; }
+    .capa > .canto--sd { top: -49px; }
+}
+@media (min-width: 900px) {
+    .capa__olho { position: absolute; left: 0; right: 0; top: -52px; margin: 0; pointer-events: none; }
+}
+
+/* --- Seção 2 · Cardápios (mesa que gira) --- */
+.roda { --fundo: var(--fundo-menu-1); position: sticky; top: var(--topo, 0px); z-index: 1; padding: var(--secao-y) 0;
+    background: radial-gradient(70% 55% at 36% 60%, color-mix(in srgb, var(--cor-destaque) 20%, transparent), transparent 70%), linear-gradient(var(--fundo), var(--fundo)); transition: --fundo .8s; }
+.roda h2, .trabalho h2 { margin-top: var(--esp-5); font: var(--peso-normal) var(--fs-h2)/var(--lh-titulo) var(--fonte-titulo); color: var(--cor-creme); }
+.roda__abas { position: relative; z-index: 5; display: none; justify-content: center; flex-wrap: wrap; gap: var(--esp-1); margin-top: var(--esp-6); padding: 0 var(--esp-2); }
+.js .roda__abas { display: flex; }
+.roda__abas button { min-height: 44px; padding: 0 var(--esp-3); border: 1px solid transparent; border-radius: var(--raio-pilula); background: none; color: color-mix(in srgb, var(--cor-creme) 65%, transparent);
+    font: var(--peso-normal) var(--fs-aba) var(--fonte-texto); cursor: pointer; transition: border-color var(--dur), background var(--dur), color var(--dur); }
+.roda__abas button[aria-selected="true"] { color: var(--cor-destaque); font-weight: var(--peso-forte); border-color: var(--cor-destaque-linha); background: color-mix(in srgb, var(--cor-destaque) 8%, transparent); }
+.roda__corpo { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--esp-4); width: min(1160px, 90%); margin: var(--esp-7) auto 0; }
+.roda__prato { position: relative; grid-area: 1 / 1 / auto / -1; aspect-ratio: 1; display: grid; place-items: center; touch-action: pan-y; cursor: grab; }
+.roda__prato > img { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 36px 36px rgb(0 0 0 / .5)); }
+.roda__tempero { position: absolute; z-index: 3; pointer-events: none; }
+.roda__tempero img { width: 100%; height: auto; filter: drop-shadow(0 18px 16px rgb(0 0 0 / .45)); }
+.roda__tempero--a { width: 24%; left: 0; bottom: 4%; }
+.roda__tempero--b { width: 22%; right: 0; top: 0; }
+.seta { display: none; flex-direction: column; align-items: center; gap: var(--esp-2); grid-row: 2; padding: 0; border: 0; background: none; color: var(--cor-texto-apagado);
+    font: var(--peso-normal) var(--fs-pequeno)/18px var(--fonte-texto); cursor: pointer; }
+.js .seta { display: flex; }
+.seta--ant { grid-column: 1; }
+.seta--seg { grid-column: 2; }
+.seta img { width: 52px; height: 52px; object-fit: contain; opacity: .6; filter: drop-shadow(0 12px 14px rgb(0 0 0 / .45)); transition: opacity var(--dur), scale .4s var(--ease), rotate .6s var(--ease); }
+.seta:hover img, .seta:focus-visible img { opacity: 1; scale: 1.08; rotate: 12deg; }
+.seta:focus-visible { outline: 1px solid color-mix(in srgb, var(--cor-destaque) 60%, transparent); outline-offset: 8px; border-radius: 16px; }
+.roda__info { grid-area: 3 / 1 / auto / -1; padding-top: var(--esp-4); text-align: center; }
+.roda-menu + .roda-menu { margin-top: var(--esp-8); }
+.js .roda-menu + .roda-menu { margin-top: 0; }
+.js .roda-menu:not(.ativo) { display: none; }
+.roda-menu > * { transition: opacity .35s, translate .5s var(--ease); }
+.roda__info.troca .roda-menu > * { opacity: 0; translate: 0 12px; }
+.roda-menu__imagem { display: none; }
+.roda-menu h3 { font: italic var(--peso-normal) var(--fs-menu)/1.1 var(--fonte-titulo); color: var(--cor-destaque); }
+.roda-menu__desc { margin-top: var(--esp-4); color: var(--cor-texto-claro); text-wrap: balance; }
+.roda-menu ul { list-style: none; margin-top: var(--esp-5); padding: 0; }
+.roda-menu li { font: var(--peso-normal) var(--fs-prato)/28px var(--fonte-titulo); text-wrap: balance; }
+.roda-menu li::before { content: ""; display: block; width: 24px; height: 1px; margin: var(--esp-4) auto; background: var(--cor-destaque-linha); }
+.roda-menu__preco { margin: var(--esp-6) 0 var(--esp-5); font: var(--peso-normal) var(--fs-preco)/1 var(--fonte-titulo); }
+.roda-menu__preco small { display: block; margin-top: var(--esp-2); font: var(--peso-normal) var(--fs-pequeno)/20px var(--fonte-texto); color: var(--cor-legenda); text-wrap: balance; }
+.roda > .canto--se { display: none; }
+@media (min-width: 768px) {
+    .roda__abas { gap: var(--esp-2); }
+    .roda__abas button { padding: 0 20px; }
+    .seta img { width: 64px; height: 64px; }
+    .roda__tempero--a { width: 34%; left: -4%; bottom: -6%; }
+    .roda__tempero--b { width: 30%; right: -4%; top: -4%; }
+    .roda > .canto--se { display: block; }
+}
+@media (min-width: 901px) {
+    .roda { padding: 112px 0 128px; }
+    .roda__corpo { grid-template-columns: 112px minmax(0, 1.1fr) 112px minmax(0, 1fr); }
+    .roda__prato { grid-area: auto; }
+    .seta, .seta--ant, .seta--seg { grid-area: auto; }
+    .seta--ant { order: -1; }
+    .seta img { width: 104px; height: 104px; }
+    .roda__info { grid-area: auto; padding-top: 0; }
+    .roda__tempero--a { width: 36%; left: -14%; bottom: -12%; }
+    .roda__tempero--b { width: 34%; right: -12%; top: -4%; }
+}
+
+/* --- Seção 3 · O trabalho (vitrine de fotos) --- */
+.trabalho { z-index: 2; padding: var(--secao-y) 0 104px; background: var(--fundo-escuro); }
+.trabalho header { position: relative; z-index: 2; padding: 0 var(--gutter); }
+.trabalho h2 em, .servir h2 em { font-style: italic; color: var(--cor-destaque); }
+.trabalho header p:last-child { margin-top: var(--esp-4); color: var(--cor-texto-apagado); }
+.vitrine { position: relative; z-index: 2; width: min(var(--container), 90%); margin: 40px auto; }
+.vitrine__foco { position: absolute; z-index: 4; width: 60px; height: auto; max-width: none; left: -12px; top: 36px; rotate: -30deg; pointer-events: none; filter: drop-shadow(0 12px 10px rgb(0 0 0 / .35)); }
+.vitrine > .cai { right: -14px; bottom: 200px; }
+.trabalho > .canto--se, .trabalho > .canto--folha { display: none; }
+.canto--folha { z-index: 3; width: 190px; left: -70px; top: 76%; rotate: calc(70deg + var(--g, 0deg)); filter: blur(9px) brightness(.85); }
+@media (min-width: 768px) {
+    .trabalho { padding-bottom: 176px; }
+    .vitrine { margin: 56px auto; }
+    .vitrine__foco { width: 112px; left: -44px; top: 40px; }
+    .vitrine > .cai { right: -48px; bottom: 120px; }
+    .trabalho > .canto--se, .trabalho > .canto--folha { display: block; }
+}
+@media (min-width: 901px) { .trabalho { padding-top: 120px; } }
+
+/* --- Onda entre a vitrine e as mãos servindo --- */
+.onda { position: relative; z-index: 4; height: 56px; margin-top: -56px; pointer-events: none; }
+.onda svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.onda__cheia { fill: var(--cor-noite); }
+.onda__fio { fill: none; stroke: var(--cor-destaque-linha); stroke-width: 1; vector-effect: non-scaling-stroke; }
+@media (min-width: 768px) { .onda { height: 120px; margin-top: -120px; } }
+
+/* --- Seção 4 · Mãos servindo --- */
+.servir { display: block; background: var(--cor-noite); }
+.servir picture { display: block; }
+.servir img { display: block; width: 100%; height: auto; margin-top: 72px; aspect-ratio: 1 / .68; object-fit: cover; object-position: 50% 100%; mask-image: linear-gradient(transparent, #000 30%); }
+.servir__texto { position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: var(--esp-5) var(--gutter) 0; }
+.servir h2 { font: var(--peso-normal) 30px/1.2 var(--fonte-titulo); color: var(--cor-creme); }
+.servir .fumo { z-index: 1; left: 50%; translate: -50%; bottom: 15%; width: 60%; height: 44%; filter: blur(8px); opacity: .75; }
+@media (min-width: 768px) {
+    .servir { height: max(640px, 92svh); }
+    .servir img { position: absolute; inset: 0; z-index: -2; height: 100%; margin: 0; aspect-ratio: auto; mask-image: none; }
+    .servir__texto { padding-top: 88px; }
+    .servir h2 { font-size: clamp(2.125rem, 4.4vw, 3.75rem); }
+    .servir .fumo { bottom: 18%; width: min(460px, 60%); height: 52%; }
+}
+
+/* --- Seção 5 · Quem sou --- */
+.claras { position: relative; z-index: 6; background: var(--cor-fundo-claro); overflow-x: clip; }
+.bloco { position: relative; width: min(var(--container-medio), 90%); margin-inline: auto; padding: var(--bloco-y) 0; text-align: center; }
+.bio { z-index: 2; display: grid; grid-template-columns: 1fr; row-gap: var(--esp-6); justify-items: center; padding: 120px 0 40px; }
+.bio__nome { display: flex; flex-direction: column; align-items: center; }
+.bio__nome h2 { margin-top: var(--esp-5); font: var(--peso-normal) var(--fs-nome)/1 var(--fonte-titulo); letter-spacing: -.02em; color: var(--cor-principal); }
+.bio__foto { position: relative; width: 100%; max-width: 440px; }
+.bio__foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 24px 24px; }
+.bio__texto { width: 100%; max-width: 440px; }
+.bio__subtitulo { font: italic var(--peso-normal) var(--fs-h3)/1.28 var(--fonte-titulo); color: var(--cor-principal); text-wrap: balance; }
+.bio__copia { margin-top: var(--esp-6); font-size: var(--fs-corpo); line-height: 1.65; }
+.bio__assinatura { margin-top: var(--esp-5); font: var(--peso-normal) var(--fs-assinatura)/1.2 var(--fonte-assinatura); color: var(--cor-assinatura); white-space: nowrap; }
+.selo-b { position: absolute; z-index: 2; left: -8px; bottom: -24px; width: 92px; height: 92px; border-radius: 50%; background: var(--cor-papel); box-shadow: 0 12px 28px -12px rgb(74 40 24 / .45); }
+.selo-b svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.selo-b__gira { animation: gira var(--dur-selo) linear infinite; }
+.selo-b text { font: var(--peso-normal) 8.6px var(--fonte-texto); letter-spacing: .2em; fill: var(--cor-principal); }
+.selo-b circle { fill: none; stroke: color-mix(in srgb, var(--cor-principal) 22%, transparent); stroke-width: .6; }
+.selo-b .selo-b__inicial { font: var(--peso-normal) 30px var(--fonte-titulo); letter-spacing: 0; fill: var(--cor-principal); }
+@keyframes gira { to { rotate: 360deg; } }
+.cena { position: absolute; z-index: 1; height: auto; max-width: none; pointer-events: none; }
+.cena--ramo { z-index: 3; width: 135px; left: -57px; top: 0; translate: 0 -50%; filter: blur(2px) drop-shadow(0 18px 16px rgb(74 40 24 / .25)); }
+.cena--folha { width: 34px; left: 6px; bottom: 220px; rotate: -56deg; filter: blur(5px); }
+.bio > .cai { right: 2px; top: 230px; width: 52px; }
+@media (min-width: 768px) {
+    .bio__copia { text-align: left; }
+    .selo-b { width: 112px; height: 112px; left: -56px; bottom: -40px; }
+    .cena--ramo { width: 299px; left: calc(50% - 104px - 50vw); }
+    .cena--folha { width: 64px; left: calc(50% + 72px - 50vw); bottom: 96px; }
+    .bio > .cai { right: calc(50% + 112px - 50vw); top: 72px; width: 88px; }
+}
+@media (min-width: 901px) {
+    .bio { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; column-gap: 80px; row-gap: 0; align-items: center; padding: 176px 0 64px; }
+    .bio__foto { grid-area: 1 / 1 / span 2; max-width: none; }
+    .bio__nome, .bio__texto { grid-column: 2; justify-self: start; align-items: flex-start; text-align: left; }
+    .bio__nome { align-self: end; }
+    .bio__texto { align-self: start; margin-top: var(--esp-6); }
+}
+
+/* --- Divisor com a inicial da marca --- */
+.divisor { display: flex; align-items: center; justify-content: center; gap: 20px; width: min(560px, 80%); margin: 0 auto; }
+.divisor::before, .divisor::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--cor-principal) 50%, transparent)); }
+.divisor::after { background: linear-gradient(90deg, color-mix(in srgb, var(--cor-principal) 50%, transparent), transparent); }
+.divisor__inicial { flex: 0 0 auto; font: var(--peso-normal) 28px/1 var(--fonte-titulo); color: var(--cor-principal); }
+
+/* --- Seção 6 · Como funciona --- */
+.processo { padding-top: 40px; }
+.processo h2 { font: var(--peso-normal) var(--fs-h2-claro)/1.12 var(--fonte-titulo); letter-spacing: -.01em; color: var(--cor-principal); }
+.processo ol { list-style: none; display: grid; grid-template-columns: 1fr; row-gap: var(--esp-6); margin-top: var(--esp-7); padding: 0; }
+.passo { display: flex; flex-direction: column; align-items: center; padding: 0 var(--esp-4); }
+.passo__prato { position: relative; display: grid; place-items: center; width: 208px; height: 208px; }
+.passo__prato img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 22px 18px rgb(74 40 24 / .28)); transition: rotate .8s var(--ease); }
+.passo:hover .passo__prato img { rotate: 24deg; }
+.passo__prato .fumo { left: 0; bottom: 0; width: 100%; height: 125%; filter: blur(6px); }
+.passo h3 { margin-top: var(--esp-6); font: italic var(--peso-normal) var(--fs-h3)/1.28 var(--fonte-titulo); color: var(--cor-principal); }
+.passo p { max-width: 260px; margin: var(--esp-3) auto 0; text-wrap: balance; }
+/* Entrada dos passos ao rolar (só com JS e sem movimento reduzido) */
+.js .passo.entrando:not(.entrou) { opacity: 0; transform: translateY(12px); }
+.passo.entrando { transition: transform var(--dur-entrada) var(--ease), opacity var(--dur-entrada) var(--ease); }
+/* No celular os passos ficam presos e trocam um pelo outro com a rolagem (classe .passa vem do JS) */
+.processo.passa { height: 250svh; padding: 32px 0 0; }
+.passa .fixo { position: sticky; top: max(16px, calc(50svh - 310px)); display: flex; flex-direction: column; align-items: center; padding: var(--esp-2) 0 var(--esp-5); }
+.processo.passa ol { display: grid; grid-template-columns: 100%; width: 100%; margin: 40px 0 0; gap: 0; }
+.processo.passa .passo { grid-area: 1 / 1; padding: 24px 16px 32px; border-radius: 180px 180px 28px 28px; background: #FFFAF2; box-shadow: 0 24px 48px -32px rgb(74 40 24 / .4);
+    opacity: 0; translate: 0 40px; scale: .96; transition: opacity .5s, translate .6s var(--ease), scale .6s; pointer-events: none; }
+.processo.passa .passo.agora { opacity: 1; translate: none; scale: 1; }
+.processo.passa .passo.foi { translate: 0 -40px; }
+.pontos { display: flex; gap: var(--esp-2); margin-top: var(--esp-5); }
+.pontos i { width: 24px; height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--cor-principal) 20%, transparent); transition: background var(--dur); }
+.pontos i.agora { background: var(--cor-principal); }
+@media (min-width: 768px) { .processo { padding-top: 64px; } }
+@media (min-width: 901px) {
+    .processo ol { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--esp-5); margin-top: 56px; }
+}
+
+/* --- Seção 7 · Pedir orçamento (formulário) --- */
+.palco--claro { padding-bottom: 48px; background: var(--cor-fundo-claro); }
+.convite { z-index: 2; margin: 0 8px; padding: var(--esp-8) 0; border-radius: 28px; background: var(--fundo-escuro); }
+.convite__cartao { position: relative; z-index: 2; width: min(var(--container-form), 92%); margin: 0 auto; padding: 88px 20px 40px; border-radius: 180px 180px 24px 24px;
+    background: var(--cor-papel); color: var(--cor-texto); box-shadow: var(--sombra-cartao); scroll-margin: 40px; }
+.convite h2 { margin-top: var(--esp-5); font: var(--peso-normal) clamp(2.25rem, 4.4vw, 3.5rem)/var(--lh-titulo) var(--fonte-titulo); color: var(--cor-principal); }
+.convite__apoio { margin-top: var(--esp-4); text-wrap: balance; }
+.convite__tomate { position: absolute; z-index: 3; right: 8px; top: 16px; width: 68px; height: auto; max-width: none; rotate: 14deg; pointer-events: none; filter: drop-shadow(0 16px 14px rgb(0 0 0 / .45)); }
+.formulario { display: grid; gap: var(--esp-3); width: 100%; margin-top: 40px; text-align: left; }
+.formulario__par { display: grid; grid-template-columns: 1fr; gap: var(--esp-3); }
+.formulario .botao--principal { width: 100%; margin-top: var(--esp-2); }
+.resultado { margin-top: var(--esp-7); text-align: center; }
+.resultado h2:focus { outline: none; }
+.resultado__selo { width: 96px; height: 96px; margin: 0 auto var(--esp-5); }
+.resultado__destino { max-width: 42ch; margin: var(--esp-4) auto var(--esp-5); }
+.resultado label { display: block; margin-bottom: var(--esp-1); font-weight: var(--peso-forte); }
+.resultado textarea { display: block; width: 100%; min-height: 240px; margin-bottom: var(--esp-4); padding: var(--esp-5); border: 1px solid var(--cor-borda-clara); border-radius: 6px;
+    background: var(--cor-branco); font: var(--peso-normal) var(--fs-corpo)/1.55 var(--fonte-texto); color: var(--cor-texto); field-sizing: content; resize: none; }
+.resultado .botao { margin: var(--esp-1); }
+.convite > .canto--ie { width: 110px; left: -48px; bottom: -24px; rotate: 24deg; filter: blur(3px) brightness(.9); }
+.convite > .cai { left: 28px; top: 132px; z-index: 3; width: 44px; }
+@media (min-width: 768px) {
+    .palco--claro { padding-bottom: 64px; }
+    .convite { margin: 0 var(--esp-5); padding: var(--esp-9) 0; border-radius: var(--raio-secao); }
+    .convite__cartao { padding: 112px 56px 64px; border-radius: var(--raio-arco) var(--raio-arco) 32px 32px; }
+    .convite__tomate { right: var(--esp-5); top: 28px; width: 108px; }
+    .formulario__par { grid-template-columns: 1fr 1fr; }
+    .convite > .canto--ie { width: 230px; left: -72px; bottom: -48px; }
+    .convite > .cai { left: 104px; top: 104px; width: 96px; }
+}
+
+/* --- Rodapé --- */
+.rodape { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: var(--esp-4); padding: 40px 28px 32px; background: var(--cor-rodape);
+    color: var(--cor-legenda); font: var(--peso-normal) var(--fs-corpo)/24px var(--fonte-texto); text-align: center; }
+.rodape .marca { color: var(--cor-creme); }
+.rodape a { color: var(--cor-creme); overflow-wrap: anywhere; }
+.rodape__nota { max-width: 440px; font-size: var(--fs-pequeno); line-height: 20px; text-wrap: balance; }
+.rodape__credito { width: min(440px, 100%); margin-top: var(--esp-2); padding-top: var(--esp-4); border-top: 1px solid color-mix(in srgb, var(--cor-creme) 14%, transparent);
+    font: var(--peso-forte) var(--fs-mini)/20px var(--fonte-texto); letter-spacing: var(--ls-rotulo); text-transform: uppercase; }
+.rodape__credito span { display: block; }
+@media (min-width: 768px) { .rodape { padding: 48px 24px 40px; } }
+
+/* ==================== 5. UTILITÁRIOS ==================== */
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Com a rolagem animada, a vitrine sobe por cima dos cardápios depois de uma pausa */
+@media (prefers-reduced-motion: no-preference) {
+    .palco--escuro > .trabalho { margin-top: 55svh; }
+    @media (min-width: 768px) { .palco--escuro > .trabalho { margin-top: 70svh; } }
+}
+
+/* Movimento reduzido: tudo parado no estado final */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+    .capa, .roda { position: relative; top: 0; }
+    .janela { clip-path: none; }
+    .painel__barra, .cai { display: none !important; }
+    .selo-b__gira { animation: none; }
+}
+
+</style>
+</head>
+
+<body>
+<main>
+
+<!-- ================= PALCO ESCURO · capa, cardápios e vitrine se empilham na rolagem ================= -->
+<div class="palco palco--escuro">
+
+<!-- ================= SEÇÃO 1 · CAPA ================= -->
+<section class="escura capa" id="topo">
+    <header class="topo">
+        <a class="marca" href="#topo" data-campo="logo">Sua Marca</a>
+        <a class="topo__cta" href="#orcamento" data-campo="botao_cabecalho">Pedir orçamento</a>
+    </header>
+    <div class="capa__palco">
+        <p class="capa__olho"><span data-campo="capa_olho">Gastronomia por Seu Nome</span><span class="so-largo" data-campo="capa_olho_cidade"> · Sua cidade</span></p>
+        <h1><span data-campo="capa_titulo_1">O sabor de</span><span><em data-campo="capa_titulo_2">estar juntos</em></span></h1>
+        <div class="capa__prato">
+            <span class="capa__palavra" aria-hidden="true" data-campo="capa_palavra">à mesa</span>
+            <canvas class="capa__vapor" width="600" height="420" aria-hidden="true"></canvas>
+            <!-- ORIENTAÇÃO DE TROCA · Prato da capa (imagem solta sobre o fundo vinho, sem fundo próprio).
+                 Arquivo: img/hero-prato.webp (1137 × 724, PNG recortado convertido em WebP com transparência).
+                 Para personalizar, siga gerar-imagens.md desta pasta. Pode usar foto pronta de um prato seu
+                 com o fundo removido ou gerar/adaptar com IA, se desejar. Mantenha o prato visto de lado,
+                 centralizado e sem fundo, na mesma proporção; o vapor do canvas nasce no centro dele.
+                 Preserve data-campo e confira o resultado no celular e no computador. -->
+            <img src="img/hero-prato.webp" width="1137" height="724" alt="Prato de nhoque dourado com manjericão (imagem ilustrativa)" data-campo="capa_imagem">
+        </div>
+        <p class="capa__apoio" data-campo="capa_subtitulo">Casamentos, aniversários e eventos de empresa em Sua cidade, com o cuidado de um almoço de domingo em família.</p>
+        <div class="capa__acoes">
+            <a class="botao botao--cheio" href="#mesa-menu" data-campo="botao_texto_1">Ver os cardápios</a>
+            <a class="botao botao--fio" href="#orcamento" data-campo="botao_texto_2">Contar sobre o meu evento</a>
+        </div>
+    </div>
+    <img class="canto canto--se" src="img/ramo-manjericao.webp" width="480" height="398" alt="" aria-hidden="true">
+    <img class="canto canto--sd" src="img/ramo-alecrim.webp" width="466" height="480" alt="" aria-hidden="true">
+    <img class="canto canto--ie" src="img/folha-manjericao.webp" width="480" height="455" alt="" aria-hidden="true">
+    <img class="canto canto--id" src="img/tomates-cereja.webp" width="480" height="457" alt="" aria-hidden="true">
+</section>
+
+<!-- ================= SEÇÃO 2 · CARDÁPIOS (mesa que gira) =================
+     Cada cardápio é um <article class="roda-menu">. O JS monta as abas com o nome (h3) de cada um,
+     troca o prato do meio pela imagem escondida do cardápio (.roda-menu__imagem) e muda o fundo
+     da seção pela cor do atributo data-fundo. Sem JS, os três cardápios aparecem um embaixo do outro. -->
+<section class="escura roda" id="mesa-menu" aria-label="Cardápios por ocasião">
+    <header>
+        <p class="selo-mini" data-campo="cardapios_rotulo">Os cardápios</p>
+        <h2 data-campo="cardapios_titulo">Que mesa vamos montar?</h2>
+    </header>
+    <div class="roda__abas" role="tablist" aria-label="Ocasiões"></div>
+    <div class="roda__corpo">
+        <button class="seta seta--ant" type="button" aria-label="Cardápio anterior"><img src="img/menu-corporativo.webp" width="952" height="960" alt="" loading="lazy"><span></span></button>
+        <div class="roda__prato">
+            <!-- Temperos decorativos ao lado do prato: podem ficar em qualquer cardápio. -->
+            <span class="roda__tempero roda__tempero--a" aria-hidden="true"><img src="img/tempero-pimenta-alho.webp" width="759" height="760" alt="" loading="lazy"></span>
+            <span class="roda__tempero roda__tempero--b" aria-hidden="true"><img src="img/tempero-limao-ervas.webp" width="731" height="760" alt="" loading="lazy"></span>
+            <!-- ORIENTAÇÃO DE TROCA · Prato do meio da mesa. Ele mostra a imagem do cardápio escolhido:
+                 troque as imagens dentro de cada .roda-menu (img/menu-celebracoes.webp, img/menu-coquetel.webp,
+                 img/menu-corporativo.webp, todas quadradas, prato visto de cima e sem fundo) e deixe esta igual
+                 à do primeiro cardápio. Para personalizar, siga gerar-imagens.md desta pasta. Pode usar foto
+                 pronta com o fundo removido ou gerar/adaptar com IA, se desejar. Confira as setas e a troca. -->
+            <img class="roda__principal" src="img/menu-celebracoes.webp" width="934" height="942" alt="Prato do cardápio escolhido (imagem ilustrativa)" draggable="false" loading="lazy">
+        </div>
+        <button class="seta seta--seg" type="button" aria-label="Próximo cardápio"><img src="img/menu-coquetel.webp" width="1004" height="1016" alt="" loading="lazy"><span></span></button>
+        <div class="roda__info" aria-live="polite">
+            <article class="roda-menu ativo" data-fundo="var(--fundo-menu-1)" id="menu-1">
+                <img class="roda-menu__imagem" src="img/menu-celebracoes.webp" width="934" height="942" alt="Salmão assado com limão e ervas (imagem ilustrativa)" loading="lazy" data-campo="menu_imagem_1">
+                <h3 data-campo="menu_nome_1">Celebrações</h3>
+                <p class="roda-menu__desc" data-campo="menu_desc_1">Casamentos, aniversários e jantares, do encontro íntimo à festa cheia.</p>
+                <ul>
+                    <li data-campo="menu_1_prato_1">Bruschetta de tomate assado e manjericão</li>
+                    <li data-campo="menu_1_prato_2">Frango ao molho de ervas</li>
+                    <li data-campo="menu_1_prato_3">Mousse de chocolate</li>
+                </ul>
+                <p class="roda-menu__preco"><span data-campo="menu_preco_1">R$ 89</span><small data-campo="menu_legenda_1">por pessoa, cardápio Essencial (valor de exemplo)</small></p>
+                <a class="botao botao--cheio" href="#orcamento" data-campo="menu_botao_1">Pedir este cardápio</a>
+            </article>
+            <article class="roda-menu" data-fundo="var(--fundo-menu-2)" id="menu-2">
+                <img class="roda-menu__imagem" src="img/menu-coquetel.webp" width="1004" height="1016" alt="Petiscos variados num prato (imagem ilustrativa)" loading="lazy" data-campo="menu_imagem_2">
+                <h3 data-campo="menu_nome_2">Coquetel</h3>
+                <p class="roda-menu__desc" data-campo="menu_desc_2">Petiscos e miniaturas para receber em pé, com tempo para conversar.</p>
+                <ul>
+                    <li data-campo="menu_2_prato_1">Tarteletes de tomilho</li>
+                    <li data-campo="menu_2_prato_2">Croquetes de ervas</li>
+                    <li data-campo="menu_2_prato_3">Minitortas de frutas vermelhas</li>
+                </ul>
+                <p class="roda-menu__preco"><span data-campo="menu_preco_2">R$ 69</span><small data-campo="menu_legenda_2">por pessoa, cardápio Essencial (valor de exemplo)</small></p>
+                <a class="botao botao--cheio" href="#orcamento" data-campo="menu_botao_2">Pedir este cardápio</a>
+            </article>
+            <article class="roda-menu" data-fundo="var(--fundo-menu-3)" id="menu-3">
+                <img class="roda-menu__imagem" src="img/menu-corporativo.webp" width="952" height="960" alt="Quiche com salada verde (imagem ilustrativa)" loading="lazy" data-campo="menu_imagem_3">
+                <h3 data-campo="menu_nome_3">Corporativo</h3>
+                <p class="roda-menu__desc" data-campo="menu_desc_3">Pausas e refeições para a sua equipe e os seus convidados.</p>
+                <ul>
+                    <li data-campo="menu_3_prato_1">Quiche de legumes com salada verde</li>
+                    <li data-campo="menu_3_prato_2">Salmão com limão-siciliano</li>
+                    <li data-campo="menu_3_prato_3">Bolo caseiro com cobertura</li>
+                </ul>
+                <p class="roda-menu__preco"><span data-campo="menu_preco_3">R$ 75</span><small data-campo="menu_legenda_3">por pessoa, cardápio Essencial (valor de exemplo)</small></p>
+                <a class="botao botao--cheio" href="#orcamento" data-campo="menu_botao_3">Pedir este cardápio</a>
+            </article>
+        </div>
+    </div>
+    <img class="canto canto--se" src="img/ramo-manjericao.webp" width="480" height="398" alt="" aria-hidden="true" loading="lazy">
+    <img class="canto canto--sd" src="img/ramo-alecrim.webp" width="466" height="480" alt="" aria-hidden="true" loading="lazy">
+    <img class="canto canto--ie" src="img/ramo-manjericao.webp" width="480" height="398" alt="" aria-hidden="true" loading="lazy">
+</section>
+
+<!-- ================= SEÇÃO 3 · O TRABALHO (vitrine de fotos) ================= -->
+<section class="escura trabalho" id="trabalho">
+    <header>
+        <p class="selo-mini" data-campo="trabalho_rotulo">O trabalho</p>
+        <h2><span data-campo="trabalho_titulo_1">Da minha cozinha</span> <em data-campo="trabalho_titulo_2">para a sua mesa</em></h2>
+        <p data-campo="trabalho_subtitulo">Pratos e mesas feitos por mim, um a um.</p>
+    </header>
+    <div class="vitrine">
+        <!-- ORIENTAÇÃO DE TROCA · Fotos do trabalho (6 painéis).
+             Arquivos: img/trabalho-1.webp a img/trabalho-6.webp (retrato 4:5, 1080 × 1341; o 1 é paisagem 3:2, 1440 × 960). As atuais foram geradas com IA.
+             Use fotos reais dos seus pratos e mesas: é a prova do seu trabalho. Para ajustar enquadramento ou
+             luz, siga gerar-imagens.md desta pasta. O painel aberto corta a foto em cover, então mantenha o
+             prato no centro. Preserve data-campo; o nome e o detalhe de cada painel ficam nos <b> e <em>. -->
+        <div class="paineis" aria-label="Fotos do trabalho">
+            <button type="button" class="painel ativo" aria-pressed="true"><img src="img/trabalho-1.webp" width="1440" height="960" alt="Tarteletes com tomilho" loading="lazy" data-campo="trabalho_foto_1"><span class="painel__rotulo"><b class="painel__nome" data-campo="trabalho_nome_1">Tarteletes</b><em class="painel__detalhe" data-campo="trabalho_detalhe_1">Com tomilho fresco.</em></span><i class="painel__barra" aria-hidden="true"></i></button>
+            <button type="button" class="painel" aria-pressed="false"><img src="img/trabalho-2.webp" width="1080" height="1341" alt="Torta de frutas vermelhas" loading="lazy" data-campo="trabalho_foto_2"><span class="painel__rotulo"><b class="painel__nome" data-campo="trabalho_nome_2">Frutas</b><em class="painel__detalhe" data-campo="trabalho_detalhe_2">Torta de chocolate.</em></span><i class="painel__barra" aria-hidden="true"></i></button>
+            <button type="button" class="painel" aria-pressed="false"><img src="img/trabalho-3.webp" width="1080" height="1341" alt="Salmão com limão" loading="lazy" data-campo="trabalho_foto_3"><span class="painel__rotulo"><b class="painel__nome" data-campo="trabalho_nome_3">Salmão</b><em class="painel__detalhe" data-campo="trabalho_detalhe_3">Com limão e brotos.</em></span><i class="painel__barra" aria-hidden="true"></i></button>
+            <button type="button" class="painel" aria-pressed="false"><img src="img/trabalho-4.webp" width="1080" height="1341" alt="Torta de tomate" loading="lazy" data-campo="trabalho_foto_4"><span class="painel__rotulo"><b class="painel__nome" data-campo="trabalho_nome_4">Tomate</b><em class="painel__detalhe" data-campo="trabalho_detalhe_4">Com tomate-cereja.</em></span><i class="painel__barra" aria-hidden="true"></i></button>
+            <button type="button" class="painel" aria-pressed="false"><img src="img/trabalho-5.webp" width="1080" height="1341" alt="Bolo com cobertura" loading="lazy" data-campo="trabalho_foto_5"><span class="painel__rotulo"><b class="painel__nome" data-campo="trabalho_nome_5">Bolo</b><em class="painel__detalhe" data-campo="trabalho_detalhe_5">Com cobertura e calda.</em></span><i class="painel__barra" aria-hidden="true"></i></button>
+            <button type="button" class="painel" aria-pressed="false"><img src="img/trabalho-6.webp" width="1080" height="1341" alt="Croquetes de tomilho" loading="lazy" data-campo="trabalho_foto_6"><span class="painel__rotulo"><b class="painel__nome" data-campo="trabalho_nome_6">Croquetes</b><em class="painel__detalhe" data-campo="trabalho_detalhe_6">Com um ramo de tomilho.</em></span><i class="painel__barra" aria-hidden="true"></i></button>
+        </div>
+        <img class="vitrine__foco" src="img/folha-manjericao.webp" width="480" height="455" alt="" aria-hidden="true" loading="lazy">
+        <img class="cai" src="img/folha-manjericao.webp" width="480" height="455" alt="" aria-hidden="true" loading="lazy">
+    </div>
+    <a class="botao botao--fio" href="#mesa-menu" data-campo="botao_texto_3">Ver os cardápios</a>
+    <img class="canto canto--se" src="img/ramo-alecrim.webp" width="466" height="480" alt="" aria-hidden="true" loading="lazy">
+    <img class="canto canto--folha" src="img/folha-manjericao.webp" width="480" height="455" alt="" aria-hidden="true" loading="lazy" data-v="-0.14">
+    <dialog class="lupa" aria-label="Foto ampliada"><button type="button" class="lupa__fechar" aria-label="Fechar">×</button><img alt=""><p></p></dialog>
+</section>
+
+</div>
+
+<div class="onda" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="onda__cheia" d="M0 76C260 72 470 8 720 4s470 76 720 84V121H0Z"/><path class="onda__fio" d="M0 106C260 102 470 38 720 34s470 76 720 84"/></svg></div>
+
+<!-- ================= SEÇÃO 4 · MÃOS SERVINDO ================= -->
+<section class="escura servir">
+    <!-- ORIENTAÇÃO DE TROCA · Mãos servindo um prato (fundo da seção no computador, bloco abaixo do título no celular).
+         Arquivo: img/servir-maos.webp (1536 × 1024). No computador cobre a seção com o prato embaixo
+         (object-position no fim da imagem) e o título em cima; no celular aparece cortada em 1 : 0,68,
+         com o topo apagado em degradê. Deixe a parte de cima escura e lisa para o título.
+         Para personalizar, siga gerar-imagens.md desta pasta. Pode usar foto pronta ou gerar/adaptar com IA,
+         se desejar; para pessoa real, usar referência e autorização. A fumaça do canvas nasce sobre o prato. -->
+    <picture><img src="img/servir-maos.webp" width="1536" height="1024" alt="Mãos servindo um prato de nhoque (imagem ilustrativa)" loading="lazy" data-campo="servir_imagem"></picture>
+    <div class="servir__texto"><h2><span data-campo="servir_titulo_1">Cozinhar é a minha</span><br><em data-campo="servir_titulo_2">forma de abraçar.</em></h2></div>
+</section>
+
+<!-- ================= SEÇÕES CLARAS · quem sou e como funciona ================= -->
+<div class="claras">
+
+<!-- ================= SEÇÃO 5 · QUEM SOU ================= -->
+<section class="bloco bio" id="quem-sou">
+    <img class="cai" src="img/folha-manjericao.webp" width="480" height="455" alt="" aria-hidden="true" loading="lazy">
+    <img class="cena cena--ramo" src="img/ramo-ervas.webp" width="624" height="610" alt="" aria-hidden="true" loading="lazy">
+    <img class="cena cena--folha" src="img/folha-manjericao.webp" width="480" height="455" alt="" aria-hidden="true" loading="lazy">
+    <div class="bio__nome">
+        <p class="selo-mini selo-mini--claro" data-campo="bio_rotulo">Quem sou</p>
+        <h2><span data-campo="bio_nome_1">Seu</span><br><span data-campo="bio_nome_2">Nome</span></h2>
+    </div>
+    <figure class="bio__foto">
+        <!-- ORIENTAÇÃO DE TROCA · Retrato de quem cozinha (foto em arco, 4 : 5).
+             Arquivo: img/especialista.webp (1080 × 1341, gerada com IA como retrato ilustrativo). Para personalizar, siga gerar-imagens.md desta pasta.
+             Pode usar foto pronta ou gerar/adaptar com IA, se desejar; para pessoa real, usar referência e
+             autorização, preservando a identidade. Deixe o rosto no terço de cima: o topo é cortado em arco
+             e o selo cobre o canto de baixo à esquerda. Preserve data-campo e confira no celular. -->
+        <img src="img/especialista.webp" width="1080" height="1341" loading="lazy" alt="Retrato da chef de avental na cozinha" data-campo="bio_foto">
+        <span class="selo-b" aria-hidden="true">
+            <svg class="selo-b__gira" viewBox="0 0 120 120"><defs><path id="volta" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#volta" textLength="272" data-campo="bio_selo_texto">SUA MARCA · FEITO COM CARINHO ·</textPath></text></svg>
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="35"/><text class="selo-b__inicial" x="60" y="61" text-anchor="middle" dominant-baseline="central" data-campo="bio_selo_inicial">S</text></svg>
+        </span>
+    </figure>
+    <div class="bio__texto">
+        <p class="bio__subtitulo" data-campo="bio_subtitulo">Chef de cozinha em Sua cidade.</p>
+        <p class="bio__copia" data-campo="bio_texto">Cozinho para casamentos, celebrações em família e encontros de empresa. Antes de pensar no cardápio, pergunto quem vai estar à mesa e o que vamos celebrar. Cada prato nasce dessa conversa.</p>
+        <p class="bio__assinatura" data-campo="bio_assinatura">Seu Nome</p>
+    </div>
+</section>
+
+<div class="divisor" aria-hidden="true"><span class="divisor__inicial" data-campo="divisor_inicial">S</span></div>
+
+<!-- ================= SEÇÃO 6 · COMO FUNCIONA ================= -->
+<section class="bloco processo">
+    <h2 data-campo="processo_titulo">Como funciona</h2>
+    <!-- ORIENTAÇÃO DE TROCA · Pratos dos passos: usam as mesmas imagens dos cardápios
+         (img/menu-coquetel.webp, img/menu-corporativo.webp, img/menu-celebracoes.webp), vistas de cima e sem fundo.
+         Para trocar, siga gerar-imagens.md desta pasta e mantenha imagens quadradas sem fundo. -->
+    <ol>
+        <li class="passo">
+            <div class="passo__prato"><img src="img/menu-coquetel.webp" width="1004" height="1016" alt="" loading="lazy" data-campo="passo_imagem_1"></div>
+            <h3 data-campo="passo_titulo_1">Conte a sua ideia</h3>
+            <p data-campo="passo_texto_1">A ocasião, a data, o local e quantas pessoas vão sentar à mesa.</p>
+        </li>
+        <li class="passo">
+            <div class="passo__prato"><img src="img/menu-corporativo.webp" width="952" height="960" alt="" loading="lazy" data-campo="passo_imagem_2"></div>
+            <h3 data-campo="passo_titulo_2">Eu desenho o cardápio</h3>
+            <p data-campo="passo_texto_2">Conversamos sobre pratos e formato, e eu envio uma proposta.</p>
+        </li>
+        <li class="passo">
+            <div class="passo__prato"><img src="img/menu-celebracoes.webp" width="934" height="942" alt="" loading="lazy" data-campo="passo_imagem_3"></div>
+            <h3 data-campo="passo_titulo_3">Hora de celebrar</h3>
+            <p data-campo="passo_texto_3">Com a proposta aprovada, acertamos cada detalhe do dia.</p>
+        </li>
+    </ol>
+</section>
+
+</div>
+
+<!-- ================= SEÇÃO 7 · PEDIR ORÇAMENTO (formulário que monta a mensagem do WhatsApp) =================
+     ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     O formulário não envia nada sozinho: ele monta uma mensagem e abre o WhatsApp do número configurado
+     no topo do <head> (campo whatsapp_numero). Antes de entregar, AVISE a pessoa e PERGUNTE:
+       1. Qual número de WhatsApp recebe os pedidos? (com DDI e DDD)
+       2. As ocasiões da lista são as mesmas dos cardápios ou há outras?
+     Não invente número. Com a resposta: troque o número em CONFIG_PAGINA e as <option> do campo Ocasião. -->
+<div class="palco palco--claro">
+<div class="escura convite">
+    <img class="cai" src="img/folha-manjericao.webp" width="480" height="455" alt="" aria-hidden="true" loading="lazy">
+    <img class="canto canto--se" src="img/ramo-manjericao.webp" width="480" height="398" alt="" aria-hidden="true" loading="lazy">
+    <img class="canto canto--ie" src="img/ramo-manjericao.webp" width="480" height="398" alt="" aria-hidden="true" loading="lazy">
+    <img class="canto canto--id" src="img/folha-manjericao.webp" width="480" height="455" alt="" aria-hidden="true" loading="lazy">
+    <section class="convite__cartao" id="orcamento">
+        <img class="convite__tomate" src="img/tomates-cereja.webp" width="480" height="457" alt="" aria-hidden="true" loading="lazy">
+        <p class="selo-mini selo-mini--claro" data-campo="orcamento_rotulo">Pedir orçamento</p>
+        <h2 data-campo="orcamento_titulo">Vamos montar a mesa?</h2>
+        <p class="convite__apoio" data-campo="orcamento_subtitulo">Conte sobre a ocasião e eu respondo com uma proposta.</p>
+        <form class="formulario" id="pedido" novalidate>
+            <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" maxlength="100" required aria-describedby="erro-nome"><p id="erro-nome" class="campo__erro" hidden></p></div>
+            <div class="campo"><label for="ocasiao" id="ocasiao-rotulo">Ocasião</label>
+                <select id="ocasiao" name="ocasiao" required aria-describedby="erro-ocasiao">
+                    <option value=""></option>
+                    <option data-campo="ocasiao_1">Celebrações</option>
+                    <option data-campo="ocasiao_2">Coquetel</option>
+                    <option data-campo="ocasiao_3">Corporativo</option>
+                    <option data-campo="ocasiao_4">Encomendas</option>
+                </select><p id="erro-ocasiao" class="campo__erro" hidden></p></div>
+            <div class="formulario__par">
+                <div class="campo"><label for="pessoas">Quantas pessoas?</label><input id="pessoas" name="pessoas" inputmode="numeric" pattern="[0-9]*" maxlength="5" required aria-describedby="erro-pessoas"><p id="erro-pessoas" class="campo__erro" hidden></p></div>
+                <div class="campo"><label for="data" id="data-rotulo">Data do evento</label><input id="data" name="data" type="date" required aria-describedby="erro-data"><p id="erro-data" class="campo__erro" hidden></p></div>
+            </div>
+            <div class="campo"><label for="local">Cidade do evento</label><input id="local" name="local" maxlength="150" required aria-describedby="erro-local"><p id="erro-local" class="campo__erro" hidden></p></div>
+            <div class="campo"><label for="detalhes">Algo mais a contar? (opcional)</label><textarea id="detalhes" name="detalhes" rows="2" maxlength="1000"></textarea></div>
+            <button class="botao botao--principal" type="submit" data-campo="orcamento_botao">Preparar mensagem</button>
+        </form>
+        <section class="resultado" id="resultado" aria-labelledby="titulo-resultado" hidden>
+            <svg class="resultado__selo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--cor-principal)"/><path d="M38 61l15 15 30-32" fill="none" stroke="var(--cor-papel)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h2 id="titulo-resultado" tabindex="-1">Sua mensagem está pronta</h2>
+            <p class="resultado__destino" id="destino"></p>
+            <label for="mensagem">Mensagem do pedido</label>
+            <textarea id="mensagem" rows="8" readonly></textarea>
+            <button id="copiar" class="botao botao--contorno" type="button">Copiar mensagem</button>
+            <a id="enviar" class="botao botao--principal" target="_blank" rel="noopener" hidden>Enviar pelo WhatsApp</a>
+            <button id="editar" class="botao botao--contorno" type="button">Editar o pedido</button>
+            <p id="copiado" role="status"></p>
+        </section>
+    </section>
+</div>
+</div>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape">
+    <a class="marca" href="#topo" data-campo="logo_rodape">Sua Marca</a>
+    <a href="#" data-campo="rodape_instagram">@suamarca</a>
+    <p class="rodape__nota" data-campo="rodape_nota">Fotos de pratos e mesas preparados por Sua Marca. Algumas imagens desta página são ilustrativas.</p>
+    <p class="rodape__credito"><span data-campo="rodape_credito_1">Sua Marca · por Seu Nome</span> <span data-campo="rodape_credito_2">Sua cidade · 2027</span></p>
+</footer>
+
+<script>
+const CALMO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CELULAR = matchMedia('(max-width: 767px)');
+
+/* ==================== Capa e cardápios presos + janela em arco + ervas com parallax ==================== */
+/* A capa e os cardápios ficam presos (sticky) e a seção seguinte sobe numa janela que se abre em arco.
+   As ervas .canto andam um pouco com a rolagem; .canto[data-v] também gira. */
+(() => {
+    const presas = [...document.querySelectorAll('.capa, .roda')];
+    const janelas = [...document.querySelectorAll('.roda, .trabalho')];
+    const cantos = [...document.querySelectorAll('.canto')];
+    let pendente = false;
+    const mover = () => {
+        pendente = false;
+        for (const el of janelas) {
+            const p = Math.min(1, Math.max(0, el.getBoundingClientRect().top / innerHeight));
+            el.style.setProperty('--ix', (p * innerWidth * (innerWidth < 768 ? .035 : .14)).toFixed(1) + 'px');
+            el.style.setProperty('--r', (p * innerWidth * .5).toFixed(1) + 'px');
+        }
+        for (const e of cantos) {
+            const r = e.parentElement.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > innerHeight) continue;
+            const meio = r.top + r.height / 2 - innerHeight / 2;
+            if (e.dataset.v) {
+                const d = meio * e.dataset.v;
+                e.style.setProperty('--y', d.toFixed(1) + 'px');
+                e.style.setProperty('--g', (d * .12).toFixed(1) + 'deg');
+                continue;
+            }
+            const lado = e.classList.contains('canto--sd') || e.classList.contains('canto--id') ? -.05 : .04;
+            e.style.setProperty('--y', (meio * lado).toFixed(1) + 'px');
+        }
+    };
+    const medir = () => { presas.forEach((el) => el.style.setProperty('--topo', Math.min(0, innerHeight - el.offsetHeight) + 'px')); mover(); };
+    if (CALMO) return;
+    janelas.forEach((el) => el.classList.add('janela'));
+    if ('ResizeObserver' in window) { const ro = new ResizeObserver(medir); presas.forEach((el) => ro.observe(el)); }
+    addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(mover); } }, { passive: true });
+    addEventListener('resize', medir);
+    addEventListener('load', medir);
+    medir();
+})();
+
+/* ==================== Vapor sobre o prato da capa (canvas .capa__vapor) ==================== */
+(() => {
+    const cv = document.querySelector('.capa__vapor');
+    if (!cv || CALMO) return;
+    const c = cv.getContext('2d');
+    let ps = [], vivo = false, t0 = 0, raf = 0;
+    const quadro = (t) => {
+        raf = 0;
+        if (!vivo) return;
+        if (t - t0 > 130 && ps.length < 34) { t0 = t; ps.push({ x: 220 + Math.random() * 160, y: 390, r: 14 + Math.random() * 18, v: .7 + Math.random() * .7, f: Math.random() * 6, a: 0 }); }
+        c.clearRect(0, 0, 600, 420);
+        ps = ps.filter((p) => p.y > 40);
+        for (const p of ps) {
+            p.y -= p.v; p.r += .12; p.a++;
+            const x = p.x + Math.sin(p.a / 40 + p.f) * 22;
+            const o = Math.min(p.a / 60, 1) * Math.max(0, (p.y - 40) / 350) * .13;
+            c.fillStyle = `rgba(255,244,230,${o})`;
+            c.beginPath(); c.ellipse(x, p.y, p.r * .55, p.r * 1.5, 0, 0, 7); c.fill();
+        }
+        raf = requestAnimationFrame(quadro);
+    };
+    new IntersectionObserver(([x]) => { vivo = x.isIntersecting; if (vivo && !raf) raf = requestAnimationFrame(quadro); }).observe(cv);
+})();
+
+/* ==================== Mesa que gira (cardápios por ocasião) ==================== */
+/* Lê os <article class="roda-menu">, monta as abas, e ao trocar gira o prato para fora e o novo para dentro.
+   Setas, abas, setas do teclado e arrastar o prato para o lado trocam o cardápio. */
+(() => {
+    const roda = document.getElementById('mesa-menu');
+    if (!roda) return;
+    const menus = [...roda.querySelectorAll('.roda-menu')];
+    const abas = roda.querySelector('.roda__abas'), info = roda.querySelector('.roda__info'), img = roda.querySelector('.roda__principal');
+    const nome = (m) => m.querySelector('h3').textContent.trim();
+    const foto = (m) => m.querySelector('.roda-menu__imagem').getAttribute('src');
+    let i = 0, giro = 0;
+    menus.forEach((m, k) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = nome(m);
+        b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', m.id); b.setAttribute('aria-selected', k === 0); b.tabIndex = k ? -1 : 0;
+        b.onclick = () => ir(k);
+        abas.append(b);
+        m.setAttribute('role', 'tabpanel');
+    });
+    const vizinhos = () => {
+        for (const [sel, passo, verbo] of [['.seta--ant', -1, 'Anterior'], ['.seta--seg', 1, 'Próximo']]) {
+            const m = menus[(i + passo + menus.length) % menus.length], b = roda.querySelector(sel);
+            b.querySelector('img').src = foto(m);
+            b.querySelector('span').textContent = nome(m);
+            b.setAttribute('aria-label', `${verbo}: ${nome(m)}`);
+        }
+    };
+    const mostrar = () => {
+        menus.forEach((m, k) => m.classList.toggle('ativo', k === i));
+        roda.style.setProperty('--fundo', menus[i].dataset.fundo);
+    };
+    function ir(n, sentido) {
+        n = (n + menus.length) % menus.length;
+        if (n === i) return;
+        sentido = sentido || (n > i ? 1 : -1);
+        i = n;
+        vizinhos();
+        [...abas.children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+        const src = foto(menus[i]);
+        if (CALMO) { img.src = src; mostrar(); return; }
+        const vez = ++giro;
+        info.classList.add('troca');
+        roda.style.setProperty('--fundo', menus[i].dataset.fundo);
+        img.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-40 * sentido}%) rotate(${-140 * sentido}deg) scale(.7)`, opacity: 0 }], { duration: 380, easing: 'ease-in', fill: 'forwards' }).finished.then(() => {
+            if (vez !== giro) return;
+            img.src = src; mostrar(); info.classList.remove('troca');
+            img.getAnimations().forEach((a) => a.cancel());
+            img.animate([{ transform: `translateX(${40 * sentido}%) rotate(${140 * sentido}deg) scale(.7)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 700, easing: 'cubic-bezier(.22,.8,.2,1)' });
+        }).catch(() => {});
+    }
+    menus.forEach((m) => { new Image().src = foto(m); });
+    vizinhos(); mostrar();
+    roda.querySelector('.seta--ant').onclick = () => ir(i - 1, -1);
+    roda.querySelector('.seta--seg').onclick = () => ir(i + 1, 1);
+    abas.addEventListener('keydown', (e) => {
+        const s = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!s) return;
+        ir(i + s, s); abas.children[i].focus();
+    });
+    let x0 = null;
+    const prato = roda.querySelector('.roda__prato');
+    prato.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    prato.addEventListener('pointerup', (e) => {
+        if (x0 !== null && Math.abs(e.clientX - x0) > 40) { const s = e.clientX < x0 ? 1 : -1; ir(i + s, s); }
+        x0 = null;
+    });
+})();
+
+/* ==================== Vitrine em painéis + lupa ==================== */
+/* O painel aberto mostra uma barra de 5 s e passa para o próximo. Para com o mouse em cima.
+   Clicar no painel aberto abre a foto na lupa. */
+(() => {
+    const faixa = document.querySelector('.paineis');
+    if (!faixa) return;
+    const lupa = document.querySelector('.lupa');
+    const paineis = [...faixa.children];
+    let atual = 0, visivel = false, parado = false;
+    const abrir = (k) => {
+        atual = (k + paineis.length) % paineis.length;
+        paineis.forEach((p, i) => { p.classList.toggle('ativo', i === atual); p.setAttribute('aria-pressed', i === atual); });
+    };
+    const estado = () => faixa.classList.toggle('anda', visivel && !parado && !CALMO && !lupa?.open);
+    paineis.forEach((p, i) => {
+        p.addEventListener('click', () => {
+            if (i !== atual) return abrir(i);
+            if (!lupa) return;
+            const foto = p.querySelector('img');
+            lupa.querySelector('img').src = foto.src;
+            lupa.querySelector('img').alt = foto.alt;
+            lupa.querySelector('p').textContent = foto.alt;
+            lupa.showModal(); estado();
+        });
+        p.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') abrir(i); });
+        p.addEventListener('animationend', (e) => { if (e.animationName === 'enche') abrir(i + 1); });
+    });
+    faixa.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { parado = true; estado(); } });
+    faixa.addEventListener('pointerleave', () => { parado = false; estado(); });
+    new IntersectionObserver(([x]) => { visivel = x.isIntersecting; estado(); }, { threshold: .3 }).observe(faixa);
+    if (lupa) {
+        lupa.querySelector('.lupa__fechar').onclick = () => lupa.close();
+        lupa.addEventListener('click', (e) => { if (e.target === lupa) lupa.close(); });
+        lupa.addEventListener('close', estado);
+    }
+})();
+
+/* ==================== Folha parada sobre a vitrine: desfoca com a rolagem (.vitrine__foco) ==================== */
+(() => {
+    const foco = document.querySelector('.vitrine__foco');
+    if (!foco || CALMO) return;
+    const desfocar = () => {
+        const t = Math.min(1, Math.max(0, (innerHeight * .65 - foco.getBoundingClientRect().top) / (innerHeight * .65)));
+        foco.style.filter = `blur(${(t * 8).toFixed(2)}px) drop-shadow(0 12px 10px rgba(0,0,0,.35))`;
+    };
+    addEventListener('scroll', desfocar, { passive: true });
+    desfocar();
+})();
+
+/* ==================== Folhas que caem (.cai) ==================== */
+/* Surgem de mansinho, balançam sozinhas e caem acompanhando a rolagem, com inércia.
+   No computador, a folha da vitrine atravessa a página até a faixa das mãos servindo. */
+(() => {
+    const folhas = [...document.querySelectorAll('.cai')];
+    if (!folhas.length || CALMO) return;
+    const longa = document.querySelector('.vitrine > .cai'), casa = longa?.parentElement;
+    const destino = document.querySelector('.servir');
+    const limitar = (v) => Math.min(1, Math.max(0, v));
+    const estado = folhas.map((el, i) => ({ el, t: null, fase: i * 2.1 }));
+    const morar = () => {
+        const viaja = !CELULAR.matches && !!destino && !!longa;
+        if (!longa || viaja === (longa.parentElement === document.body)) return viaja;
+        (viaja ? document.body : casa).append(longa);
+        longa.classList.toggle('cai--viaja', viaja);
+        if (!viaja) longa.style.left = longa.style.top = '';
+        return viaja;
+    };
+    let antes = performance.now();
+    const quadro = (agora) => {
+        const dt = Math.min(64, agora - antes);
+        antes = agora;
+        const viaja = morar();
+        for (const f of estado) {
+            const el = f.el, longe = el === longa && viaja;
+            let alvo, x0, y0, x1, y1;
+            if (longe) {
+                const v = casa.getBoundingClientRect(), d = destino.getBoundingClientRect();
+                x0 = v.right - 48; y0 = v.bottom + scrollY - 260;
+                x1 = Math.min(v.right - 24, document.documentElement.clientWidth - 140); y1 = d.top + scrollY + d.height * .5;
+                const s0 = y0 - innerHeight * .9, s1 = y1 - innerHeight * .4;
+                alvo = limitar((scrollY - s0) / (s1 - s0));
+            } else {
+                const ancora = el.parentElement.getBoundingClientRect().top + el.offsetTop;
+                alvo = limitar((innerHeight - ancora) / innerHeight);
+            }
+            f.t = f.t === null ? alvo : f.t + (alvo - f.t) * (1 - Math.exp(-dt / 260));
+            const t = f.t, s = agora / 1000 + f.fase;
+            const balancoX = Math.sin(s * .9) * 10 + Math.sin(t * 8) * 22, balancoY = Math.sin(s * 1.4) * 7;
+            if (longe) {
+                el.style.left = (x0 + (x1 - x0) * t).toFixed(1) + 'px';
+                el.style.top = (y0 + (y1 - y0) * t).toFixed(1) + 'px';
+            }
+            const queda = longe ? 0 : t * (CELULAR.matches ? 170 : 260);
+            el.style.translate = `${balancoX.toFixed(1)}px ${(queda + balancoY).toFixed(1)}px`;
+            el.style.rotate = (20 + t * (longe ? 220 : 140) + Math.sin(s * 1.1) * 14).toFixed(1) + 'deg';
+            el.style.opacity = limitar(t / .22).toFixed(3);
+            el.style.filter = `blur(${(t * 6).toFixed(2)}px) drop-shadow(0 12px 10px rgba(0,0,0,.3))`;
+        }
+        requestAnimationFrame(quadro);
+    };
+    requestAnimationFrame(quadro);
+})();
+
+/* ==================== Fumaça nos pratos (.servir e .passo__prato) ==================== */
+/* Fios de fumaça nascem na comida, sobem, se espalham e somem. Só rodam com o prato na tela. */
+(() => {
+    if (CALMO) return;
+    const sorte = (a, b) => a + Math.random() * (b - a);
+    [...document.querySelectorAll('.passo__prato, .servir')].forEach((alvo, n) => {
+        const cv = Object.assign(document.createElement('canvas'), { width: 320, height: 400, className: 'fumo' });
+        cv.setAttribute('aria-hidden', 'true');
+        alvo.append(cv);
+        const c = cv.getContext('2d');
+        const novo = (idade) => ({ x: sorte(110, 210), y: sorte(220, 285), vida: sorte(3600, 5600), t: idade, f: sorte(0, 6.28), a: sorte(22, 38), alto: sorte(60, 100) });
+        const fios = Array.from({ length: 7 }, (_, i) => novo(i * 650 + n * 230));
+        let vivo = false, raf = 0, antes = 0;
+        const quadro = (agora) => {
+            raf = 0;
+            if (!vivo) return;
+            const dt = Math.min(50, agora - antes || 16);
+            antes = agora;
+            c.clearRect(0, 0, 320, 400);
+            c.lineCap = 'round';
+            for (let i = 0; i < fios.length; i++) {
+                let p = fios[i];
+                p.t += dt;
+                if (p.t > p.vida) p = fios[i] = novo(0);
+                const k = p.t / p.vida, forca = Math.sin(Math.PI * k), escala = .6 + k * .9, base = p.y - k * 150;
+                for (let s = 0; s < 18; s++) {
+                    const u = s / 18;
+                    const ponto = (v) => [p.x + Math.sin(v * 5 + p.f + p.t / 900) * p.a * v * escala, base - v * p.alto * escala];
+                    c.strokeStyle = `rgba(255,253,248,${(forca * Math.sin(Math.PI * (u + .03)) * .34).toFixed(3)})`;
+                    c.lineWidth = (7 + u * 20) * escala;
+                    c.beginPath(); c.moveTo(...ponto(u)); c.lineTo(...ponto(u + 1 / 18)); c.stroke();
+                }
+            }
+            raf = requestAnimationFrame(quadro);
+        };
+        new IntersectionObserver(([x]) => { vivo = x.isIntersecting; if (vivo && !raf) { antes = 0; raf = requestAnimationFrame(quadro); } }).observe(alvo);
+    });
+})();
+
+/* ==================== Como funciona: entrada dos passos e passos empilhados no celular ==================== */
+/* No computador cada passo entra suave ao aparecer. No celular a seção fica presa e os passos
+   trocam um pelo outro com a rolagem, com pontos de progresso embaixo. */
+(() => {
+    const processo = document.querySelector('.processo');
+    if (!processo || CALMO) return;
+    const passos = [...processo.querySelectorAll('.passo')];
+    const obs = new IntersectionObserver((itens) => {
+        for (const it of itens) if (it.isIntersecting) { it.target.classList.add('entrou'); obs.unobserve(it.target); }
+    }, { rootMargin: '0px 0px -24px 0px' });
+    passos.forEach((li) => { if (li.getBoundingClientRect().top >= innerHeight) { li.classList.add('entrando'); obs.observe(li); } });
+    let pontos = null;
+    const pintar = () => {
+        if (!pontos) return;
+        const r = processo.getBoundingClientRect();
+        const p = Math.min(.999, Math.max(0, -r.top / (r.height - innerHeight)));
+        const k = Math.floor(p * passos.length);
+        passos.forEach((li, i) => { li.classList.toggle('agora', i === k); li.classList.toggle('foi', i < k); pontos.children[i].classList.toggle('agora', i === k); });
+    };
+    const ajustar = () => {
+        if (CELULAR.matches && !pontos) {
+            const fixo = Object.assign(document.createElement('div'), { className: 'fixo' });
+            pontos = Object.assign(document.createElement('div'), { className: 'pontos' });
+            pontos.setAttribute('aria-hidden', 'true');
+            passos.forEach((li) => { li.classList.remove('entrando'); li.classList.add('entrou'); pontos.append(document.createElement('i')); });
+            fixo.append(...processo.children, pontos);
+            processo.append(fixo);
+            processo.classList.add('passa');
+            pintar();
+        } else if (!CELULAR.matches && pontos) {
+            pontos.remove(); pontos = null;
+            const fixo = processo.querySelector('.fixo');
+            processo.append(...fixo.children);
+            fixo.remove();
+            processo.classList.remove('passa');
+            passos.forEach((li) => li.classList.remove('agora', 'foi'));
+        }
+    };
+    CELULAR.addEventListener('change', ajustar);
+    addEventListener('scroll', pintar, { passive: true });
+    addEventListener('resize', pintar);
+    ajustar();
+})();
+
+/* ==================== Formulário: rótulos flutuantes, lista de ocasiões e calendário ==================== */
+(() => {
+    const form = document.getElementById('pedido');
+    if (!form) return;
+    const campos = {};
+    for (const el of form.querySelectorAll('input, select, textarea')) {
+        const caixa = el.closest('.campo');
+        campos[el.id] = { el, caixa };
+        const marcar = () => caixa.classList.toggle('tem', !!el.value);
+        el.addEventListener('input', marcar);
+        el.addEventListener('change', marcar);
+    }
+    let aberto = null;
+    const fechar = (foco) => {
+        if (!aberto) return;
+        aberto.painel.remove();
+        aberto.botao.setAttribute('aria-expanded', 'false');
+        if (foco) aberto.botao.focus();
+        aberto = null;
+    };
+    const escolhedor = (id, encher) => {
+        const { el, caixa } = campos[id];
+        const botao = Object.assign(document.createElement('button'), { type: 'button', className: 'escolha', id: id + '-botao' });
+        botao.setAttribute('aria-expanded', 'false');
+        botao.setAttribute('aria-labelledby', id + '-rotulo ' + botao.id);
+        el.classList.add('nativo'); el.tabIndex = -1; el.after(botao);
+        el.focus = () => botao.focus();
+        caixa.querySelector('label').addEventListener('click', (e) => { e.preventDefault(); botao.click(); });
+        const pintar = () => {
+            let texto = '';
+            if (el.value) texto = id === 'data' ? el.value.split('-').reverse().join('/') : el.selectedOptions[0].textContent;
+            botao.textContent = texto || ' ';
+            caixa.classList.toggle('tem', !!el.value);
+        };
+        const gravar = (valor) => { el.value = valor; el.dispatchEvent(new Event('input', { bubbles: true })); pintar(); fechar(true); };
+        botao.addEventListener('click', () => {
+            const era = aberto?.botao === botao;
+            fechar();
+            if (era) return;
+            const painel = Object.assign(document.createElement('div'), { className: 'painel-escolha' });
+            encher(painel, el, gravar);
+            botao.after(painel);
+            botao.setAttribute('aria-expanded', 'true');
+            aberto = { botao, painel, caixa };
+            (painel.querySelector('[aria-selected=true],[aria-pressed=true]') || painel.querySelector('.opcao, .dias button:not(:disabled)'))?.focus({ preventScroll: true });
+        });
+        pintar();
+    };
+    document.addEventListener('pointerdown', (e) => { if (aberto && !aberto.caixa.contains(e.target)) fechar(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(true); });
+    form.addEventListener('focusin', (e) => { if (aberto && !aberto.caixa.contains(e.target)) fechar(); });
+
+    escolhedor('ocasiao', (painel, el, gravar) => {
+        painel.setAttribute('role', 'listbox');
+        for (const o of [...el.options].filter((o) => o.textContent.trim())) {
+            const b = Object.assign(document.createElement('button'), { type: 'button', className: 'opcao', textContent: o.textContent });
+            b.setAttribute('role', 'option');
+            b.setAttribute('aria-selected', o.value === el.value);
+            b.onclick = () => gravar(o.value);
+            painel.append(b);
+        }
+    });
+
+    const iso = (d) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+    const hoje = new Date();
+    const data = campos.data.el;
+    data.min = iso(hoje);
+    data.max = iso(new Date(hoje.getFullYear() + 5, hoje.getMonth(), hoje.getDate()));
+    escolhedor('data', (painel, el, gravar) => {
+        const min = el.min, max = el.max;
+        const base = new Date((el.value || min) + 'T12:00');
+        let ano = base.getFullYear(), mes = base.getMonth();
+        const desenhar = (passo) => {
+            const d = new Date(ano, mes + (passo || 0), 1, 12);
+            ano = d.getFullYear(); mes = d.getMonth();
+            const topo = Object.assign(document.createElement('div'), { className: 'mes' }), grade = Object.assign(document.createElement('div'), { className: 'dias' });
+            const seta = (sinal, nome, simbolo, travada) => {
+                const b = Object.assign(document.createElement('button'), { type: 'button', textContent: simbolo, disabled: travada });
+                b.setAttribute('aria-label', nome);
+                b.style.visibility = travada ? 'hidden' : '';
+                b.onclick = () => { desenhar(sinal); painel.querySelector(`[aria-label="${nome}"]`).focus({ preventScroll: true }); };
+                return b;
+            };
+            const nomeMes = d.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+            topo.append(seta(-1, 'Mês anterior', '‹', iso(d) <= min), Object.assign(document.createElement('strong'), { textContent: nomeMes[0].toUpperCase() + nomeMes.slice(1) }), seta(1, 'Próximo mês', '›', iso(new Date(ano, mes + 1, 1, 12)) > max));
+            for (const s of ['S', 'T', 'Q', 'Q', 'S', 'S', 'D']) grade.append(Object.assign(document.createElement('span'), { textContent: s }));
+            for (let k = 0; k < (d.getDay() + 6) % 7; k++) grade.append(document.createElement('i'));
+            for (let n = 1; n <= new Date(ano, mes + 1, 0).getDate(); n++) {
+                const dia = iso(new Date(ano, mes, n, 12));
+                const b = Object.assign(document.createElement('button'), { type: 'button', textContent: String(n), disabled: dia < min || dia > max });
+                b.setAttribute('aria-label', n + ' de ' + nomeMes);
+                b.setAttribute('aria-pressed', dia === el.value);
+                b.onclick = () => gravar(dia);
+                grade.append(b);
+            }
+            painel.replaceChildren(topo, grade);
+        };
+        desenhar(0);
+    });
+})();
+
+/* ==================== Formulário: confere os campos e monta a mensagem do WhatsApp ==================== */
+(() => {
+    const form = document.getElementById('pedido');
+    if (!form) return;
+    const $ = (id) => document.getElementById(id);
+    const numero = /^[1-9][0-9]{7,14}$/.test(window.CONFIG_PAGINA?.whatsapp || '') && !/^5500+$/.test(window.CONFIG_PAGINA.whatsapp) ? window.CONFIG_PAGINA.whatsapp : '';
+    const erros = { nome: 'Escreva o seu nome.', ocasiao: 'Escolha uma ocasião.', pessoas: 'Escreva um número entre 1 e 10000.', data: 'Escolha a data do evento.', local: 'Escreva a cidade do evento.' };
+    const conferir = (campo) => {
+        const valor = campo.value.trim();
+        const pessoasOk = campo.name !== 'pessoas' || (/^[0-9]+$/.test(valor) && +valor >= 1 && +valor <= 10000);
+        const ok = campo.validity.valid && pessoasOk && !!valor;
+        let msg = erros[campo.name];
+        if (campo.name === 'data' && campo.validity.rangeUnderflow) msg = 'Escolha a data de hoje ou uma data futura.';
+        $('erro-' + campo.name).hidden = ok;
+        $('erro-' + campo.name).textContent = ok ? '' : msg;
+        if (ok) campo.removeAttribute('aria-invalid'); else campo.setAttribute('aria-invalid', 'true');
+        return ok;
+    };
+    form.addEventListener('input', (e) => { if (e.target.hasAttribute('aria-invalid')) conferir(e.target); $('resultado').hidden = true; });
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const invalidos = Object.keys(erros).map((k) => form.elements.namedItem(k)).filter((c) => !conferir(c));
+        if (invalidos.length) { invalidos[0].focus(); return; }
+        const ler = (k) => form.elements.namedItem(k).value.trim();
+        const ocasiao = form.elements.namedItem('ocasiao');
+        const mensagem = [
+            window.CONFIG_PAGINA?.mensagem || 'Olá! Gostaria de pedir um orçamento.',
+            'Nome: ' + ler('nome'),
+            'Ocasião: ' + ocasiao.selectedOptions[0].textContent.trim(),
+            'Convidados: ' + ler('pessoas'),
+            'Data: ' + ler('data').split('-').reverse().join('/'),
+            'Cidade: ' + ler('local'),
+            ler('detalhes') && 'Detalhes: ' + ler('detalhes'),
+        ].filter(Boolean).join('\n');
+        $('mensagem').value = mensagem;
+        $('destino').textContent = numero ? 'Confira a mensagem e envie pelo WhatsApp.' : 'O número de WhatsApp ainda não foi configurado. Copie a mensagem e envie por onde preferir.';
+        if (numero) $('enviar').href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(mensagem);
+        $('enviar').hidden = !numero;
+        $('copiado').textContent = '';
+        form.hidden = true;
+        $('resultado').hidden = false;
+        $('titulo-resultado').focus();
+    });
+    $('editar').addEventListener('click', () => { $('resultado').hidden = true; $('copiado').textContent = ''; form.hidden = false; $('nome').focus(); });
+    $('copiar').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText($('mensagem').value); $('copiado').textContent = 'Mensagem copiada.'; }
+        catch { $('mensagem').focus(); $('mensagem').select(); $('copiado').textContent = 'Mensagem selecionada. Use o comando Copiar do aparelho.'; }
+    });
+})();
+
+</script>
+</body>
+</html>

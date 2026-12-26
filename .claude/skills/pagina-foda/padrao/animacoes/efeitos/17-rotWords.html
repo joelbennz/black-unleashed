@@ -1,0 +1,26 @@
+<!--
+  Efeito 17 · Palavras que se alternam (Texto tratado por partes)
+  A lista sobe dentro de uma janela da altura de uma linha e volta ao começo sem que ninguém perceba o pulo. Resolve o título que precisa dizer três coisas.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.rotWords(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="rotWords">
+        <div class="vm-text-zone"><div class="vm-rot"><span>Feito para</span>
+          <div class="vm-rot-win"><ul class="vm-rot-list"><li>marcas</li><li>campanhas</li><li>produtos</li></ul></div>
+        </div></div>
+      </div>
+
+<script>
+/* 17 */ FX.rotWords = function (box) {
+    var ul = box.querySelector(".vm-rot-list");
+    var items = Array.prototype.slice.call(ul.children);
+    ul.appendChild(items[0].cloneNode(true));
+    var n = items.length, i = 0;
+    setInterval(function () {
+      i++;
+      ul.style.transition = "transform .55s cubic-bezier(.22,1,.36,1)";
+      ul.style.transform = "translateY(" + (-i * 1.25) + "em)";
+      if (i === n) setTimeout(function () { ul.style.transition = "none"; ul.style.transform = "translateY(0)"; i = 0; }, 570);
+    }, 2000);
+  };
+// ligar: document.querySelectorAll('[data-fx="rotWords"]').forEach(function (el) { FX.rotWords(el, { replay: function () {} }); });
+</script>

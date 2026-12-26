@@ -1,0 +1,357 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Legendas",
+ "ordem_categorias": [
+  "Calma e conversa",
+  "Energia e gancho",
+  "Negócio e tech",
+  "Estética e lifestyle"
+ ],
+ "fonte": ".claude/skills/estudio-video/studio/captions/styles.json",
+ "ticket": "OPR-75",
+ "itens": [
+  {
+   "codigo": "video:legenda:arcade",
+   "nome": "Fliperama",
+   "categoria": "Negócio e tech",
+   "o_que_faz": "letra branca de pixel, como menu de videogame; a palavra do comentário dobra de tamanho",
+   "quando_usar": "Melhor para tech, IA e tutorial de ferramenta.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 1,
+   "estilo": "arcade",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:low-key",
+   "nome": "Discreta com título",
+   "categoria": "Calma e conversa",
+   "o_que_faz": "legenda pequena e calma que monta palavra a palavra, sob um título fixo em pílula",
+   "quando_usar": "Melhor para falando direto para a câmera, história.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 2,
+   "estilo": "low-key",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:field-notes",
+   "nome": "Caderno de campo",
+   "categoria": "Calma e conversa",
+   "o_que_faz": "serifa de livro, branca e calma, só com a primeira maiúscula",
+   "quando_usar": "Melhor para narração, viagem, peça reflexiva.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 3,
+   "estilo": "field-notes",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:anchor",
+   "nome": "Âncora de jornal",
+   "categoria": "Negócio e tech",
+   "o_que_faz": "sem serifa branca, forte e limpa, fixa num ponto",
+   "quando_usar": "Melhor para notícia, explicação, análise.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 4,
+   "estilo": "anchor",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:loud-lowercase",
+   "nome": "Minúscula gritada",
+   "categoria": "Energia e gancho",
+   "o_que_faz": "minúscula branca enorme e apertada",
+   "quando_usar": "Melhor para gancho de história, lifestyle.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 5,
+   "estilo": "loud-lowercase",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:vanity",
+   "nome": "Penteadeira",
+   "categoria": "Estética e lifestyle",
+   "o_que_faz": "serifa alta creme, palavras-chave em itálico amarelo",
+   "quando_usar": "Melhor para beleza, moda, tutorial.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 6,
+   "estilo": "vanity",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:bubblegum",
+   "nome": "Chiclete",
+   "categoria": "Estética e lifestyle",
+   "o_que_faz": "uma palavra rosa brilhando acima da cabeça, sob título rosa com floreio",
+   "quando_usar": "Melhor para lifestyle, diário, humor.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 7,
+   "estilo": "bubblegum",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:moodboard",
+   "nome": "Moodboard",
+   "categoria": "Estética e lifestyle",
+   "o_que_faz": "linha arredondada forte, linha fina em itálico embaixo e brilhinhos",
+   "quando_usar": "Melhor para conteúdo estético e listas de dicas, com ou sem rosto.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 8,
+   "estilo": "moodboard",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:golden-hour",
+   "nome": "Hora dourada",
+   "categoria": "Estética e lifestyle",
+   "o_que_faz": "legenda de cinema em itálico dourado, baixa no quadro",
+   "quando_usar": "Melhor para b-roll cinematográfico, filme de marca.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 9,
+   "estilo": "golden-hour",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:spec-sheet",
+   "nome": "Ficha técnica",
+   "categoria": "Negócio e tech",
+   "o_que_faz": "caixa-alta larga e pequena, etiquetas amarelas inclinadas para números",
+   "quando_usar": "Melhor para equipamento, review, tudo com preço.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 10,
+   "estilo": "spec-sheet",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:bold",
+   "nome": "Negrito",
+   "categoria": "Energia e gancho",
+   "o_que_faz": "minúscula pesada no peito; as palavras que importam vão gigantes atrás da cabeça",
+   "quando_usar": "Melhor para gancho, opinião, tudo com energia.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 11,
+   "estilo": "bold",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:cool-girl",
+   "nome": "Leve e solar",
+   "categoria": "Estética e lifestyle",
+   "o_que_faz": "minúscula pequena e calma com uma linha grande em itálico amarelo e brilhos",
+   "quando_usar": "Melhor para lifestyle, venda leve, marca pessoal.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 12,
+   "estilo": "cool-girl",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:cool-dude",
+   "nome": "Sóbria premium",
+   "categoria": "Calma e conversa",
+   "o_que_faz": "caixa-alta mínima e espaçada sobre uma palavra serifada pesada",
+   "quando_usar": "Melhor para entrevista de estúdio, premium e sóbrio.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 13,
+   "estilo": "cool-dude",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:karaoke",
+   "nome": "Karaokê",
+   "categoria": "Energia e gancho",
+   "o_que_faz": "caixa-alta larga sobre placa escura fosca",
+   "quando_usar": "Melhor para quem fala rápido, fundo poluído.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 14,
+   "estilo": "karaoke",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:signature",
+   "nome": "Assinatura",
+   "categoria": "Negócio e tech",
+   "o_que_faz": "caixa-alta branca larga; nos momentos fortes uma letra de marcador assina sobre itálico creme",
+   "quando_usar": "Melhor para negócio, oferta, chamada para ação.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 15,
+   "estilo": "signature",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:keyword",
+   "nome": "Palavra-chave",
+   "categoria": "Calma e conversa",
+   "o_que_faz": "uma linha limpa em minúscula com a palavra que importa em amarelo",
+   "quando_usar": "Melhor para reels falado do dia a dia (o padrão seguro).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 16,
+   "estilo": "keyword",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:weight-shift",
+   "nome": "Troca de peso",
+   "categoria": "Negócio e tech",
+   "o_que_faz": "uma fonte só: fina na entrada, preta e pesada na palavra que importa",
+   "quando_usar": "Melhor para limpo e moderno, produto e tech.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 17,
+   "estilo": "weight-shift",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:terminal",
+   "nome": "Terminal",
+   "categoria": "Negócio e tech",
+   "o_que_faz": "letra de código na entrada e uma palavra grande em serifa itálica",
+   "quando_usar": "Melhor para IA, código e conteúdo de quem constrói.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 18,
+   "estilo": "terminal",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:outline",
+   "nome": "Contorno",
+   "categoria": "Energia e gancho",
+   "o_que_faz": "caixa-alta condensada alta; a palavra que importa é só contorno",
+   "quando_usar": "Melhor para fitness, esporte, frase forte.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 19,
+   "estilo": "outline",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:legenda:viral-guy",
+   "nome": "Uma palavra por vez",
+   "categoria": "Calma e conversa",
+   "o_que_faz": "uma palavra creme calma por vez; as que importam ficam enormes",
+   "quando_usar": "Melhor para aula falada, passo a passo, premium e calmo.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Legendas",
+   "onde": ".claude/skills/estudio-video/studio/captions/styles.json",
+   "id_studio": 20,
+   "estilo": "viral-guy",
+   "aviso": "Prévia com a mesma frase em todos os estilos: “O espião, o copywriter de oferta, de conteúdo ou de conversa”.",
+   "previa": {
+    "tipo": "video"
+   }
+  }
+ ]
+}

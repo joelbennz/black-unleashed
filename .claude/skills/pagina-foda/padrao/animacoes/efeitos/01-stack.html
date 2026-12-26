@@ -1,0 +1,31 @@
+<!--
+  Efeito 01 · Cartões que empilham (Rolagem como controle)
+  Cada cartão trava no topo e o próximo sobe por cima. Os de baixo encolhem e escurecem, como papel empilhado de verdade. O arquivo entra uma vez e nunca mais é lido do zero. Você mexe no limite e o resultado muda na hora. A prévia mostra apenas o que sobrou. Com cópia de segurança do original guardada antes.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.stack(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage vm-stage--scroll vm-stage--tall" data-fx="stack">
+        <div class="vm-stack">
+          <div class="vm-card"><i>ETAPA 01</i><h4>Receber</h4><p>O arquivo entra uma vez e nunca mais é lido do zero.</p></div>
+          <div class="vm-card"><i>ETAPA 02</i><h4>Calibrar</h4><p>Você mexe no limite e o resultado muda na hora.</p></div>
+          <div class="vm-card"><i>ETAPA 03</i><h4>Conferir</h4><p>A prévia mostra apenas o que sobrou.</p></div>
+          <div class="vm-card"><i>ETAPA 04</i><h4>Exportar</h4><p>Com cópia de segurança do original guardada antes.</p></div>
+          <div class="vm-stack-sp"></div>
+        </div>
+      </div>
+
+<script>
+/* 01 */ FX.stack = function (box) {
+    var cards = box.querySelectorAll(".vm-card");
+    onScroll(box, function () {
+      cards.forEach(function (c, i) {
+        var r = c.getBoundingClientRect(), behind = 0;
+        for (var j = i + 1; j < cards.length; j++)
+          if (cards[j].getBoundingClientRect().top < r.bottom) behind++;
+        c.style.transform = "scale(" + (1 - behind * 0.045) + ")";
+        c.style.filter = "brightness(" + (1 - behind * 0.07) + ")";
+        c.style.zIndex = i;
+      });
+    });
+  };
+// ligar: document.querySelectorAll('[data-fx="stack"]').forEach(function (el) { FX.stack(el, { replay: function () {} }); });
+</script>

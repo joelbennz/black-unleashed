@@ -1,0 +1,64 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "janela-chat",
+  "duracao": 9.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "entra": 0.2,
+    "m1": 0.8,
+    "m1_fim": 2.4,
+    "m2": 3.4,
+    "m3": 5.2,
+    "m4": 6.4,
+    "sai": 8.4
+  },
+  "titulo_janela": "Assistente",
+  "subtitulo": "estrategista",
+  "icone": "brilho",
+  "mensagens": [
+    {
+      "quem": "pessoa",
+      "texto": "Quero vender meu curso em 30 dias. Começo do zero.",
+      "palavra": "m1",
+      "modo": "palavra a palavra",
+      "fim": "m1_fim"
+    },
+    {
+      "quem": "assistente",
+      "texto": "Antes de começar, três perguntas: preço, meta e de onde você parte.",
+      "palavra": "m2",
+      "modo": "inteira"
+    },
+    {
+      "quem": "pessoa",
+      "texto": "R$ 297, 50 vendas, sem público.",
+      "palavra": "m3",
+      "modo": "inteira"
+    },
+    {
+      "quem": "assistente",
+      "texto": "Plano em 4 passos. Você aprova cada um.",
+      "palavra": "m4",
+      "modo": "inteira"
+    }
+  ],
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra · uma chave por mensagem · a chave 'fim' de quem é escrita palavra a palavra (opcional) · sai (opcional)",
+    "titulo_janela": "o nome na barra (texto simples; nada de nome ou logo de produto de terceiro)",
+    "subtitulo": "opcional: o rótulo pequeno ao lado do título",
+    "icone": "ícone da biblioteca (mensagem, brilho, pessoa...) ou um .svg da marca em assets/. Nunca logo de terceiro",
+    "mensagens": "quem (pessoa · assistente), texto (igual à fala ou ao que aparece na tela), palavra (chave de T), modo (inteira · palavra a palavra), fim (opcional: chave de T em que a última palavra aparece; sem ela, uma palavra a cada 0,16 s), digitando (false tira os três pontos antes da resposta)",
+    "rolagem": "automática: quando a conversa passa da altura, a janela rola até a última mensagem",
+    "altura": "opcional: altura da janela em px de referência (padrão 760; largura 800)",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "USO NORMAL: [x0, y0, x1, y1] do layout dividido (a pessoa desce e a peça fica na área de cima). Sem area, a peça se encaixa sozinha fora do rosto",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: barra, abre, msg, por_palavra, rola, digitando, sai (s)",
+    "escala_min": "opcional: a menor escala aceita (padrão 0,72). Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo, acima da legenda), nunca sobre a cabeça; as peças de altura flexível encurtam para caber"
+  }
+}

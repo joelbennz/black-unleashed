@@ -1,0 +1,74 @@
+/* BLACK UNLEASHED · carrossel-unleashed · look K3 folha-limpa · código original */
+.look-folha-limpa{--m:96px;--tinta:var(--paper-ink);--acento:var(--destaque-claro)}
+.look-folha-limpa .slide{background:var(--paper);color:var(--tinta);font-family:"Figtree",sans-serif}
+/* papel: leve variação de tom, sem textura pesada */
+.k3-papel{position:absolute;inset:0;z-index:-3;
+  background:radial-gradient(ellipse 80% 60% at 30% 20%,color-mix(in srgb,var(--paper) 100%,#fff 30%),var(--paper) 70%)}
+
+/* moldura fina e marcas nos cantos */
+.k3-moldura{position:absolute;inset:48px;border:2px solid color-mix(in srgb,var(--tinta) 22%,transparent);z-index:1;pointer-events:none}
+.k3-canto{position:absolute;width:44px;height:44px;border-color:var(--acento);border-style:solid;border-width:0;z-index:2}
+.k3-canto.c1{left:34px;top:34px;border-left-width:4px;border-top-width:4px}
+.k3-canto.c2{right:34px;top:34px;border-right-width:4px;border-top-width:4px}
+.k3-canto.c3{left:34px;bottom:34px;border-left-width:4px;border-bottom-width:4px}
+.k3-canto.c4{right:34px;bottom:34px;border-right-width:4px;border-bottom-width:4px}
+
+.k3-topo,.k3-rodape{position:absolute;left:var(--m);right:var(--m);display:flex;justify-content:space-between;align-items:center;
+  font:500 24px "JetBrains Mono",monospace;letter-spacing:.06em;color:color-mix(in srgb,var(--tinta) 62%,transparent);text-transform:lowercase}
+.k3-topo{top:84px}
+.k3-rodape{bottom:84px}
+.k3-rodape .fig-arrasta{position:static;--fig-pilula:var(--tinta);--fig-pilula-tinta:var(--paper);font-size:24px;padding:12px 22px}
+
+.k3-titulo{font-weight:800;font-size:112px;line-height:1.0;letter-spacing:-.04em;color:var(--tinta)}
+.k3-titulo .dq{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--acento);font-size:1.12em;line-height:.9}
+.k3-apoio{font-weight:500;font-size:44px;line-height:1.3;color:color-mix(in srgb,var(--tinta) 78%,transparent);letter-spacing:-.01em}
+.k3-apoio .forte{font-weight:800;color:var(--tinta)}
+
+.k3-z-titulo{left:var(--m);right:var(--m);top:170px;height:520px;justify-content:flex-end}
+.k3-z-apoio{left:var(--m);right:var(--m);top:730px;height:420px;justify-content:flex-start}
+.k3-traco{width:120px;height:6px;background:var(--acento);margin:0 0 34px}
+
+/* capa: título grande embaixo, foto num quadro no alto */
+.tipo-capa .k3-z-titulo{top:170px;height:760px}
+.tipo-capa .k3-titulo{font-size:136px}
+.tipo-capa .k3-z-apoio{top:960px;height:200px}
+.k3-quadro{position:absolute;left:var(--m);right:var(--m);top:150px;height:520px;overflow:hidden;border:2px solid var(--tinta);z-index:0}
+.k3-quadro img{width:100%;height:100%;object-fit:cover;display:block}
+.k3-com-foto .k3-z-titulo{top:700px;height:330px;justify-content:flex-start}
+.k3-com-foto .k3-titulo{font-size:96px}
+.k3-com-foto .k3-z-apoio{top:1040px;height:150px}
+.tipo-capa.k3-com-foto .k3-z-titulo{height:330px}
+
+/* lista: passos numerados */
+.k3-z-lista-titulo{left:var(--m);right:var(--m);top:160px;height:340px;justify-content:flex-end}
+.tipo-lista .k3-titulo{font-size:96px}
+.k3-z-itens{left:var(--m);right:var(--m);top:540px;height:650px;justify-content:center}
+.k3-item{display:flex;gap:30px;align-items:baseline;padding:26px 0;border-top:2px solid color-mix(in srgb,var(--tinta) 14%,transparent)}
+.k3-item-n{font:italic 400 92px/0.8 "Instrument Serif",serif;color:var(--acento);flex:0 0 74px}
+.k3-item .item-txt{font-weight:650;font-size:46px;line-height:1.22;letter-spacing:-.015em}
+
+/* número */
+.k3-z-numero{left:var(--m);right:var(--m);top:150px;height:440px;justify-content:flex-end}
+.k3-numero{font:italic 400 380px/.82 "Instrument Serif",serif;color:var(--acento);letter-spacing:-.03em;white-space:nowrap}
+.k3-z-num-titulo{left:var(--m);right:var(--m);top:620px;height:300px}
+.tipo-numero .k3-titulo{font-size:84px}
+.tipo-numero .k3-z-apoio{top:950px;height:220px}
+
+/* caixa (copie e cole) */
+.k3-z-caixa{left:var(--m);right:var(--m);top:720px;height:330px;justify-content:center}
+.k3-caixa{border:2px solid var(--tinta);padding:30px 34px 34px;position:relative;background:color-mix(in srgb,var(--paper) 70%,#fff 30%)}
+.k3-caixa-rot{font:600 22px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acento);margin-bottom:14px}
+.k3-caixa-txt{font:500 36px/1.38 "JetBrains Mono",monospace}
+.k3-z-caixa ~ .k3-z-apoio{top:1070px;height:110px}
+
+/* frase */
+.tipo-frase .k3-z-titulo{top:200px;height:720px;justify-content:center}
+.tipo-frase .k3-titulo{font-size:120px;letter-spacing:-.045em}
+.k3-aspas{font:italic 400 260px/.6 "Instrument Serif",serif;color:var(--acento);height:110px}
+
+/* cta */
+.k3-chamada{align-self:flex-start;background:var(--tinta);color:var(--paper);font-weight:800;font-size:58px;letter-spacing:-.02em;
+  padding:22px 40px 26px;border-radius:999px;margin-bottom:30px;max-width:100%}
+.tipo-cta .k3-z-titulo{height:560px}
+.tipo-cta .k3-z-apoio{top:760px;height:380px}
+.look-folha-limpa .fig-selo-salva{--fig-fonte:"JetBrains Mono"}

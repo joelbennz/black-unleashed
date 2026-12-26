@@ -1,0 +1,72 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "legendas/assinatura",
+  "duracao": 4.4,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "f1": [
+      [
+        "Você",
+        0.2
+      ],
+      [
+        "grava",
+        0.42
+      ],
+      [
+        "do",
+        0.72
+      ],
+      [
+        "seu",
+        0.84
+      ],
+      [
+        "jeito",
+        1.02
+      ]
+    ],
+    "f2": [
+      [
+        "e",
+        2.0
+      ],
+      [
+        "sai",
+        2.12
+      ],
+      [
+        "editado",
+        2.36
+      ],
+      [
+        "como",
+        2.86
+      ],
+      [
+        "agência",
+        3.1,
+        3.95
+      ]
+    ]
+  },
+  "chaves": {
+    "f2": "agência"
+  },
+  "posicao": "auto",
+  "esconde": [],
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "uma chave por frase, com as palavras [[texto, t], ...] no tempo medido (palavras_onda.py), relativo ao início da cena; um 3º número opcional = fim da palavra. Frase longa quebra sozinha em até 2 linhas (max_car) e vira duas legendas seguidas",
+    "chaves": "{frase: palavra-chave} (a que o plano de cenas marca, no máximo 1 por frase)",
+    "posicao": "abaixo (do queixo) · acima (da cabeça) · auto (onde sobra mais espaço)",
+    "esconde": "[[t0, t1], ...] onde uma peça já escreve a mesma fala",
+    "fonte_extra_permitida": "true só se a marca permite fonte a mais: a serifa e a manuscrita caem para Instrument Serif e Caveat (fallback do DNA Editorial); senão usam as da marca",
+    "rosto": "o trecho do rosto.json (posição da legenda)",
+    "ritmo": "opcional: tempos dos movimentos (s) que a folha pedir para mudar; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

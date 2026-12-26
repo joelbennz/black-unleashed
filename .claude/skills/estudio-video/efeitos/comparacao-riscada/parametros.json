@@ -1,0 +1,26 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "comparacao-riscada",
+  "duracao": 6.5,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "titulo": 0.2, "l1": 0.6, "l2": 1.6, "l3": 2.6, "risca": 3.8, "carimbo": 4.5, "sai": 5.9 },
+  "titulo": "Para aprender sozinho, você pagaria",
+  "linhas": [
+    { "rotulo": "uma escola de panificação", "valor": "R$ 2 a 4 mil", "palavra": "l1" },
+    { "rotulo": "aulas particulares com um padeiro", "valor": "R$ 300", "sufixo": "/hora", "palavra": "l2" },
+    { "rotulo": "farinha jogada fora errando", "valor": "R$ 150", "sufixo": "/mês", "detalhe": "e meses até o primeiro pão bonito", "palavra": "l3" }
+  ],
+  "carimbo": { "texto": "Nem perto disso", "palavra": "carimbo" },
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "titulo (opcional) · uma chave por linha (a que a linha usa em 'palavra') · risca (a palavra em que os riscos passam; sem ela, meio segundo antes do carimbo) · carimbo · sai (opcional). Tempos relativos ao início da peça",
+    "titulo": "opcional: o rótulo em cima das linhas (fonte de rótulo, cor numero)",
+    "linhas": "rotulo (o que seria pago, igual à fala) · valor (texto como foi dito: 'R$ 2 a 4 mil') · sufixo (opcional, pequeno: '/mês') · detalhe (opcional, linha pequena na cor de destaque; entra com a linha ou em palavra_detalhe) · palavra (chave de T) · risca (opcional: chave própria do risco desta linha) · riscar: false (opcional: linha que não leva risco)",
+    "carimbo": "texto (\\n quebra a linha) e palavra. Bate numa faixa reservada abaixo das linhas: nunca cobre valor nem rótulo. Sem carimbo, a faixa não existe",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] do layout dividido (uso normal)",
+    "escala_min": "opcional: escala mínima no encaixe automático (padrão 0,72)",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: revela, risco, entre_riscos, carimbo, sai (s)"
+  }
+}

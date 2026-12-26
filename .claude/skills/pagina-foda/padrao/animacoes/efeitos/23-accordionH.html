@@ -1,0 +1,23 @@
+<!--
+  Efeito 23 · Painéis que cedem espaço (Listas e layout)
+  Um painel abre e os outros encolhem. O JavaScript só troca a classe, a divisão do espaço quem resolve é o CSS, o que mantém tudo fluido.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.accordionH(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="accordionH">
+        <div class="vm-panels">
+          <div class="vm-panel">Marca</div><div class="vm-panel">Web</div>
+          <div class="vm-panel">Motion</div><div class="vm-panel">Conteúdo</div>
+        </div>
+      </div>
+
+<script>
+/* 23 */ FX.accordionH = function (box) {
+    var panels = box.querySelectorAll(".vm-panel");
+    panels[0].classList.add("on");
+    panels.forEach(function (p) {
+      var open = function () { panels.forEach(function (q) { q.classList.remove("on"); }); p.classList.add("on"); };
+      p.addEventListener("pointerenter", open); p.addEventListener("click", open);
+    });
+  };
+// ligar: document.querySelectorAll('[data-fx="accordionH"]').forEach(function (el) { FX.accordionH(el, { replay: function () {} }); });
+</script>

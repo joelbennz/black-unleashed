@@ -1,0 +1,13 @@
+arquivo: shuffle.svg
+papel: ícone de traço
+autor: Lucide Icons and Contributors
+pagina: https://lucide.dev/icons/shuffle
+download: https://registry.npmjs.org/lucide-static/-/lucide-static-1.61.0.tgz
+pacote: lucide-static 1.61.0
+texto_da_licenca_na_fonte: ISC License. Copyright (c) 2027 Lucide Icons and Contributors. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+licenca: ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)
+licenca_original: LICENSE-lucide.txt
+nome_original: shuffle.svg
+sha256: 572ed23bff9ac3c0dc95ea539c4bc74d32af8aaea0159be7afc8a7d08211f4b4
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

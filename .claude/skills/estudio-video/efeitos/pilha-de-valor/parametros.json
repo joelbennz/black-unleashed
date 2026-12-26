@@ -1,0 +1,78 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "pilha-de-valor",
+  "duracao": 8.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "titulo": 0.15,
+    "i1": 0.4,
+    "i2": 1.3,
+    "s1": 2.1,
+    "s2": 2.8,
+    "fecha": 3.8,
+    "i3": 4.3,
+    "i4": 5.2,
+    "sai": 7.1
+  },
+  "titulo": "O que você leva",
+  "itens": [
+    {
+      "texto": "O método completo",
+      "detalhe": "do primeiro passo ao resultado",
+      "icone": "documento",
+      "palavra": "i1"
+    },
+    {
+      "texto": "Os 4 especialistas",
+      "detalhe": "cada um com o seu trabalho",
+      "icone": "pessoa",
+      "palavra": "i2",
+      "sub_titulo": "por exemplo:",
+      "sub": [
+        {
+          "texto": "Pesquisa",
+          "detalhe": "lê o mercado por você",
+          "icone": "alvo",
+          "palavra": "s1"
+        },
+        {
+          "texto": "Edição",
+          "detalhe": "corta, legenda e entrega",
+          "icone": "tesoura",
+          "palavra": "s2"
+        }
+      ],
+      "recolhe_em": "fecha"
+    },
+    {
+      "texto": "Banco de modelos",
+      "detalhe": "pronto para usar no 1º dia",
+      "icone": "presente",
+      "palavra": "i3"
+    },
+    {
+      "texto": "Aulas curtas",
+      "detalhe": "instalar, usar e publicar",
+      "icone": "play",
+      "palavra": "i4"
+    }
+  ],
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "titulo (opcional) · uma chave por item e por subitem · a chave do recolhe_em · sai (opcional)",
+    "titulo": "opcional: o rótulo em cima da pilha",
+    "itens": "texto (igual à fala), detalhe (opcional, linha pequena), icone (nome de ícone da biblioteca: feito, brilho, play, enviar, relogio, pessoa, grafico, raio, mensagem, cursor, tesoura, documento, pagina, presente, alvo, cifrao, estrela; ou um .svg da marca em assets/), palavra (chave de T)",
+    "itens[].sub": "opcional: a sublista presa ao item, cada um com texto, detalhe, icone, palavra. sub_titulo é a linha pequena em cima dela",
+    "itens[].recolhe_em": "opcional: chave de T em que a sublista fecha e a pilha sobe (vale também P.recolhe_em, para todas)",
+    "cores": "cada ícone pega uma cor dos assuntos da marca, na ordem; o visto e o fio da sublista são do destaque",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "USO NORMAL: [x0, y0, x1, y1] do layout dividido (a pessoa desce e a peça fica na área de cima). Sem area, a peça se encaixa sozinha fora do rosto",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: entra, visto, fio, recolhe, sai, entre_saidas (s)",
+    "escala_min": "opcional: a menor escala aceita (padrão 0,72). Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo, acima da legenda), nunca sobre a cabeça; as peças de altura flexível encurtam para caber"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "selo-garantia",
+  "duracao": 5.5,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "garantia": 0.4, "lado": 1.5, "sai": 4.7 },
+  "numero": "7",
+  "unidade": "dias",
+  "texto_volta": "garantia incondicional",
+  "texto_lado": "Não gostou do pão? Devolvemos tudo.",
+  "palavra": "garantia",
+  "disposicao": "abaixo",
+  "giro": 14,
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "a chave de 'palavra' (o selo entra nela) · lado (opcional: quando o texto ao lado entra; sem ela, logo depois do selo) · sai (opcional). Tempos relativos ao início da peça",
+    "numero": "o número do prazo, como foi dito ('7', '30')",
+    "unidade": "a palavra embaixo do número ('dias'); sai em caixa alta, cor de destaque",
+    "texto_volta": "o texto que gira em volta do anel (repetido até dar a volta). Curto: 2 a 4 palavras",
+    "texto_lado": "opcional: a frase da garantia, igual à fala. Fica sempre fora do selo",
+    "palavra": "chave de T em que o selo entra",
+    "disposicao": "abaixo (padrão: texto embaixo do selo) · lado (texto à direita do selo)",
+    "giro": "segundos por volta do anel (padrão 14)",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] do layout dividido (uso normal)",
+    "escala_min": "opcional: escala mínima no encaixe automático (padrão 0,72)",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: entra, numero, lado, sai (s)"
+  }
+}

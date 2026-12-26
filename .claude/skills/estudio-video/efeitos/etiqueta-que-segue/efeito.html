@@ -1,0 +1,136 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- etiqueta-que-segue (Etiqueta colada no boné ou no peito). Sobreposição 1080 x 1920 com alfa, sem recorte.
+     Uma etiqueta curta (nome, cargo, piada) entra com um pop na palavra e depois só segue a pessoa: anda, inclina e
+     cresce junto com o rosto. A posição, a inclinação e o tamanho vêm do rastro do rosto quadro a quadro, já suavizado
+     (_base/rastreio.py, fase zero: não treme e não atrasa); aqui o HyperFrames só lê a lista de posições.
+     onde: "bone" (sobre a cabeça) · "peito" (abaixo do queixo, pela largura do rosto) · "ao-lado" (ao lado do rosto). -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .eq-pos { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+    .eq-pop { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+    .eq-etq { position: absolute; left: 0; top: 0; white-space: nowrap; display: flex; align-items: center; justify-content: center;
+      font-family: var(--f-apoio), sans-serif; font-weight: var(--w-apoio); line-height: 1; letter-spacing: 0.01em;
+      border-radius: var(--raio); box-shadow: 0 10px 28px rgba(var(--bg-rgb), .5); }
+    .eq-etq.eq-destaque { background: var(--destaque); color: var(--bg); }
+    .eq-etq.eq-panel { background: var(--panel); color: var(--ink); border: var(--fio) solid var(--line2); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-pos" class="eq-pos"><div id="__ID__-pop" class="eq-pop"><div id="__ID__-etq" class="eq-etq"></div></div></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ pop: 0.28, sai: 0.2, folga: 0.12 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+    const onde = ({ "boné": "bone", "bone": "bone", "peito": "peito", "ao-lado": "ao-lado" })[P.onde || "bone"];
+    if (!onde) throw new Error(`etiqueta-que-segue: onde "${P.onde}" desconhecido (bone · peito · ao-lado)`);
+    const texto = String(P.texto || "").trim();
+    if (!texto) throw new Error("etiqueta-que-segue: sem texto");
+    if (texto.length > 40) console.warn(`etiqueta-que-segue: ${texto.length} letras (etiqueta curta: até 40)`);
+    const rast = P.rastro && P.rastro.q;
+    if (!rast || rast.length < 3) throw new Error("etiqueta-que-segue: sem rastro do rosto (rode _base/rastreio.py e ponha em P.rastro)");
+    const FPS = P.rastro.fps || 30;
+    if ((P.rastro.achado != null && P.rastro.achado < 0.8) || (P.rastro.buraco_max || 0) > 0.4)
+      console.warn(`etiqueta-que-segue: rosto achado em ${Math.round((P.rastro.achado || 0) * 100)}% dos quadros, maior buraco ${P.rastro.buraco_max} s: a etiqueta pode pular (risco do ESPEC: não entra)`);
+
+    // ---------- a etiqueta ----------
+    const mediana = (a) => { const s = a.slice().sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; };
+    const wref = mediana(rast.map((q) => q[2]));
+    const mono = /mono/i.test(M.fontes.apoio.familia);
+    const etq = FX.$(`#${ID}-etq`), pos = FX.$(`#${ID}-pos`), pop = FX.$(`#${ID}-pop`);
+    const BAIXO = FX.BAIXO != null ? FX.BAIXO : 1410;
+    const lado = P.lado && P.lado !== "auto" ? P.lado : (R.cx < 540 ? "dir" : "esq");   // ao-lado: o lado com mais parede
+    const rad = (g) => (g * Math.PI) / 180;
+    const baixoMeio = onde === "bone";
+    // onde a etiqueta fica a cada quadro (lido do rastro) para um corpo de letra fs; devolve também o tamanho
+    const arruma = (fs) => {
+      const larg = Math.round(fs * 1.8 + texto.length * fs * (mono ? 0.62 : 0.56));
+      const alt = Math.round(fs * 1.9);
+      const quadros = rast.map(([cx, cy, w, h, ang], i) => {
+        const s = w / wref;
+        let x, y, rot = ang;
+        if (onde === "bone") {
+          const d = 0.5 * h + 0.08 * h;                                           // um pouco acima da testa
+          x = cx + Math.sin(rad(ang)) * d; y = cy - Math.cos(rad(ang)) * d;
+        } else if (onde === "peito") {
+          const queixo = cy + 0.57 * h;
+          x = cx; y = queixo + 0.45 * w;                                          // pela largura do rosto (ombros ~ 2,6 w)
+          y = Math.min(y, BAIXO - (alt * s) / 2);                                 // nunca dentro da faixa da legenda
+          y = Math.max(y, queixo + 0.1 * h + (alt * s) / 2);                      // nem colada no queixo
+          rot = ang * 0.5;                                                        // o peito inclina menos que a cabeça
+        } else {
+          const d = 0.5 * w + 0.06 * w + (larg * s) / 2;
+          x = cx + (lado === "dir" ? d : -d); y = cy - 0.22 * h;
+          rot = ang * 0.6;
+        }
+        return { i, x, y, rot, s, cx, cy, w, h };
+      });
+      let topo = 1e9, esquerda = 1e9, direita = -1e9, baixo = -1e9;
+      quadros.forEach((q) => {
+        const w = larg * q.s, a = alt * q.s;
+        const bx = [q.x - w / 2, baixoMeio ? q.y - a : q.y - a / 2, q.x + w / 2, baixoMeio ? q.y : q.y + a / 2];
+        topo = Math.min(topo, bx[1]); baixo = Math.max(baixo, bx[3]); esquerda = Math.min(esquerda, bx[0]); direita = Math.max(direita, bx[2]);
+      });
+      return { fs, larg, alt, quadros, topo, esquerda, direita, baixo };
+    };
+    // corpo da letra: o pedido (ou 11% da largura do rosto) e, se a etiqueta sair da zona segura, o maior que cabe
+    let fs = Math.round(P.tamanho || FX.prende(0.11 * wref, 30, 54));
+    let A = arruma(fs);
+    while ((A.esquerda < Z.x0 || A.direita > Z.x1) && fs > 24) { fs -= 2; A = arruma(fs); }
+    if (fs < Math.round(P.tamanho || FX.prende(0.11 * wref, 30, 54))) console.warn(`etiqueta-que-segue: corpo reduzido para ${fs}px para caber na zona segura`);
+    const { larg, alt, quadros } = A;
+    const fundo = P.fundo === "panel" ? "eq-panel" : "eq-destaque";
+    etq.className = "eq-etq " + fundo;
+    etq.textContent = texto;
+    // âncora: bone = base e meio da etiqueta no ponto; peito e ao-lado = meio da etiqueta no ponto
+    Object.assign(etq.style, { width: larg + "px", height: alt + "px", fontSize: fs + "px",
+      marginLeft: (-larg / 2) + "px", marginTop: (baixoMeio ? -alt : -alt / 2) + "px" });
+
+    // ---------- tempo e guardas ----------
+    const tE = FX.nP("entra");
+    const tS = P.T_saida != null ? FX.t(P.T_saida) : (T.sai != null ? T.sai : Math.max(tE + 1, DUR - RITMO.sai - RITMO.folga));
+    let topo = 1e9, esquerda = 1e9, direita = -1e9, baixo = -1e9, bateRosto = 0;
+    const o0 = R.olhos_boca, ref = quadros[Math.round(tE * FPS)] || quadros[0];
+    quadros.forEach((q) => {
+      const t = q.i / FPS;
+      if (t < tE || t > tS) return;
+      const w = larg * q.s, a = alt * q.s;
+      const bx = [q.x - w / 2, baixoMeio ? q.y - a : q.y - a / 2, q.x + w / 2, baixoMeio ? q.y : q.y + a / 2];
+      topo = Math.min(topo, bx[1]); baixo = Math.max(baixo, bx[3]); esquerda = Math.min(esquerda, bx[0]); direita = Math.max(direita, bx[2]);
+      const dx = q.cx - ref.cx, dy = q.cy - ref.cy;                              // olhos e boca andam junto com o rosto
+      const o = [o0[0] + dx, o0[1] + dy, o0[2] + dx, o0[3] + dy];
+      if (!(bx[2] < o[0] || bx[0] > o[2] || bx[3] < o[1] || bx[1] > o[3])) bateRosto++;
+    });
+    if (onde === "bone" && topo < Z.y0 - 10)
+      throw new Error(`etiqueta-que-segue: cabeça encostada no topo (a etiqueta passa de y ${Math.round(topo)}, a zona segura começa em ${Z.y0}): só "peito"`);
+    if (onde === "peito" && baixo > BAIXO + 10)
+      throw new Error(`etiqueta-que-segue: o peito fica baixo demais (etiqueta até y ${Math.round(baixo)}, a legenda começa em ${BAIXO + 20}): o efeito não entra`);
+    if (esquerda < Z.x0 - 20 || direita > Z.x1 + 20)
+      throw new Error(`etiqueta-que-segue: a etiqueta sai da zona segura (x ${Math.round(esquerda)} a ${Math.round(direita)}): ${onde === "ao-lado" ? "ponha do outro lado (lado) ou use boné/peito" : "texto mais curto"}`);
+    if (bateRosto) console.warn(`etiqueta-que-segue: em ${bateRosto} quadro(s) a etiqueta toca olhos ou boca`);
+    FX.CENA.dataset.etiqueta = `${onde}, corpo ${fs}px, ${larg}x${alt}`;
+
+    // ---------- a linha do tempo: um conjunto por quadro (determinístico, sem interpolação do relógio) ----------
+    let ult = null;
+    quadros.forEach((q) => {
+      const v = { x: +q.x.toFixed(1), y: +q.y.toFixed(1), rotation: +q.rot.toFixed(2), scale: +q.s.toFixed(3) };
+      if (ult && Math.abs(v.x - ult.x) < 0.05 && Math.abs(v.y - ult.y) < 0.05 && Math.abs(v.rotation - ult.rotation) < 0.01 && Math.abs(v.scale - ult.scale) < 0.0005) return;
+      tl.set(pos, v, q.i / FPS);
+      ult = v;
+    });
+    // pop curto na palavra; depois só segue
+    tl.set(pop, { opacity: 0, scale: 0.4 }, 0);
+    tl.fromTo(pop, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: RITMO.pop, ease: "back.out(2.2)", immediateRender: false }, tE);
+    tl.to(pop, { opacity: 0, scale: 0.9, duration: RITMO.sai, ease: "power2.in" }, tS);
+    const leitura = 0.5 + 0.25 * texto.split(/\s+/).length;
+    if (tS - tE < leitura) console.warn(`etiqueta-que-segue: fica ${(tS - tE).toFixed(2)} s na tela (leitura pede ${leitura.toFixed(2)} s)`);
+    if (tS + RITMO.sai > DUR) console.warn("etiqueta-que-segue: a etiqueta não sai antes do fim da cena");
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,47 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda assinatura (Assinatura). Sobreposição 1080 x 1920 com alfa, uma por vídeo. Caixa alta larga e limpa; nos momentos grandes (frase com palavra-chave), uma assinatura manuscrita é escrita por cima de um itálico pesado em creme, da esquerda para a direita. Marca sem manuscrita: a palavra em fonte de título no degradê de destaque. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .as .as-larga { font: 800 58px/1.15 var(--f-apoio), sans-serif; letter-spacing: .07em; text-transform: uppercase; color: var(--ink); text-shadow: 0 4px 26px rgba(var(--bg-rgb), .7), 0 1px 3px rgba(var(--bg-rgb), .6); }
+    .as .as-ital { font-family: var(--f-titulo), sans-serif; font-style: italic; font-weight: 800; font-size: 92px; line-height: 1; letter-spacing: var(--ls-titulo); color: var(--ink); text-shadow: 0 4px 26px rgba(var(--bg-rgb), .7), 0 1px 3px rgba(var(--bg-rgb), .6); }
+    .as .as-manu { display: inline-block; margin-top: -40px; color: var(--destaque); line-height: 1; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const MANU = M.fontes.manuscrita;
+    FX.legenda(tl, {
+      classe: "as", maxCar: 20, saidaPropria: true,
+      monta: (el, f) => {
+        if (!f.temChave) {
+          f.linhas.forEach((ln) => FX.cria("div", "as-larga", ln.map((w) => FX.esc(w.texto)).join(" "), el));
+          return;
+        }
+        const resto = f.palavras.filter((w) => !w.chave).map((w) => FX.esc(w.texto)).join(" ");
+        if (resto) FX.cria("div", "as-ital", resto, el);
+        f.chave = f.palavras.find((w) => w.chave);
+        const m = FX.cria("div", "as-manu", FX.esc(f.chave.texto), el);
+        const fs = Math.round(Math.min(MANU ? 190 : 150, 800 / (f.chave.texto.length * (MANU ? 0.45 : 0.6))));
+        Object.assign(m.style, MANU ? { fontFamily: `"${MANU.familia}", cursive`, fontWeight: MANU.peso || 700, fontSize: fs + "px" }
+          : { fontFamily: `"${M.fontes.titulo.familia}", sans-serif`, fontWeight: 800, fontSize: fs + "px", letterSpacing: "-0.03em" });
+        if (!MANU) m.classList.add("fx-deg");                 // marca sem manuscrita: a palavra em título no degradê
+        m.style.filter = FX.brilho(M.cores.destaque, 0.5);
+        gsap.set(m, { rotation: -5 });
+        f.manu = m;
+      },
+      frase: (tl, el, f) => {
+        const t0 = Math.max(0, f.ini - 2 / 30);
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "power1.out" }, t0);
+        if (f.manu) tl.fromTo(f.manu, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% 0% -20% 0%)", duration: 0.62, ease: "power1.inOut" }, Math.max(t0, f.chave.t - 2 / 30));
+        tl.to(el, { opacity: 0, duration: 0.15, ease: "power1.in" }, Math.max(t0 + 0.2, f.fim - 0.15));
+      },
+    }, DUR);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

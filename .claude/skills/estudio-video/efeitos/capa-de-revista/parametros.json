@@ -1,0 +1,74 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "capa-de-revista",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "entra": 0.5,
+    "chamada": 1.4,
+    "sai": 5.2
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    }
+  },
+  "revista": "PRUMO",
+  "chamada": "O treino que cabe na sua agenda",
+  "chamada_destaque": "agenda",
+  "etiquetas": ["Método de 20 minutos", "Caso real"],
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §19, Riscos (espaço, texto) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["medio", "aberto"],
+      "olhar": ["close"]
+    },
+    "camera": {
+      "entra": ["parada", "balanca"],
+      "olhar": ["anda"]
+    },
+    "parede": {
+      "lados": ["acima"],
+      "minimo": 1,
+      "sem": "FORA"
+    },
+    "recorte": true,
+    "material": ["nome da revista: da marca do cliente ou genérico, NUNCA de revista real", "a chamada e 2 a 3 etiquetas, da copy aprovada"],
+    "motivos": {
+      "rosto": "sem rosto: a altura do nome e os cantos livres se medem pela caixa do rosto",
+      "enquadramento:close": "close: a cabeça chega perto do topo e tampa o nome",
+      "enquadramento:colado": "rosto ocupando a tela: a cabeça esconde o nome, não entra",
+      "camera:anda": "câmera andando: a pessoa sai de baixo do nome",
+      "parede": "cabeça encostada no topo: o nome some atrás dela, não entra",
+      "recorte:tremido": "o cabelo passa na frente do nome: é o ponto a olhar no zoom da folha"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: entra (a capa se monta), sai (tudo sai junto). chamada é opcional (a palavra em que a chamada entra; sem ela, entra logo depois do nome)",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0). MediaPipe; não use o recorte_janela.py (RVM)",
+    "revista": "o nome no topo: da marca do cliente ou genérico. Nome, logo ou data de revista real são proibidos (nada de data na capa)",
+    "chamada": "a chamada em itálico embaixo, da copy aprovada (até 2 linhas)",
+    "chamada_destaque": "a palavra da chamada que vai na cor de destaque",
+    "etiquetas": "2 a 3 textos curtos da copy, nos cantos (o que tocar olhos ou boca pula para o próximo canto)",
+    "tamanho": "opcional: corpo máximo do nome em px (padrão 330; encolhe para caber na largura)",
+    "topo": "opcional: y do topo do nome (padrão: 40 px acima da zona segura)",
+    "chamada_px": "opcional: corpo da chamada (padrão 88)",
+    "etiqueta_px": "opcional: corpo das etiquetas (padrão 26)",
+    "margem_filete": "opcional: distância do filete à borda (padrão 44)",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: desce, filete, etiquetas, chamada, some (s); as chaves estão no objeto RITMO do efeito.html"
+  }
+}

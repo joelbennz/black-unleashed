@@ -1,0 +1,113 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "apagao",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "apaga": 1.0,
+    "k1": 1.0,
+    "k2": 2.0,
+    "k3": 3.0,
+    "volta": 4.8
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    }
+  },
+  "modo": "palavra",
+  "palavra": "mentira",
+  "palavras": [
+    "sem agência",
+    "sem equipe",
+    "só método"
+  ],
+  "linhas": [
+    "foi aí que eu vi",
+    "o que ninguém mostra"
+  ],
+  "cor": "destaque",
+  "escurece": 0.62,
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §15, Riscos (recorte, bordas da cena) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": [
+        "aberto",
+        "medio",
+        "close"
+      ],
+      "olhar": [
+        "colado"
+      ]
+    },
+    "camera": {
+      "entra": [
+        "parada",
+        "balanca",
+        "anda"
+      ],
+      "olhar": []
+    },
+    "recorte": true,
+    "material": [
+      "a palavra do apagão e a da volta; a palavra-soco ou 1 a 3 palavras-chave, só as ditas"
+    ],
+    "motivos": {
+      "rosto": "sem rosto: a palavra se põe pela caixa do rosto (acima e atrás da cabeça)",
+      "enquadramento:colado": "rosto ocupando a tela: não sobra espaço acima da cabeça para a palavra; o escuro ainda funciona",
+      "recorte:tremido": "a borda do recorte acende contra o escuro: é o ponto a olhar no zoom da folha"
+    },
+    "modos": {
+      "raios": {
+        "_de_onde": "ESPEC §31, Riscos (espaço, uso) e 'Do bruto'.",
+        "enquadramento": {
+          "entra": [
+            "aberto",
+            "medio"
+          ],
+          "olhar": [
+            "close"
+          ]
+        },
+        "material": [
+          "as duas linhas curtas, a palavra de abrir e a de fechar; no máximo uma vez por vídeo, na frase de revelação"
+        ],
+        "motivos": {
+          "enquadramento:close": "close: sobra pouca parede em volta da cabeça para os raios; olhar na folha",
+          "enquadramento:colado": "pessoa enchendo o quadro: os raios não aparecem, não entra",
+          "rosto": "sem rosto: os raios saem de trás da cabeça e seguem a caixa da cabeça"
+        }
+      }
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: apaga (a sala apaga) e volta (a luz volta, com flash). No modo foco, k1..k3 = a palavra em que cada palavra-chave entra (entre apaga e volta)",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0). MediaPipe; não use o recorte_janela.py (RVM)",
+    "modo": "palavra (uma palavra-soco atrás da cabeça, sala inteira escura) · foco (círculo de luz em volta da pessoa e 1 a 3 palavras-chave) · raios (feixes de luz em leque de trás da cabeça e duas linhas; no máximo uma vez por vídeo)",
+    "palavra": "modo palavra: a palavra-soco, dita na fala",
+    "palavras": "modo foco: 1 a 3 palavras-chave, ditas na fala, cada uma com o seu k1..k3",
+    "cor": "destaque (padrão) ou ink: a cor da palavra (no foco, só a última; as anteriores ficam em ink)",
+    "escurece": "modo palavra: 0 a 0,9, quanto a sala escurece (padrão 0,62)",
+    "tamanho": "opcional: corpo máximo em px (padrão 300)",
+    "corpo_minimo": "opcional: abaixo deste corpo (px) o efeito avisa (padrão 110)",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: tranco ([zoom, s]), flash ([opacidade, s]), entra (s), desfoque (px), brilho (0 a 1 do fundo apagado), abre (s até o leque abrir), gira (graus no total), some (s), folga (s entre os raios sumirem e a volta), luz (0 a 1); as chaves estão no objeto RITMO do efeito.html",
+    "linhas": "modo raios: exatamente 2 linhas curtas. Entram em k1 e k2 (opcionais; sem eles, logo depois de apaga). Em ink: acima da cabeça se couberem, senão no peito",
+    "trilha_rosto": "modo raios: [[t, cx, cy, w], ...] da cabeça em tempo da cena, para os raios seguirem a cabeça quadro a quadro. Sem ela os raios ficam parados na caixa do rosto",
+    "tamanho_linha": "modo raios: corpo máximo das duas linhas em px (padrão 76)",
+    "feixes": "modo raios: quantos feixes no leque (padrão 16)"
+  }
+}

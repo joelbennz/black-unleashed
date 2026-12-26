@@ -1,0 +1,32 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L9 livro. Sobreposição 1080 x 1920 com alfa. Serifa de livro (Playfair Display, OFL), branca (ink da marca), em caixa normal, sem destaque nenhum: quieta. Fade lento por grupo, abaixo do queixo. Para aula, depoimento, conteúdo longo. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-livro .lg3-grupo { white-space: nowrap; font-family: var(--fe-serifa), serif; font-weight: 400; line-height: 1.2;
+      color: var(--ink); text-shadow: 0 2px 5px rgba(var(--bg-rgb), .85), 0 0 18px rgba(var(--bg-rgb), .5); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const TAM = P.tamanho || 50;
+    LEG(tl, {
+      classe: "lg-livro", soChaveDoEstilo: true,            // sem destaque: quieta
+      ritmo: { max_palavras: 7, max_car: 32, pausa: 0.35 },
+      lugar: (caixa, geo) => { caixa.style.top = (P.y != null ? P.y : geo.abaixo(TAM * 1.3, P.folga == null ? 60 : P.folga)) + "px"; },
+      monta: (el, g) => {
+        g.palavras.forEach((w, i) => { w.span = FX.cria("span", "lg3-p", FX.esc(w.limpa), el); if (i < g.palavras.length - 1) el.appendChild(document.createTextNode(" ")); });
+        LEG_CABE(el, 800, TAM, 32);
+      },
+      entra: (tl, el, g, t0) => tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, t0),
+      sai: (tl, el, g) => tl.to(el, { opacity: 0, duration: 0.15, ease: "power1.in" }, Math.max(g.ini + 0.1, g.fim - 0.15)),
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

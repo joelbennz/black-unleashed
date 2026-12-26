@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+/* FÊNIX DE LUZ — milhares de partículas: nascem, formam esfera, explodem, são repelidas, renascem em galáxia. Paleta: ouro-brasa + magenta + ciano sobre índigo. */
+const {W,H,S}=M,E=M.ease,DUR=8;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const N=7000,r=M.rng(42);const GS=M.pick(1,0.58),VY=M.pick(1,1.55),CY=M.H*M.pick(0.5,0.47);
+const K=(t,k,e=E.inOutCubic)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*e((t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const P=[];
+for(let i=0;i<N;i++){
+  const u1=r(),u2=r(),u3=r();
+  // dispersão inicial (poeira)
+  let a=r()*6.283,b=Math.acos(2*r()-1),R=(500+900*r())*S;
+  const s=[R*Math.sin(b)*Math.cos(a),R*Math.cos(b)*0.7,R*Math.sin(b)*Math.sin(a)];
+  // esfera (fibonacci)
+  const f=(i+0.5)/N,pb=Math.acos(1-2*f),pa=i*2.399963,rs=(300+22*r())*S;
+  const A=[rs*Math.sin(pb)*Math.cos(pa),rs*Math.cos(pb),rs*Math.sin(pb)*Math.sin(pa)];
+  // galáxia (3 braços)
+  const arm=(i%3)*2.0944,rr=(Math.pow(u1,0.6)*820*S+30*S)*GS,ang=arm+rr/S*0.0062+(u2-0.5)*0.35;
+  const B=[rr*Math.cos(ang),(u3-0.5)*(60+rr*0.06/S)*S*(u2<0.5?1:0.6),rr*Math.sin(ang)];
+  // explosão
+  const L=Math.hypot(...A),d=[A[0]/L+(r()-.5)*.5,A[1]/L+(r()-.5)*.5,A[2]/L+(r()-.5)*.5],dl=Math.hypot(...d);
+  P.push({s,A,B,d:[d[0]/dl,d[1]/dl,d[2]/dl],v:(500+1900*Math.pow(r(),1.6))*S*M.pick(1,0.8),ph:r()*6.283,hue:r(),sz:0.6+r()*1.6,dly:r()*0.5});
+}
+const COLS=['#ffb23e','#ff3d8b','#52e6ff','#fff1cf'];
+const sprite=(c)=>{const k=64,cc=document.createElement('canvas');cc.width=cc.height=k;const x=cc.getContext('2d'),gr=x.createRadialGradient(k/2,k/2,0,k/2,k/2,k/2);gr.addColorStop(0,M.rgba(c,1));gr.addColorStop(0.25,M.rgba(c,0.35));gr.addColorStop(1,M.rgba(c,0));x.fillStyle=gr;x.fillRect(0,0,k,k);return cc};
+const SPR=COLS.map(sprite);
+const ease=E.inOutCubic;
+const out=[0,0,0];
+function pos(p,t,o){
+  const T=t-p.dly*0.0; let x,y,z;
+  const tg=K(T,[[0,0],[2.35,1]],E.inOutQuart); // reunião
+  const gp=M.clamp(tg*1.0);
+  const sw=(1-gp)*(1.2); // redemoinho que se desfaz
+  // esfera respirando e tensionando
+  const br=1+0.025*Math.sin(T*5+p.ph*0.3)*M.smooth(M.seg(T,1.6,2.9))+0.04*Math.sin(T*2.2);
+  const jit=M.smooth(M.seg(T,2.3,2.9))*5*S;
+  let ax=p.A[0]*br,ay=p.A[1]*br,az=p.A[2]*br;
+  ax+=Math.sin(T*47+p.ph)*jit;ay+=Math.cos(T*53+p.ph*2)*jit;
+  const cs=Math.cos(sw*(1-gp)*3),sn=Math.sin(sw*(1-gp)*3);
+  x=p.s[0]*(1-gp)+ax*gp;y=p.s[1]*(1-gp)+ay*gp;z=p.s[2]*(1-gp)+az*gp;
+  const rx=x*cs-z*sn,rz=x*sn+z*cs;x=rx;z=rz;
+  if(T>2.9){ // explosão com arrasto + fluxo + repulsor
+    const tau=Math.min(T-2.9,3.6),kd=1.5,Rr=p.v*(1-Math.exp(-kd*tau))/kd;
+    const fl=M.smooth(M.seg(tau,0.2,1.8))*160*S;
+    x=ax+p.d[0]*Rr+Math.sin(p.A[1]*0.01+T*1.3+p.ph)*fl;
+    y=ay+p.d[1]*Rr+Math.cos(p.A[2]*0.012+T*1.1)*fl;
+    z=az+p.d[2]*Rr+Math.sin(p.A[0]*0.011-T*1.2)*fl;
+    // repulsor orbitando (física de repulsão) 
+    const cx=Math.cos(T*1.7)*420*S,cy=Math.sin(T*1.3)*200*S,cz=Math.sin(T*1.7)*300*S;
+    const dx=x-cx,dy=y-cy,dz=z-cz,d2=dx*dx+dy*dy+dz*dz,sg=(260*S)**2,k=Math.exp(-d2/sg)*340*S*M.smooth(M.seg(T,3.2,3.8))*(1-M.smooth(M.seg(T,4.6,5.2)));
+    const dd=Math.sqrt(d2)+1;x+=dx/dd*k;y+=dy/dd*k;z+=dz/dd*k;
+  }
+  // renascimento: atração para galáxia
+  const gw=ease(M.seg(T,4.5+p.dly,6.5+p.dly*0.6));
+  if(gw>0){
+    const ga=T*0.35*(1-0.0)+0; const c2=Math.cos(ga*(0.4+300*S/(Math.hypot(p.B[0],p.B[2])+300*S))),s2=Math.sin(ga*(0.4+300*S/(Math.hypot(p.B[0],p.B[2])+300*S)));
+    let bx=p.B[0]*c2-p.B[2]*s2,bz=p.B[0]*s2+p.B[2]*c2,by=p.B[1];
+    // espiral de entrada
+    const sp=(1-gw)*2.2,cc=Math.cos(sp),ss=Math.sin(sp);
+    const mx=x*cc-z*ss,mz=x*ss+z*cc;
+    x=mx*(1-gw)+bx*gw;y=y*(1-gw)+by*gw;z=mz*(1-gw)+bz*gw;
+  }
+  // colapso final em luz
+  const col=ease(M.seg(T,7.25,7.85));
+  if(col>0){const f=1-0.96*col;x*=f;y*=f;z*=f;}
+  o[0]=x;o[1]=y;o[2]=z;return o;
+}
+const A0=[0,0,0],A1=[0,0,0];
+function render(t){
+  // fundo
+  g.globalCompositeOperation='source-over';
+  const bg=g.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.hypot(W,H)*0.6);
+  const pulse=M.pulse(t,2.9,0.5);
+  bg.addColorStop(0,M.mix('#140a2e','#4a1550',Math.min(1,pulse*0.8+M.smooth(M.seg(t,5,6.5))*0.35)));bg.addColorStop(1,'#03020a');
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  // câmera
+  const zoom=K(t,M.pick([[0,0.7],[2.9,1.25],[3.15,1.0],[5,0.82],[7.3,1.9],[8,2.6]],[[0,0.8],[2.9,1.3],[3.15,1.05],[5,0.95],[7.3,1.7],[8,2.2]]));
+  const yaw=0.35*t+0.25*Math.sin(t*0.6),pit=K(t,M.pick([[0,0.2],[3,0.1],[6.3,0.62],[8,0.5]],[[0,0.2],[3,0.1],[6.3,1.2],[8,1.1]]));
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
+  const F=1000*S,sh=M.shake(t,2.9,{amp:16,dur:0.5,rot:0});
+  const shx=(sh&&sh.x)||0,shy=(sh&&sh.y)||0;
+  g.globalCompositeOperation='lighter';
+  const TR=5,DT=0.05;
+  // buckets de cor
+  const segs=COLS.map(()=>Array.from({length:TR},()=>[]));
+  const heads=[];
+  const fade=M.smooth(M.seg(t,0,0.8))*(1-M.smooth(M.seg(t,7.7,8)));
+  for(let i=0;i<N;i++){
+    const p=P[i];let prev=null;
+    const hb=p.hue<0.55?0:p.hue<0.82?1:p.hue<0.95?2:3;
+    const hueShift=t>4.5?((hb+Math.floor(M.smooth(M.seg(t,5,6.5))*1.99))%4):hb; // cores migram no renascimento
+    const cb=(hb===3)?3:hueShift;
+    for(let k=0;k<TR;k++){
+      pos(p,Math.max(0,t-k*DT),A0);
+      let x=A0[0]*cy-A0[2]*sy,z=A0[0]*sy+A0[2]*cy,y=A0[1]*(t>2.9&&t<6.5?1+(VY-1)*M.smooth(M.seg(t,2.9,3.4))*(1-M.smooth(M.seg(t,5,6.5))):1);
+      const y2=y*cp-z*sp,z2=y*sp+z*cp;
+      const dz=F/(F+z2*0.9+700*S/zoom*0.0+600*S)*zoom;
+      const sx=W/2+x*dz+shx,syy=CY+y2*dz+shy;
+      if(prev)segs[cb][k-1].push(prev[0],prev[1],sx,syy);
+      else heads.push(sx,syy,dz,cb,p.sz);
+      prev=[sx,syy];
+    }
+  }
+  g.lineCap='round';
+  for(let c=0;c<4;c++)for(let k=0;k<TR-1;k++){
+    const a=(1-k/(TR-1))*0.32*fade;if(a<=0.001)continue;
+    g.strokeStyle=M.rgba(COLS[c],a);g.lineWidth=Math.max(0.6,(1.5-k*0.25)*S*1.3);
+    g.beginPath();const s=segs[c][k];for(let j=0;j<s.length;j+=4){g.moveTo(s[j],s[j+1]);g.lineTo(s[j+2],s[j+3]);}g.stroke();
+  }
+  // cabeças
+  for(let j=0;j<heads.length;j+=5){
+    const x=heads[j],y=heads[j+1],dz=heads[j+2],c=heads[j+3],sz=heads[j+4];
+    if(x<-20||x>W+20||y<-20||y>H+20)continue;
+    const rr=Math.max(1.1,sz*dz*S*1.6);
+    g.globalAlpha=Math.min(1,0.85*fade*(0.5+dz*0.5));
+    if(sz>1.9)g.drawImage(SPR[c],x-rr*5,y-rr*5,rr*10,rr*10);
+    else{g.fillStyle=COLS[c];g.fillRect(x-rr/2,y-rr/2,rr,rr);}
+  }
+  g.globalAlpha=1;
+  // núcleo luminoso (esfera tensa / explosão / colapso)
+  const core=0.25*M.smooth(M.seg(t,1.2,2.9))*(1-M.smooth(M.seg(t,2.9,3.4)))+M.pulse(t,2.95,0.55)+0.9*M.pulse(t,7.7,0.45)+0.25*M.smooth(M.seg(t,6.4,7.3));
+  if(core>0){const rad=(260+700*M.pulse(t,2.95,0.6)+300*M.pulse(t,7.7,0.45))*S*zoom*0.8;const gr=g.createRadialGradient(W/2,CY,0,W/2,CY,rad);gr.addColorStop(0,M.rgba('#fff1cf',Math.min(1,core)*0.9));gr.addColorStop(0.35,M.rgba('#ff7a3e',Math.min(1,core)*0.35));gr.addColorStop(1,M.rgba('#ff3d8b',0));g.fillStyle=gr;g.fillRect(0,0,W,H);}
+  // onda de choque
+  const sw=M.seg(t,2.9,4.2);
+  if(sw>0&&sw<1){const rad=E.outExpo(sw)*Math.hypot(W,H)*0.62;g.lineWidth=(18*(1-sw)+2)*S;g.strokeStyle=M.rgba('#ffd9a0',0.5*(1-sw));g.beginPath();g.arc(W/2+shx,CY+shy,rad,0,6.2832);g.stroke();}
+  // vinheta + fade
+  g.globalCompositeOperation='source-over';
+  const vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*0.35,W/2,H/2,Math.hypot(W,H)*0.62);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.7)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+  g.fillStyle='rgba(0,0,0,'+(1-fade)+')';g.fillRect(0,0,W,H);
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

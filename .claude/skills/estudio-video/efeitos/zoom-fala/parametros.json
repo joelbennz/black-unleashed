@@ -1,0 +1,22 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "zoom-fala",
+  "duracao": 6.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": false },
+  "T": { "enfase1": 1.10, "volta1": 2.60, "enfase2": 3.90 },
+  "midia": { "bruto": { "src": "$BRUTO", "de": 0 } },
+  "centro": [540, 850],
+  "z_max": 1.2,
+  "trechos": [
+    { "de": "enfase1", "ate": "volta1", "z": 1.08, "modo": "seco" },
+    { "de": "enfase2", "ate": 6.0, "z": 1.15, "modo": "empurrao" }
+  ],
+  "_como_preencher": {
+    "T": "a palavra de ênfase que abre cada trecho e a palavra (ou pausa) que fecha, relativo ao início da cena",
+    "midia.bruto": "corte do trecho (de = início da cena no corte)",
+    "centro": "[x, y] do rosto no quadro (do rosto.json: meio entre os olhos e a boca). O zoom cresce a partir dali",
+    "z_max": "teto do zoom (1,2). Acima disso o bruto de celular perde nitidez",
+    "trechos": "[{de, ate, z (1,04 a 1,2), modo}]: 'seco' = corte de zoom no início da palavra (o padrão da VSL); 'empurrao' = aproxima em ~0,18 s. Não encoste dois trechos com o mesmo z: o corte não aparece",
+    "ritmo": "opcional: {empurrao: s}"
+  }
+}

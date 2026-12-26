@@ -1,0 +1,14 @@
+arquivo: blip-2.ogg
+papel: blip
+duracao_s: 0.83
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/digital-audio
+download: https://kenney.nl/media/pages/assets/digital-audio/216eac4753-1677590265/kenney_digital-audio.zip
+pacote: Digital Audio 1.0
+texto_da_licenca_na_fonte: License (Creative Commons Zero, CC0) You may use these assets in personal and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-digital-audio-License.txt
+nome_original: threeTone1.ogg
+sha256: bdf21eb12e65507f091d074886fdac820e1ccae51d060caa168e5567acadb84b
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

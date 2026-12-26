@@ -1,0 +1,33 @@
+<!--
+  Efeito 35 · Transição entre telas (Onde a página vira outra coisa)
+  O navegador fotografa o antes e o depois e faz a passagem sozinho. Onde o recurso ainda não existe, a troca acontece direto, sem quebrar nada.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.viewT(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="viewT">
+        <div class="vm-vt-zone">
+          <div class="vm-vt-screen">Primeira tela</div>
+          <button class="vm-act" data-swap="">trocar de tela</button>
+        </div>
+      </div>
+
+<script>
+FX.viewT = function (box) {
+    var screen = box.querySelector(".vm-vt-screen"), btn = box.querySelector("[data-swap]");
+    var note = box.closest(".vm-demo").querySelector(".vm-note");
+    var second = false;
+    if (!document.startViewTransition) note.textContent = "sem View Transitions: troca direta";
+    screen.style.viewTransitionName = "vm-vt";
+    function swap() {
+      second = !second;
+      screen.textContent = second ? "Segunda tela" : "Primeira tela";
+      screen.classList.toggle("b", second);
+    }
+    btn.addEventListener("click", function () {
+      if (document.startViewTransition) document.startViewTransition(swap);
+      else swap();
+    });
+  };
+
+  /* fundo do hero */
+// ligar: document.querySelectorAll('[data-fx="viewT"]').forEach(function (el) { FX.viewT(el, { replay: function () {} }); });
+</script>

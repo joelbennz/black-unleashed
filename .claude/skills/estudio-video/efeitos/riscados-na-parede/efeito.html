@@ -1,0 +1,144 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- riscados-na-parede (Os nomes que você não precisa mais). Cena cheia 1080 x 1920 com o bruto e o recorte dentro:
+     primeiro e último quadro são o bruto intocado. A cada nome dito (palavras b1..b5) um bloco com o nome bate na
+     parede ao lado da pessoa, com um pequeno tremor; na palavra seguinte (r1..r5) um risco na cor de destaque
+     atravessa o bloco e ele cai, girando um pouco, para fora do quadro. Opcional, na palavra "recibos": recibos
+     pequenos empilham no mesmo lugar e um total conta e desacelera até o valor da copy aprovada. A pessoa (recorte)
+     fica na frente. Na palavra "sai" o que sobrou some e volta o bruto. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .rp-bloco { position: absolute; display: flex; align-items: center; justify-content: center; opacity: 0;
+      background: var(--panel); border: var(--fio) solid var(--line2); border-radius: var(--raio);
+      box-shadow: 0 18px 40px rgba(var(--bg-rgb), .5); white-space: nowrap; overflow: visible;
+      font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo);
+      color: var(--ink); line-height: 1; }
+    .rp-risco { position: absolute; left: -4%; width: 108%; top: 50%; background: var(--destaque); border-radius: 99px;
+      transform-origin: 0 50%; transform: scaleX(0); }
+    .rp-recibos { position: absolute; opacity: 1; }
+    .rp-recibo { position: absolute; left: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+      background: var(--paper); color: var(--paper-ink); opacity: 0; padding: 0 22px;
+      border-radius: calc(var(--raio) * .5); box-shadow: 0 10px 24px rgba(var(--bg-rgb), .45);
+      font-family: var(--f-rotulo), monospace; font-weight: var(--w-rotulo); letter-spacing: .06em; text-transform: uppercase; }
+    .rp-total { position: absolute; left: 0; display: flex; justify-content: space-between; align-items: baseline; opacity: 0;
+      font-family: var(--f-rotulo), monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+    .rp-total b { font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); color: var(--numero);
+      font-variant-numeric: tabular-nums; letter-spacing: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-parede" class="fx-cheio"></div>
+      <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    // bate = s do bloco chegando; treme = s do tremor; risca = s do risco; espera = s entre o risco e a queda;
+    // cai = s da queda; recibo = s entre um recibo e o próximo; conta = s do total contando; some = s da saída.
+    const RITMO = Object.assign({ bate: 0.14, treme: 0.18, risca: 0.16, espera: 0.22, cai: 0.75, recibo: 0.16, conta: 1.0, some: 0.22 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+
+    // ---------- os nomes: 2 a 5, cada um com a palavra da batida (bN) e a do risco (rN) ----------
+    const nomes = (P.nomes || []).map((s) => String(s || "").trim()).filter(Boolean);
+    if (nomes.length < 2 || nomes.length > 5) throw new Error(`riscados-na-parede: ${nomes.length} nomes (o ESPEC pede de 2 a 5)`);
+    const tB = nomes.map((_, i) => FX.nP("b" + (i + 1))), tR = nomes.map((_, i) => FX.nP("r" + (i + 1)));
+    tR.forEach((t, i) => { if (t <= tB[i]) throw new Error(`riscados-na-parede: r${i + 1} tem de vir depois de b${i + 1}`); });
+    const tSai = FX.nP("sai");
+
+    // ---------- a parede livre: ao lado da pessoa (o lado maior), ou acima ----------
+    const folga = 36, ombros = R.queixo + 0.45 * R.h;
+    const lugares = {
+      esq: [Z.x0, Z.y0, R.zona[0] - folga, Math.min(FX.BAIXO, ombros + 0.6 * R.h)],
+      dir: [R.zona[2] + folga, Z.y0, Z.x1, Math.min(FX.BAIXO, ombros + 0.6 * R.h)],
+      acima: [Z.x0, Z.y0, Z.x1, R.topo - folga],
+    };
+    const nota = (r) => Math.min(r[2] - r[0], 560) * Math.min(r[3] - r[1], 900);
+    let k = P.lugar && lugares[P.lugar] ? P.lugar : ["esq", "dir", "acima"].reduce((a, b) => (nota(lugares[b]) > nota(lugares[a]) ? b : a), "esq");
+    const r = P.area || lugares[k];
+    if (P.area) k = "area";
+    const W = Math.min(560, r[2] - r[0]), Halt = r[3] - r[1];
+    if (W < 220 || Halt < 220) throw new Error(`riscados-na-parede: sem parede livre ao lado da pessoa (${Math.round(W)} x ${Math.round(Halt)} px em ${k}): não entra`);
+    const x0 = k === "dir" ? r[0] : k === "esq" ? r[2] - W : r[0] + (r[2] - r[0] - W) / 2;
+    FX.CENA.dataset.parede = `${k}, ${Math.round(W)} x ${Math.round(Halt)} px`;
+
+    // ---------- os blocos: um lugar para cada, de cima para baixo (b2 antes de r1 não sobrepõe) ----------
+    const parede = FX.$(`#${ID}-parede`);
+    const hB = Math.min(150, Math.floor(Halt / nomes.length) - 18);
+    const maior = Math.max(...nomes.map((s) => s.length));
+    const corpo = Math.floor(Math.min(hB * 0.52, (W - 60) / (maior * 0.58)));
+    const acaso = FX.acaso(nomes.join("").length * 7 + 3);
+    const blocos = nomes.map((nome, i) => {
+      const el = FX.cria("div", "rp-bloco", FX.esc(nome) + '<i class="rp-risco"></i>', parede);
+      const y = r[1] + i * (hB + 18);
+      Object.assign(el.style, { left: Math.round(x0) + "px", top: Math.round(y) + "px", width: Math.round(W) + "px", height: hB + "px", fontSize: corpo + "px" });
+      const risco = el.querySelector(".rp-risco");
+      Object.assign(risco.style, { height: Math.max(8, Math.round(corpo * 0.14)) + "px", marginTop: -Math.max(4, Math.round(corpo * 0.07)) + "px" });
+      gsap.set(risco, { rotation: -4 + acaso() * 3 });
+      return { el, risco };
+    });
+
+    // ---------- tempos presos à palavra ----------
+    const rec = FX.$(`#${ID}-rec`);
+    tl.set(rec, { opacity: 0 }, 0);
+    tl.set(rec, { opacity: 1 }, tB[0]);
+    let fimQueda = 0;
+    blocos.forEach(({ el, risco }, i) => {
+      // bate: chega de perto (maior) e assenta seco, com um tremor curto
+      tl.fromTo(el, { opacity: 0, scale: 1.22 }, { opacity: 1, scale: 1, duration: RITMO.bate, ease: "power4.in", immediateRender: false }, tB[i]);
+      tl.to(el, { keyframes: [{ x: -7 }, { x: 6 }, { x: -3 }, { x: 0 }], duration: RITMO.treme, ease: "none" }, tB[i] + RITMO.bate);
+      // risca e cai
+      tl.to(risco, { scaleX: 1, duration: RITMO.risca, ease: "power2.out" }, tR[i]);
+      const t0 = tR[i] + RITMO.risca + RITMO.espera;
+      const lado = k === "esq" ? -1 : 1;
+      tl.to(el, { y: 1920 - (r[1] + i * (hB + 18)) + 80, x: lado * (40 + acaso() * 60), rotation: lado * (10 + acaso() * 12), duration: RITMO.cai, ease: "power2.in" }, t0);
+      tl.set(el, { opacity: 0 }, t0 + RITMO.cai);
+      fimQueda = Math.max(fimQueda, t0 + RITMO.cai);
+      const leitura = 0.35 + 0.08 * nomes[i].length;
+      if (tR[i] - tB[i] < leitura) console.warn(`riscados-na-parede: "${nomes[i]}" fica ${(tR[i] - tB[i]).toFixed(2)} s antes do risco (leitura pede ${leitura.toFixed(2)} s)`);
+    });
+
+    // ---------- recibos com total (opcional, só valores da copy aprovada) ----------
+    const recibos = (P.recibos || []).filter((x) => x && x.nome != null && x.valor != null);
+    const sobra = [];
+    if (recibos.length && "recibos" in T) {
+      const tRec = Math.max(FX.nP("recibos"), fimQueda - 0.2);
+      const caixa = FX.cria("div", "rp-recibos", null, parede);
+      const hR = Math.min(78, Math.floor((Halt - 110) / (recibos.length + 1.6)));
+      const fR = Math.round(hR * 0.36);
+      const wR = Math.min(W, 520);
+      const bx = k === "esq" ? r[2] - wR : k === "dir" ? r[0] : r[0] + (r[2] - r[0] - wR) / 2;
+      Object.assign(caixa.style, { left: Math.round(bx) + "px", top: Math.round(r[1]) + "px", width: wR + "px" });
+      const moeda = P.moeda || "R$";
+      recibos.forEach((x, i) => {
+        const el = FX.cria("div", "rp-recibo", `<span>${FX.esc(x.nome)}</span><span>${FX.esc(moeda)} ${FX.reais(x.valor, P.casas != null ? P.casas : 0)}</span>`, caixa);
+        Object.assign(el.style, { top: i * (hR + 10) + "px", width: wR + "px", height: hR + "px", lineHeight: hR + "px", fontSize: fR + "px" });
+        gsap.set(el, { rotation: (i % 2 ? 1 : -1) * (0.6 + acaso()) });
+        tl.fromTo(el, { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out", immediateRender: false }, tRec + i * RITMO.recibo);
+        sobra.push(el);
+      });
+      const total = P.total != null ? Number(P.total) : recibos.reduce((s, x) => s + Number(x.valor), 0);
+      const tot = FX.cria("div", "rp-total", `<span>${FX.esc(P.rotulo_total || "total")}</span><b>${FX.esc(moeda)} 0</b>`, caixa);
+      const fT = Math.round(hR * 0.62);
+      Object.assign(tot.style, { top: recibos.length * (hR + 10) + 14 + "px", width: wR + "px", fontSize: Math.round(fR * 1.05) + "px" });
+      tot.querySelector("b").style.fontSize = fT + "px";
+      const tTot = tRec + recibos.length * RITMO.recibo + 0.1;
+      tl.fromTo(tot, { opacity: 0 }, { opacity: 1, duration: 0.15, immediateRender: false }, tTot);
+      // conta e desacelera; nunca passa do valor
+      const b = tot.querySelector("b");
+      FX.conta(tl, b, total, tTot, RITMO.conta, (v) => `${moeda} ${FX.reais(Math.min(total, Math.floor(v)), 0)}`);
+      tl.set(b, { textContent: `${moeda} ${FX.reais(total, P.casas != null ? P.casas : 0)}` }, tTot + RITMO.conta);
+      sobra.push(tot);
+      if (tSai - (tTot + RITMO.conta) < 0.8) console.warn("riscados-na-parede: o total fica pouco tempo parado antes de sair");
+    }
+    // sai: o que sobrou some (blocos que ainda não caíram também)
+    tl.to([...sobra, ...blocos.map((b) => b.el)], { opacity: 0, duration: RITMO.some, ease: "power2.in" }, tSai);
+    tl.set(rec, { opacity: 0 }, tSai + RITMO.some);
+    if (tSai + RITMO.some > DUR) console.warn("riscados-na-parede: não sai antes do fim da cena");
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

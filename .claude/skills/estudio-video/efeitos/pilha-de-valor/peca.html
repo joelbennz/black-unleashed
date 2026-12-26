@@ -1,0 +1,89 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- pilha-de-valor (Pilha do que a pessoa leva). Sobreposição 1080 x 1920 com alfa. Cada item entra da esquerda com
+     uma mola curta na sua palavra e o visto acende à direita. Um item pode abrir uma sublista presa por um fio
+     vertical na cor de destaque; no `recolhe_em`, a sublista se fecha e a pilha sobe. Sai item a item para a direita. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .pv { position: absolute; opacity: 0; }
+    .pv-tit { font: var(--w-rotulo) 26px/1 var(--f-rotulo), monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--numero);
+      margin-bottom: 16px; opacity: 0; text-shadow: 0 2px 10px rgba(var(--bg-rgb), .9); }
+    .pv-it { display: flex; align-items: center; gap: 20px; height: 96px; padding: 0 22px; margin-bottom: 12px; border-radius: var(--raio);
+      background: rgba(var(--panel-rgb), .95); border: var(--fio) solid var(--line); opacity: 0; box-shadow: 0 12px 30px rgba(var(--bg-rgb), .45); }
+    .pv-ic { flex: none; width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; }
+    .pv-tx { flex: 1; min-width: 0; }
+    .pv-tx b { display: block; font: var(--w-apoio) 34px/1.1 var(--f-apoio), sans-serif; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pv-tx small { display: block; margin-top: 5px; font: 500 22px/1.15 var(--f-apoio), sans-serif; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pv-ok { flex: none; width: 48px; height: 48px; opacity: 0; }
+    .pv-sub { position: relative; margin: -2px 0 12px 64px; padding-left: 30px; overflow: hidden; }
+    .pv-fio { position: absolute; left: 0; top: 0; bottom: 12px; width: 4px; border-radius: 2px; background: var(--destaque);
+      box-shadow: 0 0 14px rgba(var(--destaque-rgb), .6); transform-origin: 50% 0; transform: scaleY(0); }
+    .pv-subtit { font: var(--w-rotulo) 22px/1 var(--f-rotulo), monospace; letter-spacing: .08em; color: var(--destaque); margin: 4px 0 12px; opacity: 0; }
+    .pv-sub .pv-it { height: 78px; }
+    .pv-sub .pv-ic { width: 46px; height: 46px; }
+    .pv-sub .pv-tx b { font-size: 29px; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-pv" class="pv"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ entra: 0.3, visto: 0.22, fio: 0.3, recolhe: 0.4, sai: 0.22, entre_saidas: 0.05 }, P.ritmo);
+    const C = M.cores, LARG = 800;
+    const box = FX.$("#" + ID + "-pv");
+    const itens = P.itens || [];
+    const ic = (nome, px, i) => FX.icone(nome || "feito", FX.assunto(null, i), px);
+    const linha = (it, i, px) => `<div class="pv-it"><span class="pv-ic">${ic(it.icone, px, i)}</span><div class="pv-tx"><b>${FX.esc(it.texto)}</b>${it.detalhe ? `<small>${FX.esc(it.detalhe)}</small>` : ""}</div>` +
+      (px > 50 ? `<span class="pv-ok">${FX.icone("feito", C.destaque, 48)}</span>` : "") + "</div>";
+    box.innerHTML = (P.titulo ? `<div class="pv-tit">${FX.esc(P.titulo)}</div>` : "") + itens.map((it, i) => linha(it, i, 58) +
+      (it.sub && it.sub.length ? `<div class="pv-sub"><span class="pv-fio"></span>${it.sub_titulo ? `<div class="pv-subtit">${FX.esc(it.sub_titulo)}</div>` : ""}${it.sub.map((s, k) => linha(s, i + k + 1, 46)).join("")}</div>` : "")).join("");
+    // Altura de referência: a pilha com a sublista aberta (o maior momento).
+    const altSub = (it) => (it.sub && it.sub.length ? it.sub.length * 90 + (it.sub_titulo ? 38 : 0) + 10 : 0);
+    const alt = (P.titulo ? 42 : 0) + itens.reduce((s, it) => s + 108 + altSub(it), 0);
+    FX.poe(box, LARG, alt, P.lugar);
+
+    const its = [...box.children].filter((e) => e.classList.contains("pv-it"));
+    const subs = [...box.querySelectorAll(".pv-sub")];
+    const t0 = FX.nP(P.titulo && "titulo" in T ? "titulo" : itens[0].palavra);
+    const tS = Math.min(FX.tOu("sai", DUR - 0.6), DUR - RITMO.sai - its.length * RITMO.entre_saidas - 2 / 30);
+    tl.set(box, { opacity: 1 }, t0);
+    const tit = box.querySelector(".pv-tit");
+    if (tit) FX.ft(tl, tit, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t0);
+    const entra = (el, t) => {
+      FX.ft(tl, el, { opacity: 0, x: -70 }, { opacity: 1, x: 0, duration: RITMO.entra, ease: "back.out(1.7)" }, t);
+      const ok = el.querySelector(".pv-ok");
+      if (ok) FX.ft(tl, ok, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: RITMO.visto, ease: "back.out(3)" }, t + 0.15);
+    };
+    let iSub = 0;
+    itens.forEach((it, i) => {
+      entra(its[i], FX.nP(it.palavra));
+      if (!(it.sub && it.sub.length)) return;
+      const sb = subs[iSub++], filhos = [...sb.querySelectorAll(".pv-it")];
+      const tA = FX.nP(it.sub[0].palavra) - 0.25;
+      gsap.set(sb, { height: 0 });
+      FX.ft(tl, sb, { height: 0 }, { height: altSub(it) - 12, duration: 0.25, ease: "power2.out" }, tA);
+      FX.ft(tl, sb.querySelector(".pv-fio"), { scaleY: 0 }, { scaleY: 1, duration: RITMO.fio, ease: "power2.out" }, tA);
+      const st = sb.querySelector(".pv-subtit");
+      if (st) FX.ft(tl, st, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.25 }, tA);
+      FX.ft(tl, its[i], { borderColor: C.line }, { borderColor: C.destaque, duration: 0.25 }, tA);
+      it.sub.forEach((s, k) => entra(filhos[k], FX.nP(s.palavra)));
+      if (it.recolhe_em || P.recolhe_em) {
+        const tR = FX.nP(it.recolhe_em || P.recolhe_em);
+        tl.to(its[i], { borderColor: C.line, duration: 0.3 }, tR);
+        tl.to(sb, { height: 0, opacity: 0, duration: RITMO.recolhe, ease: "power2.inOut" }, tR);
+        tl.set(sb, { marginBottom: 0 }, tR + RITMO.recolhe);
+      }
+    });
+    // Saída: de baixo para cima, cada item escorrega para a direita.
+    [...its].reverse().forEach((el, k) => tl.to(el, { opacity: 0, x: 70, duration: RITMO.sai, ease: "power2.in" }, tS + k * RITMO.entre_saidas));
+    subs.forEach((sb) => tl.to(sb, { opacity: 0, duration: RITMO.sai }, tS));
+    if (tit) tl.to(tit, { opacity: 0, duration: RITMO.sai }, tS);
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai + its.length * RITMO.entre_saidas);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,9 @@
+Crie um vídeo em canvas, em formato VERTICAL 9:16, sobre a evolução dos modelos de linguagem de janeiro deste ano até hoje, com uma projeção do que vem a seguir. Cada modelo entra em um golpe rápido, bang, bang, boom: nome, data e capacidades-chave surgem com tipografia grande, barras que crescem mostrando contexto, raciocínio, código e multimodalidade, e uma linha do tempo que acelera até um ponto de virada. Cortes marcados por impactos sonoros e um final que levanta a pergunta do que vem depois. Ritmo explosivo (a versão de teste dura 8 s). Modelos e datas são fictícios, sem marca real e sem mídia de terceiros.
+
+## Ficha visual
+- Proporção: 9:16, 1080x1920, 30 fps, 8 s. Conteúdo dentro das áreas seguras (topo 13%, base 22%, laterais 6% / 14%).
+- Fundo: ESCURO, azul-noite #05060d, com grade neon em perspectiva (linhas #19f0ff a 10% de opacidade, horizonte a 62% da altura), brilho radial ciano atrás do conteúdo e vinheta preta a 60%.
+- Paleta (hex exatos): neon principal ciano #19f0ff; destaque/ponto de virada magenta #ff2e93; texto #ffffff (secundário branco a 70%); trilho das barras branco a 8%; fundo #05060d.
+- Tipografia: títulos em Helvetica Neue/Arial peso 900; rótulos e números em monoespaçada (ui-monospace/Menlo) pesos 600-800. Mínimos para tela alta: nome do modelo 140 px, "E DEPOIS" 150 px, "?" 300 px, números das barras 56 px, rótulos das barras 32 px, data e capacidade 36 px, rodapé 38 px. Nada abaixo de 30 px.
+- Layout em coluna: data, nome gigante, capacidade-chave, quatro barras empilhadas (contexto, raciocínio, código, multimodal), linha do tempo horizontal no rodapé seguro.
+- Ritmo: golpes em 0,35 / 1,45 / 2,45 / 3,35 / 4,1 s (aceleram), ponto de virada em 5,2 s com flash e onda de choque, pergunta "E DEPOIS ?" a partir de 5,5 s. Cues de impacto marcados (sem áudio nesta versão).

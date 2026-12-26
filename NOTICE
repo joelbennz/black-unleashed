@@ -1,0 +1,84 @@
+BLACK UNLEASHED
+© 2027 Nexacos Intelligence. Todos os direitos reservados.
+
+Fonte oficial: https://blackunleashed.nexacosintelligence.com (area de membros; so para quem comprou).
+Termos de uso: LICENSE, na raiz.
+
+COMPONENTES DE TERCEIROS INCLUÍDOS
+O texto de cada licença está no caminho indicado. Caminhos a partir de
+.claude/skills/, salvo indicação.
+
+Skills derivadas ou adaptadas
+- ab-testing, analytics, conversion-tracking, meta-ads-referencias: Corey
+  Haines, MIT (LICENSE-MIT-coreyhaines31 em cada pasta).
+- core-web-vitals, performance, web-quality-audit: Addy Osmani, MIT
+  (LICENSE-MIT-addyosmani em cada pasta).
+- anti-ia: parte derivada de Humanizer, Siqi Chen, MIT
+  (anti-ia/reference/LICENSE-MIT-humanizer).
+- apple-design-skill: Apache 2.0 (apple-design-skill/LICENSE.md)
+  (a cópia da licença que acompanha a skill não traz o nome do titular).
+- apple-hig-designer: Apple HIG Designer Contributors, MIT
+  (apple-hig-designer/LICENSE).
+- copy-unleashed: Thales Holleben, MIT (copy-unleashed/LICENSE).
+- design-unleashed: Paul Bakaus, Apache 2.0 (design-unleashed/LICENSE); inclui conteúdo
+  derivado de platform-design-skills, de ehmo, MIT (design-unleashed/NOTICE.md).
+- frontend-design: Apache 2.0 (frontend-design/LICENSE.txt)
+  (a cópia da licença que acompanha a skill não traz o nome do titular).
+- plano-de-campanha: derivada de campaign-plan, do repositório
+  anthropics/knowledge-work-plugins, Apache 2.0
+  (plano-de-campanha/LICENSE-Apache-anthropics; mudanças em NOTICE.md).
+- ux-unleashed: Next Level Builder, MIT (ux-unleashed/LICENSE).
+- radar-de-ondas-e-noticias: inclui last30days, Matt Van Horn, MIT
+  (radar-de-ondas-e-noticias/terceiros/last30days/LICENSE).
+- gerar-video: base, conectores de plataforma e gêneros (gerar-video/base.md,
+  gerar-video/conectores/higgsfield.md, gerar-video/conectores/magnific.md,
+  gerar-video/generos/) vêm de um pacote de prompts de vídeo de outro autor;
+  uso só dentro do produto, sem redistribuição (gerar-video/LICENCA.md).
+
+Dentro da skill estudio-video (resumo em estudio-video/reference/licencas.md)
+- Motion Studio: Augusto Fonte, MIT (estudio-video/motion-studio/LICENSE).
+- Estilos mg-styles-15: Vincentwei1021, MIT
+  (estudio-video/motion-studio/references/estilos/LICENSE-MIT-Vincentwei1021).
+- Cartões de plano reescritos a partir de video-shotcraft: Wei Yihao,
+  Apache 2.0
+  (estudio-video/motion-studio/references/planos/LICENSE-Apache-2.0-video-shotcraft).
+- Ideias e lógica reescritas de Claude Shorts (Daniel Agrici, MIT) e Clipify
+  (Louise de Sadeleer, MIT): estudio-video/licencas/.
+- Detector de rostos YuNet: Shiqi Yu, MIT
+  (estudio-video/licencas/LICENSE-yunet.txt).
+- ffmpeg-skill: kajisho5, MIT (estudio-video/terceiros/ffmpeg-skill/LICENSE).
+- three.js: three.js authors, MIT (estudio-video/terceiros/three/LICENSE).
+- Ícones Lucide: Lucide Icons and Contributors, ISC
+  (estudio-video/acervo/icones-traco/LICENSE-lucide.txt).
+- Efeitos sonoros do acervo (estudio-video/acervo/efeitos/): Kenney
+  (www.kenney.nl), Almitory e artisticdude, CC0 1.0; recibo com autor e
+  origem ao lado de cada arquivo.
+
+Dentro da skill pagina-foda
+- Biblioteca de animações (pagina-foda/padrao/animacoes/): Augusto Fonteboa,
+  sócio do projeto.
+- Kit de seções (pagina-foda/kit/): código próprio; a origem de cada padrão
+  está no licenca.txt da pasta dele. Os pacotes de ícone citados em
+  pagina-foda/kit/icones/ não vêm no produto: cada página instala o seu, pela
+  licença do pacote (pagina-foda/kit/icones/LICENCAS.md).
+
+Fontes (estudio-video/fontes/, com a licença em cada pasta)
+- Anton, Barlow Condensed, Bricolage Grotesque, Caveat, Figtree, Instrument
+  Serif, Inter, JetBrains Mono, Manrope, Montserrat, Playfair Display e Sora:
+  SIL Open Font License 1.1.
+- Permanent Marker: Apache 2.0.
+- Silkscreen: SIL Open Font License 1.1
+  (edit-unleashed-linha-do-tempo/scripts/lib/legendas/OFL.txt).
+
+Outros
+- Catálogo de fichas do Edit Unleashed: usa a estrutura do repositório
+  yihui-dev/awesome-opus5-5-videos, MIT (01-Base/Cardapio/v2/LICENSES/).
+
+NÃO INCLUÍDOS (o Titular baixa da fonte oficial, se aceitar a licença deles)
+- Hypit (CLI @hypit/hypit), usado pela skill decompor-criativo
+  (decompor-criativo/LICENCA.md).
+- lemo-opuscar: LemoLab, MIT (instalado à parte pelo script da skill
+  estudio-video; texto da licença em estudio-video/licencas/).
+- RobustVideoMatting: Peter Lin, GPL-3.0 (baixado só por quem pede o recorte
+  da pessoa).
+- GSAP, que vem dentro do pacote hyperframes.

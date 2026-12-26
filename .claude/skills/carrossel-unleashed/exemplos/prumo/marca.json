@@ -1,0 +1,37 @@
+{
+  "_origem": "biblioteca de efeitos v1 · marca inventada para o teste de aceitação (SQB-13)",
+  "nome": "Prumo Treinos (marca fictícia de teste)",
+  "fonte_da_marca": "inventada: cliente fictício de consultoria de treino. Violeta escuro, verde-limão e rosa, fonte condensada pesada, canto quase reto. Diferente da BLACK UNLEASHED e da Aurora de propósito.",
+  "cores": {
+    "bg": "#15101F",
+    "bg2": "#1C1529",
+    "panel": "#231A33",
+    "panel2": "#2C2140",
+    "line": "#3A2D52",
+    "line2": "#4E3E6B",
+    "ink": "#F4F1FA",
+    "ink2": "#CEC6DE",
+    "dim": "#9387AA",
+    "faint": "#6E6386",
+    "destaque": "#C6FF3D",
+    "numero": "#FF5FA2",
+    "paper": "#F4F1FA",
+    "paper_ink": "#15101F",
+    "destaque_no_claro": "#4C7A00",
+    "assuntos": {
+      "forca": "#C6FF3D",
+      "cardio": "#FF5FA2",
+      "sono": "#8FA8FF",
+      "dieta": "#FFB547"
+    },
+    "degrade_destaque": ["#EAFFB0", "#C6FF3D", "#7EE07A"]
+  },
+  "fontes": {
+    "titulo": { "familia": "Barlow Condensed", "peso": 800, "espacamento_em": -0.01, "entrelinha": 0.95, "licenca": "OFL" },
+    "apoio": { "familia": "Montserrat", "peso": 600, "licenca": "OFL" },
+    "rotulo": { "familia": "Montserrat", "peso": 500, "espacamento_em": 0.12, "licenca": "OFL" }
+  },
+  "forma": { "raio": 6, "fio": 2, "brilho": "glow verde-limão, 0 0 22px" },
+  "icones": { "familia": "ícones próprios da biblioteca (_base/base.js)", "licenca": "código original" },
+  "contraste_proibido": ["ink sobre destaque", "destaque sobre paper"]
+}

@@ -1,0 +1,66 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "corpo-janela",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "entra": 0.6,
+    "inverte": 2.8,
+    "volta": 4.8
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    },
+    "janela": {
+      "src": "<b-roll ou imagem do PRÓPRIO cliente>",
+      "de": 0,
+      "mascara": "recorte"
+    },
+    "fundo": {
+      "src": "<o mesmo b-roll do cliente>",
+      "de": 0
+    }
+  },
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §30, Riscos (recorte, movimento, material) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto", "medio"],
+      "olhar": ["close"]
+    },
+    "camera": {
+      "entra": ["parada", "balanca"]
+    },
+    "parede": null,
+    "recorte": true,
+    "material": ["um b-roll ou uma imagem do PRÓPRIO cliente (nunca de outra pessoa)"],
+    "motivos": {
+      "rosto": "sem rosto: a janela abre do peito, medido pela caixa do rosto",
+      "enquadramento:close": "close: o peito tem de estar no quadro; confira se sobra corpo para a janela",
+      "enquadramento:colado": "só o rosto no quadro: não há corpo para virar janela",
+      "camera:anda": "câmera andando ou zoom dentro da cena: não entra",
+      "recorte:tremido": "contorno que treme vira chiado na janela: não entra"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena, nesta ordem: entra (a janela abre), inverte (corte seco: pessoa sólida, b-roll vira a sala) e volta (corte seco: bruto). As três obrigatórias",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0)",
+    "midia.janela": "o b-roll (vídeo) ou a imagem do cliente, com \"mascara\": \"recorte\": o montador grava ele só dentro do contorno da pessoa (webm com alfa). de = de onde começa o b-roll",
+    "midia.fundo": "o mesmo b-roll (vídeo), para a inversão. Se o material é uma imagem, use fundo_img no lugar de fundo",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: abre (s, a janela abrindo do peito); as chaves estão no objeto RITMO do efeito.html"
+  }
+}

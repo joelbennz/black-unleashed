@@ -1,0 +1,32 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "instalar",
+  "duracao": 5.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "entra": 0.2, "clique": 1.6, "pronto": 2.9, "sai": 4.3 },
+  "titulo_janela": "Seu computador",
+  "icone": "download",
+  "nome": "Kit do padeiro",
+  "detalhe": "planilha + 12 aulas",
+  "botao": "Instalar",
+  "palavra_clique": "clique",
+  "palavra_pronto": "pronto",
+  "texto_pronto": "instalado",
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra (a janela nasce) · a chave do clique · a chave do pronto · sai (opcional). Tempos relativos ao início da peça",
+    "titulo_janela": "texto da barra de título (genérico: 'Seu computador', 'Seu painel'). Nunca nome de programa real",
+    "icone": "ícone da biblioteca (download, engrenagem, foguete, pasta...) ou um .svg/.png da marca em midia.icone ({src, copia: true})",
+    "nome": "o que está sendo instalado, igual à fala",
+    "detalhe": "opcional: linha pequena embaixo do nome",
+    "botao": "texto do botão (padrão 'Instalar')",
+    "palavra_clique": "chave de T em que o cursor clica (padrão 'clique')",
+    "palavra_pronto": "chave de T em que a barra termina e o ✓ aparece (padrão 'pronto')",
+    "texto_pronto": "o texto ao lado do ✓ (ex. 'instalado', 'pronto')",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] do layout dividido",
+    "escala_min": "opcional: padrão 0,72",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: nasce, anda, clique, onda, ok, some (s)"
+  }
+}

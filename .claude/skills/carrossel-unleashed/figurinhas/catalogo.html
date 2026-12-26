@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- BLACK UNLEASHED · carrossel-unleashed · catálogo das figurinhas · código original -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Figurinhas</title>
+<link rel="stylesheet" href="figurinhas.css">
+<style>
+:root{--bg:#15101F;--ink:#F4F1FA;--paper:#F4F1FA;--paper-ink:#15101F;--destaque:#C6FF3D;--destaque-claro:#4C7A00}
+body{margin:0;background:#2a2433;font-family:system-ui;color:#eee;width:1600px}
+h1{font-weight:600;font-size:26px;margin:24px 28px 4px}
+p.sub{margin:0 28px 18px;color:#aaa;font-size:15px}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 28px 28px}
+.cel{position:relative;height:300px;border-radius:12px;background:#3a3345;overflow:hidden}
+.cel.claro{background:#F4F1FA;color:#15101F}
+.cel span.nome{position:absolute;left:12px;bottom:10px;font:600 15px ui-monospace,monospace;color:#c9c2d6}
+.cel.claro span.nome{color:#6a6378}
+.palco{position:absolute;inset:0;transform:scale(.62);transform-origin:20px 20px}
+</style></head><body>
+<h1>Figurinhas do carrossel-unleashed</h1>
+<p class="sub">Peças de cima desenhadas em SVG/CSS próprios. Cor sempre da marca (aqui: Prumo, de teste). Uso: <code>api.fig("nome", {x, y, w, rot, texto, cor})</code> ou <code>"figurinhas": [...]</code> no slides.json.</p>
+<div class="grade" id="g"></div>
+<script src="figurinhas.js"></script>
+<script>
+const ex = {
+  balao: { x: 30, y: 60, w: 520, texto: "Me manda o modelo?" },
+  notificacao: { x: 20, y: 120, w: 620, titulo: "Prumo Treinos", texto: "Seu treino de hoje está pronto" },
+  busca: { x: 30, y: 150, w: 600, texto: "como sair do platô" },
+  selecao: { x: 40, y: 160, w: 560, texto: "progressão de carga" },
+  postit: { x: 160, y: 40, w: 300, rot: -4, texto: "anota a carga!" },
+  fita: { x: 160, y: 190, w: 300, rot: -6, cor: "rgba(198,255,61,.7)" },
+  rasgado: { x: 0, y: 240, w: 760, h: 110, cor: "#F4F1FA" },
+  circulo: { x: 110, y: 120, w: 420, h: 200 },
+  seta: { x: 150, y: 110, w: 330, rot: 8 },
+  brilho: { x: 270, y: 140, w: 140 },
+  "selo-salva": { x: 230, y: 70, w: 260, rot: -10 },
+  sublinhado: { x: 110, y: 220, w: 420 },
+  arrasta: { x: 180, y: 200 },
+  cursor: { x: 330, y: 160, w: 80 },
+  digitando: { x: 260, y: 200 },
+  coracao: { x: 260, y: 130, w: 180 },
+  "cartao-print": { x: 30, y: 60, w: 620, nome: "Prumo Treinos", sub: "@prumotreinos", texto: "Treino sem carga anotada é chute." },
+};
+const claros = ["circulo", "sublinhado", "selecao"];
+document.getElementById("g").innerHTML = FIG.pecas.map((n) =>
+  `<div class="cel ${claros.includes(n) ? "claro" : ""}"><div class="palco">${FIG.peca(n, ex[n] || {})}</div><span class="nome">${n}</span></div>`).join("");
+document.body.dataset.status = "ok";
+</script>
+</body></html>

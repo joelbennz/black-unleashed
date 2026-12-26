@@ -1,0 +1,13 @@
+arquivo: fast-forward.svg
+papel: ícone de traço
+autor: Lucide Icons and Contributors
+pagina: https://lucide.dev/icons/fast-forward
+download: https://registry.npmjs.org/lucide-static/-/lucide-static-1.61.0.tgz
+pacote: lucide-static 1.61.0
+texto_da_licenca_na_fonte: ISC License. Copyright (c) 2027 Lucide Icons and Contributors. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+licenca: ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)
+licenca_original: LICENSE-lucide.txt
+nome_original: fast-forward.svg
+sha256: ca7f9f20c51ed577f1e076ea39f539766b80f32365cbe0c246651813c3a636e1
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

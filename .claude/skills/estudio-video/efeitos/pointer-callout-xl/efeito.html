@@ -1,0 +1,77 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- pointer-callout (Cartões que seguem a pessoa). Sobreposição 1080 x 1920 com alfa. Cada cartão abre parado
+     na sua palavra; a linha sai dele e a ponta acompanha um ponto da pessoa quadro a quadro (trilha do rosto),
+     esticando e balançando. Todos saem juntos antes do último quadro. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-tudo" class="fx-cheio"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ abre: 0.3, sai: 0.22, folga: 0.12 }, P.ritmo);
+    const tudo = FX.$("#" + ID + "-tudo");
+    const ALT = 152;
+    const itens = P.cartoes || [];
+    const pos = FX.arrumaEtiquetas(itens, ALT);
+
+    // Deslocamento do corpo no tempo: centro do rosto na trilha menos o centro típico (P.rosto).
+    const desloca = P.trilha_rosto && P.trilha_rosto.length
+      ? FX.trilha(P.trilha_rosto.map(([t, x, y]) => [t, x - FX.R.cx, y - FX.R.cy]))
+      : () => [0, 0];
+    const pontoEm = itens.map((it) => {
+      if (it.trilha) return FX.trilha(it.trilha);
+      const base = FX.corpo(it.ponto || "cabeca");
+      return (s) => { const [dx, dy] = desloca(s); return [base[0] + dx, base[1] + dy]; };
+    });
+
+    const svg = FX.cria("div", "", `<svg class="fx-svg" viewBox="0 0 1080 1920"></svg>`, tudo).firstChild;
+    svg.style.filter = FX.brilho(M.cores.destaque, 0.6);
+    const tFim = P.T_saida != null ? FX.t(P.T_saida) : Math.max(0, DUR - RITMO.sai - RITMO.folga);
+    const linhas = itens.map((it, i) => {
+      const p = pos[i];
+      svg.insertAdjacentHTML("beforeend",
+        `<path class="fx-traco" id="${ID}-l${i}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>` +
+        `<circle class="fx-anel" id="${ID}-a${i}" r="15" opacity="0"/>` +
+        `<circle class="fx-ponto" id="${ID}-p${i}" r="8" opacity="0"/>`);
+      const chip = FX.cria("div", "fx-chip",
+        (it.icone ? FX.icone(it.icone, FX.assunto(it.assunto, i), 34) : "") + `<span>${FX.esc(it.texto)}</span>`, tudo);
+      chip.id = `${ID}-c${i}`;
+      Object.assign(chip.style, { left: p.x + "px", top: p.y + "px",
+        transformOrigin: (p.ex === p.x ? "0%" : p.ex === p.x + p.w ? "100%" : "50%") + " 50%" });
+      const t0 = FX.nP(it.palavra);
+      if (tFim - t0 < 0.5 + 0.3 * String(it.texto).split(/\s+/).length) console.warn(`cartão ${i} sem tempo de leitura (${(tFim - t0).toFixed(2)} s)`);
+      tl.fromTo(chip, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: RITMO.abre, ease: "back.out(1.8)" }, t0);
+      tl.fromTo(`#${ID}-l${i}`, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: RITMO.abre, ease: "power2.out" }, t0);
+      tl.fromTo(`#${ID}-p${i}`, { opacity: 0 }, { opacity: 1, duration: 0.12 }, t0 + 0.18);
+      tl.fromTo(`#${ID}-a${i}`, { opacity: 0.9, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 0, scale: 2.2, duration: 0.45, ease: "power2.out" }, t0 + 0.2);
+      [chip, `#${ID}-l${i}`, `#${ID}-p${i}`].forEach((el) => tl.to(el, { opacity: 0, duration: RITMO.sai, ease: "power2.in" }, tFim));
+      return { p, el: FX.$(`#${ID}-l${i}`), pt: FX.$(`#${ID}-p${i}`), an: FX.$(`#${ID}-a${i}`) };
+    });
+
+    // A cada quadro: ponta no ponto (suavizado) e a linha curva para o lado do movimento (estica e balança).
+    const desenha = (s) => {
+      linhas.forEach((L, i) => {
+        const [x, y] = pontoEm[i](s);
+        const [xa, ya] = pontoEm[i](s - 0.14);
+        const { ex, ey } = L.p;
+        const mx = (x + ex) / 2 + (x - xa) * 1.6, my = (y + ey) / 2 + (y - ya) * 1.6;
+        L.el.setAttribute("d", `M${ex},${ey} Q${mx},${my} ${x},${y}`);
+        L.pt.setAttribute("cx", x); L.pt.setAttribute("cy", y);
+        L.an.setAttribute("cx", x); L.an.setAttribute("cy", y);
+      });
+    };
+    desenha(0);
+    const relogio = { s: 0 };
+    tl.fromTo(relogio, { s: 0 }, { s: DUR, duration: DUR, ease: "none", onUpdate: () => desenha(relogio.s) }, 0);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,13 @@
+arquivo: credit-card.svg
+papel: ícone de traço
+autor: Lucide Icons and Contributors
+pagina: https://lucide.dev/icons/credit-card
+download: https://registry.npmjs.org/lucide-static/-/lucide-static-1.61.0.tgz
+pacote: lucide-static 1.61.0
+texto_da_licenca_na_fonte: ISC License. Copyright (c) 2027 Lucide Icons and Contributors. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+licenca: ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)
+licenca_original: LICENSE-lucide.txt
+nome_original: credit-card.svg
+sha256: a7d410d1dd797fe4b8e2b2b5fc9693284ae3a46e7974e28b5cc8b885708c49d3
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

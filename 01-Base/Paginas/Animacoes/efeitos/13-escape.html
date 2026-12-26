@@ -1,0 +1,38 @@
+<!--
+  Efeito 13 · Partículas que fogem (Ponteiro e física)
+  Cada ponto tem um lugar de origem, é empurrado quando o ponteiro chega perto e volta devagar para casa. Duas forças opostas, e o resultado parece vivo.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.escape(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="escape">
+        <canvas class="vm-cv"></canvas><span class="vm-cv-note">empurrão e mola de retorno</span>
+      </div>
+
+<script>
+FX.escape = function (box) {
+    var cv = box.querySelector("canvas"), s = fitCanvas(cv), pts = [];
+    function build() {
+      s = fitCanvas(cv); pts = [];
+      var gap = 22;
+      for (var y = gap; y < s.h - 8; y += gap)
+        for (var x = gap; x < s.w - 8; x += gap)
+          pts.push({ hx: x, hy: y, x: x, y: y, vx: 0, vy: 0 });
+    }
+    build(); window.addEventListener("resize", build);
+    var mx = -999, my = -999;
+    pointer(box, function (x, y) { mx = x; my = y; });
+    loop(box, function () {
+      var c = s.ctx; c.clearRect(0, 0, s.w, s.h);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i], dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
+        if (d < 80 && d > 0) { var f = (80 - d) / 80 * 2.6; p.vx += dx / d * f; p.vy += dy / d * f; }
+        p.vx = (p.vx + (p.hx - p.x) * 0.05) * 0.86;
+        p.vy = (p.vy + (p.hy - p.y) * 0.05) * 0.86;
+        p.x += p.vx; p.y += p.vy;
+        var off = Math.min(Math.hypot(p.x - p.hx, p.y - p.hy) / 40, 1);
+        c.fillStyle = off > 0.15 ? ORANGE : ink(".45");
+        c.beginPath(); c.arc(p.x, p.y, 2 + off * 1.6, 0, 6.284); c.fill();
+      }
+    });
+  };
+// ligar: document.querySelectorAll('[data-fx="escape"]').forEach(function (el) { FX.escape(el, { replay: function () {} }); });
+</script>

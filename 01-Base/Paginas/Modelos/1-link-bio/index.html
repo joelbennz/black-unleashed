@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-campo="titulo_pagina">Seu Nome ✦ Seus links</title>
+    <meta name="description" content="Uma frase curta sobre o que você compartilha e onde a pessoa encontra cada coisa." data-campo="descricao_pagina">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Link na bio 01 (creme e café, foto de capa que se funde ao fundo)
+   Página de links para criador de conteúdo: capa com foto e botão de compartilhar,
+   foto de perfil, nome com selo, nichos, bio e redes sociais; carrossel de atalhos com foto;
+   conteúdo em destaque num card escuro; vitrine com carrossel de produtos; convite para a newsletter e rodapé.
+   Os textos são descritivos: cada um diz o que deve ser escrito no lugar dele.
+
+   Animações:   estados de toque (hover, foco, clique), seta da dica "Deslize" empurrando para o lado, barra de progresso
+                dos carrosséis e o aviso "Link copiado". Tudo parado com movimento reduzido.
+   Tokens:      cores (--cor-principal = cor_principal, --cor-escura = cor_escura, --cor-clara = cor_clara e
+                derivadas por color-mix), fontes, escala de texto (--fs-*), espaçamento (--esp-*), larguras,
+                raios (--raio-*), sombras, movimento (--dur-*, --ease)
+   Fontes:      DM Serif Display nos títulos e DM Sans (400 e 600) no texto, do Google Fonts
+   Componentes: .botao (--escuro, --claro, --pequeno), .icone-redondo (--vidro, --escuro, --mini: redes, compartilhar, play, seta, sacola),
+                .selo, .carrossel (trilho com 3 cards e meio + dica "Deslize" com barra), .card-foto (atalhos e produtos),
+                .card-destaque, .card-convite, .titulo-bloco
+   Seções:      .pagina (coluna central), .topo, .atalhos, .destaque, .vitrine, .newsletter, .rodape, .aviso
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores que o aluno troca */
+    --cor-principal: #A27B5C;   /* data-campo="cor_principal": selo do nome, coração, detalhes */
+    --cor-escura: #1C1714;      /* data-campo="cor_escura": botões, card em destaque, títulos */
+    --cor-clara: #F4EEE6;       /* data-campo="cor_clara": fundo creme da página */
+
+    /* Derivadas (seguem as três de cima) */
+    --cor-fundo: var(--cor-clara);
+    --cor-fundo-externo: color-mix(in srgb, var(--cor-clara) 82%, var(--cor-escura));  /* em volta da coluna, no computador */
+    --cor-card: color-mix(in srgb, var(--cor-clara) 45%, #fff);                        /* cards claros */
+    --cor-card-forte: color-mix(in srgb, var(--cor-clara) 88%, var(--cor-principal));  /* convite da newsletter */
+    --cor-borda: color-mix(in srgb, var(--cor-escura) 9%, transparent);
+    --cor-texto: color-mix(in srgb, var(--cor-escura) 92%, var(--cor-clara));
+    --cor-texto-suave: color-mix(in srgb, var(--cor-escura) 62%, var(--cor-clara));
+    --cor-sobre-escura: #fff;                                                          /* texto sobre o card e os botões escuros */
+    --cor-vidro: color-mix(in srgb, #fff 55%, transparent);                            /* botões redondos sobre a foto */
+
+    /* Fontes */
+    --fonte-titulo: "DM Serif Display", Georgia, serif;
+    --fonte-texto: "DM Sans", system-ui, sans-serif;
+    --peso-normal: 400;
+    --peso-forte: 600;
+
+    /* Tamanhos de texto (a coluna tem no máximo 480 px, então quase tudo é fixo) */
+    --fs-nome: 2rem;              /* 32  nome no topo */
+    --fs-destaque: clamp(1.625rem, 1.2rem + 1.8vw, 2.125rem); /* 26 → 34  título do card em destaque */
+    --fs-titulo-bloco: 1.375rem;  /* 22  "vitrine" e convite */
+    --fs-corpo: 0.9375rem;        /* 15  bio */
+    --fs-pequeno: 0.8125rem;      /* 13  título de card, botões, rodapé */
+    --fs-mini: 0.6875rem;         /* 11  subtítulo de card, preço, nichos */
+    --lh-titulo: 1.05;
+    --lh-corpo: 1.5;
+    --ls-caixa-alta: 0.14em;      /* nichos e etiqueta */
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+    --gutter: 1rem;               /* 16  margem lateral da coluna */
+    --bloco-y: var(--esp-5);      /* 24  espaço entre os blocos da página */
+
+    /* Larguras */
+    --coluna: 30rem;              /* 480  largura da coluna de links */
+    --avatar: 6.5rem;             /* 104  foto de perfil */
+    --toque: 3rem;                /* 48   área mínima de toque (redes, botões redondos) */
+    --botao-altura: 3rem;         /* 48 */
+    --botao-altura-pequeno: 2.5rem; /* 40  botão "ver todos" (a área de toque cresce pelo padding do bloco) */
+
+    /* Raios */
+    --raio-card: 0.875rem;        /* 14  atalhos e produtos */
+    --raio-grande: 1.25rem;       /* 20  destaque e convite */
+    --raio-coluna: 2rem;          /* 32  coluna no computador */
+    --raio-pilula: 999px;
+
+    /* Sombras */
+    --sombra-card: 0 1px 2px rgb(40 28 20 / 0.06), 0 6px 18px rgb(40 28 20 / 0.06);
+    --sombra-coluna: 0 30px 80px rgb(40 28 20 / 0.18);
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-dica: 1.6s;             /* seta "Deslize" empurrando para o lado */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+    margin: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font: var(--peso-normal) var(--fs-corpo) / var(--lh-corpo) var(--fonte-texto);
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--fonte-titulo); font-weight: 400; line-height: var(--lh-titulo); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--cor-escura); outline-offset: 3px; }
+svg { flex-shrink: 0; }
+
+/* ==================== 3. COMPONENTES ==================== */
+/* --- Botão (destaque, vitrine e newsletter) --- */
+.botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+    min-height: var(--botao-altura);
+    padding: 0 var(--esp-5);
+    border: 0; border-radius: var(--raio-pilula);
+    font: var(--peso-forte) var(--fs-pequeno) / 1.2 var(--fonte-texto);
+    white-space: nowrap; cursor: pointer;
+    transition: transform var(--dur-rapida) var(--ease), filter var(--dur-rapida) var(--ease);
+}
+.botao:hover { filter: brightness(1.12); }
+.botao:active { transform: scale(0.97); }
+.botao svg { width: 1em; height: 1em; }
+.botao--escuro { background: var(--cor-escura); color: var(--cor-sobre-escura); }
+.botao--claro { background: #fff; color: var(--cor-escura); }
+.botao--pequeno { min-height: var(--botao-altura-pequeno); padding: 0 var(--esp-4); }
+
+/* --- Ícone redondo (redes sociais, compartilhar, play, sacola, seta) --- */
+.icone-redondo {
+    display: inline-grid; place-items: center;
+    width: var(--toque); height: var(--toque);
+    border-radius: 50%;
+    background: var(--cor-card);
+    color: var(--cor-escura);
+    box-shadow: var(--sombra-card);
+    transition: transform var(--dur-rapida) var(--ease), background var(--dur) var(--ease);
+}
+.icone-redondo svg { width: 1.25rem; height: 1.25rem; }
+a.icone-redondo:hover, button.icone-redondo:hover { transform: translateY(-2px); background: #fff; }
+.icone-redondo--vidro { background: var(--cor-vidro); box-shadow: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.icone-redondo--escuro { background: var(--cor-escura); color: var(--cor-sobre-escura); box-shadow: none; }
+.icone-redondo--mini { width: 1.75rem; height: 1.75rem; }
+.icone-redondo--mini svg { width: 0.875rem; height: 0.875rem; }
+
+/* --- Selo (ao lado do nome) --- */
+.selo { width: 1.375rem; height: 1.375rem; color: var(--cor-principal); }
+
+/* --- Carrossel (atalhos e vitrine): 3 cards e meio na tela, desliza para os lados --- */
+.carrossel { --itens-visiveis: 3.5; --carrossel-gap: var(--esp-2); }
+.carrossel__trilho {
+    display: flex; gap: var(--carrossel-gap);
+    margin-inline: calc(var(--gutter) * -1);     /* sangra até a borda da coluna */
+    padding: var(--esp-1) var(--gutter) var(--esp-3);
+    scroll-padding-inline: var(--gutter);
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+.carrossel__trilho::-webkit-scrollbar { display: none; }
+.carrossel__item { flex: 0 0 calc((100% - var(--carrossel-gap) * 3) / var(--itens-visiveis)); scroll-snap-align: start; }
+.carrossel__dica {
+    display: flex; align-items: center; gap: var(--esp-3);
+    width: 100%; min-height: var(--botao-altura-pequeno);
+    padding: 0; border: 0; background: none; cursor: pointer;
+    color: var(--cor-texto-suave);
+    font: var(--peso-forte) var(--fs-mini) / 1 var(--fonte-texto);
+    letter-spacing: var(--ls-caixa-alta); text-transform: uppercase;
+}
+.carrossel__dica[hidden] { display: none; }
+.carrossel__barra { position: relative; flex: 1; height: 3px; border-radius: var(--raio-pilula); background: var(--cor-borda); overflow: hidden; }
+.carrossel__progresso {
+    position: absolute; inset: 0 auto 0 0; width: var(--tamanho, 40%);
+    border-radius: inherit; background: var(--cor-escura);
+    translate: var(--posicao, 0%) 0;
+}
+.carrossel__dica-texto { display: inline-flex; align-items: center; gap: var(--esp-1); }
+.carrossel__dica-seta { width: 1rem; height: 1rem; transition: rotate var(--dur) var(--ease); animation: empurrar var(--dur-dica) var(--ease) infinite; }
+.carrossel__dica:hover { color: var(--cor-escura); }
+.carrossel__dica.no-fim .carrossel__dica-seta { rotate: 180deg; animation: none; }   /* no fim, a seta aponta para voltar */
+@keyframes empurrar { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 5px 0; } }
+
+/* --- Card com foto (atalhos e produtos) --- */
+.card-foto {
+    display: flex; flex-direction: column;
+    background: var(--cor-card);
+    border-radius: var(--raio-card);
+    box-shadow: var(--sombra-card);
+    overflow: hidden;
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.card-foto:hover { transform: translateY(-3px); box-shadow: var(--sombra-card), 0 12px 28px rgb(40 28 20 / 0.1); }
+.card-foto__imagem { position: relative; }
+.card-foto__imagem img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card-foto__imagem .icone-redondo { position: absolute; right: var(--esp-2); bottom: var(--esp-2); }   /* seta dos atalhos e sacola dos produtos */
+.card-foto__corpo { display: flex; align-items: center; gap: var(--esp-1); padding: var(--esp-2) var(--esp-2) var(--esp-3); flex: 1; }
+.card-foto__textos { flex: 1; min-width: 0; }
+.card-foto__titulo { font: var(--peso-forte) var(--fs-pequeno) / 1.2 var(--fonte-texto); overflow-wrap: break-word; }
+.card-foto__texto { margin-top: 2px; font-size: var(--fs-mini); line-height: 1.3; color: var(--cor-texto-suave); }
+.card-foto__seta { width: 0.875rem; height: 0.875rem; color: var(--cor-escura); }
+
+/* --- Título de bloco (vitrine) --- */
+.titulo-bloco { font-size: var(--fs-titulo-bloco); }
+
+/* --- Card em destaque (escuro com foto à direita) --- */
+.card-destaque {
+    position: relative; isolation: isolate;
+    display: flex; align-items: center;
+    min-height: 12rem;
+    padding: var(--esp-5);
+    border-radius: var(--raio-grande);
+    background: var(--cor-escura);
+    color: var(--cor-sobre-escura);
+    overflow: hidden;
+}
+.card-destaque__imagem { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 50%; z-index: -2; }
+.card-destaque::before {   /* escurece a foto do lado do texto */
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, var(--cor-escura) 36%, color-mix(in srgb, var(--cor-escura) 55%, transparent) 58%, transparent 85%);
+}
+.card-destaque__conteudo { max-width: 58%; display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-2); }
+.card-destaque__etiqueta {
+    padding: var(--esp-1) var(--esp-3);
+    border-radius: var(--raio-pilula);
+    background: color-mix(in srgb, #fff 16%, transparent);
+    font-size: var(--fs-mini); font-weight: var(--peso-forte); letter-spacing: var(--ls-caixa-alta); text-transform: uppercase;
+}
+.card-destaque__titulo { font-size: var(--fs-destaque); }
+.card-destaque__texto { font-size: var(--fs-pequeno); opacity: 0.85; }
+.card-destaque .botao { margin-top: var(--esp-2); min-height: 2.5rem; padding: 0 var(--esp-4); }
+.card-destaque__play {
+    position: absolute; top: 50%; left: var(--play-x, 72%); translate: -50% -50%;
+    width: 3.5rem; height: 3.5rem;
+    border: 2px solid color-mix(in srgb, #fff 70%, transparent);
+    background: color-mix(in srgb, var(--cor-escura) 45%, transparent);
+    color: #fff;
+}
+.card-destaque__play svg { width: 1.375rem; height: 1.375rem; margin-left: 3px; }
+.card-destaque:hover .card-destaque__play { transform: scale(1.06); }
+
+/* --- Card convite (newsletter) --- */
+.card-convite {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-4);
+    padding: var(--esp-5);
+    border-radius: var(--raio-grande);
+    background: var(--cor-card-forte);
+}
+.card-convite__icone { background: var(--cor-card); }
+.card-convite__textos { flex: 1 1 12rem; }
+.card-convite__titulo { font-family: var(--fonte-titulo); font-size: var(--fs-titulo-bloco); font-weight: 400; line-height: var(--lh-titulo); }
+.card-convite__texto { margin-top: var(--esp-1); font-size: var(--fs-mini); color: var(--cor-texto-suave); }
+
+/* ==================== 4. SEÇÕES ==================== */
+/* --- Coluna central (no computador vira um "cartão" sobre o fundo externo) --- */
+.pagina { position: relative; max-width: var(--coluna); margin-inline: auto; background: var(--cor-fundo); overflow: clip; }
+@media (min-width: 768px) {
+    body { background: var(--cor-fundo-externo); padding-block: var(--esp-7); }
+    .pagina { border-radius: var(--raio-coluna); box-shadow: var(--sombra-coluna); }
+}
+.bloco { padding: var(--bloco-y) var(--gutter) 0; }
+
+/* --- Topo --- */
+.topo { position: relative; padding: min(40vw, 11.5rem) var(--gutter) 0; text-align: center; }
+.topo__capa { position: absolute; inset: 0 0 auto; z-index: 0; }
+.topo__capa img { width: 100%; aspect-ratio: 12 / 11; object-fit: cover; }
+.topo__capa::after {   /* funde a foto ao fundo creme */
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--cor-fundo) 70%, transparent) 62%, var(--cor-fundo) 92%);
+}
+.topo__compartilhar { position: absolute; top: var(--esp-4); right: var(--esp-4); z-index: 1; border: 0; cursor: pointer; }
+.topo__conteudo { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+.topo__avatar {
+    width: var(--avatar); height: var(--avatar);
+    border-radius: 50%; object-fit: cover;
+    border: 4px solid var(--cor-fundo);
+    box-shadow: var(--sombra-card);
+}
+.topo__nome { display: flex; align-items: center; gap: var(--esp-2); margin-top: var(--esp-3); font-size: var(--fs-nome); }
+.topo__nichos { margin-top: var(--esp-2); font-size: var(--fs-mini); letter-spacing: var(--ls-caixa-alta); text-transform: uppercase; color: var(--cor-texto-suave); }
+.topo__bio { margin-top: var(--esp-2); max-width: 30ch; font-size: var(--fs-corpo); }
+.topo__redes { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--esp-3); margin: var(--esp-4) 0 0; padding: 0; list-style: none; }
+
+/* --- Atalhos (4 cards com foto) --- */
+
+/* --- Vitrine --- */
+.vitrine__cabecalho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-2) var(--esp-4); margin-bottom: var(--esp-3); }
+.vitrine .card-foto__preco { margin-top: 2px; font-size: var(--fs-mini); color: var(--cor-texto-suave); }
+
+/* --- Rodapé --- */
+.rodape { padding: var(--esp-6) var(--gutter) var(--esp-6); text-align: center; }
+.rodape__marca {
+    display: flex; align-items: center; justify-content: center; gap: var(--esp-3);
+    font-family: var(--fonte-titulo); font-size: 1.125rem;
+}
+.rodape__marca::before, .rodape__marca::after { content: ""; flex: 0 1 4.5rem; height: 1px; background: var(--cor-borda); }
+.rodape__marca svg { width: 0.875rem; height: 0.875rem; color: var(--cor-principal); margin-left: calc(var(--esp-1) * -1); }
+.rodape__copyright { margin-top: var(--esp-2); font-size: var(--fs-mini); color: var(--cor-texto-suave); }
+.rodape__links { display: flex; justify-content: center; flex-wrap: wrap; margin-top: var(--esp-2); font-size: var(--fs-mini); }
+.rodape__links a { padding: var(--esp-2) var(--esp-3); color: var(--cor-texto-suave); }
+.rodape__links a + a { border-left: 1px solid var(--cor-borda); }
+.rodape__links a:hover { color: var(--cor-escura); }
+
+/* --- Aviso "Link copiado" --- */
+.aviso {
+    position: fixed; left: 50%; bottom: var(--esp-5); z-index: 10;
+    padding: var(--esp-2) var(--esp-4);
+    border-radius: var(--raio-pilula);
+    background: var(--cor-escura); color: var(--cor-sobre-escura);
+    font-size: var(--fs-pequeno);
+    translate: -50% 1rem; opacity: 0; pointer-events: none;
+    transition: opacity var(--dur) var(--ease), translate var(--dur) var(--ease);
+}
+.aviso.visivel { translate: -50% 0; opacity: 1; }
+
+/* ==================== 5. UTILITÁRIOS ==================== */
+/* Telas bem estreitas: a seta ao lado do título dos cards some para o texto caber */
+@media (max-width: 399px) {
+    .card-foto__seta { display: none; }
+    .card-destaque__conteudo { max-width: 66%; }
+    .card-destaque { --play-x: 84%; }
+}
+</style>
+</head>
+
+<body>
+<main class="pagina">
+
+    <!-- ================= SEÇÃO 1 · TOPO ================= -->
+    <header class="topo">
+        <!-- ORIENTAÇÃO DE TROCA · Foto de capa do topo (modelo ilustrativa Larissa, do catálogo Magnific, na praia ao pôr do sol).
+             Arquivo: img/capa.webp (960 × 960, exibida em 12:11). A parte de baixo se funde ao fundo creme pelo degradê do CSS
+             e o nome, a bio e a foto de perfil ficam por cima dela: deixe o rosto e o ponto de interesse na metade de cima,
+             com fundo calmo no canto superior direito, onde fica o botão de compartilhar.
+             Para personalizar, siga gerar-imagens.md desta pasta. Pode usar foto pronta ou gerar/adaptar com IA, se desejar;
+             para pessoa real, usar referência e autorização, preservando identidade. Confirme apenas o que ainda faltar.
+             Preserve a proporção e o data-campo; confira o resultado na página em 360 e 480 px. -->
+        <div class="topo__capa">
+            <img src="img/capa.webp" width="960" height="960" alt="" fetchpriority="high" data-campo="capa_imagem">
+        </div>
+
+        <button class="topo__compartilhar icone-redondo icone-redondo--vidro" type="button" data-compartilhar aria-label="Compartilhar esta página">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+        </button>
+
+        <div class="topo__conteudo">
+            <!-- ORIENTAÇÃO DE TROCA · Foto de perfil (mesma modelo ilustrativa Larissa, do catálogo Magnific).
+                 Arquivo: img/avatar.webp (240 × 240, quadrada; aparece recortada em círculo). Rosto centralizado,
+                 com respiro acima da cabeça. Siga gerar-imagens.md desta pasta; para pessoa real, usar referência e autorização. -->
+            <img class="topo__avatar" src="img/avatar.webp" width="240" height="240" alt="Retrato ilustrativo da modelo Larissa" data-campo="avatar_imagem">
+
+            <h1 class="topo__nome">
+                <span data-campo="nome">Seu Nome</span>
+                <svg class="selo" viewBox="0 0 24 24" aria-label="Perfil verificado" role="img"><path fill="currentColor" d="M12 1.5l2.4 1.8 3-.2 1 2.8 2.6 1.6-.8 2.9 1.2 2.7-2.3 2-.3 3-3 .5-1.8 2.4-2.9-1-2.8 1-1.8-2.4-3-.5-.3-3-2.3-2 1.2-2.7-.8-2.9 2.6-1.6 1-2.8 3 .2z"/><path d="M8 12.2l2.6 2.6L16 9.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </h1>
+            <p class="topo__nichos" data-campo="nichos">Nicho 1 · Nicho 2 · Nicho 3</p>
+            <p class="topo__bio" data-campo="bio">Uma ou duas linhas sobre o que você compartilha e para quem ✨</p>
+
+            <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+                 Os quatro botões abaixo são Instagram, TikTok, YouTube e e-mail, com link "#".
+                 Antes de entregar, AVISE a pessoa e PERGUNTE:
+                   1. Quais redes ela usa (pode tirar, trocar ou acrescentar botões)?
+                   2. Qual o link de cada uma (e o e-mail de contato)?
+                 Não invente link nem @. Para trocar a rede, troque o <svg> e o aria-label do botão; o e-mail usa "mailto:". -->
+            <ul class="topo__redes">
+                <li><a class="icone-redondo" href="#" data-campo="rede_link_1" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                </a></li>
+                <li><a class="icone-redondo" href="#" data-campo="rede_link_2" aria-label="TikTok">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.3 1.9 3.8 4.2 4v3.1a8 8 0 0 1-4.1-1.3v6.3A6 6 0 1 1 10.6 9v3.2a2.9 2.9 0 1 0 2.9 2.9V3z"/></svg>
+                </a></li>
+                <li><a class="icone-redondo" href="#" data-campo="rede_link_3" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg>
+                </a></li>
+                <li><a class="icone-redondo" href="#" data-campo="rede_link_4" aria-label="E-mail">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+                </a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ================= SEÇÃO 2 · ATALHOS ================= -->
+    <!-- Fotos ilustrativas: Unsplash (https://unsplash.com/license), baixadas localmente. -->
+    <!-- ORIENTAÇÃO DE TROCA · Fotos dos atalhos (imagens ilustrativas de banco gratuito).
+         Arquivos: img/link-1.webp a img/link-6.webp (320 × 240, proporção 4:3), uma por card.
+         Cada foto mostra o assunto do link (looks, viagem, produtos, trabalho…); deixe o canto inferior direito
+         calmo, porque a seta redonda fica por cima. Siga gerar-imagens.md desta pasta. A troca vale para todos os cards. -->
+    <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+         Este carrossel tem 6 atalhos. Na tela aparecem 3 e metade do quarto; o resto aparece ao deslizar.
+         PERGUNTE à pessoa quantos atalhos ela precisa e ajuste:
+           · Para ACRESCENTAR: copie um <a class="card-foto carrossel__item"> inteiro, cole no fim do trilho e troque o número
+             em todos os data-campo dele (atalho_link_7, atalho_imagem_7, atalho_titulo_7, atalho_texto_7) e no nome da imagem (img/link-N.webp).
+             Crie a imagem 320 × 240 e acrescente os novos campos na lista "campos" do modelo.json.
+           · Para REDUZIR: apague o <a> inteiro, a imagem dele em img/ e os campos atalho_link_N, atalho_imagem_N, atalho_titulo_N e atalho_texto_N do modelo.json.
+             Renumere os que sobrarem para a sequência continuar 1, 2, 3…
+         Com 3 ou menos atalhos, tudo cabe na tela: a dica "Deslize" some sozinha.
+         Não precisa mexer no CSS nem no JS. -->
+    <nav class="bloco atalhos" aria-label="Atalhos">
+        <div class="carrossel">
+            <div class="carrossel__trilho" data-carrossel>
+            <a class="card-foto carrossel__item" href="#" data-campo="atalho_link_1">
+                <div class="card-foto__imagem">
+                    <img src="img/link-1.webp" width="320" height="240" alt="" loading="lazy" data-campo="atalho_imagem_1">
+                    <span class="icone-redondo icone-redondo--vidro icone-redondo--mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+                </div>
+                <div class="card-foto__corpo">
+                    <div class="card-foto__textos">
+                        <h2 class="card-foto__titulo" data-campo="atalho_titulo_1">Título do link</h2>
+                        <p class="card-foto__texto" data-campo="atalho_texto_1">O que tem aqui</p>
+                    </div>
+                    <svg class="card-foto__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </div>
+            </a>
+            <a class="card-foto carrossel__item" href="#" data-campo="atalho_link_2">
+                <div class="card-foto__imagem">
+                    <img src="img/link-2.webp" width="320" height="240" alt="" loading="lazy" data-campo="atalho_imagem_2">
+                    <span class="icone-redondo icone-redondo--vidro icone-redondo--mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+                </div>
+                <div class="card-foto__corpo">
+                    <div class="card-foto__textos">
+                        <h2 class="card-foto__titulo" data-campo="atalho_titulo_2">Título do link</h2>
+                        <p class="card-foto__texto" data-campo="atalho_texto_2">O que tem aqui</p>
+                    </div>
+                    <svg class="card-foto__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </div>
+            </a>
+            <a class="card-foto carrossel__item" href="#" data-campo="atalho_link_3">
+                <div class="card-foto__imagem">
+                    <img src="img/link-3.webp" width="320" height="240" alt="" loading="lazy" data-campo="atalho_imagem_3">
+                    <span class="icone-redondo icone-redondo--vidro icone-redondo--mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+                </div>
+                <div class="card-foto__corpo">
+                    <div class="card-foto__textos">
+                        <h2 class="card-foto__titulo" data-campo="atalho_titulo_3">Título do link</h2>
+                        <p class="card-foto__texto" data-campo="atalho_texto_3">O que tem aqui</p>
+                    </div>
+                    <svg class="card-foto__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </div>
+            </a>
+            <a class="card-foto carrossel__item" href="#" data-campo="atalho_link_4">
+                <div class="card-foto__imagem">
+                    <img src="img/link-4.webp" width="320" height="240" alt="" loading="lazy" data-campo="atalho_imagem_4">
+                    <span class="icone-redondo icone-redondo--vidro icone-redondo--mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+                </div>
+                <div class="card-foto__corpo">
+                    <div class="card-foto__textos">
+                        <h2 class="card-foto__titulo" data-campo="atalho_titulo_4">Título do link</h2>
+                        <p class="card-foto__texto" data-campo="atalho_texto_4">O que tem aqui</p>
+                    </div>
+                    <svg class="card-foto__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </div>
+            </a>
+            <a class="card-foto carrossel__item" href="#" data-campo="atalho_link_5">
+                <div class="card-foto__imagem">
+                    <img src="img/link-5.webp" width="320" height="240" alt="" loading="lazy" data-campo="atalho_imagem_5">
+                    <span class="icone-redondo icone-redondo--vidro icone-redondo--mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+                </div>
+                <div class="card-foto__corpo">
+                    <div class="card-foto__textos">
+                        <h2 class="card-foto__titulo" data-campo="atalho_titulo_5">Título do link</h2>
+                        <p class="card-foto__texto" data-campo="atalho_texto_5">O que tem aqui</p>
+                    </div>
+                    <svg class="card-foto__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </div>
+            </a>
+            <a class="card-foto carrossel__item" href="#" data-campo="atalho_link_6">
+                <div class="card-foto__imagem">
+                    <img src="img/link-6.webp" width="320" height="240" alt="" loading="lazy" data-campo="atalho_imagem_6">
+                    <span class="icone-redondo icone-redondo--vidro icone-redondo--mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+                </div>
+                <div class="card-foto__corpo">
+                    <div class="card-foto__textos">
+                        <h2 class="card-foto__titulo" data-campo="atalho_titulo_6">Título do link</h2>
+                        <p class="card-foto__texto" data-campo="atalho_texto_6">O que tem aqui</p>
+                    </div>
+                    <svg class="card-foto__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </div>
+            </a>
+            </div>
+            <button class="carrossel__dica" type="button" data-carrossel-avancar aria-label="Ver mais itens">
+                <span class="carrossel__barra" aria-hidden="true"><span class="carrossel__progresso" data-carrossel-progresso></span></span>
+                <span class="carrossel__dica-texto">Deslize <svg class="carrossel__dica-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= SEÇÃO 3 · DESTAQUE ================= -->
+    <!-- PARA AGENTES DE IA · Capa automática do YouTube.
+         Oriente o usuário: é possível puxar a capa de um vídeo a partir do link do YouTube.
+         Este exemplo usa https://www.youtube.com/watch?v=6ikwlrcb9Ik.
+         Extraia o ID do vídeo (inclusive em links youtu.be e shorts) e use:
+         https://i.ytimg.com/vi/ID_DO_VIDEO/maxresdefault.jpg.
+         Se essa resolução não existir, tente hqdefault.jpg; confira se é uma miniatura válida.
+         Baixe a imagem, converta para WebP local em img/destaque.webp e atualize suas dimensões.
+         Troque o href em destaque_link pelo link do vídeo e personalize o texto do card.
+         Aproveite o link já informado; pergunte apenas o que ainda faltar.
+         Preserve os data-campo e o comportamento responsivo; siga gerar-imagens.md. -->
+    <section class="bloco destaque">
+        <a class="card-destaque" href="https://www.youtube.com/watch?v=6ikwlrcb9Ik" target="_blank" rel="noopener noreferrer" data-campo="destaque_link">
+            <!-- ORIENTAÇÃO DE TROCA · Miniatura do vídeo do YouTube.
+                 Arquivo: img/destaque.webp (1280 × 720, 16:9), baixado do vídeo indicado acima.
+                 É possível usar a capa do próprio vídeo; oriente o usuário sobre essa opção.
+                 Para trocar, siga gerar-imagens.md, preserve destaque_imagem e confira o recorte responsivo. -->
+            <img class="card-destaque__imagem" src="img/destaque.webp" width="1280" height="720" alt="" loading="lazy" data-campo="destaque_imagem">
+            <div class="card-destaque__conteudo">
+                <span class="card-destaque__etiqueta" data-campo="destaque_etiqueta">Destaque</span>
+                <h2 class="card-destaque__titulo" data-campo="destaque_titulo">Seu conteúdo em destaque</h2>
+                <p class="card-destaque__texto" data-campo="destaque_texto">Uma linha sobre o vídeo ou post</p>
+                <span class="botao botao--claro">
+                    <svg viewBox="0 0 24 24" fill="#E62117" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8z"/><path d="M10 15V9l5.2 3z" fill="#fff"/></svg>
+                    <span data-campo="destaque_botao">Assistir no YouTube</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </span>
+            </div>
+            <span class="card-destaque__play icone-redondo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+            </span>
+        </a>
+    </section>
+
+    <!-- ================= SEÇÃO 4 · VITRINE ================= -->
+    <!-- ORIENTAÇÃO DE TROCA · Fotos dos produtos (exemplos ilustrativos de banco gratuito).
+         Arquivos: img/produto-1.webp a img/produto-6.webp (320 × 240, proporção 4:3), uma por card.
+         Produto centralizado, com fundo liso e claro, com enquadramento adequado nos seis cards. Siga gerar-imagens.md desta pasta.
+         A troca vale para todos os cards. -->
+    <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+         Este carrossel tem 6 produtos. Na tela aparecem 3 e metade do quarto; o resto aparece ao deslizar.
+         PERGUNTE à pessoa quantos produtos ela precisa e ajuste:
+           · Para ACRESCENTAR: copie um <a class="card-foto carrossel__item"> inteiro, cole no fim do trilho e troque o número
+             em todos os data-campo dele (produto_link_7, produto_imagem_7, produto_nome_7, produto_preco_7) e no nome da imagem (img/produto-N.webp).
+             Crie a imagem 320 × 240 e acrescente os novos campos na lista "campos" do modelo.json.
+           · Para REDUZIR: apague o <a> inteiro, a imagem dele em img/ e os campos produto_link_N, produto_imagem_N, produto_nome_N e produto_preco_N do modelo.json.
+             Renumere os que sobrarem para a sequência continuar 1, 2, 3…
+         Com 3 ou menos produtos, tudo cabe na tela: a dica "Deslize" some sozinha.
+         Não precisa mexer no CSS nem no JS. -->
+    <section class="bloco vitrine">
+        <div class="vitrine__cabecalho">
+            <h2 class="titulo-bloco" data-campo="vitrine_titulo">Título da vitrine</h2>
+            <a class="botao botao--escuro botao--pequeno" href="#" data-campo="vitrine_link">
+                <span data-campo="vitrine_botao">Ver todos os produtos</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+        </div>
+        <div class="carrossel">
+            <div class="carrossel__trilho" data-carrossel>
+            <a class="card-foto carrossel__item" href="#" data-campo="produto_link_1">
+                <div class="card-foto__imagem">
+                    <img src="img/produto-1.webp" width="320" height="240" alt="" loading="lazy" data-campo="produto_imagem_1">
+                    <span class="icone-redondo icone-redondo--escuro icone-redondo--mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+                </div>
+                <div class="card-foto__corpo">
+                    <div class="card-foto__textos">
+                        <h3 class="card-foto__titulo" data-campo="produto_nome_1">Nome do produto</h3>
+                        <p class="card-foto__preco" data-campo="produto_preco_1">R$ 00,00</p>
+                    </div>
+                </div>
+            </a>
+            <a class="card-foto carrossel__item" href="#" data-campo="produto_link_2">
+                <div class="card-foto__imagem">
+                    <img src="img/produto-2.webp" width="320" height="240" alt="" loading="lazy" data-campo="produto_imagem_2">
+                    <span class="icone-redondo icone-redondo--escuro icone-redondo--mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+                </div>
+                <div class="card-foto__corpo">
+                    <div class="card-foto__textos">
+                        <h3 class="card-foto__titulo" data-campo="produto_nome_2">Nome do produto</h3>
+                        <p class="card-foto__preco" data-campo="produto_preco_2">R$ 00,00</p>
+                    </div>
+                </div>
+            </a>
+            <a class="card-foto carrossel__item" href="#" data-campo="produto_link_3">
+                <div class="card-foto__imagem">
+                    <img src="img/produto-3.webp" width="320" height="240" alt="" loading="lazy" data-campo="produto_imagem_3">
+                    <span class="icone-redondo icone-redondo--escuro icone-redondo--mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+                </div>
+                <div class="card-foto__corpo">
+                    <div class="card-foto__textos">
+                        <h3 class="card-foto__titulo" data-campo="produto_nome_3">Nome do produto</h3>
+                        <p class="card-foto__preco" data-campo="produto_preco_3">R$ 00,00</p>
+                    </div>
+                </div>
+            </a>
+            <a class="card-foto carrossel__item" href="#" data-campo="produto_link_4">
+                <div class="card-foto__imagem">
+                    <img src="img/produto-4.webp" width="320" height="240" alt="" loading="lazy" data-campo="produto_imagem_4">
+                    <span class="icone-redondo icone-redondo--escuro icone-redondo--mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+                </div>
+                <div class="card-foto__corpo">
+                    <div class="card-foto__textos">
+                        <h3 class="card-foto__titulo" data-campo="produto_nome_4">Nome do produto</h3>
+                        <p class="card-foto__preco" data-campo="produto_preco_4">R$ 00,00</p>
+                    </div>
+                </div>
+            </a>
+            <a class="card-foto carrossel__item" href="#" data-campo="produto_link_5">
+                <div class="card-foto__imagem">
+                    <img src="img/produto-5.webp" width="320" height="240" alt="" loading="lazy" data-campo="produto_imagem_5">
+                    <span class="icone-redondo icone-redondo--escuro icone-redondo--mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+                </div>
+                <div class="card-foto__corpo">
+                    <div class="card-foto__textos">
+                        <h3 class="card-foto__titulo" data-campo="produto_nome_5">Nome do produto</h3>
+                        <p class="card-foto__preco" data-campo="produto_preco_5">R$ 00,00</p>
+                    </div>
+                </div>
+            </a>
+            <a class="card-foto carrossel__item" href="#" data-campo="produto_link_6">
+                <div class="card-foto__imagem">
+                    <img src="img/produto-6.webp" width="320" height="240" alt="" loading="lazy" data-campo="produto_imagem_6">
+                    <span class="icone-redondo icone-redondo--escuro icone-redondo--mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
+                </div>
+                <div class="card-foto__corpo">
+                    <div class="card-foto__textos">
+                        <h3 class="card-foto__titulo" data-campo="produto_nome_6">Nome do produto</h3>
+                        <p class="card-foto__preco" data-campo="produto_preco_6">R$ 00,00</p>
+                    </div>
+                </div>
+            </a>
+            </div>
+            <button class="carrossel__dica" type="button" data-carrossel-avancar aria-label="Ver mais itens">
+                <span class="carrossel__barra" aria-hidden="true"><span class="carrossel__progresso" data-carrossel-progresso></span></span>
+                <span class="carrossel__dica-texto">Deslize <svg class="carrossel__dica-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO 5 · NEWSLETTER ================= -->
+    <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+         O botão "Inscrever-se" leva para um link "#". AVISE a pessoa e PERGUNTE qual o link da página de inscrição
+         (formulário da ferramenta de e-mail dela, grupo, canal…). Não invente link; troque o href em newsletter_link. -->
+    <section class="bloco newsletter">
+        <div class="card-convite">
+            <span class="icone-redondo card-convite__icone" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+            </span>
+            <div class="card-convite__textos">
+                <h2 class="card-convite__titulo" data-campo="newsletter_titulo">Título do convite</h2>
+                <p class="card-convite__texto" data-campo="newsletter_texto">O que a pessoa recebe ao se inscrever</p>
+            </div>
+            <a class="botao botao--escuro" href="#" data-campo="newsletter_link">
+                <span data-campo="newsletter_botao">Inscrever-se</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="rodape">
+        <p class="rodape__marca">
+            <span data-campo="rodape_nome">Seu Nome</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg>
+        </p>
+        <p class="rodape__copyright" data-campo="rodape_copyright">© 2027 Seu Nome. Todos os direitos reservados.</p>
+        <nav class="rodape__links" aria-label="Links do rodapé">
+            <a href="#" data-campo="rodape_link_1">Privacidade</a>
+            <a href="#" data-campo="rodape_link_2">Termos</a>
+            <a href="#" data-campo="rodape_link_3">Contato</a>
+        </nav>
+    </footer>
+</main>
+
+<p class="aviso" role="status" aria-live="polite" data-aviso></p>
+
+<script>
+/* ==================== Carrosséis ==================== */
+/* [data-carrossel]: trilho que desliza. A barra [data-carrossel-progresso] mostra a parte visível e onde está;
+   o botão [data-carrossel-avancar] ("Deslize") avança um card e, no fim, volta ao começo.
+   Se todos os cards cabem na tela, a dica some. */
+(() => {
+    document.querySelectorAll('[data-carrossel]').forEach((trilho) => {
+        const dica = trilho.parentElement.querySelector('[data-carrossel-avancar]');
+        const barra = dica && dica.querySelector('[data-carrossel-progresso]');
+        if (!dica) return;
+        const atualizar = () => {
+            const sobra = trilho.scrollWidth - trilho.clientWidth;
+            dica.hidden = sobra <= 2;
+            if (dica.hidden) return;
+            const tamanho = (trilho.clientWidth / trilho.scrollWidth) * 100;
+            const p = trilho.scrollLeft / sobra;
+            barra.style.setProperty('--tamanho', tamanho + '%');
+            barra.style.setProperty('--posicao', (p * (100 / tamanho - 1) * 100) + '%');
+            dica.classList.toggle('no-fim', p > 0.98);
+            dica.setAttribute('aria-label', p > 0.98 ? 'Voltar ao começo' : 'Ver mais itens');
+        };
+        dica.addEventListener('click', () => {
+            const item = trilho.firstElementChild;
+            const passo = item ? item.getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 0) : trilho.clientWidth / 2;
+            const noFim = trilho.scrollLeft >= trilho.scrollWidth - trilho.clientWidth - 2;
+            trilho.scrollTo({ left: noFim ? 0 : trilho.scrollLeft + passo, behavior: 'smooth' });
+        });
+        trilho.addEventListener('scroll', atualizar, { passive: true });
+        addEventListener('resize', atualizar);
+        atualizar();
+    });
+})();
+
+/* ==================== Compartilhar a página ==================== */
+/* [data-compartilhar]: abre o compartilhar do celular; onde não existir, copia o link e mostra o aviso [data-aviso]. */
+(() => {
+    const botao = document.querySelector('[data-compartilhar]');
+    const aviso = document.querySelector('[data-aviso]');
+    if (!botao) return;
+    let timer;
+    const avisar = (texto) => {
+        aviso.textContent = texto;
+        aviso.classList.add('visivel');
+        clearTimeout(timer);
+        timer = setTimeout(() => aviso.classList.remove('visivel'), 2200);
+    };
+    botao.addEventListener('click', async () => {
+        const dados = { title: document.title, url: location.href };
+        if (navigator.share) {
+            try { await navigator.share(dados); } catch (e) { /* a pessoa fechou o compartilhar */ }
+            return;
+        }
+        try { await navigator.clipboard.writeText(dados.url); avisar('Link copiado'); }
+        catch (e) { avisar('Copie o link na barra do navegador'); }
+    });
+})();
+</script>
+</body>
+
+</html>

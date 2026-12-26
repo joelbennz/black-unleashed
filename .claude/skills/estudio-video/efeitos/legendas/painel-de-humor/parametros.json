@@ -1,0 +1,151 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "legendas/painel-de-humor",
+  "duracao": 8.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "falas": [
+      [
+        "Treino",
+        0.3,
+        0.62
+      ],
+      [
+        "curto.",
+        0.64,
+        1.1
+      ],
+      [
+        "Você",
+        1.7,
+        1.86
+      ],
+      [
+        "não",
+        1.88,
+        2.02
+      ],
+      [
+        "precisa",
+        2.04,
+        2.4
+      ],
+      [
+        "de",
+        2.42,
+        2.5
+      ],
+      [
+        "duas",
+        2.52,
+        2.78
+      ],
+      [
+        "horas",
+        2.8,
+        3.1
+      ],
+      [
+        "na",
+        3.12,
+        3.2
+      ],
+      [
+        "academia",
+        3.22,
+        3.7
+      ],
+      [
+        "pra",
+        3.78,
+        3.9
+      ],
+      [
+        "ver",
+        3.92,
+        4.06
+      ],
+      [
+        "o",
+        4.08,
+        4.14
+      ],
+      [
+        "corpo",
+        4.16,
+        4.42
+      ],
+      [
+        "mudar.",
+        4.44,
+        4.9
+      ],
+      [
+        "O",
+        5.4,
+        5.48
+      ],
+      [
+        "segredo",
+        5.5,
+        5.86
+      ],
+      [
+        "é",
+        5.88,
+        5.96
+      ],
+      [
+        "constância,",
+        5.98,
+        6.6
+      ],
+      [
+        "30",
+        6.8,
+        7.1
+      ],
+      [
+        "minutos",
+        7.12,
+        7.4
+      ],
+      [
+        "por",
+        7.42,
+        7.52
+      ],
+      [
+        "dia.",
+        7.54,
+        7.8
+      ]
+    ]
+  },
+  "chaves": [
+    "constância"
+  ],
+  "chave_auto": false,
+  "esconde": [],
+  "rosto": "$ROSTO",
+  "fontes_estilo": {
+    "serifa": "Instrument Serif"
+  },
+  "_como_preencher": {
+    "T.falas": "todas as palavras da cena [[texto, início, fim], ...], do JSON de palavras JÁ CORRIGIDO (o mesmo da `legenda`), relativo ao início da cena (com --de no montar.py, pode vir em tempo absoluto). O fim melhora o corte do grupo",
+    "chaves": "palavras-chave que o plano de cenas marcou (no máximo 1 por grupo)",
+    "chave_auto": "true: grupo sem chave marcada destaca a palavra mais longa que não é de ligação (onde o estilo deixa). false: só as do plano",
+    "esconde": "[[t0, t1], ...]: trechos sem legenda (peça que já escreve a mesma fala, layout sem rosto)",
+    "rosto": "o rosto.json do VÍDEO INTEIRO (scripts/rosto.py): queixo, topo_cabeca, olhos_boca. A legenda fica abaixo do queixo mais baixo e nunca sobre olhos e boca",
+    "y": "opcional: topo da legenda em px (só se a folha pedir)",
+    "folga": "opcional: px entre o queixo e a legenda",
+    "tamanho": "opcional: px da fonte (a linha encolhe sozinha para caber em 800 px)",
+    "ritmo": "opcional: {pausa (s que fecha o grupo), max_palavras, max_car, sobra (s depois da última palavra), sobra_fim}",
+    "fontes_estilo": "as fontes que o estilo pede (OFL de fontes/, licença em licencas/). Não troque sem baixar a OFL e registrar em montar.py FAMILIAS",
+    "tamanho_fina": "opcional: px da linha fina em itálico (padrão 40)"
+  }
+}

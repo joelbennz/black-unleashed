@@ -1,0 +1,74 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "parede-de-reels",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "entra": 0.5,
+    "cheia": 3.2,
+    "sai": 5.2
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    },
+    "capa1": { "src": "<capa do reel 1 do cliente>.jpg" },
+    "capa2": { "src": "<capa do reel 2 do cliente>.jpg" },
+    "capa3": { "src": "<capa do reel 3 do cliente>.jpg" },
+    "capa4": { "src": "<capa do reel 4 do cliente>.jpg" }
+  },
+  "capas": [
+    { "numero": "" },
+    { "numero": "" },
+    { "numero": "" },
+    { "numero": "" }
+  ],
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §27, Riscos (espaço, recorte, movimento) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto", "medio"],
+      "olhar": ["close"]
+    },
+    "camera": {
+      "entra": ["parada"],
+      "olhar": ["balanca"]
+    },
+    "parede": {
+      "lados": ["acima"],
+      "minimo": 1,
+      "sem": "FORA"
+    },
+    "recorte": true,
+    "material": ["pelo menos 4 capas dos reels do próprio cliente (9 ou mais fica melhor; até 12); visualizações só se o cliente der", "confira a parede: com padrão (tijolo, papel de parede, prateleira, janela) não entra; móvel da cor da parede na frente dela não entra (nesta versão não detectamos móveis)"],
+    "motivos": {
+      "rosto": "sem rosto: a grade se arruma pela caixa do rosto (cabeça e tronco na frente)",
+      "enquadramento:close": "close: a pessoa tampa a maior parte da grade; olhar na folha",
+      "enquadramento:colado": "rosto ocupando a tela: sem parede para a grade, não entra",
+      "camera:balanca": "câmera na mão: a grade não acompanha a parede; só entra se balançar pouco",
+      "camera:anda": "câmera andando: as capas soltam da parede, não entra",
+      "parede": "sem parede lisa de uma cor na parte de cima do quadro: não entra",
+      "recorte:tremido": "a borda do recorte treme: a capa atrás da cabeça pisca na borda; é o ponto a olhar no zoom da folha"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: entra (a primeira capa), cheia (a última capa assenta; as outras se espalham por igual entre as duas) e sai (as capas somem). As três obrigatórias",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0). MediaPipe; não use o recorte_janela.py (RVM)",
+    "midia.capaN": "capa1 a capa12: as capas (jpg ou png, em pé) dos reels do PRÓPRIO cliente. Pelo menos 4 (9 ou mais fica melhor). Sem capas do cliente, o efeito não entra",
+    "capas": "opcional, na ordem das capas: numero = as visualizações daquele reel, como o cliente deu (ex. 1,2 mi). Vazio = sem número. Nunca invente nem arredonde para cima",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: entra (s do assentamento), some (s da saída), vao (px entre as capas); as chaves estão no objeto RITMO do efeito.html"
+  }
+}

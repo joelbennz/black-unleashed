@@ -1,0 +1,82 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "numero-gigante",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "entra": 0.4,
+    "para": 1.7,
+    "l2": 2.6,
+    "l3": 3.9,
+    "sai": 5.4
+  },
+  "_exemplo": "número de ensaio, só para a folha. Na cena real, só o número que a pessoa diz (ou o cliente fornece).",
+  "valor": 1280,
+  "prefixo": "",
+  "sufixo": "",
+  "linhas": [
+    {
+      "texto": "alunos treinando",
+      "palavra": null
+    },
+    {
+      "texto": "em 14 estados",
+      "palavra": "l2"
+    },
+    {
+      "texto": "desde 2022",
+      "palavra": "l3"
+    }
+  ],
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §11, Riscos (texto, tempo) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": [
+        "medio",
+        "aberto"
+      ],
+      "olhar": [
+        "close"
+      ]
+    },
+    "camera": {
+      "entra": [
+        "parada",
+        "balanca",
+        "anda"
+      ]
+    },
+    "parede": null,
+    "recorte": false,
+    "texto_fora_do_rosto": "FORA",
+    "material": [
+      "o número exato que a pessoa diz (ou o cliente fornece), com a unidade",
+      "1 a 3 linhas curtas que dizem o que é o número, das palavras da fala"
+    ],
+    "motivos": {
+      "rosto": "sem rosto: o número se põe pelo queixo e pelo topo da cabeça",
+      "enquadramento:close": "close: o número encolhe para caber sob o queixo ou acima da cabeça; confira se continua 'enorme'",
+      "enquadramento:colado": "rosto ocupando a tela: não sobra peito nem espaço acima da cabeça, não entra",
+      "texto_fora_do_rosto": "não sobra faixa abaixo do queixo nem acima da cabeça: o número cobriria o rosto"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena. entra = a palavra do número (aparece e começa a rodar) · para = a palavra em que o número assenta (o último dígito para nela; padrão: ~1,5 s depois de entrar) · uma chave por troca da linha de baixo · proxima (opcional) = início da frase seguinte: avisa se o número ainda roda · sai (opcional; padrão: fim da cena)",
+    "valor": "o número exato dito (1280, 4.5, 97). Nunca arredonde para cima; casas = casas decimais (padrão: as do valor). Sai com separador brasileiro (1.280; 4,5)",
+    "prefixo": "unidade antes ('R$'), menor que o número",
+    "sufixo": "unidade depois ('mil', '%', 'h', 'x'), menor que o número",
+    "linhas": "1 a 3 linhas em caixa alta, das palavras da fala: texto curto + palavra (chave de T em que ela entra; a primeira pode ter palavra null = entra junto com o número). Trocam com corte seco",
+    "respeita_legenda": "opcional: true = o número para acima da faixa da legenda (fica menor). Padrão false: o número desce até o fim da zona segura e a cena grava data-esconde-legenda='início,fim' para o Editor pôr em P.esconde da legenda (a legenda some enquanto o número escreve a fala)",
+    "lugar": "opcional: abaixo | acima | cabeca (sobre o alto da cabeça, acima dos olhos, para close). Padrão: escolhe pelo espaço",
+    "tamanho_max": "opcional: altura máxima do número em px (padrão 300)",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: aparece, roda (quanto roda quando não há 'para'), escada (intervalo entre um dígito parar e o próximo), voltas, sai, folga (s)"
+  }
+}

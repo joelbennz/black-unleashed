@@ -1,0 +1,13 @@
+arquivo: check.svg
+papel: ícone de traço
+autor: Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)
+pagina: https://lucide.dev/icons/check
+download: https://registry.npmjs.org/lucide-static/-/lucide-static-1.61.0.tgz
+pacote: lucide-static 1.61.0
+texto_da_licenca_na_fonte: The MIT License (MIT) (for the icons listed above) Copyright (c) 2013-present Cole Bemis
+licenca: MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)
+licenca_original: LICENSE-lucide.txt
+nome_original: check.svg
+sha256: cf5d8f45a017604917c0d74ed9c49c6926b0df780c4c9ad3ad85fb7a392bf746
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

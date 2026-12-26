@@ -1,0 +1,23 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L3 minuscula-gigante. Sobreposição 1080 x 1920 com alfa. Minúsculas enormes e apertadas, poucas palavras
+     por vez (no máximo 3), ocupando a largura da zona segura, abaixo do queixo. O grupo quebra pela respiração da fala
+     (pausa curta) e entra de uma vez; as palavras ainda não ditas ficam meio apagadas e acendem no tempo delas.
+     O estilo mora no motor (LEG_MINUSCULA_GIGANTE) porque L4 e L15 caem para ele quando o bruto não serve. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    FX.cria("style", null, LEG_MINUSCULA_GIGANTE_CSS);
+    LEG(tl, LEG_MINUSCULA_GIGANTE({ ritmo: P.ritmo }));
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

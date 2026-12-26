@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- Página do pré-render do quadro-estilhaca: three.js (MIT, local). window.prepara(cfg) monta as peças;
+     window.quadro(t, urlDoQuadro) devolve o PNG (com alfa) do instante t; tudo é função só de t e da semente. -->
+<html><body style="margin:0;background:transparent">
+<canvas id="c" width="1080" height="1920" style="width:1080px;height:1920px;display:block"></canvas>
+<script type="module">
+import * as THREE from "/three/three.module.min.js";
+const W = 1080, H = 1920, D = 1800;                      // D = distância da câmera: o plano z=0 mede 1080 x 1920 px
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+function rng(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), alpha: true, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.setClearColor(0x000000, 0);
+const cena = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera((2 * Math.atan(H / 2 / D) * 180) / Math.PI, W / H, 10, 6000);
+cam.position.set(0, 0, D);
+const raiz = new THREE.Group(); cena.add(raiz);
+const mat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false });
+const matBorda = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+let C = null, pecas = [], tex = null;
+
+// ---------- rachaduras: células de Voronoi (recorte por semirretas), semente fixa ----------
+function recorta(poly, s, o) {
+  const mx = (s[0] + o[0]) / 2, my = (s[1] + o[1]) / 2, nx = o[0] - s[0], ny = o[1] - s[1];
+  const f = (p) => (p[0] - mx) * nx + (p[1] - my) * ny, out = [];
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length], fa = f(a), fb = f(b);
+    if (fa <= 0) out.push(a);
+    if ((fa < 0 && fb > 0) || (fa > 0 && fb < 0)) { const t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+  }
+  return out;
+}
+const area = (p) => { let s = 0; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; s += a[0] * b[1] - b[0] * a[1]; } return Math.abs(s) / 2; };
+const centro = (p) => { let x = 0, y = 0, A = 0; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], c = a[0] * b[1] - b[0] * a[1]; A += c; x += (a[0] + b[0]) * c; y += (a[1] + b[1]) * c; } A /= 2; return [x / (6 * A), y / (6 * A)]; };
+
+function trilhaEm(t) {                                   // deslocamento do rosto (px) em relação ao instante da rachadura
+  const L = C.trilha; if (!L || L.length < 2) return [0, 0];
+  const pos = (u) => {
+    if (u <= L[0][0]) return [L[0][1], L[0][2]];
+    for (let i = 1; i < L.length; i++) if (u <= L[i][0]) { const k = (u - L[i - 1][0]) / (L[i][0] - L[i - 1][0] || 1); return [L[i - 1][1] + (L[i][1] - L[i - 1][1]) * k, L[i - 1][2] + (L[i][2] - L[i - 1][2]) * k]; }
+    return [L[L.length - 1][1], L[L.length - 1][2]];
+  };
+  // trilha suavizada: média de 5 pontos de 1/15 s em volta de t (sem tremer)
+  const med = (u) => { let sx = 0, sy = 0; for (let i = -2; i <= 2; i++) { const p = pos(u + i / 15); sx += p[0]; sy += p[1]; } return [sx / 5, sy / 5]; };
+  const a = med(C.tR), b = med(Math.min(t, C.tS));
+  return [b[0] - a[0], b[1] - a[1]];
+}
+
+window.prepara = (cfg) => {
+  C = cfg;
+  const R = rng(cfg.semente * 7919 + 13);
+  const f = cfg.face, rEx = f.r * 2.2;
+  const imp = cfg.impacto || [f.cx, f.cy];
+  const sem = [[f.cx, f.cy]];
+  for (let k = 0; k < 6000 && sem.length < cfg.pecas; k++) {
+    const ang = R() * Math.PI * 2, rr = rEx + (1500 - rEx) * Math.pow(R(), 1.55);
+    const p = [imp[0] + Math.cos(ang) * rr, imp[1] + Math.sin(ang) * rr * 0.9];
+    if (p[0] < -120 || p[0] > W + 120 || p[1] < -120 || p[1] > H + 120) continue;
+    if (Math.hypot(p[0] - f.cx, p[1] - f.cy) < rEx) continue;
+    if (sem.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 80)) continue;
+    sem.push(p);
+  }
+  // peças de fora de moldura que viram células vizinhas: seeds espelhados mantêm as bordas do quadro redondas
+  const celulas = sem.map((s, i) => {
+    let poly = [[0, 0], [W, 0], [W, H], [0, H]];
+    sem.forEach((o, j) => { if (j !== i && poly.length) poly = recorta(poly, s, o); });
+    return poly;
+  });
+  pecas = [];
+  const ceu = new THREE.Group(); raiz.add(ceu);
+  celulas.forEach((poly, i) => {
+    if (poly.length < 3 || area(poly) < 500) return;
+    const [cx, cy] = centro(poly);
+    const loc = poly.map((p) => [p[0] - cx, -(p[1] - cy)]);             // mundo: y para cima, origem no centro da peça
+    const pos = [], uv = [], idx = [];
+    loc.forEach((p, k) => { pos.push(p[0], p[1], 0); uv.push(poly[k][0] / W, 1 - poly[k][1] / H); });
+    for (let k = 1; k < loc.length - 1; k++) idx.push(0, k, k + 1);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    g.setIndex(idx);
+    const malha = new THREE.Mesh(g, mat);
+    // borda brilhante: uma faixa fina por aresta, na cor de destaque
+    const bp = [], bi = [], lw = 3.4;
+    for (let k = 0; k < loc.length; k++) {
+      const a = loc[k], b = loc[(k + 1) % loc.length], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = (-dy / L) * lw / 2, ny = (dx / L) * lw / 2, o = bp.length / 3;
+      bp.push(a[0] + nx, a[1] + ny, 0.5, a[0] - nx, a[1] - ny, 0.5, b[0] + nx, b[1] + ny, 0.5, b[0] - nx, b[1] - ny, 0.5);
+      bi.push(o, o + 1, o + 2, o + 1, o + 3, o + 2);
+    }
+    const gb = new THREE.BufferGeometry();
+    gb.setAttribute("position", new THREE.Float32BufferAttribute(bp, 3)); gb.setIndex(bi);
+    const borda = new THREE.Mesh(gb, matBorda);
+    const grupo = new THREE.Group(); grupo.add(malha); grupo.add(borda); ceu.add(grupo);
+    const rosto = i === 0;
+    const dirx = cx - imp[0], diry = cy - imp[1], dl = Math.hypot(dirx, diry);
+    const ang = rosto || dl < 40 ? -Math.PI / 2 + (R() - 0.5) * 1.2 : Math.atan2(diry, dirx);
+    pecas.push({
+      grupo, malha, rosto, base: [cx, cy], uv0: Float32Array.from(uv), nv: loc.length, area: area(poly),
+      z0: (R() < 0.5 ? -1 : 1) * (14 + R() * 64), tilt: [(R() - 0.5) * 0.05, (R() - 0.5) * 0.05, (R() - 0.5) * 0.02],
+      ph: R() * 6.28, sentido: [Math.cos(ang), -Math.sin(ang)],                // em y de mundo (para cima)
+      vel: 1500 + R() * 1000, vz: (R() - 0.35) * 1900, w: [(R() - 0.5) * 7, (R() - 0.5) * 7, (R() - 0.5) * 6],
+      jolt: 8 + R() * 16,
+    });
+  });
+  // a peça do rosto (índice 0) vai mais devagar: sai inteira, sem girar demais
+  pecas.forEach((p) => { if (p.rosto) { p.vel *= 1.05; p.w = p.w.map((v) => v * 0.35); p.vz = Math.abs(p.vz) * 0.4 + 900; } });
+  // fim do estilhaço: primeiro instante em que toda peça saiu do quadro
+  let fim = C.tS + 1.6;
+  for (let u = 0; u <= 1.8; u += 1 / 60) {
+    pose(C.tS + u);
+    if (pecas.every(fora)) { fim = C.tS + u; break; }
+  }
+  return { fim, pecas: pecas.length };
+};
+
+const v3 = new THREE.Vector3();
+function fora(p) {
+  p.grupo.updateWorldMatrix(true, true);
+  const pos = p.malha.geometry.attributes.position;
+  let esq = true, dir = true, cima = true, baixo = true;
+  for (let i = 0; i < pos.count; i++) {
+    v3.fromBufferAttribute(pos, i).applyMatrix4(p.malha.matrixWorld);
+    if (v3.z >= D - 12) continue;                         // passou da câmera: sumiu
+    v3.project(cam);
+    if (v3.x > -1) esq = false; if (v3.x < 1) dir = false; if (v3.y < 1) cima = false; if (v3.y > -1) baixo = false;
+  }
+  return esq || dir || cima || baixo || p.malha.matrixWorld.elements[14] >= D - 12;
+}
+
+// ---------- a pose de cada peça em t: só depende do tempo ----------
+function pose(t) {
+  const k = t - C.tR, tau = Math.max(0, t - C.tS), r = C.ritmo;
+  const sobe = clamp01(k / (r.abre || 0.14)), e = 1 - Math.pow(1 - sobe, 3);
+  const bump = k >= 0 ? Math.exp(-k * (r.amorte || 9)) * Math.sin(k * 38) : 0;     // o tranco: sacode e amortece
+  raiz.scale.setScalar(1 + (r.tranco ?? 0.024) * bump * (tau > 0 ? 0 : 1));
+  raiz.rotation.z = 0.007 * bump * (tau > 0 ? 0 : 1);
+  const [dx, dy] = trilhaEm(t);
+  pecas.forEach((p) => {
+    const g = p.grupo;
+    let x = p.base[0] - W / 2, y = H / 2 - p.base[1], z = p.z0 * e + 5 * Math.sin(k * 1.6 + p.ph) * e;
+    let rx = p.tilt[0] * e, ry = p.tilt[1] * e, rz = p.tilt[2] * e;
+    const j = p.jolt * bump * e;
+    x += p.sentido[0] * j; y += p.sentido[1] * j;
+    if (p.rosto) { x += dx; y -= dy; z = 0; rx = ry = rz = 0; }                     // a peça do rosto fica inteira, reta, na frente do rosto
+    if (tau > 0) {
+      x += p.sentido[0] * p.vel * tau; y += p.sentido[1] * p.vel * tau - 0.5 * 2400 * tau * tau;
+      z += p.vz * tau; rx += p.w[0] * tau; ry += p.w[1] * tau; rz += p.w[2] * tau;
+    }
+    g.position.set(x, y, z); g.rotation.set(rx, ry, rz);
+    const s = 1 - (r.fresta ?? 0.016) * e; g.scale.setScalar(s);
+    if (p.rosto) {                                                                  // a janela de textura anda junto com o rosto
+      const a = p.malha.geometry.attributes.uv;
+      for (let i = 0; i < p.nv; i++) { a.array[2 * i] = p.uv0[2 * i] + dx / W; a.array[2 * i + 1] = p.uv0[2 * i + 1] - dy / H; }
+      a.needsUpdate = true;
+    }
+  });
+  // brilho da borda: acende com a rachadura, estoura no soco, apaga ao sair
+  const rach = clamp01(k / 0.06), apaga = 1 - clamp01((tau - 0.15) / 0.55);
+  matBorda.opacity = (0.95 * rach + 0.6 * Math.exp(-tau * 8) * (tau > 0 ? 1 : 0)) * apaga;
+}
+
+function carrega(url) {
+  return new Promise((ok, erro) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => erro(new Error("quadro não abriu: " + url)); im.src = url; });
+}
+
+window.quadro = async (t, url) => {
+  const im = await carrega(url);
+  if (tex) tex.dispose();
+  tex = new THREE.Texture(im);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.needsUpdate = true;
+  mat.map = tex; mat.needsUpdate = true;
+  pose(t);
+  renderer.render(cena, cam);
+  return renderer.domElement.toDataURL("image/png");
+};
+window.vazio = () => { renderer.clear(); return renderer.domElement.toDataURL("image/png"); };
+</script></body></html>

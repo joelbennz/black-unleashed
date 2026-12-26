@@ -1,0 +1,5 @@
+Família: inter
+Fonte: https://github.com/google/fonts/tree/e7db6ca603fd4862010383ff17ffd6cc4ffac1c0/ofl/inter (repositório oficial do Google Fonts)
+Licença: OFL.txt (SIL Open Font License 1.1), texto ao lado
+Baixado em: 2027-10-23
+sha256 Inter[opsz,wght].ttf: 29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031

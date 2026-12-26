@@ -1,0 +1,25 @@
+{
+ "titulo_do_post": "amostra convite",
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "Uma noite para pensar o seu próximo ano",
+   "destaque": "próximo ano",
+   "rotulo": "um convite"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "Vagas limitadas",
+   "destaque": "limitadas",
+   "apoio": "Doze lugares, à mesa, com hora para começar e terminar.",
+   "variacao": "renda"
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Reserve o seu lugar",
+   "destaque": "seu lugar",
+   "chamada": "Responda este post",
+   "rotulo": "para você"
+  }
+ ]
+}

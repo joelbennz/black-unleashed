@@ -1,0 +1,80 @@
+{
+  "ferramenta": "Magnific",
+  "modelo": "Nano Banana 2",
+  "observacao": "Fotos ilustrativas. A primeira imagem serviu de referência visual para todas as demais.",
+  "assets": [
+    {
+      "arquivo": "hero-retrato.webp",
+      "proporcao": "4:5 (1280x1503)",
+      "origem": "hero-consulta.webp (já em azul) expandida no Magnific (Expand) para cima, para baixo e para os lados",
+      "prompt": "Continue the same bright veterinary consultation room naturally: warm off-white walls and ceiling above with soft natural daylight, the same light blue wall panel and wooden cabinet continuing on the right, the window on the left continuing, and below the light floor, the stool base and the metal exam table legs. Photorealistic, same lighting and colors, no people added, no text.",
+      "ajuste_sala": "Depois da expansão, sala recolorida no Magnific (Retoque, modo edit) para o azul-claro do gradiente do hero: paredes, teto, painéis, armários, batentes e piso em tons pálidos de azul; veterinária, cão, mesa e banco mantidos.",
+      "prompt_ajuste_sala": "Recolor the room only. Repaint the whole consultation room in very pale airy sky-blue tones that match a soft light blue website background (#f4f9fe to #e2effc): walls and ceiling pale blue-white (#eaf3fd), wall panel and wooden cabinets a slightly deeper pale blue (#d3e6f8), window frames pale blue-white, floor light pale blue-grey (#dce8f4). Do NOT change the veterinarian, the dog, the stethoscope, the towel, the exam table, the stool. Same composition, framing, poses and lighting."
+    },
+    {
+      "arquivo": "hero-consulta.webp",
+      "proporcao": "3:2",
+      "prompt": "Fotografia ultrarrealista para o hero de uma clínica veterinária fictícia de bairro no Brasil, em paisagem 3:2. Em uma consulta, veterinária brasileira de aproximadamente 34 anos, pele morena, cabelo castanho-escuro cacheado preso baixo, scrub verde oliva, ausculta tranquilamente um golden retriever adulto sobre a mesa de exame. Rosto da veterinária e do cão claramente visíveis perto do centro, mãos naturais e anatomia correta, enquadramento da cintura para cima com respiro. Sala de consulta em off-white quente com painéis verde-sálvia, armário em carvalho claro, janela lateral ampla, luz natural de fim de manhã, textura genuína de pele e pelos, fotografia editorial feita no local, gestos espontâneos. Sem texto, logotipos ou marcas d’água."
+    },
+    {
+      "arquivo": "sobre-clinica.webp",
+      "proporcao": "4:3",
+      "referencia": "hero-consulta.webp",
+      "prompt": "Fotografia ultrarrealista para um site de clínica veterinária. Use a primeira foto fornecida como referência da mesma clínica brasileira, materiais, luz natural, estilo documental e identidade da veterinária quando ela aparecer. Crie um enquadramento novo. Retrato ambiental documental da mesma veterinária caminhando pela recepção da clínica, acompanhada do golden retriever da referência no chão. Espaço com balcão de carvalho, parede verde-sálvia e luz natural lateral. Cena descontraída, olhar para o cão. Texturas naturais, anatomia realista, sem logotipos, marcas d’água ou tipografia."
+    },
+    {
+      "arquivo": "servico-consulta.webp",
+      "proporcao": "4:3",
+      "referencia": "hero-consulta.webp",
+      "prompt": "Fotografia ultrarrealista para um site de clínica veterinária. Use a primeira foto fornecida como referência da mesma clínica brasileira, materiais, luz natural, estilo documental e identidade da veterinária quando ela aparecer. Crie um enquadramento novo. A mesma veterinária em consulta com um gato tigrado tranquilo sobre a mesa, conferindo seus olhos de maneira delicada e conversando com o tutor que aparece parcialmente ao lado. Foto espontânea, plano médio. Texturas naturais, anatomia realista, sem logotipos, marcas d’água ou tipografia."
+    },
+    {
+      "arquivo": "servico-vacinacao.webp",
+      "proporcao": "4:3",
+      "referencia": "hero-consulta.webp",
+      "prompt": "Fotografia ultrarrealista para um site de clínica veterinária. Use a primeira foto fornecida como referência da mesma clínica brasileira, materiais, luz natural, estilo documental e identidade da veterinária quando ela aparecer. Crie um enquadramento novo. A mesma veterinária confere a caderneta de vacinação sem texto legível ao lado de um filhote mestiço caramelo e da tutora. Foto em ângulo lateral, close moderado, sem agulhas ou procedimentos visíveis. Texturas naturais, anatomia realista, sem logotipos, marcas d’água ou tipografia."
+    },
+    {
+      "arquivo": "servico-exames.webp",
+      "proporcao": "4:3",
+      "referencia": "hero-consulta.webp",
+      "prompt": "Fotografia ultrarrealista para um site de clínica veterinária. Use a primeira foto fornecida como referência da mesma clínica brasileira, materiais, luz natural, estilo documental e identidade da veterinária quando ela aparecer. Crie um enquadramento novo. A mesma veterinária examina o abdome de um cão pequeno deitado tranquilamente com um transdutor de ultrassom veterinário, equipamento discreto ao fundo, sem texto na tela. Foto documental, gestos naturais. Texturas naturais, anatomia realista, sem logotipos, marcas d’água ou tipografia."
+    },
+    {
+      "arquivo": "estrutura-clinica.webp",
+      "proporcao": "3:2",
+      "referencia": "hero-consulta.webp",
+      "prompt": "Fotografia ultrarrealista para um site de clínica veterinária. Use a primeira foto fornecida como referência da mesma clínica brasileira, materiais, luz natural, estilo documental e identidade da veterinária quando ela aparecer. Crie um enquadramento novo. Vista ampla da recepção vazia da mesma clínica, com luz natural ampla, balcão de carvalho claro, banco estofado em verde-sálvia, piso fosco claro, paredes em marfim e corredor para os consultórios. Texturas naturais, anatomia realista, sem logotipos, marcas d’água ou tipografia."
+    },
+    {
+      "arquivo": "servico-filhotes.webp",
+      "proporcao": "4:3",
+      "referencia": "hero-consulta.webp",
+      "prompt": "Foto ultrarrealista para o mesmo site de clínica veterinária. Use a foto de referência como guia para a mesma veterinária brasileira, ambiente, luz e materiais. Preserve identidade e anatomia natural. Sem texto, logotipos ou marcas d’água. A veterinária pesa um pequeno filhote branco e caramelo em uma balança veterinária acolchoada. Câmera ao nível da mesa, composição central, consultório igual à referência."
+    },
+    {
+      "arquivo": "servico-odontologia.webp",
+      "proporcao": "4:3",
+      "referencia": "hero-consulta.webp",
+      "prompt": "Foto ultrarrealista para o mesmo site de clínica veterinária. Use a foto de referência como guia para a mesma veterinária brasileira, ambiente, luz e materiais. Preserve identidade e anatomia natural. Sem texto, logotipos ou marcas d’água. A veterinária verifica de forma delicada a boca de um cão de porte médio, que está calmo e acompanhado pela tutora. Consulta de rotina, nada invasivo, sem sangue ou instrumentos cirúrgicos."
+    },
+    {
+      "arquivo": "servico-nutricao.webp",
+      "proporcao": "4:3",
+      "referencia": "hero-consulta.webp",
+      "prompt": "Foto ultrarrealista para o mesmo site de clínica veterinária. Use a foto de referência como guia para a mesma veterinária brasileira, ambiente, luz e materiais. Preserve identidade e anatomia natural. Sem texto, logotipos ou marcas d’água. A veterinária conversa com um tutor e um gato adulto na sala de consulta, com uma amostra de ração num potinho neutro sobre a mesa. Composição documental, gestos naturais."
+    },
+    {
+      "arquivo": "servico-senior.webp",
+      "proporcao": "4:3",
+      "referencia": "hero-consulta.webp",
+      "prompt": "Foto ultrarrealista para o mesmo site de clínica veterinária. Use a foto de referência como guia para a mesma veterinária brasileira, ambiente, luz e materiais. Preserve identidade e anatomia natural. Sem texto, logotipos ou marcas d’água. A veterinária examina um cão idoso de porte médio com pelos grisalhos no focinho, apoiando com cuidado a articulação da pata dianteira. A cena acontece em um tapete baixo do mesmo consultório."
+    }
+  ],
+  "ajuste_posterior": {
+    "ferramenta": "Magnific",
+    "recurso": "Retoque (modo edit, qualidade alta)",
+    "o_que": "Tons verdes (painéis, assentos e scrub) trocados por azul em todas as imagens; plantas mantidas verdes. A foto hero-consulta ajustada serviu de referência de tom para as demais (exceto estrutura-clinica e servico-senior, refeitas sem referência).",
+    "prompt_base": "Color grade only. Recolor every green, sage-green and olive-green surface to blue (sage wall panels, cabinets and seats to a soft light blue; olive scrubs to a medium blue). Keep potted plants their natural green. Change nothing else: same people, faces, animals, pose, composition, framing, lighting. Same photo, only the green hues shifted to blue."
+  }
+}

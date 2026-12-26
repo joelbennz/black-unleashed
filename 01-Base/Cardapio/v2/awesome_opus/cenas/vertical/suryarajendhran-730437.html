@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#10102a;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+// Video autoral 9:16, 8 s: degrade roxo-noite, esfera que respira, fitas de luz, particulas que sobem, 3 palavras e uma frase final.
+const {W,H,S}=M,E=M.ease,u=x=>x*S,sg=M.seg,lerp=M.lerp,PI=Math.PI;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const SF=M.safe,L=SF.left,R=W-SF.right,TP=SF.top,BT=H-SF.bottom,AW=R-L,AH=BT-TP,cx=(L+R)/2,cy=(TP+BT)/2;
+const F="'Helvetica Neue',Arial,sans-serif",SR="Georgia,'Times New Roman',serif",MO="ui-monospace,Menlo,monospace";
+function txt(s,x,y,px,col,w=700,fam=F,al="center",mx=AW){let p=u(px);g.font=w+" "+p+"px "+fam;const m=g.measureText(s).width;if(m>mx){p*=mx/m;g.font=w+" "+p+"px "+fam}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)}
+const DUR=8;
+const rg=M.rng(7),P=[...Array(56)].map(()=>({x:rg(),y:rg(),v:0.03+rg()*0.06,r:2+rg()*4}));
+// humor por palavra: [cor da esfera, cor das fitas A, B, C]
+const MOOD=[{c:'#ffb2d8',r:['#7b9bff','#b57cff','#5ee7df']},{c:'#9ed0ff',r:['#8ab4ff','#5ee7df','#b57cff']},{c:'#ffd9a0',r:['#ffd27a','#ff7ab6','#b57cff']},{c:'#e6dcff',r:['#8a8fd8','#a58fe8','#7aa0d8']}];
+const WORDS=[['sentir',0.7,2.5],['pensar',2.5,4.3],['criar',4.3,6.1]];
+function mood(t){ // indice fracionario do humor (0..3), mistura suave
+ const k=M.remap(t,[[0,0],[0.7,0],[1.5,0],[2.5,0.0],[3.0,1],[4.3,1],[4.8,2],[6.1,2],[6.8,3],[8,3]]);return k}
+function mix(a,b,f){return M.mix(a,b,f)}
+function colAt(t,key,idx){const k=mood(t),i=Math.min(2,Math.floor(k)),f=k-i;const get=m=>key==='c'?MOOD[m].c:MOOD[m].r[idx];return mix(get(i),get(i+1),f)}
+function render(t){
+ const calm=sg(t,6.0,7.6); // tudo se aquieta no fim
+ const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#10102a');gr.addColorStop(1,'#2b1a4a');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ // particulas subindo devagar
+ P.forEach(p=>{const y=((p.y-t*p.v*(1-0.7*calm))%1+1)%1;g.globalAlpha=(0.3+0.3*Math.sin(t*2+p.x*9))*sg(t,0,0.8);g.fillStyle='#cfd6ff';g.beginPath();g.arc(p.x*W,y*H,u(p.r),0,7);g.fill()});g.globalAlpha=1;
+ // esfera luminosa que respira
+ const oy=cy-u(190),br=1+0.09*Math.sin(t*2.2)*(1-0.6*calm),sa=sg(t,0,1.0),sc=colAt(t,'c');
+ const rad=g.createRadialGradient(cx,oy,0,cx,oy,u(300)*br);rad.addColorStop(0,'rgba(255,240,210,'+0.95*sa+')');rad.addColorStop(0.3,M.rgba(sc,0.5*sa));rad.addColorStop(1,'rgba(120,80,255,0)');g.fillStyle=rad;g.beginPath();g.arc(cx,oy,u(320)*br,0,7);g.fill();
+ // fitas de luz ondulando (como pensamentos), largura da tela
+ g.lineWidth=u(7);g.lineCap='round';
+ for(let k=0;k<6;k++){const col=colAt(t,'r',k%3),amp=(0.6+0.4*Math.sin(t+k))*(1-0.8*calm)+0.1;
+  g.strokeStyle=col;g.globalAlpha=0.78*sg(t,0.2+k*0.08,1.2+k*0.08);g.beginPath();
+  for(let x=0;x<=W;x+=8){const y=oy+(k-2.5)*u(52)+Math.sin(x/W*6+t*(0.8+k*0.13)+k)*u(120)*Math.sin(x/W*PI)*amp;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.globalAlpha=1;
+ // palavras, uma de cada vez, sem pressa
+ WORDS.forEach(w=>{const a=sg(t,w[1],w[1]+0.7)*(1-sg(t,w[2]-0.6,w[2]));if(a<=0)return;
+  g.save();g.globalAlpha=a;txt(w[0],cx,cy+u(300)-a*u(10)+Math.sin(t)*u(4),190,'#fff',700,SR);g.restore()});
+ // frase final curta
+ const fa=sg(t,6.2,7.0);if(fa>0){g.save();g.globalAlpha=fa;txt('e tudo',cx,cy+u(250),96,'#fff',400,SR);txt('se aquieta.',cx,cy+u(370),96,'#dccfff',400,SR);g.restore()}
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

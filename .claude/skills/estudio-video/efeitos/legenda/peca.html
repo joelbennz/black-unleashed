@@ -1,0 +1,63 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda (VSL / reel falado). Sobreposição 1080 x 1920 com alfa. Uma linha, em minúsculas, grupos que fecham na pausa,
+     na pontuação ou no limite de palavras; uma palavra-chave por grupo na cor de destaque. Cada grupo entra com um pop curto. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-faixa { position: absolute; left: 70px; right: 70px; text-align: center; }
+    .lg-grupo { position: absolute; left: 0; right: 0; top: 0; opacity: 0;
+      font: 700 var(--lg-tam) / 1.15 var(--f-apoio), sans-serif; color: var(--ink);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, .9), 0 0 18px rgba(0, 0, 0, .6); }
+    .lg-grupo .lg-k { color: var(--lg-cor-chave); }
+    .lg-grupo .lg-k.lg-deg { background: var(--deg); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo (s): ajuste por cena com P.ritmo.
+    const RITMO = Object.assign({ pausa: 0.3, max_palavras: 5, entra: 0.12, sobra: 0.5, sobra_fim: 0.3 }, P.ritmo || {});
+    const PARADAS = new Set((P.paradas || "o a os as e de do da dos das no na nos nas um uma que se eu te você seu sua com por pra para é isso até em ao ou já me mas").split(" "));
+    const limpa = (t) => String(t).replace(/[,.?!;:…]/g, "");
+    const chave = (t) => limpa(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    FX.CENA.style.setProperty("--lg-tam", (P.tamanho || 44) + "px");
+    FX.CENA.style.setProperty("--lg-cor-chave", P.cor_chave === "numero" ? "var(--numero)" : "var(--destaque)");
+    const faixa = FX.cria("div", "lg-faixa");
+    faixa.style.top = (P.y == null ? 1470 : P.y) + "px";
+
+    // Palavras: T.falas = [[texto, inicio, fim?], ...] relativo ao início da cena (JSON de palavras já corrigido).
+    const W = (T.falas || []).map(([texto, t0, t1]) => ({ texto: String(texto), t: t0, fim: t1 }));
+    const fixas = new Set((P.chaves || []).map(chave));        // palavras-chave que o plano marcou
+    const esconde = P.esconde || [];                           // [[t0, t1], ...]: layout sem legenda ou peça que já escreve a fala
+    const grupos = []; let cur = [];
+    W.forEach((w, i) => {
+      cur.push(w);
+      const prox = W[i + 1];
+      const pausa = prox ? prox.t - (w.fim || w.t) : 1;
+      if (cur.length >= RITMO.max_palavras || pausa > RITMO.pausa || /[,.?!;:…]$/.test(w.texto) || !prox) { grupos.push(cur); cur = []; }
+    });
+    grupos.forEach((g, gi) => {
+      const t0 = g[0].t, ult = g[g.length - 1];
+      const fimFala = ult.fim || ult.t + 0.4;
+      const t1 = Math.min(grupos[gi + 1] ? Math.min(grupos[gi + 1][0].t, fimFala + RITMO.sobra) : fimFala + RITMO.sobra_fim, DUR - 0.04);
+      if (esconde.some(([a, b]) => t0 < b && t1 > a)) return;
+      const ps = g.map((w) => limpa(w.texto));
+      // chave: a marcada pelo plano; sem marca e com P.chave_auto, a palavra mais longa que não é de ligação.
+      let k = ps.findIndex((p) => fixas.has(chave(p)));
+      if (k < 0 && P.chave_auto !== false) {
+        let melhor = 0;
+        ps.forEach((p, i) => { if (!PARADAS.has(p.toLowerCase()) && p.length > melhor) { melhor = p.length; k = i; } });
+      }
+      const el = FX.cria("div", "lg-grupo", null, faixa);
+      el.innerHTML = ps.map((p, i) => `<span class="${i === k ? "lg-k" + (P.cor_chave === "degrade" ? " lg-deg" : "") : ""}">${FX.esc(P.minusculas === false ? p : p.toLowerCase())}</span>`).join(" ");
+      const ti = Math.max(0, t0 - 2 / 30);
+      tl.fromTo(el, { opacity: 0, scale: 0.86, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: RITMO.entra, ease: "back.out(2.5)", immediateRender: false }, ti);
+      tl.set(el, { opacity: 0 }, t1);
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

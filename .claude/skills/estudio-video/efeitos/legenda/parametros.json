@@ -1,0 +1,32 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "legenda",
+  "duracao": 6.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": {
+    "falas": [
+      ["Você", 0.20, 0.38], ["treina", 0.40, 0.72], ["todo", 0.76, 0.98], ["dia,", 1.00, 1.30],
+      ["mas", 1.80, 1.95], ["não", 1.98, 2.15], ["vê", 2.18, 2.35], ["resultado", 2.38, 2.95],
+      ["porque", 3.40, 3.70], ["falta", 3.72, 4.00], ["método", 4.02, 4.60]
+    ]
+  },
+  "chaves": ["resultado", "método"],
+  "chave_auto": true,
+  "cor_chave": "destaque",
+  "esconde": [],
+  "y": 1470,
+  "tamanho": 44,
+  "minusculas": true,
+  "_como_preencher": {
+    "T.falas": "todas as palavras da cena [[texto, início, fim], ...], do JSON de palavras JÁ CORRIGIDO, relativo ao início da cena (com --de no montar.py, pode vir em tempo absoluto). O fim é opcional, mas melhora o corte do grupo",
+    "chaves": "palavras-chave que o plano de cenas marcou (no máximo 1 por grupo). Ganham a cor de destaque",
+    "chave_auto": "true: grupo sem chave marcada destaca a palavra mais longa que não é de ligação. false: só as do plano",
+    "cor_chave": "destaque · numero · degrade",
+    "esconde": "[[t0, t1], ...]: trechos sem legenda (b-roll com frase, peça que já escreve a mesma fala, layout dividido)",
+    "y": "topo da linha em px (padrão 1470, faixa da legenda y 1430–1580). Só mude se o rosto descer até ali",
+    "tamanho": "px da fonte (padrão 44). Fonte = apoio da marca",
+    "minusculas": "true (padrão da VSL) ou false (respeita a grafia)",
+    "paradas": "opcional: palavras de ligação separadas por espaço (padrão: as do português)",
+    "ritmo": "opcional: {pausa (s que fecha o grupo, 0,3), max_palavras (5), entra (0,12), sobra (0,5), sobra_fim (0,3)}"
+  }
+}

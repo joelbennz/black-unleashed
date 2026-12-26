@@ -1,0 +1,20 @@
+{
+  "nome": "densidade-criativo",
+  "descricao": "Padrão de direção de todo criativo falado 9:16 (régua: criativo do escritório, aprovado). Não é opcional: nota.py reprova criativo sem saida/eventos.json que cumpra isto.",
+  "regras": {
+    "vao_max_sem_novidade_s": 3.2,
+    "alvo_novidade_a_cada_s": [2.0, 3.0],
+    "tipos_de_peca_min": 6,
+    "texto_atras_da_pessoa_min": 1,
+    "rvm_somente_nas_janelas_de_texto_atras": true,
+    "punch_in_nas_palavras_de_enfase": true,
+    "som_por_evento": "um som do Banco-Premium com sentido por evento (whoosh na entrada, impacto no título, pop/click nos chips, moeda no dinheiro, riser antes do clímax)",
+    "direcao_de_arte_propria": "paleta de 3 cores + 1 de alerta, 2 a 3 fontes, uma linguagem visual por projeto/vídeo",
+    "legenda": "palavra falada acesa; some quando um grafismo repete a mesma palavra; nunca cobre olhos e boca (zoom real)",
+    "cor": "iPhone HDR convertido pelo hdr.py (curva ajustada ao tonemap da Apple); export sempre BT.709/BT.709/BT.709",
+    "tempo": "do bruto ao export: até 15 min (criativo de 30 s: meta 5 min com direção automática)"
+  },
+  "tipos_de_peca": ["marca_texto", "chip_lista", "chip_icone", "cartao_notificacao", "numero_animado", "grafico_animado", "icone_animado",
+                    "desenho_animado", "toggle_animado", "texto_atras_da_pessoa", "transicao_vidro", "efeito_clipe", "tag", "titulo"],
+  "como": "scripts/direcao.py (biblioteca) + um arquivo de direção por vídeo; lote: scripts/direcao_auto.py"
+}

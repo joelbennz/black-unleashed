@@ -1,0 +1,134 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- print-real (Print de verdade em destaque). Sobreposição 1080 x 1920 com alfa. O print real (a imagem que a cena
+     manda, nunca um desenho) entra num painel que tomba de pé, como uma folha posta na mesa de luz. As tampas cobrem
+     o que não pode aparecer. Em cada palavra, um destaque se desenha em volta de um trecho do print (o contorno corre
+     a caixa) e o resto escurece; opcionalmente, a câmera aproxima do destaque. Sai tombando para trás. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .pr { position: absolute; opacity: 0; perspective: 1600px; }
+    .pr-painel { position: absolute; inset: 0; border-radius: calc(var(--raio) + 4px); background: var(--panel); border: var(--fio) solid var(--line2);
+      padding: 14px; box-shadow: 0 34px 90px rgba(var(--bg-rgb), .65); transform-origin: 50% 100%; }
+    .pr-rot { position: absolute; left: 22px; top: -50px; font: var(--w-rotulo) 24px/1 var(--f-rotulo), monospace; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--dim); text-shadow: 0 2px 10px rgba(var(--bg-rgb), .9); white-space: nowrap; }
+    .pr-vis { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--raio) * .7); background: var(--bg2); }
+    .pr-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    .pr-cam > img { position: absolute; left: 0; top: 0; display: block; }
+    .pr-tampa { position: absolute; border-radius: 4px; }
+    .pr-cx { position: absolute; border-radius: 8px; opacity: 0; }
+    .pr-cx svg { position: absolute; left: -6px; top: -6px; overflow: visible; }
+    .pr-cx rect { fill: none; stroke: var(--destaque); stroke-width: 6; filter: drop-shadow(0 0 10px rgba(var(--destaque-rgb), .8)); }
+    .pr-et { position: absolute; left: -6px; padding: 8px 14px; border-radius: 8px; background: var(--destaque); color: var(--paper-ink);
+      font: 800 26px/1 var(--f-apoio), sans-serif; white-space: nowrap; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-pr" class="pr">
+        <div id="__ID__-painel" class="pr-painel">
+          <div id="__ID__-vis" class="pr-vis">
+            <div id="__ID__-cam" class="pr-cam"><img id="__ID__-img" src="{{midia.print}}" alt="" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ tomba: 0.55, contorno: 0.4, escurece: 0.3, zoom: 0.7, corre: 0.4, sai: 0.4 }, P.ritmo);
+    const C = M.cores;
+    const md = P.midia || {};
+    if (!md.print) throw new Error("print-real: falta midia.print (o print real da cena). Sem prova real, a peça não entra.");
+    // Tamanho do print em px (o original); a peça encaixa o print inteiro numa largura de referência de 800.
+    const [IW, IH] = P.tamanho_imagem || (P.midia_tam || {}).print || [1080, 1350];
+    // Volta 1: o print nunca fica abaixo da escala mínima. Se o print inteiro não cabe no lugar livre, a peça vira uma
+    // janela na largura toda (o print legível) que corre até cada destaque.
+    const MAXW = 772, EXTRA = 28 + (P.rotulo ? 50 : 0);
+    const MAXH = Math.min(P.altura_max || 900, Math.max(260, FX.altLivre(800) - EXTRA));
+    const kInteiro = Math.min(MAXW / IW, MAXH / IH);
+    const janela = P.janela === true || (P.janela !== false && kInteiro < (MAXW / IW) * 0.8);
+    const k = janela ? MAXW / IW : kInteiro;
+    const VW = Math.round(IW * k), CH = Math.round(IH * k), VH = janela ? Math.round(Math.min(CH, MAXH)) : CH;
+    const box = FX.$("#" + ID + "-pr"), painel = FX.$("#" + ID + "-painel"), cam = FX.$("#" + ID + "-cam");
+    Object.assign(FX.$("#" + ID + "-img").style, { width: VW + "px", height: CH + "px" });
+    Object.assign(cam.style, { width: VW + "px", height: CH + "px" });
+    if (P.rotulo) FX.cria("div", "pr-rot", FX.esc(P.rotulo), painel);
+    const px = (c) => c.map((v) => v * k);                         // caixa do print -> px na peça
+    // Tampas: cobrem o que não pode aparecer, na cor do fundo do print (amostrada do próprio print) ou numa cor da marca.
+    const amostra = (c) => {
+      try {
+        const img = FX.$("#" + ID + "-img"), cv = document.createElement("canvas");
+        cv.width = 1; cv.height = 1;
+        const g = cv.getContext("2d");
+        g.drawImage(img, Math.max(0, c[0] - 3), Math.max(0, c[1] - 3), 1, 1, 0, 0, 1, 1);
+        const d = g.getImageData(0, 0, 1, 1).data;
+        return `rgb(${d[0]},${d[1]},${d[2]})`;
+      } catch (e) { return null; }
+    };
+    const tampas = (P.tampas || []).map((tp) => {
+      const c = Array.isArray(tp) ? tp : tp.caixa, [x, y, w, h] = px(c);
+      const el = FX.cria("div", "pr-tampa", "", cam);
+      Object.assign(el.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+      const nomeCor = !Array.isArray(tp) && tp.cor;
+      el.style.background = nomeCor && C[nomeCor] ? C[nomeCor] : C.panel;
+      if (!nomeCor) {
+        const pinta = () => { const a = amostra(c); if (a) el.style.background = a; };
+        const img = FX.$("#" + ID + "-img");
+        if (img.complete && img.naturalWidth) pinta(); else img.addEventListener("load", pinta);
+      }
+      return el;
+    });
+    // Escurecer: um véu com um furo no destaque ativo (sombra enorme em volta da caixa).
+    const dest = (P.destaques || []).map((d, i) => {
+      const [x, y, w, h] = px(d.caixa);
+      const el = FX.cria("div", "pr-cx", `<svg width="${w + 12}" height="${h + 12}"><rect x="3" y="3" width="${w + 6}" height="${h + 6}" rx="8" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>` +
+        (d.rotulo ? `<span class="pr-et">${FX.esc(d.rotulo)}</span>` : ""), cam);
+      Object.assign(el.style, { left: x - 3 + "px", top: y - 3 + "px", width: w + 6 + "px", height: h + 6 + "px" });
+      const et = el.querySelector(".pr-et");
+      if (et) et.style[y > 60 ? "bottom" : "top"] = `${h + 18}px`;          // etiqueta em cima da caixa (ou embaixo, no topo do print)
+      el.style.boxShadow = `0 0 0 3000px ${FX.rgba(C.bg, 0)}`;
+      return { el, d, x, y, w, h };
+    });
+    FX.poe(box, 800, VH + EXTRA, P.lugar);
+    Object.assign(painel.style, { left: (800 - VW - 28) / 2 + "px", right: "auto", top: (P.rotulo ? 50 : 0) + "px", bottom: "auto", width: VW + 28 + "px", height: VH + 28 + "px" });
+
+    const movs = [];
+    const tE = FX.nP("entra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    tl.set(box, { opacity: 1 }, tE);
+    // Entrada: o painel tomba de pé (deitado para trás -> em pé), com leve passada do ponto.
+    FX.ft(tl, painel, { rotationX: 70, y: 60, opacity: 0 }, { rotationX: 0, y: 0, opacity: 1, duration: RITMO.tomba, ease: "back.out(1.2)" }, tE);
+    const escuro = Math.max(0, Math.min(1, P.escurecer == null ? 0.55 : P.escurecer));
+    dest.forEach(({ el, d, x, y, w, h }, i) => {
+      const t0 = FX.nP(d.palavra);
+      const ant = dest[i - 1];
+      if (ant) tl.to(ant.el, { opacity: 0, duration: 0.2 }, t0);
+      tl.set(el, { opacity: 1 }, t0);
+      FX.ft(tl, el.querySelector("rect"), { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: RITMO.contorno, ease: "power2.inOut" }, t0);
+      if (escuro > 0) FX.ft(tl, el, { boxShadow: `0 0 0 3000px ${FX.rgba(C.bg, 0)}` }, { boxShadow: `0 0 0 3000px ${FX.rgba(C.bg, escuro)}`, duration: RITMO.escurece }, t0);
+      const et = el.querySelector(".pr-et");
+      if (et) FX.ft(tl, et, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, t0 + RITMO.contorno * 0.6);
+      // Câmera: na janela, corre até o destaque antes da palavra; zoom (opcional) aproxima e centra a caixa.
+      if (janela) movs.push({ t: Math.max(tE + RITMO.tomba, t0 - RITMO.corre), z: 1, x, y, w, h, dur: RITMO.corre });
+      if (d.zoom_em || (P.zoom_em && i === (P.zoom_alvo || 0))) {
+        const z = Math.min(2.4, Math.max(1.2, Math.min(VW / (w * 1.6), VH / (h * 1.8))));
+        movs.push({ t: FX.nP(d.zoom_em || P.zoom_em), z, x, y, w, h, dur: RITMO.zoom });
+      }
+    });
+    // A câmera nunca mostra fora do print: posição presa às bordas (largura VW, altura CH, janela VH).
+    const mira = (m) => ({ scale: m.z, x: FX.prende(VW / 2 - (m.x + m.w / 2) * m.z, VW - VW * m.z, 0), y: FX.prende(VH / 2 - (m.y + m.h / 2) * m.z, VH - CH * m.z, 0) });
+    let antes = janela && dest.length ? mira({ z: 1, ...dest[0] }) : { scale: 1, x: 0, y: 0 };
+    gsap.set(cam, antes);
+    movs.sort((a, b) => a.t - b.t).forEach((m) => {
+      const para = mira(m);
+      FX.ft(tl, cam, antes, Object.assign({}, para, { duration: m.dur, ease: "power2.inOut" }), m.t);
+      antes = para;
+    });
+    // Saída: tomba para trás e some.
+    tl.to(painel, { rotationX: -65, y: -40, opacity: 0, duration: RITMO.sai, ease: "power2.in" }, tS);
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai + 0.02);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

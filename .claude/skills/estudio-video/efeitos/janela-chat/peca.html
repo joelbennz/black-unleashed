@@ -1,0 +1,95 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- janela-chat (Conversa numa janela). Sobreposição 1080 x 1920 com alfa. A barra de título aparece primeiro e o corpo
+     da janela desce dela, abrindo. Cada mensagem entra na sua palavra: a da pessoa à direita, a do assistente à
+     esquerda; uma mensagem pode ser escrita palavra a palavra. Quando a conversa passa da altura, a janela rola
+     sozinha até a última. Na saída, o corpo fecha de volta na barra e a barra some. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .jc { position: absolute; opacity: 0; }
+    .jc-bar { position: absolute; left: 0; right: 0; top: 0; height: 84px; display: flex; align-items: center; gap: 16px; padding: 0 26px;
+      background: var(--panel2); border: var(--fio) solid var(--line); border-radius: var(--raio) var(--raio) 0 0; opacity: 0; z-index: 2; }
+    .jc-bar b { font: var(--w-apoio) 32px/1 var(--f-apoio), sans-serif; color: var(--ink); white-space: nowrap; }
+    .jc-bar small { font: var(--w-rotulo) 20px/1 var(--f-rotulo), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+    .jc-pts { margin-left: auto; display: flex; gap: 10px; }
+    .jc-pts i { width: 14px; height: 14px; border-radius: 50%; background: var(--line2); }
+    .jc-corpo { position: absolute; left: 0; right: 0; top: 84px; bottom: 0; overflow: hidden; background: var(--panel);
+      border: var(--fio) solid var(--line); border-top: 0; border-radius: 0 0 var(--raio) var(--raio); transform-origin: 50% 0;
+      box-shadow: 0 30px 80px rgba(var(--bg-rgb), .6); }
+    .jc-rolo { position: absolute; left: 0; right: 0; top: 0; padding: 26px 28px 8px; }
+    .jc-msg { max-width: 82%; padding: 20px 26px; margin-bottom: 20px; border-radius: calc(var(--raio) + 6px); opacity: 0;
+      font: var(--w-apoio) 31px/1.32 var(--f-apoio), sans-serif; }
+    .jc-msg.pessoa { margin-left: auto; background: var(--paper); color: var(--paper-ink); border-bottom-right-radius: 6px; transform-origin: 100% 100%; }
+    .jc-msg.assistente { background: var(--panel2); color: var(--ink); border: 2px solid rgba(var(--destaque-rgb), .35); border-bottom-left-radius: 6px; transform-origin: 0 100%; }
+    .jc-msg .jc-w { opacity: 0; }
+    .jc-slot { position: relative; }
+    .jc-dig { position: absolute; left: 0; top: 0; display: inline-flex; gap: 8px; padding: 22px 26px; border-radius: calc(var(--raio) + 6px); background: var(--panel2); opacity: 0; }
+    .jc-dig i { width: 12px; height: 12px; border-radius: 50%; background: var(--dim); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-jc" class="jc"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ barra: 0.2, abre: 0.38, msg: 0.26, por_palavra: 0.16, rola: 0.45, digitando: 0.6, sai: 0.32 }, P.ritmo);
+    const C = M.cores;
+    // Volta 1: a janela encurta para caber sem ficar abaixo da escala mínima (a rolagem mostra a conversa toda).
+    const LARG = 800, ALT = Math.round(P.altura || FX.prende(FX.altLivre(800), 420, 760));
+    const box = FX.$("#" + ID + "-jc");
+    const msgs = P.mensagens || [];
+    box.innerHTML = `<div class="jc-bar">${FX.icone(P.icone || "mensagem", C.destaque, 44)}<b>${FX.esc(P.titulo_janela || "")}</b>` +
+      (P.subtitulo ? `<small>${FX.esc(P.subtitulo)}</small>` : "") + `<span class="jc-pts"><i></i><i></i><i></i></span></div>` +
+      `<div class="jc-corpo"><div class="jc-rolo">` + msgs.map((m) => {
+        const quem = m.quem === "pessoa" ? "pessoa" : "assistente";
+        const dig = quem === "assistente" && m.digitando !== false && P.digitando !== false ? `<div class="jc-dig"><i></i><i></i><i></i></div>` : "";
+        const txt = /palavra/.test(m.modo || "") ? String(m.texto).split(/\s+/).map((w) => `<span class="jc-w">${FX.esc(w)} </span>`).join("") : FX.esc(m.texto);
+        return `<div class="jc-slot">${dig}<div class="jc-msg ${quem}">${txt}</div></div>`;
+      }).join("") + `</div></div>`;
+    FX.poe(box, LARG, ALT, P.lugar);
+
+    const tE = FX.nP("entra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    const bar = box.querySelector(".jc-bar"), corpo = box.querySelector(".jc-corpo"), rolo = box.querySelector(".jc-rolo");
+    tl.set(box, { opacity: 1 }, tE);
+    FX.ft(tl, bar, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: RITMO.barra, ease: "power2.out" }, tE);
+    FX.ft(tl, corpo, { scaleY: 0 }, { scaleY: 1, duration: RITMO.abre, ease: "power3.out" }, tE + RITMO.barra * 0.8);
+
+    // Mensagens. A posição de cada uma (para a rolagem) é medida depois que tudo está no lugar.
+    const els = [...rolo.querySelectorAll(".jc-msg")];
+    const visivel = ALT - 84 - 16;
+    // Quanto o rolo sobe para a mensagem i caber (medido na hora do quadro, já com a fonte carregada).
+    const rolagem = (i) => (i < 0 ? 0 : Math.max(0, ...els.slice(0, i + 1).map((e) => e.parentNode.offsetTop + e.offsetHeight + 20 - visivel)));
+    msgs.forEach((m, i) => {
+      const el = els[i], t0 = FX.nP(m.palavra);
+      const dig = el.parentNode.querySelector(".jc-dig");
+      if (dig) {
+        // "digitando…": três pontos antes da resposta (só se houver tempo antes da palavra).
+        const tD = Math.max(tE + RITMO.barra + RITMO.abre, t0 - RITMO.digitando);
+        if (t0 - tD > 0.2) {
+          FX.ft(tl, dig, { opacity: 0 }, { opacity: 1, duration: 0.12 }, tD);
+          FX.ft(tl, dig.querySelectorAll("i"), { y: 0 }, { y: -8, duration: 0.15, yoyo: true, repeat: 1, stagger: 0.08 }, tD + 0.05);
+        }
+        tl.set(dig, { opacity: 0 }, t0);
+      }
+      FX.ft(tl, el, { opacity: 0, scale: 0.85, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: RITMO.msg, ease: "back.out(1.8)" }, t0);
+      const ws = el.querySelectorAll(".jc-w");
+      if (ws.length) {
+        // Palavra a palavra: até o fim (chave m.fim em T) ou no passo padrão.
+        const tF = m.fim ? FX.t(m.fim) : t0 + ws.length * RITMO.por_palavra;
+        ws.forEach((w, k) => tl.set(w, { opacity: 1 }, t0 + ((tF - t0) * k) / ws.length));
+      }
+      // Rolagem: se a mensagem passa do fundo da janela, o rolo sobe até ela caber (sem mudança, o passo é nulo).
+      if (i > 0) FX.ft(tl, rolo, { y: () => -rolagem(i - 1) }, { y: () => -rolagem(i), duration: RITMO.rola, ease: "power2.inOut" }, Math.max(0, t0 - (dig ? RITMO.digitando + 0.1 : 0.05)));
+    });
+    // Saída: o corpo fecha na barra, a barra some.
+    tl.to(corpo, { scaleY: 0, duration: RITMO.sai * 0.7, ease: "power3.in" }, tS);
+    tl.to(bar, { opacity: 0, y: -20, duration: RITMO.sai * 0.4, ease: "power2.in" }, tS + RITMO.sai * 0.6);
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai + 0.02);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

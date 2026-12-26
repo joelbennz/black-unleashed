@@ -1,0 +1,32 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "B-roll",
+ "ordem": 80,
+ "ordem_categorias": [
+  "Trabalho e digital"
+ ],
+ "fonte": "estudio-video/acervo (recibo .licenca.txt ao lado)",
+ "ticket": "OPR-82",
+ "itens": [
+  {
+   "codigo": "video:broll:maos-digitando-notebook",
+   "nome": "Mãos digitando no notebook",
+   "categoria": "Trabalho e digital",
+   "o_que_faz": "b-roll 9:16, 5.06 s; b-roll · mãos digitando no notebook (trabalho, digital, escrever). Origem: gerado por IA · Higgsfield API (bytedance/seedance-2.0/text-to-video, 720p, 9:16, 5 s). O áudio que veio junto é gerado: use sem som ou bem baixo.",
+   "quando_usar": "cobrir a fala quando o assunto é trabalho, escrever, rotina digital",
+   "estado": "pronto (Banco-Estudio, aprovado no card M-057)",
+   "nivel": "aluno",
+   "subaba": "B-roll",
+   "onde": "05-Midia/Banco-Estudio/broll/maos-digitando-notebook.mp4",
+   "banco": "Banco-Estudio",
+   "aviso": "Gerado por IA (Seedance 2.0): não mostre como filmagem real do cliente.",
+   "previa": {
+    "tipo": "video",
+    "externo": true
+   }
+  }
+ ]
+}

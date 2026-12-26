@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"/><title>Passo a passo · do áudio às conversas</title></head>
+<body>
+<template id="tm-passos-template">
+<style>
+@font-face{font-family:Montserrat;src:url("assets/fonts/Montserrat.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800;font-display:block}
+#tm-passos-root{position:absolute;inset:0;overflow:hidden;font-family:Montserrat;color:#fff}
+#tm-passos-root .grad{background:linear-gradient(100deg,#FFC351,#FF4B29 45%,#FF0296);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+#tm-passos-root .bgdark{position:absolute;inset:0;background:#0c0c0c;opacity:0}
+#tm-passos-root .bgdark i{position:absolute;inset:0;background:radial-gradient(60% 35% at 15% 8%,rgba(255,75,41,.22),rgba(12,12,12,0) 70%),radial-gradient(60% 35% at 90% 95%,rgba(53,98,221,.25),rgba(12,12,12,0) 70%)}
+#tm-passos-root .big{position:absolute;left:140px;width:800px;text-align:center;font-weight:900;line-height:1.02;letter-spacing:-1px;
+  text-shadow:0 8px 30px rgba(0,0,0,.55);opacity:0}
+#tm-passos-root .chip{position:absolute;font-family:"JetBrains Mono";font-weight:700;opacity:0}
+
+#tm-passos-head{top:250px;font-size:64px}
+.tm-passos-node{position:absolute;top:520px;width:220px;text-align:center;opacity:0}
+.tm-passos-ic{width:150px;height:150px;margin:0 auto;border-radius:40px;background:#181818;box-shadow:0 0 0 3px rgba(255,255,255,.12);font-family:'JetBrains Mono';font-weight:800;font-size:70px;line-height:150px}
+.tm-passos-node.on .tm-passos-ic{box-shadow:0 0 0 4px #FF0296,0 0 30px rgba(255,2,150,.45)}
+.tm-passos-t{margin-top:18px;font-weight:800;font-size:34px;line-height:1.1}
+#tm-passos-line{position:absolute;left:250px;top:593px;width:580px;height:6px;border-radius:3px;background:linear-gradient(90deg,#FFC351,#FF4B29,#FF0296,#3562DD);transform-origin:0 50%;transform:scaleX(0)}
+
+</style>
+<div id="tm-passos-root" data-composition-id="tm-passos" data-width="1080" data-height="1920" data-duration="3.1">
+  <div class="bgdark"><i></i></div>
+  <div id="tm-passos-head" class="big">O <span class="grad">PASSO A PASSO</span> INTEIRO</div>
+  <div id="tm-passos-line"></div>
+  <div id="tm-passos-n0" class="tm-passos-node" style="left:140px"><div class="tm-passos-ic">1</div><div class="tm-passos-t">Áudio</div></div>
+  <div id="tm-passos-n1" class="tm-passos-node" style="left:430px"><div class="tm-passos-ic">2</div><div class="tm-passos-t">Agente</div></div>
+  <div id="tm-passos-n2" class="tm-passos-node" style="left:720px"><div class="tm-passos-ic">3</div><div class="tm-passos-t">Primeiras conversas</div></div>
+</div>
+<script>
+(function () {
+  const ID = "tm-passos";
+  const C = Object.assign({ words: [], duration: 3.1 }, (window.__scenes || {})[ID] || {});
+  const DUR = C.duration;
+  const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  // Scene time of a spoken word (first match at or after `after`), falling back to the measured cut time.
+  const at = (txt, standard, after = 0) => { const a = norm(txt), w = (C.words || []).find((x) => x.t >= after - 1e-3 && norm(x.text).startsWith(a)); return w ? w.t : standard; };
+  const $ = (s) => document.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const CL = C.frame ? Math.max(0, C.frame.closedAt || 0) : 0;
+  const BG = document.querySelector("#tm-passos-root .bgdark");
+  if (BG) {
+    if (C.frame && C.frame.box) {
+      const [fx, fy, fw, fh] = C.frame.box, r = 40;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='1080' height='1920' fill='white'/><rect x='${fx + 2}' y='${fy + 2}' width='${fw - 4}' height='${fh - 4}' rx='${r}' fill='black'/></svg>`;
+      const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+      Object.assign(BG.style, { webkitMaskImage: url, maskImage: url, maskMode: "luminance", webkitMaskSize: "1080px 1920px", maskSize: "1080px 1920px" });
+    }
+    tl.to(BG, { opacity: 1, duration: Math.max(0.2, CL * 0.8), ease: "power1.inOut" }, 0);
+  }
+
+  tl.fromTo("#tm-passos-head", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }, Math.max(CL + 0.05, at("passo", 0.43) - 0.1));
+  const t0 = at("audio", 1.44), t2 = at("primeiras", 2.44, t0);
+  const t1 = (t0 + t2) / 2;
+  [t0, t1, t2].forEach((t, k) => {
+    tl.fromTo(`#tm-passos-n${k}`, { opacity: 0, y: 30, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, t - 0.1);
+  });
+  tl.to("#tm-passos-line", { scaleX: 1, duration: t2 - t0, ease: "none" }, t0);
+  tl.set("#tm-passos-n2", { className: "tm-passos-node on" }, t2 + 0.15);
+tl.to("#tm-passos-root", { opacity: 0, duration: 0.2, ease: "power1.in" }, DUR - 0.2);
+  const imgs = [...document.querySelectorAll("#tm-passos-root img")];
+  if (imgs.length) ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})[ID] = Promise.all(imgs.map((im) => im.decode().catch(() => console.error(`[${ID}] could not open image ${im.src}`))));
+  window.__timelines["tm-passos"] = tl;
+})();
+</script>
+</template>
+</body></html>

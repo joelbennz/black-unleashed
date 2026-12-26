@@ -1,0 +1,23 @@
+<!--
+  Efeito 12 · Holofote no ponteiro (Ponteiro e física)
+  O JavaScript só escreve a posição do ponteiro em duas variáveis. O brilho é um gradiente do CSS que lê essas variáveis, o custo é quase zero.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.spotlight(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="spotlight">
+        <div class="vm-spot"><div class="vm-spot-card">passe por cima</div><div class="vm-spot-card">e por aqui também</div></div>
+      </div>
+
+<script>
+/* 12 */ FX.spotlight = function (box) {
+    box.querySelectorAll(".vm-spot-card").forEach(function (c) {
+      c.addEventListener("pointermove", function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        c.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  };
+
+  /* 13: partículas que fogem */
+// ligar: document.querySelectorAll('[data-fx="spotlight"]').forEach(function (el) { FX.spotlight(el, { replay: function () {} }); });
+</script>

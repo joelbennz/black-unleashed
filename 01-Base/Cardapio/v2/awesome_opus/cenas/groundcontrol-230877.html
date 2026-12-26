@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,u=x=>x*S;const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const F="'Helvetica Neue',Arial,sans-serif",SF="Georgia,serif",MO="ui-monospace,Menlo,monospace";
+const K=(t,k,e=E.inOutCubic)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*e((t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const txt=(s,x,y,px,col,w=700,fam=F,al="center")=>{g.font=w+" "+u(px)+"px "+fam;g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()};
+const circ=(x,y,r,fill)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,6.2832);g.fillStyle=fill;g.fill()};
+const DUR=7;
+const V=[22,23,22.5,24,25,24.5,26,27,26,28,29,31];
+function render(t){
+ g.fillStyle='#efe6d2';g.fillRect(0,0,W,H);
+ const f=Math.floor(t*10),jt=(i)=>(M.hash(f,i,3)-0.5)*u(3);
+ g.strokeStyle='rgba(80,70,50,.15)';g.lineWidth=u(2);for(let i=0;i<9;i++){g.beginPath();g.moveTo(W*0.1,H*(0.25+i*0.07));g.lineTo(W*0.9,H*(0.25+i*0.07));g.stroke()}
+ const X=i=>W*0.1+i*W*0.8/11,Y=v=>H*0.82-(v-20)*H*0.05;
+ const p=E.inOutCubic(M.seg(t,0.6,5.2));
+ const draw=(dx,col,lw)=>{g.strokeStyle=col;g.lineWidth=u(lw);g.lineCap='round';g.lineJoin='round';g.beginPath();const n=p*11;for(let i=0;i<=Math.floor(n);i++){const x=X(i)+dx+jt(i),y=Y(V[i])+jt(i+20);i?g.lineTo(x,y):g.moveTo(x,y)}const fi=Math.floor(n);if(fi<11){const fr=n-fi;g.lineTo(X(fi)+(X(fi+1)-X(fi))*fr+dx,Y(V[fi])+(Y(V[fi+1])-Y(V[fi]))*fr)}g.stroke()};
+ g.globalCompositeOperation='multiply';draw(-u(3),'#e0392e',7);draw(u(3),'#1fa8c9',7);g.globalCompositeOperation='source-over';draw(0,'#2b2118',5);
+ // média tracejada
+ g.setLineDash([u(14),u(12)]);g.strokeStyle='#6b5f48';g.lineWidth=u(4);g.beginPath();g.moveTo(X(0),Y(24));g.lineTo(X(11)*M.seg(t,0.2,1.6)+X(0)*(1-M.seg(t,0.2,1.6)),Y(24));g.stroke();g.setLineDash([]);
+ txt('Verão cada vez mais quente',W/2,H*0.12,66,'#2b2118',800,SF);
+ const a=M.seg(t,4.6,5.4);g.globalAlpha=a;txt('+9 °C',X(11)-u(10),Y(31)-u(60),64,'#c0281e',900,SF);txt('média histórica',X(2)+u(30),Y(24)+u(50),46,'#6b5f48',600,SF);g.globalAlpha=1;
+ g.globalAlpha=M.seg(t,5.6,6.3);txt('[ANO]  vs  [ANOS ANTERIORES]',W/2,H*0.93,46,'#2b2118',600,MO);g.globalAlpha=1;
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

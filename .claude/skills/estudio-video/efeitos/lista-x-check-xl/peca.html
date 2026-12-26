@@ -1,0 +1,84 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- lista-x-check (Lista dor ✕ / alívio ✓). Sobreposição 1080 x 1920 com alfa. Uma linha vertical de luz se acende à
+     esquerda; cada item sai de trás dela na sua palavra (revelado pela borda, sem mola) e o ícone é desenhado traço a
+     traço: o ✕ em tom apagado (a dor), o ✓ na cor de destaque (o alívio). Na saída, os itens voltam para trás da
+     linha, de baixo para cima, e a linha se apaga: a caixa sai junto. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lx { position: absolute; opacity: 0; }
+    .lx-tit { margin: 0 0 18px 34px; font: var(--w-rotulo) 26px/1 var(--f-rotulo), monospace; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--ink2); opacity: 0; }
+    .lx-tit span { display: inline-block; padding: 12px 18px; border-radius: var(--raio); background: rgba(var(--bg-rgb), .88); border: var(--fio) solid var(--line); }
+    .lx-corpo { position: relative; padding-left: 34px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+    .lx-luz { position: absolute; left: 6px; top: 0; bottom: 14px; width: 6px; border-radius: 3px; background: var(--destaque);
+      box-shadow: 0 0 18px rgba(var(--destaque-rgb), .8); transform-origin: 50% 0; transform: scaleY(0); }
+    .lx-janela { overflow: hidden; margin-bottom: 14px; padding: 6px 20px 6px 0; }
+    .lx-it { display: flex; align-items: center; gap: 22px; padding: 14px 8px; border-radius: var(--raio);
+      background: transparent; border: 0; box-shadow: none;
+      font: 800 76px/1.1 var(--f-titulo), sans-serif; text-shadow: 0 4px 22px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.9); }
+    .lx-it.x { color: var(--ink2); background: transparent; }
+    .lx-it.check { color: var(--ink); }
+    .lx-ic { flex: none; width: 92px; height: 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .lx-it.x .lx-ic { background: rgba(var(--dim-rgb), .18); border: 2px solid rgba(var(--dim-rgb), .55); }
+    .lx-it.check .lx-ic { background: var(--destaque); box-shadow: 0 0 20px rgba(var(--destaque-rgb), .5); }
+    .lx-ic svg { width: 56px; height: 56px; overflow: visible; }
+    .lx-ic path { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+    .lx-it.x .lx-ic path { stroke: var(--dim); }
+    .lx-it.check .lx-ic path { stroke: var(--bg); }
+    .lx-it.x .lx-tx { text-decoration: line-through; text-decoration-color: rgba(var(--dim-rgb), .0); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-lx" class="lx"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ luz: 0.3, sai_de_tras: 0.38, traco: 0.3, sai: 0.24, entre_saidas: 0.06 }, P.ritmo);
+    const LARG = 1000;
+    const box = FX.$("#" + ID + "-lx");
+    const itens = P.itens || [];
+    // Desenho próprio dos dois sinais (traços, para serem desenhados pelo stroke-dash).
+    const SINAL = { x: ["M5 5L19 19", "M19 5L5 19"], check: ["M4 12.5L9.5 18L20 6"] };
+    box.innerHTML = (P.titulo ? `<div class="lx-tit"><span>${FX.esc(P.titulo)}</span></div>` : "") +
+      `<div class="lx-corpo"><i class="lx-luz"></i>` +
+      itens.map((it) => { const k = it.tipo === "x" ? "x" : "check";
+        return `<div class="lx-janela"><div class="lx-it ${k}"><span class="lx-ic"><svg viewBox="0 0 24 24">${SINAL[k].map((d) => `<path d="${d}"/>`).join("")}</svg></span>` +
+          `<span class="lx-tx">${FX.esc(it.texto)}</span></div></div>`; }).join("") + "</div>";
+    box.style.width = LARG + "px";
+    const alt = Math.ceil(box.offsetHeight * 1.04);
+    FX.poe(box, LARG, alt, P.lugar);
+
+    const its = [...box.querySelectorAll(".lx-it")], luz = box.querySelector(".lx-luz");
+    const t0 = FX.nP(P.titulo && "titulo" in T ? "titulo" : itens[0].palavra);
+    const tS = Math.min(FX.tOu("sai", DUR - 0.6), DUR - RITMO.sai - its.length * RITMO.entre_saidas - 0.25 - 2 / 30);
+    tl.set(box, { opacity: 1 }, t0);
+    const tit = box.querySelector(".lx-tit");
+    if (tit) FX.ft(tl, tit, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.25 }, t0);
+    // A linha de luz acende primeiro (de cima para baixo).
+    FX.ft(tl, luz, { scaleY: 0 }, { scaleY: 1, duration: RITMO.luz, ease: "power2.out" }, Math.max(0, t0 - 0.05));
+    gsap.set(its, { xPercent: -110, x: 0 });
+    its.forEach((el, i) => {
+      const t = FX.nP(itens[i].palavra);
+      // Entrada marcante: sai de trás da linha (a janela corta tudo à esquerda dela), sem mola.
+      FX.ft(tl, el, { xPercent: -110 }, { xPercent: 0, duration: RITMO.sai_de_tras, ease: "expo.out" }, t);
+      el.querySelectorAll(".lx-ic path").forEach((p, k) => {
+        const n = Math.ceil(p.getTotalLength ? p.getTotalLength() : 30) + 1;
+        gsap.set(p, { strokeDasharray: n, strokeDashoffset: n });
+        FX.ft(tl, p, { strokeDashoffset: n }, { strokeDashoffset: 0, duration: RITMO.traco, ease: "power2.inOut" }, t + 0.18 + k * 0.12);
+      });
+      if (itens[i].tipo === "x") FX.ft(tl, el.querySelector(".lx-tx"), { textDecorationColor: FX.rgba(M.cores.dim, 0) }, { textDecorationColor: FX.rgba(M.cores.dim, 0.9), duration: 0.3 }, t + 0.45);
+    });
+    // Saída: de baixo para cima, cada item volta para trás da linha; a linha se apaga por último.
+    [...its].reverse().forEach((el, k) => tl.to(el, { xPercent: -110, duration: RITMO.sai, ease: "power3.in" }, tS + k * RITMO.entre_saidas));
+    const tFim = tS + RITMO.sai + its.length * RITMO.entre_saidas;
+    if (tit) tl.to(tit, { opacity: 0, duration: 0.2 }, tS);
+    tl.to(luz, { scaleY: 0, transformOrigin: "50% 100%", duration: 0.22, ease: "power2.in" }, tFim - 0.05);
+    tl.set(box, { opacity: 0 }, tFim + 0.2);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,58 @@
+{
+ "_origem": "biblioteca de efeitos · código original",
+ "efeito": "lista-x-check-xl",
+ "duracao": 7.0,
+ "saida": {
+  "w": 1080,
+  "h": 1920,
+  "alfa": true
+ },
+ "T": {
+  "titulo": 0.2,
+  "i1": 0.5,
+  "i2": 1.3,
+  "i3": 2.4,
+  "i4": 3.3,
+  "i5": 4.1,
+  "sai": 5.9
+ },
+ "titulo": "Sem método / com método",
+ "itens": [
+  {
+   "tipo": "x",
+   "texto": "pão que não cresce",
+   "palavra": "i1"
+  },
+  {
+   "tipo": "x",
+   "texto": "massa grudando na mão",
+   "palavra": "i2"
+  },
+  {
+   "tipo": "check",
+   "texto": "fermento no ponto certo",
+   "palavra": "i3"
+  },
+  {
+   "tipo": "check",
+   "texto": "casca crocante no forno de casa",
+   "palavra": "i4"
+  },
+  {
+   "tipo": "check",
+   "texto": "pão bonito no 2º fim de semana",
+   "palavra": "i5"
+  }
+ ],
+ "rosto": "$ROSTO",
+ "_como_preencher": {
+  "T": "titulo (opcional) · uma chave por item (a que ele usa em 'palavra') · sai (opcional). Tempos relativos ao início da peça",
+  "titulo": "opcional: o rótulo em cima da lista",
+  "itens": "tipo (x = dor, em tom apagado e riscado de leve; check = alívio, na cor de destaque) · texto (igual à fala, curto: cabe em 1 ou 2 linhas) · palavra (chave de T)",
+  "lugar": "opcional: abaixo · topo · esq · dir · auto",
+  "area": "opcional: [x0, y0, x1, y1] do layout dividido (uso normal)",
+  "escala_min": "opcional: escala mínima no encaixe automático (padrão 0,72)",
+  "rosto": "o trecho do rosto.json da cena",
+  "ritmo": "opcional: luz, sai_de_tras, traco, sai, entre_saidas (s)"
+ }
+}

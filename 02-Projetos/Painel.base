@@ -1,0 +1,29 @@
+filters:
+  and:
+    - file.inFolder("02-Projetos")
+    - '!file.inFolder("02-Projetos/_Modelos")'
+    - '!file.inFolder("02-Projetos/Exemplo-Talk-Unleashed")'
+    - file.ext == "md"
+    - file.hasProperty("status")
+views:
+  - type: table
+    name: Esperando você
+    filters:
+      and:
+        - status == "em-revisao"
+    order: [file.name, projeto, tipo, agente, atualizado]
+  - type: table
+    name: No ar
+    filters:
+      and:
+        - status == "no-ar"
+    order: [file.name, projeto, tipo, canais, publicado]
+  - type: table
+    name: Resultados
+    filters:
+      and:
+        - file.hasProperty("publicado")
+    order: [file.name, projeto, tipo, canais, publicado, views_7d, salvamentos, comentarios, cliques, vendas, custo_por_venda]
+  - type: table
+    name: Tudo
+    order: [file.name, projeto, status, tipo, atualizado]

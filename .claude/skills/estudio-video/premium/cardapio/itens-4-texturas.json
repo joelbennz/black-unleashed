@@ -1,0 +1,1116 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Texturas",
+ "ordem_categorias": [
+  "Grão",
+  "Poeira e risco",
+  "Textura em imagem"
+ ],
+ "fonte": "05-Midia/Banco-Premium/catalogo/efeitos.json",
+ "ticket": "OPR-76",
+ "itens": [
+  {
+   "codigo": "video:textura:textura-tapes-fitas-01",
+   "nome": "Textura em imagem (fita, papel, grunge) (tapes fitas 01)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "com transparência",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/tapes-fitas-01.png",
+   "id_catalogo": "pr-textura-tapes-fitas-01",
+   "codigo_banco": "banco:premium:textura:textura-tapes-fitas-01",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:textura:textura-tapes-fitas-02",
+   "nome": "Textura em imagem (fita, papel, grunge) (tapes fitas 02)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "com transparência",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/tapes-fitas-02.png",
+   "id_catalogo": "pr-textura-tapes-fitas-02",
+   "codigo_banco": "banco:premium:textura:textura-tapes-fitas-02",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:textura:textura-tapes-fitas-03",
+   "nome": "Textura em imagem (fita, papel, grunge) (tapes fitas 03)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "com transparência",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/tapes-fitas-03.png",
+   "id_catalogo": "pr-textura-tapes-fitas-03",
+   "codigo_banco": "banco:premium:textura:textura-tapes-fitas-03",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:textura:textura-tapes-fitas-08",
+   "nome": "Textura em imagem (fita, papel, grunge) (tapes fitas 08)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "com transparência",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/tapes-fitas-08.png",
+   "id_catalogo": "pr-textura-tapes-fitas-08",
+   "codigo_banco": "banco:premium:textura:textura-tapes-fitas-08",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:textura:textura-grunge-texture-24",
+   "nome": "Textura em imagem (fita, papel, grunge) (grunge texture 24)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/grunge-texture-24.png",
+   "id_catalogo": "pr-textura-grunge-texture-24",
+   "codigo_banco": "banco:premium:textura:textura-grunge-texture-24",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:textura-grunge-texture-30",
+   "nome": "Textura em imagem (fita, papel, grunge) (grunge texture 30)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/grunge-texture-30.png",
+   "id_catalogo": "pr-textura-grunge-texture-30",
+   "codigo_banco": "banco:premium:textura:textura-grunge-texture-30",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-16mm-14",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 16mm 14)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-16mm-14.mp4",
+   "id_catalogo": "pr-grao-grao-16mm-14",
+   "codigo_banco": "banco:premium:textura:grao-16mm-14",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-16mm-16",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 16mm 16)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-16mm-16.mp4",
+   "id_catalogo": "pr-grao-grao-16mm-16",
+   "codigo_banco": "banco:premium:textura:grao-16mm-16",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-16mm-23",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 16mm 23)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-16mm-23.mp4",
+   "id_catalogo": "pr-grao-grao-16mm-23",
+   "codigo_banco": "banco:premium:textura:grao-16mm-23",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-16mm-03",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 16mm 03)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-16mm-03.mp4",
+   "id_catalogo": "pr-grao-grao-16mm-03",
+   "codigo_banco": "banco:premium:textura:grao-16mm-03",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-16mm-05",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 16mm 05)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-16mm-05.mp4",
+   "id_catalogo": "pr-grao-grao-16mm-05",
+   "codigo_banco": "banco:premium:textura:grao-16mm-05",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-16mm-07",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 16mm 07)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-16mm-07.mp4",
+   "id_catalogo": "pr-grao-grao-16mm-07",
+   "codigo_banco": "banco:premium:textura:grao-16mm-07",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-35mm-v-01",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 35mm v 01)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-35mm-v-01.mp4",
+   "id_catalogo": "pr-grao-grao-35mm-v-01",
+   "codigo_banco": "banco:premium:textura:grao-35mm-v-01",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-35mm-v-02",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 35mm v 02)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-35mm-v-02.mp4",
+   "id_catalogo": "pr-grao-grao-35mm-v-02",
+   "codigo_banco": "banco:premium:textura:grao-35mm-v-02",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-8mm-13",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 8mm 13)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-8mm-13.mp4",
+   "id_catalogo": "pr-grao-grao-8mm-13",
+   "codigo_banco": "banco:premium:textura:grao-8mm-13",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-8mm-16",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 8mm 16)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-8mm-16.mp4",
+   "id_catalogo": "pr-grao-grao-8mm-16",
+   "codigo_banco": "banco:premium:textura:grao-8mm-16",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-8mm-07",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 8mm 07)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-8mm-07.mp4",
+   "id_catalogo": "pr-grao-grao-8mm-07",
+   "codigo_banco": "banco:premium:textura:grao-8mm-07",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-8mm-09",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 8mm 09)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-8mm-09.mp4",
+   "id_catalogo": "pr-grao-grao-8mm-09",
+   "codigo_banco": "banco:premium:textura:grao-8mm-09",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:poeira-01",
+   "nome": "Poeira e riscos de película (poeira 01)",
+   "categoria": "Poeira e risco",
+   "o_que_faz": "mistura tela (o preto some)",
+   "quando_usar": "no vídeo inteiro, junto do grão, para cara de filme antigo",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/poeira/poeira-01.mp4",
+   "id_catalogo": "pr-poeira-poeira-01",
+   "codigo_banco": "banco:premium:textura:poeira-01",
+   "mistura": "screen",
+   "palavras_chave": [
+    "poeira",
+    "riscos",
+    "filme antigo",
+    "vintage"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:poeira-05",
+   "nome": "Poeira e riscos de película (poeira 05)",
+   "categoria": "Poeira e risco",
+   "o_que_faz": "mistura tela (o preto some)",
+   "quando_usar": "no vídeo inteiro, junto do grão, para cara de filme antigo",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/poeira/poeira-05.mp4",
+   "id_catalogo": "pr-poeira-poeira-05",
+   "codigo_banco": "banco:premium:textura:poeira-05",
+   "mistura": "screen",
+   "palavras_chave": [
+    "poeira",
+    "riscos",
+    "filme antigo",
+    "vintage"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:poeira-06",
+   "nome": "Poeira e riscos de película (poeira 06)",
+   "categoria": "Poeira e risco",
+   "o_que_faz": "mistura tela (o preto some)",
+   "quando_usar": "no vídeo inteiro, junto do grão, para cara de filme antigo",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/poeira/poeira-06.mp4",
+   "id_catalogo": "pr-poeira-poeira-06",
+   "codigo_banco": "banco:premium:textura:poeira-06",
+   "mistura": "screen",
+   "palavras_chave": [
+    "poeira",
+    "riscos",
+    "filme antigo",
+    "vintage"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:poeira-07",
+   "nome": "Poeira e riscos de película (poeira 07)",
+   "categoria": "Poeira e risco",
+   "o_que_faz": "mistura tela (o preto some)",
+   "quando_usar": "no vídeo inteiro, junto do grão, para cara de filme antigo",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/poeira/poeira-07.mp4",
+   "id_catalogo": "pr-poeira-poeira-07",
+   "codigo_banco": "banco:premium:textura:poeira-07",
+   "mistura": "screen",
+   "palavras_chave": [
+    "poeira",
+    "riscos",
+    "filme antigo",
+    "vintage"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:poeira-09",
+   "nome": "Poeira e riscos de película (poeira 09)",
+   "categoria": "Poeira e risco",
+   "o_que_faz": "mistura tela (o preto some)",
+   "quando_usar": "no vídeo inteiro, junto do grão, para cara de filme antigo",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/poeira/poeira-09.mp4",
+   "id_catalogo": "pr-poeira-poeira-09",
+   "codigo_banco": "banco:premium:textura:poeira-09",
+   "mistura": "screen",
+   "palavras_chave": [
+    "poeira",
+    "riscos",
+    "filme antigo",
+    "vintage"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:poeira-05-b1",
+   "nome": "Poeira e riscos de película (poeira 05 b1)",
+   "categoria": "Poeira e risco",
+   "o_que_faz": "mistura tela (o preto some)",
+   "quando_usar": "no vídeo inteiro, junto do grão, para cara de filme antigo",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/poeira/poeira-05-b1.mp4",
+   "id_catalogo": "pr-poeira-poeira-05-b1",
+   "codigo_banco": "banco:premium:textura:poeira-05-b1",
+   "mistura": "screen",
+   "palavras_chave": [
+    "poeira",
+    "riscos",
+    "filme antigo",
+    "vintage"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-16mm-01",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 16mm 01)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-16mm-01.mp4",
+   "id_catalogo": "pr-grao-grao-16mm-01",
+   "codigo_banco": "banco:premium:textura:grao-16mm-01",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-16mm-12",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 16mm 12)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-16mm-12.mp4",
+   "id_catalogo": "pr-grao-grao-16mm-12",
+   "codigo_banco": "banco:premium:textura:grao-16mm-12",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-16mm-02",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 16mm 02)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-16mm-02.mp4",
+   "id_catalogo": "pr-grao-grao-16mm-02",
+   "codigo_banco": "banco:premium:textura:grao-16mm-02",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-35mm-v-04medium",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 35mm v 04medium)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-35mm-v-04medium.mp4",
+   "id_catalogo": "pr-grao-grao-35mm-v-04medium",
+   "codigo_banco": "banco:premium:textura:grao-35mm-v-04medium",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-35mm-v-3high",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 35mm v 3high)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-35mm-v-3high.mp4",
+   "id_catalogo": "pr-grao-grao-35mm-v-3high",
+   "codigo_banco": "banco:premium:textura:grao-35mm-v-3high",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-8mm-01",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 8mm 01)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-8mm-01.mp4",
+   "id_catalogo": "pr-grao-grao-8mm-01",
+   "codigo_banco": "banco:premium:textura:grao-8mm-01",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-8mm-18",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 8mm 18)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-8mm-18.mp4",
+   "id_catalogo": "pr-grao-grao-8mm-18",
+   "codigo_banco": "banco:premium:textura:grao-8mm-18",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:grao-8mm-19",
+   "nome": "Grão de filme real (8, 16 ou 35 mm) (grao 8mm 19)",
+   "categoria": "Grão",
+   "o_que_faz": "mistura sobreposição (o cinza some)",
+   "quando_usar": "no vídeo inteiro, para cara de cinema; 35 mm leve, 16 médio, 8 forte",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/grao/grao-8mm-19.mp4",
+   "id_catalogo": "pr-grao-grao-8mm-19",
+   "codigo_banco": "banco:premium:textura:grao-8mm-19",
+   "mistura": "overlay",
+   "palavras_chave": [
+    "grão",
+    "filme",
+    "cinema",
+    "textura",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:textura-tapes-fitas-04",
+   "nome": "Textura em imagem (fita, papel, grunge) (tapes fitas 04)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "com transparência",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/tapes-fitas-04.png",
+   "id_catalogo": "pr-textura-tapes-fitas-04",
+   "codigo_banco": "banco:premium:textura:textura-tapes-fitas-04",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:textura:textura-tapes-fitas-05",
+   "nome": "Textura em imagem (fita, papel, grunge) (tapes fitas 05)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "com transparência",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/tapes-fitas-05.png",
+   "id_catalogo": "pr-textura-tapes-fitas-05",
+   "codigo_banco": "banco:premium:textura:textura-tapes-fitas-05",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:textura:textura-tapes-fitas-06",
+   "nome": "Textura em imagem (fita, papel, grunge) (tapes fitas 06)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "com transparência",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/tapes-fitas-06.png",
+   "id_catalogo": "pr-textura-tapes-fitas-06",
+   "codigo_banco": "banco:premium:textura:textura-tapes-fitas-06",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:textura:textura-tapes-fitas-07",
+   "nome": "Textura em imagem (fita, papel, grunge) (tapes fitas 07)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "com transparência",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/tapes-fitas-07.png",
+   "id_catalogo": "pr-textura-tapes-fitas-07",
+   "codigo_banco": "banco:premium:textura:textura-tapes-fitas-07",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:textura:textura-tapes-fitas-09",
+   "nome": "Textura em imagem (fita, papel, grunge) (tapes fitas 09)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "com transparência",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/tapes-fitas-09.png",
+   "id_catalogo": "pr-textura-tapes-fitas-09",
+   "codigo_banco": "banco:premium:textura:textura-tapes-fitas-09",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:textura:poeira-08",
+   "nome": "Poeira e riscos de película (poeira 08)",
+   "categoria": "Poeira e risco",
+   "o_que_faz": "mistura tela (o preto some)",
+   "quando_usar": "no vídeo inteiro, junto do grão, para cara de filme antigo",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/poeira/poeira-08.mp4",
+   "id_catalogo": "pr-poeira-poeira-08",
+   "codigo_banco": "banco:premium:textura:poeira-08",
+   "mistura": "screen",
+   "palavras_chave": [
+    "poeira",
+    "riscos",
+    "filme antigo",
+    "vintage"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:textura-grunge-texture-25",
+   "nome": "Textura em imagem (fita, papel, grunge) (grunge texture 25)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/grunge-texture-25.png",
+   "id_catalogo": "pr-textura-grunge-texture-25",
+   "codigo_banco": "banco:premium:textura:textura-grunge-texture-25",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:textura:textura-grunge-texture-31",
+   "nome": "Textura em imagem (fita, papel, grunge) (grunge texture 31)",
+   "categoria": "Textura em imagem",
+   "o_que_faz": "",
+   "quando_usar": "fundo de título ou de lettering",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Texturas",
+   "onde": "05-Midia/Banco-Premium/texturas/imagem/grunge-texture-31.png",
+   "id_catalogo": "pr-textura-grunge-texture-31",
+   "codigo_banco": "banco:premium:textura:textura-grunge-texture-31",
+   "mistura": "",
+   "palavras_chave": [
+    "textura",
+    "fita",
+    "papel",
+    "grunge",
+    "fundo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": false
+   }
+  }
+ ]
+}

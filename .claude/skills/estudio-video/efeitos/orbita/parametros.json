@@ -1,0 +1,34 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "orbita",
+  "duracao": 6.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "entra": 0.3, "time": 1.1, "sai": 5.2 },
+  "centro": { "icone": "cerebro" },
+  "itens": [
+    { "icone": "megafone", "rotulo": "anúncios" },
+    { "icone": "video", "rotulo": "vídeos" },
+    { "icone": "pagina", "rotulo": "página" },
+    { "icone": "mensagem", "rotulo": "conversas" },
+    { "icone": "grafico", "rotulo": "números" },
+    { "icone": "calendario", "rotulo": "agenda" }
+  ],
+  "palavra_entra": "time",
+  "giro": 14,
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra (o centro acende) · a chave de palavra_entra (os itens saem em espiral) · sai (opcional)",
+    "centro": "{ icone } (nome da biblioteca ou .svg da marca) ou { texto } (curto: 1 a 2 palavras, fonte de título)",
+    "itens": "4 a 10 itens: icone (nome da biblioteca: megafone, video, pagina, mensagem, grafico, calendario, pessoa, grupo, livro, lampada... ou .svg da marca), rotulo (opcional, curto), cor (opcional: chave de cor da marca ou de assunto)",
+    "palavra_entra": "a chave de T em que os itens saem do centro (padrão 'itens')",
+    "giro": "segundos por volta (padrão 14: devagar). O giro é contado até o fim, sem repetição",
+    "raio": "opcional: raio da órbita em px de referência (padrão 260)",
+    "tamanho_item": "opcional: diâmetro de cada item (padrão 108)",
+    "tamanho_centro": "opcional: diâmetro do centro (padrão 200)",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] com layout dividido (uso normal)",
+    "escala_min": "opcional: padrão 0,72. Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo)",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: centro, onda, espiral, entre, volta_espiral (graus), sai"
+  }
+}

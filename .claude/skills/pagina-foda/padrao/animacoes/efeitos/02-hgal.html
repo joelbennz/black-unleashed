@@ -1,0 +1,24 @@
+<!--
+  Efeito 02 · Galeria que anda de lado (Rolagem como controle)
+  Você rola para baixo e o conteúdo caminha na horizontal. O painel fica preso enquanto a fita percorre toda a largura.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.hgal(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage vm-stage--scroll" data-fx="hgal">
+        <div class="vm-hgal"><div class="vm-hgal-pin"><div class="vm-hgal-track">
+          <div class="vm-hgal-item">peça 01</div><div class="vm-hgal-item">peça 02</div><div class="vm-hgal-item">peça 03</div>
+          <div class="vm-hgal-item">peça 04</div><div class="vm-hgal-item">peça 05</div><div class="vm-hgal-item">peça 06</div>
+        </div></div></div>
+      </div>
+
+<script>
+/* 02 */ FX.hgal = function (box) {
+    var track = box.querySelector(".vm-hgal-track");
+    onScroll(box, function () {
+      var dist = track.scrollWidth - box.clientWidth + 36;
+      track.style.transform = "translate3d(" + (-dist * prog(box)) + "px,0,0)";
+    });
+  };
+
+  /* 03: sequência quadro a quadro (desenhada, sem imagens) */
+// ligar: document.querySelectorAll('[data-fx="hgal"]').forEach(function (el) { FX.hgal(el, { replay: function () {} }); });
+</script>

@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- ==========================================================================
+     SUBSTITUIR ANTES DE ENTREGAR · 8 itens (10 marcações na página)
+     (os textos já foram trocados por texto de exemplo; as marcações ficam até a conferência)
+     Seção 1 · Hero
+       - marca        título e subtítulo: citavam o motor/marca de carro do cliente original
+     Seção 2 · Pra quem é
+       - marca        3 cards + card "não é pra quem": público e produto do cliente original
+     Seção 3 · Programação
+       - marca        títulos e descrições das 4 aulas: conteúdo do cliente original
+     Seção 4 · Professor
+       - marca        nome do especialista original
+       - numero       anos de experiência e número de alunos reais
+       - marca        formação, empresas e oficina citadas na bio
+       - logo         selos de certificação / marcas parceiras
+     Rodapé
+       - marca        nome da empresa original no copyright e logo
+     ========================================================================== -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-campo="titulo_pagina">Evento do Futuro · Inscreva-se</title>
+    <meta name="robots" content="noindex">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Captura de evento
+   Página de captura escura para evento online gratuito (aulas ao vivo): hero com formulário,
+   pra quem é, programação das aulas em cards, professor, fechamento com contador e rodapé.
+
+   Tokens:      cores (fundo azul-noite; degradê pastel rosa → azul = cor_degrade_1 e cor_degrade_2, usado
+                em destaques de texto, botões, ícones e dígitos do contador; ciano = cor_principal, usado
+                na linha dos campos, no foco e no pulso do botão), fontes, escala de texto, espaçamento,
+                raios, sombras, movimento
+   Componentes: .grad (texto em degradê), .botao, .botao--largo, .selo-ao-vivo, .tag, .titulo-secao,
+                .marca (nome do evento em texto), .linha-tempo (ano · código de barras · ano),
+                .campo (formulário), .card-publico, .card-publico--negativo, .card-aula, .animacao, .contador
+   Seções:      .hero, .publico, .programacao, .professor, .fechamento, .rodape
+   Animações:   entrada de elementos ([data-entrada], [data-entrada-grupo]), pulso do botão (.botao),
+                fundo de pontos fixo (.pontos), cards de aula sobrepostos que se empilham (celular),
+                carrossel horizontal de ponta a ponta ligado à rolagem (.programacao--horizontal, computador),
+                animações das aulas em loop no lugar da imagem (.animacao: gráfico que cresce, documento revelado,
+                etapas concluídas, ranking que sobe)
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores · o aluno troca cor_principal, cor_degrade_1 e cor_degrade_2 */
+    --cor-principal: #7cd0ff;                 /* data-campo="cor_principal": linha dos campos, foco, pulso do botão */
+    --cor-degrade-1: #f3d5ff;                 /* data-campo="cor_degrade_1": rosa do degradê */
+    --cor-degrade-2: #c6e5f9;                 /* data-campo="cor_degrade_2": azul do degradê */
+    --cor-degrade-luz: #eef0ff;               /* centro claro do degradê */
+    --degrade: radial-gradient(ellipse farthest-corner at bottom center, var(--cor-degrade-luz) 0%, var(--cor-degrade-1) 32%, var(--cor-degrade-2) 72%);
+    --cor-sobre-degrade: #000;                /* texto em cima do degradê (botões, ícones) */
+
+    --cor-fundo: #010911;                     /* fundo da página */
+    --cor-fundo-2: #0a1a29;                   /* azul um pouco mais claro: brilhos, cards */
+    --cor-fundo-3: #1c374f;                   /* azul de destaque dos cards */
+    --cor-campo: #050a0f;                     /* fundo dos campos do formulário */
+    --cor-botao-hover: linear-gradient(90deg, #172a3f 0%, #0c1520 100%);
+
+    --cor-texto: #fff;
+    --cor-texto-suave: #bfd0db;               /* títulos de seção, descrições */
+    --cor-texto-apagado: #89949b;             /* anos da linha do tempo */
+    --cor-texto-negativo: #a2a2a2;            /* card "não é pra quem" */
+    --cor-texto-rodape: rgb(165 191 221 / 0.6);
+    --cor-alerta: #e28989;                    /* ícone do card "não é pra quem" */
+
+    --cor-borda: rgb(92 130 168 / 0.15);      /* linhas finas, divisórias */
+    --cor-borda-forte: rgb(47 58 90 / 0.58);  /* anel em volta dos cards */
+    --cor-borda-rodape: #2f3a5a;
+    --cor-codigo-barras: rgb(120 132 160 / 0.5);
+    --cor-pontos: rgb(145 137 138 / 0.16);
+
+    /* Fontes */
+    --fonte: "Plus Jakarta Sans", Arial, sans-serif;
+
+    /* Tamanhos de texto (celular → computador) */
+    --fs-h1:       clamp(1.625rem, 1.15rem + 2.3vw, 2.8rem);    /* 26 → 45  título do hero */
+    --fs-h2:       clamp(2rem, 1.35rem + 2.8vw, 3.5rem);        /* 32 → 56  título de seção */
+    --fs-h3:       clamp(1.375rem, 1.25rem + 0.5vw, 1.6rem);    /* 22 → 26  título de card de aula */
+    --fs-fechamento: clamp(1.75rem, 1.2rem + 2.3vw, 2.5rem);    /* 28 → 40  título do fechamento */
+    --fs-nome:     clamp(1.5rem, 1.3rem + 0.8vw, 2rem);         /* 24 → 32  nome do professor */
+    --fs-lead:     clamp(1rem, 0.92rem + 0.4vw, 1.2rem);        /* 16 → 19  subtítulo do hero */
+    --fs-corpo:    clamp(1rem, 0.95rem + 0.2vw, 1.125rem);      /* 16 → 18  texto corrido */
+    --fs-data:     clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);      /* 20 → 24  data da aula */
+    --fs-selo:     clamp(0.75rem, 0.62rem + 0.6vw, 1rem);       /* 12 → 16  selo "ao vivo" */
+    --fs-botao:    clamp(1rem, 0.97rem + 0.1vw, 1.0625rem);     /* 16 → 17  botões */
+    --fs-pequeno:  0.875rem;                                    /* 14       tags, rodapé */
+    --fs-contador: clamp(1.25rem, 0.8rem + 2vw, 2.0625rem);     /* 20 → 33  dígitos do contador */
+    --fs-contador-rotulo: clamp(0.625rem, 0.5rem + 0.6vw, 1rem); /* 10 → 16 */
+
+    --lh-titulo: 1.2;
+    --lh-lead: 1.3;
+    --lh-corpo: 1.55;
+    --ls-titulo: -0.02em;
+    --ls-selo: 0.04em;
+    --ls-faltam: 0.6em;
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+    --esp-8: 4rem;     /* 64 */
+
+    --secao-y: clamp(4rem, 2.8rem + 3vw, 6rem);          /* 64 → 96: em cima e embaixo de cada seção */
+    --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);        /* 20 → 48: margem lateral */
+    --container: 80rem;                                  /* 1280 */
+    --container-hero: 38.875rem;                         /* 622: coluna do formulário */
+    --container-medio: 59.6875rem;                       /* 955: card "não é pra quem" */
+    --container-estreito: 31.25rem;                      /* 500: fechamento */
+
+    /* Raios */
+    --raio-card: 20px;
+    --raio-anel: 28px;          /* anel externo dos cards (raio do card + 8) */
+    --raio-painel: 35px;
+    --raio-imagem: 15px;
+    --raio-pilula: 999px;
+
+    /* Sombras */
+    --sombra-card: 0 10px 55px rgb(0 0 0 / 0.5);
+    --sombra-painel: 0 0 83px rgb(0 0 0 / 0.93);
+    --sombra-icone: 0 0 40px color-mix(in srgb, var(--cor-principal) 30%, transparent);
+
+    /* Programação: pilha (celular) e carrossel (computador) */
+    --pilha-topo: var(--esp-5);                 /* 24: onde o primeiro card prende no topo */
+    --pilha-passo: 0.75rem;                     /* 12: quanto cada card seguinte fica abaixo do anterior */
+    --card-carrossel: min(32rem, 34vw);         /* largura de cada card no carrossel */
+    --carrossel-espaco: 3rem;                   /* 48: espaço entre os cards no carrossel */
+
+    /* Botões e campos */
+    --botao-altura: 3.5rem;     /* 56 */
+    --campo-altura: 3rem;       /* 48 */
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 300ms;
+    --dur-lenta: 450ms;
+    --dur-entrada: 800ms;
+    --dur-pulso: 2s;
+    --dur-aula: 6s;             /* ciclo de cada animação das aulas */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 1.875rem;   /* 30 px: de onde os elementos vêm nas entradas */
+    --desfoque: 10px;
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }   /* sem rolagem lateral: no html e no body (só no body, o celular ainda afasta o zoom) */
+body {
+    margin: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 400; line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+b, strong { font-weight: 700; }
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.secao { padding-block: var(--secao-y); position: relative; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Fundo de pontos (fixo sobre a página toda, decorativo) --- */
+.pontos {
+    position: fixed; inset: 0; z-index: 50; pointer-events: none;
+    background-image: radial-gradient(circle at 1px 1px, var(--cor-pontos) 0.5px, transparent 0.9px);
+    background-size: 3px 3px;
+}
+
+/* --- Texto em degradê (destaques no hero, pra quem é, linha do tempo, contador) --- */
+.grad {
+    background: var(--degrade);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: var(--cor-degrade-2);
+}
+
+/* --- Botão (formulário do hero, programação e fechamento) --- */
+.botao {
+    position: relative; z-index: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+    min-height: var(--botao-altura);
+    padding: var(--esp-4) var(--esp-7);
+    border: 0; border-radius: var(--raio-pilula);
+    background: var(--degrade);
+    color: var(--cor-sobre-degrade);
+    font: 700 var(--fs-botao)/1.2 var(--fonte);
+    text-align: center; text-transform: uppercase;
+    cursor: pointer;
+    animation: pulso var(--dur-pulso) infinite;
+    transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.botao::after {                      /* anel fino em volta do botão */
+    content: ""; position: absolute; inset: -5px; z-index: -1;
+    border: 1px solid color-mix(in srgb, var(--cor-degrade-2) 80%, var(--cor-degrade-luz));
+    border-radius: var(--raio-pilula); pointer-events: none;
+    transition: border-color var(--dur) var(--ease);
+}
+.botao:hover { animation: none; background: var(--cor-botao-hover); color: var(--cor-texto); }
+.botao:hover::after { border-color: var(--cor-borda-forte); }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 8px; }
+.botao--largo { width: 100%; padding-inline: var(--esp-4); }
+@keyframes pulso {
+    0%   { transform: scale(1);    box-shadow: 0 0 0 0 color-mix(in srgb, var(--cor-principal) 80%, #fff); }
+    70%  { transform: scale(1.03); box-shadow: 0 0 15px 10px transparent; }
+    100% { transform: scale(1);    box-shadow: 0 0 40px 0 transparent; }
+}
+
+/* --- Selo "ao vivo" (hero e fechamento) --- */
+.selo-ao-vivo {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 var(--esp-2);
+    padding: var(--esp-2) var(--esp-3);
+    border: 1px solid rgb(13 32 51 / 0.75); border-radius: var(--raio-pilula);
+    background: linear-gradient(161deg, rgb(22 29 37 / 0.6) 0%, rgb(22 29 37 / 0.17) 100%);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    font-size: var(--fs-selo); text-transform: uppercase; letter-spacing: var(--ls-selo); line-height: 1.3;
+}
+.selo-ao-vivo__ponto {
+    width: 0.5rem; height: 0.5rem; border-radius: 50%;
+    background: var(--cor-principal); box-shadow: 0 0 10px var(--cor-principal);
+}
+
+/* --- Tag (dia e hora das aulas) --- */
+.tag {
+    display: inline-block;
+    padding: var(--esp-1) var(--esp-3);
+    border: 4px double var(--cor-borda); border-radius: var(--raio-pilula);
+    background: linear-gradient(146deg, rgb(47 61 100 / 0.07) 0%, rgb(212 94 255 / 0.11) 100%);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    color: var(--cor-texto-suave); font-size: var(--fs-pequeno); line-height: 1.4; white-space: nowrap;
+}
+
+/* --- Título de seção (pra quem é, programação, professor) --- */
+.titulo-secao {
+    font-size: var(--fs-h2); line-height: var(--lh-lead);
+    color: var(--cor-texto-suave); text-align: center;
+}
+
+/* --- Nome do evento em texto (topo e fechamento) --- */
+.marca { display: inline-flex; flex-direction: column; line-height: 1; text-transform: uppercase; }
+.marca__linha { font-size: 0.6875rem; letter-spacing: 0.55em; color: var(--cor-texto-suave); }
+.marca__nome { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.06em; }
+.marca--grande .marca__linha { font-size: clamp(0.8rem, 0.7rem + 0.5vw, 1rem); }
+.marca--grande .marca__nome { font-size: clamp(2.75rem, 2rem + 3.5vw, 4rem); }
+
+/* --- Linha do tempo: ano · código de barras · ano (topo e fechamento) --- */
+.linha-tempo { display: flex; align-items: center; gap: var(--esp-3); color: var(--cor-texto-apagado); font-size: 1rem; }
+.linha-tempo__barras {
+    width: clamp(4rem, 3rem + 5vw, 9.8rem); height: 1.5rem;
+    background: repeating-linear-gradient(90deg,
+        var(--cor-codigo-barras) 0 1.5px, transparent 1.5px 4px,
+        var(--cor-codigo-barras) 4px 7px, transparent 7px 8.5px,
+        var(--cor-codigo-barras) 8.5px 13px, transparent 13px 15px);
+}
+
+/* --- Campos do formulário (hero) --- */
+.formulario { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-3) var(--esp-4); margin-top: var(--esp-5); }
+.campo { grid-column: span 2; }
+.campo--metade { grid-column: span 1; }
+.campo__entrada {
+    width: 100%; min-height: var(--campo-altura);
+    padding: var(--esp-2) var(--esp-3);
+    border: 0; border-bottom: 1px solid color-mix(in srgb, var(--cor-principal) 55%, transparent); border-radius: 0;
+    background: var(--cor-campo); color: var(--cor-texto);
+    font: 400 1rem/1.4 var(--fonte);
+    transition: border-color var(--dur) var(--ease);
+}
+.campo__entrada::placeholder { color: color-mix(in srgb, var(--cor-texto) 60%, transparent); }
+.campo__entrada:focus { outline: none; border-bottom-color: var(--cor-principal); }
+.campo__entrada:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 2px; }
+.formulario .botao { grid-column: span 2; margin-top: var(--esp-3); }
+.formulario__aviso { grid-column: span 2; font-size: var(--fs-pequeno); color: var(--cor-texto-suave); }
+.formulario__aviso:empty { display: none; }
+
+/* --- Ícone redondo em degradê (cards de público) --- */
+.icone {
+    flex: none; display: grid; place-items: center;
+    width: 2.8125rem; height: 2.8125rem; border-radius: 50%;
+    background: var(--degrade); color: var(--cor-sobre-degrade);
+    box-shadow: var(--sombra-icone);
+}
+.icone svg { width: 1.5rem; height: 1.5rem; }
+
+/* --- Card de público (pra quem é) --- */
+.card-publico {
+    display: flex; flex-direction: column; gap: var(--esp-4);
+    padding: var(--esp-5);
+    border-radius: var(--raio-card);
+    background: linear-gradient(0deg, rgb(28 55 79 / 0.7) 0%, rgb(11 21 31 / 0) 100%);
+    font-size: var(--fs-corpo);
+}
+.card-publico--negativo {
+    flex-direction: row; align-items: center;
+    background: linear-gradient(0deg, rgb(37 37 37 / 0.7) 0%, rgb(134 134 134 / 0.16) 100%);
+    color: var(--cor-texto-negativo);
+}
+.card-publico--negativo .icone { background: none; box-shadow: none; color: var(--cor-alerta); width: auto; height: auto; }
+.card-publico--negativo .icone svg { width: 2.2rem; height: 2.2rem; }
+
+/* --- Card de aula (programação) · moldura em degradê + anel externo --- */
+.card-aula {
+    position: relative; display: flex; flex-direction: column;
+    padding: var(--esp-2) var(--esp-2) var(--esp-6);
+    border-radius: var(--raio-card);
+    background: radial-gradient(at bottom right, var(--cor-fundo-2) 0%, var(--cor-fundo) 50%);
+    box-shadow: var(--sombra-card);
+    transition: transform var(--dur-lenta) var(--ease);
+}
+.card-aula:nth-child(even) { background: radial-gradient(at bottom left, var(--cor-fundo-2) 0%, var(--cor-fundo) 50%); }
+.card-aula::before {                 /* moldura de 1 px em degradê */
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    padding: 1px; border-radius: var(--raio-card);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--cor-degrade-1) 35%, transparent), color-mix(in srgb, var(--cor-principal) 20%, transparent), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.card-aula::after {                  /* anel externo */
+    content: ""; position: absolute; inset: -8px; pointer-events: none;
+    border: 1px solid var(--cor-borda-forte); border-radius: var(--raio-anel);
+}
+.card-aula:hover { transform: translateY(-4px); }
+.card-aula:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 12px; }
+/* --- Animação das aulas (programação) · uma por card, no lugar da imagem ---
+   Regras: só opacity/transform/filter; o estado "final" é o estilo normal (sem animação ele aparece completo);
+   pausa fora da tela (.tocando, script "Animações das aulas"); movimento reduzido mostra o estado final. */
+.animacao {
+    position: relative; overflow: hidden; aspect-ratio: 16 / 9;
+    border-radius: var(--raio-imagem);
+    background:
+        linear-gradient(var(--cor-borda) 1px, transparent 1px) 0 0 / 20px 20px,
+        linear-gradient(90deg, var(--cor-borda) 1px, transparent 1px) 0 0 / 20px 20px,
+        radial-gradient(at 70% 100%, var(--cor-fundo-3) 0%, var(--cor-fundo-2) 45%, var(--cor-campo) 100%);
+}
+.animacao svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.animacao text { font-family: var(--fonte); font-size: 11px; font-weight: 600; fill: var(--cor-texto); }
+.animacao * { transform-box: fill-box; }
+.js .animacao:not(.tocando) * { animation-play-state: paused !important; }
+.anim-ciclo { animation: anim-ciclo var(--dur-aula) linear infinite; }      /* aparece, fica e some antes de recomeçar */
+@keyframes anim-ciclo { 0% { opacity: 0; } 5%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Aula 1 · gráfico que cresce */
+.anim-eixo { stroke: var(--cor-borda-forte); stroke-width: 1.5; }
+.anim-barra { transform-origin: bottom; animation: anim-crescer var(--dur-aula) var(--ease) infinite; animation-delay: calc(var(--i) * 90ms); }
+@keyframes anim-crescer { 0%, 5% { transform: scaleY(0); } 30%, 100% { transform: scaleY(1); } }
+.anim-tendencia { fill: none; stroke: var(--cor-principal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3 4;
+    animation: anim-surgir var(--dur-aula) var(--ease) infinite; }
+@keyframes anim-surgir { 0%, 35% { opacity: 0; transform: translateY(8px); } 48%, 100% { opacity: 1; transform: none; } }
+.anim-selo { animation: anim-pular var(--dur-aula) var(--ease) infinite; transform-origin: center; }
+.anim-selo rect { fill: color-mix(in srgb, var(--cor-principal) 18%, transparent); stroke: var(--cor-principal); stroke-width: 1; }
+.anim-selo text { text-anchor: middle; fill: var(--cor-degrade-2); }
+@keyframes anim-pular { 0%, 45% { opacity: 0; transform: scale(0.6); } 55% { opacity: 1; transform: scale(1.08); } 62%, 100% { opacity: 1; transform: scale(1); } }
+
+/* Aula 2 · documento revelado */
+.anim-documento { fill: rgb(255 255 255 / 0.04); stroke: var(--cor-borda-forte); }
+.anim-titulo-doc { fill: var(--cor-degrade-1); }
+.anim-linha { fill: var(--cor-texto-suave); opacity: 0.8; animation: anim-revelar var(--dur-aula) var(--ease) infinite; animation-delay: calc(var(--i) * 260ms); }
+@keyframes anim-revelar { 0%, 12% { filter: blur(3px); opacity: 0.25; } 24%, 100% { filter: none; opacity: 0.8; } }
+.anim-feixe { fill: var(--cor-principal); filter: drop-shadow(0 0 6px var(--cor-principal)); opacity: 0; animation: anim-varrer var(--dur-aula) linear infinite; }
+@keyframes anim-varrer { 0% { opacity: 0; transform: translateY(0); } 5% { opacity: 1; } 40% { opacity: 1; transform: translateY(100px); } 45%, 100% { opacity: 0; transform: translateY(100px); } }
+.anim-cadeado rect { fill: var(--cor-sobre-degrade); }
+.anim-alca { fill: none; stroke: var(--cor-sobre-degrade); stroke-width: 2; stroke-linecap: round;
+    transform: translateY(-3px); animation: anim-abrir var(--dur-aula) var(--ease) infinite; }
+@keyframes anim-abrir { 0%, 45% { transform: none; } 55%, 100% { transform: translateY(-3px); } }
+
+/* Aula 3 · etapas concluídas */
+.anim-etapa__anel { fill: none; stroke: var(--cor-borda-forte); stroke-width: 2; }
+.anim-etapa__ok { transform-origin: center; animation: anim-marcar var(--dur-aula) var(--ease) infinite; animation-delay: calc(var(--i) * 700ms); }
+.anim-etapa__ok path { fill: none; stroke: var(--cor-sobre-degrade); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes anim-marcar { 0%, 8% { opacity: 0; transform: scale(0.3); } 16% { opacity: 1; transform: scale(1.12); } 22%, 100% { opacity: 1; transform: scale(1); } }
+.anim-conector { fill: var(--cor-principal); transform-origin: top; animation: anim-ligar var(--dur-aula) var(--ease) infinite; animation-delay: calc(var(--i) * 700ms); }
+@keyframes anim-ligar { 0%, 18% { transform: scaleY(0); } 30%, 100% { transform: scaleY(1); } }
+.anim-painel__fundo { fill: rgb(255 255 255 / 0.04); stroke: var(--cor-borda-forte); }
+.anim-painel__rotulo { font-size: 9px; fill: var(--cor-texto-suave); font-weight: 400; }
+.anim-painel__trilho { fill: var(--cor-borda-forte); }
+.anim-painel__barra { transform-origin: left; animation: anim-encher var(--dur-aula) var(--ease) infinite; }
+@keyframes anim-encher { 0%, 10% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); } }
+.anim-painel__valor { text-anchor: end; font-size: 10px; fill: var(--cor-degrade-2); animation: anim-surgir var(--dur-aula) var(--ease) infinite; animation-delay: 1.2s; }
+
+/* Aula 4 · ranking em que "Você" sobe */
+.anim-linha-rank { fill: rgb(255 255 255 / 0.04); stroke: var(--cor-borda-forte); }
+.anim-rival circle { fill: var(--cor-borda-forte); }
+.anim-rank-barra { fill: var(--cor-texto-apagado); opacity: 0.5; }
+.anim-rival { animation: anim-descer var(--dur-aula) var(--ease) infinite; }
+@keyframes anim-descer { 0%, 18% { transform: translateY(-36px); } 50%, 100% { transform: none; } }
+.anim-voce { animation: anim-subir var(--dur-aula) var(--ease) infinite; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--cor-principal) 40%, transparent)); }
+@keyframes anim-subir { 0%, 18% { transform: translateY(108px); } 50%, 100% { transform: none; } }
+.anim-voce text { fill: var(--cor-sobre-degrade); }
+.anim-voce__avatar { fill: rgb(0 0 0 / 0.25); }
+.anim-coroa { transform-origin: center; animation: anim-pular var(--dur-aula) var(--ease) infinite; }
+.anim-coroa circle { fill: var(--cor-sobre-degrade); }
+.anim-coroa text { text-anchor: middle; font-size: 9px; fill: var(--cor-degrade-2); }
+.card-aula__corpo { display: flex; flex-direction: column; gap: var(--esp-4); padding: var(--esp-5) var(--esp-3) 0; }
+.card-aula__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-3); }
+.card-aula__data { display: flex; align-items: center; gap: var(--esp-2); font-size: var(--fs-data); font-weight: 600; }
+.card-aula__data svg { width: 1rem; height: 1rem; color: var(--cor-degrade-2); }
+.card-aula__texto { padding-top: var(--esp-4); border-top: 1px solid var(--cor-borda); }
+.card-aula__titulo { font-size: var(--fs-h3); font-weight: 700; line-height: var(--lh-lead); letter-spacing: 0; }
+.card-aula__descricao { margin-top: var(--esp-2); font-size: 1rem; color: var(--cor-texto-suave); }
+.card-aula__descricao strong { display: block; margin-top: var(--esp-1); color: var(--cor-texto); text-transform: uppercase; }
+
+/* --- Contador (fechamento) --- */
+.contador { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--esp-2); width: 100%; max-width: 85%; margin-inline: auto; }
+.contador__item { display: flex; flex-direction: column; align-items: center; padding: var(--esp-3) var(--esp-1); }
+.contador__numero { font-size: var(--fs-contador); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.contador__rotulo { font-size: var(--fs-contador-rotulo); color: #bebebe; }
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Seção 1 · Hero --- */
+.hero { min-height: 100svh; padding-top: var(--esp-4); overflow: hidden; isolation: isolate; }
+.hero__imagem {                          /* imagem de fundo: metade esquerda livre, personagem à direita */
+    position: absolute; z-index: -1; top: 0; right: 0;
+    width: 100%; height: auto; aspect-ratio: 1 / 1.1; object-fit: cover; object-position: center 0%;  /* celular: aproxima o personagem do centro */
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+.hero__topo {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3);
+    padding-bottom: var(--esp-3);
+    margin-bottom: 78vw;                 /* no celular, deixa a imagem aparecer antes do texto */
+}
+.hero__conteudo { max-width: var(--container-hero); padding-top: var(--esp-4); }
+.hero__titulo { font-size: var(--fs-h1); }
+.hero__titulo .grad { font-weight: 700; }
+.hero__texto { margin-top: var(--esp-4); font-size: var(--fs-lead); line-height: var(--lh-lead); color: var(--cor-texto-suave); }
+.hero__texto b { color: var(--cor-texto); }
+.hero .selo-ao-vivo { margin-top: var(--esp-5); }
+
+/* --- Seção 2 · Pra quem é --- */
+.publico .titulo-secao { margin-bottom: var(--esp-6); }
+.publico__grade { display: grid; gap: var(--esp-5); }
+.publico .card-publico--negativo { margin-top: var(--esp-2); }
+
+/* --- Seção 3 · Programação --- */
+.programacao__painel {
+    padding: var(--esp-8) var(--gutter);
+    border-block: 1px solid var(--cor-borda-forte); border-radius: var(--raio-painel);
+    background: linear-gradient(333deg, var(--cor-fundo) 24%, var(--cor-fundo-2) 100%);
+    box-shadow: var(--sombra-painel);
+}
+.programacao .titulo-secao { margin-bottom: var(--esp-6); }
+.programacao__cta { display: flex; justify-content: center; margin-top: var(--esp-8); }
+.programacao__barra { display: none; }
+
+/* Celular e tablet · cards sobrepostos: cada card fica preso no topo e o próximo sobe por cima */
+.programacao__grade { display: grid; gap: var(--esp-7); max-width: 36rem; margin-inline: auto; }
+.programacao__grade .card-aula {
+    position: sticky;
+    top: calc(var(--pilha-topo) + var(--i, 0) * var(--pilha-passo));
+}
+.programacao__grade .card-aula:nth-child(2) { --i: 1; }
+.programacao__grade .card-aula:nth-child(3) { --i: 2; }
+.programacao__grade .card-aula:nth-child(4) { --i: 3; }
+
+/* --- Seção 4 · Professor --- */
+.professor__grade { display: grid; gap: var(--esp-6); grid-template-areas: "titulo" "foto" "texto"; }
+.professor .titulo-secao { grid-area: titulo; padding-bottom: var(--esp-4); border-bottom: 1px solid var(--cor-borda); }
+.professor__texto { grid-area: texto; display: flex; flex-direction: column; gap: var(--esp-4); font-size: var(--fs-corpo); color: var(--cor-texto-suave); }
+.professor__texto b, .professor__texto u { color: var(--cor-texto); }
+.professor__foto {
+    grid-area: foto; position: relative; isolation: isolate;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: 25.375rem;               /* 406 */
+    border-radius: var(--raio-card);
+}
+.professor__foto::after {                /* anel externo */
+    content: ""; position: absolute; inset: -8px; pointer-events: none;
+    border: 1px solid var(--cor-borda-forte); border-radius: var(--raio-anel);
+}
+.professor__imagem { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: var(--raio-card); }
+.professor__foto::before {               /* brilho azul no canto */
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--raio-card);
+    background: radial-gradient(at top right, rgb(28 55 79 / 0.7) 0%, transparent 61%); mix-blend-mode: screen;
+}
+.professor__legenda {
+    display: flex; flex-direction: column; gap: var(--esp-4);
+    padding: var(--esp-5);
+    border-radius: 0 0 var(--raio-card) var(--raio-card);
+    background: linear-gradient(180deg, rgb(1 9 17 / 0.16) 0%, rgb(1 9 17 / 0.99) 78%);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    box-shadow: 0 -16px 73px rgb(0 0 0 / 0.5);
+}
+.professor__nome { padding-bottom: var(--esp-4); border-bottom: 1px solid var(--cor-borda); font-size: var(--fs-nome); font-weight: 700; color: var(--cor-texto-suave); }
+.professor__selos { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-5); font-size: var(--fs-pequeno); color: var(--cor-texto-suave); }
+.professor__selos span { display: inline-flex; align-items: center; gap: var(--esp-2); }
+.professor__selos svg { width: 1.25rem; height: 1.25rem; color: var(--cor-degrade-2); }
+
+/* --- Seção 5 · Fechamento --- */
+.fechamento { text-align: center; padding-bottom: calc(var(--secao-y) * 1.3); }
+.fechamento__coluna { display: flex; flex-direction: column; align-items: center; gap: var(--esp-5); max-width: var(--container-estreito); margin-inline: auto; }
+.fechamento .linha-tempo { width: 100%; justify-content: center; padding-bottom: var(--esp-4); border-bottom: 1px solid var(--cor-borda); }
+.fechamento__titulo { font-size: var(--fs-fechamento); color: var(--cor-texto); }
+.fechamento__faltam { margin-top: var(--esp-3); font-size: 1.1rem; font-weight: 700; letter-spacing: var(--ls-faltam); text-transform: uppercase; margin-right: calc(var(--ls-faltam) * -1); }
+
+/* --- Rodapé --- */
+.rodape { padding-block: var(--esp-6); border-top: 1px solid var(--cor-borda-rodape); }
+.rodape .container { display: flex; flex-direction: column; align-items: center; gap: var(--esp-3); text-align: center; }
+.rodape p { font-size: var(--fs-pequeno); color: var(--cor-texto-rodape); }
+.rodape__marca { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cor-texto-suave); }
+
+/* --- Pontos de quebra --- */
+@media (min-width: 768px) {
+    .hero__topo { margin-bottom: 50vw; }
+    .hero__imagem { aspect-ratio: 1518 / 1036; }
+    .publico__grade { grid-template-columns: repeat(2, 1fr); }
+    .publico .card-publico--negativo { grid-column: span 2; }
+    .card-aula { padding-bottom: var(--esp-7); }
+    .card-aula__corpo { padding-inline: var(--esp-6); }
+}
+@media (min-width: 1024px) {
+    .hero { display: flex; flex-direction: column; }
+    .hero > .container { flex: 1; display: flex; flex-direction: column; }
+    .hero__imagem {
+        width: 100%; height: 100%; aspect-ratio: auto; object-position: 60% center;   /* personagem mais à direita, longe do formulário */
+        -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+    }
+    .hero__topo { margin-bottom: 14vh; border-bottom: 1px solid var(--cor-borda); }
+    .hero__conteudo { border-top: 1px solid var(--cor-borda); margin-top: auto; margin-bottom: auto; }
+    .hero__texto { margin-right: 6.875rem; }
+    .publico__grade { grid-template-columns: repeat(3, 1fr); gap: var(--esp-6) 3%; }
+    .publico .card-publico--negativo { grid-column: 1 / -1; justify-self: center; max-width: var(--container-medio); margin-top: var(--esp-5); }
+    .programacao__painel { padding: var(--esp-8) var(--esp-8); }
+    /* sem o carrossel (movimento reduzido ou sem JS): grade de 2 colunas */
+    .programacao__grade { grid-template-columns: repeat(2, 1fr); gap: 3.375rem var(--esp-5); max-width: none; }
+    .programacao__grade .card-aula { position: relative; top: auto; }
+
+    /* Computador · carrossel horizontal ligado à rolagem (classe posta pelo script) */
+    .programacao--horizontal { padding-block: 0; }
+    .programacao--horizontal .programacao__palco { height: calc(100vh + var(--distancia, 0px)); }
+    .programacao--horizontal .programacao__fixo {      /* de ponta a ponta da tela */
+        position: sticky; top: 0; height: 100vh; display: flex; align-items: center;
+        max-width: none; padding-inline: 0;
+    }
+    .programacao--horizontal .programacao__painel { width: 100%; padding-block: var(--esp-7); border-radius: 0; }
+    .programacao--horizontal .titulo-secao { margin-bottom: var(--esp-4); }
+    .programacao--horizontal .programacao__janela {
+        overflow: hidden;
+        margin-inline: calc(var(--esp-8) * -1);
+        padding: var(--esp-5) var(--esp-8) var(--esp-6);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--esp-8), #000 calc(100% - var(--esp-8)), transparent 100%);
+                mask-image: linear-gradient(90deg, transparent 0, #000 var(--esp-8), #000 calc(100% - var(--esp-8)), transparent 100%);
+    }
+    .programacao--horizontal .programacao__grade {
+        display: flex; gap: var(--carrossel-espaco); width: max-content; max-width: none;
+        transform: translate3d(calc(var(--p, 0) * var(--distancia, 0px) * -1), 0, 0);
+        will-change: transform;
+    }
+    .programacao--horizontal .card-aula { flex: none; width: var(--card-carrossel); }
+    .programacao--horizontal .animacao { aspect-ratio: 16 / 8; }
+    .programacao--horizontal .programacao__barra {
+        display: block; height: 2px; max-width: 12rem; margin: 0 auto; border-radius: var(--raio-pilula);
+        background: var(--cor-borda-forte); overflow: hidden;
+    }
+    .programacao--horizontal .programacao__barra span {
+        display: block; height: 100%; background: var(--degrade);
+        transform-origin: left; transform: scaleX(var(--p, 0));
+    }
+    .programacao--horizontal .programacao__cta { margin-top: var(--esp-6); }
+    .professor__grade {
+        grid-template-columns: 41fr 48fr; column-gap: 11%; align-items: start;
+        grid-template-areas: "titulo foto" "texto foto";
+    }
+    .professor .titulo-secao { text-align: left; }
+    .professor__foto { min-height: 30.375rem; align-self: stretch; }  /* 486 */
+}
+
+/* --- Animações · entrada de elementos --- */
+[data-entrada], [data-entrada-grupo] > * { --dx: 0px; --dy: var(--deslocamento); }
+:is([data-entrada="esquerda"], [data-entrada-grupo="esquerda"] > *) { --dx: calc(var(--deslocamento) * -1); --dy: 0px; }
+:is([data-entrada="direita"],  [data-entrada-grupo="direita"] > *)  { --dx: var(--deslocamento); --dy: 0px; }
+:is([data-entrada="cima"],     [data-entrada-grupo="cima"] > *)     { --dx: 0px; --dy: calc(var(--deslocamento) * -1); }
+.js :is([data-entrada], [data-entrada-grupo] > *) {
+    opacity: 0; filter: blur(var(--desfoque));
+    transform: translate(var(--dx), var(--dy));
+    transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+    transition-delay: var(--atraso, 0ms);
+}
+.js :is([data-entrada], [data-entrada-grupo] > *).entrou { opacity: 1; filter: none; transform: none; }
+.js .card-aula.entrou:hover { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+    html { scroll-behavior: auto; }
+    .animacao * { animation: none !important; }   /* animações das aulas: paradas no estado final */
+}
+
+/* ==================== 5. UTILITÁRIOS ==================== */
+/* (nenhum) */
+
+</style>
+</head>
+<body>
+    <!-- Fundo de pontos fixo (decorativo) -->
+    <div class="pontos" aria-hidden="true"></div>
+
+    <!-- ================= SEÇÃO 1 · HERO ================= -->
+    <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+         O formulário abaixo NÃO envia para lugar nenhum (action="#"). Antes de entregar, AVISE a pessoa e PERGUNTE:
+           1. Para onde vão os leads? (RD Station, ActiveCampaign, Mailchimp, Leadlovers, webhook do n8n/Make, etc.)
+           2. Depois de enviar, para qual página o lead vai? (link da página de obrigado ou do grupo de WhatsApp)
+           3. Os campos ficam assim (nome, e-mail e WhatsApp) ou mudam?
+         Não invente link. Com a resposta: troque o action (data-campo="form_action") pelo endereço da ferramenta,
+         ajuste o name="" de cada campo para o que a ferramenta pede e, se for webhook, mantenha method="post".
+         Os campos utm_* escondidos são preenchidos sozinhos com os parâmetros da URL (bloco "UTMs" no script). -->
+    <header class="hero secao">
+        <!-- Imagem de fundo em duas versões: celular e tablet (personagem centralizado) e computador (metade esquerda livre para o texto). -->
+        <!-- ORIENTAÇÃO DE TROCA · Imagem do topo, versões desktop e mobile.
+             Para trocar os arquivos do picture abaixo, siga gerar-imagens.md desta pasta.
+             Use foto pronta ou gere/adapte com IA conforme a escolha do usuário.
+             Para pessoa real, use referência e autorização. Pergunte apenas o que faltar.
+             Preserve proporção, campos editáveis e composição própria de cada versão. -->
+        <picture>
+            <source media="(max-width: 1023px)" srcset="img/hero-fundo-celular.webp" width="1518" height="1036" data-campo="hero_imagem_celular">
+            <img class="hero__imagem" src="img/hero-fundo.webp" width="2000" height="764" alt="" fetchpriority="high" data-campo="hero_imagem">
+        </picture>
+        <div class="container">
+            <div class="hero__topo" data-entrada="cima">
+                <span class="marca">
+                    <span class="marca__linha" data-campo="nome_evento_linha">Evento do</span>
+                    <span class="marca__nome" data-campo="nome_evento">Futuro</span>
+                </span>
+                <div class="linha-tempo" aria-hidden="true">
+                    <span data-campo="ano_inicio">2027</span>
+                    <span class="linha-tempo__barras"></span>
+                    <span data-campo="ano_fim">2047</span>
+                </div>
+            </div>
+
+            <div class="hero__conteudo" id="form">
+                <h1 class="hero__titulo" data-entrada data-substituir="marca: título e subtítulo citavam o produto do cliente original">
+                    <span data-campo="titulo_linha">Aprenda agora e</span>
+                    <strong class="grad" data-campo="titulo_destaque">nunca mais deixe dinheiro na mesa.</strong>
+                </h1>
+                <p class="hero__texto" data-entrada style="--atraso: 100ms" data-campo="subtitulo">
+                    Domine as habilidades que todo profissional da sua área precisa — <b>o assunto que mais cresce no seu mercado</b> — e seja quem <u>nunca fica sem cliente.</u>
+                </p>
+                <p class="selo-ao-vivo" data-entrada style="--atraso: 200ms">
+                    <span class="selo-ao-vivo__ponto" aria-hidden="true"></span>
+                    <span><strong>Ao vivo:</strong> <span data-campo="data_evento">De 7 a 10 de julho</span></span>
+                    <span aria-hidden="true">|</span>
+                    <span data-campo="selo_preco">Gratuito</span>
+                </p>
+
+                <form class="formulario" action="#" method="post" data-campo="form_action" data-entrada style="--atraso: 300ms">
+                    <div class="campo campo--metade">
+                        <label class="sr-only" for="campo-nome">Nome</label>
+                        <input class="campo__entrada" id="campo-nome" type="text" name="nome" placeholder="Seu nome" autocomplete="name" required>
+                    </div>
+                    <div class="campo campo--metade">
+                        <label class="sr-only" for="campo-email">E-mail</label>
+                        <input class="campo__entrada" id="campo-email" type="email" name="email" placeholder="Seu e-mail" autocomplete="email" required>
+                    </div>
+                    <div class="campo">
+                        <label class="sr-only" for="campo-whatsapp">WhatsApp</label>
+                        <input class="campo__entrada" id="campo-whatsapp" type="tel" name="whatsapp" placeholder="WhatsApp com DDD" autocomplete="tel" inputmode="tel" pattern="[0-9()+\-\s.]+" title="Apenas números e os caracteres ( ) + -" required>
+                    </div>
+                    <input type="hidden" name="utm_source">
+                    <input type="hidden" name="utm_medium">
+                    <input type="hidden" name="utm_campaign">
+                    <input type="hidden" name="utm_content">
+                    <input type="hidden" name="utm_term">
+                    <button class="botao botao--largo" type="submit">
+                        <span data-campo="form_botao_texto">Participar gratuitamente →</span>
+                    </button>
+                    <p class="formulario__aviso" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= SEÇÃO 2 · PRA QUEM É ================= -->
+        <section class="secao publico">
+            <div class="container">
+                <h2 class="titulo-secao" data-entrada data-campo="publico_titulo">Pra quem é</h2>
+                <div class="publico__grade" data-entrada-grupo data-passo="120" data-substituir="marca: público e produto do cliente original nos 4 cards">
+                    <div class="card-publico">
+                        <span class="icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </span>
+                        <p data-campo="publico_1"><strong class="grad">Profissionais</strong> que querem sair do básico e começar a atender clientes melhores.</p>
+                    </div>
+                    <div class="card-publico">
+                        <span class="icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
+                        </span>
+                        <p data-campo="publico_2"><strong class="grad">Donos de negócio</strong> que querem aumentar o ticket médio e se destacar na região.</p>
+                    </div>
+                    <div class="card-publico">
+                        <span class="icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+                        </span>
+                        <p data-campo="publico_3">Quem quer lucrar com o assunto que mais cresce no seu mercado nos próximos anos.</p>
+                    </div>
+                    <div class="card-publico card-publico--negativo">
+                        <span class="icone" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg>
+                        </span>
+                        <p data-campo="publico_negativo">Não é pra quem está satisfeito fazendo sempre o mesmo e quer continuar deixando dinheiro na mesa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 3 · PROGRAMAÇÃO ================= -->
+        <!-- Celular e tablet: os cards ficam presos no topo e se empilham, um sobre o outro, ao rolar.
+             Computador (1024+): a seção ocupa a tela de ponta a ponta, fica parada e os cards andam na horizontal
+             enquanto o lead rola para baixo (bloco "Programação · carrossel horizontal" no script).
+             Com movimento reduzido, vira uma grade simples de 2 colunas.
+             Cada card tem uma animação genérica ligada ao tema da aula (div.animacao). Para usar imagem no lugar,
+             troque a div por <img class="animacao" src="img/aula-1.webp" width="1280" height="720" alt="" loading="lazy">. -->
+        <section class="secao programacao" data-horizontal>
+            <div class="programacao__palco">
+            <div class="container programacao__fixo">
+                <div class="programacao__painel">
+                    <h2 class="titulo-secao" data-entrada data-campo="programacao_titulo">Programação</h2>
+                    <div class="programacao__janela">
+                    <div class="programacao__grade" data-entrada-grupo data-passo="120">
+
+                        <a class="card-aula" href="#form" data-campo="aula_1_link">
+                            <div class="animacao" data-animacao aria-hidden="true">
+                                <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet">
+                                    <defs><linearGradient id="anim-grad-1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--cor-degrade-2)"/><stop offset="1" style="stop-color:var(--cor-degrade-1)"/></linearGradient></defs>
+                                    <g class="anim-ciclo">
+                                        <path class="anim-eixo" d="M34 150H292"/>
+                                        <rect class="anim-barra" style="--i:0" x="44" y="130" width="18" height="20" rx="3" fill="url(#anim-grad-1)"/><rect class="anim-barra" style="--i:1" x="74" y="120" width="18" height="30" rx="3" fill="url(#anim-grad-1)"/><rect class="anim-barra" style="--i:2" x="104" y="112" width="18" height="38" rx="3" fill="url(#anim-grad-1)"/><rect class="anim-barra" style="--i:3" x="134" y="98" width="18" height="52" rx="3" fill="url(#anim-grad-1)"/><rect class="anim-barra" style="--i:4" x="164" y="86" width="18" height="64" rx="3" fill="url(#anim-grad-1)"/><rect class="anim-barra" style="--i:5" x="194" y="70" width="18" height="80" rx="3" fill="url(#anim-grad-1)"/><rect class="anim-barra" style="--i:6" x="224" y="52" width="18" height="98" rx="3" fill="url(#anim-grad-1)"/><rect class="anim-barra" style="--i:7" x="254" y="32" width="18" height="118" rx="3" fill="url(#anim-grad-1)"/>
+                                        <polyline class="anim-tendencia" points="53,122 83,112 113,104 143,90 173,78 203,62 233,44 263,24"/>
+                                        <g class="anim-selo"><rect x="40" y="18" width="88" height="24" rx="12"/><text x="84" y="34">+20 anos</text></g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="card-aula__corpo">
+                                <div class="card-aula__meta">
+                                    <p class="card-aula__data">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                                        <span data-campo="aula_1_data">07/Jul</span>
+                                    </p>
+                                    <span class="tag" data-campo="aula_1_dia">Segunda | <strong>20h</strong></span>
+                                </div>
+                                <div class="card-aula__texto" data-substituir="marca: título e descrição da aula 1 (conteúdo do cliente original)">
+                                    <h3 class="card-aula__titulo" data-campo="aula_1_titulo">A oportunidade da década</h3>
+                                    <p class="card-aula__descricao" data-campo="aula_1_descricao">Entenda por que esse assunto vai gerar dinheiro pelos próximos 20 anos. <strong>O mapa completo do mercado.</strong></p>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a class="card-aula" href="#form" data-campo="aula_2_link">
+                            <div class="animacao" data-animacao aria-hidden="true">
+                                <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet">
+                                    <defs><linearGradient id="anim-grad-2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--cor-degrade-2)"/><stop offset="1" style="stop-color:var(--cor-degrade-1)"/></linearGradient></defs>
+                                    <g class="anim-ciclo">
+                                        <rect class="anim-documento" x="78" y="28" width="164" height="132" rx="10"/>
+                                        <rect class="anim-titulo-doc" x="96" y="38" width="70" height="6" rx="3"/>
+                                        <rect class="anim-linha" style="--i:0" x="96" y="52" width="150" height="7" rx="3.5"/><rect class="anim-linha" style="--i:1" x="96" y="70" width="128" height="7" rx="3.5"/><rect class="anim-linha" style="--i:2" x="96" y="88" width="140" height="7" rx="3.5"/><rect class="anim-linha" style="--i:3" x="96" y="106" width="104" height="7" rx="3.5"/><rect class="anim-linha" style="--i:4" x="96" y="124" width="120" height="7" rx="3.5"/>
+                                        <rect class="anim-feixe" x="80" y="44" width="160" height="3" rx="1.5"/>
+                                        <g class="anim-cadeado" transform="translate(232 20)">
+                                            <circle r="17" fill="url(#anim-grad-2)"/>
+                                            <path class="anim-alca" d="M-5 -2V-6a5 5 0 0 1 10 0V-2"/>
+                                            <rect x="-7" y="-2" width="14" height="11" rx="2"/>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="card-aula__corpo">
+                                <div class="card-aula__meta">
+                                    <p class="card-aula__data">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                                        <span data-campo="aula_2_data">08/Jul</span>
+                                    </p>
+                                    <span class="tag" data-campo="aula_2_dia">Terça | <strong>20h</strong></span>
+                                </div>
+                                <div class="card-aula__texto" data-substituir="marca: título e descrição da aula 2 (conteúdo do cliente original)">
+                                    <h3 class="card-aula__titulo" data-campo="aula_2_titulo">O que ninguém te conta</h3>
+                                    <p class="card-aula__descricao" data-campo="aula_2_descricao">Os bastidores que os grandes do mercado não mostram. <strong>A estratégia de diagnóstico passo a passo.</strong></p>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a class="card-aula" href="#form" data-campo="aula_3_link">
+                            <div class="animacao" data-animacao aria-hidden="true">
+                                <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet">
+                                    <defs><linearGradient id="anim-grad-3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--cor-degrade-2)"/><stop offset="1" style="stop-color:var(--cor-degrade-1)"/></linearGradient></defs>
+                                    <g class="anim-ciclo">
+                                        <g class="anim-etapa" style="--i:0">
+                                            <circle class="anim-etapa__anel" cx="60" cy="50" r="13"/>
+                                            <g class="anim-etapa__ok"><circle cx="60" cy="50" r="13" fill="url(#anim-grad-3)"/><path d="M54 50l4 4 8-8"/></g>
+                                            <text x="86" y="55">Diagnóstico</text>
+                                        </g><rect class="anim-conector" style="--i:0" x="59" y="64" width="2" height="14" rx="1"/><g class="anim-etapa" style="--i:1">
+                                            <circle class="anim-etapa__anel" cx="60" cy="92" r="13"/>
+                                            <g class="anim-etapa__ok"><circle cx="60" cy="92" r="13" fill="url(#anim-grad-3)"/><path d="M54 92l4 4 8-8"/></g>
+                                            <text x="86" y="97">Execução</text>
+                                        </g><rect class="anim-conector" style="--i:1" x="59" y="106" width="2" height="14" rx="1"/><g class="anim-etapa" style="--i:2">
+                                            <circle class="anim-etapa__anel" cx="60" cy="134" r="13"/>
+                                            <g class="anim-etapa__ok"><circle cx="60" cy="134" r="13" fill="url(#anim-grad-3)"/><path d="M54 134l4 4 8-8"/></g>
+                                            <text x="86" y="139">Resultado</text>
+                                        </g>
+                                        <g class="anim-painel">
+                                            <rect class="anim-painel__fundo" x="196" y="58" width="100" height="64" rx="10"/>
+                                            <text class="anim-painel__rotulo" x="208" y="80">Caso resolvido</text>
+                                            <rect class="anim-painel__trilho" x="208" y="94" width="76" height="6" rx="3"/>
+                                            <rect class="anim-painel__barra" x="208" y="94" width="76" height="6" rx="3" fill="url(#anim-grad-3)"/>
+                                            <text class="anim-painel__valor" x="284" y="114">100%</text>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="card-aula__corpo">
+                                <div class="card-aula__meta">
+                                    <p class="card-aula__data">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                                        <span data-campo="aula_3_data">09/Jul</span>
+                                    </p>
+                                    <span class="tag" data-campo="aula_3_dia">Quarta | <strong>20h</strong></span>
+                                </div>
+                                <div class="card-aula__texto" data-substituir="marca: título e descrição da aula 3 (conteúdo do cliente original)">
+                                    <h3 class="card-aula__titulo" data-campo="aula_3_titulo">Mão na massa</h3>
+                                    <p class="card-aula__descricao" data-campo="aula_3_descricao">Aprenda, aplique e lucre no mesmo dia. <strong>Um caso real resolvido ao vivo, do começo ao fim.</strong></p>
+                                </div>
+                            </div>
+                        </a>
+
+                        <a class="card-aula" href="#form" data-campo="aula_4_link">
+                            <div class="animacao" data-animacao aria-hidden="true">
+                                <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet">
+                                    <defs><linearGradient id="anim-grad-4" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--cor-degrade-2)"/><stop offset="1" style="stop-color:var(--cor-degrade-1)"/></linearGradient></defs>
+                                    <g class="anim-ciclo">
+                                        <g class="anim-rival"><rect class="anim-linha-rank" x="56" y="66" width="208" height="28" rx="8"/><circle cx="74" cy="80" r="8"/><rect class="anim-rank-barra" x="90" y="77" width="120" height="6" rx="3"/></g><g class="anim-rival"><rect class="anim-linha-rank" x="56" y="102" width="208" height="28" rx="8"/><circle cx="74" cy="116" r="8"/><rect class="anim-rank-barra" x="90" y="113" width="96" height="6" rx="3"/></g><g class="anim-rival"><rect class="anim-linha-rank" x="56" y="138" width="208" height="28" rx="8"/><circle cx="74" cy="152" r="8"/><rect class="anim-rank-barra" x="90" y="149" width="77" height="6" rx="3"/></g>
+                                        <g class="anim-voce">
+                                            <rect x="56" y="30" width="208" height="28" rx="8" fill="url(#anim-grad-4)"/>
+                                            <circle class="anim-voce__avatar" cx="74" cy="44" r="8"/>
+                                            <text x="90" y="49">Você</text>
+                                            <g class="anim-coroa"><circle cx="244" cy="44" r="9"/><text x="244" y="48">1º</text></g>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="card-aula__corpo">
+                                <div class="card-aula__meta">
+                                    <p class="card-aula__data">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                                        <span data-campo="aula_4_data">10/Jul</span>
+                                    </p>
+                                    <span class="tag" data-campo="aula_4_dia">Quinta | <strong>20h</strong></span>
+                                </div>
+                                <div class="card-aula__texto" data-substituir="marca: título e descrição da aula 4 (conteúdo do cliente original)">
+                                    <h3 class="card-aula__titulo" data-campo="aula_4_titulo">Adeus, concorrência</h3>
+                                    <p class="card-aula__descricao" data-campo="aula_4_descricao">Torne-se o especialista mais procurado da sua região. <strong>O plano para cobrar mais e ter agenda cheia.</strong></p>
+                                </div>
+                            </div>
+                        </a>
+
+                    </div>
+                    </div>
+                    <div class="programacao__barra" aria-hidden="true"><span></span></div>
+                    <div class="programacao__cta" data-entrada>
+                        <a class="botao" href="#form" data-campo="botao_link">
+                            <span data-campo="botao_texto">Quero participar gratuitamente</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 4 · PROFESSOR ================= -->
+        <section class="secao professor">
+            <div class="container professor__grade">
+                <h2 class="titulo-secao" data-entrada data-campo="professor_titulo">Quem será seu professor?</h2>
+
+                <!-- ORIENTAÇÃO DE TROCA · Especialista: img/especialista.webp (2:3).
+                     Siga gerar-imagens.md desta pasta. Pode usar foto pronta ou gerar/adaptar
+                     com IA, se quiser; para a pessoa real, usar referência e autorização.
+                     Preserve identidade e data-campo. Atualize alt, nome e bio conforme
+                     o especialista real, sem inventar credenciais. -->
+                <div class="professor__foto" data-entrada="direita">
+                    <img class="professor__imagem" src="img/especialista.webp" width="564" height="846" alt="Foto do especialista" loading="lazy" data-campo="professor_foto">
+                    <div class="professor__legenda">
+                        <p class="professor__nome" data-campo="professor_nome" data-substituir="marca: nome do especialista original">Nome do Especialista</p>
+                        <div class="professor__selos" data-campo="professor_selos" data-substituir="logo: selos/logos de certificação e parceiros">
+                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg>Sua certificação</span>
+                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z"/></svg>Seu selo de destaque</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="professor__texto" data-entrada="esquerda" data-campo="professor_bio" data-substituir="numero/marca: formação, empresas, anos de experiência e número de alunos reais na bio">
+                    <p>Formado na área há mais de uma década, o especialista tem <b>mais de 15 anos de experiência no mercado.</b></p>
+                    <p>Trabalhou por anos em grandes empresas do setor, <u>no Brasil e no exterior</u>, e liderou projetos de alto desempenho.</p>
+                    <p><b>Fundou o próprio negócio, que hoje é referência na sua região.</b></p>
+                    <p>Hoje é referência tanto no mercado quanto no ensino online, com milhares de alunos formados.</p>
+                    <p>Agora, está pronto para compartilhar tudo o que aprendeu <b>com você.</b></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 5 · FECHAMENTO ================= -->
+        <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+             O contador usa uma data de EXEMPLO (data-data, data-campo="contador_data"). Antes de entregar, PERGUNTE
+             a data e a hora da primeira aula, com fuso (ex.: 2027-07-07T20:00:00-03:00). Não invente data.
+             Depois que a data passa, o contador fica em 00. -->
+        <section class="secao fechamento">
+            <div class="container">
+                <div class="fechamento__coluna" data-entrada-grupo data-passo="100">
+                    <p class="selo-ao-vivo">
+                        <span class="selo-ao-vivo__ponto" aria-hidden="true"></span>
+                        <span><strong>Ao vivo:</strong> <span data-campo="data_evento">De 7 a 10 de julho</span></span>
+                        <span aria-hidden="true">|</span>
+                        <span data-campo="selo_preco">Gratuito</span>
+                    </p>
+                    <span class="marca marca--grande">
+                        <span class="marca__linha" data-campo="nome_evento_linha">Evento do</span>
+                        <span class="marca__nome grad" data-campo="nome_evento">Futuro</span>
+                    </span>
+                    <div class="linha-tempo" aria-hidden="true">
+                        <span class="grad" data-campo="ano_inicio">2027</span>
+                        <span class="linha-tempo__barras"></span>
+                        <span class="grad" data-campo="ano_fim">2047</span>
+                    </div>
+                    <h2 class="fechamento__titulo" data-campo="fechamento_titulo">Garanta a sua vaga</h2>
+                    <a class="botao botao--largo" href="#form" data-campo="botao_link">
+                        <span data-campo="botao_texto">Quero participar gratuitamente</span>
+                    </a>
+                    <div>
+                        <p class="fechamento__faltam" data-campo="contador_titulo">Faltam</p>
+                        <div class="contador" data-data="2027-07-07T20:00:00-03:00" data-campo="contador_data" role="timer" aria-live="off">
+                            <div class="contador__item"><span class="contador__numero grad" data-contador="dias">00</span><span class="contador__rotulo">Dias</span></div>
+                            <div class="contador__item"><span class="contador__numero grad" data-contador="horas">00</span><span class="contador__rotulo">Horas</span></div>
+                            <div class="contador__item"><span class="contador__numero grad" data-contador="minutos">00</span><span class="contador__rotulo">Minutos</span></div>
+                            <div class="contador__item"><span class="contador__numero grad" data-contador="segundos">00</span><span class="contador__rotulo">Segundos</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="rodape">
+        <div class="container" data-substituir="marca: nome e logo da empresa original no rodapé">
+            <p data-campo="rodape_texto">Sua Marca • Todos os direitos reservados</p>
+            <span class="rodape__marca" data-campo="logo">Sua Marca</span>
+        </div>
+    </footer>
+
+<script>
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada="lado"] entra uma vez ao chegar na tela. [data-entrada-grupo="lado"]: os filhos entram em escada.
+   Atraso manual: style="--atraso: 150ms". Passo da escada no grupo: data-passo="100" (ms). */
+(() => {
+    document.querySelectorAll('[data-entrada-grupo]').forEach((g) => {
+        const passo = +(g.dataset.passo || 100);
+        [...g.children].forEach((f, i) => f.style.setProperty('--atraso', `${i * passo}ms`));
+    });
+    const alvos = document.querySelectorAll('[data-entrada], [data-entrada-grupo] > *');
+    if (!('IntersectionObserver' in window)) { alvos.forEach((el) => el.classList.add('entrou')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+/* ==================== Programação · carrossel horizontal ==================== */
+/* [data-horizontal]: no computador (1024+), a seção fica parada e os cards andam na horizontal enquanto se rola
+   para baixo (1 px de rolagem = 1 px de deslocamento). --distancia = quanto o trilho anda; --p = progresso 0 → 1.
+   No celular, com movimento reduzido ou sem JS, nada disso roda (cards empilhados ou grade). */
+(() => {
+    const secao = document.querySelector('[data-horizontal]');
+    if (!secao) return;
+    const palco = secao.querySelector('.programacao__palco');
+    const janela = secao.querySelector('.programacao__janela');
+    const grade = secao.querySelector('.programacao__grade');
+    const mq = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
+    let ativo = false, pendente = false;
+
+    const medir = () => {
+        const estilo = getComputedStyle(janela);
+        const util = janela.clientWidth - parseFloat(estilo.paddingLeft) - parseFloat(estilo.paddingRight);
+        secao.style.setProperty('--distancia', `${Math.max(0, grade.scrollWidth - util)}px`);
+    };
+    const atualizar = () => {
+        pendente = false;
+        if (!ativo) return;
+        const distancia = parseFloat(secao.style.getPropertyValue('--distancia')) || 1;
+        const p = Math.min(1, Math.max(0, -palco.getBoundingClientRect().top / distancia));
+        secao.style.setProperty('--p', p.toFixed(4));
+    };
+    const pedir = () => { if (!pendente) { pendente = true; requestAnimationFrame(atualizar); } };
+    const ligar = () => {
+        ativo = mq.matches;
+        secao.classList.toggle('programacao--horizontal', ativo);
+        if (ativo) {
+            grade.querySelectorAll('.card-aula').forEach((c) => c.classList.add('entrou')); // cards fora da janela não "entram" sozinhos
+            medir();
+        } else {
+            secao.style.removeProperty('--distancia');
+            secao.style.removeProperty('--p');
+        }
+        atualizar();
+    };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', () => { if (ativo) medir(); pedir(); });
+    mq.addEventListener('change', ligar);
+    ligar();
+})();
+
+/* ==================== Animações das aulas ==================== */
+/* [data-animacao]: as animações em loop só tocam enquanto o card está na tela (classe .tocando). */
+(() => {
+    const animacoes = document.querySelectorAll('[data-animacao]');
+    if (!animacoes.length) return;
+    if (!('IntersectionObserver' in window)) { animacoes.forEach((a) => a.classList.add('tocando')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('tocando', e.isIntersecting)), { threshold: 0.2 });
+    animacoes.forEach((a) => io.observe(a));
+})();
+
+/* ==================== Contador do fechamento ==================== */
+/* .contador[data-data="AAAA-MM-DDTHH:MM:SS-03:00"]: conta até a data. Depois que passa, fica em 00. */
+(() => {
+    const contador = document.querySelector('.contador[data-data]');
+    if (!contador) return;
+    const alvo = new Date(contador.dataset.data).getTime();
+    if (Number.isNaN(alvo)) return;
+    const campos = {};
+    contador.querySelectorAll('[data-contador]').forEach((el) => { campos[el.dataset.contador] = el; });
+    const dois = (n) => String(n).padStart(2, '0');
+    const atualizar = () => {
+        const resta = Math.max(0, alvo - Date.now());
+        const s = Math.floor(resta / 1000);
+        campos.dias.textContent = dois(Math.floor(s / 86400));
+        campos.horas.textContent = dois(Math.floor((s % 86400) / 3600));
+        campos.minutos.textContent = dois(Math.floor((s % 3600) / 60));
+        campos.segundos.textContent = dois(s % 60);
+        if (resta === 0) clearInterval(timer);
+    };
+    const timer = setInterval(atualizar, 1000);
+    atualizar();
+})();
+
+/* ==================== UTMs no formulário ==================== */
+/* Copia utm_source, utm_medium, utm_campaign, utm_content e utm_term da URL para os campos escondidos. */
+(() => {
+    const params = new URLSearchParams(location.search);
+    document.querySelectorAll('.formulario input[type="hidden"][name^="utm_"]').forEach((campo) => {
+        if (params.has(campo.name)) campo.value = params.get(campo.name);
+    });
+})();
+
+/* ==================== Formulário de exemplo ==================== */
+/* Enquanto o action for "#", o envio não sai da página: só mostra um aviso. Com o action trocado, envia normal. */
+(() => {
+    const form = document.querySelector('.formulario');
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+        if (form.getAttribute('action') !== '#') return;
+        e.preventDefault();
+        form.querySelector('.formulario__aviso').textContent = 'Formulário de exemplo: conecte-o à sua ferramenta de e-mail ou CRM.';
+    });
+})();
+
+</script>
+</body>
+</html>

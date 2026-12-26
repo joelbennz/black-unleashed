@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,sg=M.seg,u=x=>x*S;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const SF=M.safe,L=SF.left,R=W-SF.right,TP=SF.top,BT=H-SF.bottom,AW=R-L,AH=BT-TP,CX=(L+R)/2,CY=(TP+BT)/2; // área segura 9:16
+const F="'Helvetica Neue',Arial,sans-serif",SE="Georgia,serif",MO="ui-monospace,Menlo,monospace",IM="Impact,'Arial Narrow Bold',sans-serif";
+const DUR=8;
+// texto que encolhe para caber em mx (padrão: largura segura)
+const txt=(s,x,y,px,col,w=700,fam=F,al="center",mx=AW)=>{let p=u(px);g.font=w+" "+p+"px "+fam;const m=g.measureText(s).width;if(m>mx){p*=mx/m;g.font=w+" "+p+"px "+fam}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y);return p};
+const rr=(x,y,w,h,r,fill,st,lw)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)));if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||1;g.stroke()}};
+const circ=(x,y,r,fill,st,lw)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,7);if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||1;g.stroke()}};
+const win=(t,a,b,f=0.25)=>t<a||t>b?0:Math.min(sg(t,a,a+f),1-sg(t,b-f,b));
+const SEG=[{bg:'#F3EEE2',fg:'#111111',l:['TUDO EM','PLANILHA'],m:'circle'},{bg:'#111111',fg:'#F3EEE2',l:['A IA','APRENDE'],m:'under'},{bg:'#F3EEE2',fg:'#111111',l:['PARA','TIMES'],m:'zig'},{bg:'#111111',fg:'#F3EEE2',l:['+3 HORAS','POR DIA'],m:'circle'},{bg:'#F3EEE2',fg:'#111111',l:['COMECE','AGORA'],m:'under'}];
+const SL=1.6,RED='#ff4d2e';
+function stroke(fn,n,p){g.beginPath();const m=Math.floor(n*p);for(let i=0;i<=m;i++){const q=fn(i/n);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke()}
+function render(t){
+ const i=Math.min(4,Math.floor(t/SL)),s=SEG[i],lt=t-i*SL;
+ g.fillStyle=s.bg;g.fillRect(0,0,W,H);
+ // papel: leve textura de linhas
+ g.fillStyle=s.fg==='#111111'?'rgba(0,0,0,.03)':'rgba(255,255,255,.04)';for(let y=0;y<H;y+=64)g.fillRect(0,y,W,2);
+ const mx=AW*0.74;
+ // tamanho comum às 2 linhas
+ let px=340;g.font='900 '+px+'px '+IM;for(const ln of s.l){const w=g.measureText(ln).width;if(w>mx)px*=mx/w;g.font='900 '+px+'px '+IM}
+ const sc=1.25-0.25*E.outBack(sg(lt,0,0.3)),dy=px*0.58;
+ g.save();g.translate(CX,CY);g.scale(sc,sc);
+ g.fillStyle=s.fg;g.font='900 '+px+'px '+IM;g.textAlign='center';g.textBaseline='middle';g.fillText(s.l[0],0,-dy);g.fillText(s.l[1],0,dy);g.restore();
+ // anotação de marcador vermelho desenhada à mão
+ const p=E.outCubic(sg(lt,0.35,1.1));g.font='900 '+px+'px '+IM;const tw=Math.min(mx,g.measureText(s.l[1]).width),hw=tw/2+30,hh=px*0.6,yc=CY+dy;
+ g.strokeStyle=RED;g.lineWidth=u(14);g.lineCap='round';g.lineJoin='round';
+ if(s.m==='circle')stroke(q=>[CX+Math.cos(q*7.2-1.6)*hw*(1+q*0.03),yc+Math.sin(q*7.2-1.6)*hh*(1+q*0.04)],90,p);
+ else if(s.m==='under')stroke(q=>[CX-hw+q*hw*2,yc+hh+22+Math.sin(q*18)*8],90,p);
+ else stroke(q=>[CX-hw+q*hw*2,yc+hh+20+((Math.floor(q*8)%2)?28:0)],48,p);
+ txt('0'+(i+1)+' / 05',R,BT-u(40),38,s.fg,600,MO,'right',u(260));
+ txt('nota do marcador',L,TP+u(40),38,RED,600,SE,'left',u(420));
+ // faísca de impacto
+ const f=M.pulse(lt,0,0.1);if(f>0){g.fillStyle=s.fg==='#111111'?'rgba(0,0,0,'+0.12*f+')':'rgba(255,255,255,'+0.25*f+')';g.fillRect(0,0,W,H)}
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

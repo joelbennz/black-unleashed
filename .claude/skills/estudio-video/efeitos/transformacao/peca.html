@@ -1,0 +1,39 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- transformacao. Cena cheia 1080 x 1920. O bruto toca; num trecho, a imagem passa por fusão curta para a versão
+     refeita (o mesmo trecho em outro estilo, com a boca batendo) e volta por fusão. A versão refeita é feita fora
+     (geração paga, só com o ok do gasto): esta peça só monta. Sem o arquivo refeito, a peça não entra. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .tf-palco { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+    .tf-palco video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .tf-rot { position: absolute; left: 50%; top: 260px; transform: translateX(-50%); opacity: 0; padding: 12px 22px;
+      border-radius: var(--raio); background: rgba(var(--panel-rgb), .9); border: var(--fio) solid var(--line);
+      font: var(--w-rotulo) 26px/1 var(--f-rotulo), monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--destaque); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920">
+    <div id="__ID__-cena" class="fx-cena">
+      <div class="tf-palco">
+        <video id="__ID__-bruto" class="clip" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+        <video id="__ID__-novo" class="clip" src="{{midia.refeito}}" data-start="0" data-duration="__DUR__" muted playsinline style="opacity:0"></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ fusao: 0.3 }, P.ritmo || {});
+    const novo = document.getElementById("__ID__-novo");
+    const a = Math.max(0, T.entra - 2 / 30), b = Math.min(T.sai, DUR - RITMO.fusao);
+    tl.fromTo(novo, { opacity: 0 }, { opacity: 1, duration: RITMO.fusao, ease: "sine.inOut", immediateRender: false }, a);
+    tl.to(novo, { opacity: 0, duration: RITMO.fusao, ease: "sine.inOut" }, b);
+    if (P.rotulo) {
+      const r = FX.cria("div", "tf-rot", FX.esc(P.rotulo));
+      tl.fromTo(r, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, a + RITMO.fusao);
+      tl.to(r, { opacity: 0, duration: 0.15 }, b);
+    }
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

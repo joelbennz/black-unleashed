@@ -1,0 +1,66 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "quadro-quebrado",
+  "duracao": 5.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "entra": 0.6,
+    "volta": 3.8
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    }
+  },
+  "escala": 0.62,
+  "sai": 0.17,
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §22, 'Do bruto' e Riscos (recorte). Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": [
+        "medio"
+      ],
+      "olhar": [
+        "close",
+        "aberto"
+      ]
+    },
+    "camera": {
+      "entra": [
+        "parada"
+      ]
+    },
+    "parede": null,
+    "recorte": true,
+    "material": [],
+    "motivos": {
+      "rosto": "sem rosto: a altura da cabeça sai da caixa do rosto",
+      "enquadramento:close": "close: a cabeça já enche o quadro; confira se sobra espaço para ela passar da borda do cartão",
+      "enquadramento:colado": "só o rosto no quadro: não há corpo para o cartão",
+      "camera:anda": "câmera andando ou zoom: a pessoa sai do centro e o cartão a corta; não entra",
+      "recorte:tremido": "franja de cabelo ou dedo na borda do cartão: não entra",
+      "enquadramento:aberto": "plano aberto: a pessoa é pequena e a cabeça não chega à borda do cartão (a imagem cresce no máximo 1,6x); só entra se a cabeça ficar para fora na folha"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: entra (o vídeo encolhe) e volta (o cartão cresce de volta). As duas obrigatórias, com pelo menos 0,75 s entre elas e 0,75 s de cena depois de volta (o último quadro é o bruto)",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0)",
+    "escala": "opcional, 0,5 a 0,75: tamanho do cartão em relação ao quadro (padrão 0,62)",
+    "sai": "opcional, 0,05 a 0,22: quanto da altura do cartão a cabeça passa da borda de cima (padrão 0,17)",
+    "centro_y": "opcional: y do centro do cartão (padrão 960). Baixe se a cabeça sai acima da zona segura (aviso no console)",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "ritmo": "opcional: encolhe e cresce (s, a mola de ida e de volta); as chaves estão no objeto RITMO do efeito.html"
+  }
+}

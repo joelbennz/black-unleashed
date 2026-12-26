@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edit Unleashed · %%MARCA%%</title>
+<style>html,body{margin:0;height:100%;background:#070708}
+%%CSS%%</style>
+</head>
+<body>
+<div id="cardapio"></div>
+<script>%%ENGINE%%</script>
+<script>
+const DADOS=%%DADOS%%;
+const BASE="%%BASE%%";
+CardapioV2.montar(document.getElementById('cardapio'),{
+  itens:DADOS.itens, icones:DADOS.icones, contagens:DADOS.contagens, modo:'cofre',
+  titulo:'Edit Unleashed', subtitulo:'%%MARCA%% · gerado %%GERADO%%', storageKey:'cardapio-v2-cofre',
+  rodape:'Prévias reais. Clique em Pedir, ordene no roteiro e copie.',
+  instrucao:'Pedido do Edit Unleashed · %%MARCA%% · %%GERADO%%\nAche cada peça pelo código: python3 .claude/skills/cardapio/cardapio.py busca <código>. Código que não achar: avise, não troque por outro.',
+  urlPrevia:(chave)=>BASE+'/'+chave.split('/').map(encodeURIComponent).join('/')
+});
+</script>
+</body>
+</html>

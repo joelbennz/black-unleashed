@@ -1,0 +1,15 @@
+arquivo: pop-2.ogg
+papel: pop
+nome_original: drop_001.ogg
+sha256: 692ee3a6f1821402ca649ff735bee9591dc4846c8098fc7d6a90fd15fa57c1af
+duracao_s: 0.11
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/interface-sounds
+download: https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip
+pacote: Interface Sounds 1.0
+texto_da_licenca_na_fonte: License: (Creative Commons Zero, CC0). Free to use in personal, educational and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-interface-sounds-License.txt
+baixado_em: 2027-10-21
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)
+nota: Alternativa mais grave.

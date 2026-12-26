@@ -1,0 +1,147 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- apagao (A sala apaga, a pessoa fica). Cena cheia 1080 x 1920 com o bruto e o recorte dentro: primeiro e último
+     quadro são o bruto intocado. Na palavra "apaga" o fundo escurece e desfoca de uma vez, com um leve tranco de
+     câmera; só a pessoa (recorte) continua com luz. Modo "palavra": uma palavra-soco grande atrás da cabeça. Modo
+     "foco": a luz fica num círculo suave em volta da pessoa e as palavras-chave entram grandes, cada uma na sua
+     palavra (k1..k3). Modo "raios" (OPR-153, ESPEC §31): feixes de luz se abrem em leque de trás da cabeça, seguindo a
+     cabeça, com duas linhas pequenas em ink; os raios somem antes da luz voltar. Na palavra "volta" a luz volta de uma
+     vez, com um flash curto e suave. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ap-tranco { position: absolute; inset: 0; transform-origin: 50% 40%; }
+    .ap-escuro { background: var(--bg); opacity: 0; }
+    .ap-foco { opacity: 0; }
+    .ap-flash { background: var(--ink); opacity: 0; }
+    .ap-raios { opacity: 0; mix-blend-mode: screen; }
+    .ap-leque { position: absolute; left: 0; top: 0; width: 0; height: 0; filter: blur(9px); }
+    .ap-raio { position: absolute; bottom: 0; clip-path: polygon(50% 100%, 0 0, 100% 0); transform-origin: 50% 100%; }
+    .ap-pal { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; opacity: 0;
+      font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo);
+      line-height: 1; text-transform: uppercase; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-tranco" class="ap-tranco">
+        <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+        <div id="__ID__-escuro" class="fx-cheio ap-escuro"></div>
+        <div id="__ID__-foco" class="fx-cheio ap-foco"></div>
+        <div id="__ID__-raios" class="fx-cheio ap-raios"></div>
+        <div id="__ID__-palavras" class="fx-cheio"></div>
+        <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+        <div id="__ID__-frente" class="fx-cheio"></div>
+      </div>
+      <div id="__ID__-flash" class="fx-cheio ap-flash"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    // tranco = [zoom do tranco, s até assentar]; flash = [opacidade, s]; entra = s da entrada de cada palavra.
+    const RITMO = Object.assign({ tranco: [1.035, 0.28], flash: [0.32, 0.3], entra: 0.22, desfoque: 16, brilho: 0.6, abre: 1.3, gira: 3, some: 0.35, folga: 0.25, luz: 0.8 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+    const modo = P.modo === "foco" ? "foco" : P.modo === "raios" ? "raios" : "palavra";
+    // abre = s até o leque abrir; gira = graus de giro no total; some = s do sumiço; folga = s entre os raios sumirem e a luz voltar; luz = força
+    if (modo === "raios" && (R.w > 648 || R.h >= 998)) throw new Error("apagao: modo raios com a pessoa enchendo o quadro: os raios não aparecem, não entra (ESPEC §31)");
+
+    // ---------- as palavras: soco (modo palavra) ou 1 a 3 palavras-chave (modo foco), só ditas ----------
+    const itens = modo === "palavra"
+      ? [{ texto: String(P.palavra || "").trim(), k: "apaga" }]
+      : (modo === "raios" ? P.linhas || [] : P.palavras || []).map((s, i) => ({ texto: String(s || "").trim(), k: "k" + (i + 1) }));
+    if (!itens.length || itens.some((it) => !it.texto)) throw new Error(`apagao: modo ${modo} sem ${modo === "palavra" ? "palavra" : modo === "raios" ? "linhas" : "palavras"}`);
+    if (modo === "raios" && itens.length !== 2) throw new Error("apagao: no modo raios, duas linhas (ESPEC §31)");
+    if (itens.length > 3) throw new Error("apagao: no modo foco, de 1 a 3 palavras-chave");
+    const tA = FX.nP("apaga"), tV = FX.nP("volta");
+    if (tV <= tA) throw new Error("apagao: 'volta' tem de vir depois de 'apaga'");
+
+    // Onde as palavras moram: da borda de cima da zona segura até um pouco abaixo do topo da cabeça (a cabeça, na
+    // frente, tampa só a base das letras: é o "atrás da cabeça"). Uma linha por palavra.
+    const LETRA = 0.56;
+    const yTopo = Z.y0, yBase = R.topo + 0.28 * R.h;
+    const alt = Math.max(120, yBase - yTopo);
+    const maior = Math.max(...itens.map((it) => it.texto.length));
+    // Modo raios: duas linhas pequenas. Acima da cabeça, atrás dela, se couberem; senão no peito, na frente da pessoa.
+    const corpo = modo === "raios"
+      ? Math.floor(Math.min(P.tamanho_linha || 76, (Z.x1 - Z.x0) / (maior * LETRA)))
+      : Math.floor(Math.min(P.tamanho || 300, (Z.x1 - Z.x0) / (maior * LETRA), alt / (itens.length * 0.95)));
+    const altRaios = corpo * 2.2, raiosAcima = R.topo - Z.y0 >= altRaios + 30;
+    const yRaios = raiosAcima ? Z.y0 + (R.topo - Z.y0 - altRaios) / 2 : Math.min(R.queixo + 40, FX.BAIXO - altRaios);
+    if (modo === "raios" && !raiosAcima && R.queixo + 40 + altRaios > FX.BAIXO) console.warn("apagao: pouco espaço para as duas linhas abaixo do queixo");
+    if (modo !== "raios" && corpo < (P.corpo_minimo || 110)) console.warn(`apagao: pouco espaço acima da cabeça (corpo ${corpo} px): a palavra fica pequena`);
+    const cor = P.cor === "ink" ? M.cores.ink : M.cores.destaque;
+    const caixa = FX.$(`#${ID}-${modo === "raios" && !raiosAcima ? "frente" : "palavras"}`);
+    const els = itens.map((it, i) => {
+      const el = FX.cria("div", "ap-pal", FX.esc(it.texto), caixa);
+      const y = modo === "raios" ? yRaios + i * corpo * 1.1 : yBase - (itens.length - i) * corpo * 0.95;
+      // no modo foco a última palavra dita vai na cor de destaque, as anteriores em ink
+      const c = modo === "raios" || (modo === "foco" && i < itens.length - 1) ? M.cores.ink : cor;
+      Object.assign(el.style, { top: Math.round(y) + "px", fontSize: corpo + "px", color: c,
+        textShadow: modo === "raios" ? `0 2px ${Math.round(corpo * 0.3)}px ${FX.rgba(M.cores.bg, 0.9)}` : `0 0 ${Math.round(FX.brilhoPx * 1.4)}px ${FX.rgba(c, 0.55)}, 0 0 ${Math.round(corpo * 0.25)}px ${FX.rgba(c, 0.3)}` });
+      return el;
+    });
+
+    // ---------- o escuro: inteiro (palavra) ou com um círculo de luz em volta da pessoa (foco) ----------
+    const escuro = FX.$(`#${ID}-escuro`), foco = FX.$(`#${ID}-foco`);
+    const raio = Math.round(Math.max(R.w * 1.7, 300));
+    const cyLuz = Math.round(R.cy + 0.9 * R.h);
+    foco.style.background = `radial-gradient(${raio}px ${Math.round(raio * 1.6)}px at ${Math.round(R.cx)}px ${cyLuz}px, ${FX.rgba(M.cores.bg, 0)} 0%, ${FX.rgba(M.cores.bg, 0.25)} 55%, ${FX.rgba(M.cores.bg, 0.9)} 100%)`;
+
+    // ---------- tempos presos à palavra ----------
+    const bruto = FX.$(`#${ID}-bruto`), rec = FX.$(`#${ID}-rec`), tranco = FX.$(`#${ID}-tranco`), flash = FX.$(`#${ID}-flash`);
+    tl.set(rec, { opacity: 0 }, 0);
+    tl.set(rec, { opacity: 1 }, tA);
+    // apagão seco: desfoque + escuro de uma vez
+    tl.set(bruto, { filter: `blur(${RITMO.desfoque}px) brightness(${RITMO.brilho})` }, tA);
+    tl.set(bruto, { filter: "none" }, tV);
+    if (modo !== "foco") tl.set(escuro, { opacity: P.escurece != null ? P.escurece : modo === "raios" ? 0.72 : 0.62 }, tA);
+    else tl.set(foco, { opacity: 1 }, tA);
+    tl.fromTo(tranco, { scale: RITMO.tranco[0] }, { scale: 1, duration: RITMO.tranco[1], ease: "power3.out", immediateRender: false }, tA);
+    // palavras: a soco entra junto com o apagão; as do foco, cada uma na sua palavra
+    els.forEach((el, i) => {
+      // modo raios: k1 e k2 são opcionais (o ESPEC só pede a palavra de abrir e a de fechar)
+      const t0 = modo === "raios" && !(itens[i].k in T) ? tA + 0.55 + i * 0.35 : Math.max(tA, FX.nP(itens[i].k));
+      if (t0 >= tV) throw new Error(`apagao: a palavra "${itens[i].texto}" vem depois da volta`);
+      tl.fromTo(el, { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: RITMO.entra, ease: "power3.out", immediateRender: false }, t0);
+      const leitura = 0.35 + 0.2 * itens[i].texto.split(/\s+/).length;
+      if (tV - t0 < leitura) console.warn(`apagao: "${itens[i].texto}" fica ${(tV - t0).toFixed(2)} s (leitura pede ${leitura.toFixed(2)} s)`);
+    });
+    // ---------- modo raios: o leque atrás da cabeça, seguindo a cabeça; some antes da luz voltar ----------
+    if (modo === "raios") {
+      const tFim = tV - RITMO.folga, tSome = tFim - RITMO.some;
+      if (tSome - tA < RITMO.abre) console.warn(`apagao: os raios têm ${(tSome - tA).toFixed(2)} s abertos (abrir pede ${RITMO.abre} s)`);
+      const raios = FX.$(`#${ID}-raios`);
+      const leque = FX.cria("div", "ap-leque", "", raios);
+      const luz = FX.mistura(M.cores.destaque, "#ffffff", 0.45);
+      const N = P.feixes || 16, acaso = FX.acaso(N * 17 + 3), comp = 1500;
+      const feixes = Array.from({ length: N }, (_, i) => {
+        const el = FX.cria("div", "ap-raio", "", leque), larg = 90 + acaso() * 110, ang = (360 * i) / N + (acaso() - 0.5) * 8;
+        Object.assign(el.style, { left: -larg / 2 + "px", width: larg + "px", height: comp + "px",
+          background: `linear-gradient(to top, ${FX.rgba(luz, RITMO.luz)} 12%, ${FX.rgba(luz, 0.26 + acaso() * 0.2)} 55%, ${FX.rgba(luz, 0)} 100%)` });
+        return { el, ang: ((ang + 180) % 360) - 180 };                     // de -180 a 180: o leque abre a partir de cima
+      });
+      // a cabeça, ponto a ponto (a trilha da cena; sem trilha, a caixa do rosto parada)
+      const segue = P.trilha_rosto && P.trilha_rosto.length ? FX.trilha(P.trilha_rosto.map(([t, x, y]) => [t, x, y])) : () => [R.cx, R.cy];
+      const dy = R.topo + 0.42 * (R.queixo - R.topo) - R.cy;              // o centro do leque fica na cabeça, um pouco acima do meio do rosto
+      const passo = 1 / 15;
+      for (let s = tA, i = 0; s < tFim; s = tA + ++i * passo) {
+        const [fx, fy] = segue(s + passo);
+        tl.to(leque, { x: fx, y: fy + dy, duration: passo, ease: "none", immediateRender: false }, s);
+      }
+      const [x0, y0] = segue(tA);
+      tl.set(leque, { x: x0, y: y0 + dy }, 0);
+      tl.fromTo(leque, { rotation: -RITMO.gira / 2 }, { rotation: RITMO.gira / 2, duration: tFim - tA, ease: "none", immediateRender: false }, tA);
+      feixes.forEach(({ el, ang }) => tl.fromTo(el, { rotation: ang * 0.15, scaleY: 0.45 }, { rotation: ang, scaleY: 1, duration: RITMO.abre, ease: "power2.out", immediateRender: true }, tA));
+      tl.to(raios, { opacity: 1, duration: RITMO.abre * 0.6, ease: "sine.out" }, tA);
+      tl.to(raios, { opacity: 0, duration: RITMO.some, ease: "power1.in" }, tSome);
+    }
+    // volta seca, com um flash curto e suave
+    tl.set([escuro, foco, ...els, rec], { opacity: 0 }, tV);
+    tl.fromTo(flash, { opacity: RITMO.flash[0] }, { opacity: 0, duration: RITMO.flash[1], ease: "power2.out", immediateRender: false }, tV);
+    if (tV + RITMO.flash[1] > DUR) console.warn("apagao: o flash da volta não termina antes do fim da cena");
+    FX.CENA.dataset.apagao = `${modo}, ${itens.length} palavra(s), ${corpo} px`;
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

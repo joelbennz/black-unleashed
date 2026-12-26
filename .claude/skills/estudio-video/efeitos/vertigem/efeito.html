@@ -1,0 +1,56 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- vertigem (A sala estica, a pessoa fica), ESPEC §38, Via B (fundo limpo em Python). Cena cheia 1080 x 1920 com o bruto
+     e o recorte dentro. A imagem da sala SEM a pessoa (_base/prerender.py: mediana dos quadros vizinhos + OpenCV inpaint)
+     entra por trás; na palavra "estica" a sala é ampliada e afastada, contínua e acelerando (um pouco mais na vertical),
+     com desfoque e vinheta leves; o recorte da pessoa fica fixo na frente. Na palavra "volta" tudo some de uma vez e
+     o bruto reaparece. O primeiro e o último quadro são o bruto intocado. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .vg-fundo { opacity: 0; will-change: transform, filter; }
+    .vg-vinheta { opacity: 0; background: radial-gradient(ellipse 75% 62% at 50% 54%, rgba(var(--bg-rgb), 0) 55%, rgba(var(--bg-rgb), .62) 100%); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <img id="__ID__-fundo" class="fx-cheio vg-fundo" src="{{midia.fundo}}" alt="" />
+      <div id="__ID__-vinheta" class="fx-cheio vg-vinheta"></div>
+      <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio, medido na folha; a cena ajusta com P.ritmo. entra = fusão da sala limpa por cima do bruto (s);
+    // estique = quanto a sala cresce no fim (1,3 = 30 %); vertical = quanto a mais na vertical; desfoque = px no fim.
+    const RITMO = Object.assign({ entra: 0.14, estique: 1.3, vertical: 1.3, desfoque: 7, vinheta: 1 }, P.ritmo);
+    const sala = P.sala || {};
+    const limite = P.buraco_max_pct != null ? P.buraco_max_pct : 12;
+    if (sala.buraco_pct != null && sala.buraco_pct > limite) console.warn(`vertigem: a pessoa esconde ${sala.buraco_pct}% da sala em todos os quadros (limite ${limite}%): o preenchimento vira mancha, o efeito não deveria entrar`);
+    // a sala cresce a partir do ponto onde a pessoa está: centro do buraco medido, senão o corpo estimado pela caixa do rosto
+    const R = FX.R, cb = sala.caixa_buraco;
+    const [ox, oy] = P.origem || (cb ? [(cb[0] + cb[2]) / 2, (cb[1] + cb[3]) / 2] : [R.cx, R.queixo + 0.9 * R.h]);
+    const fundo = FX.$(`#${ID}-fundo`), vinheta = FX.$(`#${ID}-vinheta`), rec = FX.$(`#${ID}-rec`);
+    fundo.style.transformOrigin = `${Math.round(ox)}px ${Math.round(oy)}px`;
+
+    // ---------- tempos presos à palavra ----------
+    const tE = FX.nP("estica"), tV = FX.nP("volta");
+    if (tV - tE < 0.8) console.warn(`vertigem: o estique dura só ${(tV - tE).toFixed(2)} s (precisa de pelo menos 0,8 s para ser visto)`);
+    tl.set(rec, { opacity: 0 }, 0);
+    tl.set(fundo, { opacity: 0, scaleX: 1, scaleY: 1 }, 0);
+    // a pessoa (recorte) entra na frente no mesmo quadro em que a sala limpa começa a fundir: é o mesmo pixel do bruto
+    tl.set(rec, { opacity: 1 }, tE);
+    tl.fromTo(fundo, { opacity: 0 }, { opacity: 1, duration: RITMO.entra, ease: "power1.out", immediateRender: false }, tE);
+    const dur = tV - tE;
+    // contínuo e acelerando: potência 2,4 até o quadro da volta
+    tl.fromTo(fundo, { scaleX: 1, scaleY: 1, filter: "blur(0px)" },
+      { scaleX: RITMO.estique, scaleY: 1 + (RITMO.estique - 1) * RITMO.vertical, filter: `blur(${RITMO.desfoque}px)`, duration: dur, ease: "power2.in", immediateRender: false }, tE);
+    tl.fromTo(vinheta, { opacity: 0 }, { opacity: RITMO.vinheta, duration: dur, ease: "power2.in", immediateRender: false }, tE);
+    // a volta é seca: tudo some no mesmo quadro e o bruto está por baixo
+    tl.set([fundo, vinheta, rec], { opacity: 0 }, tV);
+    FX.CENA.dataset.vertigem = `origem ${Math.round(ox)},${Math.round(oy)} · buraco ${sala.buraco_pct != null ? sala.buraco_pct + "%" : "?"}`;
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

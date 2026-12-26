@@ -1,0 +1,45 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "comenta-palavra",
+  "duracao": 6.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "entra": 0.3, "palavra": 0.9, "fim_frase": 2.0, "resposta": 2.9, "sai": 5.4 },
+  "_exemplo": "texto de ensaio, só para a folha. Na cena real: a palavra que a pessoa diz e a resposta da copy aprovada.",
+  "palavra_texto": "TREINO",
+  "resposta": "Te mandei o plano no direct",
+  "chip": "link no direct",
+  "chip_icone": "mensagem",
+  "perfil": { "nome": "" },
+  "midia": {},
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §9, Riscos (tempo, espaço, texto) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": { "entra": ["medio", "aberto"], "olhar": ["close"] },
+    "camera": { "entra": ["parada", "balanca", "anda"] },
+    "parede": null,
+    "recorte": false,
+    "texto_fora_do_rosto": "FORA",
+    "material": ["a palavra X que a pessoa diz no 'comenta X'", "a frase da resposta e o rótulo do chip, da copy aprovada", "nome e foto do perfil do cliente (sem foto: a inicial na cor da marca)"],
+    "motivos": {
+      "rosto": "sem rosto: a caixa se põe pelo queixo e pelo topo da cabeça",
+      "enquadramento:close": "close: a caixa encolhe para caber do queixo para baixo ou sobe para acima da cabeça; confira se dá para ler",
+      "enquadramento:colado": "rosto ocupando a tela: não sobra peito nem espaço acima da cabeça, não entra",
+      "texto_fora_do_rosto": "não sobra faixa abaixo do queixo nem acima da cabeça: a caixa cobriria o rosto"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena. entra = 'comenta' (a caixa sobe) · palavra = a palavra X (começa a digitar) · fim_frase (opcional, recomendado) = fim da frase da palavra: a digitação acelera para acabar antes · envia (opcional) = o comentário sobe; padrão: logo depois de digitar · resposta (opcional) = chega a resposta; padrão: um pouco depois do envio · sai (opcional) = some; padrão: no fim da cena",
+    "palavra_texto": "a palavra X exatamente como foi dita (ou como a automação espera: QUERO, LINK, TREINO). Só a dita na fala",
+    "resposta": "uma linha curta da copy aprovada (até ~30 caracteres numa linha). Nada de contador de curtidas inventado",
+    "chip": "rótulo do chip ('link no direct', 'te mandei'); chip_icone = mensagem, enviar, download, presente (ícones do _base)",
+    "perfil": "nome = como o perfil do cliente aparece (vazio = nome do marca.json). Foto: midia.avatar = {\"src\": \"<foto ou logo quadrado>\"}; sem foto, a inicial na cor de destaque",
+    "guia": "opcional: texto do campo vazio (padrão 'Adicione um comentário...')",
+    "rotulo_voce": "opcional: linha em cima do comentário postado (padrão 'você · agora')",
+    "rotulo_resposta": "opcional: depois do nome do perfil (padrão 'respondeu')",
+    "lugar": "opcional: abaixo (padrão: do queixo para baixo) · acima (acima da cabeça)",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: entra, letra (intervalo médio entre letras), sobe, resposta, espera, sai, folga (s)"
+  }
+}

@@ -1,0 +1,5 @@
+Família: caveat
+Fonte: https://github.com/google/fonts/tree/e7db6ca603fd4862010383ff17ffd6cc4ffac1c0/ofl/caveat (repositório oficial do Google Fonts)
+Licença: OFL.txt (SIL Open Font License 1.1, ou Apache 2.0 na Permanent Marker), texto ao lado
+Baixado em: 2027-10-23
+sha256 Caveat[wght].ttf: 0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988

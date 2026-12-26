@@ -1,0 +1,28 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "navegador-espiao",
+  "duracao": 7.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "entra": 0.2, "busca": 0.75, "r1": 2.3, "r2": 3.1, "r3": 4.0, "sai": 6.2 },
+  "busca": "quem vende curso de pão",
+  "abas": ["Pesquisa", "Anúncios", "Vídeos"],
+  "resultados": [
+    { "titulo": "Pão em casa em 4 semanas", "detalhe": "ativo há 63 dias", "tipo": "anúncio", "imagem": "img0", "aba": 1, "palavra": "r1" },
+    { "titulo": "Aula grátis: o primeiro fermento", "detalhe": "14:32 · 120 mil views", "tipo": "vídeo", "imagem": "img1", "aba": 2, "palavra": "r2" },
+    { "titulo": "Página de vendas de um curso de pão", "detalhe": "página nova esta semana", "tipo": "página", "aba": 0, "palavra": "r3" }
+  ],
+  "midia": { "img0": { "src": "$MINI_ANUNCIO", "copia": true }, "img1": { "src": "$MINI_VIDEO", "copia": true } },
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra (a janela abre) · busca (começa a digitar) · uma chave por resultado · sai (opcional). Tempos relativos ao início da peça",
+    "busca": "o texto digitado na barra, igual à fala",
+    "abas": "opcional: nomes das abas (genéricos: Pesquisa, Anúncios, Vídeos). Nunca nome nem logo de plataforma real",
+    "resultados": "até 5: titulo, detalhe (opcional, linha pequena), tipo (anúncio · vídeo · página: escolhe o ícone quando não há imagem e vira a etiqueta), imagem (opcional: chave de midia, img0 a img5), aba (opcional: índice da aba que acende quando ele entra), palavra (chave de T)",
+    "midia": "img0 a img5: as miniaturas reais (captura do anúncio, quadro do vídeo). Imagem com {src, copia: true}",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] do layout dividido (uso normal)",
+    "escala_min": "opcional: padrão 0,72 (abaixo disso a peça vai sobre o tronco)",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: abre, digita, res, fecha (s)"
+  }
+}

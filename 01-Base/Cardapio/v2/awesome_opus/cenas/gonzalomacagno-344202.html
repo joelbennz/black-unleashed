@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,u=x=>x*S;const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const F="'Helvetica Neue',Arial,sans-serif",SF="Georgia,serif",MO="ui-monospace,Menlo,monospace";
+const sg=M.seg,cl=M.clamp;
+const txt=(s,x,y,px,col,w=700,fam=F,al="center",mx=0.9)=>{let p=u(px);g.font=w+" "+p+"px "+fam;const m=g.measureText(s).width;if(m>W*mx){p*=W*mx/m;g.font=w+" "+p+"px "+fam}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,Math.max(0,Math.min(r,w/2,h/2)));g.fillStyle=fill;g.fill()};
+const circ=(x,y,r,fill)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fillStyle=fill;g.fill()};
+const mixc=(a,b,p)=>"rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*p)).join(",")+")";
+const DUR=5;const W4=[["NOVO","#ff3b30","#fff"],["SÓ HOJE","#ffd60a","#111"],["-30%","#111","#ffd60a"],["COMPRE JÁ","#0a84ff","#fff"]];
+function render(t){const k=Math.min(3,Math.floor(t/1.1)),lt=t-k*1.1;const [w,bg,fg]=W4[k];g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.save();g.translate(W/2,H/2);g.rotate(-0.05+0.1*(k%2));
+ for(let i=0;i<6;i++){g.fillStyle="rgba(255,255,255,"+(0.05+0.02*i)+")";g.fillRect(-W,-H*0.5+i*u(130)+((t*60)%u(130)),W*2,u(50))}
+ const q=E.outBack(sg(lt,0,0.35)),sh=M.pulse(lt,0.05,0.12);g.scale(q*(1+sh*0.08),q*(1+sh*0.08));txt(w,0,0,k==2?340:230,fg,900);g.restore();
+ if(t>4.4){const a=E.outExpo(sg(t,4.4,4.8));g.fillStyle="rgba(255,255,255,"+a+")";g.fillRect(0,0,W,H);txt("[Sua marca]",W/2,H*0.42,100,"#111",900);txt("Oferta por tempo limitado",W/2,H*0.62,52,"#444",600)}
+ g.fillStyle=fg;g.fillRect(0,H-u(10),W*sg(t,0,4.4),u(10))}
+M.boot(render,{dur:DUR});
+</script></body></html>

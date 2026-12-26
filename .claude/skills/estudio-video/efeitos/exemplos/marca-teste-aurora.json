@@ -1,0 +1,72 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "nome": "Aurora (marca inventada para teste)",
+  "fonte_da_marca": "inventada: serve só para provar que a biblioteca troca de marca sem mexer no código (azul petróleo, verde-água, serifa e manuscrita, canto pequeno)",
+  "cores": {
+    "bg": "#0B1B22",
+    "bg2": "#0F242C",
+    "panel": "#12303A",
+    "panel2": "#173A46",
+    "line": "#1E4652",
+    "line2": "#2C6070",
+    "ink": "#F2F7F5",
+    "ink2": "#CFE0DC",
+    "dim": "#8FB0AA",
+    "destaque": "#3FE0C5",
+    "numero": "#FFC857",
+    "paper": "#F7F3EA",
+    "paper_ink": "#0B1B22",
+    "assuntos": {
+      "agua": "#3FE0C5",
+      "sol": "#FFC857",
+      "rosa": "#FF8FA3",
+      "ceu": "#7CB8FF"
+    },
+    "degrade_destaque": [
+      "#B6FFF1",
+      "#3FE0C5",
+      "#1FA5C9"
+    ]
+  },
+  "fontes": {
+    "titulo": {
+      "familia": "Sora",
+      "peso": 700,
+      "espacamento_em": -0.02,
+      "entrelinha": 1.05,
+      "licenca": "OFL"
+    },
+    "apoio": {
+      "familia": "Figtree",
+      "peso": 600,
+      "licenca": "OFL"
+    },
+    "rotulo": {
+      "familia": "Inter",
+      "peso": 500,
+      "licenca": "OFL"
+    },
+    "serifa": {
+      "familia": "Playfair Display",
+      "peso": 700,
+      "licenca": "OFL"
+    },
+    "manuscrita": {
+      "familia": "Caveat",
+      "peso": 700,
+      "licenca": "OFL"
+    }
+  },
+  "forma": {
+    "raio": 8,
+    "fio": 2,
+    "brilho": "glow verde-água, 28px"
+  },
+  "icones": {
+    "familia": "ícones próprios da biblioteca (_base/base.js)",
+    "licenca": "código original"
+  },
+  "contraste_proibido": [
+    "ink sobre destaque"
+  ]
+}

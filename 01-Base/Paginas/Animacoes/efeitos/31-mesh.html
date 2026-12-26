@@ -1,0 +1,36 @@
+<!--
+  Efeito 31 · Malha que ondula (Desenho direto na tela)
+  Uma grade de linhas com altura calculada por seno, desenhada em perspectiva. Parece 3D, mas é matemática de escola.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.mesh(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="mesh"><canvas class="vm-cv"></canvas><span class="vm-cv-note">nenhuma biblioteca 3D envolvida</span></div>
+
+<script>
+/* 31 */ FX.mesh = function (box) {
+    var cv = box.querySelector("canvas"), s = fitCanvas(cv);
+    window.addEventListener("resize", function () { s = fitCanvas(cv); });
+    var mx = -999, my = -999;
+    pointer(box, function (x, y) { mx = x; my = y; });
+    var COLS = 30, ROWS = 16;
+    loop(box, function (t) {
+      var c = s.ctx; c.clearRect(0, 0, s.w, s.h);
+      var time = t / 900;
+      for (var r = 0; r < ROWS; r++) {
+        c.beginPath();
+        for (var i = 0; i <= COLS; i++) {
+          var u = i / COLS, v = r / ROWS, persp = .35 + v * .9;
+          var x = s.w / 2 + (u - .5) * s.w * persp;
+          var base = s.h * .28 + v * s.h * .72;
+          var d = Math.hypot(x - mx, base - my);
+          var y = base + Math.sin(u * 7 + time + v * 3) * 12 * persp + (d < 110 ? -(110 - d) * .35 : 0);
+          i ? c.lineTo(x, y) : c.moveTo(x, y);
+        }
+        c.strokeStyle = "rgba(108,75,244," + (.1 + r / ROWS * .4) + ")";
+        c.lineWidth = 1; c.stroke();
+      }
+    });
+  };
+
+  /* 32 — viagem pelas estrelas */
+// ligar: document.querySelectorAll('[data-fx="mesh"]').forEach(function (el) { FX.mesh(el, { replay: function () {} }); });
+</script>

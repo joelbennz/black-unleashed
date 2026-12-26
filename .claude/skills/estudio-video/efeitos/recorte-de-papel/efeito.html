@@ -1,0 +1,179 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- recorte-de-papel (A sala vira colagem de papel). Cena cheia 1080 x 1920 com o bruto e o recorte dentro: primeiro
+     e último quadro são o bruto intocado. Na palavra "rasga" a sala rasga (borda irregular, desenho nosso) e some,
+     trocada por uma colagem de papel rasgado nas cores da marca; a pessoa continua viva, falando, com uma borda de
+     papel recortado em volta. Na palavra "frase" a frase entra em letras recortadas de papel, uma a uma, em tamanhos
+     levemente diferentes. Na palavra "volta" a colagem rasga de volta (o mesmo rasgo, ao contrário) e a sala reaparece. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .rp-camada { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; clip-path: polygon(0 0, 0 0, 0 0); }
+    .rp-fibra { background: var(--paper); }
+    .rp-colagem svg { position: absolute; left: 0; top: 0; }
+    .rp-pessoa video { filter: drop-shadow(6px 0 0 var(--paper)) drop-shadow(-6px 0 0 var(--paper)) drop-shadow(0 6px 0 var(--paper))
+      drop-shadow(0 -6px 0 var(--paper)) drop-shadow(0 14px 18px rgba(var(--bg-rgb), .5)); }
+    .rp-frase { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 0.12em; }
+    .rp-linha { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.32em; }
+    .rp-palavra { display: flex; gap: 0.06em; }
+    .rp-l { display: inline-block; padding: 0.04em 0.12em 0.02em; line-height: 1; border-radius: 2px; opacity: 0;
+      box-shadow: 0 0.06em 0 rgba(var(--bg-rgb), .45), 0 0.12em 0.2em rgba(var(--bg-rgb), .3); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-colagem" class="rp-camada rp-colagem"></div>
+      <div id="__ID__-pessoa" class="rp-camada rp-pessoa">
+        <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      </div>
+      <div id="__ID__-letras" class="rp-camada"><div id="__ID__-frase" class="rp-frase"></div></div>
+      <div id="__ID__-fibra" class="rp-camada rp-fibra"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ rasga: 0.38, volta: 0.34, letra: 0.07, bate: 0.14 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R, C = M.cores;
+    const sorte = FX.acaso(P.semente || 11);
+    const NS = "http://www.w3.org/2000/svg";
+
+    // ---------- a colagem: fundo em bg + pedaços de papel rasgado (bordas irregulares, sorteio com semente) ----------
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", "1080"); svg.setAttribute("height", "1920"); svg.setAttribute("viewBox", "0 0 1080 1920");
+    FX.$(`#${ID}-colagem`).appendChild(svg);
+    const poe = (tag, at) => { const e = document.createElementNS(NS, tag); Object.entries(at).forEach(([k, v]) => e.setAttribute(k, v)); svg.appendChild(e); return e; };
+    // papel rasgado: um retângulo girado com o contorno quebrado em passos curtos, cada ponto puxado ao acaso
+    const rasgado = (cx, cy, w, h, giro, cor, sombra) => {
+      const pts = [], passo = 26, a = (giro * Math.PI) / 180;
+      const lados = [[-w / 2, -h / 2, w / 2, -h / 2], [w / 2, -h / 2, w / 2, h / 2], [w / 2, h / 2, -w / 2, h / 2], [-w / 2, h / 2, -w / 2, -h / 2]];
+      lados.forEach(([x0, y0, x1, y1]) => {
+        const n = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / passo));
+        for (let i = 0; i < n; i++) {
+          const k = i / n, jx = (sorte() - 0.5) * 12, jy = (sorte() - 0.5) * 12;
+          const x = x0 + (x1 - x0) * k + jx, y = y0 + (y1 - y0) * k + jy;
+          pts.push(`${(cx + x * Math.cos(a) - y * Math.sin(a)).toFixed(1)},${(cy + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)}`);
+        }
+      });
+      const p = poe("polygon", { points: pts.join(" ") });
+      p.setAttribute("style", `fill:${cor};${sombra ? `filter:drop-shadow(0 8px 10px ${FX.rgba(C.bg, 0.5)})` : ""}`);
+      return p;
+    };
+    poe("rect", { x: 0, y: 0, width: 1080, height: 1920, style: `fill:${C.bg}` });
+    const cores = [C.panel, C.panel2, C.bg2, C.destaque, C.paper, C.line];
+    // pedaços grandes atrás (cobrem o quadro), um rasgo de destaque atravessando e papéis menores por cima
+    rasgado(300, 420, 900, 760, -6, C.panel, true);
+    rasgado(820, 1180, 820, 900, 5, C.panel2, true);
+    rasgado(240, 1600, 760, 620, 3, C.bg2, true);
+    rasgado(560, R.cy - 40, 1500, 150, -12, C.destaque, true);
+    for (let i = 0; i < 6; i++) {
+      const cor = cores[Math.floor(sorte() * cores.length)];
+      if (cor === C.destaque && sorte() < 0.6) continue;              // destaque pouco: é o tempero, não o fundo
+      rasgado(120 + sorte() * 840, 200 + sorte() * 1520, 160 + sorte() * 260, 90 + sorte() * 220, (sorte() - 0.5) * 30, cor, true);
+    }
+    // textura de papel (ruído com semente fixa, igual em toda rodada)
+    const defs = poe("defs", {});
+    const filtro = document.createElementNS(NS, "filter");
+    filtro.setAttribute("id", `${ID}-papel`);
+    filtro.innerHTML = `<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${(P.semente || 11) % 97}"/><feColorMatrix type="saturate" values="0"/>`;
+    defs.appendChild(filtro);
+    poe("rect", { x: 0, y: 0, width: 1080, height: 1920, filter: `url(#${ID}-papel)`, opacity: 0.1, style: "mix-blend-mode:multiply" });
+
+    // ---------- a frase em letras recortadas: lugar fora do rosto (acima, abaixo ou ao lado: o maior corpo) ----------
+    const palavras = String(P.frase || "").trim().split(/\s+/).filter(Boolean);
+    if (palavras.length > 5) console.warn(`recorte-de-papel: a frase tem ${palavras.length} palavras (o ESPEC pede até 5)`);
+    const LETRA = 0.78, LH = 1.3;                                       // letra recortada (com o papel em volta), em corpos
+    const faixas = {
+      acima: [Z.x0, Z.y0, Z.x1, R.topo - 30],
+      abaixo: [Z.x0, R.queixo + 40, Z.x1, Z.y1],
+      esq: [Z.x0, Z.y0, R.zona[0] - 30, R.queixo],
+      dir: [R.zona[2] + 30, Z.y0, Z.x1, R.queixo],
+    };
+    // quebra em linhas que caibam na largura; corpo pela faixa
+    const quebra = (maxCar) => {
+      const ls = [];
+      palavras.forEach((w) => { const u = ls[ls.length - 1]; if (u && (u + " " + w).length <= maxCar) ls[ls.length - 1] = u + " " + w; else ls.push(w); });
+      return ls;
+    };
+    let melhor = null;
+    Object.entries(faixas).forEach(([k, f]) => {
+      const w = f[2] - f[0], h = f[3] - f[1];
+      if (w < 140 || h < 80) return;
+      for (let mc = 4; mc <= 22; mc++) {
+        const ls = quebra(mc);
+        const larg = Math.max(...ls.map((l) => l.length));
+        const corpo = Math.floor(Math.min(P.tamanho || 130, w / (larg * LETRA), h / (ls.length * LH)));
+        if (!melhor || corpo > melhor.corpo) melhor = { k, f, ls, corpo };
+      }
+    });
+    if (P.lugar && faixas[P.lugar]) {
+      const f = faixas[P.lugar], w = f[2] - f[0], h = f[3] - f[1];
+      let m = null;
+      for (let mc = 4; mc <= 22; mc++) { const ls = quebra(mc); const c = Math.floor(Math.min(P.tamanho || 130, w / (Math.max(...ls.map((l) => l.length)) * LETRA), h / (ls.length * LH))); if (!m || c > m.corpo) m = { k: P.lugar, f, ls, corpo: c }; }
+      melhor = m;
+    }
+    if (!melhor) throw new Error("recorte-de-papel: sem espaço fora do rosto para a frase");
+    if (melhor.corpo < 64) console.warn(`recorte-de-papel: pouco espaço fora do rosto (corpo ${melhor.corpo} px em ${melhor.k}): o efeito não deveria entrar`);
+    const frase = FX.$(`#${ID}-frase`);
+    const { f, ls, corpo } = melhor;
+    const altTexto = ls.length * LH * corpo;
+    Object.assign(frase.style, { left: f[0] + "px", width: f[2] - f[0] + "px", top: Math.round(f[1] + Math.max(0, (f[3] - f[1] - altTexto) / 2)) + "px", fontSize: corpo + "px" });
+    // cada letra num papel: cores da marca em rodízio (o texto sempre no contraste certo), fontes da marca alternadas
+    const papeis = [[C.paper, C.paper_ink], [C.destaque, C.paper_ink], [C.panel2, C.ink], [C.paper, C.paper_ink], [C.bg, C.ink]];
+    const letras = [];
+    ls.forEach((l) => {
+      const linha = FX.cria("div", "rp-linha", "", frase);
+      l.split(" ").forEach((w) => {
+        const pal = FX.cria("div", "rp-palavra", "", linha);
+        [...w].forEach((ch) => {
+          const [fundo, tinta] = papeis[Math.floor(sorte() * papeis.length)];
+          const el = FX.cria("span", "rp-l", FX.esc(ch.toUpperCase()), pal);
+          const titulo = sorte() < 0.6;
+          Object.assign(el.style, { background: fundo, color: tinta, fontSize: (0.86 + sorte() * 0.26).toFixed(2) + "em",
+            fontFamily: `"${(titulo ? M.fontes.titulo : M.fontes.apoio).familia}", sans-serif`,
+            fontWeight: (titulo ? M.fontes.titulo : M.fontes.apoio).peso || 700 });
+          letras.push({ el, giro: (sorte() - 0.5) * 14, dy: (sorte() - 0.5) * 0.1 * corpo });
+        });
+      });
+    });
+    FX.CENA.dataset.frase = `${melhor.k}, ${ls.length} linha(s), ${corpo} px`;
+
+    // ---------- o rasgo: borda irregular que atravessa a tela na diagonal (o mesmo desenho na ida e na volta) ----------
+    const N = 44, borda = [];
+    for (let i = 0; i <= N; i++) borda.push({ y: -40 + (i / N) * 2000, j: (sorte() - 0.5) * 46, fibra: 8 + sorte() * 14 });
+    const camadas = [`#${ID}-colagem`, `#${ID}-pessoa`, `#${ID}-letras`].map((s) => FX.$(s));
+    const fibra = FX.$(`#${ID}-fibra`);
+    const desenha = (p) => {
+      // p = 0: nada rasgado · p = 1: a colagem cobre tudo. A borda corre da esquerda para a direita, inclinada.
+      const base = -520 + p * (1080 + 1040);
+      const xs = borda.map((b) => base + 0.26 * (b.y - 960) + b.j);
+      const ida = borda.map((b, i) => `${xs[i].toFixed(1)}px ${b.y.toFixed(1)}px`);
+      const cobre = `polygon(-60px -60px, ${ida.join(", ")}, -60px 1980px)`;
+      camadas.forEach((c) => (c.style.clipPath = cobre));
+      const volta = borda.slice().reverse().map((b, k) => `${(xs[N - k] + b.fibra).toFixed(1)}px ${b.y.toFixed(1)}px`);
+      fibra.style.clipPath = p <= 0 || p >= 1 ? "polygon(0 0, 0 0, 0 0)" : `polygon(${ida.join(", ")}, ${volta.join(", ")})`;
+    };
+    const tR = FX.nP("rasga"), tV = FX.nP("volta");
+    const tF = FX.tOu(P.T_frase || "frase", tR + RITMO.rasga + 0.1);
+    // o rasgo é função do tempo da cena (seek em qualquer direção dá o mesmo quadro)
+    const curva = gsap.parseEase("power2.inOut");
+    const pDe = (s) => (s < tR ? 0 : s < tR + RITMO.rasga ? curva((s - tR) / RITMO.rasga) : s < tV ? 1 :
+      s < tV + RITMO.volta ? 1 - curva((s - tV) / RITMO.volta) : 0);
+    const rel = { s: 0 };
+    desenha(0);
+    tl.fromTo(rel, { s: 0 }, { s: DUR, duration: DUR, ease: "none", onUpdate: () => desenha(pDe(rel.s)) }, 0);
+    // as letras batem uma a uma (escala grande -> papel colado, com um giro leve)
+    letras.forEach((o, i) => {
+      gsap.set(o.el, { rotation: o.giro, y: o.dy });
+      tl.fromTo(o.el, { opacity: 0, scale: 1.7, rotation: o.giro + 14 }, { opacity: 1, scale: 1, rotation: o.giro, duration: RITMO.bate, ease: "power4.out" }, tF + i * RITMO.letra);
+    });
+    const fimLetras = tF + letras.length * RITMO.letra + RITMO.bate;
+    const leitura = 0.5 + 0.3 * palavras.length;
+    if (tV - fimLetras < leitura) console.warn(`recorte-de-papel: a frase completa fica ${(tV - fimLetras).toFixed(2)} s (leitura pede ${leitura.toFixed(2)} s)`);
+    if (tF < tR + RITMO.rasga * 0.6) console.warn("recorte-de-papel: a frase começa antes do rasgo terminar");
+    if (tV + RITMO.volta > DUR) console.warn("recorte-de-papel: a volta não termina antes do fim da cena");
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

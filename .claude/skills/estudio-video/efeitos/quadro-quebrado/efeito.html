@@ -1,0 +1,85 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- quadro-quebrado (A pessoa sai do quadro). Cena cheia 1080 x 1920 com o bruto e o recorte dentro: primeiro e último
+     quadro são o bruto intocado. Na palavra "entra" o vídeo encolhe para um cartão de cantos arredondados no meio da
+     tela, sobre o fundo da marca, com uma mola; dentro do cartão a imagem fica um pouco maior (ancorada embaixo) e a
+     cabeça (e as mãos, se estiverem altas) da pessoa passa por cima da borda de cima. Na palavra "volta" o cartão
+     cresce de volta pela mesma curva. O recorte só aparece fora do cartão acima da borda de cima; dentro, é o próprio
+     bruto. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .qq-fundo { background: var(--bg); }
+    .qq-sombra, .qq-aro { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; }
+    .qq-sombra { box-shadow: 0 34px 90px rgba(0, 0, 0, .5); }
+    .qq-aro { border: calc(var(--fio) * 2) solid var(--line); box-sizing: border-box; }
+    .qq-pessoa { opacity: 0; }
+    .qq-video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div class="fx-cheio qq-fundo"></div>
+      <div id="__ID__-sombra" class="qq-sombra"></div>
+      <div id="__ID__-cartao" class="fx-cheio">
+        <video id="__ID__-bruto" class="clip qq-video" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      </div>
+      <div id="__ID__-aro" class="qq-aro"></div>
+      <div id="__ID__-fora" class="fx-cheio">
+        <video id="__ID__-rec" class="clip qq-video qq-pessoa" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ encolhe: 0.75, cresce: 0.75 }, P.ritmo);
+    if (!(P.midia || {}).recorte) throw new Error("quadro-quebrado: sem midia.recorte (o recorte da pessoa)");
+    const tE = FX.nP("entra"), tV = FX.nP("volta");
+    if (!(tE + RITMO.encolhe < tV)) throw new Error("quadro-quebrado: entra tem de vir pelo menos " + RITMO.encolhe + " s antes de volta");
+    if (tV + RITMO.cresce > DUR + 1e-6) throw new Error("quadro-quebrado: a cena acaba antes do cartão voltar (volta + " + RITMO.cresce + " s > duração)");
+    const R = FX.R;
+
+    // ---------- a conta do cartão ----------
+    // Cartão final: escala SC do quadro, no meio. A imagem dentro dele é ampliada de K, ancorada embaixo, de modo que
+    // a cabeça passe SAI (fração da altura do cartão) acima da borda de cima.
+    const SC = P.escala != null ? P.escala : 0.62, SAI = P.sai != null ? P.sai : 0.17;
+    const CY = P.centro_y != null ? P.centro_y : 960;
+    const alturaRestante = 1920 - R.topo;                    // do topo da cabeça até o pé do quadro
+    const K = Math.min(1.6, Math.max(1, (1 + SAI) * 1920 / Math.max(alturaRestante, 600)));
+    if ((1 + SAI) * 1920 / Math.max(alturaRestante, 600) > 1.6) console.warn("quadro-quebrado: plano aberto, a cabeça não chega à borda do cartão (imagem limitada a 1,6x): confira na folha");
+    const RAIO = Math.max(24, (M.forma.raio || 20) * 2);
+    const cartaoEl = FX.$("#" + ID + "-cartao"), foraEl = FX.$("#" + ID + "-fora"), sombra = FX.$("#" + ID + "-sombra"), aro = FX.$("#" + ID + "-aro");
+    const bruto = FX.$("#" + ID + "-bruto"), rec = FX.$("#" + ID + "-rec");
+    const o = { p: 0 };
+    const aplica = () => {
+      const p = o.p, sc = 1 - (1 - SC) * p, k = 1 + (K - 1) * p, s = sc * k;
+      const cw = 1080 * sc, ch = 1920 * sc, cl = 540 - cw / 2, ct = (960 + (CY - 960) * p) - ch / 2, cb = ct + ch, cr = cl + cw;
+      const r = RAIO * Math.max(0, Math.min(p, 1.2));
+      // a imagem: ancorada embaixo; a cabeça fica no meio do cartão e nunca descobre o fundo dos lados
+      const esq = Math.min(cl, Math.max(cr - 1080 * s, cl + cw / 2 - R.cx * s));
+      const m = `matrix(${s},0,0,${s},${esq},${cb - 1920 * s})`;
+      bruto.style.transform = m;
+      rec.style.transform = m;
+      cartaoEl.style.clipPath = `inset(${ct}px ${1080 - cr}px ${1920 - cb}px ${cl}px round ${r}px)`;
+      const rr = `M${cl + r},${ct} H${cr - r} A${r},${r} 0 0 1 ${cr},${ct + r} V${cb - r} A${r},${r} 0 0 1 ${cr - r},${cb} H${cl + r} A${r},${r} 0 0 1 ${cl},${cb - r} V${ct + r} A${r},${r} 0 0 1 ${cl + r},${ct} Z`;
+      const topo = `M${cl + r},${ct - 500} H${cr - r} V${ct + r + 2} H${cl + r} Z`;     // o que passa acima da borda de cima
+      foraEl.style.clipPath = `path("${rr} ${topo}")`;
+      const vis = Math.max(0, Math.min(1, p * 5));
+      for (const e of [sombra, aro]) Object.assign(e.style, { left: cl + "px", top: ct + "px", width: cw + "px", height: ch + "px", borderRadius: r + "px", opacity: vis });
+    };
+    aplica();
+
+    // 1. Encolhe e assenta com mola; a pessoa (recorte) aparece junto, idêntica ao bruto dentro do cartão.
+    tl.set(rec, { opacity: 1 }, tE);
+    tl.fromTo(o, { p: 0 }, { p: 1, duration: RITMO.encolhe, ease: "back.out(1.5)", onUpdate: aplica, immediateRender: false }, tE);
+    // 2. Volta pela mesma curva (espelho no tempo) e o recorte some só quando o cartão já é o quadro inteiro.
+    tl.fromTo(o, { p: 1 }, { p: 0, duration: RITMO.cresce, ease: "back.in(1.5)", onUpdate: aplica, immediateRender: false }, tV);
+    tl.set(rec, { opacity: 0 }, tV + RITMO.cresce);
+    FX.CENA.dataset.cartao = `escala ${SC}; imagem x${K.toFixed(2)}; sai ${(SAI * 100).toFixed(0)}% da altura`;
+    const topoCabeca = (CY - 960 * SC) - SAI * 1920 * SC;
+    if (topoCabeca < FX.ZONA.y0 - 40) console.warn(`quadro-quebrado: a cabeça sobe até y ${Math.round(topoCabeca)}, acima da zona segura (${FX.ZONA.y0}): baixe 'centro_y' ou 'sai'`);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

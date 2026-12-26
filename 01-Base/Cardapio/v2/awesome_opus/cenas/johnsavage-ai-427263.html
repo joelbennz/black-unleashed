@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,u=x=>x*S;const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const F="'Helvetica Neue',Arial,sans-serif",SF="Georgia,serif",MO="ui-monospace,Menlo,monospace";
+const K=(t,k,e=E.inOutCubic)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*e((t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const txt=(s,x,y,px,col,w=700,fam=F,al="center")=>{g.font=w+" "+u(px)+"px "+fam;g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()};
+const circ=(x,y,r,fill)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,6.2832);g.fillStyle=fill;g.fill()};
+const DUR=6;
+function render(t){
+ const ft=M.frameT(t),fl=0.92+0.08*M.hash(Math.floor(ft*30),1,3);
+ g.fillStyle='#07040f';g.fillRect(0,0,W,H);
+ // sol
+ const hz=H*0.56;const sg=g.createLinearGradient(0,hz-u(300),0,hz);sg.addColorStop(0,'#ffe14d');sg.addColorStop(1,'#ff2e88');g.fillStyle=sg;g.beginPath();g.arc(W/2,hz,u(250),3.14,6.28);g.fill();
+ g.fillStyle='#07040f';for(let i=0;i<7;i++){g.fillRect(W/2-u(260),hz-u(20+i*i*5.5+i*28),u(520),u(5+i*3))}
+ // chão em grade
+ g.fillStyle='#0d0720';g.fillRect(0,hz,W,H-hz);g.strokeStyle='#ff2e88';g.lineWidth=u(3);
+ for(let i=-14;i<=14;i++){g.beginPath();g.moveTo(W/2+i*u(30),hz);g.lineTo(W/2+i*u(300),H);g.stroke()}
+ for(let k=0;k<9;k++){const p=((k+t*0.9)%9)/9;const y=hz+(H-hz)*p*p;g.globalAlpha=0.3+p*0.7;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}g.globalAlpha=1;
+ // título com aberração
+ const gp=M.seg(t,0.4,1.6),off=u(6)+M.pulse(t,3.0,0.2)*u(14);
+ g.globalAlpha=gp;txt('NOVA ERA',W/2-off,H*0.3,130,'#00f0ff',900);txt('NOVA ERA',W/2+off,H*0.3,130,'#ff2e88',900);txt('NOVA ERA',W/2,H*0.3,130,'#fff',900);
+ txt('LANÇAMENTO  2027',W/2,H*0.43,52,'#ffe14d',700,MO);g.globalAlpha=1;
+ // CRT: scanlines, vinheta, rolagem
+ g.fillStyle='rgba(0,0,0,.28)';for(let y=0;y<H;y+=u(6))g.fillRect(0,y,W,u(2.5));
+ const ry=((t*0.35)%1)*H;g.fillStyle='rgba(255,255,255,.06)';g.fillRect(0,ry,W,u(60));
+ const rg=g.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,H*0.95);rg.addColorStop(0,'rgba(0,0,0,0)');rg.addColorStop(1,'rgba(0,0,0,.75)');g.fillStyle=rg;g.fillRect(0,0,W,H);
+ g.fillStyle='rgba(255,255,255,'+(1-fl)*0.6+')';g.fillRect(0,0,W,H);
+ const rn=M.rng(Math.floor(ft*15));for(let i=0;i<90;i++){g.fillStyle='rgba(255,255,255,'+rn()*0.18+')';g.fillRect(rn()*W,rn()*H,u(3),u(3))}
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

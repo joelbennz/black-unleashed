@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,u=x=>x*S;const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const F="'Helvetica Neue',Arial,sans-serif",SF="Georgia,serif",MO="ui-monospace,Menlo,monospace";
+const K=(t,k,e=E.inOutCubic)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*e((t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const txt=(s,x,y,px,col,w=700,fam=F,al="center")=>{g.font=w+" "+u(px)+"px "+fam;g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()};
+const DUR=7;
+function render(t){
+ g.fillStyle='#161a1e';g.fillRect(0,0,W,H);
+ // grade fria
+ g.strokeStyle='rgba(120,140,150,.15)';g.lineWidth=1;for(let i=0;i<14;i++){g.beginPath();g.moveTo(0,H*0.5+i*i*3);g.lineTo(W,H*0.5+i*i*3);g.stroke()}
+ // tela gigante ao fundo
+ const brk=M.seg(t,4.0,4.5),sw=W*0.5,sh=H*0.38;
+ g.save();g.translate(W/2,H*0.26);
+ if(brk<1){rr(-sw/2,-sh/2,sw,sh,u(8),'#2a3238');
+  g.fillStyle=`rgba(190,210,220,${0.55+0.15*Math.sin(t*20)})`;g.fillRect(-sw/2+u(14),-sh/2+u(14),sw-u(28),sh-u(28));
+  // rosto/ícone da tela
+  g.fillStyle='#161a1e';g.beginPath();g.arc(0,-u(10),u(70+Math.sin(t*6)*5),0,7);g.fill();g.fillRect(-u(130),u(90),u(260),u(10))}
+ g.restore();
+ // multidão marchando (silhuetas)
+ for(let r=0;r<4;r++)for(let c=0;c<9;c++){const x=W*(c+0.5)/9+Math.sin(t*3+c+r)*u(2),y=H*(0.58+r*0.1)+Math.abs(Math.sin(t*6+c*0.5))*-u(10),s=1+r*0.25;
+  g.fillStyle=`rgb(${60+r*15},${68+r*15},${74+r*15})`;g.beginPath();g.arc(x,y-u(55)*s,u(20)*s,0,7);g.fill();g.fillRect(x-u(22)*s,y-u(32)*s,u(44)*s,u(70)*s)}
+ // corredora com cor
+ const rx=K(t,[[0.6,-W*0.1],[4.0,W*0.5]],E.linear),ry=H*0.78+Math.sin(t*12)*u(8)*(t<4?1:0);
+ const run=t<4.6;
+ if(t>0.6){g.save();g.translate(rx,ry);g.scale(1.8,1.8);g.fillStyle='#ff3b30';g.fillRect(-u(24),-u(70),u(48),u(70));g.fillStyle='#f4c9a0';g.beginPath();g.arc(0,-u(95),u(22),0,7);g.fill();
+  g.fillStyle='#fff';g.fillRect(-u(28),-u(48),u(56),u(14));g.restore()}
+ // martelo lançado
+ const ha=M.seg(t,3.2,4.0);if(ha>0&&ha<1){const hx=M.lerp(rx,W/2,ha),hy=M.lerp(ry-u(90),H*0.26,ha)-Math.sin(ha*Math.PI)*u(60);g.save();g.translate(hx,hy);g.rotate(ha*14);g.fillStyle='#ccc';g.fillRect(-u(40),-u(14),u(80),u(28));g.fillStyle='#7a5a3a';g.fillRect(-u(8),u(14),u(16),u(60));g.restore()}
+ // explosão
+ if(brk>0){const e=E.outCubic(brk);for(let i=0;i<20;i++){const a=i*0.314,d=e*u(120+M.hash(i,1,1)*220);g.fillStyle=i%2?'#fff':'#ffe14d';g.globalAlpha=(1-brk*0.8)*(1-M.seg(t,4.4,5.0));g.fillRect(W/2+Math.cos(a)*d-u(7),H*0.26+Math.sin(a)*d*0.7-u(7),u(14),u(14))}g.globalAlpha=1;
+  g.fillStyle=`rgba(255,255,255,${0.9*(1-M.seg(t,4.0,5.0))})`;g.fillRect(0,0,W,H)}
+ // final: clarão e texto
+ if(t>4.8){const k=M.seg(t,4.8,5.6);g.fillStyle=`rgba(255,255,255,${k*0.0})`;g.globalAlpha=k;txt('Em breve. O futuro chega.',W/2,H*0.14,64,'#ffe14d',800);g.globalAlpha=1}
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

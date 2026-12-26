@@ -1,0 +1,22 @@
+<!--
+  Efeito 08 · Objeto que gira (Rolagem como controle)
+  A rolagem controla a rotação de um objeto de quatro faces. Cada trecho mostra um lado diferente — a forma mais direta de apresentar um produto.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.cube(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage vm-stage--scroll" data-fx="cube">
+        <div class="vm-cube-scene"><div class="vm-cube-pin"><div class="vm-cube">
+          <div class="vm-cube-f">Marca</div><div class="vm-cube-f">Web</div>
+          <div class="vm-cube-f">Motion</div><div class="vm-cube-f">Conteúdo</div>
+        </div></div></div>
+      </div>
+
+<script>
+FX.cube = function (box) {
+    var cube = box.querySelector(".vm-cube"), faces = box.querySelectorAll(".vm-cube-f");
+    faces.forEach(function (f, i) { f.style.transform = "rotateY(" + i * 90 + "deg) translateZ(75px)"; });
+    onScroll(box, function () {
+      cube.style.transform = "rotateX(-12deg) rotateY(" + (prog(box) * 360) + "deg)";
+    });
+  };
+// ligar: document.querySelectorAll('[data-fx="cube"]').forEach(function (el) { FX.cube(el, { replay: function () {} }); });
+</script>

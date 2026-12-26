@@ -1,0 +1,13 @@
+arquivo: circle-check.svg
+papel: ícone de traço
+autor: Lucide Icons and Contributors
+pagina: https://lucide.dev/icons/circle-check
+download: https://registry.npmjs.org/lucide-static/-/lucide-static-1.61.0.tgz
+pacote: lucide-static 1.61.0
+texto_da_licenca_na_fonte: ISC License. Copyright (c) 2027 Lucide Icons and Contributors. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+licenca: ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)
+licenca_original: LICENSE-lucide.txt
+nome_original: circle-check.svg
+sha256: 3691ff0253b550e0e2a558064f50a788d8b4d0664302548d5dd33321d368fb5b
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

@@ -1,0 +1,50 @@
+{
+ "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+ "efeito": "pointer-callout-xl",
+ "duracao": 4.8,
+ "saida": {
+  "w": 1080,
+  "h": 1920,
+  "alfa": true
+ },
+ "T": {
+  "c1": 0.4,
+  "c2": 1.5,
+  "c3": 2.6
+ },
+ "cartoes": [
+  {
+   "texto": "COPY",
+   "palavra": "c1",
+   "ponto": "cabeca",
+   "lado": "dir",
+   "icone": "mensagem",
+   "assunto": "coral"
+  },
+  {
+   "texto": "PÁGINA",
+   "palavra": "c2",
+   "ponto": "ombro_esq",
+   "lado": "esq",
+   "icone": "play",
+   "assunto": "teal"
+  },
+  {
+   "texto": "TRÁFEGO",
+   "palavra": "c3",
+   "ponto": "ombro_dir",
+   "lado": "dir",
+   "icone": "grafico",
+   "assunto": "mint"
+  }
+ ],
+ "trilha_rosto": "$TRILHA",
+ "rosto": "$ROSTO",
+ "_como_preencher": {
+  "T": "uma chave por cartão (tempo da palavra, relativo ao início da cena). Opcional: T_saida = chave em T da palavra da saída; sem ela, os cartões saem pouco antes do fim",
+  "cartoes": "2 a 4. texto literal da fala; palavra = chave em T; ponto = cabeca · topo · ombro_esq · ombro_dir · peito · barriga (ou [x, y]); lado = esq · dir · cima · baixo; icone e assunto opcionais; trilha opcional [[t, x, y], ...] para seguir a mão",
+  "trilha_rosto": "saída de _base/trilha.py (o corte.mp4 entre o de e o ate da cena). Sem trilha, a ponta fica parada no ponto (a pessoa parada ainda serve)",
+  "rosto": "o trecho da cena no rosto.json",
+  "ritmo": "opcional: tempos dos movimentos (s) que a folha pedir para mudar; as chaves estão no objeto RITMO do efeito.html"
+ }
+}

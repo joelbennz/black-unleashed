@@ -1,0 +1,14 @@
+arquivo: blip-4.ogg
+papel: blip
+duracao_s: 0.66
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/digital-audio
+download: https://kenney.nl/media/pages/assets/digital-audio/216eac4753-1677590265/kenney_digital-audio.zip
+pacote: Digital Audio 1.0
+texto_da_licenca_na_fonte: License (Creative Commons Zero, CC0) You may use these assets in personal and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-digital-audio-License.txt
+nome_original: tone1.ogg
+sha256: 12c6a1955aad54cb04206b5e9985df4379ebc598a01b65070609e0b0a3b9b026
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

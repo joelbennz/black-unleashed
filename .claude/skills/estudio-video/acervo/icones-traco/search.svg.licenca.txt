@@ -1,0 +1,13 @@
+arquivo: search.svg
+papel: ícone de traço
+autor: Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)
+pagina: https://lucide.dev/icons/search
+download: https://registry.npmjs.org/lucide-static/-/lucide-static-1.61.0.tgz
+pacote: lucide-static 1.61.0
+texto_da_licenca_na_fonte: The MIT License (MIT) (for the icons listed above) Copyright (c) 2013-present Cole Bemis
+licenca: MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)
+licenca_original: LICENSE-lucide.txt
+nome_original: search.svg
+sha256: e0d89f53155655032f5c07fd8da930800b62b69a778d1dd76b388b9b78bf1d3f
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

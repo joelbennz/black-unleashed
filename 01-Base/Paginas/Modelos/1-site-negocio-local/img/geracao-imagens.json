@@ -1,0 +1,58 @@
+{
+  "ferramenta": "Magnific",
+  "observacao": "Imagens ilustrativas geradas com IA. A copy original da página foi preservada.",
+  "assets": [
+    {
+      "arquivo": "hero-carro.webp",
+      "modelo": "imagen-nano-banana",
+      "prompt": "Foto de um carro de passeio moderno dentro de uma oficina mecânica. Carro inteiro visto de frente em três quartos, com espaço nas bordas. A imagem será usada no bloco da hero de um site de oficina; reservar o canto inferior direito para um ícone de engrenagem sobreposto. Sem textos."
+    },
+    {
+      "arquivo": "servico-revisao.webp",
+      "modelo": "flux",
+      "prompt": "Foto de revisão automotiva, capô aberto e ferramentas junto ao motor em uma oficina mecânica."
+    },
+    {
+      "arquivo": "servico-diagnostico.webp",
+      "modelo": "flux",
+      "prompt": "Foto de diagnóstico automotivo, scanner de diagnóstico conectado ao veículo junto ao motor aberto em oficina mecânica."
+    },
+    {
+      "arquivo": "servico-freios.webp",
+      "modelo": "flux",
+      "prompt": "Foto de reparo automotivo, close de um disco de freio e pinça de freio com roda removida em oficina mecânica."
+    },
+    {
+      "arquivo": "servico-oleo.webp",
+      "modelo": "flux",
+      "prompt": "Foto de um filtro de óleo automotivo novo, um filtro de ar novo e um galão de óleo de motor sobre uma bancada de oficina mecânica."
+    },
+    {
+      "arquivo": "servico-suspensao.webp",
+      "modelo": "flux",
+      "prompt": "Foto de reparo de suspensão automotiva, amortecedor e mola instalados no carro com roda removida em oficina mecânica."
+    },
+    {
+      "arquivo": "servico-pneus.webp",
+      "modelo": "flux",
+      "prompt": "Foto de serviço de pneus, roda de carro em equipamento de balanceamento em uma oficina mecânica."
+    },
+    {
+      "arquivo": "servico-ar-condicionado.webp",
+      "modelo": "flux",
+      "prompt": "Foto de manutenção de ar-condicionado automotivo, conjunto de manômetros com mangueiras conectado ao carro em oficina mecânica."
+    },
+    {
+      "arquivo": "estrutura-oficina.webp",
+      "modelo": "imagen-nano-banana",
+      "prompt": "Crie uma nova foto da mesma oficina mecânica moderna da referência, em um enquadramento amplo do interior. Preserve o ambiente moderno com paredes claras, piso limpo, iluminação linear no teto, elevadores vermelhos e ferramentas organizadas. Mostre o carro prateado moderno e mais uma área de manutenção. A fotografia deve preencher todo o quadro, de borda a borda. Sem texto, sem ícones, sem margens e sem montagem.",
+      "referencia": "hero-carro.webp"
+    },
+    {
+      "arquivo": "sobre-oficina.webp",
+      "modelo": "imagen-nano-banana",
+      "prompt": "Crie uma nova foto vertical da mesma oficina mecânica moderna da referência, mostrando outro ângulo do carro prateado moderno com o capô aberto, ao lado de uma bancada de ferramentas organizada. Preserve as paredes claras, piso limpo, iluminação linear e elevadores vermelhos da referência. A fotografia deve preencher todo o quadro, de borda a borda. Sem texto, sem ícones, sem margens e sem montagem.",
+      "referencia": "hero-carro.webp"
+    }
+  ]
+}

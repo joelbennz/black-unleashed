@@ -1,0 +1,13 @@
+arquivo: x.svg
+papel: ícone de traço
+autor: Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)
+pagina: https://lucide.dev/icons/x
+download: https://registry.npmjs.org/lucide-static/-/lucide-static-1.61.0.tgz
+pacote: lucide-static 1.61.0
+texto_da_licenca_na_fonte: The MIT License (MIT) (for the icons listed above) Copyright (c) 2013-present Cole Bemis
+licenca: MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)
+licenca_original: LICENSE-lucide.txt
+nome_original: x.svg
+sha256: a611112e8946480120e5e96f1d849651df76fa502f6190e293defaf6c4f56b07
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

@@ -1,0 +1,38 @@
+/* BLACK UNLEASHED · biblioteca de efeitos · código original */
+/* Peças visuais comuns. Toda cor e fonte é variável CSS gerada do marca.json pelo montador (_base/montar.py):
+   --bg --bg2 --panel --panel2 --line --line2 --ink --ink2 --dim --destaque --numero --paper --paper-ink
+   (e cada uma com -rgb para usar com transparência), --deg (degradê de destaque), --raio, --fio,
+   --f-titulo/--w-titulo/--ls-titulo, --f-apoio/--w-apoio, --f-rotulo/--w-rotulo, --f-serifa/--w-serifa, --f-manuscrita. */
+
+#root { position: absolute; inset: 0; overflow: hidden; background: transparent; }
+.fx-cena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.fx-cheio { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.fx-cheio video, .fx-cheio img, video.fx-cheio, img.fx-cheio { object-fit: cover; }
+
+/* chip / etiqueta / cartão curto */
+.fx-chip { position: absolute; display: flex; align-items: center; gap: 14px; height: 76px; padding: 0 26px; white-space: nowrap;
+  background: var(--panel); border: var(--fio) solid var(--line2); border-radius: var(--raio);
+  font: var(--w-rotulo) 32px/1 var(--f-rotulo), monospace; letter-spacing: 0.02em; color: var(--ink);
+  box-shadow: 0 14px 36px rgba(var(--bg-rgb), .55); }
+.fx-chip.fx-esq { transform-origin: 100% 50%; }
+.fx-chip.fx-dir { transform-origin: 0% 50%; }
+
+/* janela de programa */
+.fx-janela { position: absolute; background: var(--panel); border: var(--fio) solid var(--line); border-radius: var(--raio);
+  overflow: hidden; box-shadow: 0 30px 80px rgba(var(--bg-rgb), .7); }
+.fx-barra { position: absolute; left: 0; right: 0; top: 0; height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 24px;
+  background: var(--panel2); border-bottom: var(--fio) solid var(--line);
+  font: var(--w-rotulo) 24px/1 var(--f-rotulo), monospace; letter-spacing: .08em; color: var(--dim); text-transform: uppercase; }
+.fx-barra i { width: 14px; height: 14px; border-radius: 50%; background: var(--line2); flex: none; }
+
+.fx-rotulo { font: var(--w-rotulo) 24px/1 var(--f-rotulo), monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.fx-titulo { font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo); color: var(--ink); }
+.fx-apoio { font-family: var(--f-apoio), sans-serif; font-weight: var(--w-apoio); color: var(--ink2); }
+.fx-num { font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); color: var(--numero); font-variant-numeric: tabular-nums; }
+.fx-deg { background: var(--deg); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* linha fina com ponto (etiquetas, cartões que seguem) */
+.fx-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; pointer-events: none; }
+.fx-svg .fx-traco { fill: none; stroke: var(--destaque); stroke-width: 3; stroke-linecap: round; }
+.fx-svg .fx-ponto { fill: var(--destaque); }
+.fx-svg .fx-anel { fill: none; stroke: var(--destaque); stroke-width: 2.5; }

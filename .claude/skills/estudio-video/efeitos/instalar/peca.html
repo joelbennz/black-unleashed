@@ -1,0 +1,82 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- instalar (Instalação em 1 clique). Sobreposição 1080 x 1920 com alfa. Uma janela pequena nasce do ponto exato onde o
+     cursor vai clicar (cresce a partir do botão). O cursor entra de fora, anda até o botão e clica na palavra: o botão
+     afunda e uma onda sai do clique. A barra enche até a palavra de pronto, quando o "✓ instalado" aparece e a barra
+     brilha. Na saída, a janela volta a encolher para o ponto do botão, com o cursor junto. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .in { position: absolute; opacity: 0; }
+    .in-win { position: absolute; inset: 0; background: var(--panel); border: var(--fio) solid var(--line2); border-radius: var(--raio);
+      overflow: hidden; box-shadow: 0 30px 80px rgba(var(--bg-rgb), .7); }
+    .in-bar { height: 70px; display: flex; align-items: center; gap: 12px; padding: 0 26px; background: var(--panel2); border-bottom: var(--fio) solid var(--line);
+      font: var(--w-rotulo) 22px/1 var(--f-rotulo), monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+    .in-bar i { width: 14px; height: 14px; border-radius: 50%; background: var(--line2); flex: none; }
+    .in-bar span { margin-left: 10px; overflow: hidden; text-overflow: ellipsis; }
+    .in-cp { padding: 30px 34px 0; }
+    .in-it { display: flex; align-items: center; gap: 22px; }
+    .in-it b { display: block; font: var(--w-apoio) 40px/1.1 var(--f-apoio), sans-serif; color: var(--ink); }
+    .in-it small { display: block; margin-top: 6px; font: var(--w-rotulo) 20px/1 var(--f-rotulo), monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+    .in-bt { position: relative; margin-top: 28px; height: 84px; border-radius: 999px; background: var(--deg); color: var(--bg);
+      display: flex; align-items: center; justify-content: center; font: 800 36px/1 var(--f-apoio), sans-serif; }
+    .in-tr { margin-top: 26px; height: 16px; border-radius: 8px; background: rgba(var(--ink-rgb), .12); overflow: hidden; }
+    .in-tr i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--deg); }
+    .in-ok { margin-top: 18px; height: 40px; display: flex; align-items: center; gap: 12px; font: var(--w-apoio) 32px/1 var(--f-apoio), sans-serif; color: var(--destaque); opacity: 0; }
+    .in-onda { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 4px solid var(--destaque); opacity: 0; }
+    .in-cur { position: absolute; width: 70px; height: 70px; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .5)); }
+    .in-cur path { fill: var(--ink); stroke: var(--bg); stroke-width: 1.4; stroke-linejoin: round; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-in" class="in"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ nasce: 0.4, anda: 0.6, clique: 0.08, onda: 0.5, ok: 0.25, some: 0.35 }, P.ritmo);
+    const C = M.cores, LARG = 720, ALT = 70 + 30 + 84 + 28 + 84 + 26 + 16 + 18 + 40 + 34;
+    const box = FX.$("#" + ID + "-in");
+    // Ponto do clique (no desenho de referência): o meio do botão, um pouco à direita.
+    const BX = LARG * 0.62, BY = 70 + 30 + 84 + 28 + 42;
+    box.innerHTML = `<div class="in-win" style="transform-origin:${BX}px ${BY}px">
+      <div class="in-bar"><i></i><i></i><i></i><span>${FX.esc(P.titulo_janela || "")}</span></div>
+      <div class="in-cp">
+        <div class="in-it">${FX.icone((P.midia || {}).icone || P.icone || "download", C.destaque, 84)}<div><b>${FX.esc(P.nome || "")}</b>${P.detalhe ? `<small>${FX.esc(P.detalhe)}</small>` : ""}</div></div>
+        <div class="in-bt">${FX.esc(P.botao || "Instalar")}</div>
+        <div class="in-tr"><i></i></div>
+        <div class="in-ok">${FX.icone("feito", C.destaque, 38)}<span>${FX.esc(P.texto_pronto || "instalado")}</span></div>
+      </div></div>
+      <div class="in-onda" style="left:${BX}px;top:${BY}px"></div>
+      <svg class="in-cur" viewBox="0 0 24 24" style="left:${BX - 8}px;top:${BY - 6}px"><path d="M3 2l17 9-7 2-3 7z"/></svg>`;
+    FX.poe(box, LARG, ALT, P.lugar);
+
+    const tE = FX.nP("entra"), tC = FX.nP(P.palavra_clique || "clique"), tP = FX.nP(P.palavra_pronto || "pronto");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.some - 0.1), DUR - RITMO.some - 2 / 30);
+    const win = box.querySelector(".in-win"), cur = box.querySelector(".in-cur"), bt = box.querySelector(".in-bt");
+    tl.set(box, { opacity: 1 }, tE);
+    // Entrada: a janela nasce do ponto do clique.
+    FX.ft(tl, win, { scale: 0.04, opacity: 0 }, { scale: 1, opacity: 1, duration: RITMO.nasce, ease: "back.out(1.4)" }, tE);
+    // O cursor entra de baixo à direita e chega ao botão logo antes da palavra do clique.
+    const tA = Math.max(tE + RITMO.nasce, tC - RITMO.anda);
+    FX.ft(tl, cur, { x: 260, y: 220, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: Math.min(RITMO.anda, tC - tA + 0.001), ease: "power2.inOut" }, tA);
+    // Clique: o botão afunda, a onda sai do ponto.
+    FX.ft(tl, bt, { scale: 1 }, { scale: 0.94, duration: RITMO.clique, yoyo: true, repeat: 1, ease: "power2.out" }, tC);
+    FX.ft(tl, cur, { scale: 1 }, { scale: 0.85, duration: RITMO.clique, yoyo: true, repeat: 1 }, tC);
+    FX.ft(tl, box.querySelector(".in-onda"), { scale: 0.3, opacity: 0.9 }, { scale: 3.2, opacity: 0, duration: RITMO.onda, ease: "power2.out" }, tC);
+    // A barra enche do clique até a palavra de pronto.
+    const barra = box.querySelector(".in-tr i");
+    FX.ft(tl, barra, { scaleX: 0 }, { scaleX: 1, duration: Math.max(0.2, tP - tC - 0.05), ease: "power1.inOut" }, tC + 0.05);
+    // Pronto: o ✓ aparece e a barra brilha uma vez.
+    const ok = box.querySelector(".in-ok");
+    FX.ft(tl, ok, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: RITMO.ok, ease: "power3.out" }, tP);
+    FX.ft(tl, box.querySelector(".in-tr"), { boxShadow: `0 0 0px ${FX.rgba(C.destaque, 0)}` }, { boxShadow: `0 0 26px ${FX.rgba(C.destaque, 0.9)}`, duration: 0.18, yoyo: true, repeat: 1 }, tP);
+    // Saída: a janela volta para o ponto do botão, o cursor some junto.
+    tl.to(win, { scale: 0.04, opacity: 0, duration: RITMO.some, ease: "power3.in" }, tS);
+    tl.to(cur, { opacity: 0, duration: RITMO.some * 0.6 }, tS);
+    tl.set(box, { opacity: 0 }, tS + RITMO.some + 0.02);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,151 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Motion Studio",
+ "ordem": 60,
+ "ordem_categorias": [
+  "Kit",
+  "Demo-reel",
+  "Trechos do demo-reel"
+ ],
+ "fonte": "estudio-video/motion-studio (kit/ + examples/demo-reel.html)",
+ "ticket": "OPR-82",
+ "itens": [
+  {
+   "codigo": "video:motion:kit-cena-base",
+   "nome": "Cena-base do kit (título + assinatura)",
+   "categoria": "Kit",
+   "o_que_faz": "Título que sobe por linhas mascaradas, íris que cobre a tela e marca com mola + assinatura. É o ponto de partida de toda cena do Motion Studio (tokens, roteiro, som e blur já no lugar).",
+   "quando_usar": "para começar qualquer vinheta, intro ou assinatura animada do zero",
+   "estado": "testado (kit oficial do Motion Studio)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/motion-studio/kit/template.html",
+   "cena": ".claude/skills/estudio-video/motion-studio/kit/template.html",
+   "trecho_s": null,
+   "como_usar": "Copie os 5 arquivos de motion-studio/kit/ para a pasta do projeto (nunca reescreva o kit), parta da cena indicada e renderize com node kit/render.mjs <cena>.html --sizes 1920x1080,1080x1920. Leia o SKILL.md do motion-studio (seção 0) e references/inteligencia/00_LEIA-PRIMEIRO.md antes de um vídeo de verdade.",
+   "previa": {
+    "tipo": "video",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:motion:demo-reel",
+   "nome": "Showreel de exemplo (13 s)",
+   "categoria": "Demo-reel",
+   "o_que_faz": "Showreel completo do kit: tipografia cinética, logo por partículas, fluxo de UI, gráfico e whip pan, com trilha sincronizada no render final. Régua de qualidade e de organização de código.",
+   "quando_usar": "quando o pedido é showreel, vídeo de lançamento ou 'algo nível estúdio' e você quer a referência inteira",
+   "estado": "testado (kit oficial do Motion Studio)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/motion-studio/examples/demo-reel.html",
+   "cena": ".claude/skills/estudio-video/motion-studio/examples/demo-reel.html",
+   "trecho_s": null,
+   "como_usar": "Copie os 5 arquivos de motion-studio/kit/ para a pasta do projeto (nunca reescreva o kit), parta da cena indicada e renderize com node kit/render.mjs <cena>.html --sizes 1920x1080,1080x1920. Leia o SKILL.md do motion-studio (seção 0) e references/inteligencia/00_LEIA-PRIMEIRO.md antes de um vídeo de verdade.",
+   "previa": {
+    "tipo": "video",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:motion:demo-abertura",
+   "nome": "Abertura em tipografia cinética",
+   "categoria": "Trechos do demo-reel",
+   "o_que_faz": "Palavras grandes entram em ritmo, com serifa itálica de acento: o trecho 'abre' do demo-reel.",
+   "quando_usar": "abertura de vídeo, intro de aula ou promo que começa pela frase",
+   "estado": "testado (kit oficial do Motion Studio) (trecho 0–2.55 s)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/motion-studio/examples/demo-reel.html",
+   "cena": ".claude/skills/estudio-video/motion-studio/examples/demo-reel.html",
+   "trecho_s": [
+    0,
+    2.55
+   ],
+   "como_usar": "Copie os 5 arquivos de motion-studio/kit/ para a pasta do projeto (nunca reescreva o kit), parta da cena indicada e renderize com node kit/render.mjs <cena>.html --sizes 1920x1080,1080x1920. Leia o SKILL.md do motion-studio (seção 0) e references/inteligencia/00_LEIA-PRIMEIRO.md antes de um vídeo de verdade.",
+   "previa": {
+    "tipo": "video",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:motion:demo-logo",
+   "nome": "Logo por partículas",
+   "categoria": "Trechos do demo-reel",
+   "o_que_faz": "Partículas se juntam e formam a marca: o trecho 'logo' do demo-reel.",
+   "quando_usar": "logo animada, vinheta de marca, assinatura no fim do vídeo",
+   "estado": "testado (kit oficial do Motion Studio) (trecho 2.4–4.98 s)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/motion-studio/examples/demo-reel.html",
+   "cena": ".claude/skills/estudio-video/motion-studio/examples/demo-reel.html",
+   "trecho_s": [
+    2.4,
+    4.98
+   ],
+   "como_usar": "Copie os 5 arquivos de motion-studio/kit/ para a pasta do projeto (nunca reescreva o kit), parta da cena indicada e renderize com node kit/render.mjs <cena>.html --sizes 1920x1080,1080x1920. Leia o SKILL.md do motion-studio (seção 0) e references/inteligencia/00_LEIA-PRIMEIRO.md antes de um vídeo de verdade.",
+   "previa": {
+    "tipo": "video",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:motion:demo-ui",
+   "nome": "Fluxo de UI (produto na tela)",
+   "categoria": "Trechos do demo-reel",
+   "o_que_faz": "Card de interface que entra, é preenchido e responde, como um app sendo usado: o trecho 'ui' do demo-reel.",
+   "quando_usar": "promo de app, SaaS ou ferramenta: mostrar o produto funcionando sem gravar a tela",
+   "estado": "testado (kit oficial do Motion Studio) (trecho 4.85–9.02 s)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/motion-studio/examples/demo-reel.html",
+   "cena": ".claude/skills/estudio-video/motion-studio/examples/demo-reel.html",
+   "trecho_s": [
+    4.85,
+    9.02
+   ],
+   "como_usar": "Copie os 5 arquivos de motion-studio/kit/ para a pasta do projeto (nunca reescreva o kit), parta da cena indicada e renderize com node kit/render.mjs <cena>.html --sizes 1920x1080,1080x1920. Leia o SKILL.md do motion-studio (seção 0) e references/inteligencia/00_LEIA-PRIMEIRO.md antes de um vídeo de verdade.",
+   "previa": {
+    "tipo": "video",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:motion:demo-dados",
+   "nome": "Gráfico que cresce",
+   "categoria": "Trechos do demo-reel",
+   "o_que_faz": "Grade e linha de gráfico que se desenham com o número: o trecho 'dados' do demo-reel.",
+   "quando_usar": "resultado, crescimento, prova com número",
+   "estado": "testado (kit oficial do Motion Studio) (trecho 9–10.85 s)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/motion-studio/examples/demo-reel.html",
+   "cena": ".claude/skills/estudio-video/motion-studio/examples/demo-reel.html",
+   "trecho_s": [
+    9.0,
+    10.85
+   ],
+   "como_usar": "Copie os 5 arquivos de motion-studio/kit/ para a pasta do projeto (nunca reescreva o kit), parta da cena indicada e renderize com node kit/render.mjs <cena>.html --sizes 1920x1080,1080x1920. Leia o SKILL.md do motion-studio (seção 0) e references/inteligencia/00_LEIA-PRIMEIRO.md antes de um vídeo de verdade.",
+   "previa": {
+    "tipo": "video",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:motion:demo-fim",
+   "nome": "Fechamento com whip pan",
+   "categoria": "Trechos do demo-reel",
+   "o_que_faz": "Passagem rápida com borrão de movimento e cartão final: o trecho 'fim' do demo-reel.",
+   "quando_usar": "fim de vídeo, chamada final, troca rápida de cena",
+   "estado": "testado (kit oficial do Motion Studio) (de 10.5 s ao fim)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/motion-studio/examples/demo-reel.html",
+   "cena": ".claude/skills/estudio-video/motion-studio/examples/demo-reel.html",
+   "trecho_s": [
+    10.5,
+    null
+   ],
+   "como_usar": "Copie os 5 arquivos de motion-studio/kit/ para a pasta do projeto (nunca reescreva o kit), parta da cena indicada e renderize com node kit/render.mjs <cena>.html --sizes 1920x1080,1080x1920. Leia o SKILL.md do motion-studio (seção 0) e references/inteligencia/00_LEIA-PRIMEIRO.md antes de um vídeo de verdade.",
+   "previa": {
+    "tipo": "video",
+    "externo": true
+   }
+  }
+ ]
+}

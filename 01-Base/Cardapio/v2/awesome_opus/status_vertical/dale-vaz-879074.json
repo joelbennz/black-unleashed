@@ -1,0 +1,7 @@
+{
+ "slug": "dale-vaz-879074",
+ "ok": true,
+ "tentativas": 2,
+ "acerto": "quase",
+ "obs": "Versão corrigida da devolvida na revisão (o arquivo vertical anterior não existia no disco, recriei a partir do pedido e do 16:9). Olhei 10 quadros do mp4, incluindo o mergulho: a janela alvo ocupa x 65–929 e y ≈277–1470, dentro de M.safe; vizinhas somem nos primeiros 45% do mergulho; painel nasce grande e aceso; celular com lista em 44 px. Limite: durante o recuo, janelas em movimento têm motion blur e as vizinhas reaparecem por pouco tempo fora da área segura em escala reduzida."
+}

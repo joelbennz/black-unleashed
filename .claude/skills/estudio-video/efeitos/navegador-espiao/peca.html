@@ -1,0 +1,121 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- navegador-espiao (Navegador de pesquisa). Sobreposição 1080 x 1920 com alfa. A janela de um navegador genérico abre
+     como a tampa de um notebook (deitada para trás, levanta até ficar de pé); a busca é digitada letra a letra na
+     barra; cada resultado entra na sua palavra com a miniatura (imagem real da cena ou ícone do tipo) e a etiqueta do
+     tipo (anúncio · vídeo · página). Se os resultados mudam de aba, a aba acende. Na saída, a tampa fecha de novo. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ne { position: absolute; opacity: 0; }
+    .ne-pers { position: absolute; inset: 0; perspective: 1700px; perspective-origin: 50% 100%; }
+    .ne-win { position: absolute; inset: 0; background: var(--panel); border: var(--fio) solid var(--line2); border-radius: var(--raio);
+      overflow: hidden; transform-origin: 50% 100%; box-shadow: 0 34px 90px rgba(var(--bg-rgb), .7); }
+    .ne-abas { display: flex; align-items: flex-end; gap: 6px; height: 70px; padding: 0 20px; background: var(--bg2); border-bottom: var(--fio) solid var(--line); }
+    .ne-pt { display: flex; gap: 10px; margin-right: 14px; align-self: center; }
+    .ne-pt i { width: 14px; height: 14px; border-radius: 50%; background: var(--line2); }
+    .ne-aba { height: 52px; padding: 0 24px; display: flex; align-items: center; border-radius: calc(var(--raio) * .6 + 4px) calc(var(--raio) * .6 + 4px) 0 0;
+      font: var(--w-apoio) 24px/1 var(--f-apoio), sans-serif; color: var(--dim); white-space: nowrap; max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+    .ne-aba.on { background: var(--panel); color: var(--ink); }
+    .ne-url { display: flex; align-items: center; gap: 18px; margin: 22px 26px 8px; height: 82px; padding: 0 24px; border-radius: 999px;
+      background: var(--panel2); border: 2px solid rgba(var(--destaque-rgb), .5); }
+    .ne-q { font: var(--w-apoio) 32px/1 var(--f-apoio), sans-serif; color: var(--ink); white-space: nowrap; overflow: hidden; }
+    .ne-car { width: 3px; height: 38px; background: var(--destaque); margin-left: -12px; }
+    .ne-res { display: flex; align-items: center; gap: 22px; margin: 14px 26px 0; padding: 14px; height: 140px; border-radius: var(--raio);
+      background: rgba(var(--ink-rgb), .04); border: 1px solid var(--line); opacity: 0; }
+    .ne-mini { flex: none; width: 176px; height: 110px; border-radius: calc(var(--raio) * .6 + 2px); overflow: hidden; background: var(--panel2);
+      display: flex; align-items: center; justify-content: center; }
+    .ne-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ne-txt { flex: 1; min-width: 0; }
+    .ne-txt b { display: block; font: var(--w-apoio) 31px/1.15 var(--f-apoio), sans-serif; color: var(--ink);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .ne-txt small { display: block; margin-top: 8px; font: var(--w-rotulo) 21px/1 var(--f-rotulo), monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+    .ne-tag { flex: none; padding: 10px 16px; border-radius: 999px; background: var(--destaque); color: var(--bg);
+      font: 700 20px/1 var(--f-rotulo), monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .ne-src { display: none; }
+    .ne-lista { position: relative; overflow: hidden; }
+    .ne-rolo { position: relative; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-ne" class="ne"></div>
+      <img id="__ID__-m0" class="ne-src" src="{{midia.img0}}" alt="" />
+      <img id="__ID__-m1" class="ne-src" src="{{midia.img1}}" alt="" />
+      <img id="__ID__-m2" class="ne-src" src="{{midia.img2}}" alt="" />
+      <img id="__ID__-m3" class="ne-src" src="{{midia.img3}}" alt="" />
+      <img id="__ID__-m4" class="ne-src" src="{{midia.img4}}" alt="" />
+      <img id="__ID__-m5" class="ne-src" src="{{midia.img5}}" alt="" />
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ abre: 0.55, digita: 1.0, res: 0.3, fecha: 0.4 }, P.ritmo);
+    const C = M.cores, LARG = 860;
+    const box = FX.$("#" + ID + "-ne");
+    const res = (P.resultados || []).slice(0, 5);
+    const abas = P.abas && P.abas.length ? P.abas : ["Pesquisa"];
+    const ICO = { "anúncio": "megafone", anuncio: "megafone", "vídeo": "video", video: "video", "página": "pagina", pagina: "pagina" };
+    box.innerHTML = `<div class="ne-pers"><div class="ne-win">
+      <div class="ne-abas"><span class="ne-pt"><i></i><i></i><i></i></span>${abas.map((a, i) => `<span class="ne-aba${i ? "" : " on"}">${FX.esc(a)}</span>`).join("")}</div>
+      <div class="ne-url">${FX.icone("busca", C.destaque, 40)}<span class="ne-q"></span><span class="ne-car"></span></div>
+      <div class="ne-lista"><div class="ne-rolo">${res.map((r) => `<div class="ne-res"><div class="ne-mini">${r.imagem ? "" : FX.icone(ICO[r.tipo] || "pagina", C.destaque, 60)}</div>
+        <div class="ne-txt"><b>${FX.esc(r.titulo)}</b>${r.detalhe ? `<small>${FX.esc(r.detalhe)}</small>` : ""}</div>
+        ${r.tipo ? `<span class="ne-tag">${FX.esc(r.tipo)}</span>` : ""}</div>`).join("")}</div></div>
+    </div></div>`;
+    // Miniaturas reais: a imagem preparada pelo montador (midia.<chave>) vai para dentro do cartão do resultado.
+    box.querySelectorAll(".ne-res").forEach((el, i) => {
+      const r = res[i];
+      if (!r.imagem) return;
+      const k = ["img0", "img1", "img2", "img3", "img4", "img5"].indexOf(r.imagem);
+      const img = k >= 0 ? document.getElementById(ID + "-m" + k) : null;
+      if (!img) throw new Error(`navegador-espiao: resultado ${i + 1} pede a imagem "${r.imagem}", que não está em midia (use img0 a img5)`);
+      img.className = "";
+      el.querySelector(".ne-mini").appendChild(img);
+    });
+    // Altura livre sem cair abaixo da escala mínima; sem lugar para todos, a lista rola e mostra sempre o último que entrou.
+    const LIV = P.area ? FX.altLivre(LARG) : Math.max(FX.altLivre(LARG), (FX.BAIXO - Math.max(FX.R.queixo, FX.R.zona[3]) - 24) / FX.escalaMin());
+    const FIXO = 70 + 22 + 82 + 8 + 30, ROW = 154;
+    const VH = Math.max(ROW * 1.5, Math.min(res.length * ROW, LIV - FIXO));
+    box.querySelector(".ne-lista").style.height = VH + "px";
+    const ALT = FIXO + VH;
+    FX.poe(box, LARG, ALT, P.lugar);
+
+    const tE = FX.nP("entra"), tB = FX.nP("busca");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.fecha - 0.1), DUR - RITMO.fecha - 2 / 30);
+    const win = box.querySelector(".ne-win");
+    tl.set(box, { opacity: 1 }, tE);
+    // Entrada: a tampa levanta (deitada para trás, gira no eixo de baixo até ficar de pé).
+    FX.ft(tl, win, { rotationX: -78, opacity: 0.2 }, { rotationX: 0, opacity: 1, duration: RITMO.abre, ease: "back.out(1.1)" }, tE);
+    // A busca, letra a letra, com o cursor piscando enquanto digita.
+    const q = box.querySelector(".ne-q"), texto = String(P.busca || "");
+    const tDig = Math.min(RITMO.digita, Math.max(0.3, (res.length ? FX.nP(res[0].palavra) : tS) - tB - 0.15));
+    const o = { n: 0 };
+    FX.ft(tl, o, { n: 0 }, { n: texto.length, duration: tDig, ease: "none", onUpdate: () => { q.textContent = texto.slice(0, Math.round(o.n)); } }, tB);
+    const car = box.querySelector(".ne-car");
+    FX.ft(tl, car, { opacity: 1 }, { opacity: 0, duration: 0.25, ease: "steps(1)", yoyo: true, repeat: Math.max(1, Math.floor((tS - tE) / 0.5)) }, tE);
+    // Resultados: cada um na sua palavra; a etiqueta do tipo bate logo depois. Aba nova acende quando o resultado é de outra aba.
+    const abasEl = box.querySelectorAll(".ne-aba");
+    let abaAtual = 0;
+    box.querySelectorAll(".ne-res").forEach((el, i) => {
+      const r = res[i], t0 = FX.nP(r.palavra);
+      if (r.aba != null && r.aba !== abaAtual && abasEl[r.aba]) {
+        tl.set(abasEl[abaAtual], { attr: { class: "ne-aba" } }, t0 - 0.05);
+        tl.set(abasEl[r.aba], { attr: { class: "ne-aba on" } }, t0 - 0.05);
+        abaAtual = r.aba;
+      }
+      if ((i + 1) * ROW > VH) {
+        const rolo = box.querySelector(".ne-rolo");
+        FX.ft(tl, rolo, { y: -Math.max(0, i * ROW - VH) }, { y: -((i + 1) * ROW - VH), duration: 0.3, ease: "power2.inOut" }, Math.max(0, t0 - 0.3));
+      }
+      FX.ft(tl, el, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: RITMO.res, ease: "power3.out" }, t0);
+      const tag = el.querySelector(".ne-tag");
+      if (tag) FX.ft(tl, tag, { scale: 1.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "power3.out" }, t0 + 0.2);
+    });
+    // Saída: a tampa fecha para trás e a janela inteira some junto.
+    tl.to(win, { rotationX: -78, opacity: 0, duration: RITMO.fecha, ease: "power3.in" }, tS);
+    tl.set(box, { opacity: 0 }, tS + RITMO.fecha + 0.02);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,19 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "transformacao",
+  "duracao": 5.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": false },
+  "T": { "entra": 1.2, "sai": 3.8 },
+  "midia": {
+    "bruto": { "src": "$BRUTO", "de": 0 },
+    "refeito": { "src": "$REFEITO", "de": 0 }
+  },
+  "rotulo": "",
+  "_como_preencher": {
+    "T": "entra = palavra em que a imagem vira; sai = palavra em que volta (relativo ao início da cena)",
+    "midia.bruto": "corte do trecho (de = início da cena no corte)",
+    "midia.refeito": "O MESMO trecho, com a mesma duração e o mesmo começo, refeito em outro estilo (3D, luz, quadrinho, 2D...) com a boca batendo. É geração paga: só com o ok do gasto no ticket, custo estimado antes, teste em baixa. Sem esse arquivo, troque de peça",
+    "rotulo": "opcional: etiqueta curta no topo (ex. 'versão 3D'); vazio = sem etiqueta",
+    "ritmo": "opcional: {fusao: s (0,3)}"
+  }
+}

@@ -1,0 +1,26 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda caderno (Caderno). Sobreposição 1080 x 1920 com alfa, uma por vídeo. Serifa de texto (marca sem serifa: a fonte de apoio), branca, frase normal (não caixa alta), quieta, como nota de rodapé de filme. Fade curto por frase. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .cd .fx-linha { font: var(--w-texto) 54px/1.28 var(--f-texto), serif; color: var(--ink); text-shadow: 0 4px 26px rgba(var(--bg-rgb), .7), 0 1px 3px rgba(var(--bg-rgb), .6); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    FX.legenda(tl, {
+      classe: "cd", maxCar: 28, saidaPropria: true,
+      frase: (tl, el, f) => {
+        const t0 = Math.max(0, f.ini - 2 / 30);
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out" }, t0);
+        tl.to(el, { opacity: 0, duration: 0.2, ease: "power1.in" }, Math.max(t0 + 0.2, f.fim - 0.2));
+      },
+    }, DUR);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,u=x=>x*S;const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const F="'Helvetica Neue',Arial,sans-serif",SF="Georgia,serif",MO="ui-monospace,Menlo,monospace";
+const K=(t,k,e=E.inOutCubic)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*e((t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const txt=(s,x,y,px,col,w=700,fam=F,al="center")=>{g.font=w+" "+u(px)+"px "+fam;g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+const rr=(x,y,w,h,r,fill,st,lw)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,r));if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||1;g.stroke()}};
+const circ=(x,y,r,fill)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fillStyle=fill;g.fill()};
+const DUR=6;
+
+const bg=['#ff4d6d','#4da3ff','#ffd23f','#3ddc97','#b57cff','#ff9f1c'],wd=['ouça','tudo','o que','importa','sem','pausa','um','app','novo','para','ouvir','melhor'];
+function render(t){
+ const ft=M.frameT(t),n=Math.min(11,Math.floor(ft/0.5+1e-6)),fr=(ft-n*0.5)/0.5;
+ g.fillStyle='#0c0c14';g.fillRect(0,0,W,H);
+ txt('120',W*0.2,H*0.4,200,bg[n%6],800);txt('BPM',W*0.2,H*0.64,80,'#fff',700);
+ for(let k=0;k<12;k++)circ(W*0.06+k*W*0.032,H*0.82,u(k<=n?12:7),k<=n?bg[k%6]:'#444');
+ const ph=H*0.9,pw=ph*9/16,px0=W*0.62-pw/2,py=H*0.05,z=1+0.07*(1-E.outExpo(M.seg(fr,0,0.4)));
+ g.save();g.beginPath();g.roundRect(px0,py,pw,ph,u(36));g.clip();g.translate(px0+pw/2,py+ph/2);g.scale(z,z);g.translate(-px0-pw/2,-py-ph/2);
+ g.fillStyle=bg[n%6];g.fillRect(px0,py,pw,ph);
+ g.fillStyle='rgba(255,255,255,.35)';const sh=n%3;if(sh==0)circ(px0+pw/2,py+ph*0.35,pw*0.32,'rgba(255,255,255,.35)');else if(sh==1){for(let i=0;i<5;i++)g.fillRect(px0+pw*0.1+i*pw*0.17,py+ph*0.55-ph*(0.1+0.25*Math.abs(Math.sin(n*2+i))),pw*0.1,ph*(0.1+0.25*Math.abs(Math.sin(n*2+i))))}else{g.fillRect(px0,py+ph*0.2,pw,ph*0.12);g.fillRect(px0,py+ph*0.38,pw*0.6,ph*0.12)}
+ g.restore();
+ rr(px0,py,pw,ph,u(36),null,'#fff',u(8));
+ const w=wd[n];rr(px0+pw*0.08,py+ph*0.66,pw*0.84,ph*0.14,u(14),'rgba(0,0,0,.75)');txt(w,px0+pw/2,py+ph*0.73,64,'#fff',800);
+ rr(px0+pw*0.1,py+ph*0.92,pw*0.8*((n+fr)/12),u(8),u(4),'#fff');
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

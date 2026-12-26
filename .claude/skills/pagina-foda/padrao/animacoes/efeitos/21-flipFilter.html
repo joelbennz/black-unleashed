@@ -1,0 +1,49 @@
+<!--
+  Efeito 21 · Filtro de galeria (Listas e layout)
+  O mesmo FLIP aplicado a esconder e mostrar: os itens que ficam deslizam suavemente para as vagas que abriram.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.flipFilter(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="flipFilter">
+        <div class="vm-filter-zone">
+          <div class="vm-filter-bar">
+            <button class="vm-chip on" data-f="todos">todos</button>
+            <button class="vm-chip" data-f="marca">marca</button>
+            <button class="vm-chip" data-f="web">web</button>
+          </div>
+          <div class="vm-filter-grid">
+            <div class="vm-filter-cell" data-c="marca">marca</div><div class="vm-filter-cell" data-c="web">web</div>
+            <div class="vm-filter-cell" data-c="marca">marca</div><div class="vm-filter-cell" data-c="web">web</div>
+            <div class="vm-filter-cell" data-c="marca">marca</div><div class="vm-filter-cell" data-c="web">web</div>
+          </div>
+        </div>
+      </div>
+
+<script>
+/* 21 */ FX.flipFilter = function (box) {
+    var chips = box.querySelectorAll(".vm-chip");
+    var cells = Array.prototype.slice.call(box.querySelectorAll(".vm-filter-cell"));
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        chips.forEach(function (c) { c.classList.remove("on"); });
+        chip.classList.add("on");
+        var f = chip.getAttribute("data-f");
+        var before = cells.map(function (c) { return c.getBoundingClientRect(); });
+        cells.forEach(function (c) { c.classList.toggle("off", f !== "todos" && c.getAttribute("data-c") !== f); });
+        cells.forEach(function (c, i) {
+          if (c.classList.contains("off")) return;
+          var a = before[i], b = c.getBoundingClientRect();
+          var dx = a.left - b.left, dy = a.top - b.top;
+          if (!dx && !dy) return;
+          c.style.transition = "none"; c.style.transform = "translate(" + dx + "px," + dy + "px)";
+          requestAnimationFrame(function () {
+            c.style.transition = "transform .5s cubic-bezier(.22,1,.36,1)";
+            c.style.transform = "translate(0,0)";
+          });
+        });
+      });
+    });
+  };
+
+  /* 22: janela que nasce do card */
+// ligar: document.querySelectorAll('[data-fx="flipFilter"]').forEach(function (el) { FX.flipFilter(el, { replay: function () {} }); });
+</script>

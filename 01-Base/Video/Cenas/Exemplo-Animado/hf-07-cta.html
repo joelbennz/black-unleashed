@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"/><title>CTA · comenta FRAMES</title></head>
+<body>
+<template id="hf-07-cta-template">
+<style>
+@font-face{font-family:Montserrat;src:url("assets/fonts/Montserrat.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800;font-display:block}
+#hf-07-cta-root{position:absolute;inset:0;overflow:hidden;background:#0c0c0c;font-family:Montserrat;color:#fff}
+#hf-07-cta-root .glow{position:absolute;inset:0;background:radial-gradient(60% 35% at 15% 8%,rgba(255,75,41,.20),rgba(12,12,12,0) 70%),radial-gradient(60% 35% at 90% 95%,rgba(53,98,221,.24),rgba(12,12,12,0) 70%)}
+#hf-07-cta-root .scr{position:absolute;inset:0;visibility:hidden}
+#hf-07-cta-root .h{position:absolute;left:150px;width:780px;text-align:center;font-weight:900;line-height:1.0;letter-spacing:-1px;text-transform:uppercase}
+#hf-07-cta-root .g{background:linear-gradient(100deg,#FFC351,#FF4B29 45%,#FF0296);-webkit-background-clip:text;background-clip:text;color:transparent}
+#hf-07-cta-root .mono{position:absolute;font-family:"JetBrains Mono";font-weight:700;color:rgba(255,255,255,.55);font-size:30px;white-space:nowrap}
+#hf-07-cta-root .card{position:absolute;border-radius:28px;background:#161616;box-shadow:0 0 0 2px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.55)}
+#hf-07-cta-root .gb{background:linear-gradient(120deg,#FFC351,#FF4B29,#FF0296,#3562DD)}
+
+#hf-07-cta-root .nb{position:absolute;left:240px;top:640px;width:600px;height:420px}
+#hf-07-cta-root .box{position:absolute;left:150px;top:820px;width:780px;height:130px;border-radius:65px;background:#1a1a1a;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+#hf-07-cta-root .box .av{position:absolute;left:24px;top:25px;width:80px;height:80px;border-radius:50%}
+#hf-07-cta-root .box span{position:absolute;left:130px;top:0;height:130px;line-height:130px;font-family:"JetBrains Mono";font-weight:800;font-size:56px;white-space:nowrap;overflow:hidden;width:0}
+#hf-07-cta-root .arrow{position:absolute;left:490px;top:1000px;width:100px;height:130px}
+#hf-07-cta-root .follow{position:absolute;left:340px;top:1190px;width:400px;height:110px;border-radius:55px;font-weight:900;font-size:46px;line-height:110px;text-align:center;color:#fff;opacity:0}
+#hf-07-cta-root .dm{position:absolute;left:150px;width:780px;text-align:center;top:1350px;font-family:"JetBrains Mono";font-weight:700;font-size:38px;color:rgba(255,255,255,.7);opacity:0}
+
+</style>
+<div id="hf-07-cta-root" data-composition-id="hf-07-cta" data-width="1080" data-height="1920" data-duration="4.07">
+<div class="glow"></div>
+
+<div class="scr s1">
+  <svg class="nb" viewBox="0 0 600 420"><rect x="70" y="20" width="460" height="300" rx="24" fill="#1a1a1a" stroke="#f4ece2" stroke-width="10"/><rect x="100" y="60" width="200" height="22" rx="11" fill="#FF0296"/><rect x="100" y="110" width="320" height="18" rx="9" fill="rgba(255,255,255,.25)"/><rect x="100" y="150" width="260" height="18" rx="9" fill="rgba(255,255,255,.25)"/><path d="M20 340 H580 L540 400 H60Z" fill="#f4ece2"/></svg>
+  <div class="h t1" style="top:400px;font-size:110px">QUER VER <span class="g">COMO?</span></div>
+</div>
+<div class="scr s2">
+  <div class="h t1" style="top:420px;font-size:116px">COMENTA <span class="g">"FRAMES"</span></div>
+  <div class="box"><div class="av gb"></div><span class="typ">FRAMES|</span></div>
+  <svg class="arrow" viewBox="0 0 100 130"><path d="M20 10 L50 45 L80 10 M20 60 L50 95 L80 60" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="follow gb">SEGUINDO ✓</div>
+  <div class="dm">passo a passo no direct</div>
+</div>
+</div>
+<script>
+(function () {
+  const ID = "hf-07-cta";
+  const C = Object.assign({ duration: 4.07 }, (window.__scenes || {})[ID] || {});
+  const DUR = C.duration;
+  const tl = gsap.timeline({ paused: true });
+  const R = (s) => "#" + ID + "-root " + s;
+  // A screen is visible from a to b (hard cuts, like the reference).
+  const screen = (s, a, b) => { tl.set(R(s), { visibility: "visible" }, a); if (b < DUR - 0.01) tl.set(R(s), { visibility: "hidden" }, b); };
+  const pop = (s, t, extra = {}) => tl.fromTo(R(s), { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.9)", ...extra }, t);
+  const slam = (s, t) => tl.fromTo(R(s), { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.out" }, t);
+
+  screen(".s1", 0, 0.81 - 0.05);
+  slam(".s1 .t1", 0.04); pop(".nb", 0.15);
+  screen(".s2", 0.81 - 0.05, 99);
+  slam(".s2 .t1", 0.81 - 0.05);
+  pop(".box", 0.81 + 0.1);
+  tl.to(R(".typ"), { width: 260, duration: 0.7, ease: "steps(7)" }, 1.13 - 0.05);
+  tl.fromTo(R(".arrow"), { y: -10, opacity: 0 }, { y: 10, opacity: 1, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, 1.67 - 0.2);
+  tl.fromTo(R(".follow"), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.2)" }, 2.35 - 0.05);
+  tl.to(R(".dm"), { opacity: 1, duration: 0.3 }, 3.68 - 0.6);
+
+  const imgs = [...document.querySelectorAll("#hf-07-cta-root img")];
+  if (imgs.length) ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})[ID] = Promise.all(imgs.map((im) => im.decode().catch(() => console.error(`[${ID}] could not open image ${im.src}`))));
+  window.__timelines["hf-07-cta"] = tl;
+})();
+</script>
+</template>
+</body></html>

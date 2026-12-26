@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000;overflow:hidden}#stage{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:#0b1020;font-family:'Helvetica Neue',Arial,sans-serif}
+</style><script src="_kit/motion.js"></script></head><body><div id="stage"></div><script>
+const {W,H,S}=M,E=M.ease,sg=M.seg,st=M.$('#stage');const DUR=6;
+const cv=M.el('canvas',{width:W,height:H},st);const g=cv.getContext('2d');
+const WW=W/S,HH=H/S,CX=WW/2,CY=HH/2,PI=Math.PI;
+const T=(s,x,y,sz,c,o={})=>{g.font=(o.w||800)+' '+sz+"px 'Helvetica Neue',Arial,sans-serif";g.textAlign=o.a||'center';g.textBaseline='middle';g.globalAlpha=o.al===undefined?1:o.al;g.fillStyle=c;g.fillText(s,x,y);g.globalAlpha=1;};
+const RR=(x,y,w,h,r,f,s,lw)=>{g.beginPath();g.roundRect(x,y,w,h,r);if(f){g.fillStyle=f;g.fill();}if(s){g.strokeStyle=s;g.lineWidth=lw||4;g.stroke();}};
+const CI=(x,y,r,f,s,lw)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,PI*2);if(f){g.fillStyle=f;g.fill();}if(s){g.strokeStyle=s;g.lineWidth=lw||4;g.stroke();}};
+const LN=(a,b,c,d,s,lw)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.strokeStyle=s;g.lineWidth=lw||4;g.stroke();};
+const BG=(c)=>{g.fillStyle=c;g.fillRect(0,0,WW,HH);};
+const oe=(t,a,b)=>E.outExpo(sg(t,a,b)), ob=(t,a,b)=>E.outBack(sg(t,a,b));
+const fade=(t,a,b)=>sg(t,a,b)*(1-sg(t,DUR-0.5,DUR));
+const R=M.rng(4);const lines=[['#7cc4ff',420],['#ffd479',300],['#9bffb0',520],['#ff9ec7',360],['#7cc4ff',460]];
+function render(t){g.setTransform(S,0,0,S,0,0);g.clearRect(0,0,WW,HH);
+BG('#0a0f1f');for(let i=0;i<14;i++){const x=((i*140-t*60)%1960+1960)%1960-120;LN(x,0,x-200,HH,'rgba(124,196,255,0.08)',3);}
+const k=oe(t,0,1.1);
+const w='NOVA FERRAMENTA';const tt=sg(t,0,1.6);
+T('NOVA FERRAMENTA',CX,CY-380+(1-k)*80,120,'#fff',{al:k*(1-sg(t,2.2,2.8)*0)});
+const wp=oe(t,0.9,1.8);const wy=CY+40+(1-wp)*300;
+RR(CX-560,wy-300,1120,600,36,'#131a33','#33406e',5);
+for(let i=0;i<3;i++)CI(CX-500+i*44,wy-262,13,['#ff6b6b','#ffd479','#6bff9b'][i]);
+lines.forEach((L,i)=>{const p=E.outCubic(sg(t,1.8+i*0.35,2.6+i*0.35));RR(CX-500,wy-200+i*80,L[1]*p*1.5,30,15,L[0]);});
+const cur=Math.floor(t*3)%2;if(t>1.8&&t<4.6&&cur)RR(CX-500+lines[Math.min(4,Math.floor((t-1.8)/0.35))][1]*1.5+16,wy-208+Math.min(4,Math.floor((t-1.8)/0.35))*80,14,46,3,'#fff');
+['Rápido','Seguro','Simples'].forEach((s,i)=>{const p=ob(t,3.6+i*0.3,4.3+i*0.3);const x=CX-420+i*420;g.save();g.translate(x,wy+400-p*60);g.scale(p,p);RR(-170,-45,340,90,45,'#7cc4ff');T(s,0,2,56,'#0a0f1f');g.restore();});
+const f=sg(t,5.1,5.5)*(1-sg(t,5.9,6));
+T('[SUA MARCA]',CX,HH-70,58,'#fff',{al:fade(t,4.9,5.3)});
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

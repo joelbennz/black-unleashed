@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,sg=M.seg,u=x=>x*S;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const SF=M.safe,L=SF.left,R=W-SF.right,TP=SF.top,BT=H-SF.bottom,AW=R-L,AH=BT-TP,CX=(L+R)/2,CY=(TP+BT)/2; // área segura 9:16
+const F="'Helvetica Neue',Arial,sans-serif",SE="Georgia,serif",MO="ui-monospace,Menlo,monospace",IM="Impact,'Arial Narrow Bold',sans-serif";
+const DUR=8;
+// texto que encolhe para caber em mx (padrão: largura segura)
+const txt=(s,x,y,px,col,w=700,fam=F,al="center",mx=AW)=>{let p=u(px);g.font=w+" "+p+"px "+fam;const m=g.measureText(s).width;if(m>mx){p*=mx/m;g.font=w+" "+p+"px "+fam}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y);return p};
+const rr=(x,y,w,h,r,fill,st,lw)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)));if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||1;g.stroke()}};
+const circ=(x,y,r,fill,st,lw)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,7);if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||1;g.stroke()}};
+const win=(t,a,b,f=0.25)=>t<a||t>b?0:Math.min(sg(t,a,a+f),1-sg(t,b-f,b));
+const oe=(t,a,b)=>E.outExpo(sg(t,a,b)),ob=(t,a,b)=>E.outBack(sg(t,a,b));
+const cards=['Quem sou','O que faço','Projetos','Contato'],cc=['#ff5a3c','#1b1b1b','#2d6cdf','#f2b705'],tc=['#fff','#fff','#fff','#1b1b1b'];
+function icon(i,col){
+ if(i==0){circ(0,-120,58,col);g.fillStyle=col;g.beginPath();g.ellipse(0,0,100,70,0,Math.PI,0);g.fill()}
+ if(i==1){txt('</>',0,-70,110,col,900,MO)}
+ if(i==2){for(let r=0;r<2;r++)for(let c=0;c<2;c++)rr(-95+c*100,-160+r*100,90,90,16,col)}
+ if(i==3){rr(-100,-150,200,140,18,col);g.strokeStyle=cc[3]==col?'#1b1b1b':cc[i];g.lineWidth=10;g.lineJoin='round';g.beginPath();g.moveTo(-90,-140);g.lineTo(0,-70);g.lineTo(90,-140);g.stroke()}
+}
+function render(t){
+ g.fillStyle='#f4efe6';g.fillRect(0,0,W,H);
+ for(let i=0;i<5;i++)circ(W*(i/4),H*0.5+Math.sin(t+i)*60,u(150),'rgba(255,90,60,0.05)');
+ const h=oe(t,0.1,0.9);g.save();g.globalAlpha=h;g.translate(0,(1-h)*-40);txt('ANA DUARTE',CX,TP+u(70),130,'#1b1b1b',900);txt('designer e desenvolvedora',CX,TP+u(170),48,'#6b645a',500);g.restore();
+ cards.forEach((s,i)=>{const p=ob(t,0.7+i*0.6,1.4+i*0.6);if(p<=0)return;
+  const col=i%2,row=Math.floor(i/2),x=CX+(col?1:-1)*208,y=TP+u(430)+row*u(424)+Math.sin(t*1.6+i)*10;
+  g.save();g.translate(x,y);g.scale(p,p);g.rotate((i%2?1:-1)*0.03);
+  g.shadowColor='rgba(0,0,0,.2)';g.shadowBlur=24;g.shadowOffsetY=10;rr(-200,-200,400,400,34,cc[i]);g.shadowColor='transparent';
+  g.save();g.translate(0,10);icon(i,tc[i]);g.restore();txt(s,0,140,56,tc[i],800,F,'center',340);g.restore()});
+ // faixa escura com a chamada
+ const k=E.outCubic(sg(t,5.0,5.7));g.save();g.globalAlpha=k;g.translate(0,(1-k)*60);
+ rr(L,1335,AW,140,70,'#1b1b1b');txt('Vamos trabalhar juntos?',CX,1405,56,'#f4efe6',800,F,'center',AW-120);g.restore();
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

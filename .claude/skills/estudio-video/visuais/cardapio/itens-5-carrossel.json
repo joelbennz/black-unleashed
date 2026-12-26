@@ -1,0 +1,151 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Carrossel",
+ "ordem_categorias": [
+  "Look com foto",
+  "Look só tipografia"
+ ],
+ "fonte": "estudio-video/carrossel/looks",
+ "ticket": "OPR-78",
+ "itens": [
+  {
+   "codigo": "video:carrossel:bold-agency",
+   "nome": "Bold Agency",
+   "categoria": "Look com foto",
+   "o_que_faz": "Huge heavy lowercase headlines packed tight, one word swapped to a serif italic or circled by hand, on moody warm photos or blocks of cream, rust and oxblood. Feels like a premium creative studio. Best for: agencies, marketers, consultants, founders, service businesses, positioning and brand advice. · formato 3:4 · fontes: Inter Tight, Instrument Serif",
+   "quando_usar": "nichos: agency, marketing, consulting, branding, founders, freelance, b2b, social media management. Peça o carrossel nesse look (carrossel/SKILL.md).",
+   "estado": "pronto (módulo Studio)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/bold-agency",
+   "aviso": "Slide de exemplo com o texto do próprio look e um quadro neutro no lugar da foto.",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "retrato"
+   },
+   "subaba": "Carrossel"
+  },
+  {
+   "codigo": "video:carrossel:bold-creator",
+   "nome": "Bold Creator",
+   "categoria": "Look com foto",
+   "o_que_faz": "Your face fills the slide and a huge white all-caps headline sits above your head, with your handle in small mono type over it. Simple, loud and face-first, like the covers of the big talking-head creators. Best for: creators who talk to camera about AI, tech, business, design, money or fitness. · formato 3:4 · fontes: Archivo, Inter, JetBrains Mono, Instrument Serif, Instrument Serif",
+   "quando_usar": "nichos: ai, tech, business, design, finance, fitness, creator, coaching. Peça o carrossel nesse look (carrossel/SKILL.md).",
+   "estado": "pronto (módulo Studio)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/bold-creator",
+   "aviso": "Slide de exemplo com o texto do próprio look e um quadro neutro no lugar da foto.",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "retrato"
+   },
+   "subaba": "Carrossel"
+  },
+  {
+   "codigo": "video:carrossel:girly-pop",
+   "nome": "Girly Pop",
+   "categoria": "Look com foto",
+   "o_que_faz": "Your candid phone photos full-bleed, with big bold pastel pink and butter-yellow headlines, a handwritten note beside them, and little iPhone bits (a highlighted line with the Copy bar, message bubbles, task chips, a New Message card). Fun, current and confident. Best for: social media managers, creators, day-in-my-life, lifestyle and small business girls. · formato 3:4 · fontes: DM Sans, Nothing You Could Do, Inter, Instrument Serif",
+   "quando_usar": "nichos: social media manager, ugc creator, content creator, lifestyle, day in my life, small business, beauty, fashion, wellness, coaching. Peça o carrossel nesse look (carrossel/SKILL.md).",
+   "estado": "pronto (módulo Studio)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/girly-pop",
+   "aviso": "Slide de exemplo com o texto do próprio look e um quadro neutro no lugar da foto.",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "retrato"
+   },
+   "subaba": "Carrossel"
+  },
+  {
+   "codigo": "video:carrossel:horizon",
+   "nome": "Horizon",
+   "categoria": "Look só tipografia",
+   "o_que_faz": "Dark ground, one giant warm sun rising from the bottom. Loud condensed headlines, a soft serif italic line under them, and the payoff (the prompt, the punchline, the keyword) sitting inside the sun in dark ink. Feels like a movie poster. Best for: tips, prompts, money and results, anything you want to feel big. · formato 3:4 · fontes: Archivo, Instrument Serif, IBM Plex Mono",
+   "quando_usar": "nichos: ai, tech, business, money, marketing, prompts, tips. Peça o carrossel nesse look (carrossel/SKILL.md).",
+   "estado": "pronto (módulo Studio)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/horizon",
+   "aviso": "Slide de exemplo com o texto do próprio look e um quadro neutro no lugar da foto.",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "retrato"
+   },
+   "subaba": "Carrossel"
+  },
+  {
+   "codigo": "video:carrossel:old-money",
+   "nome": "Old Money",
+   "categoria": "Look com foto",
+   "o_que_faz": "Quiet luxury: ivory paper, deep burgundy and forest green, a high-contrast serif in caps paired with a flowing script, lace and double-rule invitation frames, and your photos full-bleed or mounted like prints. Romantic and editorial. Best for: lifestyle, coaching, wedding, interiors, fashion and any brand that wants to feel expensive. · formato 3:4 · fontes: Bodoni Moda, Bodoni Moda, Pinyon Script, La Belle Aurore, Inter",
+   "quando_usar": "nichos: lifestyle, coaching, wedding, interiors, fashion, luxury, beauty, events. Peça o carrossel nesse look (carrossel/SKILL.md).",
+   "estado": "pronto (módulo Studio)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/old-money",
+   "aviso": "Slide de exemplo com o texto do próprio look e um quadro neutro no lugar da foto.",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "retrato"
+   },
+   "subaba": "Carrossel"
+  },
+  {
+   "codigo": "video:carrossel:paper",
+   "nome": "Paper",
+   "categoria": "Look só tipografia",
+   "o_que_faz": "Warm cream paper, one earthy accent colour, clean bold headlines with a serif italic accent word, a thin frame with corner marks. Calm, smart, easy to read. Best for: lists, step by step, how-tos, frameworks, anything people save to come back to. · formato 3:4 · fontes: Space Grotesk, Fraunces, JetBrains Mono",
+   "quando_usar": "nichos: education, coaching, how-to, frameworks, productivity, business, lists. Peça o carrossel nesse look (carrossel/SKILL.md).",
+   "estado": "pronto (módulo Studio)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/paper",
+   "aviso": "Slide de exemplo com o texto do próprio look e um quadro neutro no lugar da foto.",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "retrato"
+   },
+   "subaba": "Carrossel"
+  },
+  {
+   "codigo": "video:carrossel:poster",
+   "nome": "Poster",
+   "categoria": "Look só tipografia",
+   "o_que_faz": "Magazine cover energy on light grid paper. Massive heavy headlines that alternate black and one bright colour, dark cards that look like screenshots dropped onto the page. Best for: hot takes, news, myth busting, quoting an expert, bold claims. · formato 3:4 · fontes: Bricolage Grotesque, Inter, JetBrains Mono",
+   "quando_usar": "nichos: news, hot takes, myth busting, marketing, tech, expert quotes. Peça o carrossel nesse look (carrossel/SKILL.md).",
+   "estado": "pronto (módulo Studio)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/poster",
+   "aviso": "Slide de exemplo com o texto do próprio look e um quadro neutro no lugar da foto.",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "retrato"
+   },
+   "subaba": "Carrossel"
+  },
+  {
+   "codigo": "video:carrossel:soft-studio",
+   "nome": "Soft Studio",
+   "categoria": "Look com foto",
+   "o_que_faz": "Your own photos edge to edge in soft light, with a tall elegant serif, one flowing script word and little touches like sparkles, pill tags and handwritten notes, on blush and warm cream. Calm, feminine and premium. Best for: pilates, yoga, wellness, beauty, fitness coaches, studios and self-care. · formato 3:4 · fontes: Instrument Serif, Instrument Serif, Pinyon Script, Sacramento, Inter",
+   "quando_usar": "nichos: pilates, yoga, wellness, beauty, fitness coaching, studios, self-care, skincare. Peça o carrossel nesse look (carrossel/SKILL.md).",
+   "estado": "pronto (módulo Studio)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/soft-studio",
+   "aviso": "Slide de exemplo com o texto do próprio look e um quadro neutro no lugar da foto.",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "retrato"
+   },
+   "subaba": "Carrossel"
+  }
+ ]
+}

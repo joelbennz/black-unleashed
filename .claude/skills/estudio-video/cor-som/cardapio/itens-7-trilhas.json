@@ -1,0 +1,1236 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Trilhas",
+ "ordem_categorias": [
+  "Calma",
+  "Batida calma (lo-fi)",
+  "Alegre",
+  "Balanço",
+  "Corporativa",
+  "Emoção",
+  "Hip-hop",
+  "Tensão"
+ ],
+ "fonte": "05-Midia/Banco-Premium + 05-Midia/Banco-Estudio (catalogo/)",
+ "ticket": "OPR-77",
+ "itens": [
+  {
+   "codigo": "video:trilha:holizna-boredom",
+   "nome": "Boredom · lo-fi bem calmo",
+   "categoria": "Calma",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 21.0 s; -12.98 LUFS; 170.6 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "reflexão, bastidor, história pessoal",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/calma/holizna-boredom.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-boredom",
+   "codigo_banco": "banco:estudio:trilha:holizna-boredom",
+   "palavras_chave": [
+    "calmo",
+    "tranquilo",
+    "reflexão",
+    "história",
+    "suave"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 170.6
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-first-snow",
+   "nome": "First Snow · lo-fi bem calmo",
+   "categoria": "Calma",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 10.0 s; -16.09 LUFS; 174.1 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "reflexão, bastidor, história pessoal",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/calma/holizna-first-snow.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-first-snow",
+   "codigo_banco": "banco:estudio:trilha:holizna-first-snow",
+   "palavras_chave": [
+    "calmo",
+    "tranquilo",
+    "reflexão",
+    "história",
+    "suave"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 174.1
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-ghosts",
+   "nome": "Ghosts · lo-fi bem calmo",
+   "categoria": "Calma",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 9.5 s; -10.39 LUFS; 90.3 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "reflexão, bastidor, história pessoal",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/calma/holizna-ghosts.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-ghosts",
+   "codigo_banco": "banco:estudio:trilha:holizna-ghosts",
+   "palavras_chave": [
+    "calmo",
+    "tranquilo",
+    "reflexão",
+    "história",
+    "suave"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 90.3
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-glad-to-be-stuck-inside",
+   "nome": "Glad To Be Stuck Inside · lo-fi bem calmo",
+   "categoria": "Calma",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 13.5 s; -14.74 LUFS; 160.9 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "reflexão, bastidor, história pessoal",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/calma/holizna-glad-to-be-stuck-inside.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-glad-to-be-stuck-inside",
+   "codigo_banco": "banco:estudio:trilha:holizna-glad-to-be-stuck-inside",
+   "palavras_chave": [
+    "calmo",
+    "tranquilo",
+    "reflexão",
+    "história",
+    "suave"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 160.9
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-laundry-on-the-wire",
+   "nome": "Laundry On The Wire · lo-fi bem calmo",
+   "categoria": "Calma",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 11.0 s; -17.25 LUFS; 180.0 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "reflexão, bastidor, história pessoal",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/calma/holizna-laundry-on-the-wire.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-laundry-on-the-wire",
+   "codigo_banco": "banco:estudio:trilha:holizna-laundry-on-the-wire",
+   "palavras_chave": [
+    "calmo",
+    "tranquilo",
+    "reflexão",
+    "história",
+    "suave"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 180.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-love",
+   "nome": "Love · lo-fi bem calmo",
+   "categoria": "Calma",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 32.5 s; -14.43 LUFS; 187.9 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "reflexão, bastidor, história pessoal",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/calma/holizna-love.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-love",
+   "codigo_banco": "banco:estudio:trilha:holizna-love",
+   "palavras_chave": [
+    "calmo",
+    "tranquilo",
+    "reflexão",
+    "história",
+    "suave"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 187.9
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-morning-coffee",
+   "nome": "Morning Coffee · lo-fi bem calmo",
+   "categoria": "Calma",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 10.5 s; -12.24 LUFS; 192.0 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "reflexão, bastidor, história pessoal",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/calma/holizna-morning-coffee.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-morning-coffee",
+   "codigo_banco": "banco:estudio:trilha:holizna-morning-coffee",
+   "palavras_chave": [
+    "calmo",
+    "tranquilo",
+    "reflexão",
+    "história",
+    "suave"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 192.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-night-driving",
+   "nome": "Night Driving · lo-fi bem calmo",
+   "categoria": "Calma",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 8.0 s; -12.58 LUFS; 131.3 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "reflexão, bastidor, história pessoal",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/calma/holizna-night-driving.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-night-driving",
+   "codigo_banco": "banco:estudio:trilha:holizna-night-driving",
+   "palavras_chave": [
+    "calmo",
+    "tranquilo",
+    "reflexão",
+    "história",
+    "suave"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 131.3
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-so-broke",
+   "nome": "So Broke · lo-fi bem calmo",
+   "categoria": "Calma",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 10.5 s; -10.35 LUFS; 222.0 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "reflexão, bastidor, história pessoal",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/calma/holizna-so-broke.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-so-broke",
+   "codigo_banco": "banco:estudio:trilha:holizna-so-broke",
+   "palavras_chave": [
+    "calmo",
+    "tranquilo",
+    "reflexão",
+    "história",
+    "suave"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 222.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-vintage",
+   "nome": "Vintage · lo-fi bem calmo",
+   "categoria": "Calma",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 11.5 s; -11.28 LUFS; 174.0 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "reflexão, bastidor, história pessoal",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/calma/holizna-vintage.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-vintage",
+   "codigo_banco": "banco:estudio:trilha:holizna-vintage",
+   "palavras_chave": [
+    "calmo",
+    "tranquilo",
+    "reflexão",
+    "história",
+    "suave"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 174.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-windows-down",
+   "nome": "Windows Down · lo-fi bem calmo",
+   "categoria": "Calma",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 6.5 s; -13.75 LUFS; 165.8 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "reflexão, bastidor, história pessoal",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/calma/holizna-windows-down.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-windows-down",
+   "codigo_banco": "banco:estudio:trilha:holizna-windows-down",
+   "palavras_chave": [
+    "calmo",
+    "tranquilo",
+    "reflexão",
+    "história",
+    "suave"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 165.8
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-you-loved-me-once",
+   "nome": "You Loved Me Once · lo-fi bem calmo",
+   "categoria": "Calma",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 12.5 s; -8.63 LUFS; 182.4 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "reflexão, bastidor, história pessoal",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/calma/holizna-you-loved-me-once.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-you-loved-me-once",
+   "codigo_banco": "banco:estudio:trilha:holizna-you-loved-me-once",
+   "palavras_chave": [
+    "calmo",
+    "tranquilo",
+    "reflexão",
+    "história",
+    "suave"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 182.4
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-advertisements",
+   "nome": "Advertisements · lo-fi com batida calma",
+   "categoria": "Batida calma (lo-fi)",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 5.5 s; -9.77 LUFS; 183.2 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "falado de conteúdo, explicação, rotina",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/batida-calma/holizna-advertisements.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-advertisements",
+   "codigo_banco": "banco:estudio:trilha:holizna-advertisements",
+   "palavras_chave": [
+    "lo-fi",
+    "calmo",
+    "batida",
+    "conteúdo",
+    "explicação",
+    "estudo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 183.2
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-autumn",
+   "nome": "Autumn · lo-fi com batida calma",
+   "categoria": "Batida calma (lo-fi)",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 6.0 s; -11.75 LUFS; 169.8 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "falado de conteúdo, explicação, rotina",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/batida-calma/holizna-autumn.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-autumn",
+   "codigo_banco": "banco:estudio:trilha:holizna-autumn",
+   "palavras_chave": [
+    "lo-fi",
+    "calmo",
+    "batida",
+    "conteúdo",
+    "explicação",
+    "estudo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 169.8
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-city-in-the-rearview",
+   "nome": "City In The Rearview · lo-fi com batida calma",
+   "categoria": "Batida calma (lo-fi)",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 16.0 s; -10.71 LUFS; 175.7 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "falado de conteúdo, explicação, rotina",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/batida-calma/holizna-city-in-the-rearview.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-city-in-the-rearview",
+   "codigo_banco": "banco:estudio:trilha:holizna-city-in-the-rearview",
+   "palavras_chave": [
+    "lo-fi",
+    "calmo",
+    "batida",
+    "conteúdo",
+    "explicação",
+    "estudo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 175.7
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-dancing",
+   "nome": "Dancing · lo-fi com batida calma",
+   "categoria": "Batida calma (lo-fi)",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 17.5 s; -14.49 LUFS; 135.7 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "falado de conteúdo, explicação, rotina",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/batida-calma/holizna-dancing.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-dancing",
+   "codigo_banco": "banco:estudio:trilha:holizna-dancing",
+   "palavras_chave": [
+    "lo-fi",
+    "calmo",
+    "batida",
+    "conteúdo",
+    "explicação",
+    "estudo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 135.7
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-day-jobs",
+   "nome": "Day Jobs · lo-fi com batida calma",
+   "categoria": "Batida calma (lo-fi)",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 11.5 s; -15.48 LUFS; 138.5 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "falado de conteúdo, explicação, rotina",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/batida-calma/holizna-day-jobs.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-day-jobs",
+   "codigo_banco": "banco:estudio:trilha:holizna-day-jobs",
+   "palavras_chave": [
+    "lo-fi",
+    "calmo",
+    "batida",
+    "conteúdo",
+    "explicação",
+    "estudo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 138.5
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-deja-vu",
+   "nome": "Deja Vu · lo-fi com batida calma",
+   "categoria": "Batida calma (lo-fi)",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 7.0 s; -11.95 LUFS; 124.8 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "falado de conteúdo, explicação, rotina",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/batida-calma/holizna-deja-vu.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-deja-vu",
+   "codigo_banco": "banco:estudio:trilha:holizna-deja-vu",
+   "palavras_chave": [
+    "lo-fi",
+    "calmo",
+    "batida",
+    "conteúdo",
+    "explicação",
+    "estudo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 124.8
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-dream-pop",
+   "nome": "Dream Pop · lo-fi com batida calma",
+   "categoria": "Batida calma (lo-fi)",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 5.5 s; -11.72 LUFS; 241.7 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "falado de conteúdo, explicação, rotina",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/batida-calma/holizna-dream-pop.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-dream-pop",
+   "codigo_banco": "banco:estudio:trilha:holizna-dream-pop",
+   "palavras_chave": [
+    "lo-fi",
+    "calmo",
+    "batida",
+    "conteúdo",
+    "explicação",
+    "estudo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 241.7
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-dreams",
+   "nome": "Dreams · lo-fi com batida calma",
+   "categoria": "Batida calma (lo-fi)",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 21.0 s; -8.23 LUFS; 306.6 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "falado de conteúdo, explicação, rotina",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/batida-calma/holizna-dreams.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-dreams",
+   "codigo_banco": "banco:estudio:trilha:holizna-dreams",
+   "palavras_chave": [
+    "lo-fi",
+    "calmo",
+    "batida",
+    "conteúdo",
+    "explicação",
+    "estudo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 306.6
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-families",
+   "nome": "Lofi-families.mp3 · lo-fi com batida calma",
+   "categoria": "Batida calma (lo-fi)",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 12.0 s; -12.29 LUFS; 144.0 s no arquivo; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo em licencas/)",
+   "quando_usar": "falado de conteúdo, explicação, rotina",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/batida-calma/holizna-families.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-families",
+   "codigo_banco": "banco:estudio:trilha:holizna-families",
+   "palavras_chave": [
+    "lo-fi",
+    "calmo",
+    "batida",
+    "conteúdo",
+    "explicação",
+    "estudo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 144.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-old-age",
+   "nome": "Old Age · lo-fi com batida calma",
+   "categoria": "Batida calma (lo-fi)",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 10.5 s; -12.17 LUFS; 213.9 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "falado de conteúdo, explicação, rotina",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/batida-calma/holizna-old-age.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-old-age",
+   "codigo_banco": "banco:estudio:trilha:holizna-old-age",
+   "palavras_chave": [
+    "lo-fi",
+    "calmo",
+    "batida",
+    "conteúdo",
+    "explicação",
+    "estudo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 213.9
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-opinions",
+   "nome": "Opinions · lo-fi com batida calma",
+   "categoria": "Batida calma (lo-fi)",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 21.5 s; -12.73 LUFS; 168.0 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "falado de conteúdo, explicação, rotina",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/batida-calma/holizna-opinions.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-opinions",
+   "codigo_banco": "banco:estudio:trilha:holizna-opinions",
+   "palavras_chave": [
+    "lo-fi",
+    "calmo",
+    "batida",
+    "conteúdo",
+    "explicação",
+    "estudo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 168.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-blue-skies",
+   "nome": "Blue Skies · alegre e leve",
+   "categoria": "Alegre",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 10.5 s; -11.43 LUFS; 175.6 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "vídeo positivo, conquista, novidade boa",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/alegre/holizna-blue-skies.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-blue-skies",
+   "codigo_banco": "banco:estudio:trilha:holizna-blue-skies",
+   "palavras_chave": [
+    "alegre",
+    "feliz",
+    "leve",
+    "positivo",
+    "animado"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 175.6
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-final-level",
+   "nome": "Final Level · alegre e leve",
+   "categoria": "Alegre",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 14.0 s; -12.78 LUFS; 240.0 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "vídeo positivo, conquista, novidade boa",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/alegre/holizna-final-level.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-final-level",
+   "codigo_banco": "banco:estudio:trilha:holizna-final-level",
+   "palavras_chave": [
+    "alegre",
+    "feliz",
+    "leve",
+    "positivo",
+    "animado"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 240.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-happy-dance",
+   "nome": "Alegre-happy-dance.mp3 · alegre e leve",
+   "categoria": "Alegre",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 8.0 s; -13.01 LUFS; 156.0 s no arquivo; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo em licencas/)",
+   "quando_usar": "vídeo positivo, conquista, novidade boa",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/alegre/holizna-happy-dance.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-happy-dance",
+   "codigo_banco": "banco:estudio:trilha:holizna-happy-dance",
+   "palavras_chave": [
+    "alegre",
+    "feliz",
+    "leve",
+    "positivo",
+    "animado"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 156.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-legends",
+   "nome": "Legends · alegre e leve",
+   "categoria": "Alegre",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 27.5 s; -11.19 LUFS; 210.4 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "vídeo positivo, conquista, novidade boa",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/alegre/holizna-legends.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-legends",
+   "codigo_banco": "banco:estudio:trilha:holizna-legends",
+   "palavras_chave": [
+    "alegre",
+    "feliz",
+    "leve",
+    "positivo",
+    "animado"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 210.4
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-letting-go-of-the-past",
+   "nome": "Letting Go Of The Past · alegre e leve",
+   "categoria": "Alegre",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 3.0 s; -13.21 LUFS; 179.6 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "vídeo positivo, conquista, novidade boa",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/alegre/holizna-letting-go-of-the-past.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-letting-go-of-the-past",
+   "codigo_banco": "banco:estudio:trilha:holizna-letting-go-of-the-past",
+   "palavras_chave": [
+    "alegre",
+    "feliz",
+    "leve",
+    "positivo",
+    "animado"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 179.6
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-poor-but-happy",
+   "nome": "Poor, But Happy · alegre e leve",
+   "categoria": "Alegre",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 9.5 s; -9.18 LUFS; 128.0 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "vídeo positivo, conquista, novidade boa",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/alegre/holizna-poor-but-happy.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-poor-but-happy",
+   "codigo_banco": "banco:estudio:trilha:holizna-poor-but-happy",
+   "palavras_chave": [
+    "alegre",
+    "feliz",
+    "leve",
+    "positivo",
+    "animado"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 128.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-make-funk",
+   "nome": "Make Funk · funk com balanço",
+   "categoria": "Balanço",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 1.0 s; -8.75 LUFS; 163.0 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "vídeo com energia e ginga, lifestyle, venda descontraída",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/balanco/holizna-make-funk.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-make-funk",
+   "codigo_banco": "banco:estudio:trilha:holizna-make-funk",
+   "palavras_chave": [
+    "funk",
+    "balanço",
+    "energia",
+    "groove",
+    "dançante"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 163.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-make-love",
+   "nome": "Make Love · funk com balanço",
+   "categoria": "Balanço",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 2.0 s; -9.87 LUFS; 226.4 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "vídeo com energia e ginga, lifestyle, venda descontraída",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/balanco/holizna-make-love.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-make-love",
+   "codigo_banco": "banco:estudio:trilha:holizna-make-love",
+   "palavras_chave": [
+    "funk",
+    "balanço",
+    "energia",
+    "groove",
+    "dançante"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 226.4
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-make-money",
+   "nome": "Make Money · funk com balanço",
+   "categoria": "Balanço",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 10.0 s; -10.23 LUFS; 223.9 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "vídeo com energia e ginga, lifestyle, venda descontraída",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/balanco/holizna-make-money.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-make-money",
+   "codigo_banco": "banco:estudio:trilha:holizna-make-money",
+   "palavras_chave": [
+    "funk",
+    "balanço",
+    "energia",
+    "groove",
+    "dançante"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 223.9
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-sleep",
+   "nome": "Sleep · funk com balanço",
+   "categoria": "Balanço",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 0.5 s; -10.2 LUFS; 198.0 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "vídeo com energia e ginga, lifestyle, venda descontraída",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/balanco/holizna-sleep.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-sleep",
+   "codigo_banco": "banco:estudio:trilha:holizna-sleep",
+   "palavras_chave": [
+    "funk",
+    "balanço",
+    "energia",
+    "groove",
+    "dançante"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 198.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-bouncing",
+   "nome": "Corporativa-bouncing.mp3 · pop eletrônico limpo",
+   "categoria": "Corporativa",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 6.5 s; -9.03 LUFS; 88.0 s no arquivo; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo em licencas/)",
+   "quando_usar": "empresa, produto, apresentação, institucional",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/corporativa/holizna-bouncing.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-bouncing",
+   "codigo_banco": "banco:estudio:trilha:holizna-bouncing",
+   "palavras_chave": [
+    "corporativo",
+    "empresa",
+    "produto",
+    "institucional",
+    "limpo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 88.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-earth",
+   "nome": "Corporativa-earth.mp3 · pop eletrônico limpo",
+   "categoria": "Corporativa",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 0.5 s; -9.31 LUFS; 199.7 s no arquivo; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo em licencas/)",
+   "quando_usar": "empresa, produto, apresentação, institucional",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/corporativa/holizna-earth.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-earth",
+   "codigo_banco": "banco:estudio:trilha:holizna-earth",
+   "palavras_chave": [
+    "corporativo",
+    "empresa",
+    "produto",
+    "institucional",
+    "limpo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 199.7
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-childhood",
+   "nome": "Childhood · emocional, instrumental",
+   "categoria": "Emoção",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 10.0 s; -12.36 LUFS; 133.3 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "história tocante, depoimento, virada pessoal (a confirmar ouvindo)",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/emocao/holizna-childhood.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-childhood",
+   "codigo_banco": "banco:estudio:trilha:holizna-childhood",
+   "palavras_chave": [
+    "emoção",
+    "emocionante",
+    "depoimento",
+    "história",
+    "sensível"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 133.3
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-lost-in-your-eyes",
+   "nome": "Lost In Your Eyes · emocional, instrumental",
+   "categoria": "Emoção",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 26.5 s; -12.63 LUFS; 236.5 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "história tocante, depoimento, virada pessoal (a confirmar ouvindo)",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/emocao/holizna-lost-in-your-eyes.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-lost-in-your-eyes",
+   "codigo_banco": "banco:estudio:trilha:holizna-lost-in-your-eyes",
+   "palavras_chave": [
+    "emoção",
+    "emocionante",
+    "depoimento",
+    "história",
+    "sensível"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 236.5
+   }
+  },
+  {
+   "codigo": "video:trilha:rafaelkrux-dreamy-piano-fantasy",
+   "nome": "Dreamy Piano Fantasy · piano de fantasia, sonhador",
+   "categoria": "Emoção",
+   "o_que_faz": "Banco-Estudio; Rafael Krux (CinematicWaves.com); enche aos 0.0 s; -17.2 LUFS; 161.4 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "história emocionante, sonho, virada, depoimento",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/emocao/rafaelkrux-dreamy-piano-fantasy.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-rafaelkrux-dreamy-piano-fantasy",
+   "codigo_banco": "banco:estudio:trilha:rafaelkrux-dreamy-piano-fantasy",
+   "palavras_chave": [
+    "piano",
+    "emoção",
+    "sonho",
+    "fantasia",
+    "história"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 161.4
+   }
+  },
+  {
+   "codigo": "video:trilha:rafaelkrux-emotional-piano",
+   "nome": "Emotional Piano · piano emocional",
+   "categoria": "Emoção",
+   "o_que_faz": "Banco-Estudio; Rafael Krux (CinematicWaves.com); enche aos 0.0 s; -22.1 LUFS; 134.3 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "dor, superação, depoimento, momento sério",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/emocao/rafaelkrux-emotional-piano.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-rafaelkrux-emotional-piano",
+   "codigo_banco": "banco:estudio:trilha:rafaelkrux-emotional-piano",
+   "palavras_chave": [
+    "piano",
+    "emoção",
+    "triste",
+    "superação",
+    "sério"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 134.3
+   }
+  },
+  {
+   "codigo": "video:trilha:franknora-hip-hop-driver",
+   "nome": "Hip Hop Driver · hip-hop com batida firme",
+   "categoria": "Hip-hop",
+   "o_que_faz": "Banco-Estudio; Frank Nora (Midnight Casette System); enche aos 0.0 s; -17.6 LUFS; 107.1 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "ritmo, energia, lista rápida, bastidor",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/hiphop/franknora-hip-hop-driver.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-franknora-hip-hop-driver",
+   "codigo_banco": "banco:estudio:trilha:franknora-hip-hop-driver",
+   "palavras_chave": [
+    "hip-hop",
+    "batida",
+    "energia",
+    "ritmo",
+    "urbano"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 107.1
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-coins",
+   "nome": "Hiphop-coins.mp3 · hip-hop com batida marcada",
+   "categoria": "Hip-hop",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 12.0 s; -11.91 LUFS; 255.0 s no arquivo; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo em licencas/)",
+   "quando_usar": "vídeo com atitude, desafio, ritmo forte",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/hiphop/holizna-coins.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-coins",
+   "codigo_banco": "banco:estudio:trilha:holizna-coins",
+   "palavras_chave": [
+    "hip-hop",
+    "rap",
+    "batida",
+    "atitude",
+    "ritmo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 255.0
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-hard-mode",
+   "nome": "Hard Mode · hip-hop com batida marcada",
+   "categoria": "Hip-hop",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 7.5 s; -10.65 LUFS; 179.6 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
+   "quando_usar": "vídeo com atitude, desafio, ritmo forte",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/hiphop/holizna-hard-mode.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-hard-mode",
+   "codigo_banco": "banco:estudio:trilha:holizna-hard-mode",
+   "palavras_chave": [
+    "hip-hop",
+    "rap",
+    "batida",
+    "atitude",
+    "ritmo"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 179.6
+   }
+  },
+  {
+   "codigo": "video:trilha:holizna-tension-in-the-air",
+   "nome": "Tensao-tension-in-the-air.mp3 · tensão, suspense",
+   "categoria": "Tensão",
+   "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 15.0 s; -15.63 LUFS; 314.6 s no arquivo; licença CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/ (recibo em licencas/)",
+   "quando_usar": "problema, alerta, mito perigoso, antes da revelação",
+   "estado": "pronto (Banco-Estudio v1)",
+   "nivel": "aluno",
+   "subaba": "Trilhas",
+   "onde": "05-Midia/Banco-Estudio/trilhas/tensao/holizna-tension-in-the-air.mp3",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "trilha-holizna-tension-in-the-air",
+   "codigo_banco": "banco:estudio:trilha:holizna-tension-in-the-air",
+   "palavras_chave": [
+    "tensão",
+    "suspense",
+    "problema",
+    "perigo",
+    "alerta"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "audio",
+    "externo": true,
+    "dur_s": 10.0,
+    "dur_total_s": 314.6
+   }
+  }
+ ]
+}

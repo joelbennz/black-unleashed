@@ -1,0 +1,2101 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Cor (LUTs)",
+ "ordem_categorias": [
+  "Filme (look de cinema)",
+  "Look",
+  "Pro (correção e estilo)",
+  "Conversão de câmera (log)"
+ ],
+ "fonte": "05-Midia/Banco-Premium + 05-Midia/Banco-Estudio (catalogo/)",
+ "ticket": "OPR-77",
+ "itens": [
+  {
+   "codigo": "video:lut:avatar-cinematic",
+   "nome": "Avatar-cinematic · esfria",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; esfria; brilho -0.4, contraste -0.0, saturação -1.5, frio +6.9; força 7.9",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/avatar-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-avatar-cinematic",
+   "codigo_banco": "banco:premium:lut:avatar-cinematic",
+   "palavras_chave": [
+    "avatar",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:avatar-estilizado",
+   "nome": "Avatar-estilizado · esfria",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; esfria; brilho +0.1, contraste +0.8, saturação -1.8, frio +10.7; força 12.5",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/avatar-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-avatar-estilizado",
+   "codigo_banco": "banco:premium:lut:avatar-estilizado",
+   "palavras_chave": [
+    "avatar",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:avatar-suave",
+   "nome": "Avatar-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +0.0, contraste +0.5, saturação -1.0, frio +4.3; força 5.3",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/avatar-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-avatar-suave",
+   "codigo_banco": "banco:premium:lut:avatar-suave",
+   "palavras_chave": [
+    "avatar",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:batman-cinematic",
+   "nome": "Batman-cinematic · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -1.6, contraste -1.8, saturação +0.9, frio -3.6; força 6.7",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/batman-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-batman-cinematic",
+   "codigo_banco": "banco:premium:lut:batman-cinematic",
+   "palavras_chave": [
+    "batman",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:batman-estilizado",
+   "nome": "Batman-estilizado · esquenta",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; esquenta; brilho -2.3, contraste -2.7, saturação +2.4, frio -6.1; força 11.2",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/batman-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-batman-estilizado",
+   "codigo_banco": "banco:premium:lut:batman-estilizado",
+   "palavras_chave": [
+    "batman",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:batman-suave",
+   "nome": "Batman-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -0.5, contraste -0.2, saturação -0.2, frio +1.8; força 2.4",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/batman-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-batman-suave",
+   "codigo_banco": "banco:premium:lut:batman-suave",
+   "palavras_chave": [
+    "batman",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:dune-cinematic",
+   "nome": "Dune-cinematic · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -0.9, contraste -0.9, saturação +1.0, frio -4.4; força 6.3",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/dune-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-dune-cinematic",
+   "codigo_banco": "banco:premium:lut:dune-cinematic",
+   "palavras_chave": [
+    "duna",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:dune-estilizado",
+   "nome": "Dune-estilizado · esquenta",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; esquenta; brilho -0.4, contraste -0.4, saturação +7.1, frio -12.6; força 16.8",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/dune-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-dune-estilizado",
+   "codigo_banco": "banco:premium:lut:dune-estilizado",
+   "palavras_chave": [
+    "duna",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:dune-suave",
+   "nome": "Dune-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +0.1, contraste +0.3, saturação +0.6, frio -2.8; força 3.4",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/dune-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-dune-suave",
+   "codigo_banco": "banco:premium:lut:dune-suave",
+   "palavras_chave": [
+    "duna",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:hugocabret-cinematic",
+   "nome": "Hugocabret-cinematic · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -0.7, contraste -0.4, saturação +0.3, frio -2.9; força 3.8",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/hugocabret-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-hugocabret-cinematic",
+   "codigo_banco": "banco:premium:lut:hugocabret-cinematic",
+   "palavras_chave": [
+    "a invenção de hugo cabret",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:hugocabret-estilizado",
+   "nome": "Hugocabret-estilizado · esquenta",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; esquenta; brilho +0.7, contraste +0.9, saturação +3.5, frio -9.0; força 12.0",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/hugocabret-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-hugocabret-estilizado",
+   "codigo_banco": "banco:premium:lut:hugocabret-estilizado",
+   "palavras_chave": [
+    "a invenção de hugo cabret",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:hugocabret-suave",
+   "nome": "Hugocabret-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -0.1, contraste +0.1, saturação -0.2, frio -1.4; força 1.7",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/hugocabret-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-hugocabret-suave",
+   "codigo_banco": "banco:premium:lut:hugocabret-suave",
+   "palavras_chave": [
+    "a invenção de hugo cabret",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:interestelar-cinematic",
+   "nome": "Interestelar-cinematic · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -0.8, contraste -0.4, saturação -1.2, frio +4.3; força 5.7",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/interestelar-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-interestelar-cinematic",
+   "codigo_banco": "banco:premium:lut:interestelar-cinematic",
+   "palavras_chave": [
+    "interestelar",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:interestelar-estilizado",
+   "nome": "Interestelar-estilizado · esfria",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; esfria; brilho -1.8, contraste -1.4, saturação -1.9, frio +14.0; força 17.2",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/interestelar-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-interestelar-estilizado",
+   "codigo_banco": "banco:premium:lut:interestelar-estilizado",
+   "palavras_chave": [
+    "interestelar",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:interestelar-suave",
+   "nome": "Interestelar-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -0.2, contraste -0.1, saturação -0.6, frio +1.8; força 2.3",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/interestelar-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-interestelar-suave",
+   "codigo_banco": "banco:premium:lut:interestelar-suave",
+   "palavras_chave": [
+    "interestelar",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:johnwick-cinematic",
+   "nome": "Johnwick-cinematic · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +1.1, contraste +1.6, saturação +2.9, frio +1.3; força 4.9",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/johnwick-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-johnwick-cinematic",
+   "codigo_banco": "banco:premium:lut:johnwick-cinematic",
+   "palavras_chave": [
+    "john wick",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:johnwick-estilizado",
+   "nome": "Johnwick-estilizado · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +2.1, contraste +2.8, saturação +5.6, frio +1.5; força 8.2",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/johnwick-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-johnwick-estilizado",
+   "codigo_banco": "banco:premium:lut:johnwick-estilizado",
+   "palavras_chave": [
+    "john wick",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:johnwick-suave",
+   "nome": "Johnwick-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +0.2, contraste +0.6, saturação +1.0, frio +0.5; força 1.7",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/johnwick-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-johnwick-suave",
+   "codigo_banco": "banco:premium:lut:johnwick-suave",
+   "palavras_chave": [
+    "john wick",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:joker-cinematic",
+   "nome": "Joker-cinematic · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +1.1, contraste +1.5, saturação +3.6, frio -2.3; força 6.1",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/joker-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-joker-cinematic",
+   "codigo_banco": "banco:premium:lut:joker-cinematic",
+   "palavras_chave": [
+    "coringa",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:joker-estilizado",
+   "nome": "Joker-estilizado · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +2.1, contraste +2.5, saturação +7.6, frio -4.8; força 12.2",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/joker-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-joker-estilizado",
+   "codigo_banco": "banco:premium:lut:joker-estilizado",
+   "palavras_chave": [
+    "coringa",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:joker-suave",
+   "nome": "Joker-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +0.7, contraste +0.7, saturação +1.0, frio -1.2; força 2.8",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/joker-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-joker-suave",
+   "codigo_banco": "banco:premium:lut:joker-suave",
+   "palavras_chave": [
+    "coringa",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:lalaland-cinematic",
+   "nome": "Lalaland-cinematic · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +1.3, contraste +1.8, saturação +1.3, frio +0.4; força 3.5",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/lalaland-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-lalaland-cinematic",
+   "codigo_banco": "banco:premium:lut:lalaland-cinematic",
+   "palavras_chave": [
+    "la la land",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:lalaland-estilizado",
+   "nome": "Lalaland-estilizado · mais contraste",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; mais contraste; brilho +3.4, contraste +4.2, saturação +4.3, frio -1.0; força 9.0",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/lalaland-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-lalaland-estilizado",
+   "codigo_banco": "banco:premium:lut:lalaland-estilizado",
+   "palavras_chave": [
+    "la la land",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:lalaland-suave",
+   "nome": "Lalaland-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +0.6, contraste +0.7, saturação +0.3, frio +0.5; força 1.6",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/lalaland-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-lalaland-suave",
+   "codigo_banco": "banco:premium:lut:lalaland-suave",
+   "palavras_chave": [
+    "la la land",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:lifeofpi-cinematic",
+   "nome": "Lifeofpi-cinematic · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +1.6, contraste +2.0, saturação +2.4, frio -2.3; força 6.3",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/lifeofpi-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-lifeofpi-cinematic",
+   "codigo_banco": "banco:premium:lut:lifeofpi-cinematic",
+   "palavras_chave": [
+    "as aventuras de pi",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:lifeofpi-estilizado",
+   "nome": "Lifeofpi-estilizado · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +3.3, contraste +4.0, saturação +5.0, frio -4.8; força 13.0",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/lifeofpi-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-lifeofpi-estilizado",
+   "codigo_banco": "banco:premium:lut:lifeofpi-estilizado",
+   "palavras_chave": [
+    "as aventuras de pi",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:lifeofpi-suave",
+   "nome": "Lifeofpi-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +0.8, contraste +0.9, saturação +1.0, frio -1.0; força 2.8",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/lifeofpi-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-lifeofpi-suave",
+   "codigo_banco": "banco:premium:lut:lifeofpi-suave",
+   "palavras_chave": [
+    "as aventuras de pi",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:madmax-cinematic",
+   "nome": "Madmax-cinematic · esquenta",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; esquenta; brilho +1.4, contraste +1.7, saturação +5.0, frio -9.8; força 14.7",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/madmax-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-madmax-cinematic",
+   "codigo_banco": "banco:premium:lut:madmax-cinematic",
+   "palavras_chave": [
+    "mad max",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:madmax-estilizado",
+   "nome": "Madmax-estilizado · esquenta",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; esquenta; brilho +2.4, contraste +2.8, saturação +8.0, frio -14.0; força 22.0",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/madmax-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-madmax-estilizado",
+   "codigo_banco": "banco:premium:lut:madmax-estilizado",
+   "palavras_chave": [
+    "mad max",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:madmax-suave",
+   "nome": "Madmax-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +0.7, contraste +1.0, saturação +2.1, frio -4.6; força 7.0",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/madmax-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-madmax-suave",
+   "codigo_banco": "banco:premium:lut:madmax-suave",
+   "palavras_chave": [
+    "mad max",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:nadadenovonofront-cinematic",
+   "nome": "Nadadenovonofront-cinematic · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -1.4, contraste -1.2, saturação -1.9, frio +5.0; força 7.9",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/nadadenovonofront-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-nadadenovonofront-cinematic",
+   "codigo_banco": "banco:premium:lut:nadadenovonofront-cinematic",
+   "palavras_chave": [
+    "nada de novo no front",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:nadadenovonofront-estilizado",
+   "nome": "Nadadenovonofront-estilizado · esfria",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; esfria; brilho -1.0, contraste -0.5, saturação -1.4, frio +9.8; força 11.5",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/nadadenovonofront-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-nadadenovonofront-estilizado",
+   "codigo_banco": "banco:premium:lut:nadadenovonofront-estilizado",
+   "palavras_chave": [
+    "nada de novo no front",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:nadadenovonofront-suave",
+   "nome": "Nadadenovonofront-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -0.6, contraste -0.5, saturação -1.4, frio +2.8; força 4.3",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/nadadenovonofront-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-nadadenovonofront-suave",
+   "codigo_banco": "banco:premium:lut:nadadenovonofront-suave",
+   "palavras_chave": [
+    "nada de novo no front",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:oppenheimer-cinematic",
+   "nome": "Oppenheimer-cinematic · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -1.1, contraste -1.1, saturação -0.1, frio -2.2; força 3.9",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/oppenheimer-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-oppenheimer-cinematic",
+   "codigo_banco": "banco:premium:lut:oppenheimer-cinematic",
+   "palavras_chave": [
+    "oppenheimer",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:oppenheimer-estilizado",
+   "nome": "Oppenheimer-estilizado · esquenta",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; esquenta; brilho +0.0, contraste +0.2, saturação +4.7, frio -8.1; força 10.6",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/oppenheimer-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-oppenheimer-estilizado",
+   "codigo_banco": "banco:premium:lut:oppenheimer-estilizado",
+   "palavras_chave": [
+    "oppenheimer",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:oppenheimer-suave",
+   "nome": "Oppenheimer-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -0.5, contraste -0.2, saturação +0.3, frio -1.8; força 2.4",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/oppenheimer-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-oppenheimer-suave",
+   "codigo_banco": "banco:premium:lut:oppenheimer-suave",
+   "palavras_chave": [
+    "oppenheimer",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:parasita-cinematic",
+   "nome": "Parasita-cinematic · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -1.0, contraste -0.7, saturação -2.2, frio +1.1; força 3.4",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/parasita-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-parasita-cinematic",
+   "codigo_banco": "banco:premium:lut:parasita-cinematic",
+   "palavras_chave": [
+    "parasita",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:parasita-estilizado",
+   "nome": "Parasita-estilizado · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -0.6, contraste -0.3, saturação -2.8, frio +5.0; força 7.0",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/parasita-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-parasita-estilizado",
+   "codigo_banco": "banco:premium:lut:parasita-estilizado",
+   "palavras_chave": [
+    "parasita",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:parasita-suave",
+   "nome": "Parasita-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +0.2, contraste +0.1, saturação -0.2, frio +0.3; força 0.6",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/parasita-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-parasita-suave",
+   "codigo_banco": "banco:premium:lut:parasita-suave",
+   "palavras_chave": [
+    "parasita",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:peakyblinders-cinematic",
+   "nome": "Peakyblinders-cinematic · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -0.8, contraste -0.5, saturação -0.6, frio +3.3; força 4.5",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/peakyblinders-cinematic.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-peakyblinders-cinematic",
+   "codigo_banco": "banco:premium:lut:peakyblinders-cinematic",
+   "palavras_chave": [
+    "peaky blinders",
+    "cinematic",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:peakyblinders-estilizado",
+   "nome": "Peakyblinders-estilizado · esfria",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; esfria; brilho -1.2, contraste -0.9, saturação -1.0, frio +9.8; força 11.8",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/peakyblinders-estilizado.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-peakyblinders-estilizado",
+   "codigo_banco": "banco:premium:lut:peakyblinders-estilizado",
+   "palavras_chave": [
+    "peaky blinders",
+    "estilizado",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:peakyblinders-suave",
+   "nome": "Peakyblinders-suave · muda pouco",
+   "categoria": "Filme (look de cinema)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +0.2, contraste +0.1, saturação -0.1, frio +0.4; força 0.7",
+   "quando_usar": "cor do vídeo inteiro; comece pela força 'suave'",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/filme/peakyblinders-suave.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-peakyblinders-suave",
+   "codigo_banco": "banco:premium:lut:peakyblinders-suave",
+   "palavras_chave": [
+    "peaky blinders",
+    "suave",
+    "cinema",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:aspnpro",
+   "nome": "Aspnpro · muda pouco",
+   "categoria": "Look",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -2.9, contraste -0.2, saturação -4.5, frio +2.7; força 6.6",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/look/aspnpro.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-aspnpro",
+   "codigo_banco": "banco:premium:lut:aspnpro",
+   "palavras_chave": [
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:astpro",
+   "nome": "Astpro · esfria",
+   "categoria": "Look",
+   "o_que_faz": "Banco-Premium; esfria; brilho +1.1, contraste -1.9, saturação -2.8, frio +7.4; força 11.3",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/look/astpro.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-astpro",
+   "codigo_banco": "banco:premium:lut:astpro",
+   "palavras_chave": [
+    "esfria",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:c-3greenpro",
+   "nome": "C-3greenpro · mais contraste",
+   "categoria": "Look",
+   "o_que_faz": "Banco-Premium; mais contraste; brilho -2.4, contraste +5.2, saturação -1.2, frio +2.1; força 9.1",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/look/c-3greenpro.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-c-3greenpro",
+   "codigo_banco": "banco:premium:lut:c-3greenpro",
+   "palavras_chave": [
+    "mais contraste",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:cinematicpro",
+   "nome": "Cinematicpro · esfria",
+   "categoria": "Look",
+   "o_que_faz": "Banco-Premium; esfria; brilho -3.0, contraste -1.4, saturação +0.1, frio +8.4; força 11.4",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/look/cinematicpro.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-cinematicpro",
+   "codigo_banco": "banco:premium:lut:cinematicpro",
+   "palavras_chave": [
+    "esfria",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-01",
+   "nome": "Luts-pro-01 · lava o contraste, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; lava o contraste, dessatura; brilho -2.4, contraste -7.1, saturação -14.4, frio +5.3; força 20.8",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-01.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-01",
+   "codigo_banco": "banco:premium:lut:luts-pro-01",
+   "palavras_chave": [
+    "lava o contraste",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-02",
+   "nome": "Luts-pro-02 · esfria, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria, dessatura; brilho +0.1, contraste -1.5, saturação -11.3, frio +6.6; força 13.8",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-02.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-02",
+   "codigo_banco": "banco:premium:lut:luts-pro-02",
+   "palavras_chave": [
+    "esfria",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-03",
+   "nome": "Luts-pro-03 · esfria, lava o contraste, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria, lava o contraste, dessatura; brilho -2.7, contraste -5.1, saturação -13.8, frio +7.5; força 20.9",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-03.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-03",
+   "codigo_banco": "banco:premium:lut:luts-pro-03",
+   "palavras_chave": [
+    "esfria",
+    "lava o contraste",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-04",
+   "nome": "Luts-pro-04 · esfria, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria, dessatura; brilho +1.0, contraste -1.1, saturação -11.5, frio +6.1; força 13.4",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-04.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-04",
+   "codigo_banco": "banco:premium:lut:luts-pro-04",
+   "palavras_chave": [
+    "esfria",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-05",
+   "nome": "Luts-pro-05 · esfria",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria; brilho -1.6, contraste -0.7, saturação -7.9, frio +8.9; força 14.4",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-05.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-05",
+   "codigo_banco": "banco:premium:lut:luts-pro-05",
+   "palavras_chave": [
+    "esfria",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-06",
+   "nome": "Luts-pro-06 · esfria, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria, dessatura; brilho -2.7, contraste -3.4, saturação -9.2, frio +8.4; força 17.8",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-06.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-06",
+   "codigo_banco": "banco:premium:lut:luts-pro-06",
+   "palavras_chave": [
+    "esfria",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-07",
+   "nome": "Luts-pro-07 · esfria, lava o contraste, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria, lava o contraste, dessatura; brilho -2.4, contraste -5.4, saturação -10.5, frio +11.0; força 22.8",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-07.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-07",
+   "codigo_banco": "banco:premium:lut:luts-pro-07",
+   "palavras_chave": [
+    "esfria",
+    "lava o contraste",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-09",
+   "nome": "Luts-pro-09 · esfria",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria; brilho +0.6, contraste -1.6, saturação -7.2, frio +7.3; força 12.8",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-09.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-09",
+   "codigo_banco": "banco:premium:lut:luts-pro-09",
+   "palavras_chave": [
+    "esfria",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-10",
+   "nome": "Luts-pro-10 · esfria, lava o contraste, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria, lava o contraste, dessatura; brilho +0.1, contraste -4.9, saturação -10.7, frio +9.8; força 20.1",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-10.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-10",
+   "codigo_banco": "banco:premium:lut:luts-pro-10",
+   "palavras_chave": [
+    "esfria",
+    "lava o contraste",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-11",
+   "nome": "Luts-pro-11 · esfria",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria; brilho -1.4, contraste -0.3, saturação -7.3, frio +9.0; força 13.7",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-11.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-11",
+   "codigo_banco": "banco:premium:lut:luts-pro-11",
+   "palavras_chave": [
+    "esfria",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-12",
+   "nome": "Luts-pro-12 · muda pouco",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +2.2, contraste +1.0, saturação -3.7, frio +1.6; força 5.6",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-12.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-12",
+   "codigo_banco": "banco:premium:lut:luts-pro-12",
+   "palavras_chave": [
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-13",
+   "nome": "Luts-pro-13 · muda pouco",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +3.0, contraste -0.4, saturação -4.5, frio +2.5; força 6.7",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-13.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-13",
+   "codigo_banco": "banco:premium:lut:luts-pro-13",
+   "palavras_chave": [
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-14",
+   "nome": "Luts-pro-14 · muda pouco",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -1.1, contraste -2.1, saturação -6.5, frio +2.8; força 8.7",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-14.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-14",
+   "codigo_banco": "banco:premium:lut:luts-pro-14",
+   "palavras_chave": [
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-15",
+   "nome": "Luts-pro-15 · muda pouco",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +1.9, contraste +0.7, saturação -4.1, frio -0.6; força 4.3",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-15.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-15",
+   "codigo_banco": "banco:premium:lut:luts-pro-15",
+   "palavras_chave": [
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-16",
+   "nome": "Luts-pro-16 · muda pouco",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -0.3, contraste -0.9, saturação -3.9, frio -1.1; força 4.1",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-16.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-16",
+   "codigo_banco": "banco:premium:lut:luts-pro-16",
+   "palavras_chave": [
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-17",
+   "nome": "Luts-pro-17 · muda pouco",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho -1.6, contraste -2.7, saturação -6.1, frio +1.2; força 7.8",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-17.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-17",
+   "codigo_banco": "banco:premium:lut:luts-pro-17",
+   "palavras_chave": [
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-18",
+   "nome": "Luts-pro-18 · muda pouco",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +4.3, contraste +1.4, saturação -1.8, frio +2.5; força 6.9",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-18.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-18",
+   "codigo_banco": "banco:premium:lut:luts-pro-18",
+   "palavras_chave": [
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-19",
+   "nome": "Luts-pro-19 · muda pouco",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +2.2, contraste -0.3, saturação -2.0, frio +2.5; força 4.9",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-19.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-19",
+   "codigo_banco": "banco:premium:lut:luts-pro-19",
+   "palavras_chave": [
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-20",
+   "nome": "Luts-pro-20 · muda pouco",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +0.7, contraste -2.0, saturação -3.8, frio +4.1; força 8.3",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-20.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-20",
+   "codigo_banco": "banco:premium:lut:luts-pro-20",
+   "palavras_chave": [
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-21",
+   "nome": "Luts-pro-21 · mais contraste",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; mais contraste; brilho +2.2, contraste +4.6, saturação -5.7, frio +4.3; força 12.8",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-21.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-21",
+   "codigo_banco": "banco:premium:lut:luts-pro-21",
+   "palavras_chave": [
+    "mais contraste",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-22",
+   "nome": "Luts-pro-22 · muda pouco",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +1.3, contraste +1.9, saturação -7.2, frio +5.6; força 11.8",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-22.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-22",
+   "codigo_banco": "banco:premium:lut:luts-pro-22",
+   "palavras_chave": [
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-23",
+   "nome": "Luts-pro-23 · esfria, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria, dessatura; brilho +0.3, contraste -0.2, saturação -8.5, frio +6.6; força 11.2",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-23.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-23",
+   "codigo_banco": "banco:premium:lut:luts-pro-23",
+   "palavras_chave": [
+    "esfria",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-24",
+   "nome": "Luts-pro-24 · esfria, lava o contraste, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria, lava o contraste, dessatura; brilho +4.9, contraste -6.0, saturação -8.7, frio +10.3; força 23.1",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-24.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-24",
+   "codigo_banco": "banco:premium:lut:luts-pro-24",
+   "palavras_chave": [
+    "esfria",
+    "lava o contraste",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "LUT de conversão de câmera (log): nunca em vídeo de celular, só em material gravado em log.",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-25",
+   "nome": "Luts-pro-25 · lava o contraste, dessatura, escurece",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; lava o contraste, dessatura, escurece; brilho -8.6, contraste -6.4, saturação -11.3, frio +3.2; força 19.6",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-25.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-25",
+   "codigo_banco": "banco:premium:lut:luts-pro-25",
+   "palavras_chave": [
+    "lava o contraste",
+    "dessatura",
+    "escurece",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-26",
+   "nome": "Luts-pro-26 · lava o contraste, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; lava o contraste, dessatura; brilho -4.8, contraste -6.1, saturação -9.6, frio +2.6; força 15.9",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-26.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-26",
+   "codigo_banco": "banco:premium:lut:luts-pro-26",
+   "palavras_chave": [
+    "lava o contraste",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-27",
+   "nome": "Luts-pro-27 · esfria, lava o contraste, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria, lava o contraste, dessatura; brilho -5.7, contraste -11.0, saturação -15.4, frio +6.9; força 28.4",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-27.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-27",
+   "codigo_banco": "banco:premium:lut:luts-pro-27",
+   "palavras_chave": [
+    "esfria",
+    "lava o contraste",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-28",
+   "nome": "Luts-pro-28 · lava o contraste, clareia",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; lava o contraste, clareia; brilho +13.7, contraste -5.6, saturação -1.9, frio +1.8; força 15.2",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-28.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-28",
+   "codigo_banco": "banco:premium:lut:luts-pro-28",
+   "palavras_chave": [
+    "lava o contraste",
+    "clareia",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-29",
+   "nome": "Luts-pro-29 · muda pouco",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; muda pouco; brilho +0.7, contraste -2.4, saturação -6.7, frio +3.1; força 9.2",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-29.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-29",
+   "codigo_banco": "banco:premium:lut:luts-pro-29",
+   "palavras_chave": [
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-30",
+   "nome": "Luts-pro-30 · lava o contraste, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; lava o contraste, dessatura; brilho -6.6, contraste -8.7, saturação -11.7, frio +5.9; força 23.8",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-30.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-30",
+   "codigo_banco": "banco:premium:lut:luts-pro-30",
+   "palavras_chave": [
+    "lava o contraste",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-31",
+   "nome": "Luts-pro-31 · esfria, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria, dessatura; brilho -3.3, contraste -1.5, saturação -8.3, frio +21.8; força 29.1",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-31.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-31",
+   "codigo_banco": "banco:premium:lut:luts-pro-31",
+   "palavras_chave": [
+    "esfria",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-32",
+   "nome": "Luts-pro-32 · esfria",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria; brilho -0.7, contraste -1.9, saturação -7.1, frio +19.0; força 24.8",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-32.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-32",
+   "codigo_banco": "banco:premium:lut:luts-pro-32",
+   "palavras_chave": [
+    "esfria",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-33",
+   "nome": "Luts-pro-33 · esfria, lava o contraste, dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; esfria, lava o contraste, dessatura; brilho -1.7, contraste -5.7, saturação -11.4, frio +20.0; força 32.2",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-33.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-33",
+   "codigo_banco": "banco:premium:lut:luts-pro-33",
+   "palavras_chave": [
+    "esfria",
+    "lava o contraste",
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-34",
+   "nome": "Luts-pro-34 · dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; dessatura; brilho -4.8, contraste -2.1, saturação -11.6, frio +2.7; força 13.0",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-34.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-34",
+   "codigo_banco": "banco:premium:lut:luts-pro-34",
+   "palavras_chave": [
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:luts-pro-35",
+   "nome": "Luts-pro-35 · dessatura",
+   "categoria": "Pro (correção e estilo)",
+   "o_que_faz": "Banco-Premium; dessatura; brilho -1.0, contraste -2.1, saturação -10.9, frio +2.2; força 10.2",
+   "quando_usar": "cor do vídeo inteiro",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/pro/luts-pro-35.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-luts-pro-35",
+   "codigo_banco": "banco:premium:lut:luts-pro-35",
+   "palavras_chave": [
+    "dessatura",
+    "cor",
+    "look"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:bmp-4k-graded",
+   "nome": "Bmp-4k-graded · conversão técnica de log de câmera",
+   "categoria": "Conversão de câmera (log)",
+   "o_que_faz": "Banco-Premium",
+   "quando_usar": "só em filmagem gravada em log (S-Log, BMP); nunca em vídeo de celular",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/log/bmp-4k-graded.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-bmp-4k-graded",
+   "codigo_banco": "banco:premium:lut:bmp-4k-graded",
+   "palavras_chave": [
+    "log",
+    "técnica"
+   ],
+   "aviso": "LUT de conversão de câmera (log): nunca em vídeo de celular, só em material gravado em log.",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:gamut-3cineslog-03-to-slog-02-709",
+   "nome": "Gamut-3cineslog-03-to-slog-02-709 · conversão técnica de log de câmera",
+   "categoria": "Conversão de câmera (log)",
+   "o_que_faz": "Banco-Premium",
+   "quando_usar": "só em filmagem gravada em log (S-Log, BMP); nunca em vídeo de celular",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/log/gamut-3cineslog-03-to-slog-02-709.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-gamut-3cineslog-03-to-slog-02-709",
+   "codigo_banco": "banco:premium:lut:gamut-3cineslog-03-to-slog-02-709",
+   "palavras_chave": [
+    "log",
+    "técnica"
+   ],
+   "aviso": "LUT de conversão de câmera (log): nunca em vídeo de celular, só em material gravado em log.",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  },
+  {
+   "codigo": "video:lut:slog-2sgumut-to-slog-02-709",
+   "nome": "Slog-2sgumut-to-slog-02-709 · conversão técnica de log de câmera",
+   "categoria": "Conversão de câmera (log)",
+   "o_que_faz": "Banco-Premium",
+   "quando_usar": "só em filmagem gravada em log (S-Log, BMP); nunca em vídeo de celular",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Cor (LUTs)",
+   "onde": "05-Midia/Banco-Premium/luts/log/slog-2sgumut-to-slog-02-709.cube",
+   "banco": "Banco-Premium",
+   "id_catalogo": "pr-lut-slog-2sgumut-to-slog-02-709",
+   "codigo_banco": "banco:premium:lut:slog-2sgumut-to-slog-02-709",
+   "palavras_chave": [
+    "log",
+    "técnica"
+   ],
+   "aviso": "LUT de conversão de câmera (log): nunca em vídeo de celular, só em material gravado em log.",
+   "previa": {
+    "tipo": "lut",
+    "externo": true
+   }
+  }
+ ]
+}

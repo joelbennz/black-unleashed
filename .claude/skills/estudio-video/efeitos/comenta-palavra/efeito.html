@@ -1,0 +1,185 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- comenta-palavra (O comentário sendo feito). Sobreposição 1080 x 1920 com alfa, sem recorte. Na chamada
+     "comenta X" sobe sobre o peito uma caixa de comentário de rede social genérica (sem logo de rede real). A palavra
+     X se digita letra a letra com cursor, no ritmo de quem digita; o botão de enviar acende com pulso e o comentário
+     sobe para a lista com um avatar neutro. Logo depois chega embaixo a resposta do perfil do cliente (nome e foto
+     da marca), com uma linha curta e um chip de link, deslizando como notificação. Tudo some junto antes do fim. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .cp-bloco { position: absolute; width: 800px; transform-origin: 50% 0; opacity: 0; }
+    .cp-caixa { position: absolute; left: 0; width: 800px; box-sizing: border-box; background: var(--panel);
+      border: var(--fio) solid var(--line); border-radius: var(--raio); box-shadow: 0 22px 54px rgba(var(--bg-rgb), .6); }
+    .cp-av { position: absolute; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .cp-av img { width: 100%; height: 100%; object-fit: cover; }
+    .cp-av-neutro { background: var(--panel2); border: var(--fio) solid var(--line2); color: var(--dim); }
+    .cp-av-marca { background: var(--destaque); color: var(--bg); font: var(--w-titulo) 34px/1 var(--f-titulo), sans-serif; }
+    .cp-campo { position: absolute; display: flex; align-items: center; white-space: nowrap; overflow: hidden;
+      background: var(--bg2); border: var(--fio) solid var(--line); border-radius: calc(var(--raio) * .8); }
+    .cp-guia { position: absolute; font: var(--w-apoio) 30px/1 var(--f-apoio), sans-serif; color: var(--dim); }
+    .cp-digitado { font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo);
+      color: var(--destaque); font-size: 40px; line-height: 1; }
+    .cp-cursor { display: inline-block; width: 4px; height: 42px; margin-left: 4px; background: var(--ink); vertical-align: middle; }
+    .cp-enviar { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      border: var(--fio) solid var(--line2); color: var(--dim); background: var(--panel2); }
+    .cp-enviar-aceso { position: absolute; inset: 0; border-radius: 50%; background: var(--destaque); opacity: 0; }
+    .cp-enviar svg { position: relative; }
+    .cp-linha { position: absolute; left: 0; width: 800px; opacity: 0; }
+    .cp-nome { position: absolute; font: var(--w-apoio) 26px/1 var(--f-apoio), sans-serif; color: var(--dim); white-space: nowrap; }
+    .cp-nome b { color: var(--ink); font-weight: var(--w-apoio); }
+    .cp-resp { position: absolute; font: var(--w-apoio) 30px/1.2 var(--f-apoio), sans-serif; color: var(--ink2); }
+    .cp-chip { position: absolute; display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 18px; white-space: nowrap;
+      border: var(--fio) solid var(--destaque); border-radius: 23px; font: var(--w-rotulo) 22px/1 var(--f-rotulo), monospace;
+      letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-bloco" class="cp-bloco"></div>
+      <img id="__ID__-foto" src="{{midia.avatar}}" alt="" style="display:none">
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ entra: 0.3, letra: 0.11, sobe: 0.32, resposta: 0.38, espera: 0.55, sai: 0.24, folga: 0.1 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R, W = 800;
+    const bloco = FX.$("#" + ID + "-bloco");
+    const palavra = String(P.palavra_texto || "").trim();
+    if (!palavra) throw new Error("comenta-palavra: falta palavra_texto (a palavra X dita na fala)");
+    const perfil = P.perfil || {};
+    const nomePerfil = String(perfil.nome || M.nome).replace(/\s*\(.*\)\s*$/, "");   // "Prumo Treinos (marca fictícia...)" -> "Prumo Treinos"
+
+    // ---------- desenho (medidas de referência; o bloco inteiro escala se faltar lugar) ----------
+    // Duas vagas: em cima o comentário postado; embaixo o campo de digitar, que dá lugar à resposta do perfil.
+    const PAD = 22, AV = 58, H_COM = 96, H_RESP = 150, H_CAMPO = 96, GAP = 12;
+    const yCom = 0, yResp = H_COM + GAP, yCampo = yResp;
+    const ALT = yResp + H_RESP;
+
+    // ---------- lugar: do queixo para baixo; sem lugar, acima da cabeça; sem os dois, vai sobre o peito e avisa ----------
+    const folga = 36;
+    const lugares = {
+      abaixo: [Math.max(R.queixo, R.zona[3]) + folga, FX.BAIXO],
+      acima: [Z.y0, Math.min(R.topo, R.zona[1]) - folga],
+    };
+    const nota = (k) => Math.min(1, (lugares[k][1] - lugares[k][0]) / ALT);
+    const min = FX.escalaMin();
+    let lugar = P.lugar && lugares[P.lugar] ? P.lugar : nota("abaixo") >= min || nota("abaixo") >= nota("acima") ? "abaixo" : "acima";
+    let s = nota(lugar);
+    if (s < min) {
+      console.warn(`comenta-palavra: não cabe (${lugar}, escala ${s.toFixed(2)}): close no rosto. Pelo ESPEC o efeito não entra; aqui vai no peito na escala mínima`);
+      lugar = "abaixo";
+      s = min;
+      FX.CENA.dataset.naoCabe = "1";
+    }
+    FX.CENA.dataset.lugar = lugar;
+    FX.CENA.dataset.escala = s.toFixed(2);
+    const [y0, y1] = lugares[lugar];
+    const topo = lugar === "abaixo" ? y0 : y1 - ALT * s;      // abaixo: logo sob o queixo; acima: encostado na cabeça
+    Object.assign(bloco.style, { left: (1080 - W) / 2 + "px", top: topo + "px", height: ALT + "px" });
+    gsap.set(bloco, { scale: s, transformOrigin: "50% 0" });
+    if (FX.tocaRosto([540 - W * s / 2, topo, 540 + W * s / 2, topo + ALT * s])) console.warn("comenta-palavra: a caixa toca olhos ou boca");
+
+    // ---------- campo de digitar (vaga de baixo, até o envio) ----------
+    const campo = FX.cria("div", "cp-caixa", "", bloco);
+    Object.assign(campo.style, { top: yCampo + "px", height: H_CAMPO + "px" });
+    const avNeutro = (pai, x, y) => {
+      const a = FX.cria("div", "cp-av cp-av-neutro", FX.icone("pessoa", M.cores.dim, 32).replace(/filter:[^;]*;/, ""), pai);
+      Object.assign(a.style, { left: x + "px", top: y + "px", width: AV + "px", height: AV + "px" });
+      return a;
+    };
+    avNeutro(campo, PAD, (H_CAMPO - AV) / 2 - 1);
+    const ENV = 64;
+    const fx0 = PAD + AV + 16, fw = W - fx0 - PAD - ENV - 16;
+    const caixaCampo = FX.cria("div", "cp-campo", "", campo);
+    Object.assign(caixaCampo.style, { left: fx0 + "px", top: (H_CAMPO - 66) / 2 - 1 + "px", width: fw + "px", height: "66px", paddingLeft: "20px" });
+    const guia = FX.cria("div", "cp-guia", FX.esc(P.guia || "Adicione um comentário..."), caixaCampo);
+    guia.style.left = "20px";
+    const digitado = FX.cria("span", "cp-digitado", "", caixaCampo);
+    const cursor = FX.cria("span", "cp-cursor", "", caixaCampo);
+    const enviar = FX.cria("div", "cp-enviar", `<div class="cp-enviar-aceso"></div>` + FX.icone("enviar", M.cores.dim, 30).replace(/filter:[^;]*;/, ""), campo);
+    Object.assign(enviar.style, { left: W - PAD - ENV + "px", top: (H_CAMPO - ENV) / 2 - 1 + "px", width: ENV + "px", height: ENV + "px" });
+    const aceso = enviar.querySelector(".cp-enviar-aceso");
+    const setaEnviar = enviar.querySelector("svg");
+
+    // ---------- comentário postado (a palavra com avatar neutro, vaga de cima) ----------
+    const com = FX.cria("div", "cp-caixa cp-linha", "", bloco);
+    Object.assign(com.style, { top: yCom + "px", height: H_COM + "px" });
+    avNeutro(com, PAD, (H_COM - AV) / 2 - 1);
+    const comNome = FX.cria("div", "cp-nome", FX.esc(P.rotulo_voce || "você · agora"), com);
+    Object.assign(comNome.style, { left: fx0 + "px", top: "16px" });
+    const comTxt = FX.cria("div", "cp-digitado", FX.esc(palavra), com);
+    Object.assign(comTxt.style, { position: "absolute", left: fx0 + "px", top: "46px", whiteSpace: "nowrap" });
+
+    // ---------- resposta do perfil do cliente (entra na vaga do campo) ----------
+    const resp = FX.cria("div", "cp-caixa cp-linha", "", bloco);
+    Object.assign(resp.style, { top: yResp + "px", height: H_RESP + "px", borderColor: "var(--line2)" });
+    const rx = PAD + 40;                                      // resposta recuada, como em fio de comentários
+    const avM = FX.cria("div", "cp-av cp-av-marca", "", resp);
+    Object.assign(avM.style, { left: rx + "px", top: "18px", width: AV + "px", height: AV + "px" });
+    const foto = document.getElementById(ID + "-foto");
+    if (foto && foto.getAttribute("src")) { foto.style.display = ""; avM.appendChild(foto); }
+    else avM.textContent = (nomePerfil.trim()[0] || "?").toUpperCase();
+    const tx = rx + AV + 16;
+    const rNome = FX.cria("div", "cp-nome", `<b>${FX.esc(nomePerfil)}</b> · ${FX.esc(P.rotulo_resposta || "respondeu")}`, resp);
+    Object.assign(rNome.style, { left: tx + "px", top: "18px", maxWidth: W - tx - PAD + "px", overflow: "hidden" });
+    const rTxt = FX.cria("div", "cp-resp", FX.esc(P.resposta || ""), resp);
+    Object.assign(rTxt.style, { left: tx + "px", top: "50px", width: W - tx - PAD + "px", whiteSpace: "nowrap", overflow: "hidden" });
+    const chip = FX.cria("div", "cp-chip", FX.icone(P.chip_icone || "mensagem", M.cores.destaque, 26) + `<span>${FX.esc(P.chip || "link no direct")}</span>`, resp);
+    Object.assign(chip.style, { left: tx + "px", top: "94px" });
+    if (String(P.resposta || "").length > 30) console.warn(`comenta-palavra: resposta com ${String(P.resposta).length} caracteres (até ~30 cabem numa linha)`);
+
+    // ---------- tempos (presos à palavra) ----------
+    const tEntra = FX.nP("entra");
+    const tPal = Math.max(FX.nP("palavra"), tEntra + RITMO.entra * 0.6);
+    // Digitação humana: intervalo irregular com semente (mesmo resultado em todo render), um pouco mais lento
+    // nas primeiras letras. Tem que acabar antes do fim da frase da palavra (T.fim_frase).
+    const acaso = FX.acaso(palavra.length * 97 + 13);
+    let passos = [...palavra].map((_, i) => RITMO.letra * (0.6 + 0.8 * acaso()) * (i < 2 ? 1.25 : 1));
+    const limite = "fim_frase" in T ? FX.t("fim_frase") - 0.08 : null;
+    const soma = passos.reduce((a, b) => a + b, 0);
+    if (limite != null && tPal + soma > limite) {
+      const k = Math.max(0.35, (limite - tPal) / soma);
+      passos = passos.map((p) => p * k);
+      if (tPal + soma * k > limite) console.warn("comenta-palavra: a palavra não termina de digitar antes do fim da frase (palavra longa ou frase curta)");
+    }
+    let t = tPal;
+    tl.set(guia, { opacity: 0 }, tPal);
+    [...palavra].forEach((_, i) => { t += passos[i]; tl.set(digitado, { textContent: palavra.slice(0, i + 1) }, t); });
+    const tDigitou = t;
+    const tEnvia = Math.max(tDigitou + 0.12, "envia" in T ? FX.nP("envia") : tDigitou + 0.25);
+    const tResp = Math.max(tEnvia + RITMO.sobe + 0.12, "resposta" in T ? FX.nP("resposta") : tEnvia + RITMO.sobe + RITMO.espera);
+    const tSai = Math.min("sai" in T ? FX.nP("sai") : DUR, DUR - RITMO.sai - RITMO.folga);
+    if (tSai - tResp < 0.5 + 0.3 * String(P.resposta || "").split(/\s+/).length) console.warn(`comenta-palavra: resposta sem tempo de leitura (${(tSai - tResp).toFixed(2)} s)`);
+    FX.CENA.dataset.tempos = [tEntra, tPal, tDigitou, tEnvia, tResp, tSai].map((v) => v.toFixed(2)).join(" ");
+
+    // Caixa sobe curta.
+    FX.ft(tl, bloco, { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: RITMO.entra, ease: "power3.out" }, tEntra);
+    // Cursor pisca (contado, sem repeat infinito) enquanto não envia; firme enquanto digita.
+    for (let c = tEntra + 0.35; c < tEnvia; c += 0.5) {
+      const digitando = c >= tPal - 0.05 && c <= tDigitou;
+      tl.set(cursor, { opacity: digitando ? 1 : 0 }, c);
+      tl.set(cursor, { opacity: 1 }, Math.min(c + 0.25, tEnvia));
+    }
+    // Envio: botão acende com pulso, o texto sai do campo e o comentário sobe para a lista.
+    tl.set(aceso, { opacity: 1 }, tEnvia);
+    tl.set(setaEnviar, { color: M.cores.bg }, tEnvia);
+    tl.fromTo(enviar, { scale: 1 }, { scale: 1.22, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, tEnvia);
+    tl.set(cursor, { opacity: 0 }, tEnvia);
+    tl.to(digitado, { opacity: 0, y: -30, duration: 0.14, ease: "power2.in" }, tEnvia + 0.02);
+    tl.set(guia, { opacity: 1 }, tEnvia + 0.2);
+    tl.set(aceso, { opacity: 0 }, tEnvia + 0.32);
+    tl.set(setaEnviar, { color: M.cores.dim }, tEnvia + 0.32);
+    // O campo dá a vaga para a resposta (some antes de ela chegar).
+    tl.to(campo, { opacity: 0, y: 16, duration: 0.2, ease: "power2.in" }, Math.min(tEnvia + 0.45, tResp - 0.22));
+    FX.ft(tl, com, { opacity: 0, y: yCampo - yCom }, { opacity: 1, y: 0, duration: RITMO.sobe, ease: "power3.out" }, tEnvia + 0.04);
+    // Resposta chega deslizando, como notificação.
+    FX.ft(tl, resp, { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: RITMO.resposta, ease: "power3.out" }, tResp);
+    FX.ft(tl, chip, { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)" }, tResp + RITMO.resposta * 0.7);
+    // Some junto.
+    tl.to(bloco, { opacity: 0, y: 24, duration: RITMO.sai, ease: "power2.in" }, tSai);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,34 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "two",
+  "duracao": 3.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "entra": 0.2,
+    "palavra": 0.9,
+    "ate": 2.6
+  },
+  "pequena": "o que muda tudo é",
+  "grande": "UM PASSO",
+  "palavra": "passo",
+  "posicao": "topo",
+  "grande_em_degrade": true,
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra = a 1ª palavra da linha pequena · palavra = a palavra gatilho (a grande bate nela, até 2 quadros antes) · ate = quando sai. Tempos relativos ao início da peça",
+    "pequena": "a linha pequena, palavra por palavra da fala (pode ficar vazia)",
+    "grande": "a palavra grande, igual à fala. Lista de textos = uma linha por item, cada uma entrando logo depois da outra",
+    "palavra": "a palavra gatilho como foi dita (só para conferência na folha)",
+    "posicao": "topo · abaixo-do-queixo · centro (centro só se não tocar olhos e boca; senão vai para o maior lugar livre)",
+    "grande_em_degrade": "true = a grande no degradê de destaque da marca; false = na cor ink",
+    "tamanho": "opcional: corpo da grande em px (padrão 150); ela encolhe sozinha para caber em 800 px",
+    "area": "USO NORMAL: [x0, y0, x1, y1] do layout dividido (a pessoa desce e a peça fica na área de cima). Sem area, a peça se encaixa sozinha fora do rosto",
+    "rosto": "o trecho do rosto.json da cena (scripts/rosto.py)",
+    "ritmo": "opcional: sobe, bate, entre, sai (s)",
+    "escala_min": "opcional: a menor escala aceita (padrão 0,72). Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo, acima da legenda), nunca sobre a cabeça; as peças de altura flexível encurtam para caber"
+  }
+}

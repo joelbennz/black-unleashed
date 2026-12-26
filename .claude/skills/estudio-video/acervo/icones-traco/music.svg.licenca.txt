@@ -1,0 +1,13 @@
+arquivo: music.svg
+papel: ícone de traço
+autor: Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)
+pagina: https://lucide.dev/icons/music
+download: https://registry.npmjs.org/lucide-static/-/lucide-static-1.61.0.tgz
+pacote: lucide-static 1.61.0
+texto_da_licenca_na_fonte: The MIT License (MIT) (for the icons listed above) Copyright (c) 2013-present Cole Bemis
+licenca: MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)
+licenca_original: LICENSE-lucide.txt
+nome_original: music.svg
+sha256: 4af77e63181c9a78ad9b0983f647b00dc24120f51da198907e0f1ea60e0f51be
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

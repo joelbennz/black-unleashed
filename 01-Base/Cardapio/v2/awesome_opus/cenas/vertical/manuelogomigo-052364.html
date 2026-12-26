@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,sg=M.seg;
+const SF=M.safe,L=SF.left,R=W-SF.right,TP=SF.top,BT=H-SF.bottom,AW=R-L,AH=BT-TP,CX=(L+R)/2,CY=(TP+BT)/2;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const F="'Helvetica Neue',Helvetica,Arial,sans-serif";
+const txt=(s,x,y,px,col,w=800,al="center",mx=AW)=>{let p=px;g.font=w+" "+p+"px "+F;const m=g.measureText(s).width;if(m>mx){p*=mx/m;g.font=w+" "+p+"px "+F}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+const circ=(x,y,r,fill)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,6.2832);g.fillStyle=fill;g.fill()};
+const DUR=8;
+// Portfólio em movimento da marca fictícia "KINETO". Paleta: laranja #ff5a1f, azul #1b3cff, verde #00c389, amarelo #ffd23f, violeta #7b2cff, grafite #111111, branco #ffffff
+const SC=[
+ {t:0,   bg:"#ff5a1f", fg:"#ffffff", name:"ANÉIS"},
+ {t:1.5, bg:"#1b3cff", fg:"#ffd23f", name:"BARRAS SONORAS"},
+ {t:2.8, bg:"#00c389", fg:"#111111", name:"ONDA DESENHADA"},
+ {t:3.9, bg:"#ffd23f", fg:"#111111", name:"QUADRADOS GIRANDO"},
+ {t:4.8, bg:"#7b2cff", fg:"#ffffff", name:"NUVEM DE PONTOS"},
+ {t:5.6, bg:"#111111", fg:"#ffffff", name:"KINETO"}
+];
+function demo(i,lt,fg){
+ const cy=CY-30;
+ if(i===0){for(let k=0;k<4;k++){const p=(lt*1.4+k/4)%1;g.beginPath();g.arc(CX,cy,30+p*430,0,6.2832);g.strokeStyle=fg;g.globalAlpha=1-p*0.7;g.lineWidth=18*(1-p)+4;g.stroke()}g.globalAlpha=1;circ(CX,cy,32,fg)}
+ if(i===1){const n=11,bw=AW/n;g.fillStyle=fg;for(let k=0;k<n;k++){const h=70+Math.abs(Math.sin(lt*9+k*0.75)*Math.cos(lt*4+k*0.3))*560;g.beginPath();g.roundRect(L+k*bw+bw*0.12,cy-h/2,bw*0.76,h,bw*0.3);g.fill()}}
+ if(i===2){const p=sg(lt,0.05,0.8);g.strokeStyle=fg;g.lineWidth=22;g.lineCap="round";g.beginPath();const N=90;for(let k=0;k<=N*p;k++){const x=L+AW*k/N,y=cy+Math.sin(k/N*12.5-lt*8)*180*Math.sin(k/N*3.14);k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+ if(i===3){for(let k=0;k<4;k++){const sz=620-k*130;g.save();g.translate(CX,cy);g.rotate(lt*(1.6+k*0.5)*(k%2?-1:1)+k*0.4);g.strokeStyle=fg;g.lineWidth=18;g.globalAlpha=1-k*0.15;g.strokeRect(-sz/2*0.78,-sz/2*0.78,sz*0.78,sz*0.78);g.restore()}g.globalAlpha=1}
+ if(i===4){const mp=E.inOutCubic(sg(lt,0,0.8));for(let k=0;k<70;k++){const a=k*2.399+lt*1.5,r=Math.sqrt(k/70)*420*(0.55+0.45*mp);circ(CX+Math.cos(a)*r,cy+Math.sin(a)*r,12+(k%4)*4,fg)}}
+}
+function render(t){
+ let i=0;for(let k=0;k<SC.length;k++)if(t>=SC[k].t)i=k;
+ const s=SC[i],lt=t-s.t;
+ g.fillStyle=s.bg;g.fillRect(0,0,W,H);
+ // varredura lateral: nova cor entra da direita
+ if(i>0){const wp=E.inOutCubic(sg(lt,0,0.25));if(wp<1){g.fillStyle=SC[i-1].bg;g.fillRect(0,0,W*(1-wp),H)}}
+ if(i<5){
+  demo(i,lt,s.fg);
+  // legenda grande da técnica
+  const cp=E.outBack(sg(lt,0.08,0.45));g.save();g.translate((1-Math.min(1,cp))*120,0);g.globalAlpha=Math.min(1,cp*1.6);
+  txt(s.name,CX,BT-170,92,s.fg,900);g.restore();
+  txt("0"+(i+1),L,TP+10,44,s.fg,800,"left");
+  g.fillStyle=s.fg;g.globalAlpha=0.3;g.fillRect(L,BT-40,AW,12);g.globalAlpha=1;g.fillRect(L,BT-40,AW*(t/5.6)*0.85,12);
+ }else{
+  const a=E.outBack(sg(lt,0,0.5));
+  g.save();g.translate(CX,CY-140);g.scale(Math.max(0.01,a),Math.max(0.01,a));txt("KINETO",0,0,230,"#ffffff",900);g.restore();
+  const w=AW*E.inOutCubic(sg(lt,0.3,0.9));g.fillStyle="#ff5a1f";g.fillRect(L,CY-10,w,16);
+  const p3=sg(lt,0.7,1.3);g.globalAlpha=p3;txt("Movimento com intenção.",CX,CY+110+(1-p3)*30,58,"#ffd23f",700);g.globalAlpha=1;
+  g.fillStyle="rgba(255,255,255,.25)";g.fillRect(L,BT-40,AW,12);g.fillStyle="#ffd23f";g.fillRect(L,BT-40,AW*(0.85+0.15*E.inOutCubic(sg(lt,0,0.7))),12);
+ }
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

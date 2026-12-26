@@ -1,0 +1,73 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "pilha-de-palavras",
+  "duracao": 5.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "p1": 0.5,
+    "p2": 1.2,
+    "p3": 1.9,
+    "p4": 2.6,
+    "sopro": 3.9
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    }
+  },
+  "textos": [
+    { "texto": "editor", "palavra": "p1" },
+    { "texto": "designer", "palavra": "p2" },
+    { "texto": "gestor", "palavra": "p3" },
+    { "texto": "copywriter", "palavra": "p4" }
+  ],
+  "sopro_lado": "dir",
+  "semente": 7,
+  "rastro": "$RASTRO",
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §36, Riscos (espaço) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto"],
+      "olhar": ["medio"]
+    },
+    "camera": {
+      "entra": ["parada", "balanca"],
+      "olhar": ["anda"]
+    },
+    "parede": {
+      "lados": ["esq", "dir"],
+      "minimo": 2,
+      "sem": "FORA"
+    },
+    "recorte": false,
+    "material": ["os nomes citados na fala (1 a 8), cada um com a palavra em que é dito"],
+    "motivos": {
+      "rosto": "sem rosto: não há cabeça para os blocos baterem",
+      "enquadramento:medio": "plano médio: sobra pouco chão ao lado da cabeça; os blocos ficam estreitos (confira a folha)",
+      "enquadramento:close": "close: o rosto ocupa a largura e nenhum bloco cabe ao lado",
+      "enquadramento:colado": "rosto ocupando a tela: não entra",
+      "camera:anda": "câmera andando ou zoom: a linha dos ombros se mexe e o chão dos blocos some",
+      "parede": "sem espaço livre nos dois lados da cabeça (e queixo alto o bastante): os blocos não têm onde assentar"
+    }
+  },
+  "_como_preencher": {
+    "T": "uma chave por texto (a palavra em que cada coisa é dita, relativo ao início da cena) e `sopro` (a palavra do sopro). Todas obrigatórias; o sopro vem depois de todas as quedas. Mudou um tempo: a simulação refaz sozinha na montagem",
+    "midia.bruto": "src = corte.mp4 do vídeo (só para a folha e o ensaio; o efeito não desenha o bruto). de = segundo do início da cena no corte",
+    "textos": "1 a 8 itens, só os nomes DITOS na fala; palavra = chave em T. O corpo da letra é o maior que cabe ao lado da cabeça",
+    "sopro_lado": "dir (padrão) · esq: para onde os blocos são soprados",
+    "semente": "número inteiro (padrão 7): a mesma semente dá sempre a mesma queda. Troque para outra queda",
+    "tamanho": "opcional: corpo máximo da letra em px (padrão 56)",
+    "rastro": "saída de `$PY _base/rastreio.py <corte.mp4> --de <início da cena> --dur <duracao>`. A cabeça é o obstáculo e a linha dos ombros é o chão",
+    "rosto": "o trecho da cena no rosto.json (usa olhos_boca só para conferir)",
+    "simulacao": "NÃO preencha: o montador roda `_base/pilha_fisica.py` e grava aqui as posições de cada bloco quadro a quadro",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: fecha (s, esmaecer o que ainda estiver na tela no fim)"
+  }
+}

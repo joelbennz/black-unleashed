@@ -1,0 +1,31 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda vitrine (Vitrine). Sobreposição 1080 x 1920 com alfa, uma por vídeo. Serifa alta e fina em creme; a palavra-chave em itálico na cor de destaque. Cada palavra sobe e acende; a chave entra um pouco maior e assenta. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .vt .fx-linha { font: var(--w-serifa) 86px/1.06 var(--f-serifa), serif; letter-spacing: -0.01em; color: var(--ink); text-shadow: 0 4px 26px rgba(var(--bg-rgb), .7), 0 1px 3px rgba(var(--bg-rgb), .6); }
+    .vt .fx-pal { display: inline-block; }
+    .vt .fx-chave { font-style: italic; color: var(--cor-chave); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    FX.CENA.style.setProperty("--cor-chave", M.cores[P.cor_chave || "destaque"] || M.cores.destaque);
+    const DEG = P.cor_chave === "degrade";
+    FX.legenda(tl, {
+      classe: "vt", maxCar: 18,
+      palavra: (tl, s, w, k, chave) => {
+        const t0 = Math.max(0, w.t - 2 / 30);
+        if (chave && DEG) s.classList.add("fx-deg");
+        if (chave) tl.fromTo(s, { opacity: 0, y: 16, scale: 1.2 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power3.out" }, t0);
+        else tl.fromTo(s, { opacity: 0, y: 14, color: M.cores.dim }, { opacity: 1, y: 0, color: M.cores.ink, duration: 0.24, ease: "power2.out" }, t0);
+      },
+    }, DUR);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

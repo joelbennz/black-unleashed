@@ -1,0 +1,35 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L10 filme. Sobreposição 1080 x 1920 com alfa. Legenda de cinema em serifa itálica (Instrument Serif, OFL), baixa no quadro, em tom quente (o ink da marca puxado para a cor mais quente que ela tem). Linha única embaixo, a frase entra inteira: nada de palavra a palavra. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-filme .lg3-grupo { white-space: nowrap; font-family: var(--fe-serifa), serif; font-style: italic; font-weight: 400; line-height: 1.15;
+      color: var(--cor-filme); text-shadow: 0 2px 3px rgba(var(--bg-rgb), .95), 0 0 12px rgba(var(--bg-rgb), .6); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const TAM = P.tamanho || 46;
+    FX.CENA.style.setProperty("--cor-filme", P.cor ? (M.cores[P.cor] || LEG_QUENTE()) : LEG_QUENTE());
+    LEG(tl, {
+      classe: "lg-filme", soChaveDoEstilo: true,
+      ritmo: { max_palavras: 8, max_car: 36, pausa: 0.4 },
+      // baixa no quadro: na faixa da legenda, ou logo abaixo do queixo se ele desce até ali
+      lugar: (caixa, geo) => { caixa.style.top = (P.y != null ? P.y : Math.min(FX.ZONA.y1 - TAM * 1.2, Math.max(1460, geo.queixo + 40))) + "px"; },
+      monta: (el, g) => {
+        g.palavras.forEach((w, i) => { w.span = FX.cria("span", "lg3-p", FX.esc(w.limpa), el); if (i < g.palavras.length - 1) el.appendChild(document.createTextNode(" ")); });
+        LEG_CABE(el, 800, TAM, 30);
+      },
+      // a frase inteira de uma vez, como legenda de cinema (nada de palavra a palavra)
+      entra: (tl, el, g, t0) => tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "none", immediateRender: false }, t0),
+      sai: (tl, el, g) => tl.to(el, { opacity: 0, duration: 0.1, ease: "none" }, Math.max(g.ini + 0.1, g.fim - 0.1)),
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

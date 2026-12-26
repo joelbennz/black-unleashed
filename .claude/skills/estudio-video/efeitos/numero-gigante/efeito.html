@@ -1,0 +1,132 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- numero-gigante (Número enorme que rola). Sobreposição 1080 x 1920 com alfa, sem recorte. O número dito aparece
+     enorme sobre o peito e cada dígito gira como um contador mecânico até parar no valor certo, da esquerda para a
+     direita, com desaceleração e um pequeno passar-do-ponto antes de assentar. Embaixo, uma linha pequena em caixa
+     alta diz o que é o número e troca com corte seco nas palavras seguintes da fala. Some antes do fim. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ng-bloco { position: absolute; opacity: 0; text-align: center; }
+    .ng-num { display: flex; justify-content: center; align-items: flex-end; font-family: var(--f-rotulo), monospace;
+      font-weight: 800; color: var(--numero); font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
+    .ng-cel { position: relative; overflow: hidden; text-align: center;
+      -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent); mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent); }
+    .ng-fita { position: absolute; left: 0; right: 0; top: 0; }
+    .ng-fita div { text-align: center; }
+    .ng-fixo { text-align: center; }
+    .ng-unid { font-size: .42em; margin: 0 .12em .14em; opacity: .92; }
+    .ng-linha { position: absolute; left: 0; right: 0; font: var(--w-rotulo) 34px/1 var(--f-rotulo), monospace; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--ink2); white-space: nowrap; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-bloco" class="ng-bloco"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ aparece: 0.16, roda: 1.1, escada: 0.13, voltas: 1, sai: 0.2, folga: 0.1 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+    const bloco = FX.$("#" + ID + "-bloco");
+
+    // ---------- o número (só o dito ou fornecido) ----------
+    if (P.valor == null || P.valor === "") throw new Error("numero-gigante: falta valor (o número dito na fala)");
+    const casas = P.casas != null ? P.casas : (String(P.valor).split(".")[1] || "").length;
+    const texto = Number(P.valor).toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+    const prefixo = P.prefixo || "", sufixo = P.sufixo || "";
+    const chars = [...texto];
+    const nDig = chars.filter((c) => /\d/.test(c)).length;
+
+    // ---------- tamanho e lugar: do queixo para baixo; sem espaço, acima da cabeça ----------
+    // Cada dígito numa célula de largura fixa (dígitos de mesma largura em qualquer fonte da marca).
+    const CEL = 0.64, SEP = 0.34, UNID = 0.42 * 0.62;
+    const larguraEm = chars.reduce((a, c) => a + (/\d/.test(c) ? CEL : SEP), 0) + ([...prefixo].length + [...sufixo].length) * UNID + (prefixo ? 0.12 : 0) + (sufixo ? 0.12 : 0);
+    const LINHA = 34, GAP = 26;
+    const tamMax = Math.min(P.tamanho_max || 300, (Z.x1 - Z.x0) / larguraEm);
+    const folga = 30;
+    const olhoTopo = (R.olhos_boca || [0, R.y])[1];
+    const lugares = {
+      // O número já escreve a fala: por padrão ocupa a faixa da legenda (a legenda esconde nessa janela com P.esconde,
+      // ver data-esconde-legenda). Com respeita_legenda, para acima dela.
+      abaixo: [Math.max(R.queixo, R.zona[3]) + folga, P.respeita_legenda ? FX.BAIXO : Z.y1],
+      acima: [Z.y0, Math.min(R.topo, R.zona[1]) - folga],
+      // OPR-151: close em que nem o queixo nem o topo da cabeça deixam espaço (a cabeça passa de y 230). O ESPEC §11
+      // manda subir: o número vai sobre o alto da cabeça, da zona segura até acima dos olhos (rosto livre = olhos e
+      // boca livres). Nunca desce abaixo de y 1530.
+      cabeca: [Z.y0, olhoTopo - folga],
+    };
+    const cabe = (k) => Math.min(tamMax, (lugares[k][1] - lugares[k][0] - LINHA - GAP) / 1.08);
+    let lugar = P.lugar && lugares[P.lugar] ? P.lugar : cabe("abaixo") >= 150 || cabe("abaixo") >= cabe("acima") && cabe("abaixo") >= 110 ? "abaixo" : cabe("acima") >= 110 ? "acima" : "cabeca";
+    let tam = Math.floor(cabe(lugar));
+    if (tam < 110) {
+      const melhor = ["abaixo", "acima", "cabeca"].reduce((a, k) => (cabe(k) > cabe(a) ? k : a), "abaixo");
+      console.warn(`numero-gigante: pouco espaço (${lugar}, ${tam} px de número): close no rosto; vai em '${melhor}' com 110 px, dentro da zona segura`);
+      lugar = melhor; tam = 110; FX.CENA.dataset.naoCabe = "1";
+    }
+    FX.CENA.dataset.lugar = lugar;
+    FX.CENA.dataset.tamanho = tam;
+    const altN = Math.round(tam * 1.08), altB = altN + GAP + LINHA;
+    const [y0, y1] = lugares[lugar];
+    // dentro da zona segura sempre (y 230 a 1530), mesmo quando o espaço não basta
+    const topo = FX.prende(lugar === "abaixo" ? y0 : y1 - altB, Z.y0, Z.y1 - altB);
+    Object.assign(bloco.style, { left: Z.x0 + "px", width: Z.x1 - Z.x0 + "px", top: topo + "px", height: altB + "px" });
+    if (FX.tocaRosto([Z.x0, topo, Z.x1, topo + altB])) console.warn("numero-gigante: o número toca olhos ou boca");
+
+    // ---------- o contador mecânico ----------
+    const num = FX.cria("div", "ng-num", "", bloco);
+    Object.assign(num.style, { fontSize: tam + "px", height: altN + "px" });
+    if (prefixo) FX.cria("span", "ng-unid", FX.esc(prefixo), num);
+    const fitas = [];
+    chars.forEach((c) => {
+      if (!/\d/.test(c)) {
+        const f = FX.cria("span", "ng-fixo", FX.esc(c), num);
+        Object.assign(f.style, { width: SEP + "em", height: altN + "px", lineHeight: altN + "px" });
+        return;
+      }
+      const cel = FX.cria("span", "ng-cel", "", num);
+      Object.assign(cel.style, { width: CEL + "em", height: altN + "px" });
+      const fita = FX.cria("div", "ng-fita", "", cel);
+      const alvo = Number(c);
+      const k = fitas.length;
+      const voltas = RITMO.voltas + Math.floor(k / 2);              // os da direita dão mais voltas
+      const fim = voltas * 10 + alvo;
+      let html = "";
+      for (let i = 0; i <= fim + 1; i++) html += `<div style="height:${altN}px;line-height:${altN}px">${i % 10}</div>`;
+      fita.innerHTML = html;
+      fitas.push({ fita, fim });
+    });
+    if (sufixo) FX.cria("span", "ng-unid", FX.esc(sufixo), num);
+
+    // ---------- tempos ----------
+    const tEntra = FX.nP("entra");
+    const tPara = "para" in T ? FX.nP("para") : tEntra + RITMO.roda + RITMO.escada * (nDig - 1);
+    const tSai = Math.min("sai" in T ? FX.nP("sai") : DUR, DUR - RITMO.sai - RITMO.folga);
+    if ("proxima" in T && tPara > FX.t("proxima")) console.warn("numero-gigante: o número para depois do começo da próxima frase");
+    FX.ft(tl, bloco, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: RITMO.aparece, ease: "power2.out" }, tEntra);
+    // Para da esquerda para a direita; o último para na palavra 'para'. Desacelera e passa um pouco do ponto.
+    fitas.forEach((f, i) => {
+      const fim = tPara - (fitas.length - 1 - i) * RITMO.escada;
+      const dur = Math.max(0.45, fim - tEntra);
+      tl.fromTo(f.fita, { y: 0 }, { y: -f.fim * altN, duration: dur, ease: "back.out(1.15)", immediateRender: false }, fim - dur);
+    });
+
+    // ---------- linha de baixo: troca com corte seco ----------
+    const linhas = (P.linhas || []).slice(0, 3);
+    linhas.forEach((l, i) => {
+      const el = FX.cria("div", "ng-linha", FX.esc(l.texto), bloco);
+      el.style.top = altN + GAP + "px";
+      const t0 = i === 0 && !l.palavra ? tEntra : FX.nP(l.palavra);
+      const t1 = linhas[i + 1] ? FX.nP(linhas[i + 1].palavra) : tSai;
+      tl.set(el, { opacity: 1 }, t0);
+      if (linhas[i + 1]) tl.set(el, { opacity: 0 }, t1);
+      if (t1 - t0 < 0.5 + 0.3 * String(l.texto).split(/\s+/).length) console.warn(`numero-gigante: linha ${i + 1} sem tempo de leitura (${(t1 - t0).toFixed(2)} s)`);
+    });
+    if (!P.respeita_legenda && lugar === "abaixo" && topo + altB > FX.LEG_Y0) FX.CENA.dataset.escondeLegenda = `${tEntra.toFixed(2)},${(tSai + RITMO.sai).toFixed(2)}`;
+    tl.to(bloco, { opacity: 0, y: 14, duration: RITMO.sai, ease: "power2.in" }, tSai);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

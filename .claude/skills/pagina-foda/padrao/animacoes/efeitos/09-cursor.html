@@ -1,0 +1,24 @@
+<!--
+  Efeito 09 · Cursor com atraso (Ponteiro e física)
+  O ponto acompanha na hora, o anel chega depois. Essa diferença de atraso entre os dois é toda a sensação de peso, e sai de uma linha de matemática.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.cursor(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="cursor">
+        <div class="vm-cursor-zone">mexa o ponteiro aqui dentro</div>
+        <div class="vm-ring"></div><div class="vm-dot"></div>
+      </div>
+
+<script>
+/* 09 */ FX.cursor = function (box) {
+    var dot = box.querySelector(".vm-dot"), ring = box.querySelector(".vm-ring");
+    var tx = 0, ty = 0, rx = 0, ry = 0, on = false;
+    pointer(box, function (x, y, o) { on = o; if (o) { tx = x; ty = y; } dot.style.opacity = ring.style.opacity = o ? 1 : 0; });
+    loop(box, function () {
+      if (!on) return;
+      rx = lerp(rx, tx, 0.12); ry = lerp(ry, ty, 0.12);
+      dot.style.transform = "translate3d(" + tx + "px," + ty + "px,0)";
+      ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
+    });
+  };
+// ligar: document.querySelectorAll('[data-fx="cursor"]').forEach(function (el) { FX.cursor(el, { replay: function () {} }); });
+</script>

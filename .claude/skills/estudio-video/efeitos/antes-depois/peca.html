@@ -1,0 +1,85 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- antes-depois (Cartão que vira). Sobreposição 1080 x 1920 com alfa. O cartão do "antes" é revelado por uma cortina
+     de luz que corre da esquerda para a direita; os números entram um a um. Na palavra da virada, o cartão gira no
+     eixo vertical e mostra o "depois", na cor de destaque, com os números novos. Sai fechando a cortina. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ad { position: absolute; opacity: 0; perspective: 1800px; }
+    .ad-giro { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .ad-face { position: absolute; inset: 0; padding: 34px 40px; border-radius: calc(var(--raio) + 4px); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: rgba(var(--panel-rgb), .96); border: 2px solid var(--line2); box-shadow: 0 30px 80px rgba(var(--bg-rgb), .6); overflow: hidden; }
+    .ad-face.depois { transform: rotateY(180deg); border-color: var(--destaque); box-shadow: 0 30px 80px rgba(var(--bg-rgb), .6), 0 0 50px rgba(var(--destaque-rgb), .25); }
+    .ad-k { font: var(--w-rotulo) 32px/1 var(--f-rotulo), monospace; letter-spacing: .26em; text-transform: uppercase; color: var(--dim); }
+    .depois .ad-k { color: var(--destaque); }
+    .ad-img { margin-top: 22px; height: 300px; border-radius: var(--raio); overflow: hidden; background: var(--bg2); }
+    .ad-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .antes .ad-img img { filter: grayscale(.85) brightness(.8); }
+    .ad-n { margin-top: 22px; opacity: 0; }
+    .ad-n b { display: block; font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo); font-size: 88px; line-height: 1; color: var(--ink2); white-space: nowrap; }
+    .depois .ad-n b { color: var(--numero); }
+    .ad-n small { display: block; margin-top: 6px; font: var(--w-apoio) 32px/1.15 var(--f-apoio), sans-serif; color: var(--dim); }
+    .depois .ad-n small { color: var(--ink2); }
+    .ad-luz { position: absolute; top: -20px; bottom: -20px; width: 10px; margin-left: -5px; border-radius: 5px; background: var(--destaque);
+      box-shadow: 0 0 30px rgba(var(--destaque-rgb), .9); opacity: 0; z-index: 3; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-ad" class="ad">
+        <div id="__ID__-giro" class="ad-giro">
+          <div id="__ID__-fa" class="ad-face antes"><div class="ad-k"></div><div class="ad-img" id="__ID__-ima"><img src="{{midia.antes}}" alt="" /></div></div>
+          <div id="__ID__-fd" class="ad-face depois"><div class="ad-k"></div><div class="ad-img" id="__ID__-imd"><img src="{{midia.depois}}" alt="" /></div></div>
+        </div>
+        <div id="__ID__-luz" class="ad-luz"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ cortina: 0.45, numero: 0.3, entre: 0.35, gira: 0.6, sai: 0.35 }, P.ritmo);
+    const LARG = 800;
+    const md = P.midia || {};
+    const box = FX.$("#" + ID + "-ad"), giro = FX.$("#" + ID + "-giro");
+    const lados = { antes: FX.$("#" + ID + "-fa"), depois: FX.$("#" + ID + "-fd") };
+    const nums = (lado) => ((P[lado] || {}).numeros || []).map((n) => (typeof n === "object" ? n : { valor: n }));
+    const temImg = !!(md.antes || md.depois);
+    Object.entries(lados).forEach(([lado, el]) => {
+      el.querySelector(".ad-k").textContent = (P[lado] || {}).rotulo || "";
+      const im = el.querySelector(".ad-img");
+      if (!md[lado]) im.style.display = temImg ? "" : "none";            // sem mídia nos dois: só o painel
+      nums(lado).forEach((n) => FX.cria("div", "ad-n", `<b>${FX.esc(n.valor)}</b>${n.texto ? `<small>${FX.esc(n.texto)}</small>` : ""}`, el));
+    });
+    const linhas = Math.max(nums("antes").length, nums("depois").length);
+    const alt = 68 + 32 + (temImg ? 322 : 0) + linhas * 150 + 10;
+    FX.poe(box, LARG, alt, P.lugar);
+
+    const tE = FX.nP("entra"), tV = FX.nP(P.palavra_virada || "virada");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    const luz = FX.$("#" + ID + "-luz");
+    tl.set(box, { opacity: 1 }, tE);
+    // Cortina de luz: o cartão aparece atrás da linha que corre.
+    // A cortina recorta a caixa de fora (recorte no próprio giro achataria o 3D e o verso sairia espelhado).
+    FX.ft(tl, box, { clipPath: "inset(-4% 100% -4% -2%)" }, { clipPath: "inset(-4% -2% -4% -2%)", duration: RITMO.cortina, ease: "power2.inOut" }, tE);
+    FX.ft(tl, luz, { left: "0%", opacity: 1 }, { left: "100%", opacity: 1, duration: RITMO.cortina, ease: "power2.inOut" }, tE);
+    tl.to(luz, { opacity: 0, duration: 0.12 }, tE + RITMO.cortina);
+    // Números: na palavra de cada um, ou um atrás do outro.
+    const mostra = (lado, t0) => [...lados[lado].querySelectorAll(".ad-n")].forEach((el, i) => {
+      const n = nums(lado)[i];
+      const t = n.palavra ? FX.nP(n.palavra) : t0 + i * RITMO.entre;
+      FX.ft(tl, el, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: RITMO.numero, ease: "power2.out" }, t);
+    });
+    mostra("antes", tE + RITMO.cortina * 0.7);
+    // Virada: gira no eixo vertical, com um leve recuo no meio do giro.
+    FX.ft(tl, giro, { rotationY: 0 }, { rotationY: 180, duration: RITMO.gira, ease: "power2.inOut" }, tV);
+    FX.ft(tl, giro, { scale: 1 }, { scale: 0.92, duration: RITMO.gira / 2, ease: "sine.out", yoyo: true, repeat: 1 }, tV);
+    mostra("depois", tV + RITMO.gira * 0.8);
+    // Saída: a cortina fecha da esquerda para a direita.
+    tl.to(box, { clipPath: "inset(-4% -2% -4% 100%)", duration: RITMO.sai, ease: "power2.in" }, tS);
+    FX.ft(tl, luz, { left: "0%", opacity: 1 }, { left: "100%", opacity: 1, duration: RITMO.sai, ease: "power2.in" }, tS);
+    tl.set([box, luz], { opacity: 0 }, tS + RITMO.sai + 0.02);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

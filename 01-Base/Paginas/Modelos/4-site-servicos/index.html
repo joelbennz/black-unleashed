@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-campo="titulo_pagina">Sua Marca · Imóveis de alto padrão em Sua cidade</title>
+    <meta name="description" content="Consultoria em imóveis de alto padrão: compra assistida, imóveis vendidos com discrição, venda e avaliação em Sua cidade." data-campo="descricao_pagina">
+    <meta name="theme-color" content="#080C14">
+
+    <!-- ================= CONFIGURAÇÃO DA PÁGINA =================
+         Troque aqui o número e a mensagem do WhatsApp.
+         Todos os botões da página com a classe "js-whats" abrem o WhatsApp com estes dois valores.
+         Enquanto o número for o de exemplo (5500000000000), os botões levam ao fim da página. -->
+    <script data-campo="whatsapp_numero">
+        document.documentElement.classList.add('js');
+        window.CONFIG_PAGINA = {
+            whatsapp: '5500000000000', // campo whatsapp_numero: DDI + DDD + número, só dígitos (ex.: 5511999999999)
+        };
+    </script>
+    <script data-campo="whatsapp_mensagem">
+        window.CONFIG_PAGINA.mensagem = 'Olá! Vim pelo site e quero falar com um especialista sobre imóveis.'; // campo whatsapp_mensagem
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Site de prestação de serviço 04 (imóveis de alto padrão, azul-noite, creme e dourado)
+   Site de uma página para consultoria imobiliária de alto padrão: capa em cartão arredondado com recortes
+   (marca em cima, atalho embaixo), cena presa na rolagem em que uma janela em arco se abre até a tela cheia
+   e o texto se preenche palavra por palavra, serviços em três cartões, ambientes num carrossel em perspectiva
+   com quatro cartões de diferenciais, imóveis em tiras que se abrem e avançam sozinhas, fechamento e rodapé
+   sobre uma foto só.
+
+   Animações:   título da capa subindo por máscara, parallax da foto da capa, janela em arco que abre com a
+                rolagem (clip-path) com moldura de vidro, véu e palavras que se preenchem, cabeçalho que vira
+                cápsula de vidro e some com a janela aberta, entrada suave dos blocos, carrossel que passa sozinho,
+                tiras com largura animada e barra de tempo. Tudo parado com movimento reduzido; sem JS, tudo aparece.
+   Tokens:      cores (--cor-escura = cor_escura, --cor-destaque = cor_destaque, demais fixas), fontes, escala de
+                texto (--fs-*), espaçamento (--esp-*, --secao-y, --gutter, --folha), larguras, raios (--raio-*),
+                sombras, movimento (--dur-*, --ease)
+   Fontes:      Manrope 400 e 600 (texto e títulos), Instrument Serif itálico (palavra de destaque), Google Fonts
+   Componentes: .marca, .botao (--claro, --escuro, --p), .pilula (--escura), .cab (cabeçalho de seção), .foto,
+                .folha (seção que sobe sobre a anterior com canto arredondado), [data-reveal] (entrada)
+   Seções:      .topo + .gaveta (menu), .capa, .cena (janela), .servicos, .ambientes (carrossel + .barra),
+                .imoveis (tiras), .fim (.fechamento + .rodape)
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores que o aluno troca */
+    --cor-escura: #080C14;      /* data-campo="cor_escura": fundo das seções escuras, botões escuros, títulos */
+    --cor-destaque: #E2C896;    /* data-campo="cor_destaque": dourado das palavras em itálico, bolinhas e ícones */
+
+    /* Cores fixas */
+    --cor-fundo: #FBFAF8;        /* fundo claro da página */
+    --cor-branca: #FFFFFF;
+    --cor-texto: var(--cor-escura);
+    --cor-texto-2: #596273;      /* texto de apoio no claro */
+    --cor-borda: #DDE3EC;        /* borda dos cartões */
+    --cor-borda-2: #E1E7F0;      /* borda dos cartões do carrossel e da barra */
+    --cor-ficha: #EEF2F8;        /* fundo do ícone dos diferenciais */
+    --cor-tag: #F1F4F9;          /* fundo das tags do carrossel */
+    --cor-sobre-escuro: rgba(255, 255, 255, .78); /* texto de apoio no escuro */
+    --cor-sobre-principal: var(--cor-branca);     /* texto dos botões escuros */
+
+    /* Fontes */
+    --fonte-texto: "Manrope", system-ui, sans-serif;
+    --fonte-serifa: "Instrument Serif", Georgia, serif;
+
+    /* Tamanhos de texto (celular → computador) */
+    --fs-capa: clamp(3rem, 1.9rem + 4.6vw, 6rem);            /* 48 → 96  título da capa */
+    --fs-cena: clamp(2.25rem, 0.9rem + 6.2vw, 7.75rem);      /* 36 → 124 título da janela */
+    --fs-h2: clamp(1.875rem, 1.2rem + 2.6vw, 3.75rem);       /* 30 → 60  título de seção */
+    --fs-fechamento: clamp(2.25rem, 1.3rem + 3.8vw, 4.75rem);/* 36 → 76  título do fechamento */
+    --fs-lead: clamp(1.75rem, 0.9rem + 3.4vw, 3.875rem);     /* 28 → 62  frase da janela aberta */
+    --fs-destaque: clamp(1.3rem, 1.05rem + 1vw, 1.75rem);    /* 21 → 28  subtítulo da capa */
+    --fs-card: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);        /* 20 → 24  título de cartão */
+    --fs-corpo: clamp(1rem, .95rem + .2vw, 1.0625rem);       /* 16 → 17  texto corrido */
+    --fs-corpo-g: clamp(1rem, .9rem + .45vw, 1.3rem);        /* 16 → 21  texto da capa e da janela */
+    --fs-pequeno: .875rem;                                    /* 14 menu, textos curtos */
+    --fs-mini: .75rem;                                        /* 12 rótulos em caixa alta */
+
+    /* Espaçamento (base 4) */
+    --esp-1: .25rem; --esp-2: .5rem; --esp-3: .75rem; --esp-4: 1rem; --esp-5: 1.5rem;
+    --esp-6: 2rem; --esp-7: 3rem; --esp-8: 4rem; --esp-9: 6rem; --esp-10: 8rem;
+    --secao-y: clamp(4rem, 2.6rem + 4vw, 7rem);              /* 64 → 112 respiro de cada seção */
+    --gutter: clamp(1.25rem, .2rem + 4.6vw, 4.5rem);         /* 20 → 72  margem lateral */
+    --container: 80rem;                                       /* 1280 */
+    --folha: 2.5rem;                                          /* 40 canto da seção que sobe (48 no computador) */
+
+    /* Raios */
+    --raio: 1.5rem;          /* 24 cartões e fotos */
+    --raio-g: 1.875rem;      /* 30 cartão do carrossel */
+    --raio-capa: 1.75rem;    /* 28 cartão da capa (32 no computador) */
+    --raio-pilula: 999px;
+
+    /* Capa: recortes */
+    --aba-largura: 11rem;    /* 176 recorte da marca (290 no computador) */
+    --aba-altura: 4rem;      /* 64 (76 no computador) */
+    --capa-margem: .625rem;  /* 10 (14 no computador) */
+
+    /* Sombras */
+    --sombra-botao: 0 16px 32px -16px rgba(8, 12, 20, .6);
+    --sombra-card: 0 40px 70px -34px rgba(8, 12, 20, .55);
+
+    /* Movimento */
+    --dur-rapida: 150ms; --dur: 300ms; --dur-lenta: 900ms;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --ease-painel: cubic-bezier(.22, .9, .2, 1);
+
+    /* Botão */
+    --botao-altura: 3.5rem;  /* 56 */
+}
+@media (min-width: 901px) {
+    :root { --folha: 3rem; --raio-capa: 2rem; --aba-largura: 18.125rem; --aba-altura: 4.75rem; --capa-margem: .875rem; }
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; background: var(--cor-fundo); }
+body { font-family: var(--fonte-texto); font-size: var(--fs-corpo); line-height: 1.65; word-spacing: .06em; color: var(--cor-texto);
+    background: var(--cor-fundo); -webkit-font-smoothing: antialiased; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { font-weight: 600; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+h1 em, h2 em, .serifa { font-family: var(--fonte-serifa); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+p { text-wrap: pretty; }
+strong { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--cor-destaque); outline-offset: 4px; }
+.container { width: min(var(--container), 100% - var(--gutter) * 2); margin-inline: auto; }
+.claro { background: var(--cor-fundo); color: var(--cor-texto); }
+.escuro { background: var(--cor-escura); color: var(--cor-branca); }
+.claro p strong { color: var(--cor-escura); }
+.escuro p strong { color: var(--cor-destaque); }
+
+/* ==================== 3. COMPONENTES ==================== */
+/* --- Marca em texto (cabeçalho, recorte da capa, gaveta e rodapé) --- */
+.marca { font-weight: 600; font-size: 1.375rem; letter-spacing: -.02em; white-space: nowrap; }
+
+/* --- Botão: pílula com seta num círculo (capa, janela, ambientes, fechamento, cabeçalho) --- */
+.botao { --circulo: var(--cor-escura); --seta: var(--cor-branca);
+    display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: var(--botao-altura);
+    padding: 0 8px 0 28px; border: 0; border-radius: var(--raio-pilula); font: 600 1rem/1.2 var(--fonte-texto);
+    white-space: nowrap; cursor: pointer; box-shadow: var(--sombra-botao);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), background var(--dur); }
+.botao__seta { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%;
+    background: var(--circulo); color: var(--seta); font-size: 1rem; transition: transform .35s var(--ease); }
+.botao:hover { transform: translateY(-2px); }
+.botao:hover .botao__seta { transform: translateX(3px); }
+.botao:active { transform: scale(.98); }
+.botao--claro { background: var(--cor-branca); color: var(--cor-escura); }
+.botao--escuro { --circulo: var(--cor-branca); --seta: var(--cor-escura);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--cor-escura), #fff 10%), var(--cor-escura)); color: var(--cor-sobre-principal);
+    box-shadow: var(--sombra-botao), inset 0 1px 0 rgba(255, 255, 255, .16); }
+.botao--p { min-height: 44px; padding: 0 5px 0 20px; gap: 14px; font-size: var(--fs-pequeno); box-shadow: none; }
+.botao--p .botao__seta { width: 34px; height: 34px; font-size: .875rem; }
+
+/* --- Pílula de seção (serviços, ambientes, imóveis) --- */
+.pilula { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 16px; margin-bottom: var(--esp-5);
+    border-radius: var(--raio-pilula); background: rgba(8, 12, 20, .06); border: 1px solid rgba(8, 12, 20, .1);
+    font-size: .8125rem; font-weight: 600; }
+.pilula::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pilula--escura { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); color: var(--cor-branca); }
+.pilula--escura::before { background: var(--cor-destaque); }
+
+/* --- Cabeçalho de seção: pílula, título e texto centralizados (serviços, ambientes, imóveis) --- */
+.cab { text-align: center; max-width: 52rem; margin: 0 auto var(--esp-7); }
+.cab h2 { font-size: var(--fs-h2); }
+.cab p { margin: var(--esp-5) auto 0; max-width: 44em; color: var(--cor-texto-2); text-wrap: balance; }
+.escuro .cab h2 em { color: var(--cor-destaque); }
+.escuro .cab p { color: var(--cor-sobre-escuro); }
+
+/* --- Foto com zoom leve ao passar o mouse (serviços) --- */
+.foto { position: relative; overflow: hidden; }
+.foto img { transition: transform 1.2s var(--ease); }
+.foto:hover img { transform: scale(1.04); }
+
+/* --- Folha: a seção sobe sobre a anterior com canto arredondado (ambientes, imóveis, fim) --- */
+.folha { position: relative; z-index: 3; border-radius: var(--folha) var(--folha) 0 0; margin-top: calc(var(--folha) * -1); }
+
+/* --- Entrada suave: só esconde quando há JS e movimento liberado --- */
+.js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-lenta) var(--ease), transform var(--dur-lenta) var(--ease);
+    transition-delay: var(--d, 0s); }
+.js [data-reveal].visto { opacity: 1; transform: none; }
+
+/* ==================== 4. SEÇÕES ==================== */
+/* --- Cabeçalho: solto sobre a capa, vira cápsula de vidro ao rolar --- */
+.topo { position: fixed; inset: var(--capa-margem) 0 auto 0; z-index: 50; height: var(--aba-altura); display: flex; align-items: center;
+    color: var(--cor-branca); transition: top .6s var(--ease), height .6s var(--ease), transform .55s var(--ease), opacity .4s ease; }
+.topo__in { width: min(var(--container), 100% - var(--gutter) * 2); margin-inline: auto; display: grid; grid-template-columns: 1fr auto;
+    align-items: center; height: 100%; border: 1px solid transparent; border-radius: var(--raio-pilula);
+    transition: width .65s var(--ease), height .65s var(--ease), padding .65s var(--ease), background-color .5s ease, border-color .5s ease, box-shadow .5s ease; }
+.topo .marca { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+.menu { display: none; }
+.topo .botao--p { display: none; }
+.burger { position: relative; justify-self: end; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; z-index: 120; -webkit-tap-highlight-color: transparent; }
+.burger span { position: absolute; left: 10px; right: 10px; height: 1.5px; background: currentColor; border-radius: 2px;
+    transition: left .4s ease, top .5s var(--ease-painel), transform .5s var(--ease-painel); }
+.burger span:first-child { top: 18px; }
+.burger span:last-child { top: 26px; left: 18px; }
+.burger:hover span:last-child { left: 10px; }
+.topo.solido { inset-block-start: 8px; height: 72px; color: var(--cor-escura); }
+.topo.solido .topo__in { width: calc(100% - 16px); height: 56px; padding: 0 6px 0 22px;
+    background-color: rgba(246, 240, 230, .34); background-image: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .2));
+    border-color: rgba(255, 255, 255, .55); box-shadow: 0 14px 40px -22px rgba(8, 12, 20, .35), inset 0 1px 0 rgba(255, 255, 255, .6);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); }
+.topo.solido .marca { opacity: 1; pointer-events: auto; font-size: 1.125rem; }
+.topo.oculto { transform: translateY(-130%); opacity: 0; pointer-events: none; }
+@media (min-width: 901px) {
+    .topo__in { grid-template-columns: 1fr auto 1fr; padding-inline: max(var(--gutter), 46px); width: 100%; max-width: none; }
+    .burger { display: none; }
+    .menu { display: flex; gap: 4px; justify-self: center; }
+    .menu a { padding: 10px 18px; border-radius: var(--raio-pilula); font-size: var(--fs-pequeno); color: rgba(255, 255, 255, .92); transition: opacity var(--dur), color var(--dur); }
+    .menu a:hover { opacity: .7; }
+    .menu a.ativo { font-weight: 600; }
+    .topo .botao--p { display: inline-flex; justify-self: end; }
+    .topo:not(.solido) .botao--p { --circulo: var(--cor-escura); --seta: var(--cor-branca); background: var(--cor-branca); color: var(--cor-escura); }
+    .topo.solido { top: 10px; height: 84px; }
+    .topo.solido .topo__in { width: min(760px, 100% - 24px); height: 60px; padding: 0 8px 0 26px; gap: 12px; grid-template-columns: auto 1fr auto; }
+    .topo.solido .menu a { padding: 8px 12px; font-size: var(--fs-mini); letter-spacing: .16em; text-transform: uppercase; color: rgba(8, 12, 20, .62); }
+    .topo.solido .menu a:hover, .topo.solido .menu a.ativo { color: var(--cor-escura); opacity: 1; font-weight: 600; }
+}
+
+/* --- Gaveta (menu do celular) --- */
+.gaveta { display: none; }
+@media (max-width: 900px) {
+    .gaveta { display: block; position: fixed; inset: 0; z-index: 110; pointer-events: none; visibility: hidden; transition: visibility 0s .6s; }
+    .gaveta.aberta { pointer-events: auto; visibility: visible; transition: none; }
+    .gaveta__fundo { position: absolute; inset: 0; background: rgba(5, 8, 14, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .5s ease; }
+    .gaveta.aberta .gaveta__fundo { opacity: 1; }
+    .gaveta__painel { position: absolute; top: 10px; right: 10px; bottom: 10px; width: min(84vw, 360px); border-radius: 32px; padding: 26px 28px 28px;
+        display: flex; flex-direction: column; color: var(--cor-branca); border: 1px solid rgba(255, 255, 255, .1);
+        background: radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--cor-escura), #4a6496 22%), var(--cor-escura) 62%);
+        transform: translateX(calc(100% + 24px)); transition: transform .6s var(--ease-painel); box-shadow: -30px 0 80px -30px rgba(0, 0, 0, .7); }
+    .gaveta.aberta .gaveta__painel { transform: none; }
+    .gaveta__topo { height: 44px; display: flex; align-items: center; justify-content: space-between; }
+    .gaveta__topo .marca { font-size: 1.25rem; }
+    .gaveta__x { position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .06); cursor: pointer; }
+    .gaveta__x span { position: absolute; left: 13px; right: 13px; top: 21px; height: 1.5px; background: var(--cor-branca); }
+    .gaveta__x span:first-child { transform: rotate(45deg); }
+    .gaveta__x span:last-child { transform: rotate(-45deg); }
+    .gaveta__links { display: flex; flex-direction: column; margin-top: 34px; }
+    .gaveta__links a { display: flex; align-items: center; gap: 14px; padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, .09);
+        font-size: 1.875rem; font-weight: 600; letter-spacing: -.025em; opacity: 0; transform: translateX(28px);
+        transition: opacity .5s ease, transform .6s var(--ease-painel); }
+    .gaveta__links i { font-style: normal; font-size: var(--fs-mini); font-weight: 400; letter-spacing: .14em; color: var(--cor-destaque); min-width: 22px; }
+    .gaveta.aberta .gaveta__links a { opacity: 1; transform: none; }
+    .gaveta.aberta .gaveta__links a:nth-child(2) { transition-delay: .07s; }
+    .gaveta.aberta .gaveta__links a:nth-child(3) { transition-delay: .14s; }
+    .gaveta.aberta .gaveta__links a:nth-child(4) { transition-delay: .21s; }
+    .gaveta .botao { margin-top: auto; justify-content: space-between; }
+    .gaveta__nota { margin-top: 18px; text-align: center; font-size: .8125rem; color: rgba(255, 255, 255, .5); }
+}
+
+/* --- Capa: cartão arredondado com recorte da marca (em cima) e do atalho (embaixo) --- */
+.capa { position: relative; z-index: 1; margin: var(--capa-margem); height: calc(100svh - var(--capa-margem) * 2); min-height: 640px;
+    border-radius: 0 var(--raio-capa) 0 var(--raio-capa); color: var(--cor-branca); background: var(--cor-escura);
+    display: flex; flex-direction: column; justify-content: flex-end; }
+.capa__img { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.capa__midia { position: absolute; inset: 0; will-change: transform; }
+.capa__midia img { object-position: 60% 20%; }
+.capa__img::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(8, 12, 20, .35) 0%, rgba(8, 12, 20, 0) 22%, rgba(8, 12, 20, .55) 48%, var(--cor-escura) 82%); }
+.capa__conteudo { position: relative; z-index: 2; width: min(var(--container), 100% - var(--gutter) * 2); margin-inline: auto;
+    padding-bottom: calc(var(--aba-altura) + var(--esp-6)); text-align: center; }
+.capa__texto { max-width: 56rem; margin-inline: auto; }
+.capa__selo { position: relative; display: inline-flex; align-items: center; gap: 9px; height: 36px; padding: 0 14px; margin-bottom: var(--esp-5);
+    border-radius: var(--raio-pilula); background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05));
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26);
+    font-size: .5625rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.capa__selo::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(120deg, var(--cor-destaque), rgba(255, 255, 255, .14) 40%, rgba(255, 255, 255, .14) 60%, var(--cor-destaque));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.capa__selo svg { flex: none; width: 9px; height: 9px; color: var(--cor-destaque); }
+.capa h1 { font-size: var(--fs-capa); letter-spacing: -.035em; margin-bottom: var(--esp-4); text-shadow: 0 2px 30px rgba(8, 12, 20, .35); }
+.capa h1 em { color: var(--cor-destaque); font-size: 1.08em; }
+.linha { display: block; overflow: hidden; padding: .06em 0 .12em; }
+.js .linha > span { display: block; transform: translateY(105%); transition: transform 1.1s var(--ease) .15s; }
+.js.pronto .linha > span { transform: none; }
+.capa__destaque { font-weight: 600; font-size: var(--fs-destaque); line-height: 1.3; letter-spacing: -.01em; margin-bottom: var(--esp-3); text-wrap: balance; }
+.capa__corpo { font-size: var(--fs-corpo-g); color: rgba(255, 255, 255, .92); max-width: 36em; margin: 0 auto var(--esp-5); text-wrap: balance;
+    text-shadow: 0 1px 18px rgba(8, 12, 20, .5); }
+.capa__corpo strong { color: var(--cor-destaque); }
+.capa__pontos { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 340px; margin: var(--esp-6) auto 0; }
+.capa__pontos li { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 4px; font-size: .625rem; line-height: 1.5;
+    letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .84); }
+.capa__pontos li + li { border-left: 1px solid rgba(255, 255, 255, .14); }
+.capa__pontos li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--cor-destaque); }
+.capa__pontos span { display: block; }
+/* recortes: a cor da página “morde” o cartão, com curvas invertidas nas emendas */
+.capa__aba, .capa__atalho { position: absolute; z-index: 3; background: var(--cor-fundo); }
+.capa__aba::before, .capa__aba::after { content: ""; position: absolute; width: var(--raio-capa); height: var(--raio-capa);
+    background: radial-gradient(circle at 100% 100%, transparent var(--raio-capa), var(--cor-fundo) calc(var(--raio-capa) + .6px)); }
+.capa__atalho::before, .capa__atalho::after { content: ""; position: absolute; width: var(--raio-capa); height: var(--raio-capa);
+    background: radial-gradient(circle at 0 0, transparent var(--raio-capa), var(--cor-fundo) calc(var(--raio-capa) + .6px)); }
+.capa__aba { top: -1px; left: -1px; width: calc(var(--aba-largura) + 1px); height: calc(var(--aba-altura) + 1px); display: flex; align-items: center;
+    padding-left: 22px; border-radius: 0 0 var(--raio-capa) 0; color: var(--cor-escura); box-shadow: 1px 0 0 var(--cor-fundo), 0 1px 0 var(--cor-fundo); }
+.capa__aba::before { top: 0; left: 100%; }
+.capa__aba::after { top: 100%; left: 0; }
+.capa__atalho { right: -1px; bottom: -1px; display: flex; align-items: center; gap: 12px; height: var(--aba-altura); padding: 0 16px 0 20px;
+    border-radius: var(--raio-capa) 0 0 0; color: var(--cor-escura); box-shadow: -1px 0 0 var(--cor-fundo), 0 1px 0 var(--cor-fundo); }
+.capa__atalho::before { right: 0; bottom: 100%; }
+.capa__atalho::after { right: 100%; bottom: 0; }
+.capa__atalho > span { display: grid; gap: 2px; }
+.capa__atalho strong { font-size: var(--fs-pequeno); }
+.capa__atalho small { display: none; font-size: .8125rem; color: var(--cor-texto-2); }
+.capa__atalho i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cor-escura); color: var(--cor-branca);
+    font-style: normal; transition: transform var(--dur) var(--ease); }
+.capa__atalho:hover i { transform: translate(2px, -2px); }
+@media (max-width: 900px) {
+    .topo:not(.solido) .burger { margin-right: calc(var(--aba-altura) / 2 - 22px); }
+    .capa .botao { gap: 14px; padding: 0 8px 0 20px; font-size: .9375rem; }
+}
+@media (min-width: 901px) {
+    .capa { height: calc(100svh - var(--capa-margem) * 2); min-height: 560px; justify-content: center; }
+    .capa__midia { inset: -70px 0 0 0; }
+    .capa__midia img { object-position: 100% 50%; }
+    .capa__img::after { background: radial-gradient(ellipse 62% 78% at 50% 50%, rgba(8, 12, 20, .62) 0%, rgba(8, 12, 20, .45) 45%, rgba(8, 12, 20, 0) 100%),
+        linear-gradient(180deg, rgba(8, 12, 20, .4) 0%, rgba(8, 12, 20, .05) 26%, rgba(8, 12, 20, .08) 72%, rgba(8, 12, 20, .5) 100%); }
+    .capa__conteudo { padding: calc(var(--aba-altura) + 8px) 0; }
+    .capa__selo { gap: 16px; height: 44px; padding: 0 26px; font-size: .72rem; letter-spacing: .26em; margin-bottom: 28px; }
+    .capa__selo svg { width: 11px; height: 11px; }
+    .capa__corpo { font-size: var(--fs-corpo-g); }
+    .capa__pontos { display: flex; justify-content: center; gap: 10px 40px; max-width: none; }
+    .capa__pontos li { flex-direction: row; font-size: var(--fs-mini); letter-spacing: .16em; white-space: nowrap; }
+    .capa__pontos li + li { border-left: 0; }
+    .capa__pontos span { display: inline; }
+    .capa__aba { padding-left: 32px; }
+    .capa__aba .marca { font-size: 1.375rem; }
+    .capa__atalho { gap: 20px; padding: 0 28px 0 32px; }
+    .capa__atalho strong { font-size: 1rem; }
+    .capa__atalho small { display: block; }
+    .capa__atalho i { width: 40px; height: 40px; }
+}
+
+/* --- Cena: a janela em arco abre com a rolagem até a tela cheia --- */
+.cena { position: relative; height: 200vh; margin-top: var(--capa-margem); }
+.cena__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.cena__titulo { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; padding: 0 var(--gutter); text-align: center;
+    font-size: var(--fs-cena); line-height: 1; letter-spacing: -.045em; pointer-events: none; will-change: transform, opacity; }
+.cena__titulo--foto { z-index: 4; color: var(--cor-branca); text-shadow: 0 2px 22px rgba(8, 12, 20, .5); }
+.cena__titulo--foto em { color: var(--cor-destaque); }
+.cena__janela { position: absolute; inset: 0; z-index: 2; will-change: clip-path; }
+.cena__janela img { will-change: transform; object-position: 50% 50%; }
+.cena__moldura { position: absolute; z-index: 3; pointer-events: none; border: 8px solid rgba(255, 255, 255, .22);
+    background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 40%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), inset 0 3px 16px rgba(255, 255, 255, .35), inset 0 -10px 30px rgba(8, 12, 20, .22),
+        0 0 0 1px rgba(8, 12, 20, .07), 0 22px 54px -24px rgba(8, 12, 20, .45); }
+.cena__veu { position: absolute; inset: 0; z-index: 3; opacity: 0; pointer-events: none;
+    background: linear-gradient(0deg, rgba(7, 11, 20, .95) 0%, rgba(7, 11, 20, .82) 30%, rgba(7, 11, 20, .5) 55%, rgba(7, 11, 20, 0) 84%); }
+.cena__fim { position: absolute; z-index: 5; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 84px var(--gutter); text-align: center; color: var(--cor-branca); opacity: 0; pointer-events: none; }
+.cena__fim.on { pointer-events: auto; }
+.cena__lead { font-weight: 600; font-size: var(--fs-lead); line-height: 1.08; letter-spacing: -.025em; margin-bottom: var(--esp-5);
+    text-shadow: 0 2px 24px rgba(7, 11, 20, .55); max-width: 18em; }
+.cena__lead em { font-family: var(--fonte-serifa); font-style: italic; font-weight: 400; font-size: 1.08em; letter-spacing: -.01em; color: var(--cor-destaque); }
+.cena__p { max-width: 44em; margin: 0 auto var(--esp-7); font-size: var(--fs-corpo-g); line-height: 1.6; color: rgba(255, 255, 255, .95);
+    text-shadow: 0 2px 24px rgba(7, 11, 20, .55); }
+.cena .cena__p strong { color: var(--cor-destaque); }
+.pal { display: inline-block; }
+@media (min-width: 901px) {
+    .cena { height: 360vh; margin-top: 0; }
+    .cena__moldura { border-width: 10px; }
+    .cena__fim { inset: auto 0 clamp(200px, 29vh, 290px) 0; display: block; width: min(1080px, 100% - var(--gutter) * 2); margin-inline: auto; padding: 0; }
+    .cena__lead { margin-inline: auto; }
+}
+
+/* --- Serviços: onda separando da janela e três cartões --- */
+.servicos { position: relative; z-index: 3; padding: var(--esp-6) 0 calc(var(--folha) + var(--secao-y) * .75); }
+.servicos__onda { position: absolute; left: 0; right: 0; top: -79px; width: 100%; height: 80px; z-index: 5; pointer-events: none; display: block; }
+.servicos__onda .onda-fundo { fill: var(--cor-fundo); }
+.servicos__onda .onda-fio { fill: none; stroke: var(--cor-borda); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.servicos__lista { display: grid; grid-template-columns: 1fr; gap: var(--esp-5); }
+.servico { overflow: hidden; border-radius: var(--raio); background: var(--cor-branca); border: 1px solid var(--cor-borda); text-align: center; }
+.servico .foto { aspect-ratio: 16 / 10; }
+.servico__texto { padding: var(--esp-5); }
+.servico h3 { font-size: var(--fs-card); margin-bottom: var(--esp-3); }
+.servico p { font-size: 1rem; color: var(--cor-texto-2); }
+@media (min-width: 901px) {
+    .servicos { padding-top: var(--esp-7); }
+    .servicos__onda { top: -129px; height: 130px; }
+    .servicos__lista { grid-template-columns: repeat(3, 1fr); }
+    .servico { text-align: left; }
+    .servico__texto { padding: var(--esp-6); }
+}
+
+/* --- Ambientes: carrossel em perspectiva e cartões de diferenciais --- */
+.ambientes { padding: calc(var(--folha) + var(--esp-6)) 0 calc(var(--folha) + var(--secao-y) * .7); }
+.carrossel { --cw: min(72vw, 300px); position: relative; overflow-x: clip; margin-inline: calc(var(--gutter) * -1); }
+.carrossel__pista { position: relative; height: 480px; touch-action: pan-y; }
+.carrossel__card { position: absolute; left: 50%; top: 0; width: var(--cw); height: 440px; display: flex; flex-direction: column; padding: 10px 10px 30px;
+    border-radius: var(--raio-g); background: var(--cor-branca); border: 1px solid var(--cor-borda-2); color: var(--cor-texto); cursor: pointer;
+    transform: translateX(-50%); transition: transform .7s var(--ease), box-shadow .6s ease, filter .7s ease, opacity .6s ease; will-change: transform; }
+.carrossel__card img { flex: none; height: 56%; border-radius: 22px; }
+.carrossel__in { display: flex; flex-direction: column; align-items: center; flex: 1; padding: 16px 8px 10px; text-align: center; }
+.carrossel__in h3 { font-size: clamp(1.19rem, 1rem + .5vw, 1.375rem); margin-bottom: 6px; }
+.carrossel__in p { font-size: var(--fs-pequeno); line-height: 1.5; color: var(--cor-texto-2); margin-bottom: 12px; max-width: 20em; }
+.carrossel__tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.carrossel__tags span { font-size: var(--fs-mini); letter-spacing: .04em; color: var(--cor-texto-2); background: var(--cor-tag); border-radius: var(--raio-pilula); padding: 6px 12px; }
+.carrossel__btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 46px; margin-top: auto;
+    border-radius: var(--raio-pilula); background: var(--cor-escura); color: var(--cor-sobre-principal); font-weight: 600; font-size: .9375rem; }
+.carrossel__card:not(.ativo) .carrossel__btn { pointer-events: none; }
+.carrossel__seta { position: absolute; z-index: 30; top: calc(440px / 2 - 20px); width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%;
+    background: rgba(255, 255, 255, .92); border: 1px solid rgba(255, 255, 255, .6); color: var(--cor-escura); cursor: pointer;
+    box-shadow: 0 10px 24px -14px rgba(8, 12, 20, .35); transition: background .25s, color .25s, transform .25s var(--ease); }
+.carrossel__seta:hover { background: var(--cor-escura); color: var(--cor-branca); transform: scale(1.05); }
+.carrossel__seta--esq { left: 12px; }
+.carrossel__seta--dir { right: 12px; }
+/* sem JS: os cartões viram uma faixa que rola para o lado */
+html:not(.js) .carrossel__pista { display: flex; gap: 16px; height: auto; overflow-x: auto; padding: 0 var(--gutter) 24px; scroll-snap-type: x mandatory; }
+html:not(.js) .carrossel__card { position: relative; left: auto; flex: none; transform: none; scroll-snap-align: center; }
+html:not(.js) .carrossel__seta { display: none; }
+.barra { display: grid; grid-template-columns: 1fr; gap: var(--esp-4); margin-top: var(--esp-5); }
+.barra li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 26px 24px 28px; border-radius: var(--raio);
+    background: var(--cor-branca); border: 1px solid var(--cor-borda); }
+.barra__icone { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 18px; border-radius: 16px; background: var(--cor-ficha); color: var(--cor-escura); }
+.barra__icone svg { width: 24px; height: 24px; }
+.barra h3 { font-size: 1.0625rem; margin-bottom: var(--esp-2); }
+.barra p { font-size: .9375rem; line-height: 1.55; color: var(--cor-texto-2); max-width: 24em; text-wrap: balance; }
+.ambientes__cta { text-align: center; margin-top: var(--esp-7); }
+@media (min-width: 640px) { .barra { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 901px) {
+    .carrossel { --cw: clamp(260px, 22vw, 320px); }
+    .carrossel__pista { height: clamp(480px, 38vw, 550px); }
+    .carrossel__card { height: clamp(440px, 36vw, 520px); }
+    .carrossel__seta { width: 48px; height: 48px; top: calc(clamp(440px, 36vw, 520px) / 2 - 24px); }
+    .carrossel__seta--esq { left: calc(50% - var(--cw) * .5 - 80px); }
+    .carrossel__seta--dir { right: calc(50% - var(--cw) * .5 - 80px); }
+    .barra li { align-items: flex-start; text-align: left; }
+    .barra p { text-wrap: pretty; }
+}
+@media (min-width: 1001px) { .carrossel { margin-inline: 0; } .barra { grid-template-columns: repeat(4, 1fr); } }
+
+/* --- Imóveis: tiras que se abrem (escura, sobe sobre os ambientes) --- */
+.imoveis { padding: calc(var(--folha) + var(--secao-y) * .6) 0 calc(var(--folha) + var(--secao-y)); }
+.escuro.imoveis, .rodape { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>"),
+    radial-gradient(90% 60% at 80% 0%, rgba(46, 70, 112, .28), transparent 70%); background-blend-mode: soft-light, normal; }
+.tiras { display: flex; flex-direction: column; gap: var(--esp-4); }
+.tira { position: relative; aspect-ratio: 4 / 3; border-radius: var(--raio); overflow: hidden; cursor: pointer; outline-offset: 4px; }
+.tira img { position: absolute; inset: 0; }
+.tira::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(0deg, rgba(7, 11, 20, .8) 0%, rgba(7, 11, 20, .36) 30%, rgba(7, 11, 20, 0) 56%); }
+.tira__in { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 24px; color: var(--cor-branca); text-align: center; }
+.tira h3 { display: inline-block; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid color-mix(in srgb, var(--cor-destaque) 70%, transparent);
+    font-size: var(--fs-mini); letter-spacing: .24em; text-transform: uppercase; }
+.tira p { font-size: 1.0625rem; line-height: 1.5; }
+.tira__barra { display: none; }
+@media (min-width: 901px) {
+    .tiras { flex-direction: row; height: clamp(460px, 38vw, 580px); }
+    .tira { flex: 1 1 0; min-width: 0; aspect-ratio: auto; will-change: flex-grow; transform: translateZ(0); }
+    .tira.on { flex-grow: 4.4; }
+    .tira img { left: 50%; right: auto; width: clamp(560px, 54vw, 780px); max-width: none; transform: translateX(-50%); }
+    .tira__in { left: calc(14px + var(--k, 0) * 22px); right: auto; bottom: calc(clamp(20px, 2.6vw, 36px) + 12px); width: clamp(320px, 34vw, 520px); text-align: left; }
+    .tira p { opacity: 0; transform: translateY(10px); }
+    .tira.on p { opacity: 1; transform: none; }
+    .tira__barra { display: block; position: absolute; z-index: 3; left: 14px; right: 14px; bottom: 14px; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+    .tira__barra i { display: block; height: 100%; background: var(--cor-destaque); border-radius: 3px; transform: scaleX(0); transform-origin: left; }
+}
+
+/* --- Fim: fechamento e rodapé sobre uma foto só --- */
+.fim { overflow: hidden; background: var(--cor-escura); color: var(--cor-branca); }
+.fim__img { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.fim__img img { position: absolute; inset: 0; object-position: 50% 40%; }
+.fim__img::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(7, 11, 20, .34) 0%, rgba(7, 11, 20, .40) 30%, rgba(7, 11, 20, .50) 52%, rgba(5, 8, 14, .82) 74%, rgba(5, 8, 14, .93) 100%); }
+.fechamento { position: relative; z-index: 1; padding: calc(var(--folha) + var(--esp-9)) 0 var(--esp-8); text-align: center; }
+.fechamento .container { display: grid; justify-items: center; }
+.fechamento h2 { font-size: var(--fs-fechamento); max-width: 13em; margin-bottom: var(--esp-6); text-shadow: 0 2px 36px rgba(7, 11, 20, .5); }
+.fechamento h2 em { color: var(--cor-destaque); }
+.rodape { position: relative; z-index: 1; padding-top: var(--esp-7); text-align: center; background: none; color: rgba(255, 255, 255, .62); }
+.rodape__topo { display: flex; flex-direction: column; align-items: center; gap: 20px; padding-bottom: var(--esp-6); }
+.rodape .marca { font-size: 1.875rem; color: var(--cor-branca); }
+.rodape__tags { display: flex; flex-direction: column; align-items: center; gap: 10px 36px; }
+.rodape__tags li { display: flex; align-items: center; gap: 10px; font-size: var(--fs-mini); letter-spacing: .2em; text-transform: uppercase; }
+.rodape__tags li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--cor-destaque); }
+.rodape__nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+.rodape__nav a { font-size: var(--fs-pequeno); color: rgba(255, 255, 255, .88); padding: 8px 4px; transition: color .25s; }
+.rodape__nav a:hover { color: var(--cor-destaque); }
+.rodape__contatos { display: flex; flex-direction: column; align-items: center; gap: 16px; padding-bottom: 32px; }
+.rodape__contato { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: .9375rem; color: rgba(255, 255, 255, .78); transition: color .25s; }
+.rodape__contato:hover { color: var(--cor-branca); }
+.rodape__contato svg { flex: none; width: 20px; height: 20px; color: var(--cor-destaque); }
+.rodape__legal { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 0 32px; border-top: 1px solid rgba(255, 255, 255, .1);
+    font-size: .8125rem; color: rgba(255, 255, 255, .45); }
+@media (min-width: 901px) {
+    .fechamento { padding: calc(var(--folha) + clamp(64px, 7vw, 104px)) 0 clamp(64px, 7vw, 104px); }
+    .rodape { padding-top: clamp(40px, 4vw, 64px); }
+    .rodape__tags { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+    .rodape__nav { gap: 12px 48px; padding: 32px 0; }
+    .rodape__nav a { font-size: 1rem; }
+    .rodape__contatos { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 14px 44px; padding-bottom: 36px; }
+}
+
+/* ==================== 5. UTILITÁRIOS ==================== */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Movimento reduzido: tudo no estado final, janela vira uma foto parada */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js [data-reveal], .js .linha > span { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .cena { height: auto; }
+    .cena__pin { position: relative; height: auto; overflow: visible; }
+    .cena__titulo { position: relative; inset: auto; padding: var(--esp-9) var(--gutter) var(--esp-7); }
+    .cena__titulo--foto, .cena__moldura, .cena__veu { display: none; }
+    .cena__janela { position: relative; inset: auto; aspect-ratio: 16 / 9; clip-path: none !important; }
+    .cena__janela img { transform: none !important; }
+    .cena__fim { position: relative; inset: auto; width: auto; opacity: 1 !important; transform: none !important; pointer-events: auto;
+        padding: var(--esp-7) var(--gutter) var(--esp-10); color: var(--cor-texto); }
+    .cena__lead, .cena__p { text-shadow: none; }
+    .cena__lead em { color: inherit; }
+    .cena__p { color: var(--cor-texto-2); }
+    .cena .cena__p strong { color: var(--cor-escura); }
+    .cena__fim .botao--claro { --circulo: var(--cor-branca); --seta: var(--cor-escura); background: var(--cor-escura); color: var(--cor-branca); }
+    .tira p { opacity: 1 !important; transform: none !important; }
+    .tira__barra { display: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= CABEÇALHO ================= -->
+<header class="topo" id="topo">
+    <div class="topo__in">
+        <a class="marca" href="#inicio" data-campo="logo">Sua Marca</a>
+        <nav class="menu" id="menu" aria-label="Principal">
+            <a href="#sobre" data-campo="menu_1">Sobre</a>
+            <a href="#servicos" data-campo="menu_2">Serviços</a>
+            <a href="#imoveis" data-campo="menu_3">Imóveis</a>
+            <a href="#contato" data-campo="menu_4">Contato</a>
+        </nav>
+        <a class="botao botao--escuro botao--p js-whats" href="#contato"><span data-campo="botao_cabecalho">Agendar visita</span> <span class="botao__seta" aria-hidden="true">→</span></a>
+        <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
+    </div>
+</header>
+
+<div class="gaveta" id="gaveta" aria-hidden="true">
+    <div class="gaveta__fundo" id="gavetaFundo"></div>
+    <aside class="gaveta__painel" role="dialog" aria-label="Menu">
+        <div class="gaveta__topo"><span class="marca">Sua Marca</span><button class="gaveta__x" id="gavetaX" type="button" aria-label="Fechar menu"><span></span><span></span></button></div>
+        <nav class="gaveta__links">
+            <a href="#sobre"><i>01</i>Sobre</a>
+            <a href="#servicos"><i>02</i>Serviços</a>
+            <a href="#imoveis"><i>03</i>Imóveis</a>
+            <a href="#contato"><i>04</i>Contato</a>
+        </nav>
+        <a class="botao botao--claro js-whats" href="#contato"><span>Agendar visita</span> <span class="botao__seta" aria-hidden="true">→</span></a>
+        <p class="gaveta__nota" data-campo="gaveta_nota">Imóveis de alto padrão, compra, venda e avaliação.</p>
+    </aside>
+</div>
+
+<main>
+<!-- ================= SEÇÃO 1 · CAPA ================= -->
+<section class="capa" id="inicio">
+    <!-- ORIENTAÇÃO DE TROCA · Foto da capa (fundo do cartão, com o texto por cima).
+         Arquivos: img/capa-computador.webp (2:1, pessoa no terço direito, centro calmo para o texto)
+         e img/capa-celular.webp (9:16, pessoa na metade de cima, metade de baixo escura para o texto).
+         Para personalizar, siga gerar-imagens.md desta pasta. Pode usar foto pronta ou gerar/adaptar com IA;
+         para pessoa real, usar referência e autorização, preservando identidade.
+         Preserve proporção, data-campo e as duas versões; confira o resultado na página. -->
+    <div class="capa__img">
+        <div class="capa__midia">
+            <picture>
+                <source media="(max-width: 900px)" srcset="img/capa-celular.webp">
+                <img src="img/capa-computador.webp" width="2048" height="1024" alt="Mulher sentada no sofá de uma cobertura olhando a cidade pela janela ao entardecer" fetchpriority="high" data-campo="capa_imagem">
+            </picture>
+        </div>
+    </div>
+    <div class="capa__aba"><a class="marca" href="#inicio" data-campo="logo_capa">Sua Marca</a></div>
+    <a class="capa__atalho" href="#servicos"><span><strong data-campo="capa_atalho_titulo">Conhecer serviços</strong><small data-campo="capa_atalho_texto">Compra, venda e avaliação</small></span><i aria-hidden="true">↗</i></a>
+    <div class="capa__conteudo">
+        <div class="capa__texto" id="capaTexto">
+            <p class="capa__selo" data-reveal>
+                <span data-campo="capa_selo_1">Alto padrão</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg><span data-campo="capa_selo_2">Curadoria</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg><span data-campo="capa_selo_3">Atendimento</span>
+            </p>
+            <h1><span class="linha"><span data-campo="capa_titulo">More <em>melhor.</em></span></span></h1>
+            <p class="capa__destaque" data-reveal data-campo="capa_subtitulo">A casa certa muda a sua rotina inteira.</p>
+            <p class="capa__corpo" data-reveal data-campo="capa_texto">Especialistas em <strong>imóveis de alto padrão</strong> e buscas sob medida, para você encontrar a casa certa <strong>sem gastar seus fins de semana em visitas.</strong></p>
+            <p data-reveal><a class="botao botao--claro js-whats" href="#contato"><span data-campo="botao_texto_1">Fale com um especialista</span> <span class="botao__seta" aria-hidden="true">→</span></a></p>
+            <ul class="capa__pontos" data-reveal aria-label="Como trabalhamos">
+                <li><span data-campo="capa_ponto_1a">Imóveis</span> <span data-campo="capa_ponto_1b">selecionados</span></li>
+                <li><span data-campo="capa_ponto_2a">Negociação</span> <span data-campo="capa_ponto_2b">assistida</span></li>
+                <li><span data-campo="capa_ponto_3a">Documentos</span> <span data-campo="capa_ponto_3b">conferidos</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 2 · SOBRE (janela em arco que abre com a rolagem) ================= -->
+<section class="cena claro" id="sobre">
+    <div class="cena__pin">
+        <h2 class="cena__titulo"><span data-campo="janela_titulo">A vista certa muda<br>o seu <em>dia inteiro.</em></span></h2>
+        <!-- ORIENTAÇÃO DE TROCA · Vista pela janela (abre do arco até a tela cheia).
+             Arquivo: img/janela-vista.webp (4:3, assunto no centro, que é o que aparece primeiro no arco estreito).
+             Para personalizar, siga gerar-imagens.md desta pasta. Pode usar foto pronta ou gerar com IA.
+             Preserve proporção e data-campo; confira o arco fechado e a tela cheia no computador e no celular. -->
+        <figure class="cena__janela" id="janela"><img src="img/janela-vista.webp" width="2048" height="1536" alt="Vista do mar e da cidade ao pôr do sol a partir de uma cobertura, com uma taça de vinho no parapeito" loading="lazy" data-campo="janela_imagem"></figure>
+        <p class="cena__titulo cena__titulo--foto" aria-hidden="true"><span id="tituloFoto"></span></p>
+        <div class="cena__moldura" id="moldura" aria-hidden="true"></div>
+        <div class="cena__veu" id="veu"></div>
+        <div class="cena__fim" id="fim">
+            <p class="cena__lead" data-campo="janela_frase">Sua nova casa começa antes da <em>primeira visita.</em></p>
+            <p class="cena__p" data-campo="janela_texto">Na Sua Marca, cada busca é <strong>feita sob medida</strong>. Antes de você sair de casa, conferimos <strong>planta, vista, sol, vizinhança e documentos</strong> de cada imóvel. Você visita só os [número] que fazem sentido e decide com <strong>todos os números na mão.</strong></p>
+            <a class="botao botao--claro js-whats" href="#contato"><span data-campo="botao_texto_2">Fale com um especialista</span> <span class="botao__seta" aria-hidden="true">→</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 3 · SERVIÇOS ================= -->
+<section class="servicos claro" id="servicos">
+    <svg class="servicos__onda" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true"><path class="onda-fundo" d="M0 70 C 260 70, 430 14, 720 14 C 1010 14, 1190 80, 1440 80 L1440 131 L0 131 Z"/><path class="onda-fio" d="M0 98 C 260 98, 430 42, 720 42 C 1010 42, 1190 108, 1440 108"/></svg>
+    <div class="container">
+        <header class="cab">
+            <span class="pilula" data-reveal data-campo="servicos_rotulo">Nossos serviços</span>
+            <h2 data-reveal data-campo="servicos_titulo">Especialistas em imóveis de <em>alto</em> padrão</h2>
+        </header>
+        <!-- ORIENTAÇÃO DE TROCA · Fotos dos serviços (3 cartões, 16 : 10).
+             Arquivos: img/servico-compra.webp, img/servico-discretos.webp e img/servico-venda.webp.
+             Para personalizar, siga gerar-imagens.md desta pasta; pode usar fotos de imóveis próprios.
+             Preserve proporção e data-campo. -->
+        <ul class="servicos__lista">
+            <li class="servico" data-reveal>
+                <figure class="foto"><img src="img/servico-compra.webp" width="1280" height="724" alt="Sala de estar clara de um apartamento de alto padrão com vista para a cidade" loading="lazy" data-campo="servico_imagem_1"></figure>
+                <div class="servico__texto"><h3 data-campo="servico_titulo_1">Compra assistida</h3><p data-campo="servico_texto_1">Encontramos, visitamos antes e negociamos por você as casas e coberturas que batem com a sua lista.</p></div>
+            </li>
+            <li class="servico" data-reveal>
+                <figure class="foto"><img src="img/servico-discretos.webp" width="1280" height="724" alt="Casa moderna escondida atrás de árvores e muro de pedra, com luzes acesas ao anoitecer" loading="lazy" data-campo="servico_imagem_2"></figure>
+                <div class="servico__texto"><h3 data-campo="servico_titulo_2">Imóveis fora dos portais</h3><p data-campo="servico_texto_2">Acesso a imóveis vendidos com discrição, que o mercado comum nunca chega a ver anunciados.</p></div>
+            </li>
+            <li class="servico" data-reveal>
+                <figure class="foto"><img src="img/servico-venda.webp" width="1280" height="724" alt="Mão entregando as chaves de uma casa no hall de entrada de mármore" loading="lazy" data-campo="servico_imagem_3"></figure>
+                <div class="servico__texto"><h3 data-campo="servico_titulo_3">Venda e avaliação</h3><p data-campo="servico_texto_3">Preço calculado com vendas reais da região, fotos profissionais e compradores já qualificados.</p></div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 4 · AMBIENTES (carrossel e diferenciais) ================= -->
+<section class="ambientes claro folha" id="ambientes">
+    <div class="container">
+        <header class="cab">
+            <span class="pilula" data-reveal data-campo="ambientes_rotulo">O padrão que você procura</span>
+            <h2 data-reveal data-campo="ambientes_titulo">Cada ambiente pensado <br>para o seu <em>dia a dia.</em></h2>
+            <p data-reveal data-campo="ambientes_texto">Conhecemos os <strong>condomínios, construtoras e ruas</strong> da região e o que cada um entrega de verdade em silêncio, segurança e valorização. Avaliamos cada imóvel como se fosse para a nossa família, para você comprar <strong>com segurança e pelo preço certo.</strong></p>
+        </header>
+        <!-- ORIENTAÇÃO DE TROCA · Fotos dos ambientes (5 cartões do carrossel, 4 : 5).
+             Arquivos: img/ambiente-suite.webp, ambiente-cozinha, ambiente-varanda, ambiente-piscina e ambiente-living.
+             Para personalizar, siga gerar-imagens.md desta pasta. Preserve proporção e data-campo. -->
+        <div class="carrossel" id="carrossel" data-reveal aria-roledescription="carrossel">
+            <button class="carrossel__seta carrossel__seta--esq" id="carAnterior" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="carrossel__seta carrossel__seta--dir" id="carProximo" type="button" aria-label="Próximo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+            <ul class="carrossel__pista" id="carPista">
+                <li class="carrossel__card"><img src="img/ambiente-suite.webp" width="800" height="994" alt="Suíte master com cama de linho branco e luz da manhã" loading="lazy" data-campo="ambiente_imagem_1"><div class="carrossel__in"><h3 data-campo="ambiente_titulo_1">Suíte master</h3><p data-campo="ambiente_texto_1">Closet amplo e luz natural para começar bem o dia.</p><div class="carrossel__tags"><span data-campo="ambiente_tag_1a">Privacidade</span><span data-campo="ambiente_tag_1b">Descanso</span></div><a class="carrossel__btn js-whats" href="#contato" tabindex="-1"><span data-campo="ambiente_botao_1">Saber mais</span> <span aria-hidden="true">→</span></a></div></li>
+                <li class="carrossel__card"><img src="img/ambiente-cozinha.webp" width="800" height="994" alt="Cozinha gourmet com ilha de mármore integrada à sala de jantar" loading="lazy" data-campo="ambiente_imagem_2"><div class="carrossel__in"><h3 data-campo="ambiente_titulo_2">Cozinha gourmet</h3><p data-campo="ambiente_texto_2">Espaço para cozinhar e receber sem sair da conversa.</p><div class="carrossel__tags"><span data-campo="ambiente_tag_2a">Receber</span><span data-campo="ambiente_tag_2b">Integração</span></div><a class="carrossel__btn js-whats" href="#contato" tabindex="-1"><span data-campo="ambiente_botao_2">Saber mais</span> <span aria-hidden="true">→</span></a></div></li>
+                <li class="carrossel__card"><img src="img/ambiente-varanda.webp" width="800" height="994" alt="Varanda de cobertura com espreguiçadeiras e vista para o mar ao pôr do sol" loading="lazy" data-campo="ambiente_imagem_3"><div class="carrossel__in"><h3 data-campo="ambiente_titulo_3">Varanda com vista</h3><p data-campo="ambiente_texto_3">O pôr do sol entra para a sua rotina.</p><div class="carrossel__tags"><span data-campo="ambiente_tag_3a">Vista</span><span data-campo="ambiente_tag_3b">Lazer</span></div><a class="carrossel__btn js-whats" href="#contato" tabindex="-1"><span data-campo="ambiente_botao_3">Saber mais</span> <span aria-hidden="true">→</span></a></div></li>
+                <li class="carrossel__card"><img src="img/ambiente-piscina.webp" width="800" height="994" alt="Piscina de borda infinita com deck de pedra e jardim tropical" loading="lazy" data-campo="ambiente_imagem_4"><div class="carrossel__in"><h3 data-campo="ambiente_titulo_4">Piscina privativa</h3><p data-campo="ambiente_texto_4">Lazer completo sem sair de casa.</p><div class="carrossel__tags"><span data-campo="ambiente_tag_4a">Família</span><span data-campo="ambiente_tag_4b">Bem-estar</span></div><a class="carrossel__btn js-whats" href="#contato" tabindex="-1"><span data-campo="ambiente_botao_4">Saber mais</span> <span aria-hidden="true">→</span></a></div></li>
+                <li class="carrossel__card"><img src="img/ambiente-living.webp" width="800" height="994" alt="Sala com pé-direito duplo, janelas altas de vidro e sofás baixos" loading="lazy" data-campo="ambiente_imagem_5"><div class="carrossel__in"><h3 data-campo="ambiente_titulo_5">Living integrado</h3><p data-campo="ambiente_texto_5">Pé-direito alto e ambientes abertos para a luz.</p><div class="carrossel__tags"><span data-campo="ambiente_tag_5a">Amplitude</span><span data-campo="ambiente_tag_5b">Luz natural</span></div><a class="carrossel__btn js-whats" href="#contato" tabindex="-1"><span data-campo="ambiente_botao_5">Saber mais</span> <span aria-hidden="true">→</span></a></div></li>
+            </ul>
+        </div>
+        <ul class="barra" data-reveal>
+            <li><span class="barra__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.4-3.6 3.2-5.6 7-5.6s6.6 2 7 5.6"/><path d="M18.5 4.2l.6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2z" fill="currentColor" stroke="none"/></svg></span><h3 data-campo="diferencial_titulo_1">Atendimento personalizado</h3><p data-campo="diferencial_texto_1">Um especialista acompanha a sua busca do primeiro contato até as chaves.</p></li>
+            <li><span class="barra__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg></span><h3 data-campo="diferencial_titulo_2">Curadoria de imóveis</h3><p data-campo="diferencial_texto_2">Você só visita imóveis que já passaram pela nossa análise.</p></li>
+            <li><span class="barra__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 2.8v5.6c0 4.6-3.1 8-7.5 9.6-4.4-1.6-7.5-5-7.5-9.6V5.8z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span><h3 data-campo="diferencial_titulo_3">Segurança jurídica</h3><p data-campo="diferencial_texto_3">Matrícula, certidões e contrato conferidos antes de qualquer proposta.</p></li>
+            <li><span class="barra__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v5H6a2 2 0 0 1-2-2zM20 14h-3v5h1a2 2 0 0 0 2-2z"/><path d="M18 19c0 1.6-1.6 2.6-4 2.6"/></svg></span><h3 data-campo="diferencial_titulo_4">Suporte em todas as etapas</h3><p data-campo="diferencial_texto_4">Financiamento, cartório e mudança com alguém cuidando de tudo.</p></li>
+        </ul>
+        <p class="ambientes__cta" data-reveal><a class="botao botao--escuro js-whats" href="#contato"><span data-campo="botao_texto_3">Fale com um especialista</span> <span class="botao__seta" aria-hidden="true">→</span></a></p>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 5 · IMÓVEIS (tiras que se abrem) ================= -->
+<section class="imoveis escuro folha" id="imoveis">
+    <div class="container">
+        <header class="cab">
+            <span class="pilula pilula--escura" data-reveal data-campo="imoveis_rotulo">Como é morar bem</span>
+            <h2 data-reveal data-campo="imoveis_titulo">O melhor da casa nova é aproveitar <em>cada momento.</em></h2>
+            <p data-reveal data-campo="imoveis_texto">A Sua Marca nasceu da <strong>experiência prática</strong> com compra, venda e avaliação de imóveis de alto padrão. Transformamos <strong>visitas, documentos e negociação</strong> numa mudança tranquila. <strong>Chegue. Desfaça as malas. Aproveite.</strong></p>
+        </header>
+        <!-- ORIENTAÇÃO DE TROCA · Fotos das tiras (4 fotos, 4 : 3; aberta mostra até 780 px de largura).
+             Arquivos: img/detalhe-arquitetura.webp, detalhe-acabamentos, detalhe-lazer e detalhe-vista.
+             Para personalizar, siga gerar-imagens.md desta pasta. Preserve proporção e data-campo. -->
+        <ul class="tiras" id="tiras">
+            <li class="tira on" data-reveal tabindex="0"><img src="img/detalhe-arquitetura.webp" width="1600" height="1200" alt="Fachada de casa moderna com volumes de madeira e concreto iluminada ao anoitecer" loading="lazy" data-campo="imovel_imagem_1"><div class="tira__in"><h3 data-campo="imovel_titulo_1">Arquitetura</h3><p data-campo="imovel_texto_1">Projetos assinados e bem resolvidos.</p></div></li>
+            <li class="tira" data-reveal tabindex="0"><img src="img/detalhe-acabamentos.webp" width="1600" height="1200" alt="Parede de mármore, metais em latão escovado e painel de madeira ripada" loading="lazy" data-campo="imovel_imagem_2"><div class="tira__in"><h3 data-campo="imovel_titulo_2">Acabamentos</h3><p data-campo="imovel_texto_2">Materiais nobres em cada detalhe.</p></div></li>
+            <li class="tira" data-reveal tabindex="0"><img src="img/detalhe-lazer.webp" width="1600" height="1200" alt="Sala de cinema com sofá de veludo e adega envidraçada" loading="lazy" data-campo="imovel_imagem_3"><div class="tira__in"><h3 data-campo="imovel_titulo_3">Lazer</h3><p data-campo="imovel_texto_3">Noites boas sem sair de casa.</p></div></li>
+            <li class="tira" data-reveal tabindex="0"><img src="img/detalhe-vista.webp" width="1600" height="1200" alt="Poltrona junto a uma janela grande com vista para a cidade e o mar" loading="lazy" data-campo="imovel_imagem_4"><div class="tira__in"><h3 data-campo="imovel_titulo_4">Vista</h3><p data-campo="imovel_texto_4">Luz natural o dia inteiro.</p></div></li>
+        </ul>
+    </div>
+</section>
+</main>
+
+<!-- ================= SEÇÃO 6 · FECHAMENTO E RODAPÉ (uma foto atrás dos dois) ================= -->
+<div class="fim folha" id="contato">
+    <!-- ORIENTAÇÃO DE TROCA · Foto do fechamento (fundo do fechamento e do rodapé, 2:1, céu calmo no centro para o título).
+         Arquivo: img/final-casa.webp. Para personalizar, siga gerar-imagens.md desta pasta. Preserve proporção e data-campo. -->
+    <div class="fim__img"><img src="img/final-casa.webp" width="2048" height="1024" alt="" loading="lazy" data-campo="fechamento_imagem"></div>
+    <section class="fechamento">
+        <div class="container">
+            <h2 data-reveal data-campo="fechamento_titulo">Sua próxima casa pode começar <em>agora.</em></h2>
+            <a class="botao botao--claro js-whats" href="#contato" data-reveal><span data-campo="botao_texto_4">Fale com um especialista</span> <span class="botao__seta" aria-hidden="true">→</span></a>
+        </div>
+    </section>
+
+    <footer class="rodape">
+        <div class="container">
+            <div class="rodape__topo">
+                <a class="marca" href="#inicio" data-campo="logo_rodape">Sua Marca</a>
+                <ul class="rodape__tags">
+                    <li data-campo="rodape_tag_1">Imóveis de alto padrão</li><li data-campo="rodape_tag_2">Compra e venda</li><li data-campo="rodape_tag_3">Avaliação</li>
+                </ul>
+            </div>
+            <nav class="rodape__nav" aria-label="Rodapé">
+                <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#imoveis">Imóveis</a><a href="#contato">Contato</a>
+            </nav>
+            <div class="rodape__contatos">
+                <a class="rodape__contato js-whats" href="#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg><span data-campo="rodape_telefone">(00) 00000-0000</span></a>
+                <a class="rodape__contato" href="mailto:contato@suamarca.com.br" data-campo="rodape_email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>contato@suamarca.com.br</span></a>
+                <a class="rodape__contato" href="https://instagram.com/" data-campo="rodape_instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>@suamarca</span></a>
+            </div>
+            <div class="rodape__legal">
+                <p data-campo="rodape_credito_1">© 2027 Sua Marca Negócios Imobiliários. Todos os direitos reservados.</p>
+                <p data-campo="rodape_credito_2">CNPJ 00.000.000/0001-00 | CRECI 00000-J</p>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+/* ==================== Utilidades ==================== */
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const limita = (x) => Math.max(0, Math.min(1, x));
+const mistura = (a, b, t) => a + (b - a) * t;
+const suave = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/* ==================== Links do WhatsApp (botões com .js-whats) ==================== */
+(() => {
+    const cfg = window.CONFIG_PAGINA || {};
+    const numero = /^[1-9][0-9]{7,14}$/.test(cfg.whatsapp || '') && !/^5500+$/.test(cfg.whatsapp) ? cfg.whatsapp : '';
+    if (!numero) return;
+    const link = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(cfg.mensagem || 'Olá!');
+    document.querySelectorAll('.js-whats').forEach((a) => { a.href = link; a.target = '_blank'; a.rel = 'noopener'; });
+})();
+
+/* ==================== Entrada suave dos blocos ==================== */
+(() => {
+    document.querySelectorAll('.capa__texto, .cab, .servicos__lista, .tiras').forEach((g) => {
+        g.querySelectorAll('[data-reveal]').forEach((el, i) => el.style.setProperty('--d', (i * .1) + 's'));
+    });
+    const alvos = document.querySelectorAll('[data-reveal]');
+    if (reduz || !('IntersectionObserver' in window)) { alvos.forEach((e) => e.classList.add('visto')); document.documentElement.classList.add('pronto'); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -5% 0px' });
+    alvos.forEach((e) => io.observe(e));
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('pronto')));
+})();
+
+/* ==================== Menu do celular (gaveta) ==================== */
+(() => {
+    const burger = document.getElementById('burger'), gav = document.getElementById('gaveta');
+    const muda = (abre) => {
+        burger.setAttribute('aria-expanded', abre); burger.setAttribute('aria-label', abre ? 'Fechar menu' : 'Abrir menu');
+        gav.classList.toggle('aberta', abre); gav.setAttribute('aria-hidden', !abre); document.body.style.overflow = abre ? 'hidden' : '';
+    };
+    burger.addEventListener('click', () => muda(burger.getAttribute('aria-expanded') !== 'true'));
+    document.getElementById('gavetaFundo').addEventListener('click', () => muda(false));
+    document.getElementById('gavetaX').addEventListener('click', () => muda(false));
+    gav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => muda(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') muda(false); });
+})();
+
+/* ==================== Rolagem: cabeçalho, link ativo, parallax da capa e janela em arco ==================== */
+(() => {
+    const topo = document.getElementById('topo'), burger = document.getElementById('burger');
+    const links = [...document.querySelectorAll('#menu a')], secs = links.map((a) => document.querySelector(a.getAttribute('href')));
+    const midia = document.querySelector('.capa__midia'), capaTexto = document.getElementById('capaTexto');
+    const cena = document.getElementById('sobre'), jan = document.getElementById('janela'), jimg = jan.querySelector('img');
+    const mold = document.getElementById('moldura'), veu = document.getElementById('veu'), fim = document.getElementById('fim');
+    const tituloBase = cena.querySelector('.cena__titulo'), tituloFoto = document.getElementById('tituloFoto');
+    tituloFoto.innerHTML = tituloBase.firstElementChild.innerHTML; // o título branco sobre a foto copia o editável
+    const titulos = [tituloBase, tituloFoto.parentNode];
+    const lead = fim.querySelector('.cena__lead'), texto = fim.querySelector('.cena__p'), btn = fim.querySelector('.botao');
+
+    /* palavras do fim: nascem apagadas e se preenchem em sequência */
+    const quebra = (el) => {
+        const out = [];
+        (function anda(n) {
+            [...n.childNodes].forEach((c) => {
+                if (c.nodeType === 3) {
+                    const f = document.createDocumentFragment();
+                    c.nodeValue.split(/(\s+)/).forEach((t) => {
+                        if (!t) return;
+                        if (/^\s+$/.test(t)) { f.append(' '); return; }
+                        const s = document.createElement('span'); s.className = 'pal'; s.textContent = t; f.append(s); out.push(s);
+                    });
+                    n.replaceChild(f, c);
+                } else if (c.nodeType === 1 && c.nodeName !== 'BR') anda(c);
+            });
+        })(el);
+        return out;
+    };
+    const p1 = reduz ? [] : quebra(lead), p2 = reduz ? [] : quebra(texto);
+    const enche = (ws, t) => { const n = ws.length; ws.forEach((w, i) => { w.style.opacity = (.16 + .84 * limita((t * (n + 5) - i) / 5)).toFixed(3); }); };
+
+    const cenaQuadro = () => {
+        if (reduz) return;
+        const vw = innerWidth, vh = innerHeight, mob = vw < 901;
+        const p = limita((scrollY - cena.offsetTop) / (cena.offsetHeight - vh));
+        const e = suave(mob ? limita((p - .02) / .3) : limita((p - .06) / .66));
+        const w0 = mob ? vw * .72 : Math.min(vw * .24, 360), h0 = mob ? vh * .46 : vh * .64;
+        const cx = mistura((vw - w0) / 2, 0, e), cy = mistura((vh - h0) / 2, 0, e);
+        const rx = mistura(w0 * .5, 0, e), ry = mistura(w0 * .5, 0, e), rb = mistura(14, 0, e); // arco em cima, cantos leves embaixo
+        const raio = `${rx.toFixed(1)}px ${rx.toFixed(1)}px ${rb.toFixed(1)}px ${rb.toFixed(1)}px / ${ry.toFixed(1)}px ${ry.toFixed(1)}px ${rb.toFixed(1)}px ${rb.toFixed(1)}px`;
+        const cs = `inset(${cy.toFixed(1)}px ${cx.toFixed(1)}px round ${raio})`;
+        jan.style.clipPath = cs; tituloFoto.parentNode.style.clipPath = cs;
+        Object.assign(mold.style, { left: cx + 'px', right: cx + 'px', top: cy + 'px', bottom: cy + 'px', borderRadius: raio, opacity: (1 - limita((e - .5) / .35)).toFixed(3) });
+        jimg.style.transform = `scale(${mistura(1.12, 1, e).toFixed(3)})`;
+        const op = mistura(1, 0, mob ? limita((p - .1) / .16) : limita((p - .4) / .22)).toFixed(3);
+        titulos.forEach((t) => { t.style.transform = `scale(${mistura(1, 1.08, e).toFixed(3)})`; t.style.opacity = op; });
+        topo.classList.toggle('oculto', e > .82 && p < .985 && burger.getAttribute('aria-expanded') !== 'true');
+        const f = mob ? limita((p - .34) / .2) : limita((p - .74) / .2), o = mob ? limita((p - .4) / .08) : limita((p - .74) / .05), q = mob ? limita((p - .42) / .5) : limita((p - .78) / .2);
+        veu.style.opacity = f.toFixed(3);
+        fim.style.opacity = o.toFixed(3);
+        fim.style.transform = `translateY(${((1 - o) * 24).toFixed(1)}px)`;
+        fim.classList.toggle('on', q > .9);
+        enche(p1, limita(q / .4)); enche(p2, limita((q - .36) / .5));
+        btn.style.opacity = limita((q - .86) / .14).toFixed(3);
+    };
+    const capaQuadro = () => {
+        if (reduz) return;
+        const y = scrollY, vh = innerHeight;
+        if (y > vh * 1.2) return;
+        const t = limita(y / vh);
+        midia.style.transform = `translate3d(0, ${(t * 60).toFixed(1)}px, 0) scale(${(1 + t * .06).toFixed(3)})`;
+        capaTexto.style.opacity = (1 - t * 1.4).toFixed(3);
+        capaTexto.style.transform = `translate3d(0, ${(-t * 40).toFixed(1)}px, 0)`;
+    };
+    let pedido = false;
+    const quadro = () => {
+        pedido = false;
+        topo.classList.toggle('solido', scrollY > 40);
+        let atual = -1;
+        secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) atual = i; });
+        if (scrollY < 200) atual = -1;
+        links.forEach((a, i) => a.classList.toggle('ativo', i === atual));
+        cenaQuadro(); capaQuadro();
+    };
+    addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }, { passive: true });
+    addEventListener('resize', quadro);
+    quadro();
+})();
+
+/* ==================== Carrossel dos ambientes: cartão da frente e os de trás em perspectiva, passa sozinho ==================== */
+(() => {
+    const pista = document.getElementById('carPista');
+    const cards = [...pista.children], n = cards.length;
+    let atual = 2, relogio = null, visivel = false, sobre = false;
+    const posiciona = () => {
+        const w = cards[0].offsetWidth, mob = innerWidth < 1001, lim = mob ? 1 : 2;
+        cards.forEach((c, i) => {
+            let o = i - atual; o = ((o % n) + n + n / 2) % n - n / 2;
+            const a = Math.abs(o), x = a === 0 ? 0 : Math.sign(o) * (w * (mob ? .66 : .6) + (a - 1) * w * .4);
+            c.style.transform = `translateX(calc(-50% + ${x.toFixed(1)}px)) scale(${(1 - a * .1).toFixed(3)})`;
+            c.style.zIndex = 10 - a;
+            c.style.opacity = a > lim ? 0 : 1;
+            c.style.filter = a ? `blur(${(a * 1.8).toFixed(1)}px)` : 'none';
+            c.style.pointerEvents = a > lim ? 'none' : 'auto';
+            c.style.boxShadow = a === 0 ? 'var(--sombra-card)' : '0 18px 36px -22px rgba(8,12,20,.5)';
+            c.classList.toggle('ativo', a === 0);
+            c.setAttribute('aria-hidden', a !== 0);
+            c.querySelector('.carrossel__btn').tabIndex = a === 0 ? 0 : -1;
+        });
+    };
+    const vai = (k) => { atual = (atual + k + n) % n; posiciona(); };
+    const auto = () => { clearInterval(relogio); if (reduz) return; relogio = setInterval(() => { if (visivel && !sobre && !document.hidden) vai(1); }, 4200); };
+    cards.forEach((c, i) => c.addEventListener('click', (e) => { if (i !== atual) { e.preventDefault(); atual = i; posiciona(); auto(); } }));
+    document.getElementById('carAnterior').addEventListener('click', () => { vai(-1); auto(); });
+    document.getElementById('carProximo').addEventListener('click', () => { vai(1); auto(); });
+    let x0 = null;
+    pista.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    pista.addEventListener('pointerup', (e) => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 50) { vai(d < 0 ? 1 : -1); auto(); } });
+    const caixa = pista.parentNode;
+    caixa.addEventListener('mouseenter', () => { sobre = true; });
+    caixa.addEventListener('mouseleave', () => { sobre = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visivel = es[0].isIntersecting; }, { threshold: .35 }).observe(caixa); else visivel = true;
+    addEventListener('resize', posiciona);
+    posiciona(); auto();
+})();
+
+/* ==================== Tiras dos imóveis: abrem pelo mouse, clique ou tempo, com barra de carregamento ==================== */
+(() => {
+    const caixa = document.getElementById('tiras'), tiras = [...caixa.children];
+    const desk = matchMedia('(min-width: 901px)'), TEMPO = 5500;
+    let valor = tiras.map((_, i) => (i === 0 ? 4.4 : 1)), alvo = valor.slice(), rodando = false, atual = 0, prog = 0, ult = 0, vis = false, sobre = false;
+    const barras = tiras.map((t) => { const b = document.createElement('span'); b.className = 'tira__barra'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = '<i></i>'; t.append(b); return b.firstChild; });
+    const pinta = () => tiras.forEach((el, i) => {
+        const p = el.querySelector('p');
+        if (!desk.matches) { el.style.flexGrow = ''; p.style.opacity = ''; p.style.transform = ''; return; }
+        const k = limita((valor[i] - 1) / 3.4), o = limita((k - .35) / .5);
+        el.style.flexGrow = valor[i].toFixed(3); el.style.setProperty('--k', k.toFixed(3));
+        p.style.opacity = o.toFixed(3); p.style.transform = `translateY(${((1 - o) * 10).toFixed(1)}px)`;
+    });
+    const passo = () => {
+        let vivo = false;
+        valor = valor.map((v, i) => { const d = alvo[i] - v; if (Math.abs(d) > .002) { vivo = true; return v + d * .085; } return alvo[i]; });
+        pinta();
+        if (vivo) requestAnimationFrame(passo); else rodando = false;
+    };
+    const ativa = (i) => {
+        if (i === atual) return;
+        atual = i; prog = 0;
+        tiras.forEach((el, k) => { el.classList.toggle('on', k === i); alvo[k] = k === i ? 4.4 : 1; });
+        if (desk.matches && !reduz) { if (!rodando) { rodando = true; requestAnimationFrame(passo); } } else { valor = alvo.slice(); pinta(); }
+    };
+    tiras.forEach((t, i) => { t.addEventListener('mouseenter', () => ativa(i)); t.addEventListener('focus', () => ativa(i)); t.addEventListener('click', () => ativa(i)); });
+    caixa.addEventListener('mouseenter', () => { sobre = true; });
+    caixa.addEventListener('mouseleave', () => { sobre = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { vis = es[0].isIntersecting; }, { threshold: .4 }).observe(caixa);
+    const relogio = (ts) => {
+        const dt = Math.min(ts - ult, 100); ult = ts;
+        if (desk.matches && !reduz && vis && !sobre) { prog += dt / TEMPO; if (prog >= 1) { prog = 0; ativa((atual + 1) % tiras.length); } }
+        barras.forEach((b, k) => { b.style.transform = `scaleX(${(k === atual ? prog : 0).toFixed(4)})`; });
+        requestAnimationFrame(relogio);
+    };
+    pinta(); desk.addEventListener('change', pinta);
+    if (!reduz) requestAnimationFrame(relogio);
+})();
+</script>
+</body>
+
+</html>

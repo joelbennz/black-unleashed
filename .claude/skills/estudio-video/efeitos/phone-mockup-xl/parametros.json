@@ -1,0 +1,61 @@
+{
+ "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+ "efeito": "phone-mockup-xl",
+ "duracao": 4.2,
+ "saida": {
+  "w": 1080,
+  "h": 1920,
+  "alfa": true
+ },
+ "T": {
+  "entra": 0.2,
+  "t1": 1.3,
+  "t2": 2.0,
+  "t3": 2.8,
+  "sai": 3.6
+ },
+ "midia": {
+  "recorte": {
+   "src": "$RECORTE",
+   "de": 0
+  }
+ },
+ "cartao": {
+  "app": "black unleashed",
+  "icone": "brilho",
+  "rotulo": "pedido novo",
+  "titulo": "Reels editado em 3 versões",
+  "linhas": [
+   "Cortes no ritmo",
+   "Legenda na marca",
+   "Som em cada corte"
+  ],
+  "botao": "Aprovar",
+  "botao_depois": "Aprovado"
+ },
+ "toques": [
+  {
+   "palavra": "t1",
+   "alvo": "linha:1"
+  },
+  {
+   "palavra": "t2",
+   "alvo": "linha:2"
+  },
+  {
+   "palavra": "t3",
+   "alvo": "botao"
+  }
+ ],
+ "escurece": 0.35,
+ "rosto": "$ROSTO",
+ "_como_preencher": {
+  "T": "entra e sai (sai opcional: sem ela, sai pouco antes do fim); uma chave por toque. Toque só com o celular assentado e com tempo de ser visto antes da saída",
+  "midia.recorte": "o pessoa.webm do scripts/recorte_cena.py da cena (cabeça e mão passam na frente do celular). midia.captura (imagem) ou midia.captura_video (vídeo da tela real) substituem o cartão",
+  "cartao": "tudo texto da fala: app, rotulo, titulo, até 4 linhas, botao e botao_depois (o estado depois do toque). Sem captura e sem texto que caiba: o efeito não entra",
+  "toques": "palavra + alvo: 'botao', 'linha:N' ou [x, y] em px dentro da tela do celular (380 x 780)",
+  "lado": "opcional esq · dir (padrão: o lado com mais espaço)",
+  "escurece": "0 a 0,6: escurecimento suave atrás do celular (fundo claro ou poluído)",
+  "ritmo": "opcional: tempos dos movimentos (s) que a folha pedir para mudar; as chaves estão no objeto RITMO do efeito.html"
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "nome": "padrao",
+  "descricao": "Estilo falado com motions: fundo escuro com brilho, títulos em caixa alta com uma palavra em degradê, legenda branca abaixo do rosto.",
+  "marca": {
+    "fundo": "#0c0c0c",
+    "degrade": ["#FFC351", "#FF4B29", "#FF0296"],
+    "degrade4": ["#FFC351", "#FF4B29", "#FF0296", "#3562DD"],
+    "fonte_titulo": "'Montserrat', sans-serif",
+    "fonte_legenda": "'Montserrat', sans-serif",
+    "fonte_rotulo": "'JetBrains Mono', monospace"
+  },
+  "legenda": {
+    "tamanho": 64,
+    "max_palavras": 3,
+    "max_caracteres": 14,
+    "quebra": 0.6,
+    "abaixo_do_rosto": 50,
+    "altura": {"abaixo_do_queixo": 300, "min": 1100, "max": 1400, "sem_rosto": 1290, "histerese": 40, "alternativas": [1420, 1120]}
+  },
+  "janela": [540, 990, 400, 534],
+  "zoom_alternado": 1.08,
+  "ritmo": {"movimento_a_cada_s": 5, "max_sem_rosto_s": 10}
+}

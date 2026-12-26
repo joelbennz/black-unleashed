@@ -1,0 +1,15 @@
+arquivo: riser-1.ogg
+papel: riser
+duracao_s: 0.5
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/digital-audio
+download: https://kenney.nl/media/pages/assets/digital-audio/216eac4753-1677590265/kenney_digital-audio.zip
+pacote: Digital Audio 1.0
+texto_da_licenca_na_fonte: License (Creative Commons Zero, CC0) You may use these assets in personal and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-digital-audio-License.txt
+nota: Subida curta (antes de uma revelação).
+nome_original: phaserUp1.ogg
+sha256: 4423d459fc15fdd8593a4584d71e272ec2e5f8bdc11b759db623fc613ffd957c
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

@@ -1,0 +1,66 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original (sala limpa: a partir só do comportamento descrito no catálogo)",
+  "efeito": "clone",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "entra": 0.6,
+    "sai": 5.0
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    }
+  },
+  "clones": 2,
+  "atraso": 0.35,
+  "afastamento": 1.7,
+  "escala": 0.82,
+  "escuro": 0.25,
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "Comportamento do catálogo (video:efeito:clone) + riscos de recorte. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": [
+        "aberto",
+        "medio"
+      ],
+      "olhar": []
+    },
+    "camera": {
+      "entra": [
+        "parada",
+        "balanca"
+      ]
+    },
+    "parede": null,
+    "recorte": true,
+    "material": [],
+    "motivos": {
+      "rosto": "sem rosto: não há onde medir o afastamento das cópias",
+      "enquadramento:close": "close: as cópias não cabem ao lado da pessoa",
+      "enquadramento:colado": "rosto ocupando a tela: não há espaço lateral",
+      "camera:anda": "câmera andando: as cópias atrasadas não batem com o fundo",
+      "recorte:tremido": "a borda do recorte treme: as cópias chiam"
+    }
+  },
+  "_como_preencher": {
+    "T": "entra (as cópias aparecem) e sai (somem); obrigatórias, entra < sai",
+    "clones": "1 a 3 cópias (padrão 2)",
+    "atraso": "segundos de atraso entre uma cópia e a anterior (padrão 0,35)",
+    "afastamento": "fração da LARGURA DO ROSTO que a primeira cópia se desloca para o lado (padrão 1,7); lados alternam direita/esquerda",
+    "escala": "cada cópia é essa fração da anterior (padrão 0,82)",
+    "escuro": "quanto cada cópia escurece (0 a 0,6)",
+    "midia.recorte": "pessoa.webm gravado por recorte_cena.py (começa no início da cena)"
+  }
+}

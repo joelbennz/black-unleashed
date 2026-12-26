@@ -1,0 +1,47 @@
+<!--
+  Efeito 22 · Janela que nasce do card (Listas e layout)
+  A janela abre a partir do tamanho e da posição exatos do item clicado, então o olho não perde o objeto de vista. É o que faz um site parecer aplicativo.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.morph(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="morph">
+        <div class="vm-morph-zone">
+          <div class="vm-morph-cell">abrir 1</div><div class="vm-morph-cell">abrir 2</div><div class="vm-morph-cell">abrir 3</div>
+        </div>
+        <div class="vm-morph-sheet">fechar</div>
+      </div>
+
+<script>
+FX.morph = function (box) {
+    var sheet = box.querySelector(".vm-morph-sheet");
+    var open = false;
+    function place(r) {
+      var b = box.getBoundingClientRect();
+      sheet.style.left = (r.left - b.left) + "px";
+      sheet.style.top = (r.top - b.top) + "px";
+      sheet.style.width = r.width + "px";
+      sheet.style.height = r.height + "px";
+    }
+    box.querySelectorAll(".vm-morph-cell").forEach(function (cell) {
+      cell.addEventListener("click", function () {
+        if (open) return;
+        open = true;
+        sheet.textContent = cell.textContent.replace("abrir", "item");
+        sheet.style.transition = "none";
+        place(cell.getBoundingClientRect());
+        sheet.classList.add("on");
+        requestAnimationFrame(function () {
+          sheet.style.transition = "all .5s cubic-bezier(.22,1,.36,1)";
+          sheet.style.left = "18px"; sheet.style.top = "18px";
+          sheet.style.width = "calc(100% - 36px)"; sheet.style.height = "calc(100% - 36px)";
+        });
+      });
+    });
+    sheet.addEventListener("click", function () {
+      if (!open) return;
+      var cell = box.querySelector(".vm-morph-cell");
+      place(cell.getBoundingClientRect());
+      setTimeout(function () { sheet.classList.remove("on"); open = false; }, 460);
+    });
+  };
+// ligar: document.querySelectorAll('[data-fx="morph"]').forEach(function (el) { FX.morph(el, { replay: function () {} }); });
+</script>

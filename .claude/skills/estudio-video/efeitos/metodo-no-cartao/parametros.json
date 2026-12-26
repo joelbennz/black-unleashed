@@ -1,0 +1,38 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "metodo-no-cartao",
+  "duracao": 7.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true, "cheia": true },
+  "T": { "entra": 0.3, "s1": 0.9, "s2": 2.0, "s3": 3.1, "s4": 4.2, "nome": 5.1, "sai": 6.4 },
+  "_exemplo": "método de ensaio, só para a folha. Na cena real, só os passos que a pessoa diz e o nome do método se for dito ou da copy.",
+  "passos": [
+    { "texto": "Diagnóstico", "palavra": "s1" },
+    { "texto": "Treino base", "palavra": "s2" },
+    { "texto": "Ajuste semanal", "palavra": "s3" },
+    { "texto": "Ritmo próprio", "palavra": "s4" }
+  ],
+  "nome_metodo": "Método Prumo",
+  "rotulo_metodo": "o método",
+  "fonte_extra_permitida": false,
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §13, Riscos (tempo, texto) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": false,
+    "enquadramento": { "entra": ["medio", "aberto", "close", "colado"] },
+    "camera": { "entra": ["parada", "balanca", "anda"] },
+    "parede": null,
+    "recorte": false,
+    "material": ["os passos do método (3 a 5) com a palavra de cada um, todos ditos dentro da cena", "o nome do método, só se for dito ou da copy aprovada"],
+    "motivos": {}
+  },
+  "_como_preencher": {
+    "T": "entra = o cartão cobre o vídeo (a voz continua) · uma chave por passo (a palavra em que ele é dito) · nome (opcional) = a palavra do nome do método; padrão: logo depois do último passo · sai (opcional) = o cartão dá lugar ao vídeo; padrão: fim da cena. A cena inteira deve ter só alguns segundos: mais que ~7 s sem a pessoa cansa (o efeito avisa)",
+    "passos": "3 a 5, na ordem da fala: texto (o nome do passo, curto) + palavra (chave de T). Alterna sozinho: 1º serifa itálica, 2º peso forte, 3º serifa...",
+    "nome_metodo": "opcional: o nome do método (só se for dito ou da copy). Vazio = sem nome embaixo",
+    "rotulo_metodo": "opcional: a linha pequena em cima do nome (padrão 'o método')",
+    "fonte_extra_permitida": "true = marca sem serifa usa a serifa de reserva do DNA Editorial (Instrument Serif, OFL) nos passos em itálico; false = usa a fonte de título em itálico",
+    "limite_s": "opcional: a partir de quantos segundos sem a pessoa o efeito avisa (padrão 7)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: abre, passo, linha, fecha, folga (s)"
+  }
+}

@@ -1,0 +1,5 @@
+Família: permanent-marker
+Fonte: https://github.com/google/fonts/tree/e7db6ca603fd4862010383ff17ffd6cc4ffac1c0/apache/permanentmarker (repositório oficial do Google Fonts)
+Licença: LICENSE.txt (SIL Open Font License 1.1, ou Apache 2.0 na Permanent Marker), texto ao lado
+Baixado em: 2027-10-23
+sha256 PermanentMarker-Regular.ttf: 28f82c8a7943cb8e9d599f8554da1d4fc75dbcf69b9885ad6c0611d20c6946c5

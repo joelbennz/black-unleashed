@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <script>document.documentElement.classList.add('js')</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-campo="titulo_pagina">Descubra o seu perfil · Sua Marca</title>
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<!-- ==========================================================================
+     ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página
+     ==========================================================================
+     O QUE É: quiz em etapas, dentro de um cartão branco sobre um fundo claro com linhas
+     verticais. Uma pergunta por vez, barra de progresso em segmentos, "Voltar" e
+     "Próxima". No fim: captura de contato, tela de análise animada, RESULTADO (um perfil)
+     e PITCH da oferta indicada para aquele perfil, com botão para a página da oferta.
+     É um funil de quiz: o lead se reconhece no resultado e recebe a oferta certa.
+
+     TODOS OS TEXTOS DA PÁGINA SÃO DESCRIÇÕES do que vai em cada lugar, com exemplo.
+     Não entregue a página com esses textos. Construa o quiz COM a pessoa, seguindo o
+     roteiro abaixo. Faça UMA pergunta por vez, espere a resposta, proponha, confirme.
+     Se a pessoa não souber responder, sugira 2 ou 3 caminhos a partir do nicho dela.
+
+     ROTEIRO PARA CONSTRUIR O QUIZ COM A PESSOA
+       1. NICHO E OFERTA. O que ela vende, para quem, a que preço, e qual o link de
+          destino (página de vendas, checkout, agenda ou WhatsApp). Não invente link.
+       2. OBJETIVO DO QUIZ. Escolha com ela um destes:
+          · uma oferta só, com um ângulo de pitch diferente para cada perfil (mais comum);
+          · uma oferta diferente por perfil (ex.: curso, mentoria em grupo, consultoria);
+          · levar o lead para uma conversa (call ou WhatsApp) já sabendo o perfil dele.
+       3. OS PERFIS (resultados). De 2 a 4. O padrão desta página tem 3 (a, b, c).
+          Sugestão que funciona em quase todo nicho: três estágios de maturidade
+          (quem está começando, quem começou e travou, quem já tem resultado e quer
+          crescer). Outra opção: três estilos ou tipos (ex.: três tipos de pele, três
+          perfis de investidor). Para cada perfil, combine:
+          · um nome curto e memorável, que a pessoa teria orgulho de compartilhar;
+          · uma descrição em que o lead pensa "é exatamente isso": o que ele já tem,
+            o que falta e o que acontece se continuar igual. Elogie antes de apontar.
+       4. AS PERGUNTAS. De 4 a 7 (cada uma a mais custa leads). Use a linguagem do
+          cliente, não a do especialista. Um roteiro que funciona:
+            momento atual → objetivo → maior obstáculo → o que já tentou → preferência.
+          Cada opção aponta para um perfil com data-perfil="a" (ou "b", "c").
+          Uma opção pode somar para dois perfis: data-perfil="a b". Uma opção neutra
+          (ex.: "Outro motivo") fica sem data-perfil e não soma ponto.
+          Garanta que cada perfil pode ser alcançado: confira as contas com a pessoa.
+       5. CAPTURA DE CONTATO. Pergunte se ela quer o contato ANTES do resultado (padrão,
+          gera lead) e quais campos: nome, e-mail, WhatsApp. Para tirar um campo, apague
+          o <label class="campo"> dele. Para não capturar nada, apague a ETAPA DE CONTATO
+          inteira (o resultado aparece direto depois da última pergunta).
+       6. O PITCH DE CADA PERFIL. Para cada resultado: nome da oferta, uma frase-ponte
+          ligando o diagnóstico à oferta, 3 benefícios concretos, texto do botão, link e
+          uma nota de segurança (garantia, prazo, vagas). Só use o que for verdade.
+          Se a oferta for uma só, mude o ângulo: o perfil "começando" quer um caminho
+          claro; o "travado" quer destravar; o "avançado" quer escala e atalho.
+       7. DESTINO DOS LEADS. Veja "DESTINO DOS LEADS E CRM" abaixo e pergunte.
+       8. VISUAL. Cores da marca (os tokens marcados com data-campo no :root) e o logo
+          (texto ou <img> no lugar de "Sua Marca"). O verde-limão do botão é o destaque:
+          troque pela cor de destaque da marca, mantendo bom contraste com o texto.
+       9. TESTE. Faça o quiz uma vez para cada perfil e confirme que cada resultado
+          aparece. Faça um envio de teste e confirme com a pessoa que o lead chegou.
+
+     DESTINO DOS LEADS E CRM · pergunte, uma coisa por vez, antes de mexer no código:
+       a) A pessoa usa algum CRM ou ferramenta de e-mail? (RD Station, ActiveCampaign,
+          HubSpot, Pipedrive, Kommo, Clint, Mailchimp…) Qual?
+       b) Quer as respostas numa planilha do Google Sheets?
+       c) Quer ser avisada no WhatsApp a cada lead novo?
+       d) Já usa alguma automação (n8n, Make, Zapier)? Se não, recomende uma.
+       e) O lead entra com etiqueta por perfil? (ex.: tag "quiz-perfil-a"). Recomendado:
+          assim cada perfil recebe uma sequência de e-mails ou mensagens própria.
+       Com as respostas, escolha o caminho:
+       · PADRÃO RECOMENDADO: uma URL de webhook (n8n, Make ou Zapier) no action do <form>.
+         A automação recebe o JSON e distribui: CRM, planilha, aviso no WhatsApp, e-mail.
+       · GOOGLE SHEETS direto: script no Apps Script da planilha, publicado como App da
+         Web (acesso: qualquer pessoa). Use CONFIG.envioModo = 'texto'. Exemplo:
+           function doPost(e) {
+             const d = JSON.parse(e.postData.contents);
+             const aba = SpreadsheetApp.getActive().getSheets()[0];
+             if (aba.getLastRow() === 0) aba.appendRow(Object.keys(d));
+             const cab = aba.getRange(1, 1, 1, aba.getLastColumn()).getValues()[0];
+             aba.appendRow(cab.map((k) => [].concat(d[k] ?? '').join(', ')));
+             return ContentService.createTextOutput('ok');
+           }
+       · CRM / E-MAIL: pela automação, criando o contato com a tag do perfil. NUNCA
+         coloque chave de API privada neste HTML: qualquer visitante lê o código.
+       · Pixel ou Analytics: o projeto não traz rastreamento. Se a pessoa pedir, ligue
+         nos eventos 'quiz:resultado' e 'quiz:clique-oferta' (veja o fim do <script>).
+       Campos que chegam no envio (name dos inputs), para mapear no CRM ou na planilha:
+         resposta_1 … resposta_5 (resposta_4 é lista), nome, email, whatsapp,
+         resultado (nome do perfil), resultado_perfil (a, b ou c), pontos,
+         utm_source, utm_medium, utm_campaign, utm_content, utm_term, data_envio.
+       Sem URL de envio, o quiz funciona, mas só imprime os dados no console:
+       nenhum lead é salvo. Avise a pessoa.
+
+     COMO AS ETAPAS FUNCIONAM (cada <section class="etapa">, na ordem do HTML):
+       data-tipo="inicio"            capa do quiz com botão Começar
+       data-tipo="escolha"           escolha única (radio). Próxima fica ativa ao marcar.
+       data-tipo="escolha-multipla"  várias opções (checkbox), cada marcada soma ponto
+       data-tipo="contato"           nome, e-mail e WhatsApp (envia as respostas)
+       data-tipo="carregando"        tela de análise animada (CONFIG.tempoAnalise)
+       data-tipo="resultado"         um por perfil, com data-perfil="a" (b, c…).
+                                     Ganha o perfil com mais pontos; no empate, o que
+                                     vem primeiro no HTML.
+     - ADICIONAR pergunta: copie uma <section> do mesmo tipo, troque o name dos inputs
+       (resposta_6…), o id da pergunta e o aria-labelledby. O número "Pergunta 0X" e os
+       segmentos da barra de progresso são automáticos.
+     - TIRAR pergunta: apague a <section> inteira.
+     - ADICIONAR perfil: copie uma <section data-tipo="resultado">, mude o data-perfil
+       (ex.: "d") e aponte opções das perguntas para ele.
+     - O "X" do canto recomeça o quiz. Para levar a outro lugar, troque o <button>
+       por um <a href="..."> com a mesma classe.
+     - <span data-lembrar="nome"></span> repete o primeiro nome do lead no texto.
+
+     COPY: frases curtas e concretas, no tom da marca. Sem travessão, sem "não é X, é Y".
+     Título do quiz promete o resultado ("Descubra qual é o seu…"). O value de cada
+     opção é o que chega no CRM: deixe igual ao texto.
+     ========================================================================== -->
+
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Formulário de pesquisa 02 (quiz com resultado)
+   Tokens:      cores (fundo sálvia com linhas verticais, cartão branco, texto verde
+                escuro, destaque verde-limão), fontes Instrument Sans (títulos e corpo) e
+                JetBrains Mono (rótulos), escala de texto, espaçamento, raios, movimento
+   Componentes: .botao, .botao--texto, .fechar, .progresso, .rotulo, .opcoes / .opcao
+                (radio e checkbox), .campo, .selo, .beneficios
+   Seções:      .palco, .baralho (.folha atrás + .cartao), .etapa (inicio, escolha,
+                escolha-multipla, contato, carregando, resultado)
+   Animações:   entrada do baralho, troca de etapa (sai para um lado, entra do outro,
+                desfocada), folha de trás que gira a cada etapa, cartão que balança,
+                opções em escada, ponto do radio com mola, check desenhado, barra de
+                progresso, tela de análise, resultado em cascata. Param com
+                prefers-reduced-motion.
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores · o aluno troca as marcadas com data-campo */
+    --cor-fundo: #dfe0d2;                     /* data-campo="cor_fundo": fundo sálvia da página */
+    --cor-texto: #1f3a22;                     /* data-campo="cor_texto": verde escuro dos títulos, opções, progresso */
+    --cor-principal: #bcf283;                 /* data-campo="cor_principal": verde-limão do botão Próxima e do botão da oferta */
+    --cor-principal-hover: #aceb6c;           /* data-campo="cor_principal_hover": limão do hover */
+    --cor-principal-borda: color-mix(in srgb, var(--cor-principal) 70%, #6fbf3a);
+    --cor-sobre-principal: var(--cor-texto);  /* texto em cima do limão */
+    --cor-linha: rgb(31 58 34 / 0.07);        /* linhas verticais do fundo */
+    --cor-cartao: #ffffff;
+    --cor-folha: #f1f1ee;                     /* folha que fica atrás do cartão */
+    --cor-trilho: #dcdcd5;                    /* segmentos vazios do progresso */
+    --cor-suave: #a6a89d;                     /* rótulos cinza ("Selecione apenas uma") */
+    --cor-texto-2: #55665a;                   /* textos de apoio */
+    --cor-fechar: #a3a59c;
+    --cor-caixa: #f5f6ef;                     /* fundo da caixa da oferta e dos campos */
+    --cor-erro: #c0412f;
+
+    /* Fundo: largura das colunas entre as linhas verticais */
+    --coluna: 11rem;
+
+    /* Fontes */
+    --fonte: "Instrument Sans", system-ui, sans-serif;          /* títulos, perguntas, opções, botões */
+    --fonte-mono: "JetBrains Mono", ui-monospace, monospace;   /* rótulos em caixa alta */
+
+    /* Tamanhos de texto */
+    --fs-titulo: clamp(1.75rem, 1.45rem + 1.3vw, 2.25rem);     /* 28 → 36  capa e resultado */
+    --fs-pergunta: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem);    /* 24 → 28  pergunta */
+    --fs-corpo: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);       /* 16 → 17  opções, botões, textos */
+    --fs-pequeno: 0.875rem;                                    /* 14 */
+    --fs-rotulo: 0.75rem;                                      /* 12  rótulos mono */
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem; --esp-2: 0.5rem; --esp-3: 0.75rem; --esp-4: 1rem;
+    --esp-5: 1.5rem;  --esp-6: 2rem;   --esp-7: 2.75rem; --esp-8: 4rem;
+    --gutter: 1rem;                                            /* margem lateral no celular */
+    --largura-cartao: 28rem;                                   /* 448 */
+    --altura-cartao: 36.5rem;                                  /* 584: altura mínima no computador */
+    --pad-cartao: clamp(1.5rem, 1rem + 2.2vw, 2.75rem);        /* 24 → 44 */
+
+    /* Raios, sombras, alturas */
+    --raio-cartao: 2rem;
+    --raio: 0.75rem;
+    --raio-pilula: 999px;
+    --sombra-cartao: 0 1px 2px rgb(31 58 34 / 0.04), 0 30px 60px -30px rgb(31 58 34 / 0.28);
+    --botao-altura: 3.25rem;
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-saida: 220ms;                                        /* etapa saindo (igual ao JS) */
+    --dur-entrada: 520ms;                                      /* etapa entrando */
+    --dur-folha: 800ms;                                        /* giro da folha de trás */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-mola: cubic-bezier(0.34, 1.56, 0.64, 1);            /* passa um pouco do ponto e volta */
+    --deslocamento: 2.5rem;
+    --desfoque: 8px;
+    --tempo-analise: 2600ms;                                   /* duração da tela de análise (o JS sobrescreve com CONFIG) */
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte);
+    font-size: var(--fs-corpo);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+}
+/* Linhas verticais do fundo, centralizadas. Para tirar, apague este bloco. */
+body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(90deg, var(--cor-linha) 0 1px, transparent 1px);
+    background-size: var(--coluna) 100%;
+    background-position: calc(50% + var(--coluna) / 2) 0;
+}
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+::selection { background: var(--cor-principal); color: var(--cor-sobre-principal); }
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Rótulo mono em caixa alta ("PERGUNTA 01", "SELECIONE APENAS UMA") --- */
+.rotulo {
+    font-family: var(--fonte-mono); font-size: var(--fs-rotulo); font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3;
+}
+.rotulo--suave { color: var(--cor-suave); font-weight: 500; }
+
+/* --- Botão principal (Próxima, Começar, oferta) --- */
+.botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+    min-height: var(--botao-altura);
+    padding: 0 var(--esp-6);
+    border: 1.5px solid var(--cor-principal-borda); border-radius: var(--raio);
+    background: var(--cor-principal); color: var(--cor-sobre-principal);
+    font-size: var(--fs-corpo); font-weight: 500; text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-rapida) var(--ease), transform var(--dur-rapida) var(--ease), opacity var(--dur) var(--ease);
+}
+.botao:hover { background: var(--cor-principal-hover); transform: translateY(-1px); }
+.botao:active { transform: scale(0.97); }
+.botao:focus-visible, .botao--texto:focus-visible, .fechar:focus-visible { outline: 2px solid var(--cor-texto); outline-offset: 3px; }
+.botao[aria-disabled="true"] { opacity: 0.5; transform: none; }
+.botao svg { width: 1.1em; height: 1.1em; transition: transform var(--dur) var(--ease); }
+.botao:hover svg { transform: translateX(3px); }
+.botao--largo { width: 100%; }
+
+/* --- Botão de texto (Voltar, Refazer) --- */
+.botao--texto {
+    min-height: var(--botao-altura); padding: 0 var(--esp-4);
+    border: 0; border-radius: var(--raio); background: none;
+    font-size: var(--fs-corpo); font-weight: 500; cursor: pointer;
+    transition: background-color var(--dur-rapida) var(--ease);
+}
+.botao--texto:hover { background: rgb(31 58 34 / 0.05); }
+
+/* --- Fechar (X no canto) --- */
+.fechar {
+    flex: none; display: grid; place-items: center;
+    width: 1.5rem; height: 1.5rem; padding: 0;
+    border: 0; border-radius: 50%;
+    background: var(--cor-fechar); color: var(--cor-cartao);
+    cursor: pointer; text-decoration: none;
+    transition: transform var(--dur) var(--ease-mola), background-color var(--dur-rapida) var(--ease);
+}
+.fechar:hover { transform: rotate(90deg); background: var(--cor-texto); }
+.fechar svg { width: 0.75rem; height: 0.75rem; }
+
+/* --- Barra de progresso em segmentos (o JS cria um por pergunta) --- */
+.progresso { display: flex; gap: 0.5625rem; flex-wrap: wrap; }
+.progresso__seg { width: 2.125rem; height: 0.25rem; border-radius: var(--raio-pilula); background: var(--cor-trilho); overflow: hidden; }
+.progresso__seg i {
+    display: block; height: 100%; background: var(--cor-texto);
+    transform: scaleX(var(--v, 0)); transform-origin: left;
+    transition: transform var(--dur-entrada) var(--ease);
+}
+
+/* --- Opções (radio redondo e checkbox quadrado, como no print) --- */
+.opcoes { display: flex; flex-direction: column; gap: var(--esp-2); margin-top: var(--esp-3); }
+.opcao {
+    position: relative;
+    display: flex; align-items: center; gap: var(--esp-3);
+    min-height: 2.75rem; padding: var(--esp-1) var(--esp-2); margin-inline: calc(var(--esp-2) * -1);
+    border-radius: var(--raio);
+    cursor: pointer;
+    transition: background-color var(--dur-rapida) var(--ease);
+}
+.opcao:hover { background: rgb(31 58 34 / 0.04); }
+.opcao input { position: absolute; opacity: 0; pointer-events: none; }
+.opcao__marca {
+    flex: none; position: relative; display: grid; place-items: center;
+    width: 1.125rem; height: 1.125rem;
+    border: 1.5px solid var(--cor-texto); border-radius: 50%;
+    transition: background-color var(--dur-rapida) var(--ease);
+}
+.opcao__marca::after {                    /* ponto do radio */
+    content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--cor-texto);
+    transform: scale(0); transition: transform var(--dur) var(--ease-mola);
+}
+.opcao:hover .opcao__marca { background: color-mix(in srgb, var(--cor-principal) 45%, transparent); }
+.opcao:has(input:checked) .opcao__marca::after { transform: scale(1); }
+.opcao__texto { flex: 1; overflow-wrap: anywhere; transition: transform var(--dur) var(--ease); }
+.opcao:has(input:checked) .opcao__texto { transform: translateX(2px); font-weight: 500; }
+.opcao:has(input:focus-visible) { outline: 2px solid var(--cor-texto); outline-offset: 1px; }
+/* checkbox: quadrado com check desenhado */
+.opcao--caixa .opcao__marca { border-radius: 0.3rem; }
+.opcao--caixa .opcao__marca::after { display: none; }
+.opcao--caixa .opcao__marca svg { width: 0.8rem; height: 0.8rem; color: var(--cor-cartao); stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset var(--dur) var(--ease); }
+.opcao--caixa:has(input:checked) .opcao__marca { background: var(--cor-texto); }
+.opcao--caixa:has(input:checked) .opcao__marca svg { stroke-dashoffset: 0; }
+
+/* --- Campos de texto (etapa de contato) --- */
+.campos { display: flex; flex-direction: column; gap: var(--esp-3); margin-top: var(--esp-5); }
+.campo { display: flex; flex-direction: column; gap: var(--esp-1); }
+.campo input {
+    width: 100%; min-height: 3rem; padding: 0 var(--esp-4);
+    border: 1.5px solid transparent; border-radius: var(--raio);
+    background: var(--cor-caixa);
+    font-size: var(--fs-corpo); outline: none;
+    transition: border-color var(--dur-rapida) var(--ease), background-color var(--dur-rapida) var(--ease);
+}
+.campo input::placeholder { color: var(--cor-suave); }
+.campo input:focus { border-color: var(--cor-texto); background: var(--cor-cartao); }
+
+/* --- Mensagem de erro da etapa --- */
+.erro { min-height: 1.4em; margin-top: var(--esp-2); color: var(--cor-erro); font-size: var(--fs-pequeno); }
+.erro:empty { visibility: hidden; }
+
+/* --- Selo (pílula limão: "Perfil A") --- */
+.selo {
+    display: inline-flex; align-items: center; gap: var(--esp-2);
+    padding: var(--esp-1) var(--esp-3); border-radius: var(--raio-pilula);
+    background: var(--cor-principal); color: var(--cor-sobre-principal);
+}
+
+/* --- Lista de benefícios com check --- */
+.beneficios { display: flex; flex-direction: column; gap: var(--esp-2); margin-top: var(--esp-4); }
+.beneficios li { display: flex; gap: var(--esp-3); align-items: flex-start; font-size: var(--fs-corpo); }
+.beneficios li::before {
+    content: ""; flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.1em; border-radius: 50%;
+    background: var(--cor-principal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f3a22' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 0.8rem no-repeat;
+}
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Palco: centraliza o baralho na tela --- */
+.palco {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--esp-5);
+    min-height: 100svh;
+    padding: var(--esp-7) var(--gutter);
+}
+.marca { font-family: var(--fonte-mono); font-size: var(--fs-rotulo); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; opacity: 0.75; }
+
+/* --- Baralho: folha atrás + cartão na frente --- */
+.baralho { position: relative; width: 100%; max-width: var(--largura-cartao); }
+.folha {
+    position: absolute; inset: 0;
+    border-radius: var(--raio-cartao);
+    background: var(--cor-folha);
+    box-shadow: 0 20px 40px -30px rgb(31 58 34 / 0.3);
+    transform: translate(var(--fx, -0.5rem), var(--fy, 0.75rem)) rotate(var(--giro, 4deg));
+    transition: transform var(--dur-folha) var(--ease-mola);
+}
+.cartao {
+    position: relative;
+    display: flex; flex-direction: column;
+    min-height: min(var(--altura-cartao), calc(100svh - 7rem));
+    padding: var(--pad-cartao);
+    border-radius: var(--raio-cartao);
+    background: var(--cor-cartao);
+    box-shadow: var(--sombra-cartao);
+}
+.cartao__topo { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-4); margin-bottom: var(--esp-7); }
+
+/* --- Etapa (uma tela do quiz) --- */
+.etapa { display: flex; flex-direction: column; flex: 1; }
+.etapa > .rotulo:first-child, [data-cascata] > .rotulo:first-child { margin-bottom: var(--esp-4); }
+.resultado__selo { margin-top: var(--esp-3); }
+.pergunta { font-size: var(--fs-pergunta); font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; }
+.pergunta + .rotulo--suave { margin-top: var(--esp-6); }
+.titulo { font-size: var(--fs-titulo); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+.texto { margin-top: var(--esp-4); color: var(--cor-texto-2); }
+.acoes { display: flex; justify-content: flex-end; align-items: center; gap: var(--esp-2); margin-top: auto; padding-top: var(--esp-5); }
+
+/* Capa */
+.detalhes { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-4); margin-top: var(--esp-6); color: var(--cor-suave); }
+.detalhes li { display: flex; align-items: center; gap: var(--esp-2); }
+.detalhes li::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--cor-principal-borda); }
+
+/* Análise (carregando) */
+.analise__barra { height: 0.375rem; margin-top: var(--esp-6); border-radius: var(--raio-pilula); background: var(--cor-trilho); overflow: hidden; }
+.analise__barra i { display: block; height: 100%; background: var(--cor-texto); transform: scaleX(0); transform-origin: left; }
+.analise__passos { display: flex; flex-direction: column; gap: var(--esp-3); margin-top: var(--esp-6); }
+.analise__passo { display: flex; align-items: center; gap: var(--esp-3); color: var(--cor-texto-2); }
+.analise__passo svg { flex: none; width: 1.125rem; height: 1.125rem; padding: 0.2rem; border-radius: 50%; background: var(--cor-trilho); color: transparent; }
+
+/* Resultado e pitch */
+.resultado__pre { margin-top: var(--esp-5); color: var(--cor-texto-2); }
+.resultado__pre::first-letter { text-transform: uppercase; }
+.resultado__pre + .titulo { margin-top: var(--esp-1); }
+.oferta { margin-top: var(--esp-6); padding: var(--esp-5); border-radius: calc(var(--raio) * 1.6); background: var(--cor-caixa); }
+.oferta__nome { margin-top: var(--esp-2); font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+.oferta__texto { margin-top: var(--esp-2); color: var(--cor-texto-2); }
+.oferta .botao { margin-top: var(--esp-5); }
+.oferta__nota { margin-top: var(--esp-3); text-align: center; color: var(--cor-suave); }
+.resultado__refazer { align-self: center; margin-top: var(--esp-3); }
+
+/* ==================== 5. ANIMAÇÕES ==================== */
+
+/* --- Modo quiz (só com JS): uma etapa por vez --- */
+.js .etapa:not(.ativa) { display: none; }
+
+/* Baralho entra ao carregar: cartão sobe, folha abre em leque */
+.js .baralho { animation: baralho-entra 900ms var(--ease) both; }
+.js .folha { animation: folha-abre 1100ms var(--ease-mola) 200ms both; }
+@keyframes baralho-entra { from { opacity: 0; transform: translateY(var(--deslocamento)) scale(0.97); filter: blur(var(--desfoque)); } }
+@keyframes folha-abre { from { transform: none; } }
+
+/* Troca de etapa: indo em frente, sai pela esquerda e a nova entra pela direita (e o contrário ao voltar) */
+.js .etapa.sai { animation: etapa-sai var(--dur-saida) var(--ease) forwards; }
+.js .etapa.entra { animation: etapa-entra var(--dur-entrada) var(--ease) both; }
+.cartao { --lado: 1; }
+.cartao[data-dir="tras"] { --lado: -1; }
+@keyframes etapa-sai { to { opacity: 0; transform: translateX(calc(var(--deslocamento) * -1 * var(--lado))); filter: blur(var(--desfoque)); } }
+@keyframes etapa-entra { from { opacity: 0; transform: translateX(calc(var(--deslocamento) * var(--lado))); filter: blur(var(--desfoque)); } }
+
+/* Opções e itens entram em escada (o JS põe --i em cada um) */
+.js .etapa.entra :is(.opcao, .campo, .analise__passo, [data-cascata] > *) { animation: item-entra var(--dur-entrada) var(--ease) both; animation-delay: calc(120ms + var(--i, 0) * 70ms); }
+@keyframes item-entra { from { opacity: 0; transform: translateY(0.75rem); filter: blur(4px); } }
+
+/* Cartão balança de leve a cada troca */
+.cartao.balanca { animation: balanca 600ms var(--ease-mola); }
+@keyframes balanca { 35% { transform: rotate(calc(-0.6deg * var(--lado))) translateY(-3px); } }
+
+/* Opções tremem quando a pessoa tenta avançar sem responder */
+.tremer { animation: tremer 400ms var(--ease); }
+@keyframes tremer { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* Análise: barra enche no tempo da análise; cada passo ganha o check na sua vez */
+.etapa[data-tipo="carregando"].ativa .analise__barra i { animation: encher var(--tempo-analise) var(--ease) forwards; }
+.etapa[data-tipo="carregando"].ativa .analise__passo svg { animation: passo-ok 300ms var(--ease-mola) forwards; animation-delay: calc(var(--tempo-analise) * (var(--i, 0) + 1) / 3.4); }
+@keyframes encher { to { transform: scaleX(1); } }
+@keyframes passo-ok { to { background: var(--cor-texto); color: var(--cor-cartao); transform: scale(1.1); } }
+
+/* Selo do resultado aparece com mola */
+.etapa[data-tipo="resultado"].entra .selo { animation: selo 700ms var(--ease-mola) 250ms both; }
+@keyframes selo { from { transform: scale(0.4) rotate(-8deg); opacity: 0; } }
+
+/* --- Sem JS: tudo empilhado dentro do cartão, botão Enviar no fim --- */
+html:not(.js) .etapa { padding-block: var(--esp-6); border-bottom: 1px solid var(--cor-trilho); }
+html:not(.js) :is([data-so-js], .etapa[data-tipo="carregando"], .etapa[data-tipo="resultado"]) { display: none; }
+.js .envio-sem-js { display: none; }
+.envio-sem-js { padding-top: var(--esp-5); }
+
+/* ==================== 6. UTILITÁRIOS E TELAS ==================== */
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 479px) {
+    .palco { justify-content: flex-start; padding-top: var(--esp-6); }
+    .cartao { min-height: auto; }
+    .cartao__topo { margin-bottom: var(--esp-6); }
+    .folha { --fx: -0.25rem; --fy: 0.5rem; }
+    .progresso { gap: 0.375rem; }
+    .progresso__seg { width: 1.625rem; }
+    .acoes .botao { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+</style>
+</head>
+<body>
+
+<main class="palco">
+
+    <!-- ================= MARCA ================= -->
+    <!-- Troque "Sua Marca" pelo nome ou por um <img> do logo (pergunte qual usar). -->
+    <span class="marca" data-campo="logo">Sua Marca</span>
+
+    <div class="baralho">
+        <div class="folha" aria-hidden="true"></div>
+
+        <!-- action = para onde vão as respostas (veja "DESTINO DOS LEADS" no topo e CONFIG no <script>). -->
+        <form class="cartao" id="quiz" action="" method="post" data-campo="envio_url">
+
+            <!-- Topo do cartão: progresso em segmentos (automático) e X que recomeça -->
+            <div class="cartao__topo" data-so-js>
+                <div class="progresso" aria-hidden="true"></div>
+                <button type="button" class="fechar" data-recomecar aria-label="Recomeçar o quiz">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+
+            <!-- Campos escondidos: preenchidos sozinhos pelo JS. Não apague. -->
+            <input type="hidden" name="resultado">
+            <input type="hidden" name="resultado_perfil">
+            <input type="hidden" name="pontos">
+            <input type="hidden" name="utm_source">
+            <input type="hidden" name="utm_medium">
+            <input type="hidden" name="utm_campaign">
+            <input type="hidden" name="utm_content">
+            <input type="hidden" name="utm_term">
+            <input type="hidden" name="data_envio">
+
+            <!-- ⚠ PARA AGENTES DE IA: os textos abaixo DESCREVEM o que vai em cada lugar.
+                 Troque tudo pelo texto real, construído com a pessoa pelo roteiro do topo. -->
+
+            <!-- ================= CAPA DO QUIZ ================= -->
+            <section class="etapa" data-tipo="inicio">
+                <p class="rotulo" data-campo="inicio_rotulo">Quiz · 1 minuto</p>
+                <h1 class="titulo" data-campo="inicio_titulo">Título que promete o resultado. Ex.: Descubra qual é o seu perfil de [tema].</h1>
+                <p class="texto" data-campo="inicio_texto">Uma ou duas frases sobre o que a pessoa leva ao responder: um retrato fiel do momento dela e o próximo passo mais curto para chegar onde quer.</p>
+                <ul class="detalhes rotulo" data-campo="inicio_detalhes">
+                    <li>5 perguntas</li>
+                    <li>Resultado na hora</li>
+                    <li>Gratuito</li>
+                </ul>
+                <div class="acoes" data-so-js>
+                    <button type="button" class="botao" data-avancar><span data-campo="inicio_botao">Começar</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                </div>
+            </section>
+
+            <!-- ================= PERGUNTA 1 · MOMENTO ATUAL (escolha única) =================
+                 Onde a pessoa está hoje. Costuma ser a pergunta que mais separa os perfis.
+                 data-perfil diz para qual resultado a opção soma ponto. -->
+            <section class="etapa" data-tipo="escolha">
+                <p class="rotulo" data-numero></p>
+                <h2 class="pergunta" id="p1" data-campo="pergunta_1">Pergunta sobre o momento atual. Ex.: Em que fase você está hoje com [tema]?</h2>
+                <p class="rotulo rotulo--suave">Selecione apenas uma</p>
+                <div class="opcoes" role="radiogroup" aria-labelledby="p1" data-campo="opcoes_1">
+                    <label class="opcao"><input type="radio" name="resposta_1" value="Estou começando agora" data-perfil="a" required><span class="opcao__marca"></span><span class="opcao__texto">Estou começando agora</span></label>
+                    <label class="opcao"><input type="radio" name="resposta_1" value="Já comecei, mas estou travado" data-perfil="b"><span class="opcao__marca"></span><span class="opcao__texto">Já comecei, mas estou travado</span></label>
+                    <label class="opcao"><input type="radio" name="resposta_1" value="Já tenho resultado e quero crescer" data-perfil="c"><span class="opcao__marca"></span><span class="opcao__texto">Já tenho resultado e quero crescer</span></label>
+                </div>
+                <p class="erro" aria-live="polite"></p>
+                <div class="acoes" data-so-js>
+                    <button type="button" class="botao--texto" data-voltar>Voltar</button>
+                    <button type="button" class="botao" data-avancar>Próxima</button>
+                </div>
+            </section>
+
+            <!-- ================= PERGUNTA 2 · OBJETIVO (escolha única) ================= -->
+            <section class="etapa" data-tipo="escolha">
+                <p class="rotulo" data-numero></p>
+                <h2 class="pergunta" id="p2" data-campo="pergunta_2">Pergunta sobre o objetivo principal. Ex.: O que você mais quer conquistar nos próximos 90 dias?</h2>
+                <p class="rotulo rotulo--suave">Selecione apenas uma</p>
+                <div class="opcoes" role="radiogroup" aria-labelledby="p2" data-campo="opcoes_2">
+                    <label class="opcao"><input type="radio" name="resposta_2" value="Objetivo de quem está começando" data-perfil="a" required><span class="opcao__marca"></span><span class="opcao__texto">Objetivo de quem está começando</span></label>
+                    <label class="opcao"><input type="radio" name="resposta_2" value="Objetivo de quem quer destravar" data-perfil="b"><span class="opcao__marca"></span><span class="opcao__texto">Objetivo de quem quer destravar</span></label>
+                    <label class="opcao"><input type="radio" name="resposta_2" value="Objetivo de quem quer escalar" data-perfil="c"><span class="opcao__marca"></span><span class="opcao__texto">Objetivo de quem quer escalar</span></label>
+                </div>
+                <p class="erro" aria-live="polite"></p>
+                <div class="acoes" data-so-js>
+                    <button type="button" class="botao--texto" data-voltar>Voltar</button>
+                    <button type="button" class="botao" data-avancar>Próxima</button>
+                </div>
+            </section>
+
+            <!-- ================= PERGUNTA 3 · MAIOR OBSTÁCULO (escolha única) =================
+                 A última opção é neutra (sem data-perfil): não soma ponto para ninguém. -->
+            <section class="etapa" data-tipo="escolha">
+                <p class="rotulo" data-numero></p>
+                <h2 class="pergunta" id="p3" data-campo="pergunta_3">Pergunta sobre o maior obstáculo. Ex.: O que mais atrapalha você hoje?</h2>
+                <p class="rotulo rotulo--suave">Selecione apenas uma</p>
+                <div class="opcoes" role="radiogroup" aria-labelledby="p3" data-campo="opcoes_3">
+                    <label class="opcao"><input type="radio" name="resposta_3" value="Não sei por onde começar" data-perfil="a" required><span class="opcao__marca"></span><span class="opcao__texto">Não sei por onde começar</span></label>
+                    <label class="opcao"><input type="radio" name="resposta_3" value="Falta constância e método" data-perfil="b"><span class="opcao__marca"></span><span class="opcao__texto">Falta constância e método</span></label>
+                    <label class="opcao"><input type="radio" name="resposta_3" value="Falta tempo para fazer tudo sozinho" data-perfil="c"><span class="opcao__marca"></span><span class="opcao__texto">Falta tempo para fazer tudo sozinho</span></label>
+                    <label class="opcao"><input type="radio" name="resposta_3" value="Outro motivo"><span class="opcao__marca"></span><span class="opcao__texto">Outro motivo</span></label>
+                </div>
+                <p class="erro" aria-live="polite"></p>
+                <div class="acoes" data-so-js>
+                    <button type="button" class="botao--texto" data-voltar>Voltar</button>
+                    <button type="button" class="botao" data-avancar>Próxima</button>
+                </div>
+            </section>
+
+            <!-- ================= PERGUNTA 4 · O QUE JÁ TENTOU (escolha múltipla) =================
+                 Cada opção marcada soma ponto. Mostra objeções e concorrentes. -->
+            <section class="etapa" data-tipo="escolha-multipla">
+                <p class="rotulo" data-numero></p>
+                <h2 class="pergunta" id="p4" data-campo="pergunta_4">Pergunta sobre o que a pessoa já tentou. Ex.: O que você já fez para resolver isso?</h2>
+                <p class="rotulo rotulo--suave">Selecione quantas quiser</p>
+                <div class="opcoes" role="group" aria-labelledby="p4" data-campo="opcoes_4">
+                    <label class="opcao opcao--caixa"><input type="checkbox" name="resposta_4" value="Ainda não tentei nada" data-perfil="a" required><span class="opcao__marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="opcao__texto">Ainda não tentei nada</span></label>
+                    <label class="opcao opcao--caixa"><input type="checkbox" name="resposta_4" value="Conteúdo gratuito na internet" data-perfil="a b"><span class="opcao__marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="opcao__texto">Conteúdo gratuito na internet</span></label>
+                    <label class="opcao opcao--caixa"><input type="checkbox" name="resposta_4" value="Curso ou programa pago" data-perfil="b"><span class="opcao__marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="opcao__texto">Curso ou programa pago</span></label>
+                    <label class="opcao opcao--caixa"><input type="checkbox" name="resposta_4" value="Ajuda de um profissional ou mentor" data-perfil="c"><span class="opcao__marca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="opcao__texto">Ajuda de um profissional ou mentor</span></label>
+                </div>
+                <p class="erro" aria-live="polite"></p>
+                <div class="acoes" data-so-js>
+                    <button type="button" class="botao--texto" data-voltar>Voltar</button>
+                    <button type="button" class="botao" data-avancar>Próxima</button>
+                </div>
+            </section>
+
+            <!-- ================= PERGUNTA 5 · PREFERÊNCIA (escolha única) =================
+                 Como a pessoa prefere avançar. Ajuda a escolher o formato da oferta. -->
+            <section class="etapa" data-tipo="escolha">
+                <p class="rotulo" data-numero></p>
+                <h2 class="pergunta" id="p5" data-campo="pergunta_5">Pergunta sobre como a pessoa prefere avançar. Ex.: Qual formato combina mais com você?</h2>
+                <p class="rotulo rotulo--suave">Selecione apenas uma</p>
+                <div class="opcoes" role="radiogroup" aria-labelledby="p5" data-campo="opcoes_5">
+                    <label class="opcao"><input type="radio" name="resposta_5" value="Aprender no meu ritmo" data-perfil="a" required><span class="opcao__marca"></span><span class="opcao__texto">Aprender no meu ritmo</span></label>
+                    <label class="opcao"><input type="radio" name="resposta_5" value="Seguir um passo a passo com apoio" data-perfil="b"><span class="opcao__marca"></span><span class="opcao__texto">Seguir um passo a passo com apoio</span></label>
+                    <label class="opcao"><input type="radio" name="resposta_5" value="Ter alguém fazendo comigo, de perto" data-perfil="c"><span class="opcao__marca"></span><span class="opcao__texto">Ter alguém fazendo comigo, de perto</span></label>
+                </div>
+                <p class="erro" aria-live="polite"></p>
+                <div class="acoes" data-so-js>
+                    <button type="button" class="botao--texto" data-voltar>Voltar</button>
+                    <button type="button" class="botao" data-avancar>Próxima</button>
+                </div>
+            </section>
+
+            <!-- ================= ETAPA DE CONTATO (envia as respostas) =================
+                 Para não capturar contato, apague esta <section> inteira.
+                 Para tirar um campo, apague o <label class="campo"> dele. -->
+            <section class="etapa" data-tipo="contato">
+                <p class="rotulo" data-campo="contato_rotulo">Último passo</p>
+                <h2 class="pergunta" data-campo="contato_titulo">Para onde enviamos o seu resultado?</h2>
+                <p class="texto" data-campo="contato_dica">Uma linha sobre o que a pessoa recebe e quando. Ex.: Você vê o resultado agora e recebe uma cópia no e-mail.</p>
+                <div class="campos">
+                    <label class="campo"><span class="rotulo rotulo--suave">Nome</span><input type="text" name="nome" placeholder="Seu nome" autocomplete="name" required minlength="2"></label>
+                    <label class="campo"><span class="rotulo rotulo--suave">E-mail</span><input type="email" name="email" placeholder="nome@exemplo.com" autocomplete="email" inputmode="email" required></label>
+                    <label class="campo"><span class="rotulo rotulo--suave">WhatsApp</span><input type="tel" name="whatsapp" placeholder="(00) 00000-0000" autocomplete="tel-national" inputmode="numeric" required data-mascara="telefone"></label>
+                </div>
+                <p class="erro" aria-live="polite"></p>
+                <div class="acoes" data-so-js>
+                    <button type="button" class="botao--texto" data-voltar>Voltar</button>
+                    <button type="button" class="botao" data-avancar><span data-campo="contato_botao">Ver meu resultado</span></button>
+                </div>
+            </section>
+
+            <!-- ================= ANÁLISE (tela de carregamento animada) =================
+                 Dura CONFIG.tempoAnalise. Os três passos ganham o check em sequência. -->
+            <section class="etapa" data-tipo="carregando" aria-live="polite">
+                <p class="rotulo">Analisando</p>
+                <h2 class="pergunta" data-campo="analise_titulo">Calculando o seu resultado…</h2>
+                <div class="analise__barra" aria-hidden="true"><i></i></div>
+                <ul class="analise__passos" data-campo="analise_passos">
+                    <li class="analise__passo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lendo as suas respostas</li>
+                    <li class="analise__passo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comparando com os 3 perfis</li>
+                    <li class="analise__passo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Separando a sua recomendação</li>
+                </ul>
+            </section>
+
+            <!-- ================= RESULTADO · PERFIL A =================
+                 Ex.: quem está começando. Descrição em que a pessoa se reconhece,
+                 depois a oferta certa para este momento. -->
+            <section class="etapa" data-tipo="resultado" data-perfil="a">
+                <div data-cascata>
+                    <p class="rotulo">Seu resultado</p>
+                    <p class="resultado__pre"><span data-lembrar-bloco><span data-lembrar="nome"></span>, </span>o seu perfil é</p>
+                    <h2 class="titulo" data-titulo-resultado data-campo="resultado_a_titulo">Nome do perfil A. Ex.: O Explorador</h2>
+                    <p class="resultado__selo"><span class="selo rotulo" data-campo="resultado_a_selo">Perfil A · Começando</span></p>
+                    <p class="texto" data-campo="resultado_a_texto">Duas ou três frases que descrevem o momento da pessoa com precisão. Comece pelo que ela já tem de bom, mostre o que falta e o que acontece se nada mudar.</p>
+                    <div class="oferta">
+                        <p class="rotulo rotulo--suave">Recomendado para você</p>
+                        <p class="oferta__nome" data-campo="resultado_a_oferta">Nome da oferta indicada para o perfil A</p>
+                        <p class="oferta__texto" data-campo="resultado_a_oferta_texto">Uma frase-ponte: por que esta oferta é o próximo passo certo para quem está começando.</p>
+                        <ul class="beneficios" data-campo="resultado_a_beneficios">
+                            <li>Benefício concreto, com número ou prazo quando houver</li>
+                            <li>Benefício que resolve o obstáculo deste perfil</li>
+                            <li>Bônus, garantia ou condição especial</li>
+                        </ul>
+                        <a class="botao botao--largo" href="#" data-link-oferta data-campo="resultado_a_link"><span data-campo="resultado_a_botao">Quero conhecer</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <p class="oferta__nota rotulo" data-campo="resultado_a_nota">Garantia, prazo ou vagas. Só o que for verdade.</p>
+                    </div>
+                </div>
+                <button type="button" class="botao--texto resultado__refazer" data-recomecar>Refazer o quiz</button>
+            </section>
+
+            <!-- ================= RESULTADO · PERFIL B ================= -->
+            <section class="etapa" data-tipo="resultado" data-perfil="b">
+                <div data-cascata>
+                    <p class="rotulo">Seu resultado</p>
+                    <p class="resultado__pre"><span data-lembrar-bloco><span data-lembrar="nome"></span>, </span>o seu perfil é</p>
+                    <h2 class="titulo" data-titulo-resultado data-campo="resultado_b_titulo">Nome do perfil B. Ex.: O Construtor</h2>
+                    <p class="resultado__selo"><span class="selo rotulo" data-campo="resultado_b_selo">Perfil B · Destravando</span></p>
+                    <p class="texto" data-campo="resultado_b_texto">Duas ou três frases para quem já começou e travou. Reconheça o esforço, nomeie a trava real e mostre o custo de continuar tentando do mesmo jeito.</p>
+                    <div class="oferta">
+                        <p class="rotulo rotulo--suave">Recomendado para você</p>
+                        <p class="oferta__nome" data-campo="resultado_b_oferta">Nome da oferta indicada para o perfil B</p>
+                        <p class="oferta__texto" data-campo="resultado_b_oferta_texto">Uma frase-ponte: por que esta oferta destrava quem está neste ponto.</p>
+                        <ul class="beneficios" data-campo="resultado_b_beneficios">
+                            <li>Benefício concreto, com número ou prazo quando houver</li>
+                            <li>Benefício que resolve o obstáculo deste perfil</li>
+                            <li>Bônus, garantia ou condição especial</li>
+                        </ul>
+                        <a class="botao botao--largo" href="#" data-link-oferta data-campo="resultado_b_link"><span data-campo="resultado_b_botao">Quero conhecer</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <p class="oferta__nota rotulo" data-campo="resultado_b_nota">Garantia, prazo ou vagas. Só o que for verdade.</p>
+                    </div>
+                </div>
+                <button type="button" class="botao--texto resultado__refazer" data-recomecar>Refazer o quiz</button>
+            </section>
+
+            <!-- ================= RESULTADO · PERFIL C ================= -->
+            <section class="etapa" data-tipo="resultado" data-perfil="c">
+                <div data-cascata>
+                    <p class="rotulo">Seu resultado</p>
+                    <p class="resultado__pre"><span data-lembrar-bloco><span data-lembrar="nome"></span>, </span>o seu perfil é</p>
+                    <h2 class="titulo" data-titulo-resultado data-campo="resultado_c_titulo">Nome do perfil C. Ex.: O Estrategista</h2>
+                    <p class="resultado__selo"><span class="selo rotulo" data-campo="resultado_c_selo">Perfil C · Crescendo</span></p>
+                    <p class="texto" data-campo="resultado_c_texto">Duas ou três frases para quem já tem resultado. Valide a conquista, aponte o teto que ela começou a sentir e o que separa o próximo nível.</p>
+                    <div class="oferta">
+                        <p class="rotulo rotulo--suave">Recomendado para você</p>
+                        <p class="oferta__nome" data-campo="resultado_c_oferta">Nome da oferta indicada para o perfil C</p>
+                        <p class="oferta__texto" data-campo="resultado_c_oferta_texto">Uma frase-ponte: por que esta oferta é o atalho para crescer a partir daqui.</p>
+                        <ul class="beneficios" data-campo="resultado_c_beneficios">
+                            <li>Benefício concreto, com número ou prazo quando houver</li>
+                            <li>Benefício que resolve o obstáculo deste perfil</li>
+                            <li>Bônus, garantia ou condição especial</li>
+                        </ul>
+                        <a class="botao botao--largo" href="#" data-link-oferta data-campo="resultado_c_link"><span data-campo="resultado_c_botao">Quero conhecer</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                        <p class="oferta__nota rotulo" data-campo="resultado_c_nota">Garantia, prazo ou vagas. Só o que for verdade.</p>
+                    </div>
+                </div>
+                <button type="button" class="botao--texto resultado__refazer" data-recomecar>Refazer o quiz</button>
+            </section>
+
+            <!-- Sem JS, o quiz aparece inteiro e este botão envia as respostas. -->
+            <div class="envio-sem-js">
+                <button type="submit" class="botao botao--largo">Enviar respostas</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+/* ==================== CONFIGURAÇÃO ====================
+   ⚠ PARA AGENTES DE IA: pergunte à pessoa e preencha. Não invente URL.
+   envioUrl:      para onde as respostas vão (webhook n8n, Make, Zapier, Apps Script…).
+                  Vem do action do <form>. Vai como JSON (POST). Vazio = só imprime no console.
+   envioModo:     'json'  = Content-Type application/json (n8n, Make, Zapier, Pipedream).
+                  'texto' = mesmo JSON como text/plain (Google Apps Script / planilha).
+   tempoAnalise:  quanto tempo (ms) a tela "Calculando o seu resultado" fica na tela.
+   repassarUtm:   true = o botão da oferta leva junto as UTMs da URL do quiz e o perfil
+                  (quiz_perfil=a), para a página de vendas saber de onde o lead veio. */
+const CONFIG = {
+    envioUrl: document.getElementById('quiz').getAttribute('action') || '',
+    envioModo: 'json',
+    tempoAnalise: 2600,
+    repassarUtm: true,
+};
+
+/* ==================== Quiz em etapas ==================== */
+/* Mostra uma .etapa por vez dentro do cartão. "Próxima" valida e avança; "Voltar" volta.
+   Depois da última etapa antes da análise: calcula o perfil, envia, anima a análise e
+   mostra o resultado com o pitch. */
+(() => {
+    const form = document.getElementById('quiz');
+    const fluxo = [...form.querySelectorAll('.etapa:not([data-tipo="resultado"])')];
+    const resultados = [...form.querySelectorAll('.etapa[data-tipo="resultado"]')];
+    const contadas = fluxo.filter((e) => ['escolha', 'escolha-multipla', 'contato'].includes(e.dataset.tipo));
+    const progresso = form.querySelector('.progresso');
+    const folha = document.querySelector('.folha');
+    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DUR_SAIDA = reduz ? 0 : 220;                     /* igual a --dur-saida */
+    const GIROS = [4, -3.5, 5, -4.5, 3, -5, 4.5];         /* ângulo da folha de trás a cada etapa */
+    let pendente = null;
+    let enviando = false;
+    form.noValidate = true;
+    form.style.setProperty('--tempo-analise', `${CONFIG.tempoAnalise}ms`);
+
+    /* --- Progresso: um segmento por pergunta, e numeração "Pergunta 01" --- */
+    progresso.innerHTML = contadas.map(() => '<span class="progresso__seg"><i></i></span>').join('');
+    const segs = [...progresso.children];
+    form.querySelectorAll('[data-numero]').forEach((el, i) => { el.textContent = `Pergunta ${String(i + 1).padStart(2, '0')}`; });
+    const atualizarProgresso = (etapa) => {
+        const pos = contadas.indexOf(etapa);
+        const fim = ['carregando', 'resultado'].includes(etapa.dataset.tipo);
+        segs.forEach((s, i) => s.firstChild.style.setProperty('--v', fim || i < pos ? 1 : i === pos ? 0.5 : 0));
+    };
+
+    /* --- Escada: cada item ganha --i para entrar um depois do outro --- */
+    form.querySelectorAll('.opcoes, .campos, .analise__passos, [data-cascata]').forEach((g) => {
+        [...g.children].forEach((f, i) => f.style.setProperty('--i', i));
+    });
+
+    /* --- Respostas --- */
+    const ativa = () => form.querySelector('.etapa.ativa');
+    const respondida = (e) => !['escolha', 'escolha-multipla'].includes(e.dataset.tipo) || !!e.querySelector('.opcao input:checked');
+    const atualizarBotao = (e) => {
+        const b = e.querySelector('.acoes [data-avancar]');
+        if (b && ['escolha', 'escolha-multipla'].includes(e.dataset.tipo)) b.setAttribute('aria-disabled', String(!respondida(e)));
+    };
+
+    /* --- Repete o primeiro nome: <span data-lembrar="nome"> --- */
+    const lembrar = () => {
+        const nome = (form.elements.nome?.value || '').trim().split(/\s+/)[0];
+        const bonito = nome ? nome[0].toUpperCase() + nome.slice(1) : '';
+        form.querySelectorAll('[data-lembrar="nome"]').forEach((el) => { el.textContent = bonito; });
+        form.querySelectorAll('[data-lembrar-bloco]').forEach((el) => { el.hidden = !bonito; });
+    };
+
+    /* --- Trocar de etapa: a atual sai para um lado, a nova entra do outro --- */
+    const trocar = (destino, dir = 'frente') => {
+        clearTimeout(pendente);
+        const origem = ativa();
+        const entrar = () => {
+            form.querySelectorAll('.etapa').forEach((e) => e.classList.remove('ativa', 'sai', 'entra'));
+            form.dataset.dir = dir;
+            destino.classList.add('ativa', 'entra');
+            lembrar();
+            atualizarProgresso(destino);
+            atualizarBotao(destino);
+            /* folha de trás gira para um novo ângulo; cartão balança */
+            const n = fluxo.includes(destino) ? fluxo.indexOf(destino) : fluxo.length;
+            folha.style.setProperty('--giro', `${GIROS[n % GIROS.length] * (innerWidth < 480 ? 0.6 : 1)}deg`);
+            if (!reduz && origem) { form.classList.remove('balanca'); void form.offsetWidth; form.classList.add('balanca'); }
+            /* rolagem e foco */
+            if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start', behavior: reduz ? 'auto' : 'smooth' });
+            if (origem) {
+                const podeTeclado = matchMedia('(hover: hover)').matches;
+                const foco = destino.querySelector('.opcao input:checked') || destino.querySelector('.opcao input')
+                    || (podeTeclado && destino.querySelector('.campo input')) || destino.querySelector('[data-avancar], .titulo');
+                if (foco) { if (foco.classList.contains('titulo')) foco.tabIndex = -1; foco.focus({ preventScroll: true }); }
+            }
+        };
+        if (origem && origem !== destino && !reduz) { origem.classList.add('sai'); pendente = setTimeout(entrar, DUR_SAIDA); }
+        else entrar();
+    };
+
+    /* --- Validação da etapa --- */
+    const erroDe = (e) => {
+        if (e.dataset.tipo === 'escolha') return respondida(e) ? '' : 'Escolha uma opção para continuar.';
+        if (e.dataset.tipo === 'escolha-multipla') return respondida(e) ? '' : 'Escolha pelo menos uma opção.';
+        for (const c of e.querySelectorAll('.campo input')) {
+            const v = c.value.trim();
+            if (c.required && !v) return `Preencha o campo ${c.closest('.campo').querySelector('.rotulo').textContent.toLowerCase()}.`;
+            if (c.minLength > 0 && v.length < c.minLength) return 'Escreva o seu nome para continuar.';
+            if (v && c.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Esse e-mail parece incompleto.';
+            if (v && c.dataset.mascara === 'telefone' && v.replace(/\D/g, '').length < 10) return 'Digite o WhatsApp com DDD.';
+        }
+        return '';
+    };
+    const tremer = (el) => {
+        if (!el || reduz) return;
+        el.classList.remove('tremer'); void el.offsetWidth; el.classList.add('tremer');
+        el.addEventListener('animationend', () => el.classList.remove('tremer'), { once: true });
+    };
+    const validar = (e) => {
+        const msg = erroDe(e);
+        const caixa = e.querySelector('.erro');
+        if (caixa) caixa.textContent = msg;
+        if (msg) tremer(e.querySelector('.opcoes, .campos'));
+        return !msg;
+    };
+
+    /* --- Pontuação: soma data-perfil das opções marcadas; ganha o maior (empate: o primeiro) --- */
+    const calcular = () => {
+        const pontos = {};
+        resultados.forEach((r) => { pontos[r.dataset.perfil] = 0; });
+        form.querySelectorAll('input[data-perfil]:checked').forEach((inp) => {
+            inp.dataset.perfil.split(/\s+/).forEach((p) => { if (p in pontos) pontos[p] += 1; });
+        });
+        let melhor = resultados[0].dataset.perfil;
+        Object.keys(pontos).forEach((p) => { if (pontos[p] > pontos[melhor]) melhor = p; });
+        form.elements.pontos.value = Object.entries(pontos).map(([p, n]) => `${p}:${n}`).join(', ');
+        return melhor;
+    };
+
+    /* --- Envio --- */
+    const coletar = () => {
+        const dados = {};
+        new FormData(form).forEach((v, k) => {
+            if (k in dados) dados[k] = [].concat(dados[k], v);
+            else dados[k] = form.querySelectorAll(`[name="${k}"][type=checkbox]`).length > 1 ? [v] : v;
+        });
+        return dados;
+    };
+    const enviar = async (dados) => {
+        if (!CONFIG.envioUrl) { console.info('[quiz] Sem URL de envio: respostas não foram enviadas.', dados); return; }
+        const tipo = CONFIG.envioModo === 'texto' ? 'text/plain;charset=utf-8' : 'application/json';
+        const r = await fetch(CONFIG.envioUrl, { method: 'POST', headers: { 'Content-Type': tipo }, body: JSON.stringify(dados) });
+        if (!r.ok) throw new Error(r.status);
+    };
+    const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+    /* --- Link da oferta leva as UTMs e o perfil junto --- */
+    const prepararLink = (res, perfil) => {
+        res.querySelectorAll('[data-link-oferta]').forEach((a) => {
+            const href = a.getAttribute('href');
+            if (!CONFIG.repassarUtm || !href || href.startsWith('#')) return;
+            try {
+                const u = new URL(href, location.href);
+                new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_') && !u.searchParams.has(k)) u.searchParams.set(k, v); });
+                u.searchParams.set('quiz_perfil', perfil);
+                a.href = u.toString();
+            } catch (err) { /* link inválido: deixa como está */ }
+        });
+    };
+
+    /* --- Fim do quiz: calcula, envia, anima a análise, mostra o resultado --- */
+    const finalizar = async (origem) => {
+        if (enviando) return;
+        enviando = true;
+        const perfil = calcular();
+        const res = resultados.find((r) => r.dataset.perfil === perfil) || resultados[0];
+        form.elements.resultado.value = res.querySelector('[data-titulo-resultado]')?.textContent.trim() || perfil;
+        form.elements.resultado_perfil.value = perfil;
+        form.elements.data_envio.value = new Date().toLocaleString('pt-BR');
+        const dados = coletar();
+        const analise = fluxo.find((x) => x.dataset.tipo === 'carregando');
+        if (analise) trocar(analise, 'frente');
+        try {
+            await Promise.all([enviar(dados), espera(analise && !reduz ? CONFIG.tempoAnalise : DUR_SAIDA + 20)]);
+        } catch (err) {
+            await espera(DUR_SAIDA + 20);
+            trocar(origem, 'tras');
+            origem.querySelector('.erro').textContent = 'Não foi possível enviar agora. Confira a sua conexão e tente de novo.';
+            enviando = false;
+            return;
+        }
+        enviando = false;
+        prepararLink(res, perfil);
+        trocar(res, 'frente');
+        /* Eventos para quem quiser ligar pixel ou analytics depois (pergunte antes de instalar):
+           document.addEventListener('quiz:resultado', (ev) => { ev.detail tem as respostas e o perfil })
+           document.addEventListener('quiz:clique-oferta', (ev) => { ev.detail.perfil }) */
+        document.dispatchEvent(new CustomEvent('quiz:resultado', { detail: dados }));
+    };
+
+    /* --- Avançar, voltar, recomeçar --- */
+    const avancar = () => {
+        const e = ativa();
+        if (!e || enviando || e.classList.contains('sai') || !fluxo.includes(e) || e.dataset.tipo === 'carregando') return;
+        if (!validar(e)) return;
+        const prox = fluxo[fluxo.indexOf(e) + 1];
+        if (!prox || prox.dataset.tipo === 'carregando') finalizar(e);
+        else trocar(prox, 'frente');
+    };
+    const voltar = () => {
+        const e = ativa();
+        const i = fluxo.indexOf(e);
+        if (i > 0 && !enviando) trocar(fluxo[i - 1], 'tras');
+    };
+    const preencherUtm = () => {
+        const url = new URLSearchParams(location.search);
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => {
+            if (form.elements[k]) form.elements[k].value = url.get(k) || '';
+        });
+    };
+    const recomecar = () => {
+        if (enviando) return;
+        form.reset();
+        preencherUtm();
+        form.querySelectorAll('.erro').forEach((c) => { c.textContent = ''; });
+        trocar(fluxo[0], 'tras');
+    };
+    form.querySelectorAll('[data-avancar]').forEach((b) => b.addEventListener('click', avancar));
+    form.querySelectorAll('[data-voltar]').forEach((b) => b.addEventListener('click', voltar));
+    form.querySelectorAll('button[data-recomecar]').forEach((b) => b.addEventListener('click', recomecar));
+    form.querySelectorAll('[data-link-oferta]').forEach((a) => a.addEventListener('click', () => {
+        document.dispatchEvent(new CustomEvent('quiz:clique-oferta', { detail: { perfil: form.elements.resultado_perfil.value } }));
+    }));
+
+    /* --- Marcou uma opção: limpa o erro e libera o "Próxima" --- */
+    form.addEventListener('change', (ev) => {
+        const e = ev.target.closest('.etapa');
+        if (!e) return;
+        const caixa = e.querySelector('.erro');
+        if (caixa) caixa.textContent = '';
+        atualizarBotao(e);
+    });
+
+    /* --- Teclado: Enter avança; 1, 2, 3… escolhem a opção --- */
+    document.addEventListener('keydown', (ev) => {
+        const e = ativa();
+        if (!e || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+        if (ev.key === 'Enter') {
+            if (ev.target.tagName === 'A' || ev.target.tagName === 'BUTTON') return;
+            ev.preventDefault();
+            avancar();
+            return;
+        }
+        if (ev.target.tagName === 'INPUT' && ev.target.type !== 'radio' && ev.target.type !== 'checkbox') return;
+        if (/^[1-9]$/.test(ev.key)) {
+            const alvo = e.querySelectorAll('.opcao input')[+ev.key - 1];
+            if (alvo) { ev.preventDefault(); alvo.click(); alvo.focus(); }
+        }
+    });
+
+    /* --- Máscara de WhatsApp: (00) 00000-0000 --- */
+    form.querySelectorAll('[data-mascara="telefone"]').forEach((c) => c.addEventListener('input', () => {
+        const d = c.value.replace(/\D/g, '').slice(0, 11);
+        let v = d;
+        if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+        if (d.length > 6) v = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+        c.value = v;
+    }));
+
+    /* --- Envio sem passar pelo botão (Enter num campo, por exemplo) --- */
+    form.addEventListener('submit', (ev) => { ev.preventDefault(); avancar(); });
+
+    preencherUtm();
+    trocar(fluxo[0]);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"/><title>Choque · presta atenção</title></head>
+<body>
+<template id="hf-01-choque-template">
+<style>
+@font-face{font-family:Montserrat;src:url("assets/fonts/Montserrat.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800;font-display:block}
+#hf-01-choque-root{position:absolute;inset:0;overflow:hidden;background:#0c0c0c;font-family:Montserrat;color:#fff}
+#hf-01-choque-root .glow{position:absolute;inset:0;background:radial-gradient(60% 35% at 15% 8%,rgba(255,75,41,.20),rgba(12,12,12,0) 70%),radial-gradient(60% 35% at 90% 95%,rgba(53,98,221,.24),rgba(12,12,12,0) 70%)}
+#hf-01-choque-root .scr{position:absolute;inset:0;visibility:hidden}
+#hf-01-choque-root .h{position:absolute;left:150px;width:780px;text-align:center;font-weight:900;line-height:1.0;letter-spacing:-1px;text-transform:uppercase}
+#hf-01-choque-root .g{background:linear-gradient(100deg,#FFC351,#FF4B29 45%,#FF0296);-webkit-background-clip:text;background-clip:text;color:transparent}
+#hf-01-choque-root .mono{position:absolute;font-family:"JetBrains Mono";font-weight:700;color:rgba(255,255,255,.55);font-size:30px;white-space:nowrap}
+#hf-01-choque-root .card{position:absolute;border-radius:28px;background:#161616;box-shadow:0 0 0 2px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.55)}
+#hf-01-choque-root .gb{background:linear-gradient(120deg,#FFC351,#FF4B29,#FF0296,#3562DD)}
+
+#hf-01-choque-root .eye{position:absolute;left:190px;top:640px;width:700px;height:420px}
+#hf-01-choque-root .lid{transform-origin:350px 210px}
+#hf-01-choque-root .q{position:absolute;left:390px;top:600px;width:300px;height:420px;font-size:420px;line-height:420px;text-align:center;font-weight:900}
+#hf-01-choque-root .ruler{position:absolute;left:150px;top:1420px;width:780px;height:56px;border-radius:12px;background:#151515;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.08)}
+#hf-01-choque-root .ruler i{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.18)}
+#hf-01-choque-root .head{position:absolute;top:0;bottom:0;left:0;width:6px;background:#FF0296;box-shadow:0 0 14px #FF0296}
+
+</style>
+<div id="hf-01-choque-root" data-composition-id="hf-01-choque" data-width="1080" data-height="1920" data-duration="3.65">
+<div class="glow"></div>
+
+<div class="scr s1">
+  <div class="mono" style="left:150px;top:300px">// render.mp4</div>
+  <svg class="eye" viewBox="0 0 700 420"><defs><radialGradient id="hf01iris"><stop offset="0" stop-color="#FF0296"/><stop offset=".6" stop-color="#FF4B29"/><stop offset="1" stop-color="#FFC351"/></radialGradient></defs>
+    <path d="M20 210 Q350 -60 680 210 Q350 480 20 210Z" fill="#f4ece2"/>
+    <circle class="iris" cx="350" cy="210" r="130" fill="url(#hf01iris)"/><circle cx="350" cy="210" r="58" fill="#0c0c0c"/><circle cx="385" cy="175" r="18" fill="#fff"/>
+    <g class="lid"><path d="M10 210 Q350 -80 690 210 L690 0 L10 0Z" fill="#0c0c0c"/><path d="M10 210 Q350 500 690 210 L690 420 L10 420Z" fill="#0c0c0c"/></g>
+  </svg>
+  <div class="h t1" style="top:1180px;font-size:118px">PRESTA <span class="g">ATENÇÃO</span></div>
+</div>
+<div class="scr s2">
+  <div class="h" style="top:330px;font-size:128px">QUEM <span class="g f">FEZ?</span></div>
+  <div class="q g">?</div>
+  <div class="ruler"><i style="left:40px"></i><i style="left:100px"></i><i style="left:160px"></i><i style="left:220px"></i><i style="left:280px"></i><i style="left:340px"></i><i style="left:400px"></i><i style="left:460px"></i><i style="left:520px"></i><i style="left:580px"></i><i style="left:640px"></i><i style="left:700px"></i><i style="left:760px"></i><div class="head"></div></div>
+</div>
+</div>
+<script>
+(function () {
+  const ID = "hf-01-choque";
+  const C = Object.assign({ duration: 3.65 }, (window.__scenes || {})[ID] || {});
+  const DUR = C.duration;
+  const tl = gsap.timeline({ paused: true });
+  const R = (s) => "#" + ID + "-root " + s;
+  // A screen is visible from a to b (hard cuts, like the reference).
+  const screen = (s, a, b) => { tl.set(R(s), { visibility: "visible" }, a); if (b < DUR - 0.01) tl.set(R(s), { visibility: "hidden" }, b); };
+  const pop = (s, t, extra = {}) => tl.fromTo(R(s), { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.9)", ...extra }, t);
+  const slam = (s, t) => tl.fromTo(R(s), { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.out" }, t);
+
+  screen(".s1", 0, 2.08);
+  tl.fromTo(R(".lid"), { scaleY: 1 }, { scaleY: 0, duration: 0.45, ease: "power2.out" }, 0.05);
+  tl.fromTo(R(".iris"), { x: -40 }, { x: 40, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.5);
+  pop(".t1", 0.3 - 0.05);
+  screen(".s2", 2.08, 99);
+  tl.fromTo(R(".q"), { rotation: -30, scale: 0.4, opacity: 0 }, { rotation: 0, scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 2.08 + 0.05);
+  tl.to(R(".q"), { rotation: 360, duration: 1.2, ease: "power2.inOut" }, 2.08 + 0.5);
+  tl.fromTo(R(".head"), { x: 0 }, { x: 770, duration: DUR - 2.08, ease: "none" }, 2.08);
+  slam(".f", 3.24 - 0.05);
+
+  const imgs = [...document.querySelectorAll("#hf-01-choque-root img")];
+  if (imgs.length) ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})[ID] = Promise.all(imgs.map((im) => im.decode().catch(() => console.error(`[${ID}] could not open image ${im.src}`))));
+  window.__timelines["hf-01-choque"] = tl;
+})();
+</script>
+</template>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "vinheta-final",
+  "duracao": 4.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true, "cheia": true, "borda_final": "bg" },
+  "T": { "entra": 0.1, "palavra": 0.7, "frase": 1.4, "sai": 3.2 },
+  "midia": { "logo": { "src": "$LOGO", "copia": true } },
+  "frase": "até o próximo treino",
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra = começa o fade para o fundo da marca · palavra = o logo acende · frase = a frase entra (opcional; sem ela, entra logo depois do logo) · sai = logo e frase somem (opcional; o fundo fica até o fim)",
+    "midia.logo": "o logo da marca, SVG ou PNG ({ src, copia: true }). Por padrão é usado como máscara e pintado na cor ink da marca (logo de uma cor só, de preferência branco e com fundo transparente)",
+    "logo_cor_original": "opcional: true = o logo entra com as cores dele (logo colorido), sem a máscara",
+    "frase": "opcional: a linha embaixo do logo, igual à fala ou ao texto final",
+    "saida.borda_final": "bg = o último quadro é o fundo cheio da marca (é o fim do vídeo). Não mude",
+    "rosto": "não usado (cena cheia)",
+    "ritmo": "opcional: escurece, logo, faixa, halo, frase, sai (s)"
+  }
+}

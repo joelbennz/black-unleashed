@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-campo="titulo_pagina">Curso de Canto Online · Sua Marca</title>
+
+    <!-- ================= CONFIGURAÇÃO DA PÁGINA =================
+         Troque aqui o link do checkout: os botões de compra ([data-checkout]) usam este endereço.
+         ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+         Antes de entregar, AVISE a pessoa e PERGUNTE qual é o link do checkout (Hotmart, Kiwify, Eduzz, Stripe…).
+         Não invente link. Com a resposta, troque o valor de `checkout` abaixo. -->
+    <script data-campo="checkout_link">
+        document.documentElement.classList.add('js');
+        window.CONFIG_PAGINA = {
+            checkout: '#oferta', // campo checkout_link: link do checkout (botão da oferta e botão final)
+        };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Página de vendas sem VSL 04 (escura com degradê rosa e roxo, curso de canto online)
+   Página de vendas de curso de canto: menu de vidro que encolhe ao rolar, hero com foto do professor e selo
+   girando, faixa de números, apresentação com vídeo (faixa branca de cantos arredondados), "para quem é" com
+   equalizadores, divisória em onda sonora, player de técnicas com vinil e lista de faixas, depoimentos em
+   carrossel com passos de equalizador, oferta com caixa de preço de borda girando, selo de garantia no encontro
+   das seções, professor com story de três fotos, perguntas frequentes (faixa branca) e fechamento.
+
+   Tokens:      cores (--cor-principal = cor_principal, --cor-secundaria = cor_secundaria e derivadas por color-mix),
+                degradês (--grad-*), fundos, textos, linhas, fonte, escala de texto (--fs-*),
+                espaçamento (--esp-*, --secao-y, --gutter, --largura), raios (--raio-*), sombras, movimento (--dur-*, --ease)
+   Fonte:       Inter (400 e 600), do Google Fonts
+   Componentes: .container, .secao, .pontos, .destaque (texto em degradê), .tag, .cabeca-secao, .titulo-secao,
+                .botao (com .botao__icone; --escuro, --claro), .botao-pilula, .marca, .selo-giratorio,
+                .icone-quadrado, .equalizador, .card-perfil, .faixa, .depoimento, .avatar, .caixa-preco,
+                .lista-vantagens, .numero-destaque, .faq__item
+   Seções:      .cabecalho, .hero, .numeros, .apresentacao, .para-quem, .divisoria, .tecnicas (.player),
+                .depoimentos (.carrossel), .oferta, .garantia, .professor (.story), .faq-secao, .fechamento, .rodape
+   Animações:   entrada dos elementos ao rolar ([data-entrada]), títulos que se embaralham em notas musicais e
+                revelam o texto ([data-embaralhar]), menu que vira pílula de vidro ao rolar ([data-cabecalho]),
+                equalizadores ([data-barras]), divisória em onda ([data-onda]), selo com texto girando ([data-selo]),
+                player visual sem áudio: vinil gira, onda e metrônomo seguem o BPM da faixa ([data-player]),
+                carrossel de depoimentos com arraste e passos ([data-carrossel]), borda girando na caixa de preço,
+                contadores ([data-contar]), story com três fotos ([data-story]) e perguntas que abrem uma de cada
+                vez ([data-faq]). Tudo em CSS e JS puro. Sem JS a página aparece inteira; com movimento reduzido
+                tudo fica parado; animações em loop pausam fora da tela.
+   Pontos de quebra: 900px (tablet) e 1100px (computador), celular primeiro.
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+@property --giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+:root {
+    /* Cores que o aluno troca */
+    --cor-principal: #6A3DF0;         /* data-campo="cor_principal": roxo dos botões, do player e das bordas */
+    --cor-secundaria: #E91E8C;        /* data-campo="cor_secundaria": rosa dos pontos, barras e degradês */
+    --cor-sobre-principal: #FFFFFF;   /* texto em cima dos botões roxos */
+
+    /* Derivadas (seguem as cores acima) */
+    --cor-principal-clara: color-mix(in srgb, var(--cor-principal) 80%, #FFFFFF);
+    --cor-principal-escura: color-mix(in srgb, var(--cor-principal) 86%, #000000);
+    --cor-secundaria-clara: color-mix(in srgb, var(--cor-secundaria) 72%, #FFFFFF);
+    --cor-lilas: color-mix(in srgb, var(--cor-principal) 55%, #FFFFFF);         /* meio do degradê de texto, aspas */
+    --cor-lilas-texto: color-mix(in srgb, var(--cor-principal) 40%, #F2D2FF);   /* subtítulo da marca, ícones da oferta */
+    --cor-azul-claro: color-mix(in srgb, var(--cor-principal) 50%, #9FD8FF);    /* fim do degradê de texto */
+
+    /* Degradês */
+    --grad-texto: linear-gradient(95deg, var(--cor-secundaria-clara), var(--cor-lilas) 55%, var(--cor-azul-claro));
+    --grad-botao: linear-gradient(180deg, var(--cor-principal-clara), var(--cor-principal-escura));
+    --grad-marca: linear-gradient(135deg, var(--cor-secundaria), var(--cor-principal));
+    --grad-barras: linear-gradient(0deg, var(--cor-secundaria), var(--cor-principal-clara));
+
+    /* Fundos */
+    --cor-fundo: #0C0C0F;             /* fundo geral */
+    --cor-fundo-2: #131317;           /* oferta e garantia */
+    --cor-painel: #121216;            /* painéis escuros (player, professor) */
+    --cor-card: #1B1B21;              /* topo dos cards escuros */
+    --cor-card-base: #141418;         /* base dos cards escuros */
+    --cor-fundo-claro: #FFFFFF;       /* faixas brancas (apresentação e perguntas) */
+    --cor-fundo-claro-2: #F5F3FA;     /* cards sobre o branco */
+    --cor-rodape: #050507;
+
+    /* Textos */
+    --cor-texto: #F4F3F7;
+    --cor-texto-medio: #BDBCC7;
+    --cor-texto-suave: #A3A2AE;
+    --cor-texto-escuro: #121015;
+    --cor-texto-escuro-suave: #55535F;
+
+    /* Linhas e vidros */
+    --cor-linha: rgba(255, 255, 255, 0.1);
+    --cor-linha-forte: rgba(255, 255, 255, 0.14);
+    --cor-linha-escura: rgba(18, 16, 21, 0.08);
+    --cor-vidro: rgba(255, 255, 255, 0.05);
+
+    /* Fonte */
+    --fonte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    /* Tamanhos de texto (celular → computador) */
+    --fs-h1: min(10.2vw, 46px);                       /* 37 → 46 no celular; no computador muda no ponto de quebra */
+    --fs-h2: clamp(30px, 3.7vw, 54px);                /* 30 → 54   títulos de seção */
+    --fs-fechamento: clamp(38px, 11vw, 50px);         /* título do fechamento (cresce no computador) */
+    --fs-corpo: clamp(16px, 1.25vw, 18px);            /* 16 → 18   texto corrido, subtítulos */
+    --fs-card: clamp(22px, 2vw, 27px);                /* títulos de card */
+    --fs-faixa: 24px;                                 /* nome da faixa no player */
+    --fs-depoimento: clamp(26px, 2.6vw, 36px);        /* título do depoimento */
+    --fs-pequeno: 14px;                               /* legendas */
+    --fs-etiqueta: 12px;                              /* tags em caixa alta */
+    --fs-botao: 16px;
+
+    /* Entrelinha e espaçamento entre letras */
+    --lh-titulo: 1.06;
+    --lh-corpo: 1.65;
+    --ls-titulo: -0.045em;
+    --ls-etiqueta: 0.16em;
+
+    /* Espaçamento */
+    --esp-1: 4px;  --esp-2: 8px;  --esp-3: 12px; --esp-4: 16px; --esp-5: 24px;
+    --esp-6: 32px; --esp-7: 48px; --esp-8: 64px; --esp-9: 96px;
+    --secao-y: 84px;                                  /* respiro em cima e embaixo de cada seção (130 a partir de 900 px) */
+    --gutter: 18px;                                   /* margem lateral (48 a partir de 900 px) */
+    --largura: 640px;                                 /* largura máxima do conteúdo (1200 a partir de 900 px) */
+    --sobreposicao: 60px;                             /* quanto as faixas brancas avançam sobre a seção vizinha */
+    --selo-largura: min(210px, 58vw);                 /* selo da garantia (250 a partir de 900 px) */
+
+    /* Raios */
+    --raio-pilula: 999px;
+    --raio-icone: 16px;
+    --raio-card: 30px;
+    --raio-painel: 44px;
+    --raio-faq: 26px;
+    --raio-secao: 60px;
+
+    /* Sombras */
+    --sombra-botao: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 20px 40px -18px color-mix(in srgb, var(--cor-principal) 95%, transparent);
+    --sombra-painel: 0 60px 100px -60px rgba(0, 0, 0, 0.9);
+    --sombra-flutuante: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+
+    /* Movimento */
+    --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+    --dur-rapida: 300ms;
+    --dur: 500ms;
+    --dur-lenta: 700ms;
+    --dur-entrada: 900ms;
+    --deslocamento: 28px;
+    --dur-selo: 26s;                                  /* volta completa do texto do selo */
+    --dur-vinil: 9s;                                  /* volta completa do vinil */
+    --dur-borda: 9s;                                  /* volta da borda da caixa de preço */
+    --botao-altura: 60px;
+}
+
+@media (min-width: 900px) {
+    :root {
+        --fs-h1: clamp(34px, 4.5vw, 68px);
+        --fs-fechamento: clamp(46px, 7vw, 108px);
+        --fs-faixa: clamp(22px, 2.4vw, 36px);
+        --secao-y: 130px;
+        --gutter: 48px;
+        --largura: 1200px;
+        --selo-largura: min(250px, 56vw);
+        --botao-altura: 66px;
+    }
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--cor-fundo); color: var(--cor-texto); font: 400 17px/1.6 var(--fonte); -webkit-font-smoothing: antialiased; }
+/* granulado leve por cima da página toda */
+body::before { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+b, strong { font-weight: 600; }
+h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--cor-lilas); outline-offset: 3px; border-radius: 10px; }
+.icones { position: absolute; width: 0; height: 0; overflow: hidden; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ==================== 3. COMPONENTES ==================== */
+/* --- Container e seção (todas as seções) --- */
+.container { width: min(var(--largura), 100% - var(--gutter) * 2); margin-inline: auto; }
+.secao { position: relative; isolation: isolate; padding-block: var(--secao-y); overflow-x: clip; }
+
+/* --- Pontos de fundo (para quem é, depoimentos, garantia, fechamento) --- */
+.pontos { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1.4px) 0 0 / 22px 22px;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+            mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
+
+/* --- Destaque em degradê (palavras dos títulos) --- */
+.destaque { font-style: normal; background: var(--grad-texto); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* --- Tag em pílula com ponto piscando (topo das seções) --- */
+.tag { display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 16px 0 14px; border-radius: var(--raio-pilula);
+    font-size: var(--fs-etiqueta); font-weight: 600; letter-spacing: var(--ls-etiqueta); text-transform: uppercase;
+    color: #D6D5DE; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--cor-linha-forte); }
+.tag::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--cor-secundaria-clara);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor-secundaria-clara) 18%, transparent); animation: pisca 1.4s ease-in-out infinite; }
+
+/* --- Cabeça de seção: tag, título e subtítulo centralizados --- */
+.cabeca-secao { position: relative; text-align: center; max-width: 980px; margin: 0 auto; }
+.titulo-secao { margin-top: 20px; font-size: var(--fs-h2); line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); }
+.cabeca-secao p { margin: 12px auto 0; max-width: 34em; font-size: var(--fs-corpo); line-height: var(--lh-corpo); color: var(--cor-texto-suave); }
+
+/* --- Botão principal (hero, apresentação, fechamento) --- */
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 16px; height: var(--botao-altura); padding: 0 7px 0 26px;
+    border-radius: var(--raio-pilula); font-weight: 600; font-size: var(--fs-botao); color: var(--cor-sobre-principal);
+    background: var(--grad-botao); box-shadow: var(--sombra-botao);
+    transition: transform var(--dur) var(--ease), filter var(--dur-rapida); }
+.botao:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 2px solid var(--cor-lilas); outline-offset: 4px; border-radius: var(--raio-pilula); }
+.botao__icone { position: relative; display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%;
+    background: #FFFFFF; color: var(--cor-principal-escura); }
+.botao__icone svg { width: 21px; height: 21px; }
+.botao__icone--nota svg { animation: nota 2.4s ease-in-out infinite; }
+/* variação escura: botão sobre a faixa branca da apresentação */
+.botao--escuro { background: #15131C; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+.botao--escuro .botao__icone { background: var(--grad-marca); color: #FFFFFF; }
+/* variação clara: botão de compra na caixa de preço */
+.botao--claro { width: fit-content; max-width: 100%; height: 58px; gap: 12px; padding: 0 6px 0 20px; font-size: 15px; white-space: nowrap;
+    color: #17121F; background: linear-gradient(180deg, #FFFFFF, #E7E2F2);
+    box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--cor-lilas) 80%, transparent); }
+.botao--claro:hover { filter: brightness(1.03); }
+.botao--claro .botao__icone { width: 44px; height: 44px; background: var(--grad-marca); color: #FFFFFF; }
+
+/* --- Botão pílula do menu --- */
+.botao-pilula { display: inline-flex; align-items: center; height: 42px; padding: 0 15px; border-radius: var(--raio-pilula); white-space: nowrap;
+    font-weight: 600; font-size: 13px; color: var(--cor-sobre-principal); background: var(--grad-botao);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 26px -12px color-mix(in srgb, var(--cor-principal) 90%, transparent);
+    transition: transform var(--dur-rapida) var(--ease), filter var(--dur-rapida), height var(--dur-lenta) var(--ease), padding var(--dur-lenta) var(--ease); }
+.botao-pilula:hover { transform: translateY(-1px); filter: brightness(1.1); }
+
+/* --- Marca: símbolo + nome (menu e caixa de preço) --- */
+.marca { display: flex; align-items: center; gap: 9px; }
+.marca img { height: 24px; width: auto; transition: height var(--dur-lenta) var(--ease); }
+.marca__nome { display: flex; flex-direction: column; line-height: 1.05; }
+.marca__nome b { font-size: 11.5px; letter-spacing: 0.08em; white-space: nowrap; }
+.marca__nome small { display: none; font-size: 9px; letter-spacing: 0.22em; color: var(--cor-lilas-texto); font-weight: 600; margin-top: 3px; white-space: nowrap; }
+
+/* --- Selo giratório: texto em círculo + símbolo (hero e story) --- */
+.selo-giratorio { position: absolute; z-index: 3; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%;
+    background: rgba(14, 14, 18, 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: var(--sombra-flutuante); }
+.selo-giratorio svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: giro var(--dur-selo) linear infinite; }
+.selo-giratorio svg text { font: 600 8.6px var(--fonte); letter-spacing: 0.2em; fill: #FFFFFF; }
+.selo-giratorio img { width: 38%; height: auto; }
+
+/* --- Ícone em quadrado de vidro (faixa de números, oferta) --- */
+.icone-quadrado { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+.icone-quadrado svg { width: 17px; height: 17px; }
+
+/* --- Equalizador: barras que sobem e descem (cards "para quem é", story) --- */
+.equalizador { display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
+.equalizador i { width: 6px; border-radius: 3px; background: var(--grad-texto); height: var(--h); transform-origin: 50% 100%;
+    animation: equaliza var(--d, 1.2s) ease-in-out infinite; animation-delay: var(--l, 0s); opacity: 0.9; }
+
+/* --- Card de perfil (para quem é) --- */
+.card-perfil { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    text-align: center; padding: 28px 26px 30px; border-radius: var(--raio-card);
+    background: linear-gradient(180deg, var(--cor-card), var(--cor-card-base)); border: 1px solid var(--cor-linha);
+    transition: transform var(--dur) var(--ease), border-color var(--dur); }
+.card-perfil:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--cor-lilas) 40%, transparent); }
+.card-perfil::before { content: ""; position: absolute; z-index: -1; left: 50%; top: -120px; width: 320px; height: 240px; translate: -50% 0;
+    background: radial-gradient(ellipse closest-side, color-mix(in srgb, var(--brilho, var(--cor-secundaria)) 20%, transparent), transparent); }
+.card-perfil::after { content: attr(data-numero); position: absolute; left: 50%; top: -26px; translate: -50% 0; font-size: 110px; line-height: 1;
+    font-weight: 600; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.07); pointer-events: none; }
+.card-perfil .equalizador { height: 70px; margin: 34px 0 18px; }
+.card-perfil b { font-size: var(--fs-card); line-height: 1.14; letter-spacing: -0.03em; }
+.card-perfil span { color: var(--cor-texto-suave); font-size: 16px; }
+.card-perfil br { display: none; }
+
+/* --- Avatar redondo (depoimentos): foto ou iniciais --- */
+.avatar { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; overflow: hidden;
+    background: var(--grad-marca); font-weight: 600; font-size: 17px; border: 2px solid rgba(255, 255, 255, 0.18); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+
+/* --- Depoimento (carrossel) --- */
+.depoimento { flex: none; display: flex; flex-direction: column; gap: 18px; width: min(340px, 84vw); padding: 28px 24px 30px;
+    border-radius: var(--raio-card); background: linear-gradient(180deg, #17171C, #101013); border: 1px solid var(--cor-linha);
+    transition: opacity var(--dur-lenta) var(--ease), transform var(--dur-lenta) var(--ease), border-color var(--dur-lenta); }
+.js .depoimento { opacity: 0.32; transform: scale(0.94); }
+.js .depoimento.ativo { opacity: 1; transform: none; border-color: color-mix(in srgb, var(--cor-lilas) 35%, transparent); }
+.depoimento__aspas { font-size: 70px; line-height: 0.6; height: 30px; color: var(--cor-lilas); font-weight: 600; }
+.depoimento h4 { font-size: var(--fs-depoimento); line-height: 1.08; letter-spacing: -0.035em; }
+.depoimento p { font-size: var(--fs-corpo); line-height: var(--lh-corpo); color: #A9A8B5; }
+.depoimento p b { color: #FFFFFF; }
+.depoimento__autor { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 22px; border-top: 1px solid var(--cor-linha); }
+.depoimento__autor b { display: block; font-size: 17px; letter-spacing: -0.01em; }
+.depoimento__autor small { font-size: 13.5px; color: var(--cor-texto-suave); }
+
+/* --- Lista de vantagens com ícone (oferta) --- */
+.lista-vantagens { display: grid; gap: 22px; list-style: none; }
+.lista-vantagens li { display: flex; gap: 16px; align-items: flex-start; }
+.lista-vantagens .icone-quadrado { width: 46px; height: 46px; border-radius: 14px; background: var(--cor-vidro); border-color: var(--cor-linha-forte); color: var(--cor-lilas-texto); }
+.lista-vantagens .icone-quadrado svg { width: 22px; height: 22px; }
+.lista-vantagens b { display: block; font-size: 19px; letter-spacing: -0.02em; line-height: 1.2; }
+.lista-vantagens span { display: block; margin-top: 3px; font-size: 15px; color: var(--cor-texto-suave); line-height: 1.5; }
+
+/* --- Número em destaque com rótulo (professor) --- */
+.numero-destaque { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 6px; border-left: 1px solid rgba(255, 255, 255, 0.12); }
+.numero-destaque:first-child { border-left: 0; }
+.numero-destaque b { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 32px; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+.numero-destaque b small { font-size: 13px; letter-spacing: 0; font-weight: 600; line-height: 1; background: var(--grad-texto); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.numero-destaque > span { display: block; margin-top: 10px; font-size: 13px; line-height: 1.35; font-weight: 600; color: #CFCDDA; text-wrap: balance; }
+.numero-destaque > span strong { color: #FFFFFF; }
+
+/* --- Pergunta frequente (faixa de mesa de som) --- */
+.faq__item { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--raio-faq); background: var(--cor-fundo-claro-2);
+    border: 1px solid var(--cor-linha-escura);
+    transition: background var(--dur-lenta) var(--ease), border-color var(--dur-lenta), box-shadow var(--dur-lenta) var(--ease); }
+.faq__item::before, .faq__item::after { content: ""; position: absolute; z-index: -1; opacity: 0; transition: opacity 0.8s var(--ease); }
+.faq__item::before { left: -10%; top: -60%; width: 60%; height: 220%; background: radial-gradient(ellipse, color-mix(in srgb, var(--cor-secundaria) 12%, transparent), transparent 65%); }
+.faq__item::after { right: -10%; bottom: -70%; width: 60%; height: 200%; background: radial-gradient(ellipse, color-mix(in srgb, var(--cor-principal) 14%, transparent), transparent 65%); }
+.faq__item:hover { border-color: color-mix(in srgb, var(--cor-principal) 35%, transparent); }
+.faq__item.aberto { background: #14121C; border-color: var(--cor-linha); box-shadow: 0 30px 60px -44px color-mix(in srgb, var(--cor-principal) 35%, transparent); }
+.faq__item.aberto::before, .faq__item.aberto::after { opacity: 1; }
+.faq__pergunta { display: grid; grid-template-columns: 1fr 36px; grid-template-rows: auto auto; column-gap: 14px; row-gap: 6px; align-items: center;
+    width: 100%; min-height: 48px; text-align: left; padding: 20px 16px 20px 22px; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.2;
+    letter-spacing: -0.025em; font-weight: 600; color: var(--cor-texto-escuro); transition: color var(--dur); }
+.faq__item.aberto .faq__pergunta { color: #FFFFFF; }
+.faq__numero { grid-column: 1; grid-row: 1; font-size: 13px; letter-spacing: 0.14em; font-weight: 600; color: var(--cor-principal-clara); transition: color var(--dur); }
+.faq__item.aberto .faq__numero { color: var(--cor-secundaria-clara); }
+.faq__texto { grid-column: 1; grid-row: 2; }
+.faq__eq { grid-column: 2; grid-row: 1 / 3; display: flex; align-items: center; justify-content: center; gap: 3px; width: 36px; height: 36px; border-radius: 50%;
+    background: #FFFFFF; border: 1px solid rgba(18, 16, 21, 0.14); transition: background var(--dur), border-color var(--dur), transform var(--dur-lenta) var(--ease); }
+.faq__eq i { width: 2.5px; height: 5px; border-radius: 2px; background: var(--cor-texto-escuro); transition: height var(--dur) var(--ease), background var(--dur); }
+.faq__eq i:nth-child(2) { height: 11px; } .faq__eq i:nth-child(4) { height: 8px; }
+.faq__pergunta:hover .faq__eq { transform: scale(1.07); }
+.faq__item.aberto .faq__eq { background: var(--grad-marca); border-color: transparent; }
+.faq__item.aberto .faq__eq i { height: 16px; background: #FFFFFF; transform-origin: 50% 50%; animation: equaliza var(--d, 0.9s) ease-in-out infinite; animation-delay: var(--l, 0s); }
+.faq__resposta { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur-lenta) var(--ease); }
+.js .faq__item:not(.aberto) .faq__resposta { grid-template-rows: 0fr; }
+.faq__resposta > div { overflow: hidden; }
+.faq__resposta p { padding: 0 22px 22px; font-size: var(--fs-corpo); line-height: var(--lh-corpo); color: var(--cor-texto-escuro-suave);
+    transition: opacity var(--dur) var(--ease), transform var(--dur-lenta) var(--ease); }
+.faq__item.aberto .faq__resposta p { color: rgba(255, 255, 255, 0.76); }
+.js .faq__item:not(.aberto) .faq__resposta p { opacity: 0; transform: translateY(-8px); }
+.faq__onda { display: flex; align-items: center; gap: 3px; height: 22px; margin: 0 22px 22px; opacity: 0; transition: opacity var(--dur) 0.2s; }
+.faq__item.aberto .faq__onda { opacity: 1; }
+.faq__onda i { flex: 1; max-width: 6px; height: var(--h); border-radius: 2px; background: var(--grad-barras); animation: onda 1.6s ease-in-out infinite; animation-delay: calc(var(--k) * -0.07s); }
+
+/* ==================== 4. SEÇÕES ==================== */
+/* --- Cabeçalho: barra larga que vira pílula de vidro ao rolar --- */
+.cabecalho { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; justify-content: center; padding-top: 14px; pointer-events: none; }
+.cabecalho__barra { pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: calc(100% - 36px); height: 60px; border-radius: var(--raio-pilula); background: rgba(30, 30, 38, 0); border: 1px solid transparent;
+    transition: width var(--dur-lenta) var(--ease), height var(--dur-lenta) var(--ease), padding var(--dur-lenta) var(--ease), background var(--dur),
+        border-color var(--dur), box-shadow var(--dur), opacity 0.45s var(--ease), transform 0.45s var(--ease); }
+.cabecalho.rolou .cabecalho__barra { width: calc(100% - 24px); height: 46px; padding: 0 5px 0 14px;
+    background: rgba(30, 30, 38, 0.62); border-color: var(--cor-linha-forte);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow: 0 24px 50px -26px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+.cabecalho.escondido .cabecalho__barra { opacity: 0; transform: translateY(-24px); pointer-events: none; }
+.cabecalho.rolou .marca__nome { display: none; }
+.cabecalho.rolou .marca img { height: 22px; }
+.cabecalho.rolou .botao-pilula { height: 34px; padding: 0 16px; font-size: 12.5px; }
+.cabecalho__menu { display: none; gap: 30px; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: rgba(255, 255, 255, 0.62); }
+.cabecalho__menu a { position: relative; white-space: nowrap; transition: color var(--dur-rapida); }
+.cabecalho__menu a:hover, .cabecalho__menu a.atual { color: #FFFFFF; }
+.cabecalho__menu a.atual::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--cor-secundaria-clara), var(--cor-principal-clara)); }
+.cabecalho.rolou .cabecalho__menu { gap: 18px; font-size: 11px; letter-spacing: 0.12em; }
+
+/* --- Hero: foto de fundo, título com destaque e selo girando --- */
+.hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end; padding: 0 0 46px; background: var(--cor-fundo); }
+.hero__fundo { position: absolute; inset: 0; z-index: -1; }
+.hero__fundo img { position: absolute; left: 0; top: 0; width: 100%; height: 640px; object-fit: cover; object-position: 50% 0; }
+.hero__fundo::before { content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(0deg, var(--cor-fundo) 0, rgba(12, 12, 15, 0.88) 42%, rgba(12, 12, 15, 0.2) 72%, transparent); }
+.hero__conteudo { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 360px; }
+.hero .tag { margin-bottom: 20px; }
+.hero__titulo { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: var(--ls-titulo); }
+.hero__titulo > span { display: block; white-space: nowrap; }
+.hero__subtitulo { margin: 26px auto 0; max-width: 22em; font-size: var(--fs-corpo); line-height: var(--lh-corpo); color: var(--cor-texto-medio); }
+.hero__acoes { margin-top: 26px; }
+.hero .selo-giratorio { right: 4%; top: 226px; }
+
+/* --- Faixa de números --- */
+.numeros { position: relative; isolation: isolate; overflow: hidden; border-block: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(100deg, color-mix(in srgb, var(--cor-principal) 18%, #0E0E14), color-mix(in srgb, var(--cor-principal) 32%, #0E0E14) 52%, color-mix(in srgb, var(--cor-secundaria) 26%, #120E18)); }
+.numeros::before { content: ""; position: absolute; z-index: -1; inset: auto 0 0 0; height: 10px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 14px) bottom / 100% 6px no-repeat,
+                repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 1px, transparent 1px 70px) bottom / 100% 10px no-repeat; }
+.numeros .container { display: grid; grid-template-columns: 1fr 1fr; }
+.numeros__item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 24px 8px; }
+.numeros__item:nth-child(even) { border-left: 1px solid var(--cor-linha); }
+.numeros__item:nth-child(n+3) { border-top: 1px solid var(--cor-linha); }
+.numeros__item b { display: block; font-size: 19px; line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap; }
+.numeros__item span { display: block; font-size: 12.5px; line-height: 1.3; margin-top: 2px; color: rgba(255, 255, 255, 0.66); }
+
+/* --- Apresentação: faixa branca com vídeo e texto --- */
+.apresentacao { z-index: 2; padding-bottom: 56px; background: var(--cor-fundo-claro); color: var(--cor-texto-escuro); border-radius: 0 0 var(--raio-secao) var(--raio-secao); }
+.apresentacao .tag { color: #4B4956; background: rgba(18, 16, 21, 0.04); border-color: rgba(18, 16, 21, 0.14); }
+.apresentacao__painel { display: grid; gap: 18px; align-items: center; margin-top: 26px; padding: 12px; border-radius: 24px;
+    background: var(--cor-fundo-claro-2); border: 1px solid var(--cor-linha-escura); }
+.apresentacao__texto { padding: 2px 8px 8px; }
+.apresentacao__texto p { font-size: var(--fs-corpo); line-height: 1.7; color: var(--cor-texto-escuro-suave); }
+.apresentacao__texto p + p { margin-top: 16px; }
+.apresentacao__texto p b { color: var(--cor-texto-escuro); }
+.apresentacao__texto .botao { width: 100%; justify-content: space-between; margin-top: 30px; padding: 0 7px 0 22px; font-size: 15.5px; white-space: nowrap; }
+.video { position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: #000; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.12); }
+.video img, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.video img { transform: scale(1.16); transform-origin: 50% 35%; }
+.video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 30%, rgba(0, 0, 0, 0.78)); pointer-events: none; }
+.video.tocando::after, .video.tocando .video__barra { display: none; }
+.video__barra { position: absolute; z-index: 3; left: 20px; right: 20px; bottom: 16px; display: flex; align-items: center; gap: 12px;
+    font-size: 11.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.85); }
+.video__play { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #FFFFFF; color: #14121A; transition: transform var(--dur-rapida) var(--ease); }
+.video__play svg { width: 16px; height: 16px; margin-left: 2px; }
+.video:hover .video__play { transform: scale(1.1); }
+.video__hd { padding: 3px 7px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.5); font-size: 10px; letter-spacing: 0.06em; }
+.video__progresso { position: relative; flex: 1; height: 3px; margin-left: 8px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); }
+.video__progresso::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 34%; border-radius: 3px; background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-principal-clara)); }
+.video__progresso::after { content: ""; position: absolute; left: 34%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #FFFFFF; }
+
+/* --- Para quem é: três cards com equalizador --- */
+.para-quem { margin-top: calc(var(--sobreposicao) * -1); padding-top: 110px; padding-bottom: 80px; background: var(--cor-fundo); }
+.para-quem__grade { display: grid; gap: 14px; margin-top: 36px; }
+
+/* --- Divisória: onda sonora saindo do símbolo --- */
+.divisoria { position: relative; display: flex; align-items: center; gap: 22px; height: 120px; overflow: hidden; background: var(--cor-fundo); }
+.divisoria::before { content: ""; position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; translate: -50% -50%; pointer-events: none;
+    background: radial-gradient(circle closest-side, color-mix(in srgb, var(--cor-lilas) 50%, transparent), color-mix(in srgb, var(--cor-lilas) 12%, transparent) 55%, transparent); }
+.divisoria__onda { flex: 1; display: flex; align-items: center; gap: 5px; height: 100%; overflow: hidden; }
+.divisoria__onda--esquerda { justify-content: flex-end; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); mask-image: linear-gradient(90deg, transparent, #000 60%); }
+.divisoria__onda--direita { -webkit-mask-image: linear-gradient(270deg, transparent, #000 60%); mask-image: linear-gradient(270deg, transparent, #000 60%); }
+.divisoria__onda i { flex: none; width: 2.5px; height: var(--h); max-height: 90px; border-radius: 2px; background: var(--grad-barras); animation: onda 1.7s ease-in-out infinite; animation-delay: calc(var(--k) * -0.085s); }
+.divisoria__simbolo { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; transform: rotate(45deg);
+    background: linear-gradient(180deg, #1D1D24, var(--cor-painel)); border: 1px solid rgba(255, 255, 255, 0.16); }
+.divisoria__simbolo img { width: 34px; transform: rotate(-45deg); animation: pulsa-simbolo 1.7s ease-in-out infinite; }
+
+/* --- Técnicas: player com vinil, capas e lista de faixas (visual, sem áudio) --- */
+.tecnicas { background: var(--cor-fundo); padding-block: 80px; }
+.player { --b: 0; --cor-faixa: rgb(96, 110, 255); position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 26px;
+    margin-top: 30px; padding: 26px 18px 28px; border-radius: var(--raio-card);
+    background: linear-gradient(180deg, var(--cor-painel), #0E0E11); border: 1px solid var(--cor-linha); }
+.player__brilho { position: absolute; z-index: -1; left: 22%; top: 50%; width: 760px; height: 760px; translate: -50% -50%; border-radius: 50%;
+    background: var(--cor-faixa); filter: blur(160px); opacity: calc(0.13 + 0.42 * var(--b)); transition: background-color 0.9s var(--ease); }
+.player__lado { display: contents; }
+.player__disco { order: 2; position: relative; width: min(340px, 100%); margin: 62px auto 0; }
+.player__vinil { position: absolute; left: 15%; top: -52px; width: 70%; aspect-ratio: 1; border-radius: 50%;
+    background: repeating-radial-gradient(circle at 50% 50%, #0B0B0E 0 2px, #1B1B21 2px 4px), #0B0B0E; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.7);
+    animation: giro var(--dur-vinil) linear infinite; animation-play-state: paused; }
+.player__vinil::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 20deg, transparent 0 20%, rgba(255, 255, 255, 0.09) 25%, transparent 32% 70%, rgba(255, 255, 255, 0.06) 76%, transparent 82%); }
+.player__vinil::after { content: ""; position: absolute; inset: 34%; border-radius: 50%; background: var(--grad-marca); box-shadow: 0 0 0 6px #0B0B0E; }
+.player.tocando .player__vinil { animation-play-state: running; }
+.player__capa { position: relative; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #1D1A22;
+    box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.12),
+        0 0 calc(30px + 50px * var(--b)) -10px color-mix(in srgb, var(--cor-faixa) calc((0.15 + 0.35 * var(--b)) * 100%), transparent); }
+.player__capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity var(--dur-lenta); }
+.player__capa img + img { opacity: 0; }   /* sem JS fica só a primeira capa */
+.js .player__capa img { opacity: 0; }
+.js .player__capa img.ativa { opacity: 1; }
+.player__capa::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(0deg, rgba(10, 10, 13, 0.92) 0, rgba(10, 10, 13, 0.5) 22%, rgba(10, 10, 13, 0) 46%); }
+.player__legenda { position: absolute; z-index: 3; left: 26px; right: 26px; bottom: 24px; }
+.player__legenda b { display: block; font-size: 28px; line-height: 1.05; letter-spacing: -0.03em; }
+.player__legenda small { display: block; margin-top: 6px; font-size: 14px; color: rgba(255, 255, 255, 0.75); }
+.player__controles { order: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; width: min(540px, 100%); margin: 4px auto 0; }
+.player__controles button { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, 0.1);
+    transition: background var(--dur-rapida), transform var(--dur-rapida) var(--ease); }
+.player__controles button:hover { background: rgba(255, 255, 255, 0.22); transform: scale(1.06); }
+.player__controles button svg { width: 18px; height: 18px; }
+.player__controles .player__tocar { width: 64px; height: 64px; background: #FFFFFF; color: #111111; }
+.player__controles .player__tocar:hover { background: #FFFFFF; }
+.player__tocar svg { width: 22px; height: 22px; }
+.player__tocar .icone-pausa, .player.tocando .player__tocar .icone-tocar { display: none; }
+.player.tocando .player__tocar .icone-pausa { display: block; }
+.player__onda { flex: 1 1 100%; display: flex; align-items: center; justify-content: center; gap: 3px; height: 44px; margin-top: 6px; }
+.player__onda i { flex: 1; max-width: 5px; height: 100%; border-radius: 3px; background: rgba(255, 255, 255, 0.2); transform: scaleY(var(--s, 0.4)); transition: background 0.25s; }
+.player__onda i.passou { background: var(--cor-faixa); }
+.player__topo { display: none; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 20px;
+    font-size: var(--fs-etiqueta); letter-spacing: var(--ls-etiqueta); text-transform: uppercase; color: rgba(255, 255, 255, 0.5); }
+.bpm { flex: 1; max-width: 460px; display: flex; align-items: center; gap: 14px; height: 50px; padding: 0 16px 0 10px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); letter-spacing: 0.1em; color: #FFFFFF; }
+.bpm__metronomo { position: relative; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; }
+.bpm__metronomo::before { content: ""; position: absolute; left: 50%; bottom: 7px; width: 2px; height: 15px; margin-left: -1px; border-radius: 2px;
+    background: #111111; transform-origin: 50% 100%; transform: rotate(var(--angulo, 0deg)); }
+.bpm__metronomo::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--cor-faixa); }
+.bpm b { font-size: 14px; letter-spacing: 0.06em; white-space: nowrap; }
+.bpm b small { margin-left: 4px; font-size: 10px; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.55); font-weight: 600; }
+.bpm__batidas { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 3px; height: 26px; }
+.bpm__batidas i { flex: 1; max-width: 4px; height: var(--hh, 12px); border-radius: 2px; background: rgba(255, 255, 255, 0.18); transition: background 0.08s, transform 0.12s; }
+.bpm__batidas i:nth-child(4n+1) { --hh: 22px; }
+.bpm__batidas i.passou { background: rgba(255, 255, 255, 0.4); }
+.bpm__batidas i.agora { background: var(--cor-faixa); transform: scaleY(1.25); }
+.faixas { order: 1; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.faixa { position: relative; display: block; width: 100%; text-align: left; padding: 22px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.55); transition: color var(--dur), background var(--dur); }
+.faixa__topo { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 14px; }
+.faixa__numero { font-size: 14px; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.35); text-align: center; }
+.faixa__eq { display: none; justify-content: center; align-items: flex-end; gap: 3px; width: 34px; height: 20px; }
+.faixa__eq i { width: 3px; height: 100%; border-radius: 2px; background: var(--cor-faixa); transform-origin: 50% 100%; animation: equaliza var(--d, 1s) ease-in-out infinite; animation-delay: var(--l, 0s); }
+.faixa__titulo { font-size: var(--fs-faixa); line-height: 1.08; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance; }
+.faixa__duracao { font-size: 13px; color: rgba(255, 255, 255, 0.4); letter-spacing: 0.04em; }
+.faixa__descricao { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.55s var(--ease); }
+.js .faixa:not(.ativa) .faixa__descricao { grid-template-rows: 0fr; }
+.faixa__descricao > span { display: block; min-height: 0; overflow: hidden; }
+.faixa__texto { display: block; padding: 14px 0 4px; max-width: 34em; font-size: var(--fs-corpo); line-height: var(--lh-corpo); color: rgba(255, 255, 255, 0.72); }
+.faixa:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.04); }
+.faixa.ativa { color: #FFFFFF; background: var(--cor-vidro); }
+.faixa.ativa .faixa__numero { color: var(--cor-faixa); }
+.player.tocando .faixa.ativa .faixa__numero { display: none; }
+.player.tocando .faixa.ativa .faixa__eq { display: flex; }
+.faixa::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--cor-faixa); transform: scaleX(0); transform-origin: 0 50%; }
+.faixa.ativa::after { transform: scaleX(var(--progresso, 0)); }
+
+/* --- Depoimentos: carrossel com passos de equalizador --- */
+.depoimentos { z-index: 2; overflow: hidden; padding: 64px 0 84px; background: var(--cor-fundo); border-top: 1px solid var(--cor-linha); border-radius: 0 0 40px 40px; }
+.depoimentos .pontos { opacity: 0.4; }
+.depoimentos::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 260px;
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0 2px, transparent 2px 14px);
+    -webkit-mask-image: linear-gradient(0deg, #000, transparent); mask-image: linear-gradient(0deg, #000, transparent); }
+.carrossel { position: relative; margin-top: 36px; overflow-x: auto; }
+.js .carrossel { overflow: visible; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.carrossel.arrastando { cursor: grabbing; }
+.carrossel__trilho { display: flex; align-items: stretch; gap: 26px; padding-inline: var(--gutter); will-change: transform; transition: transform 0.8s var(--ease); }
+.js .carrossel__trilho { padding-inline: 0; }
+.carrossel.arrastando .carrossel__trilho { transition: none; }
+.carrossel__controles { display: none; align-items: center; justify-content: center; gap: 12px; margin-top: 28px; }
+.js .carrossel__controles { display: flex; }
+.carrossel__seta { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--cor-linha-forte); transition: background var(--dur-rapida), transform var(--dur-rapida) var(--ease); }
+.carrossel__seta:hover { background: var(--cor-linha-forte); transform: scale(1.06); }
+.carrossel__seta svg { width: 20px; height: 20px; }
+.carrossel__passos { display: flex; align-items: center; gap: 6px; height: 56px; }
+.carrossel__passos button { display: grid; place-items: center; width: 10px; height: 56px; }
+.carrossel__passos button i { display: block; width: 4px; height: calc(var(--bh) * 1px); border-radius: 3px; background: #FFFFFF;
+    opacity: max(0.22, calc(1 - var(--ds, 0) * 0.18)); transition: height var(--dur) var(--ease), opacity var(--dur), background var(--dur), box-shadow var(--dur); }
+.carrossel__passos button.ativo i { width: 6px; height: 52px; opacity: 1; background: var(--grad-barras);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--cor-lilas) 80%, transparent); animation: bate 1s ease-in-out infinite; }
+.carrossel__contagem { display: none; margin-top: 12px; text-align: center; font-size: 13px; letter-spacing: 0.2em; color: var(--cor-texto-suave); }
+.js .carrossel__contagem { display: block; }
+.carrossel__contagem b { color: #FFFFFF; }
+
+/* --- Oferta: texto, caixa de preço e vantagens --- */
+.oferta { margin-top: -40px; padding-top: 134px; padding-bottom: calc(var(--selo-largura) * 0.62 + 6px); background: var(--cor-fundo-2); isolation: auto; }
+.oferta__grade { display: grid; gap: 30px; max-width: 560px; margin-inline: auto; align-items: center; }
+.oferta__texto { text-align: center; }
+.oferta__texto .titulo-secao { margin-top: 22px; }
+.oferta__texto p { margin: 20px auto 0; max-width: 21em; font-size: var(--fs-corpo); line-height: var(--lh-corpo); color: var(--cor-texto-suave); }
+.caixa-preco { position: relative; z-index: 6; isolation: isolate; overflow: hidden; padding: 28px 14px 24px; border-radius: 34px; text-align: center;
+    background: linear-gradient(180deg, #0D0D10, #08080A); border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 120px -40px color-mix(in srgb, var(--cor-principal) 10%, transparent), 0 0 60px -44px color-mix(in srgb, var(--cor-secundaria) 6%, transparent); }
+.caixa-preco::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 200px; background: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--cor-principal) 6%, transparent), transparent 70%); }
+/* borda com brilho girando */
+.caixa-preco::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+    background: conic-gradient(from var(--giro), transparent 0deg 235deg, color-mix(in srgb, var(--cor-secundaria-clara) 0%, transparent) 250deg,
+        color-mix(in srgb, var(--cor-secundaria-clara) 85%, transparent) 300deg, color-mix(in srgb, var(--cor-principal-clara) 90%, transparent) 335deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: gira-borda var(--dur-borda) linear infinite; }
+.caixa-preco__logo { width: 92px; margin: 0 auto; }
+.caixa-preco__nome { margin-top: 10px; font-size: 13px; letter-spacing: 0.2em; font-weight: 600; text-transform: uppercase; }
+.caixa-preco__nome small { display: block; margin-top: 3px; font-size: 9.5px; letter-spacing: 0.24em; color: var(--cor-lilas-texto); }
+.caixa-preco__chamada { position: relative; display: inline-block; margin-top: 20px; padding: 7px 16px; border-radius: var(--raio-pilula); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.02em; color: #E9C8FF; border: 1px solid color-mix(in srgb, var(--cor-lilas-texto) 40%, transparent); background: #0C0A12; }
+.caixa-preco__chamada::before, .caixa-preco__chamada::after { content: ""; position: absolute; top: 50%; width: 82px; height: 1px; background: var(--cor-linha-forte); }
+.caixa-preco__chamada::before { right: calc(100% + 12px); }
+.caixa-preco__chamada::after { left: calc(100% + 12px); }
+.caixa-preco__de { margin-top: 20px; font-size: 17px; color: rgba(255, 255, 255, 0.55); }
+.caixa-preco__de s { text-decoration-color: var(--cor-secundaria-clara); text-decoration-thickness: 2px; }
+.caixa-preco__valor { display: flex; align-items: flex-end; justify-content: center; gap: 8px; margin-top: 8px; line-height: 1; }
+.caixa-preco__parcelas { text-align: left; font-size: 13px; color: rgba(255, 255, 255, 0.65); padding-bottom: 16px; line-height: 1.25; }
+.caixa-preco__parcelas b { display: block; font-size: 17px; color: #FFFFFF; white-space: nowrap; }
+.caixa-preco__inteiro { font-size: clamp(92px, 8vw, 128px); font-weight: 600; letter-spacing: -0.06em;
+    background: linear-gradient(100deg, color-mix(in srgb, var(--cor-secundaria) 45%, #FFFFFF), color-mix(in srgb, var(--cor-principal) 40%, #FFFFFF));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+.caixa-preco__centavos { font-size: 34px; font-weight: 600; letter-spacing: -0.03em; padding-bottom: 16px; }
+.caixa-preco__avista { margin-top: 6px; font-size: 16px; color: rgba(255, 255, 255, 0.7); }
+.caixa-preco .botao--claro { margin: 26px auto 0; }
+.caixa-preco__seguranca { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.caixa-preco__seguro { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
+.caixa-preco__seguro svg { width: 16px; height: 16px; color: var(--cor-lilas-texto); }
+.caixa-preco__pagamentos { display: flex; gap: 8px; }
+.caixa-preco__pagamentos span { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 11px; border-radius: var(--raio-pilula);
+    font-size: 13px; font-weight: 600; color: #E9E4F6; background: var(--cor-vidro); border: 1px solid var(--cor-linha-forte); }
+.caixa-preco__pagamentos svg { width: 17px; height: 17px; color: var(--cor-lilas-texto); }
+
+/* --- Garantia: selo no encontro das seções --- */
+.garantia { z-index: 3; overflow: visible; padding: 0 0 84px; background: var(--cor-fundo-2); border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.garantia .pontos { opacity: 0.35; -webkit-mask-image: linear-gradient(180deg, #000, #000 70%, transparent); mask-image: linear-gradient(180deg, #000, #000 70%, transparent); }
+.garantia__caixa { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 980px; margin: 0 auto;
+    padding-top: calc(var(--selo-largura) * 0.62 + 40px); }
+.garantia__selo { position: absolute; left: 50%; top: 0; width: var(--selo-largura); transform: translate(-50%, -38%); }
+.garantia__caixa .titulo-secao { margin-top: 0; }
+.garantia__caixa p { margin: 24px auto 0; max-width: 52em; font-size: var(--fs-corpo); line-height: 1.7; color: var(--cor-texto-medio); }
+.garantia__caixa p b { color: #FFFFFF; }
+
+/* --- Professor: texto, números e story com três fotos --- */
+.professor { overflow: hidden; padding: 80px 0 130px; background: var(--cor-fundo); }
+.professor__painel { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 22px; padding: 28px 20px 30px;
+    border-radius: var(--raio-card); background: var(--cor-painel); border: 1px solid var(--cor-linha); }
+.professor__texto { display: contents; }
+.professor__painel .tag { order: 1; align-self: center; }
+.professor__painel .titulo-secao { order: 2; margin: 6px 0 18px; text-align: center; }
+.professor__painel p { order: 4; font-size: var(--fs-corpo); line-height: var(--lh-corpo); color: var(--cor-texto-medio); }
+.professor__painel p + p { order: 5; }
+.professor__painel p b { color: #FFFFFF; }
+.professor__numeros { order: 6; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 6px; padding-top: 22px; border-top: 1px solid var(--cor-linha-forte); }
+.story { order: 3; position: relative; display: flex; width: min(320px, 88%); margin: 14px auto 12px; }
+.story__tela { position: relative; flex: none; width: 100%; aspect-ratio: 4 / 5.3; border-radius: var(--raio-card); overflow: hidden; background: #0C0C10;
+    border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 60px 100px -40px rgba(0, 0, 0, 0.95), 0 0 0 8px rgba(255, 255, 255, 0.04); cursor: pointer; }
+.story__tela > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: opacity 0.9s var(--ease); }
+.story__tela > img + img { opacity: 0; }   /* sem JS fica só a primeira foto */
+.js .story__tela > img { opacity: 0; }
+.js .story__tela > img.ativa { opacity: 1; }
+.story__tela::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(8, 8, 12, 0.55), transparent 22%, transparent 62%, rgba(8, 8, 12, 0.85)); }
+.story__topo { position: absolute; z-index: 3; left: 18px; right: 18px; top: 16px; }
+.story__segmentos { display: flex; gap: 5px; }
+.story__segmentos i { position: relative; flex: 1; height: 3px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, 0.3); }
+.story__segmentos i::after { content: ""; position: absolute; inset: 0; background: #FFFFFF; transform: scaleX(0); transform-origin: 0 50%; }
+.story__segmentos i.visto::after { transform: scaleX(1); }
+.story__segmentos i.agora::after { animation: segmento 5s linear forwards; }
+.story__perfil { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; font-weight: 600; }
+.story__avatar { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #0C0C10; border: 1px solid rgba(255, 255, 255, 0.3); }
+.story__avatar img { width: 20px; height: auto; }
+.story__perfil small { display: none; font-weight: 400; color: rgba(255, 255, 255, 0.7); font-size: 12px; }
+.story__barra { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 16px 0 7px;
+    border-radius: var(--raio-pilula); background: rgba(20, 18, 28, 0.6); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.2); font-size: 13px; font-weight: 600; cursor: default; }
+.story__botao { position: relative; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--grad-marca); color: #FFFFFF;
+    box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--cor-lilas) 90%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.4); transition: transform var(--dur) var(--ease); }
+.story__botao:hover { transform: scale(1.08); }
+.story__botao::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--cor-secundaria-clara) 70%, transparent); animation: anel 2.8s ease-out infinite; pointer-events: none; }
+.story__botao svg { width: 17px; height: 17px; margin-left: 1px; }
+.story__botao .icone-pausa, .story__barra.ligado .story__botao .icone-tocar { display: none; }
+.story__barra.ligado .story__botao .icone-pausa { display: block; margin-left: 0; }
+.story__textos { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.story__textos b { font-size: 13px; white-space: nowrap; }
+.story__textos small { font-size: 11px; font-weight: 400; color: rgba(255, 255, 255, 0.65); white-space: nowrap; }
+.story__barra .equalizador { display: none; align-items: center; height: 22px; margin-left: auto; gap: 3px; }
+.story__barra .equalizador i { width: 3px; animation-play-state: paused; }
+.story__barra.ligado .equalizador i { animation-play-state: running; }
+.story__etiqueta { position: absolute; z-index: 4; padding: 7px 12px; border-radius: 9px; background: rgba(18, 16, 26, 0.78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.16); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #D9D6E6; }
+.story__etiqueta--1 { left: -16px; top: 34%; }
+.story__etiqueta--2 { right: -6px; bottom: 24%; }
+.story__canto { position: absolute; width: 26px; height: 26px; border: 2px solid var(--cor-lilas); opacity: 0.9; }
+.story__canto--1 { left: -16px; top: -16px; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+.story__canto--2 { right: -16px; bottom: -16px; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+.story .selo-giratorio { right: -22px; top: -30px; width: 92px; height: 92px; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.34); }
+
+/* --- Perguntas frequentes: faixa branca --- */
+.faq-secao { z-index: 4; margin-top: calc(var(--sobreposicao) * -1); padding: 56px 0 64px; background: var(--cor-fundo-claro); color: var(--cor-texto-escuro); border-radius: var(--raio-secao); }
+.faq-secao .tag { color: #4B4956; background: rgba(18, 16, 21, 0.04); border-color: rgba(18, 16, 21, 0.14); }
+.faq { display: grid; gap: 14px; max-width: 940px; margin: 34px auto 0; }
+
+/* --- Fechamento --- */
+.fechamento { padding: 84px 0 64px; text-align: center; background: var(--cor-fundo); overflow: visible; }
+.fechamento h2 { margin: 0 auto; padding-inline: 4%; font-size: var(--fs-fechamento); line-height: 0.98; letter-spacing: var(--ls-titulo); }
+.fechamento h2 > span { display: block; }
+.fechamento p { margin: 26px auto 0; max-width: 27em; text-wrap: balance; font-size: clamp(18px, 1.55vw, 22px); line-height: var(--lh-corpo); color: var(--cor-texto-suave); }
+.fechamento .botao { margin-top: 28px; }
+
+/* --- Rodapé --- */
+.rodape { padding: 34px 0; font-size: var(--fs-pequeno); color: var(--cor-texto-suave); background: var(--cor-rodape); border-top: 1px solid var(--cor-linha); }
+.rodape .container { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+
+/* ==================== TABLET (a partir de 900 px) ==================== */
+@media (min-width: 900px) {
+    .cabecalho__barra { gap: 24px; width: min(1200px, 100% - 96px); height: 72px; }
+    .cabecalho.rolou .cabecalho__barra { width: min(620px, 100% - 32px); height: 44px; padding: 0 5px 0 16px; gap: 18px; }
+    .marca { gap: 12px; }
+    .marca img { height: 28px; }
+    .marca__nome b { font-size: 14px; letter-spacing: 0.16em; }
+    .marca__nome small { display: block; }
+    .botao-pilula { height: 46px; padding: 0 24px; font-size: 14px; }
+
+    .botao { gap: 22px; padding: 0 8px 0 32px; font-size: 17.5px; }
+    .botao__icone { width: 50px; height: 50px; }
+    .botao--claro { height: 62px; gap: 18px; padding: 0 7px 0 26px; font-size: 16px; }
+    .botao--claro .botao__icone { width: 48px; height: 48px; }
+    .cabeca-secao p { margin-top: 22px; }
+
+    .hero { padding: 0 0 50px; }
+    .hero__fundo img { height: 660px; }
+    .hero__conteudo { align-items: flex-start; text-align: left; padding-top: 400px; }
+    .hero .tag { margin-bottom: 26px; }
+    .hero__titulo { line-height: 1.02; }
+    .hero__subtitulo { margin: 26px 0 0; max-width: 31em; }
+    .hero__acoes { margin-top: 34px; }
+    .hero .selo-giratorio { right: 6%; top: 238px; width: 96px; height: 96px; }
+
+    .numeros__item { flex-direction: row; text-align: left; gap: 16px; padding: 24px 16px; }
+    .numeros__item:nth-child(odd) { padding-left: 0; }
+    .numeros__item:nth-child(even) { border-left: 0; }
+    .numeros .icone-quadrado { width: 52px; height: 52px; border-radius: var(--raio-icone); }
+    .numeros .icone-quadrado svg { width: 25px; height: 25px; }
+    .numeros__item b { font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.03em; }
+    .numeros__item span { font-size: 14px; margin-top: 3px; }
+
+    .apresentacao { padding-bottom: var(--secao-y); }
+    .apresentacao__painel { gap: 28px; margin-top: 70px; padding: 18px; border-radius: 34px; }
+    .apresentacao__texto { padding: 4px 6px 10px; }
+    .apresentacao__texto .botao { width: auto; justify-content: center; padding: 0 8px 0 32px; font-size: 17.5px; }
+    .video { border-radius: 26px; }
+
+    .para-quem { padding-top: calc(var(--secao-y) + var(--sobreposicao)); padding-bottom: var(--secao-y); }
+    .para-quem__grade { gap: 22px; margin-top: 70px; }
+    .card-perfil { padding: 28px 20px 30px; }
+    .card-perfil::after { top: -30px; font-size: 130px; }
+
+    .divisoria { height: 150px; }
+    .divisoria::before { width: 150px; height: 150px; }
+    .divisoria__onda { gap: 7px; }
+    .divisoria__onda i { width: 3px; max-height: none; }
+    .divisoria__simbolo { width: 84px; height: 84px; border-radius: 26px; }
+    .divisoria__simbolo img { width: 46px; }
+
+    .tecnicas { padding-block: var(--secao-y); }
+    .player { display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 70px; padding: 34px 22px 28px; }
+    .player__lado { display: block; }
+    .player__disco { width: min(540px, 100%); margin: 0 auto; }
+    .player__vinil { left: auto; right: -12%; top: 7%; width: 86%; }
+    .player__controles { margin-top: 34px; }
+    .player__onda { margin-top: 10px; }
+    .player__topo { display: flex; }
+    .faixa__texto { padding-left: 48px; }
+
+    .depoimentos { padding: 84px 0 190px; border-radius: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .carrossel { margin-top: 40px; }
+    .depoimento { width: min(600px, 84vw); padding: 30px 34px; }
+    .carrossel__controles { gap: 22px; margin-top: 26px; }
+    .carrossel__passos { gap: 9px; }
+    .carrossel__passos button { width: 12px; }
+
+    .oferta { margin-top: -64px; padding-top: 194px; padding-bottom: 224px; }
+    .oferta__grade { gap: 44px; }
+    .caixa-preco { padding: 34px 30px 30px; }
+
+    .garantia { padding-bottom: var(--secao-y); }
+
+    .professor { padding: 130px 0 90px; }
+    .professor__painel { display: grid; grid-template-columns: 1fr; gap: 44px; padding: 44px 28px 40px; border-radius: var(--raio-painel); }
+    .professor__texto { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .professor__painel .titulo-secao { margin: 20px 0 0; }
+    .professor__painel p { margin-top: 22px; max-width: 30em; }
+    .professor__numeros { width: 100%; margin-top: 44px; padding-top: 32px; }
+    .numero-destaque { padding: 0 8px; }
+    .numero-destaque b { flex-direction: row; align-items: baseline; gap: 6px; font-size: 30px; }
+    .numero-destaque b small { position: relative; top: 5px; font-size: 17px; }
+    .numero-destaque > span { font-weight: 400; color: var(--cor-texto-suave); font-size: 13.5px; }
+    .story { order: -1; justify-self: center; width: min(340px, 86%); margin: -110px 0 0; }
+    .story__etiqueta--1 { left: -14px; } .story__etiqueta--2 { right: -14px; }
+    .story__perfil small { display: inline; }
+    .story__barra { height: 48px; }
+    .story__barra .equalizador { display: flex; }
+    .story .selo-giratorio { right: -44px; top: -46px; width: 112px; height: 112px; }
+
+    .faq-secao { padding-block: var(--secao-y); }
+    .faq { margin-top: 60px; }
+    .faq__pergunta { grid-template-columns: 44px 1fr auto; grid-template-rows: auto; gap: 18px; padding: 26px 26px 26px 28px; }
+    .faq__numero, .faq__texto, .faq__eq { grid-column: auto; grid-row: auto; }
+    .faq__eq { width: 40px; height: 40px; }
+    .faq__resposta p { padding: 0 90px 30px; }
+    .faq__onda { margin: 0 90px 26px; }
+
+    .fechamento { padding: 120px 0 140px; }
+    .fechamento .botao { margin-top: 40px; }
+    .rodape .container { flex-direction: row; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+}
+
+/* ==================== COMPUTADOR (a partir de 1100 px) ==================== */
+@media (min-width: 1100px) {
+    .cabecalho__menu { display: flex; }
+
+    .hero { min-height: clamp(600px, 88svh, 800px); align-items: center; padding: 7em 0; }
+    .hero__fundo img { top: 64px; height: calc(100% - 64px); object-position: 74% 0;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%); mask-image: linear-gradient(180deg, transparent 0, #000 18%); }
+    .hero__fundo::before { background: linear-gradient(90deg, var(--cor-fundo) 0, rgba(12, 12, 15, 0.92) 26%, rgba(12, 12, 15, 0.35) 52%, transparent 70%); }
+    .hero__fundo::after { content: ""; position: absolute; inset: auto 0 0 0; z-index: 1; height: 30%; background: linear-gradient(0deg, var(--cor-fundo), transparent); }
+    .hero__conteudo { padding-top: 0; }
+    .hero .selo-giratorio { left: calc(79% - 60px); right: auto; top: calc(48px + 20.5vw); width: 120px; height: 120px; }
+
+    .numeros .container { grid-template-columns: repeat(4, 1fr); }
+    .numeros__item { padding: 32px 24px; border-left: 1px solid var(--cor-linha); }
+    .numeros__item:nth-child(n) { border-top: 0; padding-left: 24px; }
+    .numeros__item:first-child { border-left: 0; padding-left: 0; }
+
+    .apresentacao__painel { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 44px; padding: 26px; }
+    .apresentacao__texto { padding: 14px 26px 14px 6px; }
+
+    .para-quem__grade { grid-template-columns: repeat(3, 1fr); }
+    .card-perfil { padding: 38px 34px 40px; }
+    .card-perfil b, .card-perfil > span { white-space: nowrap; }
+    .card-perfil br { display: inline; }
+
+    .player { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; align-items: center; padding: 72px 72px 64px; border-radius: var(--raio-painel); }
+    .player::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1.4px) 0 0 / 24px 24px;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); mask-image: linear-gradient(90deg, transparent, #000 60%); }
+
+    .oferta__grade { grid-template-columns: minmax(0, 1fr) 420px minmax(0, 1fr); gap: 32px; max-width: none; }
+    .oferta__texto { position: relative; top: 30px; text-align: left; }
+    .oferta__texto .titulo-secao { font-size: min(var(--fs-h2), calc((min(1200px, 100vw - 96px) - 484px) / 2 / 7.6)); }
+    .oferta__texto p { margin-inline: 0; }
+    .oferta__vantagens { position: relative; top: 30px; }
+    .caixa-preco { margin-top: -218px; }
+
+    .professor { padding: 110px 0 190px; }
+    .professor__painel { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 56px; align-items: stretch; padding: 56px clamp(28px, 4.5vw, 64px); }
+    .professor__texto { align-items: flex-start; text-align: left; }
+    .professor__painel .titulo-secao { text-align: left; }
+    .professor__painel p + p { margin-bottom: 30px; }
+    .professor__numeros { margin-top: auto; max-width: calc(30 * var(--fs-corpo)); }
+    .numero-destaque { align-items: flex-start; text-align: left; padding: 0 8px 0 28px; }
+    .numero-destaque:first-child { padding-left: 0; }
+    .numero-destaque b { font-size: clamp(26px, 2.5vw, 40px); }
+    .story { order: 0; justify-self: end; width: min(360px, 100%); margin: 0; }
+    .story__tela { aspect-ratio: auto; min-height: 480px; }
+    .story__etiqueta--1 { left: -40px; } .story__etiqueta--2 { right: -34px; }
+}
+
+/* ==================== 5. ANIMAÇÕES ==================== */
+@keyframes pisca { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes nota { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes giro { to { transform: rotate(360deg); } }
+@keyframes gira-borda { to { --giro: 360deg; } }
+@keyframes equaliza { 0%, 100% { transform: scaleY(0.2); } 50% { transform: scaleY(var(--h2, 0.9)); } }
+@keyframes onda { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+@keyframes pulsa-simbolo { 0%, 100% { transform: rotate(-45deg) scale(0.94); } 50% { transform: rotate(-45deg) scale(1.08); } }
+@keyframes bate { 0%, 100% { transform: scaleY(0.88); } 50% { transform: scaleY(1); } }
+@keyframes segmento { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes anel { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.45); opacity: 0; } }
+
+/* Entrada dos elementos ao rolar: só esconde com JS ligado */
+.js [data-entrada] { opacity: 0; transform: translateY(var(--deslocamento));
+    transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease); transition-delay: var(--atraso, 0ms); }
+.js [data-entrada].entrou { opacity: 1; transform: none; }
+/* Títulos embaralhados: cada letra mantém a largura enquanto troca de símbolo */
+.embaralho-palavra { display: inline-block; white-space: nowrap; }
+.embaralho-letra { display: inline-block; text-align: center; }
+
+/* Pausa fora da tela: seções longe da tela param as animações em loop */
+.fora-da-tela, .fora-da-tela *, .fora-da-tela ::before, .fora-da-tela ::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
+    .js [data-entrada] { opacity: 1; transform: none; }
+}
+
+.painel-substituir button:hover { text-decoration: underline; }
+</style>
+</head>
+
+<body>
+    <!-- Ícones usados na página (um lugar só) -->
+    <svg class="icones" aria-hidden="true">
+        <symbol id="i-nota" viewBox="0 0 24 24"><path fill="currentColor" d="M9 18V5l11-2v13.2a3 3 0 1 1-2-2.83V7.3L11 8.5V18a3 3 0 1 1-2-2.83z"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+        <symbol id="i-play-pequeno" viewBox="0 0 24 24"><path fill="currentColor" d="M10 8.8v6.4l5.4-3.2z"/></symbol>
+        <symbol id="i-pausa" viewBox="0 0 24 24"><rect fill="currentColor" x="6" y="5" width="4" height="14" rx="1"/><rect fill="currentColor" x="14" y="5" width="4" height="14" rx="1"/></symbol>
+        <symbol id="i-seta" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+        <symbol id="i-escudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l7.5 2.7v5.6c0 4.6-3.1 8.4-7.5 10.1-4.4-1.7-7.5-5.5-7.5-10.1V5.5z"/><path d="M8.6 12.2l2.5 2.5 4.4-4.9"/></g></symbol>
+    </svg>
+
+    <!-- ================= CABEÇALHO ================= -->
+    <header class="cabecalho" data-cabecalho>
+        <div class="cabecalho__barra">
+            <a class="marca" href="#topo" aria-label="Página inicial">
+                <img src="img/logo-simbolo.webp" width="64" height="33" alt="" data-campo="logo">
+                <span class="marca__nome"><b data-campo="marca_nome">SUA MARCA</b><small data-campo="marca_subtitulo">ESCOLA DE CANTO</small></span>
+            </a>
+            <nav class="cabecalho__menu" aria-label="Seções">
+                <a href="#tecnicas" data-campo="menu_1">Técnicas</a>
+                <a href="#depoimentos" data-campo="menu_2">Histórias</a>
+                <a href="#oferta" data-campo="menu_3">Como ser aluno</a>
+                <a href="#professor" data-campo="menu_4">Professor</a>
+            </nav>
+            <a class="botao-pilula" href="#oferta" data-campo="cabecalho_botao_texto">Quero ser aluno</a>
+        </div>
+    </header>
+
+    <main id="topo">
+        <!-- ================= SEÇÃO 1 · HERO =================
+             ORIENTAÇÃO DE TROCA · Foto do professor no fundo do topo.
+             Arquivos: img/hero-fundo.webp (2048 × 1024, computador: pessoa à direita, lado esquerdo escuro para o texto)
+             e img/hero-celular.webp (1080 × 1440, celular e tablet até 1099px: pessoa centralizada no alto).
+             Imagens ilustrativas geradas com IA. Para personalizar, siga o gerar-imagens.md desta pasta; para pessoa
+             real, use referência e autorização. Preserve as duas composições e os campos editáveis. -->
+        <section class="hero">
+            <div class="selo-giratorio" data-selo data-campo="selo_texto" data-texto="SUA MARCA · ESCOLA DE CANTO · " aria-hidden="true">
+                <img src="img/logo-simbolo.webp" width="64" height="33" alt="">
+            </div>
+            <div class="hero__fundo" aria-hidden="true">
+                <picture>
+                    <source media="(max-width: 1099px)" srcset="img/hero-celular.webp" width="1080" height="1440" data-campo="hero_imagem_celular">
+                    <img src="img/hero-fundo.webp" width="2048" height="1024" alt="" fetchpriority="high" data-campo="hero_imagem">
+                </picture>
+            </div>
+            <div class="container hero__conteudo">
+                <span class="tag" data-entrada data-campo="hero_tag">Curso 100% online</span>
+                <h1 class="hero__titulo" data-entrada data-embaralhar style="--atraso:80ms" data-campo="hero_titulo"><span>Cante sem medo</span><span><em class="destaque">de desafinar</em></span></h1>
+                <p class="hero__subtitulo" data-entrada style="--atraso:160ms" data-campo="hero_subtitulo">Imagine terminar a música inteira, afinado, com fôlego sobrando e todo mundo prestando atenção em você. É isso que um método testado faz com a sua voz, mesmo que hoje você só cante no chuveiro.</p>
+                <div class="hero__acoes" data-entrada style="--atraso:240ms">
+                    <a class="botao" href="#oferta" data-campo="hero_botao_link"><span data-campo="hero_botao_texto">Quero cantar assim</span><span class="botao__icone botao__icone--nota"><svg aria-hidden="true"><use href="#i-nota"/></svg></span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 2 · NÚMEROS ================= -->
+        <section class="numeros" aria-label="O curso em números">
+            <div class="container">
+                <div class="numeros__item">
+                    <span class="icone-quadrado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.4v5.2l4.6-2.6z" fill="currentColor"/></svg></span>
+                    <div><b data-campo="numero_1">+80 aulas</b><span data-campo="numero_texto_1">em vídeo, no seu ritmo</span></div>
+                </div>
+                <div class="numeros__item">
+                    <span class="icone-quadrado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="2"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="2"/></svg></span>
+                    <div><b data-campo="numero_2">+300 exercícios</b><span data-campo="numero_texto_2">em áudio para treinar</span></div>
+                </div>
+                <div class="numeros__item">
+                    <span class="icone-quadrado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v4M8.5 21.5h7"/></svg></span>
+                    <div><b data-campo="numero_3">10 anos</b><span data-campo="numero_texto_3">de palco e estúdio</span></div>
+                </div>
+                <div class="numeros__item">
+                    <span class="icone-quadrado"><svg aria-hidden="true"><use href="#i-escudo"/></svg></span>
+                    <div><b data-campo="numero_4">7 dias</b><span data-campo="numero_texto_4">de garantia</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 3 · APRESENTAÇÃO (faixa branca) =================
+             ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+             O vídeo de apresentação está SEM LINK (data-video vazio): ao clicar, nada acontece. Antes de entregar,
+             AVISE a pessoa e PERGUNTE qual vídeo do YouTube será usado (link ou ID). Não invente link.
+             Com a resposta, coloque o link no atributo data-video do elemento .video (campo video_url).
+             ORIENTAÇÃO DE TROCA · Capa do vídeo: img/video-capa.webp (1280 × 720), ilustrativa, gerada com IA.
+             Troque por um quadro do vídeo real ou siga o gerar-imagens.md desta pasta. -->
+        <section class="secao apresentacao" id="metodo">
+            <div class="container">
+                <div class="cabeca-secao">
+                    <span class="tag" data-entrada data-campo="apresentacao_tag">Quem ensina</span>
+                    <h2 class="titulo-secao" data-entrada data-embaralhar style="--atraso:80ms" data-campo="apresentacao_titulo">Aprenda com quem já<br><em class="destaque">errou por você</em></h2>
+                </div>
+                <div class="apresentacao__painel" data-entrada>
+                    <div class="video" data-video="" data-campo="video_url" role="button" tabindex="0" aria-label="Assistir ao vídeo de apresentação">
+                        <img src="img/video-capa.webp" width="1280" height="720" alt="Capa do vídeo de apresentação do curso" loading="lazy" data-campo="video_capa">
+                        <div class="video__barra"><span class="video__play"><svg aria-hidden="true"><use href="#i-play-pequeno"/></svg></span><span class="video__hd">HD</span><span data-campo="video_legenda">Apresentação do curso</span><span class="video__progresso"></span></div>
+                    </div>
+                    <div class="apresentacao__texto">
+                        <p data-campo="apresentacao_texto_1">Em poucas semanas você percebe a diferença: <b>fôlego para a frase inteira</b>, <b>notas altas sem grito</b> e a <b>afinação no lugar</b> quando a música aperta. Tudo com exercícios curtos, feitos no seu tempo, guiados por quem passou dez anos no palco descobrindo o que funciona.</p>
+                        <p data-campo="apresentacao_texto_2">Funciona para quem começa do <b>absoluto zero</b> e para quem tem <b>só 15 minutos por dia</b>.</p>
+                        <a class="botao botao--escuro" href="#oferta" data-campo="apresentacao_botao_link"><span data-campo="apresentacao_botao_texto">Quero cantar assim</span><span class="botao__icone botao__icone--nota"><svg aria-hidden="true"><use href="#i-nota"/></svg></span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 4 · PARA QUEM É ================= -->
+        <section class="secao para-quem" id="para-quem">
+            <div class="pontos"></div>
+            <div class="container">
+                <div class="cabeca-secao">
+                    <span class="tag" data-entrada data-campo="para_quem_tag">Para quem é</span>
+                    <h2 class="titulo-secao" data-entrada data-embaralhar style="--atraso:80ms" data-campo="para_quem_titulo">Esse curso<br><em class="destaque">serve para mim?</em></h2>
+                    <p data-entrada style="--atraso:140ms" data-campo="para_quem_subtitulo">Se você gosta de cantar e quer ouvir a sua voz soar melhor a cada semana, serve. Principalmente se você:</p>
+                </div>
+                <div class="para-quem__grade">
+                    <div class="card-perfil" data-entrada data-numero="01" style="--brilho: var(--cor-secundaria)">
+                        <div class="equalizador" data-barras="6" aria-hidden="true"></div>
+                        <b data-campo="perfil_titulo_1">Canta escondido e <br>quer soltar a voz</b>
+                        <span data-campo="perfil_texto_1">Ganhe segurança para cantar <br>na frente de qualquer pessoa.</span>
+                    </div>
+                    <div class="card-perfil" data-entrada data-numero="02" style="--atraso:100ms; --brilho: var(--cor-principal-clara)">
+                        <div class="equalizador" data-barras="9" aria-hidden="true"></div>
+                        <b data-campo="perfil_titulo_2">Quer subir no palco <br>ou gravar</b>
+                        <span data-campo="perfil_texto_2">Chegue pronto ao ensaio, <br>ao concurso ou ao estúdio.</span>
+                    </div>
+                    <div class="card-perfil" data-entrada data-numero="03" style="--atraso:200ms; --brilho: var(--cor-azul-claro)">
+                        <div class="equalizador" data-barras="12" aria-hidden="true"></div>
+                        <b data-campo="perfil_titulo_3">Sente a voz falhar <br>nas notas altas</b>
+                        <span data-campo="perfil_texto_3">Alcance os agudos com controle, <br>sem forçar a garganta.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DIVISÓRIA · ONDA SONORA ================= -->
+        <div class="divisoria" data-onda aria-hidden="true">
+            <div class="divisoria__onda divisoria__onda--esquerda"></div>
+            <span class="divisoria__simbolo"><img src="img/logo-simbolo.webp" width="64" height="33" alt="" data-campo="logo_divisoria"></span>
+            <div class="divisoria__onda divisoria__onda--direita"></div>
+        </div>
+
+        <!-- ================= SEÇÃO 5 · TÉCNICAS (player visual, sem áudio) =================
+             O player é só visual: o botão de tocar gira o vinil, anima a onda e o metrônomo no BPM da faixa (data-bpm)
+             e avança a barra de progresso. A cor de cada faixa vem de data-cor (R,G,B).
+             Capas: img/faixa-respiracao.webp, faixa-extensao, faixa-drive, faixa-afinacao, faixa-melisma e faixa-muito-mais
+             (960 × 1200, retrato 4:5). ORIENTAÇÃO DE TROCA: fotos ilustrativas do professor, geradas com IA. Para
+             personalizar, use fotos de quem ensina ou siga o gerar-imagens.md desta pasta, mantendo a proporção 4:5. -->
+        <section class="secao tecnicas" id="tecnicas">
+            <div class="container">
+                <div class="cabeca-secao">
+                    <span class="tag" data-entrada data-campo="tecnicas_tag">Dentro do curso</span>
+                    <h2 class="titulo-secao" data-entrada data-embaralhar style="--atraso:80ms" data-campo="tecnicas_titulo">O que muda na<br><em class="destaque">sua voz</em></h2>
+                    <p data-entrada style="--atraso:140ms" data-campo="tecnicas_subtitulo">Escolha uma faixa e veja o que cada técnica faz por você.</p>
+                </div>
+                <div class="player" data-player data-entrada style="--atraso:100ms">
+                    <div class="player__brilho" aria-hidden="true"></div>
+                    <div class="player__lado">
+                        <div class="player__disco">
+                            <div class="player__vinil" aria-hidden="true"></div>
+                            <div class="player__capa">
+                                <img src="img/faixa-respiracao.webp" width="960" height="1200" alt="" class="ativa" draggable="false" data-campo="faixa_capa_1">
+                                <img src="img/faixa-extensao.webp" width="960" height="1200" alt="" loading="lazy" draggable="false" data-campo="faixa_capa_2">
+                                <img src="img/faixa-drive.webp" width="960" height="1200" alt="" loading="lazy" draggable="false" data-campo="faixa_capa_3">
+                                <img src="img/faixa-afinacao.webp" width="960" height="1200" alt="" loading="lazy" draggable="false" data-campo="faixa_capa_4">
+                                <img src="img/faixa-melisma.webp" width="960" height="1200" alt="" loading="lazy" draggable="false" data-campo="faixa_capa_5">
+                                <img src="img/faixa-muito-mais.webp" width="960" height="1200" alt="" loading="lazy" draggable="false" data-campo="faixa_capa_6">
+                                <div class="player__legenda"><b data-player-titulo>Respiração</b><small data-player-subtitulo>Fôlego até o fim da frase</small></div>
+                            </div>
+                        </div>
+                        <div class="player__controles">
+                            <button type="button" data-player-anterior aria-label="Faixa anterior"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+                            <button type="button" class="player__tocar" data-player-tocar aria-label="Tocar ou pausar"><svg class="icone-tocar" aria-hidden="true"><use href="#i-play"/></svg><svg class="icone-pausa" aria-hidden="true"><use href="#i-pausa"/></svg></button>
+                            <button type="button" data-player-proxima aria-label="Próxima faixa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+                            <div class="player__onda" data-player-onda aria-hidden="true"></div>
+                        </div>
+                    </div>
+                    <div class="player__lado">
+                        <div class="player__topo">
+                            <span data-campo="playlist_titulo">Playlist · Sua Marca</span>
+                            <div class="bpm" aria-label="Andamento da faixa">
+                                <span class="bpm__metronomo" data-player-metronomo aria-hidden="true"></span>
+                                <b><span data-player-bpm>116</span><small>BPM</small></b>
+                                <div class="bpm__batidas" data-player-batidas aria-hidden="true"></div>
+                            </div>
+                        </div>
+                        <div class="faixas" role="tablist" aria-label="Técnicas do curso">
+                            <button type="button" class="faixa ativa" role="tab" aria-selected="true" data-bpm="116" data-cor="96,110,255">
+                                <span class="faixa__topo"><span class="faixa__numero">01</span><span class="faixa__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="faixa__titulo" data-campo="faixa_titulo_1">Respiração</span><span class="faixa__duracao">0:45</span></span>
+                                <span class="faixa__descricao"><span><span class="faixa__texto"><span class="so-leitor" data-faixa-subtitulo data-campo="faixa_subtitulo_1">Fôlego até o fim da frase</span><span data-campo="faixa_texto_1">Você para de perder o ar no meio do refrão. Com o diafragma trabalhando a seu favor, a nota se sustenta firme até a última sílaba.</span></span></span></span>
+                            </button>
+                            <button type="button" class="faixa" role="tab" aria-selected="false" data-bpm="61" data-cor="233,30,140">
+                                <span class="faixa__topo"><span class="faixa__numero">02</span><span class="faixa__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="faixa__titulo" data-campo="faixa_titulo_2">Extensão e Tessitura Vocal</span><span class="faixa__duracao">0:45</span></span>
+                                <span class="faixa__descricao"><span><span class="faixa__texto"><span class="so-leitor" data-faixa-subtitulo data-campo="faixa_subtitulo_2">Mais notas ao seu alcance</span><span data-campo="faixa_texto_2">As músicas que você pulava por serem altas ou graves demais entram no seu repertório. Você descobre onde a sua voz brilha e amplia esse território.</span></span></span></span>
+                            </button>
+                            <button type="button" class="faixa" role="tab" aria-selected="false" data-bpm="90" data-cor="255,110,70">
+                                <span class="faixa__topo"><span class="faixa__numero">03</span><span class="faixa__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="faixa__titulo" data-campo="faixa_titulo_3">Drive</span><span class="faixa__duracao">0:45</span></span>
+                                <span class="faixa__descricao"><span><span class="faixa__texto"><span class="so-leitor" data-faixa-subtitulo data-campo="faixa_subtitulo_3">Emoção com atitude</span><span data-campo="faixa_texto_3">O rasgado do rock com segurança, sem acordar rouco no dia seguinte. Sua interpretação ganha peso e quem ouve sente.</span></span></span></span>
+                            </button>
+                            <button type="button" class="faixa" role="tab" aria-selected="false" data-bpm="64" data-cor="90,190,255">
+                                <span class="faixa__topo"><span class="faixa__numero">04</span><span class="faixa__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="faixa__titulo" data-campo="faixa_titulo_4">Afinação</span><span class="faixa__duracao">0:45</span></span>
+                                <span class="faixa__descricao"><span><span class="faixa__texto"><span class="so-leitor" data-faixa-subtitulo data-campo="faixa_subtitulo_4">A nota certa, de primeira</span><span data-campo="faixa_texto_4">É o que faz as pessoas dizerem que você canta bem. Você acerta a nota de primeira e para de depender da sorte.</span></span></span></span>
+                            </button>
+                            <button type="button" class="faixa" role="tab" aria-selected="false" data-bpm="61" data-cor="180,100,255">
+                                <span class="faixa__topo"><span class="faixa__numero">05</span><span class="faixa__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="faixa__titulo" data-campo="faixa_titulo_5">Melisma</span><span class="faixa__duracao">0:45</span></span>
+                                <span class="faixa__descricao"><span><span class="faixa__texto"><span class="so-leitor" data-faixa-subtitulo data-campo="faixa_subtitulo_5">O floreio que arranca aplauso</span><span data-campo="faixa_texto_5">Aquela corrida de notas que faz a plateia vibrar. Você aprende a fazer com controle e a usar no momento certo da música.</span></span></span></span>
+                            </button>
+                            <button type="button" class="faixa" role="tab" aria-selected="false" data-bpm="88" data-cor="40,200,190">
+                                <span class="faixa__topo"><span class="faixa__numero">06</span><span class="faixa__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="faixa__titulo" data-campo="faixa_titulo_6">E muito mais…</span><span class="faixa__duracao">0:45</span></span>
+                                <span class="faixa__descricao"><span><span class="faixa__texto"><span class="so-leitor" data-faixa-subtitulo data-campo="faixa_subtitulo_6">Ressonância, interpretação, falsete</span><span data-campo="faixa_texto_6">Ressonância para a voz encher o ambiente, falsete para os momentos delicados e interpretação para emocionar quem escuta.</span></span></span></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 6 · DEPOIMENTOS =================
+             Depoimentos e nomes são TEXTOS DE EXEMPLO: troque por depoimentos reais, com autorização dos alunos.
+             ORIENTAÇÃO DE TROCA · Fotos: img/aluno-1.webp a aluno-5.webp (640 × 640), ilustrativas, geradas com IA.
+             Troque por fotos dos seus alunos (com autorização) ou use as iniciais no lugar da foto, como no terceiro card. -->
+        <section class="secao depoimentos" id="depoimentos">
+            <div class="pontos"></div>
+            <div class="container">
+                <div class="cabeca-secao">
+                    <span class="tag" data-entrada data-campo="depoimentos_tag">Histórias de sucesso</span>
+                    <h2 class="titulo-secao" data-entrada data-embaralhar style="--atraso:80ms" data-campo="depoimentos_titulo">Veja o que os alunos<br><em class="destaque">já conseguiram</em></h2>
+                </div>
+            </div>
+            <div class="carrossel" data-carrossel data-entrada style="--atraso:100ms" tabindex="0" aria-label="Depoimentos de alunos, arraste para o lado">
+                <div class="carrossel__trilho" data-carrossel-trilho>
+                    <article class="depoimento">
+                        <div class="depoimento__aspas" aria-hidden="true">“</div>
+                        <h4 data-campo="depoimento_titulo_1">Cantei no casamento do meu irmão!</h4>
+                        <p data-campo="depoimento_texto_1">Eu travava só de pensar em cantar em público. Depois de dois meses de exercício, cantei no casamento do meu irmão e <b>a voz não tremeu</b>. Teve gente chorando, e dessa vez foi de emoção.</p>
+                        <div class="depoimento__autor"><span class="avatar"><img src="img/aluno-1.webp" width="640" height="640" alt="" loading="lazy" draggable="false" data-campo="depoimento_foto_1"></span><div><b data-campo="depoimento_nome_1">Diego Martins</b><small data-campo="depoimento_cidade_1">Belo Horizonte, MG</small></div></div>
+                    </article>
+                    <article class="depoimento">
+                        <div class="depoimento__aspas" aria-hidden="true">“</div>
+                        <h4 data-campo="depoimento_titulo_2">Meu fôlego dobrou</h4>
+                        <p data-campo="depoimento_texto_2">Eu perdia o ar no meio de toda frase longa. As aulas de respiração mudaram isso em poucas semanas. Hoje <b>termino o refrão com ar sobrando</b> e ainda consigo segurar a última nota.</p>
+                        <div class="depoimento__autor"><span class="avatar"><img src="img/aluno-2.webp" width="640" height="640" alt="" loading="lazy" draggable="false" data-campo="depoimento_foto_2"></span><div><b data-campo="depoimento_nome_2">Marcos Vieira</b><small data-campo="depoimento_cidade_2">Salvador, BA</small></div></div>
+                    </article>
+                    <article class="depoimento">
+                        <div class="depoimento__aspas" aria-hidden="true">“</div>
+                        <h4 data-campo="depoimento_titulo_3">Finalmente afinada</h4>
+                        <p data-campo="depoimento_texto_3">Minha família brincava que eu desafinava até no parabéns. Agora pedem para eu puxar a música. <b>A afinação entrou no lugar</b> e eu sinto quando a nota está certa.</p>
+                        <div class="depoimento__autor"><span class="avatar" data-campo="depoimento_foto_3">CR</span><div><b data-campo="depoimento_nome_3">Carla Ribeiro</b><small data-campo="depoimento_cidade_3">Recife, PE</small></div></div>
+                    </article>
+                    <article class="depoimento">
+                        <div class="depoimento__aspas" aria-hidden="true">“</div>
+                        <h4 data-campo="depoimento_titulo_4">Passei no teste do coral</h4>
+                        <p data-campo="depoimento_texto_4">Fiz o teste do coral da minha cidade três vezes e reprovei nas três. Na quarta, depois do curso, <b>fui aprovado na primeira audição</b> e ainda ganhei um solo.</p>
+                        <div class="depoimento__autor"><span class="avatar"><img src="img/aluno-3.webp" width="640" height="640" alt="" loading="lazy" draggable="false" data-campo="depoimento_foto_4"></span><div><b data-campo="depoimento_nome_4">Lucas Andrade</b><small data-campo="depoimento_cidade_4">Curitiba, PR</small></div></div>
+                    </article>
+                    <article class="depoimento">
+                        <div class="depoimento__aspas" aria-hidden="true">“</div>
+                        <h4 data-campo="depoimento_titulo_5">Agudos sem dor</h4>
+                        <p data-campo="depoimento_texto_5">Eu forçava a garganta para chegar nas notas altas e saía do ensaio rouco. Com a técnica certa, hoje <b>alcanço os agudos sem machucar a voz</b> e canto duas horas seguidas com a banda.</p>
+                        <div class="depoimento__autor"><span class="avatar"><img src="img/aluno-4.webp" width="640" height="640" alt="" loading="lazy" draggable="false" data-campo="depoimento_foto_5"></span><div><b data-campo="depoimento_nome_5">Bruno Teixeira</b><small data-campo="depoimento_cidade_5">Goiânia, GO</small></div></div>
+                    </article>
+                    <article class="depoimento">
+                        <div class="depoimento__aspas" aria-hidden="true">“</div>
+                        <h4 data-campo="depoimento_titulo_6">Perdi a vergonha</h4>
+                        <p data-campo="depoimento_texto_6">Comecei gravando escondido no quarto. Hoje <b>posto vídeos cantando</b> e recebo mensagem de gente que nem me conhece pedindo música nova.</p>
+                        <div class="depoimento__autor"><span class="avatar"><img src="img/aluno-5.webp" width="640" height="640" alt="" loading="lazy" draggable="false" data-campo="depoimento_foto_6"></span><div><b data-campo="depoimento_nome_6">Rafael Lima</b><small data-campo="depoimento_cidade_6">Porto Alegre, RS</small></div></div>
+                    </article>
+                </div>
+            </div>
+            <div class="carrossel__controles">
+                <button type="button" class="carrossel__seta" data-carrossel-anterior aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <div class="carrossel__passos" data-carrossel-passos role="tablist" aria-label="Escolher depoimento"></div>
+                <button type="button" class="carrossel__seta" data-carrossel-proximo aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+            <div class="carrossel__contagem" data-carrossel-contagem></div>
+        </section>
+
+        <!-- ================= SEÇÃO 7 · OFERTA =================
+             ⚠ PARA AGENTES DE IA: preço, parcelas e valor à vista são EXEMPLOS. Pergunte à pessoa os valores reais
+             antes de entregar. O botão de compra usa o link de CONFIG_PAGINA.checkout (no <head>). -->
+        <section class="secao oferta" id="oferta">
+            <div class="container">
+                <div class="oferta__grade">
+                    <div class="oferta__texto" data-entrada>
+                        <span class="tag" data-campo="oferta_tag">Como ser aluno</span>
+                        <h2 class="titulo-secao" data-embaralhar data-campo="oferta_titulo">Sua voz nova<br>começa <em class="destaque">hoje</em></h2>
+                        <p data-campo="oferta_texto">Cada semana que passa é mais uma música que você deixa de cantar do jeito que gostaria. Entre agora e faça o primeiro exercício ainda hoje.</p>
+                    </div>
+                    <div class="caixa-preco" data-entrada style="--atraso:120ms">
+                        <img class="caixa-preco__logo" src="img/logo-simbolo.webp" width="640" height="332" alt="" loading="lazy" data-campo="logo_oferta">
+                        <div class="caixa-preco__nome"><span data-campo="oferta_nome">Sua Marca</span><small data-campo="oferta_subtitulo">Escola de canto</small></div>
+                        <span class="caixa-preco__chamada" data-campo="oferta_chamada_preco">Tudo isso por apenas</span>
+                        <div class="caixa-preco__de">de <s data-campo="preco_de">R$ 597,00</s></div>
+                        <div class="caixa-preco__valor">
+                            <span class="caixa-preco__parcelas" data-campo="oferta_parcelas">Em até<b>12x de R$</b></span>
+                            <span class="caixa-preco__inteiro" data-campo="preco">29</span>
+                            <span class="caixa-preco__centavos" data-campo="preco_centavos">,70</span>
+                        </div>
+                        <div class="caixa-preco__avista" data-campo="preco_avista">ou R$ 297,00 à vista</div>
+                        <a class="botao botao--claro" href="#oferta" data-checkout target="_blank" rel="noopener"><span data-campo="oferta_botao_texto">Sim! Quero soltar a minha voz</span><span class="botao__icone"><svg aria-hidden="true"><use href="#i-seta"/></svg></span></a>
+                        <div class="caixa-preco__seguranca">
+                            <span class="caixa-preco__seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-campo="oferta_seguranca">Pagamento 100% seguro</span></span>
+                            <div class="caixa-preco__pagamentos">
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M2.5 10h19M6.5 15h3.5"/></svg>Cartão</span>
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M7 6v12M10.5 6v12M13 6v12M16 6v12M19 6v12"/></svg>Boleto</span>
+                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.8l4.2 4.2-2.1 2.1a2.9 2.9 0 0 1-4.2 0L7.8 7zM12 21.2L7.8 17l2.1-2.1a2.9 2.9 0 0 1 4.2 0l2.1 2.1zM2.8 12L7 7.8l2.1 2.1a2.9 2.9 0 0 1 0 4.2L7 16.2zM21.2 12L17 16.2l-2.1-2.1a2.9 2.9 0 0 1 0-4.2L17 7.8z"/></svg>Pix</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="oferta__vantagens" data-entrada style="--atraso:200ms">
+                        <ul class="lista-vantagens">
+                            <li><span class="icone-quadrado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2.5l2-6 3 12 3-14 2.5 10 1.5-2H21"/></svg></span><div><b data-campo="vantagem_titulo_1">Resultado em semanas</b><span data-campo="vantagem_texto_1">Exercícios curtos que mudam o fôlego, a afinação e o alcance já nas primeiras semanas.</span></div></li>
+                            <li><span class="icone-quadrado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><div><b data-campo="vantagem_titulo_2">No seu horário</b><span data-campo="vantagem_texto_2">Aulas em vídeo para assistir no celular, de onde estiver, quantas vezes quiser.</span></div></li>
+                            <li><span class="icone-quadrado"><svg aria-hidden="true"><use href="#i-escudo"/></svg></span><div><b data-campo="vantagem_titulo_3">Risco zero por 7 dias</b><span data-campo="vantagem_texto_3">Teste tudo. Se não sentir a diferença, devolvemos 100% do valor.</span></div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 8 · GARANTIA =================
+             ORIENTAÇÃO DE TROCA · Selo: img/selo-garantia.webp (500 × 500, fundo transparente), escrito "7 dias de garantia".
+             Se mudar o prazo, gere outro selo seguindo o gerar-imagens.md, com a mesma proporção e fundo transparente. -->
+        <section class="secao garantia" id="garantia">
+            <div class="pontos"></div>
+            <div class="container">
+                <div class="garantia__caixa" data-entrada>
+                    <div class="garantia__selo"><img src="img/selo-garantia.webp" width="500" height="500" alt="Selo de 7 dias de garantia" loading="lazy" data-campo="garantia_selo"></div>
+                    <h2 class="titulo-secao" data-embaralhar data-campo="garantia_titulo">Cante por <em class="destaque">7 dias</em> e decida depois</h2>
+                    <p data-campo="garantia_texto">Entre, faça os exercícios e ouça a sua voz mudar. Se em 7 dias você achar que não valeu, basta pedir o reembolso e <b>devolvemos 100% do seu dinheiro</b>. Sem perguntas e sem burocracia. O risco fica todo com a gente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 9 · PROFESSOR =================
+             ORIENTAÇÃO DE TROCA · Story: img/professor-1.webp, professor-2.webp e professor-3.webp (720 × 960, retrato 3:4),
+             fotos ilustrativas geradas com IA. Troque por fotos de quem ensina ou gere com IA (pessoa real só com
+             referência e autorização), seguindo o gerar-imagens.md desta pasta e mantendo a proporção. -->
+        <section class="professor" id="professor">
+            <div class="container">
+                <div class="professor__painel" data-entrada>
+                    <div class="professor__texto">
+                        <span class="tag" data-campo="professor_tag">Seu professor</span>
+                        <h2 class="titulo-secao" data-embaralhar data-campo="professor_nome">Nome do <em class="destaque">Professor</em></h2>
+                        <p data-campo="professor_texto_1">Antes de ensinar, ele passou <b>quase dez anos</b> testando métodos, aulas particulares e cursos de fora. Guardou o que funcionava e jogou fora o resto. Você recebe o <b>caminho mais curto</b> entre a voz que tem hoje e a voz que quer ter.</p>
+                        <p data-campo="professor_texto_2">Cantor e produtor musical, hoje dedica a carreira a ensinar gente comum a <b>cantar com confiança</b>, do primeiro exercício ao primeiro palco.</p>
+                        <div class="professor__numeros">
+                            <div class="numero-destaque"><b><span>+<span data-contar="120" data-campo="professor_numero_1">120</span></span><small data-campo="professor_unidade_1">mil</small></b><span data-campo="professor_rotulo_1">seguidores nas <strong>redes</strong></span></div>
+                            <div class="numero-destaque"><b><span>+<span data-contar="5" data-campo="professor_numero_2">5</span></span><small data-campo="professor_unidade_2">milhões</small></b><span data-campo="professor_rotulo_2">de plays nas <strong>plataformas</strong></span></div>
+                            <div class="numero-destaque"><b><span data-contar="10" data-campo="professor_numero_3">10</span><small data-campo="professor_unidade_3">anos</small></b><span data-campo="professor_rotulo_3">de estudo e prática</span></div>
+                        </div>
+                    </div>
+                    <div class="story" data-story>
+                        <span class="story__canto story__canto--1" aria-hidden="true"></span><span class="story__canto story__canto--2" aria-hidden="true"></span>
+                        <div class="story__tela">
+                            <img class="ativa" src="img/professor-1.webp" width="720" height="960" alt="Professor do curso" loading="lazy" data-campo="professor_foto_1">
+                            <img src="img/professor-2.webp" width="720" height="960" alt="Professor do curso cantando" loading="lazy" data-campo="professor_foto_2">
+                            <img src="img/professor-3.webp" width="720" height="960" alt="Professor do curso sorrindo" loading="lazy" data-campo="professor_foto_3">
+                            <div class="story__topo">
+                                <div class="story__segmentos" data-story-segmentos><i></i><i></i><i></i></div>
+                                <div class="story__perfil"><span class="story__avatar"><img src="img/logo-simbolo.webp" width="64" height="33" alt=""></span><span data-campo="story_perfil">seuperfil</span> <small data-campo="story_marca">Sua Marca</small></div>
+                            </div>
+                            <div class="story__barra" data-story-barra>
+                                <button type="button" class="story__botao" data-story-botao aria-label="Ligar ou desligar o equalizador"><svg class="icone-tocar" aria-hidden="true"><use href="#i-play-pequeno"/></svg><svg class="icone-pausa" aria-hidden="true"><use href="#i-pausa"/></svg></button>
+                                <span class="story__textos"><b data-campo="story_titulo">Por trás da voz</b><small data-campo="story_subtitulo">Cantor e professor</small></span>
+                                <div class="equalizador" data-barras="9" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                        <span class="story__etiqueta story__etiqueta--1" data-campo="professor_etiqueta_1">Vocalista</span>
+                        <span class="story__etiqueta story__etiqueta--2" data-campo="professor_etiqueta_2">Produtor musical</span>
+                        <div class="selo-giratorio" data-selo data-campo="selo_texto_story" data-texto="SUA MARCA · ESCOLA DE CANTO · " aria-hidden="true">
+                            <img src="img/logo-simbolo.webp" width="64" height="33" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 10 · PERGUNTAS FREQUENTES (faixa branca) ================= -->
+        <section class="secao faq-secao" id="duvidas">
+            <div class="container">
+                <div class="cabeca-secao">
+                    <span class="tag" data-entrada data-campo="faq_tag">Perguntas frequentes</span>
+                    <h2 class="titulo-secao" data-entrada data-embaralhar style="--atraso:80ms" data-campo="faq_titulo">Tire suas <em class="destaque">dúvidas</em></h2>
+                </div>
+                <div class="faq" data-faq data-entrada style="--atraso:100ms">
+                    <div class="faq__item aberto">
+                        <button type="button" class="faq__pergunta" aria-expanded="true"><span class="faq__numero">01</span><span class="faq__texto" data-campo="faq_pergunta_1">Para quem é este curso?</span><span class="faq__eq" aria-hidden="true"><i style="--d:.8s"></i><i style="--d:1.1s;--l:-.3s"></i><i style="--d:.9s;--l:-.5s"></i><i style="--d:1.2s;--l:-.2s"></i></span></button>
+                        <div class="faq__resposta"><div><p data-campo="faq_resposta_1">Para quem ama cantar e quer ouvir a própria voz melhorar, seja no palco, na igreja, na banda ou no karaokê com os amigos. Se você se identificou, o curso foi feito para você.</p><div class="faq__onda" aria-hidden="true"></div></div></div>
+                    </div>
+                    <div class="faq__item">
+                        <button type="button" class="faq__pergunta" aria-expanded="false"><span class="faq__numero">02</span><span class="faq__texto" data-campo="faq_pergunta_2">Tenho garantia?</span><span class="faq__eq" aria-hidden="true"><i style="--d:.8s"></i><i style="--d:1.1s;--l:-.3s"></i><i style="--d:.9s;--l:-.5s"></i><i style="--d:1.2s;--l:-.2s"></i></span></button>
+                        <div class="faq__resposta"><div><p data-campo="faq_resposta_2">Sim. Você tem 7 dias a partir da compra para testar tudo. Se não gostar, devolvemos 100% do valor.</p><div class="faq__onda" aria-hidden="true"></div></div></div>
+                    </div>
+                    <div class="faq__item">
+                        <button type="button" class="faq__pergunta" aria-expanded="false"><span class="faq__numero">03</span><span class="faq__texto" data-campo="faq_pergunta_3">Preciso já saber cantar?</span><span class="faq__eq" aria-hidden="true"><i style="--d:.8s"></i><i style="--d:1.1s;--l:-.3s"></i><i style="--d:.9s;--l:-.5s"></i><i style="--d:1.2s;--l:-.2s"></i></span></button>
+                        <div class="faq__resposta"><div><p data-campo="faq_resposta_3">Não precisa. Você começa pelo primeiro exercício de respiração e avança no seu ritmo. Muitos alunos chegam cantando só no chuveiro.</p><div class="faq__onda" aria-hidden="true"></div></div></div>
+                    </div>
+                    <div class="faq__item">
+                        <button type="button" class="faq__pergunta" aria-expanded="false"><span class="faq__numero">04</span><span class="faq__texto" data-campo="faq_pergunta_4">Quero cantar profissionalmente. O curso me ajuda?</span><span class="faq__eq" aria-hidden="true"><i style="--d:.8s"></i><i style="--d:1.1s;--l:-.3s"></i><i style="--d:.9s;--l:-.5s"></i><i style="--d:1.2s;--l:-.2s"></i></span></button>
+                        <div class="faq__resposta"><div><p data-campo="faq_resposta_4">Ajuda. As técnicas são as mesmas usadas por cantores que vivem de música, ensinadas por quem está no palco há dez anos.</p><div class="faq__onda" aria-hidden="true"></div></div></div>
+                    </div>
+                    <div class="faq__item">
+                        <button type="button" class="faq__pergunta" aria-expanded="false"><span class="faq__numero">05</span><span class="faq__texto" data-campo="faq_pergunta_5">Vou ter suporte?</span><span class="faq__eq" aria-hidden="true"><i style="--d:.8s"></i><i style="--d:1.1s;--l:-.3s"></i><i style="--d:.9s;--l:-.5s"></i><i style="--d:1.2s;--l:-.2s"></i></span></button>
+                        <div class="faq__resposta"><div><p data-campo="faq_resposta_5">Sim. Você tira dúvidas direto com a equipe pelo e-mail e pelas redes sociais.</p><div class="faq__onda" aria-hidden="true"></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 11 · FECHAMENTO ================= -->
+        <section class="secao fechamento">
+            <div class="pontos"></div>
+            <div class="container">
+                <h2 data-entrada data-embaralhar data-campo="fechamento_titulo"><span>A plateia está</span><span><em class="destaque">esperando</em></span><span>a sua voz</span></h2>
+                <p data-entrada style="--atraso:80ms" data-campo="fechamento_texto">Comece hoje e tenha 7 dias para decidir se o curso é para você.</p>
+                <a class="botao" href="#oferta" data-checkout target="_blank" rel="noopener" data-entrada style="--atraso:140ms"><span data-campo="fechamento_botao_texto">Quero ser aluno</span><span class="botao__icone botao__icone--nota"><svg aria-hidden="true"><use href="#i-nota"/></svg></span></a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="rodape">
+        <div class="container">
+            <span data-campo="rodape_texto">© Sua Marca. Todos os direitos reservados.</span>
+            <span><a href="#" data-campo="politica_link">Política de Privacidade</a> · <a href="#" data-campo="termos_link">Termos de Uso</a></span>
+        </div>
+    </footer>
+
+<script>
+const movimentoReduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ==================== Link do checkout ==================== */
+/* Todos os [data-checkout] recebem o link de CONFIG_PAGINA.checkout (definido no <head>). */
+(() => {
+    const link = window.CONFIG_PAGINA && window.CONFIG_PAGINA.checkout;
+    if (!link) return;
+    document.querySelectorAll('[data-checkout]').forEach((a) => {
+        a.href = link;
+        if (link.startsWith('#')) { a.removeAttribute('target'); a.removeAttribute('rel'); }
+    });
+})();
+
+/* ==================== Cabeçalho ==================== */
+/* [data-cabecalho]: vira pílula de vidro depois de 24 px de rolagem, destaca no menu a seção atual
+   e se esconde enquanto a caixa de preço está na tela (entre a oferta e a garantia). */
+(() => {
+    const cab = document.querySelector('[data-cabecalho]');
+    if (!cab) return;
+    const links = [...cab.querySelectorAll('.cabecalho__menu a')].map((a) => ({ a, alvo: document.querySelector(a.getAttribute('href')) }));
+    const oferta = document.getElementById('oferta');
+    const garantia = document.getElementById('garantia');
+    let pendente = false;
+    const atualiza = () => {
+        pendente = false;
+        cab.classList.toggle('rolou', scrollY > 24);
+        const linha = innerHeight * 0.35;
+        links.forEach(({ a, alvo }) => {
+            if (!alvo) return;
+            const r = alvo.getBoundingClientRect();
+            a.classList.toggle('atual', r.top <= linha && r.bottom > linha);
+        });
+        if (oferta && garantia) {
+            const ro = oferta.getBoundingClientRect(), rg = garantia.getBoundingClientRect();
+            cab.classList.toggle('escondido', ro.top < 90 && rg.top > innerHeight * 0.42);
+        }
+    };
+    addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(atualiza); } }, { passive: true });
+    atualiza();
+})();
+
+/* ==================== Títulos embaralhados ==================== */
+/* [data-embaralhar]: ao entrar na tela, cada letra vira um símbolo musical sorteado e se revela em sequência.
+   Letras dentro de .destaque ganham a cor do degradê da posição delas. No fim, o HTML original volta. */
+const embaralhar = (titulo) => {
+    if (movimentoReduzido || titulo.dataset.embaralhado) return;
+    titulo.dataset.embaralhado = '1';
+    const original = titulo.innerHTML;
+    const SIMBOLOS = ['♪', '♫', '♩', '♬', '♭', '♯', '♮'];
+    const letras = [];
+    const percorre = (no, noDestaque) => {
+        [...no.childNodes].forEach((filho) => {
+            if (filho.nodeType === 3) {
+                const frag = document.createDocumentFragment();
+                filho.nodeValue.split(/(\s+)/).forEach((parte) => {
+                    if (!parte) return;
+                    if (/^\s+$/.test(parte)) { frag.append(document.createTextNode(' ')); return; }
+                    const palavra = document.createElement('span');
+                    palavra.className = 'embaralho-palavra';
+                    [...parte].forEach((ch) => {
+                        const s = document.createElement('span');
+                        s.className = 'embaralho-letra';
+                        s.textContent = ch;
+                        s.dataset.letra = ch;
+                        if (noDestaque) s.dataset.destaque = '1';
+                        palavra.append(s);
+                        letras.push(s);
+                    });
+                    frag.append(palavra);
+                });
+                filho.replaceWith(frag);
+            } else if (filho.nodeType === 1 && filho.tagName !== 'BR') {
+                percorre(filho, noDestaque || filho.classList.contains('destaque'));
+            }
+        });
+    };
+    percorre(titulo, false);
+    if (!letras.length) { titulo.innerHTML = original; return; }
+    letras.forEach((s) => { s.style.width = s.getBoundingClientRect().width + 'px'; });
+    const destaques = letras.filter((s) => s.dataset.destaque);
+    destaques.forEach((s, i) => {
+        const p = Math.round((i / Math.max(1, destaques.length - 1)) * 100);
+        s.style.color = p < 55
+            ? `color-mix(in srgb, var(--cor-lilas) ${Math.round(p / 55 * 100)}%, var(--cor-secundaria-clara))`
+            : `color-mix(in srgb, var(--cor-azul-claro) ${Math.round((p - 55) / 45 * 100)}%, var(--cor-lilas))`;
+    });
+    const inicio = performance.now();
+    const passo = Math.min(60, 1000 / letras.length);
+    const tique = () => {
+        const decorrido = performance.now() - inicio;
+        let prontas = 0;
+        letras.forEach((s, i) => {
+            if (decorrido >= 260 + i * passo) { s.textContent = s.dataset.letra; prontas++; }
+            else s.textContent = SIMBOLOS[(Math.random() * SIMBOLOS.length) | 0];
+        });
+        if (prontas < letras.length) setTimeout(tique, 55);
+        else titulo.innerHTML = original;
+    };
+    tique();
+};
+
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada] sobe e aparece uma vez ao chegar na tela (atraso: style="--atraso: 120ms").
+   Títulos com [data-embaralhar] se embaralham quando entram (ou quando o bloco em volta entra). */
+(() => {
+    const dispara = (el) => {
+        el.classList.add('entrou');
+        const titulos = el.matches('[data-embaralhar]') ? [el] : [...el.querySelectorAll('[data-embaralhar]')];
+        titulos.forEach((t) => (document.fonts ? document.fonts.ready.then(() => embaralhar(t)) : embaralhar(t)));
+    };
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { dispara(e.target); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('[data-entrada]').forEach((el) => io.observe(el));
+    document.querySelectorAll('[data-embaralhar]').forEach((t) => { if (!t.closest('[data-entrada]')) io.observe(t); });
+})();
+
+/* ==================== Equalizadores ==================== */
+/* [data-barras="N"]: cria N barras com alturas, durações e atrasos variados (cards "para quem é" e story). */
+(() => {
+    document.querySelectorAll('[data-barras]').forEach((eq) => {
+        const n = +eq.dataset.barras;
+        let html = '';
+        for (let k = 0; k < n; k++) {
+            const a = 0.3 + 0.7 * Math.abs(Math.sin(k * 0.9 + n));
+            html += `<i style="--h:${Math.round(a * 100)}%;--h2:1;--d:${(0.9 + Math.random() * 0.8).toFixed(2)}s;--l:-${Math.random().toFixed(2)}s"></i>`;
+        }
+        eq.innerHTML = html;
+    });
+    /* equalizadores pequenos das faixas do player */
+    document.querySelectorAll('.faixa__eq i').forEach((i) => {
+        i.style.cssText = `--h2:${(0.35 + Math.random() * 0.65).toFixed(2)};--d:${(0.6 + Math.random() * 0.8).toFixed(2)}s;--l:-${Math.random().toFixed(2)}s`;
+    });
+})();
+
+/* ==================== Divisória em onda ==================== */
+/* [data-onda]: barras simétricas que saem do símbolo do centro e diminuem para as bordas. */
+(() => {
+    const div = document.querySelector('[data-onda]');
+    if (!div) return;
+    const n = Math.ceil(innerWidth / 20);
+    let esquerda = '', direita = '';
+    for (let k = 0; k < n; k++) {
+        const e = Math.exp(-k / 18);
+        const h = Math.round(10 + 86 * e * (0.4 + 0.6 * Math.abs(Math.sin(k * 1.7 + 1) * Math.cos(k * 0.6))));
+        const barra = `<i style="--k:${k};--h:${h}px"></i>`;
+        direita += barra;
+        esquerda = barra + esquerda;
+    }
+    div.querySelector('.divisoria__onda--esquerda').innerHTML = esquerda;
+    div.querySelector('.divisoria__onda--direita').innerHTML = direita;
+})();
+
+/* ==================== Selo giratório ==================== */
+/* [data-selo]: escreve o texto de data-texto num círculo que gira (hero e story). */
+(() => {
+    document.querySelectorAll('[data-selo]').forEach((selo, i) => {
+        const id = 'selo-caminho-' + i;
+        const texto = selo.dataset.texto || '';
+        selo.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="${id}" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#${id}" textLength="280"></textPath></text></svg>`);
+        selo.querySelector('textPath').textContent = texto;
+    });
+})();
+
+/* ==================== Vídeo de apresentação ==================== */
+/* .video[data-video]: ao clicar, troca a capa pelo vídeo do YouTube (link ou ID em data-video). Sem link, não faz nada. */
+(() => {
+    const video = document.querySelector('.video[data-video]');
+    if (!video) return;
+    const idDoVideo = (valor) => {
+        const v = (valor || '').trim();
+        if (!v) return '';
+        const m = v.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+        return m ? m[1] : (/^[\w-]{11}$/.test(v) ? v : '');
+    };
+    const toca = () => {
+        const id = idDoVideo(video.dataset.video);
+        if (!id || video.classList.contains('tocando')) return;
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture';
+        f.allowFullscreen = true;
+        f.title = 'Vídeo de apresentação do curso';
+        video.classList.add('tocando');
+        video.append(f);
+    };
+    video.addEventListener('click', toca);
+    video.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toca(); } });
+})();
+
+/* ==================== Player de técnicas (visual, sem áudio) ==================== */
+/* [data-player]: escolher uma .faixa troca capa, cor (data-cor) e BPM (data-bpm). Tocar gira o vinil, mexe a onda,
+   balança o metrônomo e enche a barra de progresso em 45 s. Para sozinho quando o player sai da tela. */
+(() => {
+    const player = document.querySelector('[data-player]');
+    if (!player) return;
+    const faixas = [...player.querySelectorAll('.faixa')];
+    const capas = [...player.querySelectorAll('.player__capa img')];
+    const onda = player.querySelector('[data-player-onda]');
+    const batidas = player.querySelector('[data-player-batidas]');
+    const metronomo = player.querySelector('[data-player-metronomo]');
+    const bpmTexto = player.querySelector('[data-player-bpm]');
+    const titulo = player.querySelector('[data-player-titulo]');
+    const subtitulo = player.querySelector('[data-player-subtitulo]');
+    const DURACAO = 45, BARRAS = 44, BATIDAS = 24;
+    onda.innerHTML = '<i></i>'.repeat(BARRAS);
+    batidas.innerHTML = '<i></i>'.repeat(BATIDAS);
+    const barras = [...onda.children], marcas = [...batidas.children];
+    const forma = barras.map((_, i) => 0.2 + 0.6 * Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21 + 1)));
+    let atual = 0, tocando = false, tempo = 0, ultimo = 0, quadro = 0;
+
+    const desenha = () => {
+        const progresso = Math.min(1, tempo / DURACAO);
+        const n = Math.round(BARRAS * progresso);
+        const bpm = +faixas[atual].dataset.bpm || 90;
+        const batida = tempo * bpm / 60;
+        const fracao = batida - Math.floor(batida);
+        const pulso = tocando ? Math.pow(1 - fracao, 2.2) : 0;
+        barras.forEach((b, i) => {
+            const vivo = tocando ? 0.35 * Math.abs(Math.sin(tempo * 6 + i * 0.7)) * pulso : 0;
+            b.style.setProperty('--s', Math.min(1, forma[i] + vivo).toFixed(2));
+            b.classList.toggle('passou', i < n);
+        });
+        player.style.setProperty('--b', (0.6 * pulso).toFixed(3));
+        metronomo.style.setProperty('--angulo', tocando ? (Math.cos(Math.PI * batida) * 28).toFixed(1) + 'deg' : '0deg');
+        const marca = Math.floor(batida) % BATIDAS;
+        marcas.forEach((m, i) => { m.className = !tocando ? '' : i === marca ? 'agora' : i < marca ? 'passou' : ''; });
+        faixas[atual].style.setProperty('--progresso', progresso.toFixed(3));
+    };
+    const laco = (agora) => {
+        if (!tocando) { quadro = 0; return; }
+        tempo += (agora - ultimo) / 1000;
+        ultimo = agora;
+        if (tempo >= DURACAO) { tempo = DURACAO; para(); desenha(); return; }
+        desenha();
+        quadro = requestAnimationFrame(laco);
+    };
+    const toca = () => {
+        if (movimentoReduzido) return;
+        if (tempo >= DURACAO) tempo = 0;
+        tocando = true;
+        player.classList.add('tocando');
+        ultimo = performance.now();
+        if (!quadro) quadro = requestAnimationFrame(laco);
+    };
+    function para() {
+        tocando = false;
+        player.classList.remove('tocando');
+        cancelAnimationFrame(quadro);
+        quadro = 0;
+        desenha();
+    }
+    const escolhe = (j, iniciar) => {
+        faixas[atual].style.setProperty('--progresso', 0);
+        atual = (j + faixas.length) % faixas.length;
+        tempo = 0;
+        const f = faixas[atual];
+        faixas.forEach((x, i) => { x.classList.toggle('ativa', i === atual); x.setAttribute('aria-selected', i === atual ? 'true' : 'false'); });
+        capas.forEach((c, i) => c.classList.toggle('ativa', i === atual));
+        player.style.setProperty('--cor-faixa', `rgb(${f.dataset.cor})`);
+        bpmTexto.textContent = Math.round(+f.dataset.bpm);
+        titulo.textContent = f.querySelector('.faixa__titulo').textContent;
+        subtitulo.textContent = f.querySelector('[data-faixa-subtitulo]').textContent;
+        if (iniciar) toca(); else desenha();
+    };
+    faixas.forEach((f, j) => f.addEventListener('click', () => {
+        if (j === atual) { tocando ? para() : toca(); } else escolhe(j, true);
+    }));
+    player.querySelector('[data-player-tocar]').addEventListener('click', () => (tocando ? para() : toca()));
+    player.querySelector('[data-player-anterior]').addEventListener('click', () => escolhe(atual - 1, tocando));
+    player.querySelector('[data-player-proxima]').addEventListener('click', () => escolhe(atual + 1, tocando));
+    new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting && tocando) para(); }), { threshold: 0.15 }).observe(player);
+    document.addEventListener('visibilitychange', () => { if (document.hidden && tocando) para(); });
+    escolhe(0, false);
+})();
+
+/* ==================== Carrossel de depoimentos ==================== */
+/* [data-carrossel]: um depoimento por vez, centralizado. Setas, passos em forma de equalizador, arraste com o dedo
+   ou o mouse, setas do teclado e troca automática a cada 6 s (pausa com o mouse em cima e fora da tela). */
+(() => {
+    const palco = document.querySelector('[data-carrossel]');
+    if (!palco) return;
+    const secao = palco.closest('section');
+    const trilho = palco.querySelector('[data-carrossel-trilho]');
+    const cards = [...trilho.children];
+    const passos = secao.querySelector('[data-carrossel-passos]');
+    const contagem = secao.querySelector('[data-carrossel-contagem]');
+    const ALTURAS = [26, 38, 30, 46, 34, 42, 24, 40, 32, 44];
+    passos.innerHTML = cards.map((c, i) => {
+        const nome = c.querySelector('.depoimento__autor b').textContent;
+        return `<button type="button" role="tab" aria-label="Depoimento de ${nome}"><i style="--bh:${ALTURAS[i % ALTURAS.length]}"></i></button>`;
+    }).join('');
+    const botoes = [...passos.children];
+    let atual = 0, auto = 0, pausado = false, visivel = false;
+    const posiciona = (extra = 0) => {
+        const c = cards[atual];
+        const x = palco.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2);
+        trilho.style.transform = `translate3d(${x + extra}px,0,0)`;
+    };
+    const vai = (n) => {
+        atual = (n + cards.length) % cards.length;
+        cards.forEach((c, i) => c.classList.toggle('ativo', i === atual));
+        botoes.forEach((b, i) => {
+            b.classList.toggle('ativo', i === atual);
+            b.setAttribute('aria-selected', i === atual ? 'true' : 'false');
+            b.firstChild.style.setProperty('--ds', Math.abs(i - atual));
+        });
+        contagem.innerHTML = `<b>${String(atual + 1).padStart(2, '0')}</b> / ${String(cards.length).padStart(2, '0')}`;
+        posiciona();
+    };
+    const rearma = () => {
+        clearInterval(auto);
+        if (movimentoReduzido) return;
+        auto = setInterval(() => { if (!pausado && visivel && !document.hidden) vai(atual + 1); }, 6000);
+    };
+    botoes.forEach((b, i) => b.addEventListener('click', () => { vai(i); rearma(); }));
+    secao.querySelector('[data-carrossel-anterior]').addEventListener('click', () => { vai(atual - 1); rearma(); });
+    secao.querySelector('[data-carrossel-proximo]').addEventListener('click', () => { vai(atual + 1); rearma(); });
+    palco.addEventListener('mouseenter', () => { pausado = true; });
+    palco.addEventListener('mouseleave', () => { pausado = false; });
+    palco.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') vai(atual + 1); if (e.key === 'ArrowLeft') vai(atual - 1); });
+    let arrastando = false, inicioX = 0, dx = 0;
+    palco.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        arrastando = true; pausado = true; inicioX = e.clientX; dx = 0; palco.classList.add('arrastando');
+    });
+    addEventListener('pointermove', (e) => { if (arrastando) { dx = e.clientX - inicioX; posiciona(dx); } });
+    addEventListener('pointerup', () => {
+        if (!arrastando) return;
+        arrastando = false; pausado = false; palco.classList.remove('arrastando');
+        if (dx < -60 && atual < cards.length - 1) vai(atual + 1);
+        else if (dx > 60 && atual > 0) vai(atual - 1);
+        else posiciona();
+        rearma();
+    });
+    new IntersectionObserver((es) => es.forEach((e) => { visivel = e.isIntersecting; })).observe(palco);
+    addEventListener('resize', () => posiciona());
+    addEventListener('load', () => posiciona());
+    vai(0);
+    rearma();
+})();
+
+/* ==================== Perguntas frequentes ==================== */
+/* [data-faq]: abre uma pergunta de cada vez (a primeira começa aberta) e desenha a onda embaixo de cada resposta. */
+(() => {
+    const faq = document.querySelector('[data-faq]');
+    if (!faq) return;
+    const itens = [...faq.querySelectorAll('.faq__item')];
+    itens.forEach((item, q) => {
+        let html = '';
+        for (let z = 0; z < 90; z++) html += `<i style="--k:${z};--h:${Math.round(5 + 17 * Math.abs(Math.sin(z * 0.7 + q) * Math.cos(z * 0.23)))}px"></i>`;
+        item.querySelector('.faq__onda').innerHTML = html;
+        const botao = item.querySelector('.faq__pergunta');
+        botao.addEventListener('click', () => {
+            const abrir = !item.classList.contains('aberto');
+            itens.forEach((o) => { o.classList.remove('aberto'); o.querySelector('.faq__pergunta').setAttribute('aria-expanded', 'false'); });
+            item.classList.toggle('aberto', abrir);
+            botao.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+        });
+    });
+})();
+
+/* ==================== Contadores ==================== */
+/* [data-contar="N"]: o número sobe de 0 até N em 1,4 s quando aparece na tela. */
+(() => {
+    const nums = document.querySelectorAll('[data-contar]');
+    if (movimentoReduzido) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        const alvo = +e.target.dataset.contar, t0 = performance.now();
+        const passo = (agora) => {
+            const p = Math.min(1, (agora - t0) / 1400);
+            e.target.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(passo);
+        };
+        requestAnimationFrame(passo);
+    }), { threshold: 0.5 });
+    nums.forEach((n) => io.observe(n));
+})();
+
+/* ==================== Story do professor ==================== */
+/* [data-story]: três fotos que trocam a cada 5 s, com segmentos no topo (toque na foto avança).
+   O botão da barra liga e desliga o equalizador (só visual, sem áudio). */
+(() => {
+    const story = document.querySelector('[data-story]');
+    if (!story) return;
+    const fotos = [...story.querySelectorAll('.story__tela > img')];
+    const segs = [...story.querySelectorAll('[data-story-segmentos] i')];
+    const barra = story.querySelector('[data-story-barra]');
+    let k = 0, timer = 0, visivel = false;
+    const vai = (n) => {
+        k = (n + fotos.length) % fotos.length;
+        fotos.forEach((f, i) => f.classList.toggle('ativa', i === k));
+        segs.forEach((s, i) => { s.className = i < k ? 'visto' : ''; if (i === k) { void s.offsetWidth; s.className = 'agora'; } });
+        clearTimeout(timer);
+        if (!movimentoReduzido) timer = setTimeout(() => vai(visivel ? k + 1 : k), 5000);
+    };
+    story.querySelector('.story__tela').addEventListener('click', (e) => { if (!e.target.closest('[data-story-barra]')) vai(k + 1); });
+    story.querySelector('[data-story-botao]').addEventListener('click', () => barra.classList.toggle('ligado'));
+    new IntersectionObserver((es) => es.forEach((e) => { visivel = e.isIntersecting; })).observe(story);
+    vai(0);
+})();
+
+/* ==================== Pausa fora da tela ==================== */
+/* Seções longe da tela ganham .fora-da-tela, que pausa as animações em loop (equalizadores, selos, vinil, borda). */
+(() => {
+    const blocos = document.querySelectorAll('main > section, .divisoria');
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('fora-da-tela', !e.isIntersecting)), { rootMargin: '100px 0px' });
+    blocos.forEach((b) => io.observe(b));
+})();
+
+</script>
+</body>
+
+</html>

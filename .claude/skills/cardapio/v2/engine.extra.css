@@ -1,0 +1,31 @@
+/* ---- Cardápio v2 · complementos (prévia real, seções, modo cofre/aluno) ---- */
+.cv2{background:var(--bg);color:var(--text);font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.cv2 a{color:inherit}
+.cv2.cv2-full .app{height:100vh;height:100dvh}
+.cv2.cv2-full{position:fixed;inset:0;overflow:hidden}
+.cv2.cv2-embed{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cv2.cv2-embed .app{height:clamp(560px,calc(100svh - 150px),1100px)}
+.cv2.cv2-embed .drawer{position:absolute}
+.cv2.cv2-embed .toast{position:absolute}
+.cv2 .pv{background:#0f1014}
+.cv2 .pv img.cap{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cv2 .pv img.cap.topo{object-fit:cover;object-position:top}
+.cv2 .pv.alfa{background:conic-gradient(#2a2a2e 25%,#1d1d21 0 50%,#2a2a2e 0 75%,#1d1d21 0) 0 0/16px 16px}
+.cv2 .pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .18s;z-index:2;pointer-events:none;background:#0f1014}
+.cv2 .pv.alfa video{background:transparent}
+.cv2 .pv video.ok{opacity:1}
+.cv2 .semprevia{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:12px}
+.cv2 .pv .hoverhint{position:absolute;right:8px;bottom:8px;font-size:10.5px;color:#fff9;background:#0008;padding:2px 7px;border-radius:99px;z-index:4;transition:.2s;backdrop-filter:blur(4px);pointer-events:none}
+.cv2 .card.hov .hoverhint,.cv2 .card.on .hoverhint{opacity:0}
+.cv2 .sg{margin:18px 0 8px;font-size:11.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.09em}
+.cv2 .sec>.grid:empty,.cv2 .sec>.list:empty{display:none}
+.cv2 .more{display:flex;justify-content:center;padding:16px 0 4px}
+.cv2 .more small{color:var(--dim);margin-left:6px}
+.cv2 .row.playing .wave .fill{animation:none}
+.cv2 .row.playing .wave .fill{clip-path:inset(0 100% 0 0)}
+@media(max-width:640px){
+  .cv2.cv2-embed .app{height:clamp(520px,calc(100svh - 130px),900px)}
+  .cv2 .dd .menu{position:fixed;left:12px;right:12px;top:auto;bottom:70px;max-width:none}
+}
+/* aluno: acento do site (mesmo laranja do botão do Cardápio antigo) */
+.cv2.cv2-embed{--acc:#ff5a1f;--acc-ink:#fff;--acc-soft:rgba(255,90,31,.15)}

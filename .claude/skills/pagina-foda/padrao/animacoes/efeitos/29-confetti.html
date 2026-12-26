@@ -1,0 +1,42 @@
+<!--
+  Efeito 29 · Confete (Desenho direto na tela)
+  Cada papel tem gravidade, giro e resistência do ar. Quando todos saem da tela, o laço para sozinho e não consome mais nada.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.confetti(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="confetti">
+        <canvas class="vm-cv"></canvas>
+        <div style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none">
+          <button class="vm-btn" data-fire="" style="pointer-events:auto">Comemorar</button>
+        </div>
+      </div>
+
+<script>
+FX.confetti = function (box) {
+    var cv = box.querySelector("canvas"), s = fitCanvas(cv);
+    window.addEventListener("resize", function () { s = fitCanvas(cv); });
+    var bits = [], raf = null, cores = [ORANGE, VIOLET, INK, "#F2B705", "#3ECF8E"];
+    function fire() {
+      for (var i = 0; i < 130; i++) bits.push({
+        x: s.w / 2, y: s.h / 2,
+        vx: (Math.random() - .5) * 13, vy: Math.random() * -11 - 2,
+        r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
+        w: 5 + Math.random() * 5, h: 3 + Math.random() * 4,
+        c: cores[(Math.random() * cores.length) | 0]
+      });
+      if (!raf) raf = requestAnimationFrame(step);
+    }
+    function step() {
+      var c = s.ctx; c.clearRect(0, 0, s.w, s.h);
+      bits = bits.filter(function (b) { return b.y < s.h + 40; });
+      bits.forEach(function (b) {
+        b.vy += 0.32; b.vx *= 0.992; b.x += b.vx; b.y += b.vy; b.r += b.vr;
+        c.save(); c.translate(b.x, b.y); c.rotate(b.r);
+        c.fillStyle = b.c; c.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); c.restore();
+      });
+      if (bits.length) raf = requestAnimationFrame(step);
+      else { raf = null; c.clearRect(0, 0, s.w, s.h); }   // para sozinho
+    }
+    box.querySelector("[data-fire]").addEventListener("click", fire);
+  };
+// ligar: document.querySelectorAll('[data-fx="confetti"]').forEach(function (el) { FX.confetti(el, { replay: function () {} }); });
+</script>

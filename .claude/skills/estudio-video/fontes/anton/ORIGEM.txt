@@ -1,0 +1,5 @@
+Família: anton
+Fonte: https://github.com/google/fonts/tree/e7db6ca603fd4862010383ff17ffd6cc4ffac1c0/ofl/anton (repositório oficial do Google Fonts)
+Licença: OFL.txt (SIL Open Font License 1.1, ou Apache 2.0 na Permanent Marker), texto ao lado
+Baixado em: 2027-10-23
+sha256 Anton-Regular.ttf: a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab

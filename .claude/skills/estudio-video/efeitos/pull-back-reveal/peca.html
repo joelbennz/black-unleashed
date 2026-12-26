@@ -1,0 +1,109 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- pull-back-reveal (Recuo para a janela). Cena cheia 1080 x 1920 com o bruto dentro: primeiro e último quadro
+     são o bruto intocado. Na palavra do recuo a imagem encolhe e vira um cartão de vídeo (tocando) numa janela de
+     programa sobre o fundo da marca, com os passos marcados um a um, a linha do tempo dos cortes e o contador.
+     Na palavra da volta o cartão cresce até a tela cheia e a janela some por trás. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .pb-fundo { opacity: 0; background: radial-gradient(120% 80% at 50% 30%, var(--bg2), var(--bg)); }
+    .pb-janela { left: 100px; top: 250px; width: 880px; height: 1180px; opacity: 0; }
+    .pb-cartao { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0;
+      box-shadow: 0 0 0 0 rgba(var(--bg-rgb), 0); }
+    .pb-cartao video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .pb-passos { position: absolute; top: 352px; width: 290px; display: flex; flex-direction: column; gap: 30px; }
+    .pb-passo { display: flex; align-items: flex-start; gap: 14px; opacity: 0; }
+    .pb-ic { position: relative; width: 40px; height: 40px; flex: none; }
+    .pb-ic > * { position: absolute; left: 0; top: 0; }
+    .pb-tx { font: var(--w-apoio) 28px/1.25 var(--f-apoio), sans-serif; color: var(--dim); }
+    .pb-cont { position: absolute; top: 1050px; width: 290px; opacity: 0; }
+    .pb-num { font-family: var(--f-rotulo), monospace; font-weight: 700; font-size: 112px; line-height: .95; letter-spacing: -0.02em; }
+    .pb-lin { position: absolute; left: 140px; top: 1290px; width: 800px; height: 112px; opacity: 0; }
+    .pb-trilho { position: absolute; left: 0; right: 0; top: 34px; height: 60px; background: var(--bg2); border-radius: calc(var(--raio) * .35); }
+    .pb-bloco { position: absolute; top: 6px; bottom: 6px; border-radius: calc(var(--raio) * .3); opacity: .9; }
+    .pb-marca { position: absolute; left: 0; top: 24px; width: 3px; height: 80px; margin-left: -1.5px; background: var(--destaque); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-fundo" class="fx-cheio pb-fundo"></div>
+      <div id="__ID__-janela" class="fx-janela pb-janela">
+        <div class="fx-barra"><i></i><i></i><i></i><span id="__ID__-titulo"></span></div>
+      </div>
+      <div id="__ID__-passos" class="pb-passos"></div>
+      <div id="__ID__-cont" class="pb-cont"><div id="__ID__-num" class="fx-num pb-num">0</div><div id="__ID__-crot" class="fx-rotulo"></div></div>
+      <div id="__ID__-lin" class="pb-lin"><div class="fx-rotulo">LINHA DO TEMPO</div><div id="__ID__-trilho" class="pb-trilho"></div><div id="__ID__-marca" class="pb-marca"></div></div>
+      <div id="__ID__-cartao" class="pb-cartao">
+        <video id="__ID__-bruto" class="clip" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const C = M.cores;
+    const dir = P.lado_lista === "dir";                     // rosto no quarto esquerdo: lista à direita
+    const S = 0.46, CW = 1080 * S, CH = 1920 * S;
+    const CX = dir ? 124 : 980 - 24 - CW, CY = 338;
+    const LX = dir ? CX + CW + 26 : 140;
+    FX.$("#" + ID + "-titulo").textContent = P.titulo || "";
+    ["passos", "cont"].forEach((k) => (FX.$(`#${ID}-${k}`).style.left = LX + "px"));
+    const cartao = FX.$("#" + ID + "-cartao");
+    const tR = FX.t("recuo"), tV = FX.t("volta");
+    const IDA = (P.ritmo && P.ritmo.recuo) || 0.66, CURVA = "expo.out";   // ritmo próprio, medido na folha
+
+    // Recuo: a imagem inteira vira o cartão; a janela e o fundo chegam por trás.
+    const raio = (M.forma.raio || 20) / S;
+    FX.ft(tl, cartao, { x: 0, y: 0, scale: 1, borderRadius: 0 }, { x: CX, y: CY, scale: S, borderRadius: raio, duration: IDA, ease: CURVA }, FX.nP("recuo"));
+    FX.ft(tl, cartao, { boxShadow: `0 0 0 0px ${FX.rgba(C.line2, 0)}` }, { boxShadow: `0 0 0 ${3 / S}px ${FX.rgba(C.line2, 1)}`, duration: IDA }, FX.nP("recuo"));
+    FX.ft(tl, `#${ID}-fundo`, { opacity: 0 }, { opacity: 1, duration: 0.12 }, FX.nP("recuo"));
+    FX.ft(tl, `#${ID}-janela`, { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: IDA, ease: CURVA }, FX.nP("recuo") + 0.05);
+    const tPronto = tR + IDA * 0.6;
+
+    // Passos: cada um marca na sua palavra, com pulso e brilho no ícone.
+    const passos = FX.$("#" + ID + "-passos");
+    (P.passos || []).forEach((p, i) => {
+      const el = FX.cria("div", "pb-passo", `<div class="pb-ic"><span class="pb-v">${FX.icone("vazio", C.dim, 40)}</span><span class="pb-f">${FX.icone("feito", C.destaque, 40)}</span></div><div class="pb-tx">${FX.esc(p.texto)}</div>`, passos);
+      el.id = `${ID}-p${i}`;
+      const f = el.querySelector(".pb-f");
+      gsap.set(f, { opacity: 0 });
+      FX.ft(tl, el, { opacity: 0, x: dir ? 20 : -20 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, tPronto + i * 0.06);
+      const t0 = Math.max(FX.nP(p.palavra), tPronto + 0.2);
+      FX.ft(tl, f, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, t0);
+      FX.ft(tl, el.querySelector(".pb-ic"), { scale: 1 }, { scale: 1.22, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, t0);
+      FX.ft(tl, el.querySelector(".pb-tx"), { color: C.dim }, { color: C.ink, duration: 0.2 }, t0);
+    });
+
+    // Contador: sobe até o número dito, chegando nele na palavra (só se dito).
+    if (P.contador && P.contador.ate != null) {
+      FX.$("#" + ID + "-crot").textContent = P.contador.rotulo || "";
+      const tN = FX.t(P.contador.palavra);
+      const t0 = Math.max(tPronto, tN - 1.2);
+      FX.ft(tl, `#${ID}-cont`, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25 }, tPronto + 0.1);
+      FX.conta(tl, FX.$("#" + ID + "-num"), P.contador.ate, t0, Math.max(0.3, tN - t0), (v) => String(Math.round(v)) + (P.contador.sufixo || ""));
+    }
+
+    // Linha do tempo com os cortes reais do vídeo e um marcador que corre.
+    const cortes = P.cortes || [];
+    const total = cortes.reduce((a, c) => a + c, 0) || 1;
+    let acc = 0;
+    cortes.forEach((c, i) => {
+      const b = FX.cria("div", "pb-bloco", "", FX.$("#" + ID + "-trilho"));
+      Object.assign(b.style, { left: (acc / total) * 800 + 2 + "px", width: (c / total) * 800 - 4 + "px", background: FX.assunto(null, i) });
+      FX.ft(tl, b, { opacity: 0, scaleX: 0.3, transformOrigin: "0% 50%" }, { opacity: 0.9, scaleX: 1, duration: 0.2, ease: "power2.out" }, tPronto + 0.1 + i * 0.04);
+      acc += c;
+    });
+    FX.ft(tl, `#${ID}-lin`, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25 }, tPronto);
+    FX.ft(tl, `#${ID}-marca`, { x: 0 }, { x: 800, duration: Math.max(0.2, tV - tPronto), ease: "none" }, tPronto);
+
+    // Volta: o cartão cresce de volta à tela cheia (mesma curva) e a janela some por trás.
+    const tVol = FX.nP("volta");
+    ["passos", "cont", "lin"].forEach((k) => tl.to(`#${ID}-${k}`, { opacity: 0, duration: 0.18 }, tVol));
+    tl.to(cartao, { x: 0, y: 0, scale: 1, borderRadius: 0, boxShadow: `0 0 0 0px ${FX.rgba(C.line2, 0)}`, duration: IDA, ease: CURVA }, tVol);
+    tl.to(`#${ID}-janela`, { opacity: 0, scale: 0.96, duration: IDA * 0.6, ease: "power2.in" }, tVol + 0.05);
+    tl.set(`#${ID}-fundo`, { opacity: 0 }, tVol + IDA);
+    if (tVol + IDA > DUR) console.warn("pull-back-reveal: a volta não termina antes do fim da cena");
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

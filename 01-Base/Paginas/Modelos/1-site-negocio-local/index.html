@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-campo="titulo_pagina">Sua Marca · Seu serviço em Sua cidade</title>
+    <meta name="description" content="Descrição curta do seu negócio: o que você faz, para quem e em qual cidade atende." data-campo="descricao_pagina">
+
+    <!-- ================= CONFIGURAÇÃO DA PÁGINA =================
+         Troque aqui o número e a mensagem do WhatsApp: todos os botões com [data-whatsapp] usam estes dois valores. -->
+    <script data-campo="whatsapp_numero">
+        document.documentElement.classList.add('js');
+        window.CONFIG_PAGINA = {
+            whatsapp: '5500000000000', // campo whatsapp_numero: DDI + DDD + número, só dígitos (ex.: 5511999999999)
+        };
+    </script>
+    <script data-campo="whatsapp_mensagem">
+        window.CONFIG_PAGINA.mensagem = 'Olá! Vim pelo site e quero agendar um atendimento.'; // campo whatsapp_mensagem: texto que já aparece escrito no WhatsApp
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Site de negócio local 01 (escuro grafite, destaque vermelho e botões verdes)
+   Site de uma página para negócio local com endereço físico (oficina, loja, clínica, estúdio,
+   academia, salão): cabeçalho fixo, hero com título grande, selos e painel de cards com foto, boas-vindas,
+   por que escolher (4 cards), serviços (7 cards com foto + card de chamada), avaliações do Google,
+   estrutura, sobre nós, mapa e rodapé. Botões abrem o WhatsApp configurado no <head>.
+
+   Tokens:      cores (--cor-principal = cor_principal, vermelho de destaque; --cor-cta = cor_cta, verde dos botões),
+                fundos neutros (--cor-fundo em todas as seções, --cor-superficie, --cor-superficie-2), --cor-estrela, degradês (--grad-*), fontes, escala de texto (--fs-*),
+                espaçamento (--esp-*, --secao-y, --gutter), larguras, raios (--raio-*), sombras, movimento (--dur-*, --ease)
+   Fontes:      Anton SC (todos os títulos, 400) e Geist (texto, botões, números e rótulos: 400 a 700), do Google Fonts
+   Componentes: .marca, .botao (--pequeno, --contorno, --discreto), .titulo-secao, .rotulo, .destaque, .card,
+                .icone-quadrado, .hero__ferramenta (engrenagem animada), .estrelas, .avaliacao, .whatsapp-flutuante
+   Seções:      .cabecalho, .hero (.hero__painel, .hero__selos), .boas-vindas, .diferenciais, .servicos, .avaliacoes,
+                .estrutura, .sobre, .mapa, .rodape
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores que o aluno troca */
+    --cor-principal: #DF3C2F;        /* data-campo="cor_principal": destaques nos títulos, ícones, estrelas, rótulos, card de chamada */
+    --cor-principal-escura: #9F2424; /* fim do degradê de destaque */
+    --cor-sobre-principal: #fff;     /* texto em cima da cor principal */
+    --cor-cta: #439F5A;              /* data-campo="cor_cta": todos os botões de ação (WhatsApp, orçamento) */
+    --cor-sobre-cta: #fff;           /* texto em cima do botão (troque para #000 se o verde novo for claro) */
+
+    /* Derivadas */
+    --cor-principal-brilho: color-mix(in srgb, var(--cor-principal) 38%, transparent); /* luz do card de chamada */
+    --cor-cta-clara: color-mix(in srgb, var(--cor-cta) 86%, #fff);                     /* brilho do degradê do botão */
+    --cor-cta-brilho: color-mix(in srgb, var(--cor-cta) 40%, transparent);              /* luz em volta do botão */
+    --cor-clara: #F3F1F0;            /* cards claros do hero */
+    --cor-clara-2: #E4E2E0;          /* card da foto do hero */
+    --cor-texto-escuro: #1A1B1E;     /* texto sobre os cards claros */
+
+    /* Fundos grafite */
+    /* Uma família só de pretos neutros (sem puxar para marrom ou azul) */
+    --cor-fundo: #141414;            /* fundo de TODAS as seções, cabeçalho rolado e recortes */
+    --cor-superficie: #1C1C1C;       /* painel dos serviços, luz das avaliações, fotos provisórias */
+    --cor-superficie-2: #262626;     /* quadrado dos ícones, avatar */
+    --cor-borda: rgb(255 255 255 / 0.1);   /* borda dos cards */
+    --cor-borda-2: rgb(255 255 255 / 0.07); /* borda do cabeçalho rolado, divisórias do rodapé */
+    --cor-linha: rgb(255 255 255 / 0.16);  /* bordas em cima e embaixo das boas-vindas, divisórias dos itens do hero */
+    --cor-mapa: #E6E8EE;             /* fundo do mapa enquanto carrega */
+    --cor-whatsapp: #0BBB41;
+    --cor-estrela: #FBBC04;          /* estrelas de avaliação: amarelo padrão de UI */         /* botão flutuante */
+
+    /* Texto */
+    --cor-titulo: #fff;
+    --cor-texto: #D9D9DC;
+    --cor-texto-suave: #A6A6AD;
+
+    /* Degradês */
+    --grad-botao: linear-gradient(90deg, var(--cor-cta) 0%, var(--cor-cta-clara) 50%, var(--cor-cta) 100%);
+    --grad-botao-pequeno: linear-gradient(150deg, var(--cor-cta-clara) 0%, var(--cor-cta) 70%);
+    --grad-chamada: linear-gradient(140deg, var(--cor-principal) 0%, var(--cor-principal-escura) 100%);
+    --grad-escuro: linear-gradient(109deg, var(--cor-superficie) 0%, var(--cor-superficie-2) 100%);
+    --grad-card: linear-gradient(160deg, rgb(255 255 255 / 0.035) 0%, rgb(255 255 255 / 0) 60%);
+    --grad-destaque: linear-gradient(100deg, var(--cor-principal) 0%, var(--cor-principal-escura) 130%);
+
+    /* Fontes */
+    --fonte-titulo: "Anton SC", Impact, sans-serif;   /* títulos (só tem peso 400) */
+    --fonte-texto: "Geist", system-ui, sans-serif;
+
+    /* Tamanhos de texto */
+    --fs-h1: clamp(2.75rem, 1.9rem + 3.6vw, 5rem);           /* 44 → 80   título do hero (Anton SC) */
+    --fs-h2: clamp(2.125rem, 1.45rem + 2.4vw, 3.375rem);    /* 34 → 54   títulos de seção */
+    --fs-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);    /* 18 → 21   títulos de card */
+    --fs-numero: clamp(1.25rem, 0.75rem + 2vw, 2.75rem);     /* 20 → 44   números dos cards do hero */
+    --fs-lead: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);      /* 16 → 19   subtítulos, texto das boas-vindas */
+    --fs-corpo: 1rem;                                        /* 16        texto corrido */
+    --fs-card: 0.9375rem;                                    /* 15        texto dos cards */
+    --fs-pequeno: 0.875rem;                                  /* 14        menu, legendas, rodapé */
+    --fs-mini: 0.75rem;                                      /* 12        legendas da faixa, rótulos */
+    --fs-botao: 0.9375rem;                                   /* 15        botões */
+    --fs-marca: 1.375rem;                                    /* 22        marca em texto */
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  --esp-2: 0.5rem;  --esp-3: 0.75rem; --esp-4: 1rem;   --esp-5: 1.5rem;
+    --esp-6: 2rem;     --esp-7: 3rem;    --esp-8: 4rem;    --esp-9: 6rem;
+    --secao-y: clamp(4rem, 2.6rem + 4vw, 7rem);              /* 64 → 112: em cima e embaixo de cada seção */
+    --gutter: clamp(1.25rem, 0.6rem + 2.4vw, 3rem);          /* 20 → 48: margem lateral */
+    --container: 75rem;                                      /* 1200 */
+    --cabecalho-altura: 4.5rem;                              /* 72 */
+    --recorte-altura: clamp(2.25rem, 1.6rem + 2vw, 3.5rem);  /* 36 → 56: abas recortadas (serviços, mapa) */
+    --recorte-inclinacao: clamp(1.75rem, 1rem + 2.5vw, 3.5rem); /* 28 → 56: quanto a aba inclina */
+
+    /* Entrelinha e medida */
+    --lh-titulo: 1.1;
+    --lh-corpo: 1.6;
+    --ls-titulo: 0.01em;      /* Anton SC já é condensada: sem apertar */
+    --ls-numero: -0.03em;     /* números e marca em Geist */
+    --medida-texto: 62ch;
+
+    /* Raios, sombras, botões */
+    --raio-pequeno: 6px;      /* botões */
+    --raio: 15px;             /* cards, ícones, fotos */
+    --raio-painel: 20px;      /* painel dos serviços, cards do hero */
+    --raio-pilula: 999px;
+    --sombra-card: 0 0 69px -12px rgb(0 0 0 / 0.19);
+    --sombra-escura: 0 0 31px 0 rgb(0 0 0 / 0.5);
+    --sombra-botao: 0 0 22px 0 var(--cor-cta-brilho), 0 0 0 1px color-mix(in srgb, var(--cor-cta) 60%, transparent);
+    --botao-altura: 3.25rem;  /* 52 */
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-lenta: 450ms;
+    --dur-entrada: 800ms;
+    --dur-engrenagem: 18s;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 1.875rem;  /* 30 */
+    --desfoque: 10px;
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--cabecalho-altura); }
+body {
+    margin: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { text-wrap: pretty; margin: 0; font-family: var(--fonte-titulo); font-weight: 400; line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); color: var(--cor-titulo); }
+p { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+strong, b { font-weight: 700; color: var(--cor-titulo); }
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.secao { padding-block: var(--secao-y); }
+.centro { text-align: center; }
+
+/* ==================== 3. COMPONENTES ==================== */
+/* --- Marca em texto (cabeçalho e rodapé) --- */
+.marca { font-family: var(--fonte-texto); font-size: var(--fs-marca); font-weight: 700; letter-spacing: var(--ls-numero); line-height: 1; color: var(--cor-titulo); text-decoration: none; white-space: nowrap; }
+.marca span { color: var(--cor-principal); }
+
+/* --- Botão (hero, diferenciais, serviços, avaliações, sobre) --- */
+.botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+    min-height: var(--botao-altura);
+    padding: var(--esp-3) var(--esp-6);
+    border: 0; border-radius: var(--raio-pequeno);
+    background: var(--grad-botao); background-size: 200% 100%; background-position: 0 0;
+    color: var(--cor-sobre-cta);
+    font-family: var(--fonte-texto); font-size: var(--fs-botao); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2;
+    text-align: center; text-decoration: none;
+    box-shadow: var(--sombra-botao);
+    cursor: pointer;
+    transition: transform var(--dur-rapida) var(--ease), filter var(--dur-rapida) var(--ease), background-position var(--dur-lenta) var(--ease);
+}
+.botao svg { width: 1.0625rem; height: 1.0625rem; flex: none; fill: currentColor; }
+.botao:hover { background-position: 100% 0; filter: brightness(1.04); }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 2px solid var(--cor-cta); outline-offset: 4px; }
+/* pequeno: "Orçamento" do cabeçalho */
+.botao--pequeno { min-height: 2.75rem; padding: var(--esp-2) var(--esp-5); background: var(--grad-botao-pequeno); font-size: var(--fs-pequeno); box-shadow: none; }
+/* contorno: telefone do cabeçalho */
+.botao--contorno { min-height: 2.75rem; padding: var(--esp-2) var(--esp-5); background: transparent; border: 1px solid rgb(255 255 255 / 0.35); color: #fff; font-size: var(--fs-pequeno); box-shadow: none; }
+.botao--contorno:hover { background: rgb(255 255 255 / 0.08); filter: none; }
+/* discreto: botão secundário do hero (sem fundo, ícone num círculo translúcido) */
+.botao--discreto { gap: var(--esp-3); padding: var(--esp-2) var(--esp-4) var(--esp-2) var(--esp-1); background: transparent; color: var(--cor-texto); font-weight: 500; box-shadow: none; }
+.botao--discreto:hover { background: transparent; color: #fff; filter: none; }
+.botao--discreto:focus-visible { outline-color: #fff; }
+.botao__circulo { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--cor-linha); background: rgb(255 255 255 / 0.06); color: #fff; transition: background var(--dur-rapida); }
+.botao--discreto:hover .botao__circulo { background: rgb(255 255 255 / 0.14); }
+.botao--discreto .botao__circulo svg { width: 0.75rem; height: 0.75rem; }
+/* pulso: anel verde que sai do botão principal (os botões do cabeçalho e o discreto não pulsam) */
+.botao:not(.botao--pequeno, .botao--contorno, .botao--discreto) { animation: pulso 2.2s var(--ease) infinite; }
+.botao:not(.botao--pequeno, .botao--contorno, .botao--discreto):hover { animation-play-state: paused; }
+@keyframes pulso {
+    0%   { box-shadow: var(--sombra-botao), 0 0 0 0 color-mix(in srgb, var(--cor-cta) 55%, transparent); }
+    70%  { box-shadow: var(--sombra-botao), 0 0 0 0.875rem color-mix(in srgb, var(--cor-cta) 0%, transparent); }
+    100% { box-shadow: var(--sombra-botao), 0 0 0 0 color-mix(in srgb, var(--cor-cta) 0%, transparent); }
+}
+.botao-area { margin-top: var(--esp-7); display: flex; justify-content: center; }
+
+/* --- Títulos de seção (diferenciais, serviços, avaliações, estrutura, sobre) --- */
+.titulo-secao { font-size: var(--fs-h2); }
+.titulo-secao--centro { text-align: center; margin-inline: auto; max-width: 30ch; }
+.rotulo + .titulo-secao { margin-top: var(--esp-3); }
+.destaque { background: var(--grad-destaque); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+
+/* --- Rótulo pequeno em maiúsculas (serviços, avaliações, sobre) --- */
+.rotulo { display: inline-block; font-family: var(--fonte-texto); font-size: var(--fs-mini); font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cor-principal); }
+
+/* --- Card escuro com borda fina (diferenciais, serviços, avaliações, estrutura) --- */
+.card {
+    position: relative;
+    padding: var(--esp-5);
+    border: 1px solid var(--cor-borda); border-radius: var(--raio);
+    background: var(--grad-card);
+    box-shadow: var(--sombra-card);
+}
+.card__titulo { font-size: var(--fs-h3); margin-bottom: var(--esp-3); }
+.card__texto { font-size: var(--fs-card); color: var(--cor-texto); }
+
+/* --- Ícone num quadrado arredondado (cards dos diferenciais) --- */
+.icone-quadrado { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: var(--raio); background: var(--cor-superficie-2); color: var(--cor-principal); }
+.icone-quadrado svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* --- Estrelas (cards do hero e avaliações) --- */
+.estrelas { display: inline-flex; gap: 2px; color: var(--cor-estrela); }
+.estrelas svg { width: 0.9375rem; height: 0.9375rem; fill: currentColor; }
+
+/* --- Card de avaliação (avaliações) --- */
+.avaliacao { display: flex; flex-direction: column; gap: var(--esp-3); }
+.avaliacao__topo { display: flex; align-items: center; gap: var(--esp-3); }
+.avaliacao__avatar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; border-radius: 50%; background: var(--cor-superficie-2); color: var(--cor-principal); font-family: var(--fonte-titulo); font-weight: 600; }
+.avaliacao__nome { font-family: var(--fonte-texto); font-weight: 600; color: var(--cor-titulo); font-size: var(--fs-corpo); line-height: 1.3; }
+.avaliacao__data { font-size: var(--fs-mini); color: var(--cor-texto-suave); }
+.avaliacao__google { width: 1.25rem; height: 1.25rem; margin-left: auto; flex: none; }
+
+/* --- Botão flutuante do WhatsApp (todas as telas) --- */
+.whatsapp-flutuante {
+    position: fixed; right: var(--esp-5); bottom: var(--esp-5); z-index: 40;
+    display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%;
+    background: var(--cor-whatsapp); color: #fff; box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+    transition: transform var(--dur-rapida) var(--ease);
+}
+.whatsapp-flutuante svg { width: 1.75rem; height: 1.75rem; fill: currentColor; }
+.whatsapp-flutuante:hover { transform: scale(1.06); }
+.whatsapp-flutuante:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ==================== 4. SEÇÕES ==================== */
+/* --- Cabeçalho (fixo; escurece ao rolar) --- */
+.cabecalho { position: fixed; inset: 0 0 auto; z-index: 50; transition: background-color var(--dur-lenta) var(--ease), border-color var(--dur-lenta) var(--ease); border-bottom: 1px solid transparent; }
+.cabecalho--rolado { background: color-mix(in srgb, var(--cor-fundo) 88%, transparent); border-bottom-color: var(--cor-borda-2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.cabecalho__linha { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-4); min-height: var(--cabecalho-altura); }
+.cabecalho__menu { display: none; }
+.cabecalho__menu ul { display: flex; gap: var(--esp-6); margin: 0; padding: 0; list-style: none; }
+.cabecalho__menu a { display: inline-flex; align-items: center; min-height: 3rem; font-size: var(--fs-pequeno); color: #fff; text-decoration: none; opacity: 0.85; transition: opacity var(--dur-rapida); }
+.cabecalho__menu a:hover { opacity: 1; color: var(--cor-principal); }
+.cabecalho__acoes { display: flex; align-items: center; gap: var(--esp-3); }
+.cabecalho__acoes .botao--contorno { display: none; }
+.cabecalho__acoes svg { width: 0.9375rem; height: 0.9375rem; }
+@media (min-width: 1024px) {
+    .cabecalho__linha { display: grid; grid-template-columns: 1fr auto 1fr; }   /* menu no centro exato da tela */
+    .cabecalho__acoes { justify-self: end; }
+    .cabecalho__menu { display: block; }
+    .cabecalho__acoes .botao--contorno { display: inline-flex; }
+}
+
+/* --- Hero (fundo escuro com grade e luzes, texto à esquerda, painel de cards com foto à direita) --- */
+.hero { position: relative; isolation: isolate; overflow: clip; padding-top: calc(var(--cabecalho-altura) + var(--esp-7)); padding-bottom: var(--secao-y);
+    background: var(--cor-fundo); }   /* mesma cor das boas-vindas: só a grade some em degradê, sem corte entre as seções */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;   /* grade de linhas finas, que some em degradê embaixo */
+    background-image: linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 5.5rem 5.5rem; background-position: center top;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%); }
+.hero__grade { display: grid; gap: var(--esp-8); align-items: center; }
+.hero__titulo { font-family: var(--fonte-titulo); font-size: var(--fs-h1); font-weight: 400; line-height: 1.02; letter-spacing: var(--ls-titulo); text-transform: uppercase; }
+.hero__subtitulo { margin-top: var(--esp-5); max-width: 30rem; font-size: var(--fs-lead); color: var(--cor-texto); }
+.hero__botoes { display: flex; flex-wrap: wrap; gap: var(--esp-3); margin-top: var(--esp-6); }
+.hero__botoes .botao { width: 100%; }   /* celular: botão na largura toda */
+.hero__botoes .botao--discreto { display: none; }   /* celular: só o botão principal */
+.hero__selos { display: grid; grid-template-columns: max-content max-content minmax(0, max-content); margin-top: var(--esp-5); }   /* 3 itens numa linha em todas as telas */
+.hero__item { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding-inline: var(--esp-3); line-height: 1.2; }
+.hero__item:first-child { padding-left: 0; }
+.hero__item + .hero__item { border-left: 1px solid var(--cor-linha); }
+.hero__item-valor { font-family: var(--fonte-texto); font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem); font-weight: 600; color: var(--cor-titulo); letter-spacing: var(--ls-numero); }
+.hero__item-valor--pequeno { font-size: var(--fs-mini); }
+.hero__item-legenda { font-size: var(--fs-mini); color: var(--cor-texto); }
+.hero__item--google { flex-direction: row; align-items: center; gap: var(--esp-2); }
+.hero__item--google svg.g { width: 1.375rem; height: 1.375rem; flex: none; }
+.hero__item--google > span { display: flex; flex-direction: column; gap: 2px; }   /* celular: estrelas embaixo da nota */
+@media (min-width: 768px) {
+    .hero__botoes .botao { width: auto; }
+    .hero__botoes .botao--discreto { display: inline-flex; }
+    .hero__selos { margin-top: var(--esp-6); }
+    .hero__item { padding-inline: var(--esp-5); }
+    .hero__item-valor--pequeno { font-size: var(--fs-pequeno); }
+    .hero__item--google > span { flex-direction: row; align-items: center; gap: var(--esp-2); }
+}
+/* painel: 2 cards de números em cima e o card da foto embaixo */
+.hero__painel { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-3); }
+.hero__card { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--esp-1); min-height: 8.5rem; padding: var(--esp-4); border-radius: var(--raio-painel); }
+.hero__card--claro { background: var(--cor-clara); color: var(--cor-texto-escuro); }
+.hero__card--destaque { background: var(--grad-chamada); color: var(--cor-sobre-principal); }
+.hero__numero { white-space: nowrap; display: block; font-family: var(--fonte-texto); font-size: var(--fs-numero); font-weight: 600; line-height: 1; letter-spacing: var(--ls-numero); }
+.hero__card-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-2); margin-bottom: auto; padding-bottom: var(--esp-3); }
+.hero__card-topo svg.g { width: 1.75rem; height: 1.75rem; flex: none; }
+.hero__card-topo .estrelas svg { width: 0.875rem; height: 0.875rem; }
+.hero__card-icone { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: rgb(255 255 255 / 0.16); }
+.hero__card-icone svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.hero__legenda { font-size: var(--fs-card); line-height: 1.35; }
+.hero__card--claro .hero__legenda { color: color-mix(in srgb, var(--cor-texto-escuro) 80%, transparent); }
+.hero__card--destaque .hero__legenda { color: color-mix(in srgb, var(--cor-sobre-principal) 85%, transparent); }
+.hero__foto-card { position: relative; grid-column: 1 / -1; aspect-ratio: 16 / 11; border-radius: var(--raio-painel); background: var(--cor-clara-2); overflow: clip; }
+.hero__foto-card::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 70%; aspect-ratio: 1; translate: -50% 18%; border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 255 255 / 0.9) 0%, rgb(255 255 255 / 0) 70%); pointer-events: none; }
+.hero__foto { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: var(--raio-painel); object-fit: cover; }
+/* Engrenagem decorativa ao lado do carro; loop apenas enquanto visível. */
+.hero__ferramenta { position: absolute; right: var(--esp-4); bottom: var(--esp-4); display: grid; place-items: center; width: clamp(4.25rem, 7vw, 6rem); aspect-ratio: 1; border-radius: var(--raio-painel); background: var(--grad-chamada); color: var(--cor-sobre-principal); box-shadow: var(--sombra-escura); border: 1px solid rgb(255 255 255 / 0.2); }
+.hero__ferramenta svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; animation: engrenagem var(--dur-engrenagem) linear infinite; animation-play-state: paused; }
+.hero__ferramenta.em-tela svg { animation-play-state: running; }
+@keyframes engrenagem { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .hero__ferramenta svg { animation: none; } }
+@media (min-width: 1024px) {
+    .hero { min-height: 92svh; display: flex; align-items: center; }
+    .hero__grade { grid-template-columns: 1.15fr 0.9fr; gap: var(--esp-8); }
+    .hero__card { min-height: 9.5rem; padding: var(--esp-5) var(--esp-6); }
+}
+
+/* --- Boas-vindas (fundo grafite mais escuro, título à esquerda e texto à direita) --- */
+.boas-vindas { padding-top: calc(var(--secao-y) * 0.5); }   /* continua o hero, no mesmo fundo */
+.boas-vindas__grade { display: grid; gap: var(--esp-5); align-items: center; padding-block: var(--esp-7); border-block: 1px solid var(--cor-linha); text-align: center; }   /* bordas em cima e embaixo da grade; título e texto centralizados na vertical */
+.boas-vindas__titulo { font-size: var(--fs-h2); }
+.boas-vindas__texto { font-size: var(--fs-lead); color: var(--cor-texto); }
+@media (min-width: 768px) {
+    .boas-vindas__grade { grid-template-columns: 1fr 1fr; gap: var(--esp-8); padding-block: var(--esp-8); text-align: left; }
+}
+
+/* --- Por que escolher (4 cards com ícone) --- */
+.diferenciais__grade { display: grid; gap: var(--esp-4); margin-top: var(--esp-7); }
+.diferenciais .card { display: flex; flex-direction: column; gap: var(--esp-6); }
+.diferenciais .card__titulo { font-size: var(--fs-h3); margin-bottom: var(--esp-3); }
+/* títulos dos cards em Geist, para leitura (o card de chamada dos serviços continua em Anton SC) */
+:is(.diferenciais, .servico:not(.servico--chamada)) .card__titulo { font-family: var(--fonte-texto); font-weight: 600; letter-spacing: var(--ls-numero); }
+@media (min-width: 640px) { .diferenciais__grade { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .diferenciais__grade { grid-template-columns: repeat(4, 1fr); gap: var(--esp-5); } }
+
+/* --- Serviços (painel grafite com aba "Serviços" no canto e recorte embaixo) --- */
+.servicos { padding-top: calc(var(--recorte-altura) + var(--esp-4)); }
+.servicos__painel { position: relative; padding-top: var(--secao-y); padding-bottom: calc(var(--secao-y) + var(--recorte-altura)); background: var(--cor-superficie); }   /* largura total; embaixo soma a altura do recorte, para o respiro visível ficar igual ao de cima */
+.servicos__painel .rotulo { line-height: 1; }
+.servicos__aba { position: absolute; right: 0; bottom: 100%; display: flex; align-items: center; justify-content: center;
+    width: min(60%, 34rem); height: var(--recorte-altura); background: var(--cor-superficie);
+    clip-path: polygon(var(--recorte-inclinacao) 0, 100% 0, 100% 100%, 0 100%); }   /* só a forma da aba; o rótulo fica acima do título */
+.servicos__recorte { position: absolute; left: 0; bottom: 0; width: min(45%, 26rem); height: var(--recorte-altura); background: var(--cor-fundo);
+    clip-path: polygon(0 0, calc(100% - var(--recorte-inclinacao)) 0, 100% 100%, 0 100%); }
+.servicos__grade { display: grid; gap: var(--esp-4); margin-top: var(--esp-7); }
+.servico { display: flex; flex-direction: column; padding: var(--esp-3) var(--esp-3) var(--esp-5); background: var(--cor-fundo); background-image: var(--grad-card); }
+.servico__imagem { --proporcao: 4 / 3; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--raio) - 5px); }
+.servico .card__titulo { margin: var(--esp-4) var(--esp-2) var(--esp-2); }
+.servico .card__texto { margin-inline: var(--esp-2); }
+/* card de chamada (o 8º da grade) */
+.servico--chamada { justify-content: center; gap: var(--esp-4); padding: var(--esp-6) var(--esp-5); border: 0; background: var(--grad-chamada); box-shadow: 0 0 40px -8px var(--cor-principal-brilho); }
+.servico--chamada .card__titulo { margin: 0; color: var(--cor-sobre-principal); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); }
+.servico--chamada .card__texto { margin: 0; color: color-mix(in srgb, var(--cor-sobre-principal) 78%, transparent); }
+.servico--chamada .card__texto strong { color: var(--cor-sobre-principal); }
+.servico--chamada .botao { margin-top: var(--esp-3); width: 100%; }
+@media (max-width: 639px) {   /* celular: foto pequena à esquerda e texto à direita, para a lista não ficar longa */
+    .servico:not(.servico--chamada) { display: grid; grid-template-columns: 6.5rem 1fr; column-gap: var(--esp-4); align-items: start; padding: var(--esp-3); }
+    .servico .servico__imagem { grid-row: span 2; aspect-ratio: 1; }
+    .servico .servico__imagem span { display: none; }
+    .servico:not(.servico--chamada) .card__titulo { margin: var(--esp-1) 0 var(--esp-1); }
+    .servico:not(.servico--chamada) .card__texto { margin: 0; }
+}
+@media (min-width: 640px) { .servicos__grade { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .servicos__grade { grid-template-columns: repeat(4, 1fr); gap: var(--esp-5); } }
+
+/* --- Avaliações (luz radial no centro, nota do Google e 3 cards) --- */
+.avaliacoes { background: radial-gradient(ellipse at center, var(--cor-superficie) 0%, transparent 55%); }
+.avaliacoes__resumo { display: inline-flex; align-items: center; gap: var(--esp-3); margin-top: var(--esp-5); padding: var(--esp-3) var(--esp-5);
+    border: 1px solid var(--cor-borda); border-radius: var(--raio-pilula); background: var(--grad-escuro); box-shadow: var(--sombra-escura); }
+.avaliacoes__resumo svg.g { width: 1.375rem; height: 1.375rem; }
+.avaliacoes__nota { font-family: var(--fonte-texto); font-size: 1.25rem; font-weight: 600; color: var(--cor-titulo); }
+.avaliacoes__total { font-size: var(--fs-pequeno); color: var(--cor-texto-suave); }
+.avaliacoes__grade { display: grid; gap: var(--esp-4); margin-top: var(--esp-7); text-align: left; }
+@media (min-width: 768px) { .avaliacoes__grade { grid-template-columns: repeat(3, 1fr); gap: var(--esp-5); } }
+
+/* --- Estrutura (foto grande com card de texto por cima à direita) --- */
+.estrutura { padding-top: 0; }
+.estrutura__bloco { position: relative; display: grid; border: 1px solid var(--cor-borda); border-radius: var(--raio); box-shadow: var(--sombra-card); overflow: clip; }
+.estrutura__foto { --proporcao: 4 / 3; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+.estrutura__card { margin: calc(var(--esp-7) * -1) var(--esp-4) var(--esp-4); position: relative; background: var(--cor-fundo); }
+.estrutura__card .titulo-secao { margin-bottom: var(--esp-5); }
+.estrutura__lista { display: grid; gap: var(--esp-4); margin: 0; padding: 0; list-style: none; font-size: var(--fs-card); }
+@media (min-width: 1024px) {
+    .estrutura__bloco { min-height: 33rem; overflow: visible; }
+    .estrutura__foto { position: absolute; inset: 0; aspect-ratio: auto; border-radius: var(--raio); }
+    .estrutura__card { position: absolute; right: calc(var(--esp-5) * -1); top: calc(var(--esp-5) * -1); width: 24rem; margin: 0; padding: var(--esp-7) var(--esp-6);
+        background: color-mix(in srgb, var(--cor-fundo) 92%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+}
+
+/* --- Sobre nós (texto à esquerda, foto à direita) --- */
+.sobre { padding-top: 0; }
+.sobre__grade { display: grid; gap: var(--esp-7); align-items: center; }
+.sobre__texto { display: grid; gap: var(--esp-4); margin-top: var(--esp-5); color: var(--cor-texto); max-width: var(--medida-texto); }
+.sobre .botao { margin-top: var(--esp-6); }
+.sobre__visual { position: relative; }
+.sobre__foto { --proporcao: 4 / 5; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio); border: 1px solid var(--cor-borda); }
+.sobre__selo { position: absolute; left: var(--esp-4); bottom: var(--esp-4); padding: var(--esp-3) var(--esp-5); border-radius: var(--raio-pequeno); background: var(--grad-escuro); border: 1px solid var(--cor-borda); box-shadow: var(--sombra-escura); }
+@media (min-width: 1024px) {
+    .sobre__grade { grid-template-columns: 1.15fr 0.85fr; gap: var(--esp-9); }
+    .sobre__selo { left: calc(var(--esp-6) * -1); bottom: var(--esp-7); }
+}
+
+/* --- Mapa (largura total, com abas grafite recortadas em cima e embaixo) --- */
+.mapa { position: relative; height: clamp(22rem, 18rem + 12vw, 30rem); background: var(--cor-mapa); }
+.mapa iframe { display: block; width: 100%; height: 100%; border: 0; }
+.mapa__recorte { position: absolute; z-index: 1; height: var(--recorte-altura); width: min(40%, 22rem); background: var(--cor-fundo); pointer-events: none; }
+.mapa__recorte--cima { top: 0; right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, var(--recorte-inclinacao) 100%); }
+.mapa__recorte--baixo { bottom: 0; left: 0; clip-path: polygon(0 0, calc(100% - var(--recorte-inclinacao)) 0, 100% 100%, 0 100%); }
+
+/* --- Rodapé (marca e direitos, endereço e horário) --- */
+.rodape { padding-block: var(--esp-8) var(--esp-9); font-size: var(--fs-pequeno); }
+.rodape__grade { display: grid; gap: var(--esp-6); text-align: center; justify-items: center; }
+.rodape__marca { display: grid; gap: var(--esp-3); justify-items: center; }
+.rodape__direitos { color: var(--cor-texto-suave); }
+.rodape__titulo { font-family: var(--fonte-texto); font-size: var(--fs-corpo); font-weight: 600; color: var(--cor-titulo); margin-bottom: var(--esp-1); }
+.rodape__bloco + .rodape__bloco { padding-top: var(--esp-6); border-top: 1px solid var(--cor-borda-2); }
+@media (min-width: 768px) {
+    .rodape__grade { grid-template-columns: 1.3fr 1fr auto; align-items: center; text-align: left; justify-items: start; }
+    .rodape__marca { justify-items: start; }
+    .rodape__bloco + .rodape__bloco { padding-top: 0; border-top: 0; padding-left: var(--esp-6); border-left: 1px solid var(--cor-borda-2); }
+}
+
+/* ==================== 5. ANIMAÇÕES ==================== */
+/* Entrada de elementos: entra uma vez, desfocado, vindo de um dos lados ([data-entrada="esquerda|direita|baixo|cima"]). */
+[data-entrada], [data-entrada-grupo] > * { --dx: 0px; --dy: var(--deslocamento); }
+:is([data-entrada="esquerda"], [data-entrada-grupo="esquerda"] > *) { --dx: calc(var(--deslocamento) * -1); --dy: 0px; }
+:is([data-entrada="direita"], [data-entrada-grupo="direita"] > *) { --dx: var(--deslocamento); --dy: 0px; }
+:is([data-entrada="cima"], [data-entrada-grupo="cima"] > *) { --dx: 0px; --dy: calc(var(--deslocamento) * -1); }
+.js :is([data-entrada], [data-entrada-grupo] > *) {
+    opacity: 0; filter: blur(var(--desfoque)); transform: translate(var(--dx), var(--dy));
+    transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+    transition-delay: var(--atraso, 0ms);
+}
+.js :is([data-entrada], [data-entrada-grupo] > *).entrou { opacity: 1; filter: none; transform: none; }
+/* Parallax: [data-paralaxe="velocidade"] acompanha a rolagem em velocidade própria. Usa a propriedade translate
+   (separada do transform da entrada), então as duas animações convivem no mesmo elemento. O JS calcula --paralaxe-y. */
+[data-paralaxe] { translate: 0 var(--paralaxe-y, 0px); will-change: translate; }
+@media (prefers-reduced-motion: reduce) {
+    [data-paralaxe] { translate: none; }
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+    .js :is([data-entrada], [data-entrada-grupo] > *) { opacity: 1; filter: none; transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Ícones usados na página -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icone-whatsapp" viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.4 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5zM12 20a8.9 8.9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-2.9-.2-.3A9 9 0 1 1 12 20zm4.9-6.7c-.3-.1-1.6-.8-1.8-.9s-.4-.1-.6.1-.7.9-.8 1-.3.2-.6.1a7.3 7.3 0 0 1-3.6-3.2c-.3-.5.3-.4.8-1.3a.5.5 0 0 0 0-.5l-.8-2c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></symbol>
+    <symbol id="icone-telefone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></symbol>
+    <symbol id="icone-estrela" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol>
+    <symbol id="icone-google" viewBox="0 0 512 512"><path fill="#FBBB00" d="M113.47 309.408 95.648 375.94l-65.139 1.378C11.042 341.211 0 299.9 0 256c0-42.451 10.324-82.483 28.624-117.732h.014l57.992 10.632 25.404 57.644c-5.317 15.501-8.215 32.141-8.215 49.456 0 18.792 3.404 36.797 9.649 53.408z"/><path fill="#518EF8" d="M507.527 208.176C510.467 223.662 512 239.655 512 256c0 18.328-1.927 36.206-5.598 53.451-12.462 58.683-45.025 109.925-90.134 146.187l-.014-.014-73.044-3.727-10.338-64.535c29.932-17.554 53.324-45.025 65.646-77.911h-136.89V208.176h138.887z"/><path fill="#28B446" d="m416.253 455.624.014.014C372.396 490.901 316.666 512 256 512c-97.491 0-182.252-54.491-225.491-134.681l82.961-67.91c21.619 57.698 77.278 98.771 142.53 98.771 28.047 0 54.323-7.582 76.87-20.818z"/><path fill="#F14336" d="m419.404 58.936-82.933 67.896c-23.335-14.586-50.919-23.012-80.471-23.012-66.729 0-123.429 42.957-143.965 102.724l-83.397-68.276h-.014C71.23 56.123 157.06 0 256 0c62.115 0 119.068 22.126 163.404 58.936z"/></symbol>
+    <symbol id="icone-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></symbol>
+    <symbol id="icone-foto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></symbol>
+    <symbol id="icone-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="icone-raio" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="icone-coroa" viewBox="0 0 24 24"><path d="m3 7 4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></symbol>
+    <symbol id="icone-predio" viewBox="0 0 24 24"><path d="M4 21V5l8-3v19M12 9l8 3v9M2 21h20M8 8v.01M8 12v.01M8 16v.01M16 15v.01M16 18v.01"/></symbol>
+</svg>
+
+<!-- ================= CABEÇALHO ================= -->
+<header class="cabecalho" data-cabecalho>
+    <div class="container cabecalho__linha">
+        <!-- Marca em texto: troque por <img src="img/logo.webp" ...> se tiver logo (mantenha o data-campo) -->
+        <a class="marca" href="#inicio" data-campo="logo">Sua<span>Marca</span></a>
+        <nav class="cabecalho__menu" aria-label="Menu principal">
+            <ul>
+                <li><a href="#inicio" data-campo="menu_1">Início</a></li>
+                <li><a href="#servicos" data-campo="menu_2">Serviços</a></li>
+                <li><a href="#sobre-nos" data-campo="menu_3">Sobre nós</a></li>
+                <li><a href="#localizacao" data-campo="menu_4">Localização</a></li>
+            </ul>
+        </nav>
+        <div class="cabecalho__acoes">
+            <a class="botao botao--contorno" href="tel:+550000000000" data-campo="telefone_link">
+                <svg aria-hidden="true"><use href="#icone-telefone"/></svg>
+                <span data-campo="telefone_texto">(00) 0000-0000</span>
+            </a>
+            <a class="botao botao--pequeno" href="#" data-whatsapp target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                <span data-campo="botao_cabecalho">Orçamento</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!-- ================= SEÇÃO 1 · HERO ================= -->
+<section class="hero" id="inicio">
+    <div class="container hero__grade">
+        <div class="hero__conteudo">
+            <h1 class="hero__titulo" data-entrada data-campo="hero_titulo">A <span class="destaque">maior referência</span> em Seu Serviço de Sua Cidade</h1>
+            <p class="hero__subtitulo" data-entrada style="--atraso: 100ms" data-campo="hero_subtitulo">Atendimento, qualidade e agilidade – <strong>serviço de alto padrão</strong> <u>para você</u> com quem vive esse trabalho todos os dias.</p>
+            <div class="hero__botoes" data-entrada style="--atraso: 200ms">
+                <a class="botao" href="#" data-whatsapp target="_blank" rel="noopener">
+                    <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                    <span data-campo="botao_texto_1">Agendar atendimento</span>
+                </a>
+                <a class="botao botao--discreto" href="#servicos" data-campo="botao_secundario_link">
+                    <span class="botao__circulo"><svg aria-hidden="true"><use href="#icone-play"/></svg></span>
+                    <span data-campo="botao_secundario_texto">Serviços</span>
+                </a>
+            </div>
+            <div class="hero__selos" data-entrada-grupo data-passo="100">
+                <div class="hero__item">
+                    <span class="hero__item-valor" data-campo="numero_1_valor">+ 10 anos</span>
+                    <span class="hero__item-legenda" data-campo="numero_1_legenda">de experiência</span>
+                </div>
+                <div class="hero__item hero__item--google">
+                    <svg class="g" aria-hidden="true"><use href="#icone-google"/></svg>
+                    <span><span class="hero__item-valor" data-campo="numero_2_valor">4,9</span>
+                        <span class="estrelas" aria-label="5 estrelas"><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg></span></span>
+                </div>
+                <div class="hero__item">
+                    <span class="hero__item-legenda" data-campo="horario_legenda">Horário de funcionamento</span>
+                    <span class="hero__item-valor hero__item-valor--pequeno" data-campo="horario_valor">Seg. a sex.: 8h às 18h</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero__painel" data-entrada-grupo="direita" data-passo="120">
+            <div class="hero__card hero__card--claro" data-paralaxe="0.1">
+                <div class="hero__card-topo">
+                    <svg class="g" aria-hidden="true"><use href="#icone-google"/></svg>
+                    <span class="estrelas" aria-label="5 estrelas"><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg></span>
+                </div>
+                <span class="hero__numero" data-campo="card_1_valor">4,9</span>
+                <span class="hero__legenda" data-campo="card_1_legenda">Avaliações no Google</span>
+            </div>
+            <div class="hero__card hero__card--destaque" data-paralaxe="0.18">
+                <div class="hero__card-topo"><span class="hero__card-icone" aria-hidden="true"><svg><use href="#icone-coroa"/></svg></span></div>
+                <span class="hero__numero" data-campo="card_2_valor">+ 10 anos</span>
+                <span class="hero__legenda" data-campo="card_2_legenda">de experiência</span>
+            </div>
+            <div class="hero__foto-card" data-paralaxe="0.05">
+                
+                <!-- ORIENTAÇÃO DE TROCA · img/hero-carro.webp: imagem ilustrativa gerada com IA. Para personalizar, siga gerar-imagens.md; preserve proporção, data-campo e enquadramento responsivo. -->
+                <img class="hero__foto" src="img/hero-carro.webp" width="1248" height="832" alt="Carro de passeio moderno no interior de uma oficina mecânica" fetchpriority="high" data-campo="hero_imagem">
+                
+                <div class="hero__ferramenta" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="m9.5 2-.6 2.4-1.7 1L4.8 5l-2.5 4.3L4 11v2l-1.7 1.7L4.8 19l2.4-.4 1.7 1 .6 2.4h5l.6-2.4 1.7-1 2.4.4 2.5-4.3L20 13v-2l1.7-1.7L19.2 5l-2.4.4-1.7-1L14.5 2Z"/><circle cx="12" cy="12" r="3.5"/></svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 2 · BOAS-VINDAS ================= -->
+<section class="secao boas-vindas">
+    <div class="container">
+      <div class="boas-vindas__grade">
+        <h2 class="boas-vindas__titulo" data-entrada="esquerda" data-campo="boas_vindas_titulo">Seja bem-vindo à <span class="destaque">Sua Marca</span></h2>
+        <p class="boas-vindas__texto" data-entrada="direita" data-campo="boas_vindas_texto">Referência na região para quem busca <strong>excelência em Seu Serviço.</strong> Com mais de 10 anos de experiência, oferecemos soluções sob medida para garantir qualidade, agilidade e segurança em cada atendimento.</p>
+      </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 3 · POR QUE ESCOLHER ================= -->
+<section class="secao diferenciais">
+    <div class="container">
+        <h2 class="titulo-secao titulo-secao--centro" data-entrada data-campo="diferenciais_titulo">Por que escolher a <span class="destaque">Sua Marca?</span></h2>
+        <div class="diferenciais__grade" data-entrada-grupo data-passo="120">
+            <article class="card">
+                <span class="icone-quadrado"><svg aria-hidden="true"><use href="#icone-alvo"/></svg></span>
+                <div>
+                    <h3 class="card__titulo" data-campo="diferencial_titulo_1">Especialistas no que fazem</h3>
+                    <p class="card__texto" data-campo="diferencial_texto_1">Não fazemos de tudo um pouco. Fazemos o nosso serviço todos os dias, com foco total.</p>
+                </div>
+            </article>
+            <article class="card">
+                <span class="icone-quadrado"><svg aria-hidden="true"><use href="#icone-raio"/></svg></span>
+                <div>
+                    <h3 class="card__titulo" data-campo="diferencial_titulo_2">Atendimento rápido</h3>
+                    <p class="card__texto" data-campo="diferencial_texto_2">Avaliamos o seu caso na hora, com precisão e transparência no orçamento.</p>
+                </div>
+            </article>
+            <article class="card">
+                <span class="icone-quadrado"><svg aria-hidden="true"><use href="#icone-coroa"/></svg></span>
+                <div>
+                    <h3 class="card__titulo" data-campo="diferencial_titulo_3">Atendimento premium</h3>
+                    <p class="card__texto" data-campo="diferencial_texto_3">Serviço consultivo e uma experiência diferenciada para cada cliente.</p>
+                </div>
+            </article>
+            <article class="card">
+                <span class="icone-quadrado"><svg aria-hidden="true"><use href="#icone-predio"/></svg></span>
+                <div>
+                    <h3 class="card__titulo" data-campo="diferencial_titulo_4">Estrutura de alto padrão</h3>
+                    <p class="card__texto" data-campo="diferencial_texto_4">Espaço moderno e bem equipado, pensado para o seu conforto.</p>
+                </div>
+            </article>
+        </div>
+        <div class="botao-area" data-entrada>
+            <a class="botao" href="#" data-whatsapp target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                <span data-campo="botao_texto_2">Agendar atendimento</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 4 · SERVIÇOS ================= -->
+
+<section class="servicos" id="servicos">
+        <div class="servicos__painel">
+            <div class="servicos__aba" aria-hidden="true"></div>
+            <div class="container">
+                <div class="centro"><span class="rotulo" data-entrada="cima" data-campo="servicos_rotulo">Serviços</span></div>
+                <h2 class="titulo-secao titulo-secao--centro" data-entrada data-campo="servicos_titulo">Alguns dos <span class="destaque">nossos serviços</span></h2>
+                <div class="servicos__grade" data-entrada-grupo data-passo="80">
+                    <article class="card servico">
+                        <!-- ORIENTAÇÃO DE TROCA · img/servico-revisao.webp: imagem ilustrativa gerada com IA. Para personalizar, siga gerar-imagens.md; preserve proporção, data-campo e enquadramento responsivo. -->
+                <img class="servico__imagem" src="img/servico-revisao.webp" width="1152" height="864" alt="Motor de um carro durante revisão automotiva" loading="lazy" decoding="async" data-campo="servico_imagem_1">
+                        <h3 class="card__titulo" data-campo="servico_titulo_1">Serviço principal</h3>
+                        <p class="card__texto" data-campo="servico_texto_1">O serviço que mais traz clientes até você, explicado em uma ou duas frases.</p>
+                    </article>
+                    <article class="card servico">
+                        <!-- ORIENTAÇÃO DE TROCA · img/servico-diagnostico.webp: imagem ilustrativa gerada com IA. Para personalizar, siga gerar-imagens.md; preserve proporção, data-campo e enquadramento responsivo. -->
+                <img class="servico__imagem" src="img/servico-diagnostico.webp" width="1152" height="864" alt="Scanner de diagnóstico junto ao motor de um carro" loading="lazy" decoding="async" data-campo="servico_imagem_2">
+                        <h3 class="card__titulo" data-campo="servico_titulo_2">Avaliação inicial</h3>
+                        <p class="card__texto" data-campo="servico_texto_2">Entendemos o que você precisa com rapidez e precisão.</p>
+                    </article>
+                    <article class="card servico">
+                        <!-- ORIENTAÇÃO DE TROCA · img/servico-freios.webp: imagem ilustrativa gerada com IA. Para personalizar, siga gerar-imagens.md; preserve proporção, data-campo e enquadramento responsivo. -->
+                <img class="servico__imagem" src="img/servico-freios.webp" width="1152" height="864" alt="Sistema de freio de um carro com a roda removida" loading="lazy" decoding="async" data-campo="servico_imagem_3">
+                        <h3 class="card__titulo" data-campo="servico_titulo_3">Serviço exclusivo</h3>
+                        <p class="card__texto" data-campo="servico_texto_3"><strong>Algo que só o seu negócio oferece.</strong> Conte o problema que ele resolve e por que é diferente do que existe por aí.</p>
+                    </article>
+                    <article class="card servico">
+                        <!-- ORIENTAÇÃO DE TROCA · img/servico-oleo.webp: imagem ilustrativa gerada com IA. Para personalizar, siga gerar-imagens.md; preserve proporção, data-campo e enquadramento responsivo. -->
+                <img class="servico__imagem" src="img/servico-oleo.webp" width="1152" height="864" alt="Filtro automotivo em uma oficina mecânica" loading="lazy" decoding="async" data-campo="servico_imagem_4">
+                        <h3 class="card__titulo" data-campo="servico_titulo_4">Pacote completo</h3>
+                        <p class="card__texto" data-campo="servico_texto_4">Tudo o que o cliente precisa, num pacote só.</p>
+                    </article>
+                    <article class="card servico">
+                        <!-- ORIENTAÇÃO DE TROCA · img/servico-suspensao.webp: imagem ilustrativa gerada com IA. Para personalizar, siga gerar-imagens.md; preserve proporção, data-campo e enquadramento responsivo. -->
+                <img class="servico__imagem" src="img/servico-suspensao.webp" width="1152" height="864" alt="Componentes da suspensão de um carro com roda removida" loading="lazy" decoding="async" data-campo="servico_imagem_5">
+                        <h3 class="card__titulo" data-campo="servico_titulo_5">Manutenção preventiva</h3>
+                        <p class="card__texto" data-campo="servico_texto_5">Cuidado contínuo para evitar dor de cabeça lá na frente.</p>
+                    </article>
+                    <article class="card servico">
+                        <!-- ORIENTAÇÃO DE TROCA · img/servico-pneus.webp: imagem ilustrativa gerada com IA. Para personalizar, siga gerar-imagens.md; preserve proporção, data-campo e enquadramento responsivo. -->
+                <img class="servico__imagem" src="img/servico-pneus.webp" width="1152" height="864" alt="Pneu e roda de um carro dentro da oficina" loading="lazy" decoding="async" data-campo="servico_imagem_6">
+                        <h3 class="card__titulo" data-campo="servico_titulo_6">Atendimento expresso</h3>
+                        <p class="card__texto" data-campo="servico_texto_6">Para quem tem pressa e não abre mão da qualidade.</p>
+                    </article>
+                    <article class="card servico">
+                        <!-- ORIENTAÇÃO DE TROCA · img/servico-ar-condicionado.webp: imagem ilustrativa gerada com IA. Para personalizar, siga gerar-imagens.md; preserve proporção, data-campo e enquadramento responsivo. -->
+                <img class="servico__imagem" src="img/servico-ar-condicionado.webp" width="1152" height="864" alt="Técnicos trabalhando na manutenção automotiva" loading="lazy" decoding="async" data-campo="servico_imagem_7">
+                        <h3 class="card__titulo" data-campo="servico_titulo_7">Serviço personalizado</h3>
+                        <p class="card__texto" data-campo="servico_texto_7">Soluções sob medida, do jeito que você precisa.</p>
+                    </article>
+                    <article class="card servico servico--chamada">
+                        <h3 class="card__titulo" data-campo="chamada_titulo">Tudo o que você precisa, em um só lugar</h3>
+                        <p class="card__texto" data-campo="chamada_texto">Além dos serviços listados, temos soluções personalizadas para o seu caso. <strong>Fale com a nossa equipe!</strong></p>
+                        <a class="botao" href="#" data-whatsapp target="_blank" rel="noopener">
+                            <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                            <span data-campo="botao_texto_3">Agendar atendimento</span>
+                        </a>
+                    </article>
+                </div>
+            </div>
+            <div class="servicos__recorte" aria-hidden="true"></div>
+        </div>
+</section>
+
+<!-- ================= SEÇÃO 5 · AVALIAÇÕES ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     As avaliações são de EXEMPLO. Antes de entregar, AVISE a pessoa e PERGUNTE:
+       1. Qual a nota e o total de avaliações no Google?
+       2. Quais 3 avaliações reais ela quer mostrar (nome, data e texto, copiados do perfil do Google)?
+       3. Ou prefere colar o widget de avaliações que já usa?
+     Não invente avaliação. Com a resposta: troque os textos dos 3 <article class="avaliacao"> (a inicial do nome
+     vai no .avaliacao__avatar) ou troque a .avaliacoes__grade pelo código do widget. -->
+<section class="secao avaliacoes">
+    <div class="container centro">
+        <span class="rotulo" data-entrada="cima" data-campo="avaliacoes_rotulo">Avaliações</span>
+        <h2 class="titulo-secao titulo-secao--centro" data-entrada data-campo="avaliacoes_titulo">O que dizem <span class="destaque">nossos clientes</span></h2>
+        <div class="avaliacoes__resumo" data-entrada>
+            <svg class="g" aria-hidden="true"><use href="#icone-google"/></svg>
+            <span class="avaliacoes__nota" data-campo="avaliacoes_nota">4,9</span>
+            <span class="estrelas" aria-label="5 estrelas"><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg></span>
+            <span class="avaliacoes__total" data-campo="avaliacoes_total">120 avaliações</span>
+        </div>
+        <div class="avaliacoes__grade" data-entrada-grupo data-passo="120">
+            <article class="card avaliacao">
+                <div class="avaliacao__topo">
+                    <span class="avaliacao__avatar" aria-hidden="true" data-campo="avaliacao_inicial_1">M</span>
+                    <div><p class="avaliacao__nome" data-campo="avaliacao_nome_1">Maria S.</p><p class="avaliacao__data" data-campo="avaliacao_data_1">há 2 semanas</p></div>
+                    <svg class="avaliacao__google" aria-hidden="true"><use href="#icone-google"/></svg>
+                </div>
+                <span class="estrelas" aria-label="5 estrelas"><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg></span>
+                <p class="card__texto" data-campo="avaliacao_texto_1">Texto de exemplo de uma avaliação: atendimento rápido, equipe atenciosa e o serviço ficou exatamente como combinado.</p>
+            </article>
+            <article class="card avaliacao">
+                <div class="avaliacao__topo">
+                    <span class="avaliacao__avatar" aria-hidden="true" data-campo="avaliacao_inicial_2">J</span>
+                    <div><p class="avaliacao__nome" data-campo="avaliacao_nome_2">João P.</p><p class="avaliacao__data" data-campo="avaliacao_data_2">há 1 mês</p></div>
+                    <svg class="avaliacao__google" aria-hidden="true"><use href="#icone-google"/></svg>
+                </div>
+                <span class="estrelas" aria-label="5 estrelas"><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg></span>
+                <p class="card__texto" data-campo="avaliacao_texto_2">Texto de exemplo de uma avaliação: preço justo, explicaram tudo antes de começar e entregaram no prazo.</p>
+            </article>
+            <article class="card avaliacao">
+                <div class="avaliacao__topo">
+                    <span class="avaliacao__avatar" aria-hidden="true" data-campo="avaliacao_inicial_3">A</span>
+                    <div><p class="avaliacao__nome" data-campo="avaliacao_nome_3">Ana L.</p><p class="avaliacao__data" data-campo="avaliacao_data_3">há 2 meses</p></div>
+                    <svg class="avaliacao__google" aria-hidden="true"><use href="#icone-google"/></svg>
+                </div>
+                <span class="estrelas" aria-label="5 estrelas"><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg><svg><use href="#icone-estrela"/></svg></span>
+                <p class="card__texto" data-campo="avaliacao_texto_3">Texto de exemplo de uma avaliação: lugar confortável, organizado e um cuidado com o cliente que faz diferença.</p>
+            </article>
+        </div>
+        <div class="botao-area" data-entrada>
+            <a class="botao" href="#" data-whatsapp target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                <span data-campo="botao_texto_4">Agendar atendimento</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 6 · ESTRUTURA ================= -->
+<section class="secao estrutura">
+    <div class="container">
+        <div class="estrutura__bloco" data-entrada>
+            
+            <!-- ORIENTAÇÃO DE TROCA · img/estrutura-oficina.webp: imagem ilustrativa gerada com IA. Para personalizar, siga gerar-imagens.md; preserve proporção, data-campo e enquadramento responsivo. -->
+                <img class="estrutura__foto" src="img/estrutura-oficina.webp" width="1344" height="714" alt="Interior de oficina mecânica com carros em manutenção e elevadores automotivos" loading="lazy" decoding="async" data-campo="estrutura_imagem">
+            <div class="card estrutura__card" data-paralaxe="0.12">
+                <h2 class="titulo-secao" data-campo="estrutura_titulo">Nossa <span class="destaque">estrutura</span></h2>
+                <ul class="estrutura__lista">
+                    <li data-campo="estrutura_item_1"><strong>Espaço moderno e equipado</strong> com o que há de melhor para o seu atendimento.</li>
+                    <li data-campo="estrutura_item_2"><strong>Equipe especializada</strong>, treinada para entregar o melhor serviço.</li>
+                    <li data-campo="estrutura_item_3"><strong>Atendimento diferenciado</strong>, pensado para oferecer conforto e confiança.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 7 · SOBRE NÓS ================= -->
+<section class="secao sobre" id="sobre-nos">
+    <div class="container sobre__grade">
+        <div data-entrada="esquerda">
+            <span class="rotulo" data-campo="sobre_rotulo">Sobre nós</span>
+            <h2 class="titulo-secao" data-campo="sobre_titulo">Na Sua Marca, <span class="destaque">não somos apenas um negócio.</span></h2>
+            <div class="sobre__texto" data-campo="sobre_texto">
+                <p>Há mais de <strong>10 anos</strong> construímos uma reputação na região atendendo clientes com um <strong>padrão de excelência</strong> que vai além do serviço – criamos experiências.</p>
+                <p>Nosso diferencial está no conhecimento profundo do que fazemos, no <strong>atendimento rápido e preciso</strong>, em <strong>soluções sob medida</strong> e no compromisso com a <strong>transparência e a qualidade</strong>.</p>
+                <p>Aqui, cada detalhe importa. Seja para <strong>um serviço do dia a dia ou um projeto completo</strong>, a Sua Marca é o lugar certo para quem busca <strong>o melhor</strong>.</p>
+            </div>
+            <a class="botao" href="#" data-whatsapp target="_blank" rel="noopener">
+                <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+                <span data-campo="botao_texto_5">Agendar atendimento</span>
+            </a>
+        </div>
+        <div class="sobre__visual" data-entrada="direita">
+            
+            <!-- ORIENTAÇÃO DE TROCA · img/sobre-oficina.webp: imagem ilustrativa gerada com IA. Para personalizar, siga gerar-imagens.md; preserve proporção, data-campo e enquadramento responsivo. -->
+                <img class="sobre__foto" src="img/sobre-oficina.webp" width="896" height="1071" alt="Carro com capô aberto e ferramentas em uma oficina mecânica" loading="lazy" decoding="async" data-campo="sobre_imagem">
+            <div class="sobre__selo" data-paralaxe="0.2"><span class="marca" data-campo="logo_selo">Sua<span>Marca</span></span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 8 · MAPA ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     O mapa aponta para um endereço de EXEMPLO. Antes de entregar, AVISE a pessoa e PERGUNTE o endereço completo do
+     negócio. Não invente endereço. Com a resposta: no src do <iframe> (campo mapa_link), troque o que vem depois de
+     "q=" pelo endereço com espaços trocados por "+" (mantenha "&output=embed") e atualize o endereço do rodapé. -->
+<section class="mapa" id="localizacao" aria-label="Localização no mapa">
+    <span class="mapa__recorte mapa__recorte--cima" aria-hidden="true"></span>
+    <iframe src="https://maps.google.com/maps?q=Avenida+Paulista,+1000,+S%C3%A3o+Paulo&amp;output=embed" title="Mapa com a localização do negócio" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-campo="mapa_link"></iframe>
+    <span class="mapa__recorte mapa__recorte--baixo" aria-hidden="true"></span>
+</section>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape" id="contato">
+    <div class="container rodape__grade">
+        <div class="rodape__marca">
+            <a class="marca" href="#inicio" data-campo="logo_rodape">Sua<span>Marca</span></a>
+            <p class="rodape__direitos" data-campo="rodape_copyright">2027 © Sua Marca. Todos os direitos reservados.</p>
+        </div>
+        <div class="rodape__bloco">
+            <p class="rodape__titulo" data-campo="rodape_endereco_titulo">Localização:</p>
+            <p data-campo="rodape_endereco">Rua Exemplo, 123 – Bairro, Sua Cidade – UF, 00000-000</p>
+        </div>
+        <div class="rodape__bloco">
+            <p class="rodape__titulo" data-campo="rodape_horario_titulo">Horário de funcionamento:</p>
+            <p data-campo="rodape_horario">Seg. a sex.: 8h às 18h</p>
+        </div>
+    </div>
+</footer>
+
+<a class="whatsapp-flutuante" href="#" data-whatsapp target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+    <svg aria-hidden="true"><use href="#icone-whatsapp"/></svg>
+</a>
+
+<script>
+/* ==================== Engrenagem do hero ==================== */
+/* Pausa o loop fora da tela e respeita movimento reduzido pelo CSS. */
+(() => {
+    const alvo = document.querySelector('.hero__ferramenta');
+    if (!alvo || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([e]) => alvo.classList.toggle('em-tela', e.isIntersecting)).observe(alvo);
+})();
+
+/* ==================== WhatsApp (todos os botões [data-whatsapp]) ==================== */
+/* Monta o link com o número e a mensagem do CONFIG_PAGINA (no <head>). */
+(() => {
+    const { whatsapp, mensagem } = window.CONFIG_PAGINA || {};
+    if (!whatsapp) return;
+    const link = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem || '')}`;
+    document.querySelectorAll('[data-whatsapp]').forEach((a) => { a.href = link; });
+})();
+
+/* ==================== Cabeçalho rolado ==================== */
+/* [data-cabecalho] ganha .cabecalho--rolado (fundo grafite com desfoque) depois de sair do topo. */
+(() => {
+    const cab = document.querySelector('[data-cabecalho]');
+    if (!cab) return;
+    const atualizar = () => cab.classList.toggle('cabecalho--rolado', scrollY > 40);
+    addEventListener('scroll', atualizar, { passive: true });
+    atualizar();
+})();
+
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada="lado"] entra uma vez ao chegar na tela. [data-entrada-grupo="lado"]: os filhos entram em escada.
+   Atraso manual: style="--atraso: 150ms". Passo da escada no grupo: data-passo="100" (ms). */
+(() => {
+    document.querySelectorAll('[data-entrada-grupo]').forEach((g) => {
+        const passo = +(g.dataset.passo || 100);
+        [...g.children].forEach((f, i) => f.style.setProperty('--atraso', `${i * passo}ms`));
+    });
+    const alvos = document.querySelectorAll('[data-entrada], [data-entrada-grupo] > *');
+    if (!('IntersectionObserver' in window)) { alvos.forEach((el) => el.classList.add('entrou')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+/* ==================== Parallax dos cards ==================== */
+/* [data-paralaxe="0.15"]: o elemento sobe mais rápido (positivo) ou mais devagar (negativo) que a rolagem,
+   proporcional à distância entre o centro dele e o centro da tela. Elementos que já aparecem na primeira tela
+   (cards do hero) partem do lugar certo e só se mexem quando a rolagem começa. Desligado com movimento reduzido. */
+(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const itens = [...document.querySelectorAll('[data-paralaxe]')];
+    if (!itens.length) return;
+    let agendado = false;
+    const atualizar = () => {
+        agendado = false;
+        const meio = innerHeight / 2;
+        const fator = innerWidth < 768 ? 0.5 : 1;   // celular: metade do deslocamento
+        itens.forEach((el) => {
+            const r = el.getBoundingClientRect();   // getBoundingClientRect já inclui o translate atual: desconta para não acumular
+            const atual = parseFloat(el.style.getPropertyValue('--paralaxe-y')) || 0;
+            const centro = r.top - atual + r.height / 2;
+            if (centro < -innerHeight || centro > innerHeight * 2) return;   // fora da tela: não mexe
+            const ref = Math.min(meio, centro + scrollY);   // na primeira tela, a referência é a posição original
+            el.style.setProperty('--paralaxe-y', `${((centro - ref) * +el.dataset.paralaxe * fator).toFixed(1)}px`);
+        });
+    };
+    const pedir = () => { if (!agendado) { agendado = true; requestAnimationFrame(atualizar); } };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    atualizar();
+})();
+</script>
+</body>
+</html>

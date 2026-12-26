@@ -1,0 +1,27 @@
+<!--
+  Efeito 10 · Rolagem com inércia (Ponteiro e física)
+  O conteúdo persegue a posição da rolagem em vez de saltar até ela. A única diferença para o normal é um número: o quanto ele se aproxima por quadro.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.inertia(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="inertia">
+        <div class="vm-inertia"><ul class="vm-inertia-track">
+          <li>Use a roda dentro deste quadro</li><li>O conteúdo escorrega até parar</li>
+          <li>Fator menor, mais escorregadio</li><li>Atenção com quem navega por teclado</li>
+          <li>Use com moderação</li><li>Fim da lista</li>
+        </ul></div>
+      </div>
+
+<script>
+/* 10 */ FX.inertia = function (box) {
+    var track = box.querySelector(".vm-inertia-track");
+    var target = 0, cur = 0, max = 0;
+    var limits = function () { max = Math.max(0, track.scrollHeight - box.clientHeight + 22); };
+    limits(); window.addEventListener("resize", limits);
+    box.addEventListener("wheel", function (e) { e.preventDefault(); target = clamp(target + e.deltaY, 0, max); }, { passive: false });
+    loop(box, function () {
+      cur = lerp(cur, target, 0.075);
+      track.style.transform = "translate3d(0," + (-cur).toFixed(2) + "px,0)";
+    });
+  };
+// ligar: document.querySelectorAll('[data-fx="inertia"]').forEach(function (el) { FX.inertia(el, { replay: function () {} }); });
+</script>

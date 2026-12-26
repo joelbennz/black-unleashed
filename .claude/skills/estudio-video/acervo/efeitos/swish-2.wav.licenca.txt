@@ -1,0 +1,14 @@
+arquivo: swish-2.wav
+papel: swish
+nome_original: swish-10.wav
+sha256: 4f7381a76f280d3f36f962ac3f44f16f77eec44797f30715d063c81ea3859024
+duracao_s: 0.12
+autor: artisticdude
+pagina: https://opengameart.org/content/swishes-sound-pack
+download: https://opengameart.org/sites/default/files/swishes.zip
+pacote: Swishes Sound Pack
+texto_da_licenca_na_fonte: License(s): CC0
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+baixado_em: 2027-10-21
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)
+nota: Swish curto (0,12 s) para entrada rápida.

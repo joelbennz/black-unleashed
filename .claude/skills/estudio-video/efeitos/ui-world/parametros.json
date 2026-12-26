@@ -1,0 +1,75 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "ui-world",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "tela": 0.3,
+    "m1": 1.0,
+    "m2": 1.5,
+    "digita": 2.0,
+    "envia": 3.0,
+    "resposta": 3.5,
+    "p1": 3.9,
+    "resultado": 4.4,
+    "sobe": 5.3
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$RECORTE",
+      "de": 0
+    }
+  },
+  "titulo": "agência · painel",
+  "mensagens": [
+    {
+      "texto": "bruto.mp4 chegou",
+      "palavra": "m1",
+      "icone": "play"
+    },
+    {
+      "texto": "briefing do cliente",
+      "palavra": "m2",
+      "icone": "mensagem"
+    }
+  ],
+  "digitado": {
+    "texto": "edita no estilo da marca",
+    "palavra": "digita",
+    "envia": "envia"
+  },
+  "resposta": {
+    "texto": "pronto: 3 versões pra você ver",
+    "palavra": "resposta"
+  },
+  "passos": [
+    {
+      "texto": "Editado",
+      "palavra": "p1"
+    }
+  ],
+  "resultado": {
+    "rotulo": "ENTREGA",
+    "valor": "3",
+    "texto": "versões",
+    "palavra": "resultado"
+  },
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "tela = a tela desce; uma chave por item; sobe = opcional (a tela vai embora e o plano volta ao bruto). sobra de fala depois do último item, para ele ser lido",
+    "midia": "bruto = corte.mp4 do trecho; recorte = o pessoa.webm do scripts/recorte_cena.py $P --cena <id> (já é a janela da cena: de = 0). Recorte bom é obrigatório: é o efeito que mais denuncia contorno ruim",
+    "mensagens / digitado / resposta / passos / resultado": "tudo texto da fala ou da copy aprovada, cada um com a palavra. digitado.palavra = começa a digitar, digitado.envia = envia. passos[].entra opcional (senão entra 0,35 s antes de marcar). resultado.valor só se é verdade naquele vídeo",
+    "titulo": "texto simples da barra da tela (a tela é da marca do cliente; interface de produto de terceiro só com autorização)",
+    "enquadramento": "opcional {escala, dy}: por padrão aproxima 12% quando a cabeça é pequena e desce o plano até a cabeça ficar perto de y 760",
+    "emenda": "opcional: y da borda de baixo da tela (padrão = meio do peito)",
+    "ritmo": "opcional: tempos dos movimentos (s) que a folha pedir para mudar; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

@@ -1,0 +1,14 @@
+three.js r181 (pacote npm three@0.181.2), licença MIT (texto em LICENSE, nesta pasta).
+Baixado em 2027-10-23 de https://registry.npmjs.org/three/-/three-0.181.2.tgz
+Integridade do pacote conferida contra o registro do npm: sha512-k/CjiZ80bYss6Qs7/ex1TBlPD11whT9oKfT8oTGiHa34W4JRd1NiH/Tr1DbHWQ2/vMUypxksLnF2CfmlmM5XFQ==
+
+Iguais ao pacote (sha256):
+979c1ae4b0579c9901eacf797602c0b46df129d87102c6443d14be4a1f790b70  three.module.min.js
+295a28f4a9786dd24a2a357a4ce90921eb041127e53a508335b9a0556c1e0875  three.core.min.js
+bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601  LICENSE
+
+Com uma mudança nossa: as linhas de import que apontavam para 'three' e '../utils/BufferGeometryUtils.js' agora
+apontam para os arquivos desta pasta, para rodar sem import map e sem internet. O resto é o arquivo original.
+  GLTFLoader.js           (de examples/jsm/loaders/)
+  BufferGeometryUtils.js  (de examples/jsm/utils/)
+  RoomEnvironment.js      (de examples/jsm/environments/)

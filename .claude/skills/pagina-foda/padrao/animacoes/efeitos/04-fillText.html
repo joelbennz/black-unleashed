@@ -1,0 +1,25 @@
+<!--
+  Efeito 04 · Texto que se preenche (Rolagem como controle)
+  As palavras ganham cor conforme a rolagem passa por elas, com uma zona de transição de três palavras. O JavaScript quebra a frase sozinho.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.fillText(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage vm-stage--scroll" data-fx="fillText">
+        <div class="vm-fill" data-text="Ninguém percebe o acabamento quando ele está certo. Todo mundo percebe quando falta."></div>
+      </div>
+
+<script>
+/* 04 */ FX.fillText = function (box) {
+    var host = box.querySelector(".vm-fill");
+    host.innerHTML = host.getAttribute("data-text").split(" ")
+      .map(function (w) { return "<span>" + w + "</span>"; }).join(" ");
+    var spans = host.querySelectorAll("span");
+    onScroll(box, function () {
+      var p = prog(box) * (spans.length + 3) - 1.5;
+      spans.forEach(function (s, i) {
+        var t = clamp((p - i) / 3 + 0.5, 0, 1);
+        s.style.color = ink((0.16 + t * 0.84).toFixed(3));
+      });
+    });
+  };
+// ligar: document.querySelectorAll('[data-fx="fillText"]').forEach(function (el) { FX.fillText(el, { replay: function () {} }); });
+</script>

@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,u=x=>x*S;const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const F="'Helvetica Neue',Arial,sans-serif",SF="Georgia,serif",MO="ui-monospace,Menlo,monospace";
+const K=(t,k,e=E.inOutCubic)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*e((t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const txt=(s,x,y,px,col,w=700,fam=F,al="center")=>{g.font=w+" "+u(px)+"px "+fam;g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()};
+const DUR=6;
+const msgs=[['Planeje meu dia',1.0,0],['Pronto: 3 tarefas e 1 reunião',2.3,1],['Resuma esta conversa',3.6,0]];
+function render(t){
+ g.fillStyle='#07060f';g.fillRect(0,0,W,H);
+ const cx=W*0.28,cy=H*0.5,pulse=1+0.08*Math.sin(t*4)+0.15*M.pulse(t,1.0,0.3)+0.15*M.pulse(t,2.3,0.3)+0.15*M.pulse(t,3.6,0.3);
+ for(let i=0;i<5;i++){const r=u(150+i*55)*pulse*(0.9+0.1*Math.sin(t*2+i)),a=0.3-i*0.05;g.strokeStyle=['#7a5cff','#ff5cc8','#5cd0ff','#7a5cff','#ff5cc8'][i];g.globalAlpha=Math.max(0,a+0.2);g.lineWidth=u(6);g.beginPath();g.ellipse(cx,cy,r,r*(0.7+0.2*Math.sin(t+i)),t*0.4*(i%2?1:-1)+i,0,7);g.stroke()}
+ g.globalAlpha=1;const gr=g.createRadialGradient(cx-u(30),cy-u(30),u(10),cx,cy,u(150)*pulse);gr.addColorStop(0,'#fff');gr.addColorStop(0.3,'#9d8cff');gr.addColorStop(1,'#ff5cc8');
+ g.fillStyle=gr;g.beginPath();g.arc(cx,cy,u(120)*pulse,0,7);g.fill();
+ // partículas
+ const R=M.rng(5);for(let i=0;i<40;i++){const a=R()*6.28,d=u(200+R()*350),k=M.loop(t*0.3+R(),1);g.fillStyle='rgba(180,160,255,'+(1-k)*0.8+')';g.beginPath();g.arc(cx+Math.cos(a+t*0.3)*d*(0.5+k*0.7),cy+Math.sin(a+t*0.3)*d*(0.5+k*0.7),u(5),0,7);g.fill()}
+ // mensagens
+ msgs.forEach(([s,t0,me],i)=>{const k=E.outBack(M.seg(t,t0,t0+0.5));if(k<=0)return;const w=u(640),h=u(100);const y=H*0.18+i*u(250)*0.45*1.2;
+  g.save();g.translate(W*0.56+(1-k)*u(60),y);g.globalAlpha=Math.min(1,k);rr(0,0,w,h,u(50),me?'#7a5cff':'#1f1b3a');
+  txt(s,w/2,h/2,46,'#fff',600);g.restore()});
+ g.globalAlpha=M.seg(t,4.6,5.2);txt('seu assistente de IA',W*0.7,H*0.9,60,'#c9bfff',800);g.globalAlpha=1;
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

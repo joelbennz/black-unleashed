@@ -1,0 +1,288 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Objetos 3D",
+ "ordem_categorias": [
+  "Animado (WebM com transparência)",
+  "Parado (PNG com transparência)"
+ ],
+ "fonte": "Banco-Estudio/catalogo/objetos.json + estudio-video/acervo/objetos-3d",
+ "ticket": "OPR-78",
+ "itens": [
+  {
+   "codigo": "video:objeto-3d:coracao",
+   "nome": "Coração 3D vermelho pulsando (WebM com transparência)",
+   "categoria": "Animado (WebM com transparência)",
+   "o_que_faz": "coração 3D vermelho pulsando (WebM com transparência) · 4.03 s · gerado por IA (Higgsfield · Seedance 2.0) a pedido do estudio-video · palavras: coração, amor, curtir, paixão, gosto, carinho, saúde",
+   "quando_usar": "quando fala de amor, gostar, curtir, paixão, cuidado",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/coracao.webm",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-coracao",
+   "codigo_banco": "banco:estudio:objeto:coracao",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  },
+  {
+   "codigo": "video:objeto-3d:dente-argila",
+   "nome": "Dente 3D em argila (PNG)",
+   "categoria": "Parado (PNG com transparência)",
+   "o_que_faz": "dente 3D em argila (PNG) · Nonegerado por IA (Higgsfield · Recraft V4.1; recorte Magnific) · palavras: dente, dentista, sorriso, odonto",
+   "quando_usar": "quando fala de dente, dentista, sorriso",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/dente-argila.png",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-dente-argila",
+   "codigo_banco": "banco:estudio:objeto:dente-argila",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  },
+  {
+   "codigo": "video:objeto-3d:explosao",
+   "nome": "Explosão curta (WebM com transparência)",
+   "categoria": "Animado (WebM com transparência)",
+   "o_que_faz": "explosão curta (WebM com transparência) · 5.03 s · gerado por IA (Higgsfield · Seedance 2.0) a pedido do estudio-video · palavras: explosão, explodiu, estourou, viralizou, bomba, boom",
+   "quando_usar": "quando algo explode, estoura, viraliza, resultado enorme",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/explosao.webm",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-explosao",
+   "codigo_banco": "banco:estudio:objeto:explosao",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  },
+  {
+   "codigo": "video:objeto-3d:fogo",
+   "nome": "Chama fina, tipo isqueiro ou vela (WebM com transparência)",
+   "categoria": "Animado (WebM com transparência)",
+   "o_que_faz": "chama fina, tipo isqueiro ou vela (WebM com transparência) · 5.03 s · gerado por IA (Higgsfield · Seedance 2.0) a pedido do estudio-video · palavras: chama, faísca, isqueiro, vela, acendeu",
+   "quando_usar": "quando fala de faísca, ideia acendendo, chama pequena",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/fogo.webm",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-fogo",
+   "codigo_banco": "banco:estudio:objeto:fogo",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  },
+  {
+   "codigo": "video:objeto-3d:fogo-largo",
+   "nome": "Fogueira larga (WebM com transparência)",
+   "categoria": "Animado (WebM com transparência)",
+   "o_que_faz": "fogueira larga (WebM com transparência) · 5.03 s · gerado por IA (Higgsfield · Seedance 2.0) a pedido do estudio-video · palavras: fogo, quente, em alta, pegando fogo, urgente, bombando, fogueira",
+   "quando_usar": "quando fala de algo quente, em alta, pegando fogo, urgente",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/fogo-largo.webm",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-fogo-largo",
+   "codigo_banco": "banco:estudio:objeto:fogo-largo",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  },
+  {
+   "codigo": "video:objeto-3d:fumaca",
+   "nome": "Fumaça subindo (WebM com transparência)",
+   "categoria": "Animado (WebM com transparência)",
+   "o_que_faz": "fumaça subindo (WebM com transparência) · 5.03 s · gerado por IA (Higgsfield · Seedance 2.0) a pedido do estudio-video · palavras: fumaça, sumiu, mistério, esfriou, evaporou",
+   "quando_usar": "quando algo some, esfria, é mistério ou 'virou fumaça'",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/fumaca.webm",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-fumaca",
+   "codigo_banco": "banco:estudio:objeto:fumaca",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  },
+  {
+   "codigo": "video:objeto-3d:predio-argila",
+   "nome": "Prédio 3D em argila (PNG)",
+   "categoria": "Parado (PNG com transparência)",
+   "o_que_faz": "prédio 3D em argila (PNG) · Nonegerado por IA (Magnific · Recraft V4.1) · palavras: prédio, empresa, cidade, imóvel, escritório",
+   "quando_usar": "quando fala de empresa, prédio, cidade, imóvel",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/predio-argila.png",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-predio-argila",
+   "codigo_banco": "banco:estudio:objeto:predio-argila",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  },
+  {
+   "codigo": "video:objeto-3d:vidro",
+   "nome": "Vidro estilhaçando (WebM com transparência)",
+   "categoria": "Animado (WebM com transparência)",
+   "o_que_faz": "vidro estilhaçando (WebM com transparência) · 4.03 s · gerado por IA (Higgsfield · Seedance 2.0) a pedido do estudio-video · palavras: quebrou, quebra, mito, barreira, estilhaçou, rompeu",
+   "quando_usar": "quando quebra uma crença, um mito, uma barreira",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/vidro.webm",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-vidro",
+   "codigo_banco": "banco:estudio:objeto:vidro",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  },
+  {
+   "codigo": "video:objeto-3d:coracao-real",
+   "nome": "Coração realista batendo (WebM com transparência)",
+   "categoria": "Animado (WebM com transparência)",
+   "o_que_faz": "coração realista batendo (WebM com transparência) · 2.87 s · gerado por IA · palavras: coração, amor, saúde, cuidado, real",
+   "quando_usar": "quando fala de amor, saúde, cuidado, coração",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/coracao-real.webm",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-coracao-real",
+   "codigo_banco": "banco:estudio:objeto:coracao-real",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  },
+  {
+   "codigo": "video:objeto-3d:explosao-2",
+   "nome": "Explosão (2ª versão, WebM com transparência)",
+   "categoria": "Animado (WebM com transparência)",
+   "o_que_faz": "explosão (2ª versão, WebM com transparência) · 4.2 s · gerado por IA · palavras: explosão, bomba, impacto, estourou",
+   "quando_usar": "quando algo 'explode', bomba, resultado forte",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/explosao-2.webm",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-explosao-2",
+   "codigo_banco": "banco:estudio:objeto:explosao-2",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  },
+  {
+   "codigo": "video:objeto-3d:fogo-2",
+   "nome": "Fogo (2ª versão, WebM com transparência)",
+   "categoria": "Animado (WebM com transparência)",
+   "o_que_faz": "fogo (2ª versão, WebM com transparência) · 5.03 s · gerado por IA · palavras: fogo, quente, urgente, chama",
+   "quando_usar": "quando fala de fogo, quente, urgência, 'pegando fogo'",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/fogo-2.webm",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-fogo-2",
+   "codigo_banco": "banco:estudio:objeto:fogo-2",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  },
+  {
+   "codigo": "video:objeto-3d:fumaca-2",
+   "nome": "Fumaça (2ª versão, WebM com transparência)",
+   "categoria": "Animado (WebM com transparência)",
+   "o_que_faz": "fumaça (2ª versão, WebM com transparência) · 5.03 s · gerado por IA · palavras: fumaça, sumiu, mistério, névoa",
+   "quando_usar": "quando algo some, mistério, sumiu",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/fumaca-2.webm",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-fumaca-2",
+   "codigo_banco": "banco:estudio:objeto:fumaca-2",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  },
+  {
+   "codigo": "video:objeto-3d:vidro-2",
+   "nome": "Vidro quebrando (2ª versão, WebM com transparência)",
+   "categoria": "Animado (WebM com transparência)",
+   "o_que_faz": "vidro quebrando (2ª versão, WebM com transparência) · 3.93 s · gerado por IA · palavras: vidro, quebrar, romper, choque",
+   "quando_usar": "quando quebra uma crença, rompe, choque",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/objetos/vidro-2.webm",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "id_catalogo": "objetos-vidro-2",
+   "codigo_banco": "banco:estudio:objeto:vidro-2",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "formato": "quadrado",
+    "alfa": true
+   },
+   "subaba": "Objetos 3D"
+  }
+ ]
+}

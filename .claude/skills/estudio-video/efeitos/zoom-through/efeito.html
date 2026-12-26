@@ -1,0 +1,65 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- zoom-through (Mergulho entre dois planos). Cena cheia 1080 x 1920 com o bruto dentro (o trecho que contém o
+     corte seco). A câmera acelera para dentro de um ponto do plano A, a imagem estica em riscos que saem do
+     centro, escurece no quadro do corte, e o plano B abre do ponto de saída freando até parar. Curto, centrado no corte. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .zt-cam { position: absolute; inset: 0; }
+    .zt-escuro { position: absolute; left: 0; top: 0; width: 1600px; height: 1600px; margin: -800px 0 0 -800px; border-radius: 50%; opacity: 0;
+      background: radial-gradient(circle, rgba(var(--bg-rgb), 1) 0%, rgba(var(--bg-rgb), .92) 32%, rgba(var(--bg-rgb), 0) 70%); }
+    .zt-riscos { position: absolute; left: 0; top: 0; width: 2400px; height: 2400px; margin: -1200px 0 0 -1200px; opacity: 0; }
+    .zt-luz { position: absolute; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-cam" class="zt-cam">
+        <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      </div>
+      <div id="__ID__-escuro" class="zt-escuro"></div>
+      <svg id="__ID__-riscos" class="zt-riscos" viewBox="-1200 -1200 2400 2400"></svg>
+      <div id="__ID__-luz" class="zt-luz"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const C = M.cores;
+    const tC = FX.t("corte");
+    const A = FX.corpo(P.ponto_a || "peito"), B = FX.corpo(P.ponto_b || P.ponto_a || "peito");
+    const ESC = P.escala || 3.4, IDA = P.ida || 0.36, VOLTA = P.volta || 0.44;   // ritmo próprio, medido na folha
+    if (tC - IDA < 0 || tC + VOLTA > DUR) console.warn("zoom-through: falta imagem dos dois lados do corte para o mergulho");
+
+    // Riscos radiais (desenho próprio, semente fixa): finos, mais claros perto da borda, nascendo longe do centro.
+    const acaso = FX.acaso(P.semente || 11);
+    const svg = FX.$("#" + ID + "-riscos");
+    let riscos = "";
+    for (let k = 0; k < 90; k++) {
+      const ang = (k / 90) * Math.PI * 2 + acaso() * 0.05;
+      const r0 = 120 + acaso() * 220, r1 = r0 + 300 + acaso() * 700;
+      const cor = P.brilho && k % 9 === 0 ? C.destaque : C.ink;
+      riscos += `<line x1="${Math.cos(ang) * r0}" y1="${Math.sin(ang) * r0}" x2="${Math.cos(ang) * r1}" y2="${Math.sin(ang) * r1}" stroke="${cor}" stroke-opacity="${0.12 + acaso() * 0.3}" stroke-width="${2 + acaso() * 6}" stroke-linecap="round"/>`;
+    }
+    svg.innerHTML = riscos;
+    const cam = FX.$("#" + ID + "-cam");
+    const fx = [FX.$("#" + ID + "-escuro"), svg, FX.$("#" + ID + "-luz")];
+    FX.$("#" + ID + "-luz").style.background = `radial-gradient(circle, ${FX.rgba(C.destaque, 0.55)}, ${FX.rgba(C.destaque, 0)} 70%)`;
+
+    // Ida: aceleração forte para dentro do ponto A.
+    tl.set(fx, { x: A[0], y: A[1] }, 0);
+    tl.fromTo(cam, { scale: 1, transformOrigin: `${A[0]}px ${A[1]}px` }, { scale: ESC, duration: IDA, ease: "power4.in" }, tC - IDA);
+    tl.fromTo(svg, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1.4, duration: IDA, ease: "power3.in" }, tC - IDA);
+    tl.fromTo(fx[0], { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: IDA, ease: "power4.in" }, tC - IDA);
+    if (P.brilho) tl.fromTo(fx[2], { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.2, duration: IDA, ease: "power3.in" }, tC - IDA);
+
+    // Quadro do corte: escuro. Volta: abre do ponto B, desacelera e assenta sem pulo.
+    tl.set(fx, { x: B[0], y: B[1] }, tC);
+    tl.fromTo(cam, { scale: ESC, transformOrigin: `${B[0]}px ${B[1]}px` }, { scale: 1, duration: VOLTA, ease: "power4.out", immediateRender: false }, tC);
+    tl.fromTo(svg, { opacity: 1, scale: 1.4 }, { opacity: 0, scale: 0.6, duration: VOLTA * 0.8, ease: "power2.out", immediateRender: false }, tC);
+    tl.fromTo(fx[0], { opacity: 1, scale: 1 }, { opacity: 0, scale: 2.2, duration: VOLTA * 0.7, ease: "power2.out", immediateRender: false }, tC);
+    if (P.brilho) tl.fromTo(fx[2], { opacity: 1, scale: 1.2 }, { opacity: 0, scale: 0.5, duration: VOLTA * 0.6, ease: "power2.out", immediateRender: false }, tC);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

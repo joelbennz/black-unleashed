@@ -1,0 +1,55 @@
+/* BLACK UNLEASHED · carrossel-unleashed · look K8 rolo-da-camera · código original */
+.look-rolo-da-camera{--m:70px;
+  --pastel:color-mix(in srgb,var(--destaque) 42%,#fff);
+  --pastel2:color-mix(in srgb,var(--numero) 38%,#fff);
+  --tinta:var(--paper-ink)}
+.look-rolo-da-camera .slide{font-family:"Inter",sans-serif;color:var(--ink);background:var(--paper)}
+/* sem foto: azulejo em grade */
+.k8-azulejo{position:absolute;inset:0;z-index:-2;background-color:color-mix(in srgb,var(--paper) 70%,var(--pastel) 30%);
+  background-image:linear-gradient(color-mix(in srgb,var(--paper) 100%,#fff 40%) 6px,transparent 6px),
+    linear-gradient(90deg,color-mix(in srgb,var(--paper) 100%,#fff 40%) 6px,transparent 6px),
+    radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.35),transparent 60%);
+  background-size:135px 135px,135px 135px,135px 135px;background-position:-3px -3px,-3px -3px,0 0}
+.k8-foto{filter:saturate(1.06) contrast(1.02)}
+.k8-veu{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 34%),linear-gradient(0deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,0) 30%)}
+
+.k8-titulo{font-family:"Inter",sans-serif;font-weight:900;font-size:150px;line-height:.88;letter-spacing:-.048em;word-spacing:.12em;color:var(--pastel);
+  text-transform:lowercase;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.k8-titulo .dq{color:var(--pastel2)}
+.k8-sem-foto .k8-titulo{color:var(--tinta);text-shadow:none}
+.k8-sem-foto .k8-titulo .dq{color:var(--destaque-claro)}
+
+.k8-z-titulo{left:var(--m);right:var(--m);top:120px;height:520px;justify-content:flex-start}
+.k8-topo{position:absolute;bottom:56px;left:var(--m);right:var(--m);display:flex;justify-content:space-between;z-index:6;
+  font:600 26px "Inter";color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.k8-sem-foto .k8-topo{color:var(--tinta);text-shadow:none}
+
+/* bilhete escrito à mão (post-it) com o texto de apoio */
+.k8-z-bilhete{left:560px;width:420px;top:760px;height:430px;justify-content:center;overflow:visible}
+.k8-bilhete{background:var(--fig-postit,#FFF3A8);color:#2a2410;font:600 48px/1.08 "Caveat",cursive;padding:34px 32px 40px;transform:rotate(3deg);
+  box-shadow:0 26px 30px -20px rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.14)}
+.k8-bilhete .forte{font-weight:700;text-decoration:underline}
+
+/* peças de tela de celular */
+.k8-z-tela{left:var(--m);right:var(--m);top:700px;height:500px;justify-content:center;gap:18px;overflow:visible}
+.k8-z-tela .fig{position:relative;left:auto;top:auto}
+.k8-z-tela .fig-balao-corpo{font-size:38px;max-width:820px}
+.k8-z-tela .fig-notificacao{width:100%}
+
+/* lista: balões em sequência */
+.tipo-lista .k8-z-titulo{height:430px}
+.tipo-lista .k8-z-tela{top:600px;height:620px}
+
+/* número */
+.k8-numero{font:900 330px/.84 "Inter";letter-spacing:-.07em;color:var(--pastel2);white-space:nowrap;text-shadow:0 2px 24px rgba(0,0,0,.2)}
+.k8-sem-foto .k8-numero{color:var(--destaque-claro);text-shadow:none}
+.k8-z-numero{left:var(--m);right:var(--m);top:130px;height:380px;justify-content:flex-end}
+.tipo-numero .k8-z-titulo{top:540px;height:260px}
+.tipo-numero .k8-titulo{font-size:84px}
+.tipo-numero .k8-z-bilhete{top:830px;height:360px}
+
+/* frase com seleção de texto */
+.k8-selecionada{font:800 98px/1.04 "Inter";letter-spacing:-.05em;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.k8-sem-foto .k8-selecionada{color:var(--tinta);text-shadow:none}
+.k8-selecionada .fig-sel{--fig-sel:var(--destaque)}
+.k8-z-frase{left:var(--m);right:var(--m);top:260px;height:700px;justify-content:center}

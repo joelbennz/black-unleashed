@@ -1,0 +1,25 @@
+{
+ "titulo_do_post": "amostra sol-nascente",
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "O prompt que escreve seu anúncio",
+   "destaque": "anúncio",
+   "apoio": "Copia e cola."
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "Cola isto no seu chat",
+   "destaque": "chat",
+   "caixa": "Escreva 5 ganchos para [produto], para [público], em até 12 palavras cada.",
+   "apoio": "Troque o que está entre colchetes."
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Quer a lista com 30 prompts?",
+   "destaque": "30 prompts",
+   "chamada": "Comenta PROMPT",
+   "apoio": "Eu te mando no direct."
+  }
+ ]
+}

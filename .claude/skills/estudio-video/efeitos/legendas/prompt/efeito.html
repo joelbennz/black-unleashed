@@ -1,0 +1,67 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L7 prompt. Sobreposição 1080 x 1920 com alfa. A frase entra como se fosse digitada num campo de prompt:
+     fonte de código (JetBrains Mono, OFL, de fontes/), letra a letra no tempo de cada palavra, com cursor piscando
+     no fim. A palavra que importa (a que o plano marca) entra grande em serifa itálica (Instrument Serif, OFL) na cor
+     de destaque, logo abaixo do campo, no tempo dela. Nicho IA e tecnologia. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-pr .lg-pr-campo { display: inline-block; max-width: 800px; padding: 0.55em 0.8em; border-radius: var(--raio); text-align: left;
+      background: rgba(var(--bg-rgb), .82); border: var(--fio) solid rgba(var(--line2-rgb), .8);
+      box-shadow: 0 18px 40px rgba(var(--bg-rgb), .45);
+      font-family: var(--fe-mono), monospace; font-weight: 500; line-height: 1.3; color: var(--ink); white-space: nowrap; }
+    .lg-pr .lg-pr-sinal { color: var(--destaque); margin-right: .55em; }
+    .lg-pr .lg-pr-l { display: none; }
+    .lg-pr .lg3-k .lg-pr-l { color: var(--destaque); }
+    .lg-pr .lg-pr-cursor { display: inline-block; width: .58em; height: 1.08em; margin-left: .08em; vertical-align: -0.18em;
+      background: var(--destaque); }
+    .lg-pr .lg-pr-grande { margin-top: 10px; opacity: 0; white-space: nowrap; font-family: var(--fe-serifa), serif; font-style: italic;
+      font-weight: 400; line-height: 1; letter-spacing: -0.01em; color: var(--destaque);
+      text-shadow: 0 4px 22px rgba(var(--bg-rgb), .7), 0 1px 3px rgba(var(--bg-rgb), .6); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const TAM = P.tamanho || 36, GRANDE = P.tamanho_grande || 150, PISCA = 0.5;
+    LEG(tl, {
+      classe: "lg-pr",
+      soChaveMarcada: true,
+      ritmo: { max_palavras: 6, max_car: 30 },
+      lugar: (caixa, geo) => { caixa.style.top = (P.y != null ? P.y : geo.abaixo(TAM * 2.4 + 10 + GRANDE, P.folga == null ? 50 : P.folga)) + "px"; },
+      monta: (el, g) => {
+        const campo = FX.cria("div", "lg-pr-campo", null, el);
+        campo.style.fontSize = TAM + "px";
+        FX.cria("span", "lg-pr-sinal", "&gt;", campo);
+        g.palavras.forEach((w, i) => {
+          const txt = (P.minusculas === false ? w.limpa : w.limpa.toLowerCase()) + (i < g.palavras.length - 1 ? " " : "");
+          w.span = FX.cria("span", "lg3-p" + (w.chave ? " lg3-k" : ""), null, campo);
+          w.letras = [...txt].map((c) => FX.cria("span", "lg-pr-l", c === " " ? "&nbsp;" : FX.esc(c), w.span));
+        });
+        g.cursor = FX.cria("span", "lg-pr-cursor", null, campo);
+        if (g.chave) {
+          g.grande = FX.cria("div", "lg-pr-grande", FX.esc(g.chave.limpa.toLowerCase()), FX.cria("div", null, null, el));
+          LEG_CABE(g.grande, 800, GRANDE, 80);
+        }
+      },
+      entra: (tl, el, g, t0) => {
+        tl.set(el, { opacity: 1 }, t0);
+        // cursor pisca do começo ao fim do grupo (passos de meio segundo, sempre os mesmos)
+        for (let t = t0 + PISCA, on = false; t < g.fim - 0.05; t += PISCA, on = !on) tl.set(g.cursor, { opacity: on ? 1 : 0 }, t);
+      },
+      // digita a palavra letra a letra dentro do tempo dela
+      palavra: (tl, s, w, g, t) => {
+        const d = Math.max(0.06, Math.min(0.3, (w.fim - w.t) * 0.8));
+        w.letras.forEach((l, j) => tl.set(l, { display: "inline" }, t + (d * j) / w.letras.length));
+        if (w.chave && g.grande) tl.fromTo(g.grande, { opacity: 0, y: 24, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power3.out", immediateRender: false }, t + d * 0.5);
+      },
+      sai: (tl, el, g) => tl.to(el, { opacity: 0, duration: 0.1, ease: "none" }, Math.max(g.ini, g.fim - 0.1)),
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

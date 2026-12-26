@@ -1,0 +1,122 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- adesivo-congelado (A pessoa vira adesivo). Sobreposição 1080 x 1920 com alfa: transparente até a palavra do
+     congelamento; o quadro congela (fundo desfocado e escurecido para o bg da marca), a pessoa ganha uma borda branca
+     grossa e uma sombra, como adesivo recortado, e dá um pequeno pulo. Em volta, notas escritas à mão e setas se
+     desenham, cada uma na palavra dela. Um carimbo opcional bate com tremor. Corte seco de volta (transparente) na
+     palavra da volta. A borda branca é a cor do material (adesivo), não da marca. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ad-gelo { opacity: 0; }
+    .ad-fundo { opacity: 0; }
+    .ad-escuro { background: var(--bg); opacity: 0; }
+    .ad-pessoa { transform-origin: 50% 70%; filter: url(#__ID__-borda) drop-shadow(0 22px 26px rgba(0, 0, 0, .5)); }
+    .ad-nota { position: absolute; color: var(--ink); white-space: nowrap; line-height: 1;
+      text-shadow: 0 2px 16px rgba(var(--bg-rgb), .9), 0 0 3px rgba(var(--bg-rgb), .7); clip-path: inset(0 100% 0 0); }
+    .ad-seta { stroke: var(--ink); fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .ad-carimbo { position: absolute; padding: 10px 30px 6px; border: 8px solid var(--destaque); border-radius: 14px;
+      color: var(--destaque); background: rgba(var(--bg-rgb), .55); opacity: 0; white-space: nowrap; line-height: 1;
+      font-family: var(--f-titulo); font-weight: var(--w-titulo); text-transform: uppercase; letter-spacing: .04em; font-size: 78px; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-gelo" class="fx-cheio ad-gelo">
+        <img id="__ID__-quadro" class="fx-cheio" src="{{midia.quadro}}" alt="" />
+        <img id="__ID__-fundo" class="fx-cheio ad-fundo" src="{{midia.fundo}}" alt="" />
+        <div id="__ID__-escuro" class="fx-cheio ad-escuro"></div>
+        <img id="__ID__-pessoa" class="fx-cheio ad-pessoa" src="{{midia.pessoa}}" alt="" />
+      </div>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="__ID__-borda" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+        <feComponentTransfer in="SourceAlpha" result="solido"><feFuncA type="linear" slope="6" intercept="-2"/></feComponentTransfer>
+        <feMorphology id="__ID__-dilata" in="solido" operator="dilate" radius="0" result="grosso"/>
+        <feGaussianBlur in="grosso" stdDeviation="1.4" result="suave"/>
+        <feFlood flood-color="#ffffff"/>
+        <feComposite in2="suave" operator="in" result="borda"/>
+        <feMerge><feMergeNode in="borda"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </svg>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ foco: 0.4, pulo: 0.32, escreve: 0.5, seta: 0.34, borda: 14 }, P.ritmo);
+    if (!(P.midia || {}).pessoa) throw new Error("adesivo-congelado: sem midia.pessoa (o recorte do quadro congelado)");
+    const gelo = FX.$("#" + ID + "-gelo"), pessoa = FX.$("#" + ID + "-pessoa");
+    const tC = FX.t("congela"), tV = FX.t("volta");
+    if (!(tC < tV)) throw new Error("adesivo-congelado: congela tem de vir antes de volta");
+
+    // 1. Congela no quadro da palavra (instantâneo); o fundo solta (desfoque e escurecimento) logo depois.
+    tl.set(gelo, { opacity: 1 }, tC);
+    tl.fromTo(FX.$("#" + ID + "-fundo"), { opacity: 0 }, { opacity: 1, duration: RITMO.foco, ease: "power2.out" }, tC);
+    tl.fromTo(FX.$("#" + ID + "-escuro"), { opacity: 0 }, { opacity: P.escurece != null ? P.escurece : 0.5, duration: RITMO.foco, ease: "power2.out" }, tC);
+    // 2. A borda branca cresce com o pulo do adesivo.
+    tl.fromTo("#" + ID + "-dilata", { attr: { radius: 0 } }, { attr: { radius: RITMO.borda }, duration: RITMO.pulo * 0.6, ease: "power2.out", immediateRender: false }, tC);
+    tl.fromTo(pessoa, { scale: 1, y: 0 }, { scale: 1.04, y: -14, duration: RITMO.pulo * 0.4, ease: "power2.out", immediateRender: false }, tC);
+    tl.to(pessoa, { scale: 1, y: 0, duration: RITMO.pulo * 0.6, ease: "back.out(2.4)" }, tC + RITMO.pulo * 0.4);
+
+    // 3. Notas escritas à mão (sem manuscrita na marca: o apoio em itálico) e a seta de cada uma até o corpo.
+    const manu = !!M.fontes.manuscrita;
+    const TAM = manu ? 70 : 56, K = manu ? 0.42 : 0.5;
+    const notas = P.notas || [];
+    if (notas.length < 1 || notas.length > 3) throw new Error("adesivo-congelado: de 1 a 3 notas (a cena trouxe " + notas.length + ")");
+    const ALT = Math.round(TAM * 1.25);
+    // arrumaEtiquetas mede em fonte de rótulo; aqui a largura é a da escrita à mão (texto-reserva do mesmo tamanho).
+    const medida = notas.map((n) => ({ ...n, texto: "x".repeat(Math.max(2, Math.ceil((n.texto.length * TAM * K + 40 - 60) / 17.9))) }));
+    const pos = FX.arrumaEtiquetas(medida, ALT, 30);
+    const svg = FX.cria("div", "", `<svg class="fx-svg" viewBox="0 0 1080 1920"></svg>`, gelo).firstChild;
+    svg.style.filter = "drop-shadow(0 3px 8px rgba(0,0,0,.45))";
+    const acaso = FX.acaso(7);
+    const caixas = [];
+    notas.forEach((n, i) => {
+      const p = pos[i], [px, py] = FX.corpo(n.ponto || "cabeca");
+      const el = FX.cria("div", "ad-nota", FX.esc(n.texto), gelo);
+      el.id = `${ID}-n${i}`;
+      Object.assign(el.style, { left: p.x + "px", top: p.y + "px", width: p.w + "px", height: ALT + "px", fontSize: TAM + "px",
+        fontFamily: manu ? "var(--f-manuscrita)" : "var(--f-apoio)", fontWeight: manu ? "var(--w-manuscrita)" : "500",
+        fontStyle: manu ? "normal" : "italic", textAlign: p.lado === "esq" ? "right" : p.lado === "dir" ? "left" : "center",
+        transform: `rotate(${((acaso() - 0.5) * 6).toFixed(2)}deg)` });
+      caixas.push([p.x, p.y, p.x + p.w, p.y + ALT]);
+      const t0 = Math.max(FX.nP(n.palavra), tC + 0.05);
+      tl.fromTo(el, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: RITMO.escreve, ease: "power1.inOut", immediateRender: false }, t0);
+      if (n.seta !== false) {
+        // Seta curva da borda da nota até perto do corpo (para a 34 px antes, nunca em cima do rosto).
+        const dx = px - p.ex, dy = py - p.ey, d = Math.hypot(dx, dy) || 1;
+        const fx = px - (dx / d) * 34, fy = py - (dy / d) * 34;
+        const cx = (p.ex + fx) / 2 - (dy / d) * 60, cy = (p.ey + fy) / 2 + (dx / d) * 60;
+        const ang = Math.atan2(fy - cy, fx - cx), cab = 26;
+        const a1 = [fx - cab * Math.cos(ang - 0.45), fy - cab * Math.sin(ang - 0.45)], a2 = [fx - cab * Math.cos(ang + 0.45), fy - cab * Math.sin(ang + 0.45)];
+        svg.insertAdjacentHTML("beforeend",
+          `<path class="ad-seta" id="${ID}-s${i}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M${p.ex},${p.ey} Q${cx},${cy} ${fx},${fy}"/>` +
+          `<path class="ad-seta" id="${ID}-h${i}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M${a1[0]},${a1[1]} L${fx},${fy} L${a2[0]},${a2[1]}"/>`);
+        tl.fromTo(`#${ID}-s${i}`, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: RITMO.seta, ease: "power2.inOut", immediateRender: false }, t0 + RITMO.escreve * 0.6);
+        tl.fromTo(`#${ID}-h${i}`, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.14, ease: "power2.out", immediateRender: false }, t0 + RITMO.escreve * 0.6 + RITMO.seta);
+      }
+    });
+
+    // 4. Carimbo opcional: bate de cima, com tremor, num canto livre de baixo (nunca sobre nota nem rosto).
+    if (P.carimbo && P.carimbo.texto) {
+      const c = FX.cria("div", "ad-carimbo", FX.esc(P.carimbo.texto), gelo);
+      c.id = `${ID}-carimbo`;
+      const w = 160 + P.carimbo.texto.length * 50, h = 110;
+      const x = FX.prende(P.carimbo.x != null ? P.carimbo.x : FX.R.cx - w / 2 + (FX.R.cx < 540 ? 120 : -120), FX.ZONA.x0, FX.ZONA.x1 - w);
+      let y = P.carimbo.y != null ? P.carimbo.y : 1380;
+      const bate = (yy) => caixas.some((b) => !(x + w < b[0] || x > b[2] || yy + h < b[1] || yy > b[3]));
+      for (let g = 0; g < 12 && P.carimbo.y == null && bate(y); g++) y -= 90;
+      Object.assign(c.style, { left: x + "px", top: y + "px", transform: "rotate(-7deg)", transformOrigin: "50% 50%" });
+      const tK = Math.max(FX.nP(P.carimbo.palavra || "carimbo"), tC + 0.05);
+      tl.fromTo(c, { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power4.in", immediateRender: false }, tK);
+      [[-9, 0.05], [7, 0.05], [-5, 0.05], [3, 0.05], [0, 0.05]].forEach(([dx, dur], j) =>
+        tl.to(c, { x: dx, duration: dur, ease: "none" }, tK + 0.12 + j * 0.05));
+    }
+
+    // 5. Volta: corte seco, sem fade.
+    tl.set(gelo, { opacity: 0 }, tV);
+    FX.CENA.dataset.adesivo = `${notas.length} nota(s)${P.carimbo && P.carimbo.texto ? " + carimbo" : ""}; ${manu ? "manuscrita" : "apoio itálico"}`;
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,u=x=>x*S;const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const SFE=M.safe,L=SFE.left,R=W-SFE.right,TP=SFE.top,BT=H-SFE.bottom,AW=R-L,CX=(L+R)/2,CY=(TP+BT)/2;
+const F="'Helvetica Neue',Arial,sans-serif",sg=M.seg;
+const txt=(s,x,y,px,col,w=700,fam=F,al="center",mx=AW)=>{let p=u(px);g.font=w+" "+p+"px "+fam;const m=g.measureText(s).width;if(m>mx){p*=mx/m;g.font=w+" "+p+"px "+fam}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)));g.fillStyle=fill;g.fill()};
+const circ=(x,y,r,fill)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fillStyle=fill;g.fill()};
+const mixc=(a,b,p)=>"rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*p)).join(",")+")";
+const DUR=8;
+const feats=[["Aulas","40 aulas em vídeo","#ff7a59"],["Comunidade","grupo ao vivo de alunos","#7c5cff"],["Certificado","ao concluir o curso","#19c37d"]];
+function icon(i,x,y,c){g.fillStyle='#fff';g.strokeStyle='#fff';g.lineWidth=7;g.lineCap='round';
+ if(i==0){g.beginPath();g.moveTo(x-12,y-20);g.lineTo(x-12,y+20);g.lineTo(x+22,y);g.closePath();g.fill()}
+ if(i==1){circ(x-14,y-8,12,'#fff');circ(x+16,y-8,12,'#fff');g.beginPath();g.arc(x-14,y+26,20,Math.PI,0);g.fill();g.beginPath();g.arc(x+16,y+26,20,Math.PI,0);g.fill()}
+ if(i==2){g.beginPath();g.moveTo(x-20,y+2);g.lineTo(x-4,y+18);g.lineTo(x+24,y-16);g.stroke()}}
+function render(t){
+ const bg=sg(t,4.8,5.5),db=E.inOutCubic(bg);
+ g.fillStyle=mixc([245,243,238],[18,18,28],db);g.fillRect(0,0,W,H);
+ for(let i=0;i<10;i++){const yy=(i*H/9+((t*24)%(H/9)));g.strokeStyle="rgba(120,120,140,.12)";g.lineWidth=2;g.beginPath();g.moveTo(0,yy);g.lineTo(W,yy);g.stroke()}
+ const ti=E.outExpo(sg(t,0.1,0.9)),tc=mixc([20,20,30],[255,255,255],db);
+ const tOut=1-sg(t,4.6,5.0);
+ g.globalAlpha=Math.min(1,ti*2)*tOut;txt("Seu curso",CX,TP+110+(1-ti)*80,150,tc,800);txt("online",CX,TP+260+(1-ti)*80,150,"#ff7a59",800);g.globalAlpha=1;
+ const out=E.inCubic(sg(t,4.4,4.9));
+ feats.forEach((f,i)=>{const a=0.9+i*0.6,q=E.outBack(sg(t,a,a+0.7));const cw=AW,ch=200,x=L,y=TP+440+i*(ch+34)+(1-q)*500+out*1800;if(t<a)return;
+  g.save();g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=30;g.shadowOffsetY=12;rr(x,y,cw,ch,36,"#fff");g.restore();
+  circ(x+110,y+ch/2,64,f[2]);icon(i,x+110,y+ch/2);
+  txt(f[0],x+210,y+ch/2-34,70,"#16161f",800,F,"left",cw-240);txt(f[1],x+210,y+ch/2+46,36,"#5a5a6a",500,F,"left",cw-240)});
+ if(t>4.9){const lines=["Ensine.","Venda.","Cresça."],cols=["#fff","#ff7a59","#7c5cff"];
+  lines.forEach((s,i)=>{const q=E.outExpo(sg(t,5.15+i*0.3,5.9+i*0.3));g.globalAlpha=q;txt(s,CX,TP+270+i*210+(1-q)*60,210*(0.85+0.15*q),i==0?"#fff":cols[i],800)});g.globalAlpha=1;
+  const bq=E.outBack(sg(t,6.8,7.4));const bw=680*bq;rr(CX-bw/2,TP+980,bw,140,70,"#ff7a59");if(bq>0.9)txt("Comece grátis",CX,TP+1050,66,"#fff",800,F,"center",600)}
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

@@ -1,0 +1,643 @@
+<!doctype html>
+<!-- BLACK UNLEASHED · cardápio visual das skills · código original (OPR-68). Gerado por .claude/skills/cardapio/cardapio.py: não edite este arquivo, rode o gerador. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio · %%MARCA%%</title>
+<style>
+  :root {
+    --bg: %%bg%%; --bg2: %%bg2%%; --panel: %%panel%%; --panel2: %%panel2%%; --line: %%line%%; --line2: %%line2%%;
+    --ink: %%ink%%; --ink2: %%ink2%%; --dim: %%dim%%; --destaque: %%destaque%%; --sobre-destaque: %%sobre_destaque%%;
+    --numero: %%numero%%; --raio: %%raio%%px;
+    --f-titulo: "%%f_titulo%%", system-ui, sans-serif; --w-titulo: %%w_titulo%%;
+    --f-apoio: "%%f_apoio%%", system-ui, sans-serif; --f-rotulo: "%%f_rotulo%%", ui-monospace, monospace;
+    --escala: .2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color: var(--ink); font: 15px/1.45 var(--f-apoio); }
+  body { min-height: 100vh; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+  .topo { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line); padding: 18px 28px 0; }
+  .linha1 { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font: var(--w-titulo) 30px/1 var(--f-titulo); letter-spacing: -.02em; }
+  h1 em { font-style: normal; color: var(--destaque); }
+  .sub { color: var(--dim); font-size: 13px; }
+  .abas { display: flex; gap: 4px; margin-top: 14px; }
+  .aba { padding: 10px 16px 12px; border-bottom: 3px solid transparent; color: var(--dim); font-weight: 700; }
+  .aba[aria-selected="true"] { color: var(--ink); border-color: var(--destaque); }
+  .aba small { font: 500 12px var(--f-rotulo); color: var(--dim); margin-left: 6px; }
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 14px 0; }
+  .busca { flex: 0 1 260px; background: var(--panel); border: 1px solid var(--line2); border-radius: 999px; padding: 8px 14px; color: var(--ink); font: inherit; }
+  .subabas { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 14px; } /* OPR-75 */
+  .subaba { padding: 7px 14px; border-radius: 8px; border: 1px solid var(--line2); font-weight: 700; font-size: 14px; color: var(--ink2); }
+  .subaba[aria-pressed="true"] { background: var(--panel2); border-color: var(--destaque); color: var(--ink); }
+  .subaba small { font: 500 12px var(--f-rotulo); color: var(--dim); margin-left: 6px; }
+  .chip { padding: 6px 12px; border: 1px solid var(--line2); border-radius: 999px; font-size: 13px; color: var(--ink2); }
+  .chip.mais { border-style: dashed; color: var(--dim); } /* OPR-82 */
+  .chip[aria-pressed="true"] { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); font-weight: 700; }
+  .corpo { display: grid; grid-template-columns: 1fr 360px; gap: 0; align-items: start; }
+  .grade { padding: 22px 28px 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 18px; }
+  .vazio { grid-column: 1 / -1; padding: 60px 20px; text-align: center; color: var(--dim); border: 1px dashed var(--line2); border-radius: var(--raio); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--raio); overflow: hidden; display: flex; flex-direction: column; }
+  .card.escolhido { border-color: var(--destaque); box-shadow: 0 0 0 1px var(--destaque); }
+  .tela { position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; cursor: zoom-in;
+    background: radial-gradient(120% 80% at 50% 30%, var(--panel2), var(--bg) 70%); }
+  .tela.alfa { background: linear-gradient(180deg, color-mix(in srgb, var(--bg2) 70%, #4a4a4a) 0%, var(--bg) 100%); }
+  /* A iframe tem o tamanho do cartão e a peça (1080x1920) é reduzida lá dentro: uma iframe de 1080x1920 reduzida
+     por fora obriga o navegador a pintar a tela cheia de cada peça, e o Chrome sem GPU (headless) deixa cartões vazios. */
+  .tela iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    pointer-events: none; background: transparent; z-index: 1; }
+  .tela img, .tela video.previa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* OPR-77: LUT antes/depois (o mesmo quadro de referência; a linha segue o mouse) e som/trilha com player e onda */
+  .tela.lut { cursor: ew-resize; }
+  .tela.lut img.antes { clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); z-index: 1; }
+  .tela.lut .corte { position: absolute; top: 0; bottom: 0; left: var(--x, 50%); width: 2px; margin-left: -1px; background: #fff;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.35); z-index: 2; pointer-events: none; }
+  .tela .rot { position: absolute; bottom: 8px; z-index: 3; font: 600 11px var(--f-rotulo); padding: 3px 7px; border-radius: 5px;
+    background: color-mix(in srgb, var(--bg) 78%, transparent); color: var(--ink2); pointer-events: none; }
+  .tela .rot.a { left: 8px; } .tela .rot.d { right: 8px; }
+  .tela.som { aspect-ratio: auto; height: 118px; cursor: default; display: flex; align-items: center; gap: 12px; padding: 0 14px;
+    background: var(--panel2); }
+  .tela.som .play { width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--destaque); color: var(--sobre-destaque);
+    font-size: 16px; font-weight: 800; position: relative; z-index: 2; }
+  .tela.som .onda { position: relative; flex: 1; height: 60px; }
+  .tela.som .onda img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; opacity: .38; }
+  .tela.som .onda img.feito { opacity: 1; clip-path: inset(0 calc(100% - var(--pct, 0%)) 0 0); }
+  .tela.som .onda .cab { position: absolute; top: -4px; bottom: -4px; left: var(--pct, 0%); width: 2px; background: var(--destaque); display: none; }
+  .tela.som.tocando .onda .cab { display: block; }
+  .tela.som .dur { position: absolute; right: 10px; top: 7px; font: 500 11px var(--f-rotulo); color: var(--dim); }
+  .tela .semprevia { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: 13px; padding: 20px; text-align: center; }
+  .info { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .nome { font: 700 16px/1.2 var(--f-apoio); }
+  .cod { font: 500 12px var(--f-rotulo); color: var(--dim); }
+  .nivel { margin-left: 8px; padding: 1px 6px; border-radius: 4px; font: 700 10px var(--f-rotulo); letter-spacing: .06em; border: 1px solid var(--line2); color: var(--ink2); }
+  .nivel.mestre { border-color: var(--destaque); color: var(--destaque); }
+  .quando { font-size: 13px; color: var(--ink2); }
+  .quando b { color: var(--dim); font-weight: 600; }
+  .aviso { font-size: 12px; color: var(--numero); }
+  .vertambem .vt { font: 500 12px var(--f-rotulo); color: var(--ink2); border: 1px solid var(--line2); border-radius: 6px; padding: 2px 7px; margin: 2px 4px 2px 0; background: none; cursor: pointer; } /* OPR-85 */
+  .vertambem .vt:hover { border-color: var(--destaque); color: var(--ink); }
+  .quero { margin-top: auto; align-self: stretch; padding: 10px 12px; border-radius: calc(var(--raio) * .6); background: var(--destaque);
+    color: var(--sobre-destaque); font-weight: 800; }
+  .card.escolhido .quero { background: transparent; color: var(--destaque); border: 1px solid var(--destaque); }
+  aside { position: sticky; top: 132px; height: calc(100vh - 132px); border-left: 1px solid var(--line); background: var(--bg2);
+    display: flex; flex-direction: column; }
+  aside h2 { font: var(--w-titulo) 20px/1 var(--f-titulo); padding: 20px 20px 4px; }
+  aside .sub { padding: 0 20px 12px; }
+  .pedido { flex: 1; overflow: auto; padding: 0 14px; display: flex; flex-direction: column; gap: 10px; counter-reset: n; }
+  .ped { background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--raio) * .7); padding: 10px 12px; }
+  .ped .lin { display: flex; gap: 8px; align-items: center; }
+  .ped .n { font: 700 13px var(--f-rotulo); color: var(--destaque); min-width: 22px; }
+  .ped .t { flex: 1; min-width: 0; }
+  .ped .t b { display: block; font-size: 14px; }
+  .ped .t span { font: 500 11px var(--f-rotulo); color: var(--dim); }
+  .ped .acoes button { width: 26px; height: 26px; border-radius: 6px; color: var(--dim); }
+  .ped .acoes button:hover { background: var(--panel2); color: var(--ink); }
+  .ped textarea { width: 100%; margin-top: 8px; min-height: 44px; resize: vertical; background: var(--bg); color: var(--ink);
+    border: 1px solid var(--line2); border-radius: 8px; padding: 7px 9px; font: 13px/1.35 var(--f-apoio); }
+  .pedvazio { color: var(--dim); font-size: 13px; padding: 20px 6px; text-align: center; }
+  .rodape { padding: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+  .copiar { padding: 12px; border-radius: calc(var(--raio) * .6); background: var(--destaque); color: var(--sobre-destaque); font-weight: 800; }
+  .copiar:disabled { opacity: .4; cursor: default; }
+  .limpar { font-size: 12px; color: var(--dim); }
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px); opacity: 0; transition: .25s;
+    background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-weight: 700; z-index: 30; pointer-events: none; }
+  .toast.on { opacity: 1; transform: translateX(-50%); }
+  .modal { position: fixed; inset: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 94%, transparent); display: none; place-items: center; }
+  .modal.on { display: grid; }
+  .modal .caixa { display: flex; gap: 24px; align-items: center; max-width: 92vw; }
+  .modal .tela { width: calc(86vh * 9 / 16); flex: none; border-radius: var(--raio); cursor: default; }
+  /* OPR-72: prévia deitada (página, 16:10) não é cortada no cartão vertical do vídeo */
+  .tela.deitada { aspect-ratio: 16 / 10; }
+  /* OPR-78: ícones e objetos em cartão quadrado (inteiros, sem corte); carrossel em 3:4; traço (Lucide) em fundo claro */
+  .tela.quadrada { aspect-ratio: 1 / 1; }
+  .tela.quadrada img, .tela.quadrada video.previa { object-fit: contain; padding: 14%; }
+  .tela.retrato { aspect-ratio: 3 / 4; }
+  .tela.traco { background: #f3f1ec; }
+  .tela.traco img { padding: 30%; }
+  .modal .tela.quadrada { width: min(52vw, 70vh); }
+  .modal .tela.retrato { width: min(52vw, calc(80vh * 3 / 4)); }
+  .mais { grid-column: 1 / -1; justify-self: center; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--line2);
+    background: var(--panel); color: var(--ink); font-weight: 700; }
+  .mais small { font: 500 12px var(--f-rotulo); color: var(--dim); margin-left: 8px; }
+  .tela.deitada img, .tela.deitada video.previa { object-fit: contain; background: var(--panel2); }
+  .modal .tela.deitada { width: min(62vw, calc(80vh * 16 / 10)); }
+  /* OPR-84: status das fichas de página (Estrela/Referência/A fazer) e a prévia viva (HTML da ficha, 1280x800 reduzido) */
+  .chip.st { border-style: dotted; }
+  .sep { width: 1px; height: 22px; background: var(--line2); margin: 0 4px; }
+  .tag { font: 600 10px var(--f-rotulo); letter-spacing: .04em; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line2); color: var(--dim); margin-left: 6px; }
+  .tag.ref { color: var(--ink2); }
+  .tela iframe.vivo { width: 1280px; height: 800px; transform-origin: 0 0; transform: scale(var(--kv, .5)); background: #fff; }
+  .botoes-vivo { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 4px 0 10px; }
+  .botoes-vivo button, .botoes-vivo a { padding: 8px 14px; border: 1px solid var(--line2); border-radius: 999px; font-size: 13px; color: var(--ink2); background: none; text-decoration: none; cursor: pointer; }
+  .botoes-vivo button[aria-pressed="true"] { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); font-weight: 700; }
+  .modal .txt { max-width: 340px; display: flex; flex-direction: column; gap: 10px; }
+  .modal .txt .nome { font: var(--w-titulo) 26px/1.1 var(--f-titulo); }
+  .modal .fechar { position: absolute; top: 18px; right: 22px; font-size: 26px; color: #fff; }
+  .bcab { grid-column: 1 / -1; font: var(--w-titulo) 20px/1 var(--f-titulo); margin-top: 8px; }
+  .bcat { text-decoration: none; color: inherit; } .bcat:hover { border-color: var(--destaque); }
+  .bcat.todos { justify-content: center; min-height: 120px; }
+  .mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; aspect-ratio: 4 / 3; background: var(--panel2); }
+  .mosaico img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
+  .mosaico.quad img, .mosaico.audio img { object-fit: contain; padding: 8%; }
+  .mosaico.audio img { opacity: .6; }
+  @media (max-width: 900px) { .corpo { grid-template-columns: 1fr; } aside { position: static; height: auto; border-left: 0; border-top: 1px solid var(--line); } }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="linha1">
+    <h1>Cardápio <em>·</em> %%MARCA%%</h1>
+    <span class="sub" id="sub"></span>
+  </div>
+  <div class="abas" role="tablist" id="abas"></div>
+  <div class="subabas" id="subabas"></div>
+  <div class="filtros"><input class="busca" id="busca" type="search" placeholder="Buscar peça…" aria-label="Buscar peça"><span id="chips" style="display:contents"></span></div>
+</header>
+<div class="corpo">
+  <main class="grade" id="grade" aria-live="polite"></main>
+  <aside aria-label="Seu pedido">
+    <h2>Seu pedido</h2>
+    <p class="sub">Na ordem em que entra no vídeo ou na página. Escreva o que quer em cada um.</p>
+    <div class="pedido" id="pedido"></div>
+    <div class="rodape">
+      <button class="copiar" id="copiar">Copiar pedido</button>
+      <button class="limpar" id="limpar">Limpar pedido</button>
+    </div>
+  </aside>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><button class="fechar" id="fechar" aria-label="Fechar">✕</button><div class="caixa" id="caixa"></div></div>
+<div class="toast" id="toast"></div>
+<script type="application/json" id="dados">%%DADOS%%</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById("dados").textContent);
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, attrs = {}, ...filhos) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const f of filhos.flat()) if (f !== null && f !== undefined && f !== false) e.append(f.nodeType ? f : document.createTextNode(f));
+    return e;
+  };
+  if (D.fontes) { const st = document.createElement("style"); st.textContent = D.fontes.replace(/@@A:([^@]+)@@/g, (m, k) => D.assets[k] || ""); document.head.append(st); }
+  const ITENS = {}; D.abas.forEach((a) => a.itens.forEach((it) => (ITENS[it.codigo] = it)));
+  const total = Object.keys(ITENS).length;
+  $("#sub").textContent = `${total} peças · gerado em ${D.gerado} · funciona sem internet`;
+
+  // ---------- estado ----------
+  const CH = "cardapio-pedido-v1";
+  let pedido = [];
+  // OPR-83: itens dos bancos de mídia (páginas Bancos/*.html) entram no mesmo pedido com o nome junto
+  const doBanco = (p) => String(p.codigo || "").startsWith("banco:");
+  const leP = () => { try { pedido = JSON.parse(localStorage.getItem(CH) || "[]").filter((p) => ITENS[p.codigo] || doBanco(p)); } catch (e) {} };
+  leP();
+  const info = (p) => ITENS[p.codigo] || { nome: p.nome || p.codigo, codigo: p.codigo };
+  const salva = () => { try { localStorage.setItem(CH, JSON.stringify(pedido)); } catch (e) {} };
+  window.addEventListener("storage", (e) => { if (e.key === CH) { leP(); desenhaPedido(); } });
+  let abaAtual = (D.abas.find((a) => a.itens.length) || D.abas[0]).id, cat = "", termo = "", sub = "", st = "";   // OPR-84: st = status
+  const POR_PAGINA = 120; let mostrados = POR_PAGINA, chaveGrade = "";   // OPR-78: paginação da grade
+
+  // ---------- prévia rodando (a própria peça HTML num iframe, em loop) ----------
+  const docPeca = (cod, k) => {
+    const p = D.pecas[cod];
+    const corpo = p.html.replace(/@@A:([^@]+)@@/g, (m, k) => D.assets[k] || "");
+    return '<!doctype html><html><head><meta charset="utf-8"><style>*{margin:0;padding:0;box-sizing:border-box}' +
+      'html,body{width:100%;height:100%;overflow:hidden;background:transparent}' +
+      ':root{--k:' + k + '}#root{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;transform:scale(var(--k))}</style>' +
+      "<script>window.__timelines={};<\/script><script>" + D.vendor.gsap + "<\/script><script>" + D.vendor.fx + "<\/script></head><body>" +
+      corpo + "</body></html>";
+  };
+  // Quanto de um elemento o clip-path deixa ver (0..1). polygon(): a área do polígono sobre a do elemento (as peças
+  // revelam imagem com cortina em polygon); outro recorte qualquer conta metade.
+  function recorte(el, cs) {
+    const c = cs.clipPath;
+    if (!c || c === "none") return 1;
+    const m = /^polygon\((.*)\)$/.exec(c);
+    const w = el.offsetWidth || 1080, h = el.offsetHeight || 1920;
+    if (!m) return 0.5;
+    const pts = m[1].split(",").map((p) => p.trim().split(/\s+/).map((v, i) =>
+      v.endsWith("%") ? (parseFloat(v) / 100) * (i ? h : w) : parseFloat(v)));
+    let a = 0;
+    pts.forEach(([x1, y1], i) => { const [x2, y2] = pts[(i + 1) % pts.length]; a += x1 * y2 - x2 * y1; });
+    // só a parte do polígono dentro do elemento importa; o limite em 1 cobre o polígono maior que a caixa
+    return isFinite(a) ? Math.min(1, Math.abs(a) / 2 / (w * h)) : 0.5;
+  }
+  // Quanto da peça aparece no tempo atual: texto visível + mídia visível (img, vídeo, svg, canvas, background-image),
+  // pesados pela opacidade acumulada e pelo recorte. Um bloco opaco e vazio que vem depois no DOM e cobre 80% de algo
+  // (a tela que apaga, a cortina) anula o que está debaixo dele.
+  function quantoAparece(doc, win) {
+    const root = doc.getElementById("root") || doc.body;
+    const itens = [], tampas = [];
+    const naTela = (r) => r.width > 1 && r.height > 1 && r.right > 0 && r.bottom > 0 && r.left < win.innerWidth && r.top < win.innerHeight;
+    const anda = (el, op) => {
+      const cs = win.getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden") return;
+      op *= parseFloat(cs.opacity || "1") * recorte(el, cs);
+      if (op < 0.15) return;
+      const tag = el.tagName;
+      if (tag === "IMG" || tag === "VIDEO" || tag === "CANVAS" || tag === "svg" || tag === "SVG") {
+        const r = el.getBoundingClientRect();
+        if (naTela(r)) itens.push({ r, v: 20 * op, i: itens.length + tampas.length });
+        return;
+      }
+      if (cs.backgroundImage && cs.backgroundImage.includes("url(")) {
+        const r = el.getBoundingClientRect();
+        if (naTela(r)) itens.push({ r, v: 20 * op, i: itens.length + tampas.length });
+      }
+      const vazio = !el.children.length && !el.textContent.trim() && cs.backgroundImage === "none";
+      const fundo = /rgba?\(([^)]*)\)/.exec(cs.backgroundColor);
+      const alfa = fundo ? (fundo[1].split(",")[3] === undefined ? 1 : parseFloat(fundo[1].split(",")[3])) : 0;
+      if (vazio && alfa * op >= 0.8) { const r = el.getBoundingClientRect(); if (naTela(r)) tampas.push({ r, i: itens.length + tampas.length }); }
+      for (const c of el.childNodes) {
+        if (c.nodeType === 3) {
+          if (c.textContent.trim()) itens.push({ r: el.getBoundingClientRect(), v: op * Math.min(20, c.textContent.trim().length), i: itens.length + tampas.length });
+        } else if (c.nodeType === 1 && c.tagName !== "SCRIPT" && c.tagName !== "STYLE") anda(c, op);
+      }
+    };
+    anda(root, 1);
+    const cobre = (t, r) => {
+      const w = Math.max(0, Math.min(t.right, r.right) - Math.max(t.left, r.left));
+      const h = Math.max(0, Math.min(t.bottom, r.bottom) - Math.max(t.top, r.top));
+      return (w * h) / Math.max(1, r.width * r.height) >= 0.8;
+    };
+    return itens.reduce((n, it) => n + (tampas.some((t) => t.i > it.i && cobre(t.r, it.r)) ? 0 : it.v), 0);
+  }
+  // Mede uma vez por peça (cache): o trecho com conteúdo [ini, fim] e o quadro mais cheio (pôster).
+  const TRECHO = {};
+  function mede(fr, tl, cod) {
+    if (TRECHO[cod]) return TRECHO[cod];
+    const dur = tl.duration(), N = 30, amostras = [];
+    for (let i = 0; i <= N; i++) {
+      const t = (dur * i) / N;
+      tl.pause(t, false);                    // com eventos: peças que desenham no onUpdate (cortina, contador) mudam de fato
+      amostras.push([t, quantoAparece(fr.contentDocument, fr.contentWindow)]);
+    }
+    const max = Math.max(...amostras.map((a) => a[1]));
+    const r = { ini: 0, fim: dur, poster: dur * 0.6 };
+    if (!(max > 0)) return (TRECHO[cod] = r);
+    // O maior trecho seguido com pelo menos metade do máximo (a opacidade pesa: fade de saída e quadro solto antes
+    // de uma cortina fechar não entram). O loop roda só nele, sem passar por tela vazia.
+    let melhor = [0, -1], i0 = -1;
+    amostras.forEach((a, i) => {
+      if (a[1] >= max * 0.5) { if (i0 < 0) i0 = i; if (i - i0 > melhor[1] - melhor[0]) melhor = [i0, i]; } else i0 = -1;
+    });
+    const trecho = amostras.slice(melhor[0], melhor[1] + 1);
+    r.ini = trecho[0][0];                                                    // todo quadro do loop tem conteúdo
+    r.fim = Math.max(trecho[trecho.length - 1][0], Math.min(dur, r.ini + 1.5));   // trecho curto: ao menos 1,5 s
+    const tmax = Math.max(...trecho.map((a) => a[1]));
+    r.poster = trecho.find((a) => a[1] >= tmax * 0.9)[0];                    // o primeiro quadro quase cheio do trecho
+    return (TRECHO[cod] = r);
+  }
+  function toca(fr, cod) {
+    let tl;
+    try { tl = Object.values(fr.contentWindow.__timelines || {})[0]; } catch (e) { return; }
+    if (!tl) return;
+    // Sem lagSmoothing: num navegador que dá poucos quadros (aba em segundo plano, headless com tempo virtual) a peça
+    // acompanha o relógio em vez de ficar parada no começo, que é vazio.
+    try { fr.contentWindow.gsap.ticker.lagSmoothing(0); } catch (e) {}
+    const vids = [...fr.contentDocument.querySelectorAll("video")];
+    vids.forEach((v) => { v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("muted", ""); });
+    // As imagens (data URI) decodificam já, não no primeiro quadro em que aparecem: senão o print sai com a tela vazia.
+    fr.contentDocument.querySelectorAll("img").forEach((im) => { try { im.decode().catch(() => {}); } catch (e) {} });
+    const { ini, fim, poster } = mede(fr, tl, cod);
+    const vaiPara = (t, tocar) => {
+      vids.forEach((v) => { try { v.currentTime = t; } catch (e) {} if (tocar) v.play().catch(() => {}); });
+      if (tocar) tl.play(t, false); else tl.pause(t, false);   // com eventos, como o render quadro a quadro
+      try { fr.contentWindow.gsap.ticker.tick(); } catch (e) {}   // aplica já o que o GSAP deixaria para o próximo quadro
+    };
+    // Loop só no trecho com conteúdo: no fim segura o último quadro cheio e volta para o começo do trecho.
+    // Volta o playhead exatamente para `fim` antes de segurar: com poucos quadros (headless, aba lenta) um tick salta
+    // por cima do fim e pode passar pelo "some" da peça (orbita, grade-time); sem isso o quadro segurado ficava vazio.
+    const segura = () => {
+      if (fr._espera) return;
+      fr._espera = setTimeout(() => { fr._espera = 0; vaiPara(ini, true); }, 350);
+      vaiPara(fim, false); vids.forEach((v) => v.pause());
+    };
+    tl.eventCallback("onUpdate", () => { if (tl.time() >= fim) segura(); });
+    tl.eventCallback("onComplete", segura);
+    fr._tl = tl;
+    vaiPara(poster, true);                              // a primeira coisa que aparece já é a peça cheia, rodando
+  }
+  function poePrevia(tela, it, k) {
+    if (tela.querySelector("iframe,img,video")) return;
+    const pv = it.previa || {};
+    if (pv.tipo === "peca-html" && D.pecas[it.codigo]) {
+      const fr = document.createElement("iframe");
+      fr.setAttribute("title", "Prévia: " + it.nome); fr.setAttribute("tabindex", "-1");
+      fr.className = "peca";                            // só as iframes de peça: as .vivo (página ao vivo) ficam de fora
+      fr.addEventListener("load", () => toca(fr, it.codigo));
+      fr.srcdoc = docPeca(it.codigo, k);
+      tela.append(fr);
+    } else if (pv.tipo === "imagem" && (pv.url || D.assets[pv.asset])) {
+      // OPR-76: prévia em arquivo ao lado (pv.url, relativo ao HTML): só baixa quando o cartão chega perto da tela
+      tela.append(el("img", { class: pv.url ? "ext" : null, src: pv.url || D.assets[pv.asset], alt: "Prévia: " + it.nome, decoding: "async" }));
+    } else if (pv.tipo === "video" && (pv.url || D.assets[pv.asset])) {
+      const v = el("video", { class: "previa" + (pv.url ? " ext" : ""), poster: pv.capa_url || null, muted: true, autoplay: true,
+        loop: true, playsinline: true, preload: "auto", "aria-label": "Prévia: " + it.nome });
+      v.muted = true; v.defaultMuted = true;                // mudo de verdade antes do src (autoplay no Chrome)
+      v.src = pv.url || D.assets[pv.asset];
+      // OPR-82: o vídeo que não tocar (autoplay barrado, headless, economia de energia) e não tem capa mostra um
+      // quadro do meio, não o primeiro (que nos efeitos e transições costuma ser preto). Pausado também nunca tem som.
+      const quadroDoMeio = () => { if (v.paused && !pv.capa_url && v.duration > 0.4 && v.currentTime < 0.05)
+        try { v.currentTime = v.duration * 0.45; } catch (e) {} };
+      v.addEventListener("loadeddata", () => { const p = v.play(); if (p && p.catch) p.catch(quadroDoMeio);
+        setTimeout(quadroDoMeio, 600); }, { once: true });
+      v.addEventListener("volumechange", () => { if (!v.muted) v.muted = true; });
+      tela.append(v);
+    } else if (pv.tipo === "lut" && pv.url) {
+      // OPR-77: depois (com a LUT) por baixo, antes (o mesmo quadro sem LUT) recortado por cima até a linha
+      tela.append(el("img", { class: "ext", src: pv.url, alt: "Com a LUT: " + it.nome, decoding: "async" }),
+        el("img", { class: "ext antes", src: pv.antes_url, alt: "Quadro sem a LUT", decoding: "async" }),
+        el("i", { class: "corte ext" }), el("span", { class: "rot a ext" }, "antes"), el("span", { class: "rot d ext" }, "depois"));
+    } else if (pv.tipo === "audio" && pv.url) {
+      const onda = el("div", { class: "onda ext" }, el("img", { src: pv.onda_url, alt: "", decoding: "async" }),
+        el("img", { class: "feito", src: pv.onda_url, alt: "", decoding: "async" }), el("i", { class: "cab" }));
+      const bt = el("button", { class: "play ext", "aria-label": "Ouvir: " + it.nome,
+        onclick: (e) => { e.stopPropagation(); ouve(tela, pv.url); } }, tocandoEm === tela ? "❚❚" : "▶");
+      tela.append(bt, onda, pv.dur_s ? el("span", { class: "dur ext" }, pv.dur_s + " s") : null);
+    } else if (!tela.querySelector(".semprevia")) {
+      tela.append(el("div", { class: "semprevia" }, "Prévia ainda não gerada"));
+    }
+  }
+  function tiraPrevia(tela) {
+    tela.querySelectorAll("iframe").forEach((fr) => { clearTimeout(fr._espera); try { fr._tl && fr._tl.kill(); } catch (e) {} fr.remove(); });
+    // OPR-76: prévia em arquivo sai da memória quando o cartão sai da tela (centenas de cartões na subaba)
+    tela.querySelectorAll("video.ext").forEach((v) => { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); });
+    tela.querySelectorAll("img.ext").forEach((im) => im.remove());
+    tela.querySelectorAll(".ext").forEach((x) => x.remove());          // OPR-77: LUT e som
+    if (tocandoEm === tela) para();
+  }
+  // OPR-77: um player só para todos os sons; o arquivo só baixa no clique
+  const player = new Audio(); player.preload = "none";
+  let tocandoEm = null;
+  function para() {
+    player.pause();
+    if (tocandoEm) { tocandoEm.classList.remove("tocando"); tocandoEm.style.removeProperty("--pct");
+      const b = tocandoEm.querySelector(".play"); if (b) b.textContent = "▶"; }
+    tocandoEm = null;
+  }
+  function ouve(tela, url) {
+    if (tocandoEm === tela) { para(); return; }
+    para(); tocandoEm = tela; tela.classList.add("tocando");
+    const b = tela.querySelector(".play"); if (b) b.textContent = "❚❚";
+    player.src = url; player.currentTime = 0; player.play().catch(() => para());
+  }
+  player.addEventListener("timeupdate", () => { if (tocandoEm && player.duration)
+    tocandoEm.style.setProperty("--pct", (100 * player.currentTime / player.duration).toFixed(1) + "%"); });
+  player.addEventListener("ended", para);
+  document.addEventListener("pointermove", (e) => {
+    const t = e.target.closest && e.target.closest(".tela.lut"); if (!t) return;
+    const r = t.getBoundingClientRect();
+    t.style.setProperty("--x", Math.max(0, Math.min(100, 100 * (e.clientX - r.left) / r.width)).toFixed(1) + "%");
+  });
+  const telaOpr77 = (it) => { const pv = it.previa || {}, t = pv.tipo;
+    return (t === "lut" ? " lut" : t === "audio" ? " som" : "") +            // OPR-78: formatos dos ícones e do carrossel
+      (pv.formato === "quadrado" ? " quadrada" : pv.formato === "retrato" ? " retrato" : "") + (pv.traco ? " traco" : ""); };
+  const escala = (tela) => tela.clientWidth / 1080;
+  const vigia = new IntersectionObserver((es) => es.forEach((e) => {
+    const tela = e.target, it = ITENS[tela.dataset.codigo];
+    if (e.isIntersecting) poePrevia(tela, it, escala(tela)); else tiraPrevia(tela);
+  }), { rootMargin: "200px 0px" });
+  window.addEventListener("resize", () => document.querySelectorAll(".tela iframe.peca").forEach((fr) => {
+    try { fr.contentDocument.documentElement.style.setProperty("--k", escala(fr.parentElement)); } catch (e) {}
+  }));
+  // Relógio de reserva. As peças andam no requestAnimationFrame; quando o navegador quase não dá quadros (Chrome
+  // headless com tempo virtual, print automático) elas ficavam paradas e a iframe nem era repintada: cartão vazio.
+  // Só age se o último quadro tem mais de 250 ms e a aba está visível: avança o relógio de cada peça e pede um quadro.
+  let ultimoQuadro = performance.now();
+  (function quadro() { ultimoQuadro = performance.now(); requestAnimationFrame(quadro); })();
+  const pulso = document.createElement("i");
+  pulso.setAttribute("aria-hidden", "true");
+  pulso.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none";
+  document.body.append(pulso);
+  setInterval(() => {
+    if (document.hidden || performance.now() - ultimoQuadro < 250) return;
+    document.querySelectorAll(".tela iframe.peca").forEach((fr) => { try { fr.contentWindow.gsap.ticker.tick(); } catch (e) {} });
+    pulso.textContent = pulso.textContent ? "" : "·";
+  }, 100);
+
+  // ---------- abas, filtros, grade ----------
+  function desenhaAbas() {
+    const box = $("#abas"); box.textContent = "";
+    D.abas.forEach((a) => box.append(el("button", { class: "aba", role: "tab", "aria-selected": String(a.id === abaAtual),
+      onclick: () => { abaAtual = a.id; cat = ""; sub = ""; st = ""; desenha(); } }, a.titulo, el("small", {}, String(a.itens.length)))));
+    const nb = (D.bancos || []).reduce((s, b) => s + b.categorias.reduce((x, c) => x + c.n, 0), 0);
+    if (nb) box.append(el("button", { class: "aba", role: "tab", "aria-selected": String(abaAtual === "bancos"),
+      onclick: () => { abaAtual = "bancos"; cat = ""; sub = ""; desenha(); } }, "Bancos de mídia", el("small", {}, String(nb))));
+  }
+  // OPR-83: os bancos (milhares de itens) não cabem aqui: cada categoria é uma página em Bancos/, com prévia lazy.
+  function desenhaBancos() {
+    const g = $("#grade");
+    g.querySelectorAll(".tela").forEach((t) => { vigia.unobserve(t); tiraPrevia(t); });
+    g.textContent = ""; $("#chips").textContent = "";
+    const q = normal(termo);
+    D.bancos.forEach((b) => {
+      const cs = b.categorias.filter((c) => !q || normal(b.titulo + " " + c.titulo).includes(q));
+      if (!cs.length) return;
+      g.append(el("h3", { class: "bcab" }, b.titulo));
+      cs.forEach((c) => g.append(el("a", { class: "card bcat", href: c.pagina },
+        el("div", { class: "mosaico" + (c.tipo === "audio" ? " audio" : c.capas.some((x) => x.endsWith(".png")) ? " quad" : "") },
+          c.capas.map((x) => el("img", { src: x, alt: "", loading: "lazy", decoding: "async" }))),
+        el("div", { class: "info" }, el("div", { class: "nome" }, c.titulo), el("div", { class: "cod" }, `${c.n} itens · abre a página`)))));
+    });
+    g.append(el("a", { class: "card bcat todos", href: (D.bancos[0].categorias[0].pagina.split("/").slice(0, -1).join("/") || ".") + "/index.html" },
+      el("div", { class: "info" }, el("div", { class: "nome" }, "Ver todos os bancos →"), el("div", { class: "cod" }, "e o que foi separado do Banco-Proprio"))));
+  }
+  // OPR-75: subabas dentro de uma aba (Vídeo: Efeitos Studio, Legendas, Peças Unleashed); itens sem subaba = "Outros"
+  const subDe = (it) => it.subaba || "Outros";
+  function desenhaSubabas(a) {
+    const box = $("#subabas"); box.textContent = "";
+    if (!a || !a.itens) return;
+    const subs = [...new Set(a.itens.map(subDe))];
+    if (subs.length < 2 && !a.itens.some((i) => i.subaba)) return;
+    if (sub && !subs.includes(sub)) sub = "";
+    [["", "Tudo", a.itens.length], ...subs.map((x) => [x, x, a.itens.filter((i) => subDe(i) === x).length])].forEach(([v, t, n]) =>
+      box.append(el("button", { class: "subaba", "aria-pressed": String(sub === v), onclick: () => { sub = v; cat = ""; desenha(); } },
+        t, el("small", {}, String(n)))));
+  }
+  function desenhaChips(a) {
+    const box = $("#chips"); box.textContent = "";
+    if (!a.itens.length) return;
+    const daSub = a.itens.filter((i) => !sub || subDe(i) === sub);
+    const todas = [["", "Todas"], ...a.categorias.filter((c) => daSub.some((i) => i.categoria === c)).map((c) => [c, c])];
+    // OPR-82: muitas categorias (o "Tudo" do Vídeo passa de 80) ocupavam metade da tela e empurravam as prévias para
+    // baixo da dobra. Acima de 14, mostra as 12 primeiras (e a escolhida) e um botão para abrir o resto.
+    const VE = 12, recolhe = todas.length > VE + 2 && !chipsAbertos;
+    const mostra = recolhe ? todas.filter(([v], i) => i < VE || v === cat) : todas;
+    mostra.forEach(([v, t]) =>
+      box.append(el("button", { class: "chip", "aria-pressed": String(cat === v), onclick: () => { cat = v; desenha(); } }, t)));
+    if (todas.length > VE + 2) box.append(el("button", { class: "chip mais", "aria-expanded": String(!recolhe),
+      onclick: () => { chipsAbertos = !chipsAbertos; desenhaChips(a); } }, recolhe ? `+${todas.length - mostra.length} categorias` : "menos categorias"));
+    // OPR-84: filtro por status (fichas de página): ⭐ estrela (faixa top) · referência (já testada) · a fazer
+    if (daSub.some((i) => i.estrela !== undefined && i.estrela !== null)) {
+      box.append(el("span", { class: "sep", "aria-hidden": "true" }));
+      ST.forEach(([v, t]) => { const n = v ? daSub.filter((i) => passaSt(i, v)).length : daSub.length;
+        box.append(el("button", { class: "chip st", "aria-pressed": String(st === v), onclick: () => { st = v; desenha(); } }, t + " · " + n)); });
+    }
+  }
+  let chipsAbertos = false;
+  const ST = [["", "Todo status"], ["estrela", "⭐ Estrela"], ["referencia", "Referência"], ["a-fazer", "A fazer"]];
+  const passaSt = (it, v) => !v || (v === "estrela" ? !!it.estrela : it.estado === v);
+  const normal = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  function desenhaGrade(a) {
+    const g = $("#grade");
+    g.querySelectorAll(".tela").forEach((t) => { vigia.unobserve(t); tiraPrevia(t); });
+    g.textContent = "";
+    if (!a.itens.length) {
+      g.append(el("div", { class: "vazio" }, `A aba ${a.titulo} ainda não tem peças. Elas entram quando a skill dessa aba ganhar o seu cardapio/itens.json.`));
+      return;
+    }
+    const q = normal(termo);
+    const lista = a.itens.filter((it) => (!sub || subDe(it) === sub) && (!cat || it.categoria === cat) && passaSt(it, st) &&
+      (!q || normal([it.nome, it.codigo, it.quando_usar, it.o_que_faz, it.categoria].join(" ")).includes(q)));
+    if (!lista.length) { g.append(el("div", { class: "vazio" }, "Nada com esse filtro.")); return; }
+    // OPR-78: paginação. Milhares de itens (1.464 ícones 3D, 1.158 sons) não entram de uma vez: 120 cartões, e o
+    // "Mostrar mais" põe os próximos 120 sem redesenhar os de cima. A prévia continua só perto da tela (vigia).
+    const cartao = (it) => {
+      const tem = pedido.some((p) => p.codigo === it.codigo);
+      const tela = el("div", { class: "tela" + (it.previa && it.previa.alfa ? " alfa" : "") + (it.previa && it.previa.formato === "deitado" ? " deitada" : "") + telaOpr77(it), "data-codigo": it.codigo,
+        onclick: () => abreModal(it) });
+      const card = el("article", { class: "card" + (tem ? " escolhido" : "") },
+        tela,
+        el("div", { class: "info" },
+          el("div", { class: "nome" }, (it.estrela ? "⭐ " : "") + it.nome),
+          el("div", { class: "cod" }, it.codigo, it.estrela !== undefined && it.estado ? el("span", { class: "tag" + (it.estado === "referencia" ? " ref" : "") }, it.estado === "referencia" ? "referência" : it.estado === "a-fazer" ? "a fazer" : it.estado) : null, it.nivel ? el("span", { class: "nivel " + it.nivel }, it.nivel === "mestre" ? "MESTRE" : "ALUNO") : null),
+          el("div", { class: "quando" }, el("b", {}, "Quando usar: "), it.quando_usar),
+          it.aviso ? el("div", { class: "aviso" }, it.aviso) : null,
+          el("button", { class: "quero", onclick: () => alterna(it.codigo) }, tem ? "✓ No pedido" : "Quero esse")));
+      vigia.observe(tela);
+      return card;
+    };
+    const chave = [abaAtual, sub, cat, st, q].join("|");
+    if (chave !== chaveGrade) { chaveGrade = chave; mostrados = POR_PAGINA; }
+    const poeAte = (fim, de) => {
+      const velho = g.querySelector(".mais"); if (velho) velho.remove();
+      lista.slice(de, fim).forEach((it) => g.append(cartao(it)));
+      if (lista.length > fim) g.append(el("button", { class: "mais", onclick: () => { const d = mostrados; mostrados += POR_PAGINA; poeAte(mostrados, d); } },
+        `Mostrar mais ${Math.min(POR_PAGINA, lista.length - fim)}`, el("small", {}, `${fim} de ${lista.length}`)));
+    };
+    poeAte(Math.min(mostrados, lista.length), 0);
+    // Os cartões que já estão na tela ganham a prévia agora, sem esperar o vigia (que é assíncrono): assim o
+    // "load" da página espera por elas e um print logo na abertura já mostra cada peça no quadro cheio.
+    const h = window.innerHeight + 200;
+    g.querySelectorAll(".tela").forEach((tela) => {
+      const r = tela.getBoundingClientRect();
+      if (r.width && r.top < h && r.bottom > -200) poePrevia(tela, ITENS[tela.dataset.codigo], escala(tela));
+    });
+  }
+  function desenha() {
+    desenhaAbas(); desenhaPedido();
+    desenhaSubabas(D.abas.find((x) => x.id === abaAtual));
+    if (abaAtual === "bancos") { desenhaBancos(); return; }
+    const a = D.abas.find((x) => x.id === abaAtual);
+    desenhaChips(a); desenhaGrade(a);
+  }
+  $("#busca").addEventListener("input", (e) => { termo = e.target.value; if (abaAtual === "bancos") desenhaBancos(); else desenhaGrade(D.abas.find((x) => x.id === abaAtual)); });
+
+  // ---------- pedido ----------
+  function alterna(cod) {
+    const i = pedido.findIndex((p) => p.codigo === cod);
+    if (i >= 0) pedido.splice(i, 1); else pedido.push({ codigo: cod, obs: "", nome: ITENS[cod].nome });
+    salva(); desenha();
+    if (i < 0) aviso("Entrou no pedido: " + ITENS[cod].nome);
+  }
+  function move(i, d) { const j = i + d; if (j < 0 || j >= pedido.length) return; [pedido[i], pedido[j]] = [pedido[j], pedido[i]]; salva(); desenhaPedido(); }
+  function desenhaPedido() {
+    const box = $("#pedido"); box.textContent = "";
+    $("#copiar").disabled = !pedido.length;
+    if (!pedido.length) { box.append(el("p", { class: "pedvazio" }, "Clique em “Quero esse” nas peças que quiser. Elas aparecem aqui, na ordem.")); return; }
+    pedido.forEach((p, i) => {
+      const it = info(p);
+      const ta = el("textarea", { placeholder: "O que você quer aqui? (texto, número, momento do vídeo…)", "aria-label": "Observação de " + it.nome });
+      ta.value = p.obs || "";
+      ta.addEventListener("input", () => { p.obs = ta.value; salva(); });
+      box.append(el("div", { class: "ped" },
+        el("div", { class: "lin" },
+          el("span", { class: "n" }, String(i + 1).padStart(2, "0")),
+          el("div", { class: "t" }, el("b", {}, it.nome), el("span", {}, it.codigo)),
+          el("div", { class: "acoes" },
+            el("button", { title: "Subir", "aria-label": "Subir", onclick: () => move(i, -1) }, "↑"),
+            el("button", { title: "Descer", "aria-label": "Descer", onclick: () => move(i, 1) }, "↓"),
+            el("button", { title: "Tirar", "aria-label": "Tirar do pedido", onclick: () => alterna(p.codigo) }, "✕"))),
+        ta));
+    });
+  }
+  function textoPedido() {
+    const linhas = [`Pedido do cardápio · ${D.marca} · ${new Date().toLocaleDateString("pt-BR")}`,
+      "Ache cada peça pelo código: python3 .claude/skills/cardapio/cardapio.py busca <código>", ""];
+    pedido.forEach((p, i) => {
+      const it = info(p);
+      linhas.push(`${i + 1}. ${it.codigo} · ${it.nome}`);
+      if ((p.obs || "").trim()) linhas.push("   Obs.: " + p.obs.trim().replace(/\n+/g, " / "));
+    });
+    return linhas.join("\n");
+  }
+  async function copia(txt) {
+    try { await navigator.clipboard.writeText(txt); return true; } catch (e) {
+      const t = el("textarea", { style: "position:fixed;opacity:0" }); t.value = txt; document.body.append(t); t.select();
+      const ok = document.execCommand("copy"); t.remove(); return ok;
+    }
+  }
+  $("#copiar").addEventListener("click", async () => {
+    const ok = await copia(textoPedido());
+    aviso(ok ? "Pedido copiado. Cole no chat do agente." : "Não deu para copiar: selecione e copie à mão.");
+  });
+  $("#limpar").addEventListener("click", () => { if (pedido.length && confirm("Limpar o pedido inteiro?")) { pedido = []; salva(); desenha(); } });
+  let tt;
+  function aviso(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2200); }
+
+  // ---------- prévia grande ----------
+  function abreModal(it) {
+    const cx = $("#caixa"); cx.textContent = "";
+    const tela = el("div", { class: "tela" + (it.previa && it.previa.alfa ? " alfa" : "") + (it.previa && it.previa.formato === "deitado" ? " deitada" : "") + telaOpr77(it) });
+    cx.append(tela, el("div", { class: "txt" },
+      el("div", { class: "cod" }, it.codigo + " · " + it.categoria),
+      el("div", { class: "nome" }, it.nome),
+      it.o_que_faz ? el("p", { class: "quando" }, el("b", {}, "O que faz: "), it.o_que_faz) : null,
+      el("p", { class: "quando" }, el("b", {}, "Quando usar: "), it.quando_usar),
+      it.aviso ? el("p", { class: "aviso" }, it.aviso) : null,
+      // OPR-85: o parecido de outra aba (Vídeo/Página) é referência, não cópia: clique abre o item de lá
+      (it.ver_tambem || []).length ? el("p", { class: "quando vertambem" }, el("b", {}, "Parecido em outra aba: "),
+        it.ver_tambem.map((c) => ITENS[c] ? el("button", { class: "vt", title: ITENS[c].nome, onclick: () => { fecha(); abreModal(ITENS[c]); } }, c) : c)) : null,
+      botoesVivo(it, tela),
+      el("button", { class: "quero", onclick: () => { alterna(it.codigo); fecha(); } },
+        pedido.some((p) => p.codigo === it.codigo) ? "Tirar do pedido" : "Quero esse")));
+    $("#modal").classList.add("on");
+    requestAnimationFrame(() => poePrevia(tela, it, escala(tela)));
+    $("#fechar").focus();
+  }
+  // OPR-84: a ficha de página roda de verdade (HTML leve ao lado, abre em file://): rola, passa o mouse, clica.
+  // Imagens de demo vêm do CDN do autor: sem internet elas não aparecem (o resto roda).
+  function botoesVivo(it, tela) {
+    const pv = it.previa || {};
+    if (!pv.vivo_url) return null;
+    const bt = el("button", { "aria-pressed": "false", onclick: () => {
+      const vivo = bt.getAttribute("aria-pressed") === "true";
+      tiraPrevia(tela); tela.querySelectorAll(".semprevia").forEach((x) => x.remove());
+      if (vivo) { bt.setAttribute("aria-pressed", "false"); bt.textContent = "▶ Ver ao vivo"; poePrevia(tela, it, escala(tela)); return; }
+      const fr = el("iframe", { class: "vivo", src: pv.vivo_url, title: "Ao vivo: " + it.nome });
+      tela.style.setProperty("--kv", tela.clientWidth / 1280);
+      tela.append(fr); bt.setAttribute("aria-pressed", "true"); bt.textContent = "■ Voltar ao print";
+    } }, "▶ Ver ao vivo");
+    return el("div", { class: "botoes-vivo" }, bt, el("a", { href: pv.vivo_url, target: "_blank", rel: "noopener" }, "Abrir em tela cheia ↗"));
+  }
+  function fecha() { const t = $("#caixa .tela"); if (t) tiraPrevia(t); $("#modal").classList.remove("on"); }
+  $("#fechar").addEventListener("click", fecha);
+  $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") fecha(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecha(); });
+
+  const ajusta = () => { const h = $(".topo").offsetHeight, as = $("aside");
+    if (innerWidth > 900) { as.style.top = h + "px"; as.style.height = `calc(100vh - ${h}px)`; } else { as.style.top = ""; as.style.height = ""; } };
+  window.addEventListener("resize", ajusta);
+  desenha(); ajusta();
+})();
+</script>
+</body>
+</html>

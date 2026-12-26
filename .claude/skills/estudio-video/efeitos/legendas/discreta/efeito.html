@@ -1,0 +1,56 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L8 discreta. Sobreposição 1080 x 1920 com alfa. Legenda pequena e calma embaixo (fonte de apoio da marca,
+     fade curto por grupo, sem pulo), e um título fixo numa pílula no alto durante o vídeo todo. O título vem da copy
+     aprovada (o tema do vídeo, P.titulo); sem título aprovado, a pílula não entra. Palavra-chave só a que o plano marca. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-disc .lg3-grupo { white-space: nowrap; font-family: var(--f-apoio), sans-serif; font-weight: 500; line-height: 1.2;
+      color: var(--ink); text-shadow: 0 2px 4px rgba(var(--bg-rgb), .85), 0 0 14px rgba(var(--bg-rgb), .55); }
+    .lg-disc .lg3-k { color: var(--destaque); }
+    .lg-disc-pilula { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; opacity: 0; display: flex; align-items: center; gap: .6em;
+      white-space: nowrap; padding: .62em 1.15em .58em; border-radius: 999px;
+      background: rgba(var(--panel-rgb), .86); border: var(--fio) solid rgba(var(--line2-rgb), .9);
+      box-shadow: 0 12px 30px rgba(var(--bg-rgb), .4);
+      font-family: var(--f-rotulo), sans-serif; font-weight: 600; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--ink); }
+    .lg-disc-pilula i { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--destaque);
+      box-shadow: 0 0 10px rgba(var(--destaque-rgb), .7); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const TAM = P.tamanho || 40, TAM_T = P.tamanho_titulo || 30;
+    // a pílula: no alto da zona segura, do começo ao fim (entra depois do 1º quadro e sai antes do último: bordas limpas)
+    if (P.titulo) {
+      const pil = FX.cria("div", "lg-disc-pilula", `<i></i><span>${FX.esc(P.titulo)}</span>`);
+      pil.style.top = (P.y_titulo != null ? P.y_titulo : FX.ZONA.y0 + 6) + "px";
+      LEG_CABE(pil, 760, TAM_T, 20);
+      tl.fromTo(pil, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 2 / 30);
+      tl.to(pil, { opacity: 0, duration: 0.2, ease: "power1.in" }, DUR - 0.25);
+    }
+    LEG(tl, {
+      classe: "lg-disc",
+      soChaveMarcada: true,
+      ritmo: { max_palavras: 7, max_car: 34, pausa: 0.35 },
+      // embaixo: na faixa da legenda (y 1440) ou, se o queixo desce até ali, logo abaixo dele
+      lugar: (caixa, geo) => { caixa.style.top = (P.y != null ? P.y : Math.min(FX.ZONA.y1 - TAM * 1.3, Math.max(1440, geo.queixo + 40))) + "px"; },
+      monta: (el, g) => {
+        g.palavras.forEach((w, i) => {
+          w.span = FX.cria("span", "lg3-p" + (w.chave ? " lg3-k" : ""), FX.esc(w.limpa), el);
+          if (i < g.palavras.length - 1) el.appendChild(document.createTextNode(" "));
+        });
+        LEG_CABE(el, 800, TAM, 28);
+      },
+      entra: (tl, el, g, t0) => tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power1.out", immediateRender: false }, t0),
+      sai: (tl, el, g) => tl.to(el, { opacity: 0, duration: 0.12, ease: "power1.in" }, Math.max(g.ini + 0.1, g.fim - 0.12)),
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

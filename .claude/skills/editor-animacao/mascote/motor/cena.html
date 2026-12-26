@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+/*FONTES*/
+html,body{margin:0;background:#000}
+#palco{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Manrope",sans-serif}
+#cortina{position:absolute;left:0;width:1080px}
+#titulo{position:absolute;left:96px;top:250px;width:900px}
+.ln{position:relative;display:block;width:max-content;margin:0 0 14px 0;line-height:1.02;font-family:"Bricolage";font-weight:800;letter-spacing:-.035em;white-space:nowrap;transform-origin:left center}
+.ln .hl{position:absolute;left:-12px;right:-12px;top:2px;bottom:-4px;border-radius:12px;transform-origin:left center}
+.ln span{position:relative}
+.ln.peq{font-family:"Manrope";font-weight:800;letter-spacing:-.02em}
+#obj{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#masc{position:absolute;transform-origin:50% 89%;will-change:transform}
+#leg{position:absolute;display:flex;gap:10px;padding:12px 18px;border-radius:18px;font-weight:800;font-size:46px;letter-spacing:-.02em;white-space:nowrap;transform:translate(-50%,-50%);box-shadow:0 8px 0 rgba(0,0,0,.22)}
+#leg b{font-weight:800;padding:0 8px;border-radius:8px}
+</style></head><body><div id="palco">
+<div id="cortina"></div>
+<svg id="obj" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="titulo"></div><img id="masc" alt=""><div id="leg"></div>
+</div>
+<script src="plano.js"></script><script src="motor/motor.js"></script><script src="motor/objetos.js"></script><script>window.pronto.then(()=>render(0))</script>
+</body></html>

@@ -1,0 +1,34 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "super-cerebro",
+  "duracao": 7.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "entra": 0.2, "ida": 2.4, "volta": 3.8, "sai": 6.0 },
+  "centro": { "icone": "cerebro", "rotulo": "a memória da loja" },
+  "itens": [
+    { "icone": "megafone", "rotulo": "anúncios" },
+    { "icone": "pagina", "rotulo": "página" },
+    { "icone": "mensagem", "rotulo": "atendimento" },
+    { "icone": "video", "rotulo": "vídeos" },
+    { "icone": "grafico", "rotulo": "números" },
+    { "icone": "imagem", "rotulo": "artes" },
+    { "icone": "livro", "rotulo": "receitas" },
+    { "icone": "grupo", "rotulo": "clientes" }
+  ],
+  "ida": { "de": 0, "palavra": "ida" },
+  "volta_para_todos": { "palavra": "volta" },
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra (o centro acende e os itens nascem) · ida · volta · sai (opcional). Tempos relativos ao início da peça",
+    "centro": "icone (padrão cerebro; ou um .svg/.png da marca em midia.centro) ou texto (curto, até ~10 caracteres); rotulo (opcional, embaixo do centro)",
+    "itens": "até 16 (o bom é 6 a 12): icone, rotulo (opcional, uma palavra), assunto (opcional: a cor de um assunto da marca)",
+    "palavra_itens": "opcional: chave de T em que as linhas começam a crescer (padrão: logo depois do centro)",
+    "ida": "de (índice do item que manda, começa em 0) e palavra (chave de T): o ponto vai do item ao centro",
+    "volta_para_todos": "palavra (chave de T): o centro devolve para todos os itens",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] do layout dividido (uso normal: a roda é grande)",
+    "escala_min": "opcional: padrão 0,72",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: acende, linha, entre, ida, volta, recolhe (s)"
+  }
+}

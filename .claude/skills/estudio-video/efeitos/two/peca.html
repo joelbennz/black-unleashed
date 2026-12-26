@@ -1,0 +1,60 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- two (Frase em dois tamanhos). Sobreposição 1080 x 1920 com alfa. Uma linha pequena entra subindo e, na palavra
+     gatilho, a palavra grande bate na tela vindo maior (de 1,35 para 1). Fica até `ate` e some num fade curto. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .tw { position: absolute; text-align: center; opacity: 0; }
+    .tw-sm { display: block; font: var(--w-apoio) 46px/1.12 var(--f-apoio), sans-serif; color: var(--ink); opacity: 0;
+      text-shadow: 0 4px 20px rgba(var(--bg-rgb), .9), 0 1px 3px rgba(var(--bg-rgb), .9); }
+    .tw-lg { display: block; margin-top: 8px; font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo);
+      letter-spacing: var(--ls-titulo); line-height: .92; color: var(--ink); white-space: nowrap; opacity: 0;
+      filter: drop-shadow(0 10px 30px rgba(var(--bg-rgb), .75)); transform-origin: 50% 60%; }
+    .tw-lg.fx-deg { color: transparent; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-tw" class="tw"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (medido na folha); a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ sobe: 0.2, bate: 0.22, entre: 0.15, sai: 0.15 }, P.ritmo);
+    const LARG = 800;
+    const box = FX.$("#" + ID + "-tw");
+    const grandes = [].concat(P.grande || []);
+    const tam = P.tamanho || 150;
+    box.innerHTML = (P.pequena ? `<span class="tw-sm">${FX.esc(P.pequena)}</span>` : "") +
+      grandes.map((g) => `<span class="tw-lg${P.grande_em_degrade ? " fx-deg" : ""}" style="font-size:${tam}px">${FX.esc(g)}</span>`).join("");
+    // A palavra grande nunca passa da largura: diminui até caber (medido de novo quando a fonte carrega).
+    const cabe = () => box.querySelectorAll(".tw-lg").forEach((el) => {
+      el.style.fontSize = tam + "px";
+      if (el.scrollWidth > LARG) el.style.fontSize = Math.floor((tam * LARG) / el.scrollWidth) + "px";
+    });
+    cabe();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe);
+    // Lugar: topo · abaixo-do-queixo · centro (padrão: topo). Altura de referência pela fonte.
+    const alt = (P.pequena ? 56 : 0) + grandes.length * (tam * 0.92 + 8);
+    const pref = { topo: "topo", "abaixo-do-queixo": "abaixo", centro: "centro" }[P.posicao || "topo"] || "topo";
+    if (pref === "centro" && !P.area) {
+      const y0 = 960 - alt / 2;
+      if (!FX.tocaRosto([FX.ZONA.x0, y0, FX.ZONA.x1, y0 + alt]) && y0 + alt < FX.BAIXO) P.area = [FX.ZONA.x0, y0, FX.ZONA.x1, y0 + alt];
+    }
+    FX.poe(box, LARG, alt, pref === "centro" ? "auto" : pref);
+
+    const tE = FX.nP("entra"), tG = FX.nP("palavra");
+    const tS = Math.min(FX.t("ate"), DUR - RITMO.sai - 2 / 30);
+    tl.set(box, { opacity: 1 }, tE);
+    const sm = box.querySelector(".tw-sm");
+    if (sm) FX.ft(tl, sm, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: RITMO.sobe, ease: "power2.out" }, tE);
+    box.querySelectorAll(".tw-lg").forEach((el, i) => {
+      FX.ft(tl, el, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: RITMO.bate, ease: "power3.out" }, tG + i * RITMO.entre);
+    });
+    tl.to(box, { opacity: 0, duration: RITMO.sai, ease: "power2.in" }, tS);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

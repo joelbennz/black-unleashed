@@ -1,0 +1,15 @@
+arquivo: toque-1.ogg
+papel: toque
+duracao_s: 0.02
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/interface-sounds
+download: https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip
+pacote: Interface Sounds 1.0
+texto_da_licenca_na_fonte: License: (Creative Commons Zero, CC0) This content is free to use in personal, educational and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-interface-sounds-License.txt
+nota: Toque suave de interface (passo de cena, cursor).
+nome_original: tick_001.ogg
+sha256: 9d057b918024c787bbe6c00beed13a7ef72a3fa0c259add3cef36582792f4230
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

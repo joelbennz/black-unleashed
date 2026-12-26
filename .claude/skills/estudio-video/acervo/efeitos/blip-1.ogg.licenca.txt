@@ -1,0 +1,15 @@
+arquivo: blip-1.ogg
+papel: blip
+duracao_s: 0.72
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/digital-audio
+download: https://kenney.nl/media/pages/assets/digital-audio/216eac4753-1677590265/kenney_digital-audio.zip
+pacote: Digital Audio 1.0
+texto_da_licenca_na_fonte: License (Creative Commons Zero, CC0) You may use these assets in personal and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-digital-audio-License.txt
+nota: Bipe de interface (notificação, número que muda).
+nome_original: twoTone1.ogg
+sha256: 8732f14d6398407a8f1df77b986c2099cfd88f6583e1272cb60497cb2fe8da1d
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

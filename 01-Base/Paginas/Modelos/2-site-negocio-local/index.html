@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>document.documentElement.classList.add('js')</script>
+    <title data-campo="titulo_pagina">Clínica Veterinária | Atendimento para cães e gatos</title>
+    <meta name="description" content="Clínica veterinária para cães e gatos, com consultas, vacinação, exames e acompanhamento. Conheça o atendimento e agende uma visita." data-campo="descricao_pagina">
+    <!-- Mapa (seção Localização): link de incorporação do Google Maps. O de exemplo mostra o centro de uma cidade, não um endereço real. -->
+    <meta name="mapa-embed" content="https://maps.google.com/maps?q=Pra%C3%A7a%20da%20S%C3%A9%2C%20S%C3%A3o%20Paulo%20-%20SP&amp;z=15&amp;output=embed" data-campo="mapa_embed">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One&amp;family=DM+Sans:wght@400;500;600;650;700&amp;family=Manrope:wght@500;600;650;700;750;800&amp;display=swap" rel="stylesheet">
+    <script data-campo="whatsapp_numero">
+        window.CONFIG_PAGINA = { whatsapp: '' }; // DDI, DDD e número, somente dígitos.
+    </script>
+    <script data-campo="whatsapp_mensagem">
+        window.CONFIG_PAGINA.mensagem = 'Olá! Vim pelo site e gostaria de saber mais sobre o atendimento para meu pet.';
+    </script>
+    <style data-campo="cor_principal">
+        /* DESIGN SYSTEM · Clínica Veterinária
+           Tokens: paleta, fontes, escala, espaçamento (--esp-1 a 9), área de toque, movimento e pattern.
+           Componentes: marca, botão de CTA (amarelo com patinha), botão secundário, cartões, estrelas, navegação da galeria e entrada de elementos (data-entrada).
+           Movimento: --dur-*, --ease, --deslocamento, --desfoque; timeline dos serviços ligada à rolagem.
+           Pattern: --padrao-patas no fundo dos serviços (trocar ou remover em outro nicho).
+           Seções: cabeçalho, hero, mosaico, metodologia, depoimentos,
+           galeria, serviços, soluções, localização e rodapé. */
+
+        /* ==================== 1. TOKENS ==================== */
+        :root {
+            --cor-principal: #bbdef6;
+            --cor-sobre-principal: #112c41;
+            --cor-noite: #102b3e;
+            --cor-noite-profunda: #0c2232;
+            --cor-branco: #fff;
+            --cor-papel: #fcfaf5;
+            --cor-bruma: #edf2ee;
+            --cor-texto: #122e42;
+            --cor-texto-suave: #435b67;
+            --cor-texto-claro: #dbe9eb;
+            --cor-linha: #d8e2df;
+            --cor-linha-clara: #ffffff29;
+            --cor-estrela: #986617;
+            --cor-fundo-azul: #f4f9fe;
+            --cor-hero-azul: #e2effc;
+            --cor-brilho-azul: #beddf7;
+            --cor-azul-titulo: #315d87;
+            --cor-borda-azul: #cbdff0;
+            --cor-vidro: #fffffff0;
+            --gradiente-acao: linear-gradient(140deg, #d9edff, #acd4f4);
+            /* CTA: gradiente amarelo com sombra sólida embaixo (afunda no clique). */
+            --gradiente-cta: linear-gradient(#fad35c, #dfab16);
+            --cor-sombra-cta: #b98a0c;
+            --cor-sobre-cta: var(--cor-texto);   /* texto escuro: branco sobre este amarelo não passa no contraste */
+            /* Pattern de patinhas no fundo dos serviços (tema pet).
+               ⚠ PARA AGENTES DE IA: se a página mudar de nicho, PERGUNTE à pessoa se quer
+               remover o pattern ou trocar o ícone. Remover: troque o valor por "none".
+               Trocar: substitua o desenho dentro do SVG (o <g id='p'>) pelo ícone do nicho,
+               mantendo fill e fill-opacity. A cor é fixa no SVG (%23bbdef6 = #bbdef6);
+               se a cor_principal mudar, troque-a aqui também. */
+            --padrao-patas: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='160' height='160' viewBox='0 0 160 160'%3E%3Cdefs%3E%3Cg id='p'%3E%3Cpath d='M6.6 13.3c-1.5 1.4-3 2.7-3 4.5a3.4 3.4 0 0 0 3.6 3.4c1.7 0 3.2-.9 4.8-.9s3.1.9 4.8.9a3.4 3.4 0 0 0 3.6-3.4c0-1.8-1.5-3.1-3-4.5C15.8 11.8 14.3 10 12 10s-3.8 1.8-5.4 3.3Z'/%3E%3Cellipse cx='4.3' cy='9.4' rx='2.15' ry='3' transform='rotate(-26 4.3 9.4)'/%3E%3Cellipse cx='9' cy='5.8' rx='2.15' ry='3' transform='rotate(-9 9 5.8)'/%3E%3Cellipse cx='15' cy='5.8' rx='2.15' ry='3' transform='rotate(9 15 5.8)'/%3E%3Cellipse cx='19.7' cy='9.4' rx='2.15' ry='3' transform='rotate(26 19.7 9.4)'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='%23bbdef6' fill-opacity='.035'%3E%3Cuse xlink:href='%23p' transform='translate(18 22) rotate(-22 12 12) scale(1.35)'/%3E%3Cuse xlink:href='%23p' transform='translate(98 92) rotate(20 12 12) scale(1.15)'/%3E%3C/g%3E%3C/svg%3E");
+            --padrao-tamanho: 10rem;
+            /* Trilha de patinhas que corre pela página com o scroll (tema pet; mesmo aviso do pattern acima).
+               Remover em outro nicho: apague o bloco "Trilha de patinhas" do <script> (o CSS fica sem efeito). */
+            --patas-cor: var(--cor-azul-titulo);
+            --patas-opacidade: .1;             /* celular */
+            --patas-tamanho: 1.4rem;
+            --patas-passo: 50;                 /* distância entre pegadas, em px (lida pelo JS) */
+            --sombra-topo: 0 .45rem 1.4rem #28486d16;
+            /* Hero: máscara das bordas da foto e chips */
+            --mascara-hero-x: linear-gradient(90deg, #0000 0, #000 10% 90%, #0000 100%);
+            --mascara-hero-y: linear-gradient(#0000 0, #000 16% 78%, #0000 100%);   /* some em cima e embaixo */
+            --mascara-hero-radial: radial-gradient(ellipse 115% 58% at 50% 50%, #000 55%, #0000 100%);   /* some em cima e embaixo, mais nos cantos */
+            --cor-vidro-chip: #ffffffd6;
+            --sombra-chip: 0 0 0 1px #12304a0f, 0 1rem 2.125rem -1.125rem #12304a73;
+            --raio-chip: 1.375rem;
+            --raio-miniatura: 1rem;
+            --chip-miniatura: 2.75rem;
+            --mapa-altura: 28rem;              /* altura da seção do mapa */
+            --hero-foto-altura: 120%;          /* desktop: quanto a foto passa da coluna (o que sobra em cima é cortado) */
+            --fonte-titulo: "Changa One", system-ui, sans-serif;
+            --fonte-marca: "Manrope", system-ui, sans-serif;
+            --fonte-texto: "DM Sans", system-ui, sans-serif;
+            --fs-h1: clamp(2.35rem, 1.65rem + 2.9vw, 4.4rem);
+            --fs-h2: clamp(2rem, 1.45rem + 2vw, 3.6rem);
+            --fs-h3: 1.25rem;
+            --fs-lead: 1.125rem;
+            --fs-pequeno: .875rem;
+            --esp-1: .25rem;  --esp-2: .5rem;  --esp-3: .75rem;  --esp-4: 1rem;  --esp-5: 1.5rem;
+            --esp-6: 2rem;    --esp-7: 3rem;   --esp-8: 4rem;     --esp-9: 6rem;
+            --secao-y: clamp(4rem, 9vw, 8rem);
+            --gutter: clamp(1.25rem, 4vw, 3rem);
+            --container: 77rem;
+            --altura-topo: 3.8rem;
+            --toque: 3rem;
+            --raio-pilula: 999px;
+            --raio-card: 1rem;
+            --raio-foto: 1.5rem;
+            --raio-botao: var(--raio-pilula);
+            --altura-botao: 3.25rem;
+            --dur-rapida: 160ms;
+            --dur: 250ms;
+            --dur-lenta: 450ms;
+            --dur-entrada: 700ms;                    /* entradas de elementos */
+            --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+            --deslocamento: 3rem;                    /* de onde o elemento vem nas entradas */
+            --desfoque: 10px;                        /* desfoque inicial das entradas */
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+        }
+
+        /* ==================== 2. BASE ==================== */
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body { overflow-x: clip; }
+        html { scroll-padding-top: calc(var(--altura-topo) + var(--esp-6)); }
+        body { margin: 0; background: var(--cor-papel); color: var(--cor-texto); font: 1rem/1.6 var(--fonte-texto); }
+        h1, h2, h3, p, figure, blockquote { margin: 0; }
+        h1, h2 { font: 400 var(--fs-h2)/1.1 var(--fonte-titulo); letter-spacing: -.02em; text-wrap: balance; }
+        h1 { font-size: var(--fs-h1); }
+        h1 strong, h2 strong { color: var(--cor-azul-titulo); font-weight: inherit; }
+        h3 { font: 400 var(--fs-h3)/1.1 var(--fonte-titulo); }
+        p, h1, h2, h3, a { overflow-wrap: anywhere; }
+        a { color: inherit; }
+        img { display: block; width: 100%; height: auto; }
+        svg { width: 1.3rem; height: 1.3rem; flex: none; }
+        :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+        .container { width: min(100%, var(--container)); margin-inline: auto; padding-inline: var(--gutter); }
+        .secao { padding-block: var(--secao-y); }
+        .cabecalho-secao { max-width: 46rem; margin: 0 auto var(--esp-7); text-align: center; }
+        .cabecalho-secao > p:not(.rotulo) { margin-top: var(--esp-4); }
+        .rotulo { margin-bottom: var(--esp-2); font: 800 var(--fs-pequeno)/1.35 var(--fonte-texto); letter-spacing: .13em; text-transform: uppercase; color: var(--cor-texto-suave); }
+        .hero, .tema-suave {
+            background: radial-gradient(ellipse at 80% 38%, var(--cor-brilho-azul), transparent 62%),
+                        linear-gradient(150deg, var(--cor-fundo-azul), var(--cor-hero-azul) 62%, var(--cor-fundo-azul));
+        }
+        .acao-central { text-align: center; margin-top: var(--esp-7); }
+
+        /* ==================== 3. COMPONENTES ==================== */
+        /* Marca genérica no cabeçalho e no rodapé. */
+        .marca { display: inline-flex; align-items: center; gap: .7rem; min-height: var(--toque); font: 800 1rem/1.15 var(--fonte-marca); text-decoration: none; }
+        .marca svg { width: 2.65rem; height: 2.65rem; padding: .575rem; border-radius: .85rem; background: var(--cor-principal); color: var(--cor-sobre-principal); }
+
+        /* Botões de agendamento, contato e galeria. */
+        /* Botão de CTA (cabeçalho, hero, metodologia, depoimentos, serviços e soluções): gradiente amarelo, patinha e sombra sólida. */
+        .botao { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: var(--altura-botao); padding: .65rem 1.3rem; border: 0; border-radius: var(--raio-botao); background: var(--gradiente-cta); color: var(--cor-sobre-cta); box-shadow: 1px 3px 0 var(--cor-sombra-cta); font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; transition: filter var(--dur-lenta), transform var(--dur-lenta), box-shadow var(--dur-lenta); }
+        .botao svg { width: 1rem; height: 1rem; }
+        .botao:hover { filter: brightness(1.04); }
+        .botao:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--cor-sombra-cta); }
+        #servicos .botao:focus-visible { outline-color: var(--cor-branco); }
+        .link-servico { display: inline-flex; align-items: center; gap: var(--esp-2); min-height: var(--toque); color: var(--cor-texto); font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: .23em; }
+        /* Entrada de elementos: [data-entrada="lado"] e [data-entrada-grupo="lado"] (filhos em escada). Usada em todas as seções. */
+        [data-entrada], [data-entrada-grupo] > * { --dx: 0px; --dy: var(--deslocamento); }
+        :is([data-entrada="esquerda"], [data-entrada-grupo="esquerda"] > *) { --dx: calc(var(--deslocamento) * -1); --dy: 0px; }
+        :is([data-entrada="direita"], [data-entrada-grupo="direita"] > *) { --dx: var(--deslocamento); --dy: 0px; }
+        :is([data-entrada="nenhuma"], [data-entrada-grupo="nenhuma"] > *) { --dx: 0px; --dy: 0px; }
+        .js :is([data-entrada], [data-entrada-grupo] > *) {
+            opacity: 0;
+            filter: blur(var(--desfoque));
+            transform: translate(var(--dx), var(--dy));
+            transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+            transition-delay: var(--atraso, 0ms);
+        }
+        .js :is([data-entrada], [data-entrada-grupo] > *).entrou { opacity: 1; filter: none; transform: none; }
+
+        .estrelas { display: inline-block; color: var(--cor-estrela); letter-spacing: .12em; line-height: 1; }
+
+        /* Cartões de metodologia e depoimento. */
+        .etapa, .avaliacao { padding: var(--esp-5); background: var(--cor-branco); color: var(--cor-texto); border: 1px solid var(--cor-linha); border-radius: var(--raio-card); }
+        .etapa svg { display: block; width: 2.75rem; height: 2.75rem; padding: .7rem; margin-bottom: var(--esp-4); border-radius: .75rem; background: var(--cor-bruma); color: var(--cor-texto); }
+        .etapa p, .avaliacao p { margin-top: var(--esp-2); color: var(--cor-texto-suave); }
+        .avaliacao footer { margin-top: var(--esp-4); color: var(--cor-texto); font-size: var(--fs-pequeno); font-weight: 700; }
+
+        /* ==================== 4. SEÇÕES ==================== */
+        .cabecalho {
+            position: fixed;
+            inset: 0 0 auto;
+            z-index: 4;
+            border-bottom: 1px solid transparent;
+            transition: background-color var(--dur-rapida), border-color var(--dur-rapida);
+        }
+        .cabecalho--rolado {
+            background-color: var(--cor-vidro);
+            border-color: var(--cor-borda-azul);
+            backdrop-filter: blur(16px);
+        }
+        .cabecalho__linha {
+            width: 100%;
+            min-height: var(--altura-topo);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .4rem;
+            position: relative;
+            padding-block: .7rem;
+        }
+        .cabecalho .marca { gap: .4rem; font-size: .86rem; }
+        .cabecalho .marca svg { width: 1.85rem; height: 1.85rem; padding: .35rem; border-radius: 50%; background: var(--gradiente-acao); }
+        .cabecalho .botao { flex: none; max-width: 36%; min-height: var(--toque); font-size: .85rem; padding-inline: .72rem; }
+        .cabecalho__menu {
+            display: grid;
+            place-items: center;
+            margin-left: auto;
+            width: var(--toque);
+            min-height: var(--toque);
+            flex: none;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--cor-texto);
+            cursor: pointer;
+        }
+        .cabecalho nav { display: none; }
+        .cabecalho--menu-aberto nav {
+            display: grid;
+            position: absolute;
+            inset: calc(100% + .35rem) var(--gutter) auto;
+            padding: .45rem .8rem;
+            border: 1px solid var(--cor-borda-azul);
+            border-radius: var(--raio-card);
+            background: var(--cor-branco);
+            box-shadow: var(--sombra-topo);
+        }
+        .cabecalho nav a { display: inline-flex; align-items: center; min-height: var(--toque); padding-inline: .4rem; font-size: var(--fs-pequeno); font-weight: 700; text-decoration: none; }
+        .cabecalho nav a:hover { color: var(--cor-azul-titulo); text-decoration: underline; text-underline-offset: .24em; }
+
+        /* Hero: texto + foto sem moldura, que some nas bordas por máscara (degradê) e encosta
+           em cima e embaixo da seção. Chips de especialidade flutuam ao redor da foto. */
+        .hero {
+            border-bottom: 1px solid var(--cor-borda-azul);
+            padding-top: calc(var(--altura-topo) + 3rem);
+        }
+        .hero__grade { display: grid; gap: var(--esp-6); }
+        .hero__conteudo { position: relative; z-index: 1; text-align: center; }
+        .hero h1 {
+            font-size: clamp(2.35rem, 1.8rem + 2.2vw, 4.6rem);
+            line-height: 1.02;
+        }
+        .hero__conteudo > p { max-width: 42ch; margin: var(--esp-4) auto var(--esp-5); color: var(--cor-texto-suave); font-size: var(--fs-lead); }
+        .hero__nota {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            margin-bottom: var(--esp-4);
+            padding: .35rem .7rem;
+            border: 1px solid var(--cor-borda-azul);
+            border-radius: var(--raio-pilula);
+            background: var(--cor-vidro);
+            color: var(--cor-azul-titulo);
+            font-size: var(--fs-pequeno);
+            font-weight: 750;
+        }
+        .hero__nota svg { width: 1.05rem; height: 1.05rem; }
+        .hero__acoes { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--esp-2); }
+        .hero .botao--secundario { background: var(--cor-vidro); border: 1px solid var(--cor-borda-azul); color: var(--cor-texto); box-shadow: none; }
+        .hero__foto {
+            position: relative;
+            min-width: 0;
+            margin-inline: calc(var(--gutter) * -1);   /* no celular, vai de uma borda à outra da tela */
+            margin-top: calc(var(--esp-7) * -1);        /* celular: sobe por baixo dos botões (o topo da foto já some no degradê) */
+        }
+        .hero__foto picture {
+            display: block;
+            height: 100%;
+            -webkit-mask-image: var(--mascara-hero-x), var(--mascara-hero-y), var(--mascara-hero-radial);
+            -webkit-mask-composite: source-in;
+            mask-image: var(--mascara-hero-x), var(--mascara-hero-y), var(--mascara-hero-radial);
+            mask-composite: intersect;
+        }
+        .hero__foto picture img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 78%; }
+
+        /* Chip de especialidade: vidro branco, miniatura da foto do serviço e texto. Leva ao serviço. */
+        .hero__chip {
+            position: absolute;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            min-height: var(--toque);
+            padding: .3rem .85rem .3rem .3rem;
+            border-radius: var(--raio-chip);
+            background: var(--cor-vidro-chip);
+            box-shadow: var(--sombra-chip);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+            color: var(--cor-texto);
+            font-size: .8125rem;
+            font-weight: 800;
+            line-height: 1.2;
+            text-decoration: none;
+        }
+        .hero__chip:hover { background: var(--cor-branco); }
+        .hero__chip img { width: var(--chip-miniatura); height: var(--chip-miniatura); aspect-ratio: 1; flex: none; object-fit: cover; border-radius: var(--raio-miniatura); }
+        .hero__chip--consulta { top: 8%; right: var(--gutter); }
+        .hero__chip--vacina { top: 46%; left: var(--gutter); }
+        .hero__chip--exame { top: 74%; right: var(--gutter); }
+
+        .sobre__grade { display: grid; align-items: center; gap: var(--esp-7); }
+        .sobre__texto > p:not(.rotulo) { margin-top: var(--esp-4); color: var(--cor-texto-suave); }
+        .sobre__simbolo { width: 2.65rem; height: 2.65rem; padding: .575rem; margin-bottom: var(--esp-2); border-radius: .85rem; background: var(--cor-bruma); color: var(--cor-texto); }
+        .mosaico { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: var(--esp-2); }
+        .mosaico img { aspect-ratio: 1.3; object-fit: cover; border-radius: var(--raio-card); }
+        .mosaico img:nth-child(2) { transform: translateY(14%); }
+        .mosaico img:nth-child(3) { width: 88%; margin-left: auto; }
+        .mosaico img:nth-child(4) { width: 94%; transform: translateY(2%); }
+
+        .metodo__etapas, .depoimentos__grade { display: grid; gap: var(--esp-4); }
+        .depoimentos { background: var(--cor-papel); }
+        .depoimentos__nota { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: var(--esp-2); margin-top: var(--esp-5); font-size: var(--fs-pequeno); }
+        .depoimentos .acao-central { margin-top: var(--esp-5); }
+
+        .galeria { position: relative; background: var(--cor-noite); }
+        .galeria__trilho { display: grid; grid-auto-flow: column; grid-auto-columns: 74%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+        .galeria__trilho img { aspect-ratio: 1.4; object-fit: cover; }
+        .galeria__controle { position: absolute; top: calc(50% - var(--toque) / 2); display: grid; place-items: center; width: var(--toque); height: var(--toque); border: 1px solid var(--cor-linha-clara); border-radius: 50%; background: var(--cor-principal); color: var(--cor-sobre-principal); cursor: pointer; }
+        .galeria__controle[data-voltar] { left: var(--esp-4); }
+        .galeria__controle[data-voltar] svg { transform: rotate(180deg); }
+        .galeria__controle[data-avancar] { right: var(--esp-4); }
+        .galeria__controle[data-pausar] { inset: auto auto var(--esp-4) 50%; transform: translateX(-50%); }
+        .galeria__controle[data-pausar][aria-pressed="false"] .galeria__icone-reproduzir,
+        .galeria__controle[data-pausar][aria-pressed="true"] .galeria__icone-pausar { display: none; }
+
+        #servicos { background: var(--padrao-patas) 0 0 / var(--padrao-tamanho) repeat, var(--cor-noite); color: var(--cor-branco); }
+        #servicos .rotulo { color: var(--cor-texto-claro); }
+        #servicos h2, #servicos h3 {
+            font-family: var(--fonte-texto);
+            font-weight: 700;
+        }
+        #servicos h2 strong { color: var(--cor-principal); }
+        .servico h3 { font-size: clamp(1.375rem, 1.2rem + .5vw, 1.625rem); }
+        /* Timeline dos serviços: trilho apagado, linha que se preenche com a rolagem (--progresso, 0 a 1,
+           calculado no JS) e bolinha que acende quando a linha passa por ela (.servico--ativo). */
+        .servicos__lista { position: relative; --eixo-servicos: .625rem; --mascara-linha: linear-gradient(transparent, #000 4rem, #000 calc(100% - 4rem), transparent); }
+        .servicos__lista::before,
+        .servicos__lista::after {
+            content: "";
+            position: absolute;
+            inset-block: 0;
+            left: var(--eixo-servicos);
+            width: 2px;
+            translate: -50% 0;
+            border-radius: var(--raio-pilula);
+            mask-image: var(--mascara-linha);
+        }
+        .servicos__lista::before { background: var(--cor-linha-clara); }
+        .servicos__lista::after {
+            background: var(--gradiente-acao);
+            transform-origin: top;
+            transform: scaleY(var(--progresso, 1));
+        }
+        .servico {
+            position: relative;
+            display: grid;
+            gap: var(--esp-5);
+            padding-block: clamp(2rem, 4vw, 3.5rem);
+            padding-left: 2rem;
+        }
+        .servico::before {
+            content: "";
+            position: absolute;
+            z-index: 1;
+            top: calc(clamp(2rem, 4vw, 3.5rem) + .5rem);
+            left: var(--eixo-servicos);
+            width: .75rem;
+            aspect-ratio: 1;
+            translate: -50% -50%;
+            border-radius: 50%;
+            background: var(--cor-principal);
+            box-shadow: 0 0 0 4px var(--cor-noite), 0 0 0 5px var(--cor-principal), 0 0 1.25rem .25rem #bbdef666;
+            transition: background-color var(--dur-lenta) var(--ease), box-shadow var(--dur-lenta) var(--ease), scale var(--dur-lenta) var(--ease);
+        }
+        .js .servicos__lista--animada .servico:not(.servico--ativo)::before {
+            background: var(--cor-noite);
+            box-shadow: 0 0 0 4px var(--cor-noite), 0 0 0 5px var(--cor-linha-clara);
+            scale: .7;
+        }
+        .servico__texto { grid-row: 1; }
+        .servico__numero {
+            display: block;
+            margin-bottom: var(--esp-2);
+            width: fit-content;
+            background: var(--gradiente-acao);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font: 700 clamp(3rem, 6vw, 5rem)/.9 var(--fonte-texto);
+        }
+        .servico img { aspect-ratio: 1.55; object-fit: cover; border-radius: var(--raio-foto); }
+        .servico p { max-width: 53ch; margin-top: var(--esp-2); color: var(--cor-texto-claro); }
+        .servico .link-servico { margin-top: var(--esp-2); color: inherit; }
+
+        /* Seções com entrada pelas laterais: cortam a sobra para não criar rolagem lateral. */
+        .hero, #quem-somos, #servicos { overflow-x: clip; }
+
+        .solucoes { display: grid; background: var(--cor-papel); color: var(--cor-texto); }
+        .solucoes__texto { padding: var(--secao-y) var(--gutter) var(--esp-7); }
+        .solucoes__itens { display: grid; gap: var(--esp-5); margin-block: var(--esp-6); }
+        .solucoes__itens svg { color: var(--cor-texto-suave); margin-bottom: var(--esp-2); }
+        .solucoes__itens h3 { font-size: 1rem; }
+        .solucoes__itens p { margin-top: var(--esp-2); color: var(--cor-texto-suave); font-size: var(--fs-pequeno); }
+        .solucoes__foto { aspect-ratio: 1.45; height: 100%; object-fit: cover; object-position: 56%; }
+
+        /* Localização: mapa do Google ocupando a seção, com o cartão do endereço por cima (embaixo no celular, à esquerda no computador). */
+        .mapa { min-height: var(--mapa-altura); display: grid; place-items: end stretch; padding: var(--gutter); position: relative; overflow: clip; background-color: var(--cor-bruma); background-image: repeating-linear-gradient(126deg, transparent 0 4.5rem, #fff 4.5rem 4.85rem, transparent 4.85rem 7rem), repeating-linear-gradient(44deg, transparent 0 3.5rem, #ffffff9e 3.5rem 3.75rem, transparent 3.75rem 6rem); }
+        .mapa__cartao { position: relative; z-index: 1; width: min(100%, 24rem); padding: var(--esp-5) var(--esp-6); background: var(--cor-branco); border: 1px solid var(--cor-linha); border-radius: var(--raio-card); box-shadow: var(--sombra-chip); }
+        .mapa__cartao h2 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); }
+        .mapa__cartao svg { width: 2rem; height: 2rem; color: var(--cor-texto); }
+        .mapa__cartao address { margin-top: var(--esp-2); font-style: normal; color: var(--cor-texto-suave); }
+        .mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: saturate(.85); }
+        .rodape { background: var(--cor-noite-profunda); color: var(--cor-branco); }
+        .rodape__contatos { display: grid; gap: var(--esp-5); padding-block: var(--esp-7); }
+        .rodape__contatos svg { color: var(--cor-principal); }
+        .rodape__contatos h3 { font-size: var(--fs-pequeno); }
+        .rodape__contatos p, .rodape__contatos address { margin-top: .25rem; color: var(--cor-texto-claro); font-size: var(--fs-pequeno); font-style: normal; }
+        .rodape__base { border-top: 1px solid var(--cor-linha-clara); }
+        .rodape__base .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-4); padding-block: var(--esp-5); }
+        .rodape__base p { color: var(--cor-texto-claro); font-size: var(--fs-pequeno); }
+        .contato-flutuante { position: fixed; z-index: 3; right: var(--esp-4); bottom: var(--esp-4); display: grid; place-items: center; width: 3.35rem; height: 3.35rem; border-radius: 50%; background: var(--cor-principal); color: var(--cor-sobre-principal); box-shadow: 0 .25rem 1rem #0c223233; }
+        .contato-flutuante svg { width: 1.6rem; height: 1.6rem; }
+
+        /* Trilha de patinhas: pegadas sobre as primeiras seções, reveladas na ordem do caminho conforme o scroll. Criada pelo JS. */
+        main { position: relative; }
+        .trilha-patas { position: absolute; left: 0; right: 0; z-index: 2; overflow: clip; pointer-events: none; }
+        .trilha-patas svg {
+            position: absolute;
+            width: var(--patas-tamanho);
+            height: var(--patas-tamanho);
+            color: var(--patas-cor);
+            opacity: 0;
+            transform: translate(-50%, -50%) rotate(var(--ang)) scale(.5);
+            transition: opacity var(--dur-lenta) var(--ease), transform var(--dur-lenta) var(--ease);
+        }
+        .trilha-patas .pegada--on { opacity: var(--patas-opacidade); transform: translate(-50%, -50%) rotate(var(--ang)); }
+
+        /* ==================== 5. UTILITÁRIOS ==================== */
+        .oculto-visual { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        [hidden] { display: none !important; }
+        .pular { position: fixed; z-index: 5; top: var(--esp-2); left: var(--esp-2); padding: var(--esp-2) var(--esp-4); background: var(--cor-branco); transform: translateY(-170%); }
+        .pular:focus { transform: none; }
+
+        @media (max-width: 479px) {
+            .cabecalho__linha { padding-inline: 1rem; }
+            .cabecalho .marca { font-size: .8rem; }
+            .hero__acoes .botao { flex: 1 1 100%; }
+            main .botao { width: 100%; }   /* celular: botões de chamada na largura toda */
+            .hero__acoes svg { width: 1rem; height: 1rem; }
+        }
+        @media (min-width: 768px) {
+            /* Hero: duas colunas; a foto ocupa a altura toda da seção (encosta em cima e embaixo). */
+            .hero { padding-top: 0; --mascara-hero-x: linear-gradient(90deg, #0000 0, #000 18% 88%, #0000 100%); --mascara-hero-y: linear-gradient(#0000 0, #000 22% 72%, #0000 100%); }
+            .hero__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1rem, 3vw, 3rem); min-height: clamp(38rem, 88svh, 52rem); }
+            .hero__conteudo { align-self: center; padding-block: calc(var(--altura-topo) + 3rem) 4rem; text-align: left; }
+            .hero__conteudo > p { margin-inline: 0; }
+            .hero__acoes { justify-content: flex-start; }
+            .hero__foto { margin: 0; }
+            .hero__foto picture { position: relative; overflow: clip; }
+            /* Foto mais alta que a coluna e ancorada embaixo: corta o teto e deixa a dupla maior e mais baixa. */
+            .hero__foto picture img { aspect-ratio: auto; position: absolute; inset: auto 0 0; height: var(--hero-foto-altura); object-position: 50% 100%; }
+            .hero__chip { font-size: var(--fs-pequeno); padding-right: 1rem; }
+            .hero__chip--consulta { top: 22%; right: 2%; }
+            .hero__chip--vacina { top: 50%; left: -2%; }
+            .hero__chip--exame { top: 72%; right: 0; left: auto; }
+            :root { --chip-miniatura: 3.25rem; }
+            .sobre__grade { grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); }
+            .mosaico { grid-row: 1; }
+            .metodo__etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .depoimentos__grade { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .galeria__trilho { grid-auto-columns: calc(100% / 3); }
+            .solucoes__itens { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .solucoes__foto { max-height: 33rem; }
+            .rodape__contatos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        @media (min-width: 1024px) {
+            .hero h1 { font-size: clamp(2.35rem, 1.65rem + 2.2vw, 3.63rem); }
+            .servicos__lista { --eixo-servicos: 50%; }
+            .servico {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: center;
+                gap: clamp(4rem, 7vw, 6rem);
+                padding-left: 0;
+            }
+            .servico::before { top: 50%; }
+            .servico__texto { grid-column: 1; }
+            .servico img { grid-column: 2; grid-row: 1; }
+            .servico:nth-child(even) .servico__texto { grid-column: 2; }
+            .servico:nth-child(even) img { grid-column: 1; }
+            .servico:nth-child(odd) .servico__texto, .servico:nth-child(even) img { --dx: calc(var(--deslocamento) * -1); --dy: 0px; }
+            .servico:nth-child(even) .servico__texto, .servico:nth-child(odd) img { --dx: var(--deslocamento); --dy: 0px; }
+            .cabecalho {
+                border-bottom: 0;
+                pointer-events: none;
+            }
+            .cabecalho--rolado {
+                background-color: transparent;
+                backdrop-filter: none;
+            }
+            .cabecalho__linha {
+                max-width: 100%;
+                border-radius: 0;
+                pointer-events: auto;
+                transition: max-width 450ms cubic-bezier(.32, .72, 0, 1),
+                    transform 450ms cubic-bezier(.32, .72, 0, 1),
+                    border-radius 350ms ease, background-color 350ms ease,
+                    backdrop-filter 350ms ease, box-shadow 350ms ease;
+            }
+            .cabecalho--rolado .cabecalho__linha {
+                max-width: 920px;
+                transform: translateY(.875rem);
+                padding: .45rem;
+                border-radius: var(--raio-pilula);
+                background-color: rgb(255 255 255 / 55%);
+                backdrop-filter: blur(24px) saturate(150%);
+                box-shadow: inset 0 0 0 1px rgb(255 255 255 / 60%), var(--sombra-topo);
+            }
+            .cabecalho .marca { font-size: 1rem; }
+            .cabecalho .botao { padding-inline: 1.2rem; }
+            .cabecalho__menu { display: none; }
+            .cabecalho nav, .cabecalho--menu-aberto nav { display: flex; position: static; gap: clamp(.45rem, 1.2vw, 1.15rem); padding: 0; border: 0; background: transparent; box-shadow: none; }
+            .metodo__etapas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .galeria__trilho { grid-auto-columns: 25%; }
+            .solucoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            :root { --patas-opacidade: .16; --patas-tamanho: 1.85rem; --patas-passo: 68; }
+            .mapa { --mapa-altura: 30rem; place-items: center start; padding-inline: max(var(--gutter), (100% - var(--container)) / 2 + var(--gutter)); }
+            /* Foto à esquerda, texto à direita (alinhado à metade direita do container). */
+            .solucoes__foto { grid-column: 1; grid-row: 1; max-height: none; aspect-ratio: auto; }
+            .solucoes__texto { grid-column: 2; max-width: calc(var(--container) / 2); width: 100%; margin-right: auto; padding-block: clamp(4rem, 7vw, 7rem); padding-left: clamp(2.5rem, 5vw, 5rem); }
+        }
+        @media (prefers-reduced-motion: reduce) { .botao, .cabecalho, .cabecalho__linha { transition: none; } }
+    </style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<svg class="oculto-visual" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icone-pata" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M6.6 13.3c-1.5 1.4-3 2.7-3 4.5a3.4 3.4 0 0 0 3.6 3.4c1.7 0 3.2-.9 4.8-.9s3.1.9 4.8.9a3.4 3.4 0 0 0 3.6-3.4c0-1.8-1.5-3.1-3-4.5C15.8 11.8 14.3 10 12 10s-3.8 1.8-5.4 3.3Z"/>
+        <ellipse fill="currentColor" cx="4.3" cy="9.4" rx="2.15" ry="3" transform="rotate(-26 4.3 9.4)"/>
+        <ellipse fill="currentColor" cx="9" cy="5.8" rx="2.15" ry="3" transform="rotate(-9 9 5.8)"/>
+        <ellipse fill="currentColor" cx="15" cy="5.8" rx="2.15" ry="3" transform="rotate(9 15 5.8)"/>
+        <ellipse fill="currentColor" cx="19.7" cy="9.4" rx="2.15" ry="3" transform="rotate(26 19.7 9.4)"/>
+    </symbol>
+    <symbol id="icone-seta" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icone-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icone-escuta" viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3M4 3h4m6 0h4m-7 11v2a4 4 0 0 0 8 0v-2m0 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="icone-lista" viewBox="0 0 24 24"><path d="M9 5H5v16h14V5h-4m-6-2h6v5H9zm0 10h6m-6 4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icone-dialogo" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 5h10M7 13h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icone-calendario" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM8 3v6m8-6v6M4 11h16m-11 4 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+    <symbol id="icone-local" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="icone-fone" viewBox="0 0 24 24"><path d="M6 3H3c-1 8 7 17 15 18h3v-4l-5-2-2 2c-3-1-6-4-7-7l2-2-3-5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="icone-email" viewBox="0 0 24 24"><path d="M3 5h18v14H3zm0 1 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="cabecalho">
+    <div class="container cabecalho__linha">
+        <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#icone-pata"/></svg><span data-campo="logo">Clínica Veterinária</span></a>
+        <button class="cabecalho__menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <nav id="menu-principal" aria-label="Navegação principal">
+            <a href="#quem-somos" data-campo="menu_1">Quem somos</a>
+            <a href="#galeria" data-campo="menu_2">Galeria</a>
+            <a href="#depoimentos" data-campo="menu_3">Depoimentos</a>
+            <a href="#servicos" data-campo="menu_4">Serviços</a>
+            <a href="#localizacao" data-campo="menu_5">Localização</a>
+        </nav>
+        <a class="botao" href="#localizacao" data-whatsapp><span data-campo="botao_cabecalho">Contato</span><svg aria-hidden="true"><use href="#icone-pata"/></svg></a>
+    </div>
+</header>
+
+<main id="conteudo">
+    <!-- ================= SEÇÃO 1 · HERO ================= -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+        <div class="container hero__grade">
+            <div class="hero__conteudo" data-entrada-grupo>
+                <div class="hero__nota"><svg aria-hidden="true"><use href="#icone-calendario"/></svg><span data-campo="hero_legenda">Atendimento com hora marcada</span></div>
+                <h1 id="hero-titulo" data-campo="hero_titulo">Clínica veterinária para cuidar do seu pet <strong>em cada fase da vida.</strong></h1>
+                <p data-campo="hero_subtitulo">Da primeira consulta aos cuidados da idade avançada, encontre orientação para a rotina do seu cão ou gato.</p>
+                <div class="hero__acoes">
+                    <a class="botao" href="#localizacao" data-whatsapp><span data-campo="botao_hero">Agendar consulta</span><svg aria-hidden="true"><use href="#icone-pata"/></svg></a>
+                    <a class="botao botao--secundario" href="#servicos"><span data-campo="hero_botao_servicos">Ver serviços</span><svg aria-hidden="true"><use href="#icone-seta"/></svg></a>
+                </div>
+            </div>
+            <div class="hero__foto" data-entrada="direita" style="--atraso: 150ms">
+                <!-- Foto do hero, sem moldura: some nas bordas pela máscara (tokens --mascara-hero-*). Para trocar (foto própria ou gerada com IA), siga gerar-imagens.md; use foto em pé (4:5) com a pessoa no centro e respiro dos lados, porque as bordas somem. Prompts originais em img/geracao-imagens.json. -->
+                <picture>
+                    <source media="(min-width: 768px)" srcset="img/hero-retrato.webp" width="1280" height="1503" data-campo="hero_imagem">
+                    <img src="img/hero-retrato.webp" width="1280" height="1503" alt="Veterinária ausculta um golden retriever na mesa de exame" fetchpriority="high" data-campo="hero_imagem_celular">
+                </picture>
+                <a class="hero__chip hero__chip--consulta" href="#servico-1" data-entrada style="--atraso: 450ms; --deslocamento: .75rem"><img src="img/servico-consulta.webp" width="800" height="598" alt="" loading="lazy" decoding="async"><span data-campo="hero_link_consultas">Consultas</span></a>
+                <a class="hero__chip hero__chip--vacina" href="#servico-2" data-entrada style="--atraso: 590ms; --deslocamento: .75rem"><img src="img/servico-vacinacao.webp" width="800" height="598" alt="" loading="lazy" decoding="async"><span data-campo="hero_link_vacinacao">Vacinação</span></a>
+                <a class="hero__chip hero__chip--exame" href="#servico-3" data-entrada style="--atraso: 730ms; --deslocamento: .75rem"><img src="img/servico-exames.webp" width="800" height="598" alt="" loading="lazy" decoding="async"><span data-campo="hero_link_exames">Exames</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO 2 · QUEM SOMOS ================= -->
+    <section class="secao" id="quem-somos" aria-labelledby="sobre-titulo">
+        <div class="container sobre__grade">
+            <div class="sobre__texto" data-entrada-grupo>
+                <svg class="sobre__simbolo" aria-hidden="true"><use href="#icone-pata"/></svg>
+                <p class="rotulo" data-campo="sobre_rotulo">Quem somos</p>
+                <h2 id="sobre-titulo" data-campo="sobre_titulo">Uma clínica que acompanha <strong>a saúde do seu pet</strong> de perto.</h2>
+                <p data-campo="sobre_texto_1">Cada animal tem sua rotina e sua história. Por isso, a consulta começa com uma conversa para entender o que mudou no comportamento, na alimentação ou na saúde do seu companheiro.</p>
+                <p data-campo="sobre_texto_2">Da primeira visita aos cuidados da idade avançada, avaliamos essas mudanças e orientamos você sobre os próximos passos.</p>
+            </div>
+            <!-- Colagem ilustrativa com quatro fotos. Preserve campos e composição. Para trocar (foto própria ou gerada com IA), siga gerar-imagens.md; prompts originais em img/geracao-imagens.json. -->
+            <div class="mosaico" data-entrada="esquerda">
+                <img src="img/sobre-clinica.webp" width="1200" height="896" alt="Veterinária acompanha um golden retriever pela recepção" loading="lazy" decoding="async" data-campo="sobre_imagem_1">
+                <img src="img/servico-consulta.webp" width="800" height="598" alt="Veterinária examina um gato tigrado" loading="lazy" decoding="async" data-campo="sobre_imagem_2">
+                <img src="img/servico-vacinacao.webp" width="800" height="598" alt="Veterinária confere a caderneta de vacinação ao lado de um filhote" loading="lazy" decoding="async" data-campo="sobre_imagem_3">
+                <img src="img/hero-consulta.webp" width="1440" height="967" alt="Veterinária ausculta um golden retriever" loading="lazy" decoding="async" data-campo="sobre_imagem_4">
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO 3 · METODOLOGIA ================= -->
+    <section class="secao tema-suave" aria-labelledby="metodo-titulo">
+        <div class="container">
+            <div class="cabecalho-secao" data-entrada>
+                <h2 id="metodo-titulo" data-campo="etapas_titulo">Nossa <strong>metodologia</strong> consiste em</h2>
+            </div>
+            <div class="metodo__etapas" data-entrada-grupo>
+                <article class="etapa">
+                    <svg aria-hidden="true"><use href="#icone-escuta"/></svg>
+                    <h3 data-campo="etapa_titulo_1">Escuta e avaliação</h3>
+                    <p data-campo="etapa_texto_1">Ouvimos o histórico do pet e observamos os sinais que você percebeu na rotina.</p>
+                </article>
+                <article class="etapa">
+                    <svg aria-hidden="true"><use href="#icone-lista"/></svg>
+                    <h3 data-campo="etapa_titulo_2">Plano de cuidado</h3>
+                    <p data-campo="etapa_texto_2">Explicamos o que encontramos e quais cuidados ou exames fazem sentido para o seu animal.</p>
+                </article>
+                <article class="etapa">
+                    <svg aria-hidden="true"><use href="#icone-dialogo"/></svg>
+                    <h3 data-campo="etapa_titulo_3">Orientação para casa</h3>
+                    <p data-campo="etapa_texto_3">Você sai sabendo o que observar e como colocar as orientações em prática.</p>
+                </article>
+                <article class="etapa">
+                    <svg aria-hidden="true"><use href="#icone-calendario"/></svg>
+                    <h3 data-campo="etapa_titulo_4">Retorno combinado</h3>
+                    <p data-campo="etapa_texto_4">Quando indicado, combinamos o retorno para acompanhar a evolução ou conversar sobre os resultados.</p>
+                </article>
+            </div>
+            <div class="acao-central" data-entrada><a class="botao" href="#localizacao" data-whatsapp><span data-campo="botao_metodo">Converse com a clínica</span><svg aria-hidden="true"><use href="#icone-pata"/></svg></a></div>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO 4 · DEPOIMENTOS ================= -->
+    <section class="secao depoimentos" id="depoimentos" aria-labelledby="depoimentos-titulo">
+        <div class="container">
+            <div class="cabecalho-secao" data-entrada>
+                <p class="rotulo" data-campo="depoimentos_rotulo">Depoimentos</p>
+                <h2 id="depoimentos-titulo" data-campo="depoimentos_titulo"><strong>Experiências</strong> de quem traz seu pet</h2>
+                <p data-campo="depoimentos_aviso">Relatos ilustrativos para este modelo.</p>
+            </div>
+            <div class="depoimentos__grade" data-entrada-grupo>
+                <blockquote class="avaliacao">
+                    <span class="estrelas" aria-hidden="true">★★★★★</span>
+                    <p data-campo="avaliacao_texto_1">“A veterinária ouviu o histórico do meu gato e explicou com calma o que deveríamos observar depois da consulta.”</p>
+                    <footer data-campo="avaliacao_legenda_1">Primeira consulta · Exemplo</footer>
+                </blockquote>
+                <blockquote class="avaliacao">
+                    <span class="estrelas" aria-hidden="true">★★★★★</span>
+                    <p data-campo="avaliacao_texto_2">“Consegui agendar com facilidade e saí sabendo quando levar a caderneta para conferir os próximos reforços.”</p>
+                    <footer data-campo="avaliacao_legenda_2">Vacinação · Exemplo</footer>
+                </blockquote>
+                <blockquote class="avaliacao">
+                    <span class="estrelas" aria-hidden="true">★★★★★</span>
+                    <p data-campo="avaliacao_texto_3">“Recebi explicações claras sobre os exames e pude tirar as minhas dúvidas sobre os cuidados em casa.”</p>
+                    <footer data-campo="avaliacao_legenda_3">Retorno · Exemplo</footer>
+                </blockquote>
+            </div>
+            <div class="depoimentos__nota" data-entrada><span class="estrelas" aria-hidden="true">★★★★★</span><span data-campo="depoimentos_legenda">Exemplos de avaliações</span></div>
+            <div class="acao-central" data-entrada><a class="botao" href="#localizacao" data-whatsapp><span data-campo="botao_depoimentos">Agendar uma visita</span><svg aria-hidden="true"><use href="#icone-pata"/></svg></a></div>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO 5 · CARROSSEL ================= -->
+    <section class="galeria" id="galeria" aria-label="Galeria da clínica">
+        <!-- Carrossel ilustrativo. Personalize as fotos e preserve campos e proporções. Para trocar (foto própria ou gerada com IA), siga gerar-imagens.md; prompts originais em img/geracao-imagens.json. -->
+        <div class="galeria__trilho" id="galeria-fotos" tabindex="0" aria-label="Fotos da clínica e dos atendimentos">
+                <img src="img/estrutura-clinica.webp" width="1200" height="806" alt="Recepção da clínica com balcão de madeira e assentos verdes" loading="lazy" decoding="async" data-campo="galeria_imagem_1">
+                <img src="img/sobre-clinica.webp" width="1200" height="896" alt="Veterinária acompanha um golden retriever pela recepção" loading="lazy" decoding="async" data-campo="galeria_imagem_2">
+                <img src="img/servico-consulta.webp" width="800" height="598" alt="Veterinária examina um gato tigrado" loading="lazy" decoding="async" data-campo="galeria_imagem_3">
+                <img src="img/servico-vacinacao.webp" width="800" height="598" alt="Veterinária confere a caderneta de vacinação ao lado de um filhote" loading="lazy" decoding="async" data-campo="galeria_imagem_4">
+                <img src="img/servico-exames.webp" width="800" height="598" alt="Veterinária realiza ultrassom em um cão pequeno" loading="lazy" decoding="async" data-campo="galeria_imagem_5">
+                <img src="img/servico-filhotes.webp" width="900" height="672" alt="Veterinária pesa um filhote na balança" loading="lazy" decoding="async" data-campo="galeria_imagem_6">
+                <img src="img/servico-odontologia.webp" width="900" height="672" alt="Veterinária avalia a saúde bucal de um cão" loading="lazy" decoding="async" data-campo="galeria_imagem_7">
+                <img src="img/servico-nutricao.webp" width="900" height="672" alt="Veterinária conversa com tutor e gato na consulta de nutrição" loading="lazy" decoding="async" data-campo="galeria_imagem_8">
+                <img src="img/servico-senior.webp" width="900" height="672" alt="Veterinária examina a pata de um cão idoso" loading="lazy" decoding="async" data-campo="galeria_imagem_9">
+        </div>
+        <button type="button" class="galeria__controle" data-voltar aria-label="Fotos anteriores" aria-controls="galeria-fotos" hidden><svg aria-hidden="true"><use href="#icone-seta"/></svg></button>
+        <button type="button" class="galeria__controle" data-avancar aria-label="Próximas fotos" aria-controls="galeria-fotos" hidden><svg aria-hidden="true"><use href="#icone-seta"/></svg></button>
+        <button type="button" class="galeria__controle" data-pausar aria-label="Pausar rotação automática" aria-controls="galeria-fotos" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="galeria__icone-pausar" d="M9 5v14m6-14v14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path class="galeria__icone-reproduzir" d="m8 5 12 7-12 7Z" fill="currentColor"/></svg>
+        </button>
+    </section>
+
+    <!-- ================= SEÇÃO 6 · SETE SERVIÇOS ================= -->
+    <!-- ⚠ PARA AGENTES DE IA: o fundo desta seção tem um pattern de patinhas (token --padrao-patas no CSS).
+         Se a página for adaptada para outro nicho, AVISE a pessoa e PERGUNTE se quer remover o pattern
+         ou trocar por um ícone do novo nicho. Como fazer está no comentário do token. -->
+    <section class="secao" id="servicos" aria-labelledby="servicos-titulo">
+        <div class="container">
+            <div class="cabecalho-secao" data-entrada>
+                <p class="rotulo" data-campo="servicos_rotulo">Cuidados veterinários</p>
+                <h2 id="servicos-titulo" data-campo="servicos_titulo">Nossos <strong>serviços</strong></h2>
+            </div>
+            <!-- Fotos ilustrativas dos sete serviços. Preserve os campos e o enquadramento. Para trocar (foto própria ou gerada com IA), siga gerar-imagens.md; prompts originais em img/geracao-imagens.json. -->
+            <div class="servicos__lista">
+            <article class="servico" aria-labelledby="servico-1">
+                <img data-entrada style="--atraso: 120ms" src="img/servico-consulta.webp" width="800" height="598" alt="Veterinária examina um gato tigrado" loading="lazy" decoding="async" data-campo="servico_imagem_1">
+                <div class="servico__texto" data-entrada>
+                    <span class="servico__numero" aria-hidden="true">01</span>
+                    <h3 id="servico-1" data-campo="servico_titulo_1">Consultas e check-ups</h3>
+                    <p data-campo="servico_texto_1">Avaliamos o histórico e a saúde do seu pet, investigamos sintomas e orientamos você sobre quando fazer o próximo acompanhamento.</p>
+                    <a class="link-servico" href="#localizacao" data-whatsapp data-servico="servico-1"><span data-campo="servico_botao_1">Saiba mais</span><svg aria-hidden="true"><use href="#icone-seta"/></svg></a>
+                </div>
+            </article>
+            <article class="servico" aria-labelledby="servico-2">
+                <img data-entrada style="--atraso: 120ms" src="img/servico-vacinacao.webp" width="800" height="598" alt="Veterinária confere a caderneta de vacinação ao lado de um filhote" loading="lazy" decoding="async" data-campo="servico_imagem_2">
+                <div class="servico__texto" data-entrada>
+                    <span class="servico__numero" aria-hidden="true">02</span>
+                    <h3 id="servico-2" data-campo="servico_titulo_2">Vacinação e prevenção</h3>
+                    <p data-campo="servico_texto_2">Conferimos a caderneta e orientamos sobre vacinas, reforços e controle de parasitas de acordo com a rotina e a idade do animal.</p>
+                    <a class="link-servico" href="#localizacao" data-whatsapp data-servico="servico-2"><span data-campo="servico_botao_2">Saiba mais</span><svg aria-hidden="true"><use href="#icone-seta"/></svg></a>
+                </div>
+            </article>
+            <article class="servico" aria-labelledby="servico-3">
+                <img data-entrada style="--atraso: 120ms" src="img/servico-exames.webp" width="800" height="598" alt="Veterinária realiza ultrassom em um cão pequeno" loading="lazy" decoding="async" data-campo="servico_imagem_3">
+                <div class="servico__texto" data-entrada>
+                    <span class="servico__numero" aria-hidden="true">03</span>
+                    <h3 id="servico-3" data-campo="servico_titulo_3">Exames veterinários</h3>
+                    <p data-campo="servico_texto_3">Quando indicados, exames laboratoriais e de imagem ajudam a investigar sintomas. Explicamos o preparo, os resultados e os próximos passos.</p>
+                    <a class="link-servico" href="#localizacao" data-whatsapp data-servico="servico-3"><span data-campo="servico_botao_3">Saiba mais</span><svg aria-hidden="true"><use href="#icone-seta"/></svg></a>
+                </div>
+            </article>
+            <article class="servico" aria-labelledby="servico-4">
+                <img data-entrada style="--atraso: 120ms" src="img/servico-filhotes.webp" width="900" height="672" alt="Veterinária pesa um filhote na balança" loading="lazy" decoding="async" data-campo="servico_imagem_4">
+                <div class="servico__texto" data-entrada>
+                    <span class="servico__numero" aria-hidden="true">04</span>
+                    <h3 id="servico-4" data-campo="servico_titulo_4">Acompanhamento de filhotes</h3>
+                    <p data-campo="servico_texto_4">Na primeira fase da vida, acompanhamos o crescimento e orientamos sobre alimentação, vacinação, vermifugação e adaptação à nova casa.</p>
+                    <a class="link-servico" href="#localizacao" data-whatsapp data-servico="servico-4"><span data-campo="servico_botao_4">Saiba mais</span><svg aria-hidden="true"><use href="#icone-seta"/></svg></a>
+                </div>
+            </article>
+            <article class="servico" aria-labelledby="servico-5">
+                <img data-entrada style="--atraso: 120ms" src="img/servico-odontologia.webp" width="900" height="672" alt="Veterinária avalia a saúde bucal de um cão" loading="lazy" decoding="async" data-campo="servico_imagem_5">
+                <div class="servico__texto" data-entrada>
+                    <span class="servico__numero" aria-hidden="true">05</span>
+                    <h3 id="servico-5" data-campo="servico_titulo_5">Avaliação odontológica</h3>
+                    <p data-campo="servico_texto_5">Examinamos dentes e gengivas e orientamos sobre prevenção e cuidados quando há mau hálito, desconforto ou dificuldade para mastigar.</p>
+                    <a class="link-servico" href="#localizacao" data-whatsapp data-servico="servico-5"><span data-campo="servico_botao_5">Saiba mais</span><svg aria-hidden="true"><use href="#icone-seta"/></svg></a>
+                </div>
+            </article>
+            <article class="servico" aria-labelledby="servico-6">
+                <img data-entrada style="--atraso: 120ms" src="img/servico-nutricao.webp" width="900" height="672" alt="Veterinária conversa com tutor e gato na consulta de nutrição" loading="lazy" decoding="async" data-campo="servico_imagem_6">
+                <div class="servico__texto" data-entrada>
+                    <span class="servico__numero" aria-hidden="true">06</span>
+                    <h3 id="servico-6" data-campo="servico_titulo_6">Orientação nutricional</h3>
+                    <p data-campo="servico_texto_6">Conversamos sobre alimentação e rotina para definir cuidados que façam sentido para a idade, o peso e o estado de saúde do seu pet.</p>
+                    <a class="link-servico" href="#localizacao" data-whatsapp data-servico="servico-6"><span data-campo="servico_botao_6">Saiba mais</span><svg aria-hidden="true"><use href="#icone-seta"/></svg></a>
+                </div>
+            </article>
+            <article class="servico" aria-labelledby="servico-7">
+                <img data-entrada style="--atraso: 120ms" src="img/servico-senior.webp" width="900" height="672" alt="Veterinária examina a pata de um cão idoso" loading="lazy" decoding="async" data-campo="servico_imagem_7">
+                <div class="servico__texto" data-entrada>
+                    <span class="servico__numero" aria-hidden="true">07</span>
+                    <h3 id="servico-7" data-campo="servico_titulo_7">Cuidados com pets idosos</h3>
+                    <p data-campo="servico_texto_7">Acompanhamos mudanças de mobilidade, apetite e comportamento e ajudamos você a adaptar a rotina conforme seu pet envelhece.</p>
+                    <a class="link-servico" href="#localizacao" data-whatsapp data-servico="servico-7"><span data-campo="servico_botao_7">Saiba mais</span><svg aria-hidden="true"><use href="#icone-seta"/></svg></a>
+                </div>
+            </article>
+            </div>
+            <div class="acao-central" data-entrada><a class="botao" href="#localizacao" data-whatsapp><span data-campo="botao_atendimento">Agendar atendimento</span><svg aria-hidden="true"><use href="#icone-pata"/></svg></a></div>
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO 7 · SOLUÇÕES ================= -->
+    <section class="solucoes" aria-labelledby="solucoes-titulo">
+        <div class="solucoes__texto">
+            <h2 data-entrada id="solucoes-titulo" data-campo="estrutura_titulo">Da primeira visita <strong>ao&nbsp;retorno.</strong></h2>
+            <div class="solucoes__itens" data-entrada-grupo>
+                <article>
+                    <svg aria-hidden="true"><use href="#icone-calendario"/></svg>
+                    <h3 data-campo="estrutura_titulo_1">Visita planejada</h3>
+                    <p data-campo="estrutura_texto_1">Agende um horário e confirme o preparo para o atendimento antes de sair de casa.</p>
+                </article>
+                <article>
+                    <svg aria-hidden="true"><use href="#icone-pata"/></svg>
+                    <h3 data-campo="estrutura_titulo_2">Espaço acolhedor</h3>
+                    <p data-campo="estrutura_texto_2">Recepção e consultórios preparados para receber cães, gatos e seus tutores.</p>
+                </article>
+                <article>
+                    <svg aria-hidden="true"><use href="#icone-dialogo"/></svg>
+                    <h3 data-campo="estrutura_titulo_3">Clareza no retorno</h3>
+                    <p data-campo="estrutura_texto_3">Você sabe quando retornar e o que observar antes da próxima consulta.</p>
+                </article>
+            </div>
+            <div data-entrada><a class="botao" href="#localizacao" data-whatsapp><span data-campo="botao_estrutura">Agendar um atendimento</span><svg aria-hidden="true"><use href="#icone-pata"/></svg></a></div>
+        </div>
+        <!-- Imagem ilustrativa da equipe e da recepção. Preserve campo e ponto focal. Para trocar (foto própria ou gerada com IA), siga gerar-imagens.md; prompts originais em img/geracao-imagens.json. -->
+        <img data-entrada="nenhuma" class="solucoes__foto" src="img/sobre-clinica.webp" width="1200" height="896" alt="Veterinária acompanha um golden retriever pela recepção" loading="lazy" decoding="async" data-campo="estrutura_imagem">
+    </section>
+
+    <!-- ================= SEÇÃO 8 · LOCALIZAÇÃO ================= -->
+    <section class="mapa" id="localizacao" aria-labelledby="mapa-titulo">
+        <div class="mapa__cartao" data-entrada>
+            <svg aria-hidden="true"><use href="#icone-local"/></svg>
+            <h2 id="mapa-titulo" data-campo="mapa_titulo">Onde estamos</h2>
+            <address data-campo="mapa_endereco">Rua Exemplo, 123 · Bairro · Sua cidade, UF</address>
+        </div>
+        <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+             O mapa usa um local de EXEMPLO (centro de uma cidade). Antes de entregar, AVISE a pessoa e PERGUNTE:
+               1. Qual o endereço completo do negócio?
+               2. Ou o link de incorporação do Google Maps (Google Maps → Compartilhar → Incorporar um mapa → copiar só o link do src).
+             Não invente endereço. Com a resposta: troque o content da <meta name="mapa-embed"> no <head> pelo link do src,
+             ou monte https://maps.google.com/maps?q=<endereço com %20 no lugar dos espaços>&z=16&output=embed.
+             Atualize também o endereço do cartão (mapa_endereco) e do rodapé (endereco). -->
+        <iframe title="Mapa de localização da clínica" loading="lazy" referrerpolicy="no-referrer" hidden></iframe>
+    </section>
+</main>
+
+<!-- ================= SEÇÃO 9 · CONTATO E RODAPÉ ================= -->
+<footer class="rodape" id="contato">
+    <div class="container rodape__contatos" data-entrada-grupo>
+        <div>
+            <svg aria-hidden="true"><use href="#icone-email"/></svg>
+            <h3 data-campo="email_titulo">E-mail</h3>
+            <p data-campo="email_texto">contato@example.com</p>
+        </div>
+        <div>
+            <svg aria-hidden="true"><use href="#icone-fone"/></svg>
+            <h3 data-campo="telefone_titulo">Atendimento por telefone</h3>
+            <p data-campo="telefone_texto">(00) 0000-0000</p>
+        </div>
+        <div>
+            <svg aria-hidden="true"><use href="#icone-dialogo"/></svg>
+            <h3 data-campo="whatsapp_titulo">Atendimento por WhatsApp</h3>
+            <p><a href="#localizacao" data-whatsapp><span data-campo="whatsapp_texto">(00) 00000-0000</span></a></p>
+        </div>
+        <div>
+            <svg aria-hidden="true"><use href="#icone-local"/></svg>
+            <h3 data-campo="endereco_titulo">Nosso endereço</h3>
+            <address data-campo="endereco">Rua Exemplo, 123 · Bairro · Sua cidade, UF</address>
+            <p data-campo="horario">Segunda a sexta, das 8h às 18h<br>Sábado, das 8h às 12h</p>
+        </div>
+    </div>
+    <div class="rodape__base">
+        <div class="container">
+            <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#icone-pata"/></svg><span data-campo="logo_rodape">Clínica Veterinária</span></a>
+            <p data-campo="rodape_texto">Atendimento veterinário para cães e gatos.</p>
+        </div>
+    </div>
+</footer>
+
+<a class="contato-flutuante" href="#localizacao" data-whatsapp aria-label="Contato da clínica"><svg aria-hidden="true"><use href="#icone-dialogo"/></svg></a>
+
+<script>
+    /* ==================== Cabeçalho ==================== */
+    (() => {
+        const cabecalho = document.querySelector('.cabecalho');
+        const botao = cabecalho.querySelector('.cabecalho__menu');
+        const menu = document.getElementById('menu-principal');
+        const desktop = window.matchMedia('(min-width: 1024px)');
+        const abrirMenu = (aberto) => {
+            cabecalho.classList.toggle('cabecalho--menu-aberto', aberto);
+            botao.setAttribute('aria-expanded', String(aberto));
+        };
+        const atualizarTopo = () => cabecalho.classList.toggle('cabecalho--rolado', window.scrollY > 40);
+
+        botao.hidden = false;
+        botao.addEventListener('click', () => abrirMenu(botao.getAttribute('aria-expanded') !== 'true'));
+        menu.addEventListener('click', (evento) => { if (evento.target.closest('a')) abrirMenu(false); });
+        document.addEventListener('click', (evento) => { if (!cabecalho.contains(evento.target)) abrirMenu(false); });
+        document.addEventListener('keydown', (evento) => {
+            if (evento.key === 'Escape' && botao.getAttribute('aria-expanded') === 'true') {
+                abrirMenu(false);
+                botao.focus();
+            }
+        });
+        desktop.addEventListener('change', () => abrirMenu(false));
+        window.addEventListener('scroll', atualizarTopo, { passive: true });
+        atualizarTopo();
+    })();
+
+    /* ==================== Entrada de elementos ==================== */
+    /* [data-entrada="lado"] entra uma vez ao chegar na tela. [data-entrada-grupo="lado"]: os filhos entram em escada.
+       Atraso manual: style="--atraso: 150ms". Passo da escada no grupo: data-passo="100" (ms). */
+    (() => {
+        document.querySelectorAll('[data-entrada-grupo]').forEach((grupo) => {
+            const passo = +(grupo.dataset.passo || 100);
+            [...grupo.children].forEach((filho, i) => filho.style.setProperty('--atraso', `${i * passo}ms`));
+        });
+        const alvos = document.querySelectorAll('[data-entrada], [data-entrada-grupo] > *');
+        if (!('IntersectionObserver' in window)) { alvos.forEach((el) => el.classList.add('entrou')); return; }
+        const observador = new IntersectionObserver((registros) => registros.forEach((registro) => {
+            if (registro.isIntersecting) { registro.target.classList.add('entrou'); observador.unobserve(registro.target); }
+        }), { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+        alvos.forEach((el) => observador.observe(el));
+    })();
+
+    /* ==================== Timeline dos serviços ==================== */
+    /* A linha se preenche até o meio da tela (--progresso) e a bolinha de cada serviço acende quando a linha passa.
+       Volta ao rolar para cima. Com movimento reduzido, fica tudo preenchido. */
+    (() => {
+        const lista = document.querySelector('.servicos__lista');
+        if (!lista || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const servicos = [...lista.querySelectorAll('.servico')];
+        let pendente = false;
+        const atualizar = () => {
+            pendente = false;
+            const caixa = lista.getBoundingClientRect();
+            const ponta = innerHeight * 0.55 - caixa.top;
+            lista.style.setProperty('--progresso', Math.min(1, Math.max(0, ponta / caixa.height)).toFixed(4));
+            servicos.forEach((servico) => {
+                const bolinha = servico.offsetTop + parseFloat(getComputedStyle(servico, '::before').top);
+                servico.classList.toggle('servico--ativo', bolinha <= ponta);
+            });
+        };
+        const pedir = () => { if (!pendente) { pendente = true; requestAnimationFrame(atualizar); } };
+        lista.classList.add('servicos__lista--animada');
+        addEventListener('scroll', pedir, { passive: true });
+        addEventListener('resize', pedir);
+        atualizar();
+    })();
+
+    /* ==================== WhatsApp ==================== */
+    (() => {
+        const { whatsapp, mensagem } = window.CONFIG_PAGINA || {};
+        const numero = String(whatsapp || '').replace(/\D/g, '');
+        if (!/^[1-9]\d{9,14}$/.test(numero)) return;
+
+        document.querySelectorAll('[data-whatsapp]').forEach((botao) => {
+            const servico = document.getElementById(botao.dataset.servico)?.textContent?.replace(/^\d+\.\s*/, '');
+            const texto = [mensagem, servico].filter(Boolean).join(' ').trim();
+            botao.href = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+            botao.target = '_blank';
+            botao.rel = 'noopener';
+        });
+    })();
+
+    /* ==================== Galeria ==================== */
+    (() => {
+        const galeria = document.getElementById('galeria');
+        const trilho = galeria.querySelector('.galeria__trilho');
+        const voltar = galeria.querySelector('[data-voltar]');
+        const avancar = galeria.querySelector('[data-avancar]');
+        const pausar = galeria.querySelector('[data-pausar]');
+        const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const fotos = Array.from(trilho.children);
+        const velocidade = 54; // pixels por segundo
+        let ciclo = 0;
+        let posicao = 0;
+        let quadro = 0;
+        let ultimoQuadro = null;
+        let retomarEm = 0;
+
+        // Repete as fotos nas pontas para a passagem entre voltas não deixar uma lacuna.
+        const duplicar = () => fotos.map((foto) => {
+            const copia = foto.cloneNode();
+            copia.removeAttribute('data-campo');
+            copia.setAttribute('aria-hidden', 'true');
+            copia.alt = '';
+            return copia;
+        });
+        trilho.prepend(...duplicar());
+        trilho.append(...duplicar());
+
+        const medirCiclo = () => {
+            const novoCiclo = fotos[0].getBoundingClientRect().left - trilho.firstElementChild.getBoundingClientRect().left;
+            if (!novoCiclo || novoCiclo === ciclo) return;
+            const proporcao = ciclo ? trilho.scrollLeft / ciclo : 1;
+            ciclo = novoCiclo;
+            trilho.scrollLeft = ciclo * proporcao;
+            ultimoQuadro = null;
+        };
+        const normalizar = (valor) => ciclo + ((valor % ciclo) + ciclo) % ciclo;
+        const pausarDuranteInteracao = () => {
+            ultimoQuadro = null;
+            retomarEm = performance.now() + 1400;
+        };
+        const mover = (sentido) => {
+            pausarDuranteInteracao();
+            const passo = ciclo / fotos.length;
+            const indice = fotos.length + Math.round(trilho.scrollLeft / passo) % fotos.length;
+            trilho.scrollTo({ left: (indice + sentido) * passo, behavior: reduzir.matches ? 'instant' : 'smooth' });
+        };
+
+        const animar = (agora) => {
+            quadro = requestAnimationFrame(animar);
+            if (!ciclo || document.hidden || reduzir.matches || agora < retomarEm ||
+                pausar.getAttribute('aria-pressed') === 'true' ||
+                galeria.matches(':hover, :active') || galeria.querySelector(':focus-visible')) {
+                ultimoQuadro = null;
+                return;
+            }
+
+            if (ultimoQuadro === null) posicao = normalizar(trilho.scrollLeft);
+            else posicao = normalizar(posicao + velocidade * Math.min(agora - ultimoQuadro, 40) / 1000);
+            ultimoQuadro = agora;
+            trilho.scrollLeft = posicao;
+        };
+
+        medirCiclo();
+        new ResizeObserver(medirCiclo).observe(trilho);
+        new IntersectionObserver(([entrada]) => {
+            cancelAnimationFrame(quadro);
+            ultimoQuadro = null;
+            if (entrada.isIntersecting) quadro = requestAnimationFrame(animar);
+        }).observe(galeria);
+
+        trilho.addEventListener('pointerdown', pausarDuranteInteracao, { passive: true });
+        trilho.addEventListener('wheel', pausarDuranteInteracao, { passive: true });
+        trilho.addEventListener('scrollend', () => {
+            if (ultimoQuadro !== null || !ciclo) return;
+            const esquerda = trilho.scrollLeft;
+            if (esquerda < ciclo - 1) trilho.scrollLeft = esquerda + ciclo;
+            if (esquerda >= ciclo * 2 - 1) trilho.scrollLeft = esquerda - ciclo;
+        });
+        voltar.hidden = avancar.hidden = false;
+        voltar.addEventListener('click', () => mover(-1));
+        avancar.addEventListener('click', () => mover(1));
+        pausar.addEventListener('click', () => {
+            const pausado = pausar.getAttribute('aria-pressed') === 'true';
+            pausar.setAttribute('aria-pressed', String(!pausado));
+        });
+        const atualizarMovimento = () => { pausar.hidden = reduzir.matches; };
+        reduzir.addEventListener('change', atualizarMovimento);
+        atualizarMovimento();
+    })();
+
+    /* ==================== Trilha de patinhas ==================== */
+    /* Pegadas que serpenteiam do hero até os depoimentos (esquerda → direita → esquerda → direita).
+       O caminho passa por pontos presos às seções; as pegadas aparecem na ordem do caminho conforme o scroll desce
+       e somem ao subir. Com movimento reduzido, a trilha aparece inteira e parada. Tema pet: remova este bloco em outro nicho. */
+    (() => {
+        const main = document.getElementById('conteudo');
+        const secoes = ['#inicio', '#quem-somos', '[aria-labelledby="metodo-titulo"]', '#depoimentos'].map((s) => document.querySelector(s));
+        if (!main || secoes.some((s) => !s)) return;
+        const reduzir = matchMedia('(prefers-reduced-motion: reduce)');
+        const trilha = document.createElement('div');
+        trilha.className = 'trilha-patas';
+        trilha.setAttribute('aria-hidden', 'true');
+        main.append(trilha);
+        let pegadas = [], ys = [], mostradas = 0, alvo = 0, quadro = 0, ultimo = 0, montada = false;
+
+        // Curva suave (Catmull-Rom) passando pelos pontos.
+        const curva = (p0, p1, p2, p3, t) => {
+            const t2 = t * t, t3 = t2 * t;
+            const f = (a, b, c, d) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (3 * b - a - 3 * c + d) * t3);
+            return [f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])];
+        };
+
+        const montar = () => {
+            const topo = secoes[0].offsetTop, w = main.clientWidth;
+            const [hero, sobre, metodo, depo] = secoes.map((s) => ({ y: s.offsetTop - topo, h: s.offsetHeight }));
+            const altura = depo.y + depo.h;
+            trilha.style.top = topo + 'px';
+            trilha.style.height = altura + 'px';
+            const x = (pct) => pct / 100 * w;
+            const pontos = [
+                [x(3), hero.y + hero.h * .22], [x(9), hero.y + hero.h * .72], [x(50), sobre.y],
+                [x(92), sobre.y + sobre.h * .3], [x(88), sobre.y + sobre.h * .8], [x(45), metodo.y],
+                [x(10), metodo.y + metodo.h * .35], [x(16), metodo.y + metodo.h * .85], [x(60), depo.y],
+                [x(90), depo.y + depo.h * .4], [x(82), altura - 24],
+            ];
+            const pts = [pontos[0], ...pontos, pontos[pontos.length - 1]];
+            const passo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--patas-passo')) || 40;
+            const lado = passo * .28;
+            const novas = [];
+            let anterior = pontos[0], andado = passo, pe = 1;
+            for (let i = 1; i < pts.length - 2; i++) {
+                for (let t = 0; t <= 1; t += .004) {
+                    const p = curva(pts[i - 1], pts[i], pts[i + 1], pts[i + 2], t);
+                    const dx = p[0] - anterior[0], dy = p[1] - anterior[1], d = Math.hypot(dx, dy);
+                    if (!d) continue;
+                    andado += d;
+                    if (andado >= passo) {
+                        andado = 0; pe *= -1;
+                        const nx = -dy / d, ny = dx / d;   // perpendicular: pata esquerda e direita
+                        novas.push({ x: p[0] + nx * lado * pe, y: p[1] + ny * lado * pe, ang: Math.atan2(dy, dx) * 180 / Math.PI + 90 });
+                    }
+                    anterior = p;
+                }
+            }
+            trilha.innerHTML = novas.map((n) => `<svg style="left:${n.x.toFixed(1)}px;top:${n.y.toFixed(1)}px;--ang:${n.ang.toFixed(1)}deg"><use href="#icone-pata"/></svg>`).join('');
+            pegadas = [...trilha.children];
+            const inicioMain = main.getBoundingClientRect().top + scrollY;
+            ys = novas.map((n) => n.y + topo + inicioMain);
+            if (reduzir.matches) { alvo = mostradas = pegadas.length; pegadas.forEach((p) => p.classList.add('pegada--on')); return; }
+            if (montada) {   // remontagem (imagens carregando, mudança de tamanho): mostra na hora o que já tinha aparecido
+                cancelAnimationFrame(quadro); quadro = 0;
+                atualizarAlvo(true);
+                mostradas = alvo;
+                pegadas.slice(0, alvo).forEach((p) => p.classList.add('pegada--on'));
+            } else {
+                mostradas = 0;
+                atualizarAlvo();
+            }
+            montada = true;
+        };
+
+        // Quantas pegadas, na ordem do caminho, já estão acima de 70% da tela.
+        const atualizarAlvo = (semAndar) => {
+            const limite = scrollY + innerHeight * .7;
+            let n = 0;
+            while (n < ys.length && ys[n] <= limite) n++;
+            alvo = n;
+            if (semAndar === true) return;
+            if (!quadro && !reduzir.matches) { ultimo = performance.now(); quadro = requestAnimationFrame(andar); }
+        };
+
+        // Anda até o alvo em ritmo de corrida (mais rápido se a distância for grande).
+        const andar = (agora) => {
+            const dt = Math.min(agora - ultimo, 50) / 1000; ultimo = agora;
+            const falta = alvo - mostradas;
+            const velocidade = Math.max(28, Math.abs(falta) * 4);
+            const antes = Math.round(mostradas);
+            mostradas += Math.sign(falta) * Math.min(Math.abs(falta), velocidade * dt);
+            const depois = Math.round(mostradas);
+            for (let i = Math.min(antes, depois); i < Math.max(antes, depois); i++) pegadas[i]?.classList.toggle('pegada--on', depois > antes);
+            quadro = Math.abs(alvo - mostradas) > .01 ? requestAnimationFrame(andar) : 0;
+        };
+
+        let espera;
+        new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(montar, 150); }).observe(main);
+        addEventListener('scroll', atualizarAlvo, { passive: true });
+        montar();
+    })();
+
+    /* ==================== Mapa ==================== */
+    (() => {
+        const endereco = document.querySelector('[name="mapa-embed"]').content.trim();
+        if (!endereco.startsWith('https://')) return;
+        const mapa = document.querySelector('.mapa iframe');
+        mapa.src = endereco;
+        mapa.hidden = false;
+    })();
+</script>
+</body>
+</html>

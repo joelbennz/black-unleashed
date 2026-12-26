@@ -1,0 +1,420 @@
+{
+ "$schema": "../../cardapio/itens.schema.json",
+ "versao": 1,
+ "skill": "editor-reels",
+ "aba": "movimento",
+ "titulo_aba": "Movimentos",
+ "ordem_categorias": [
+  "Cortes",
+  "Câmera",
+  "Transições",
+  "Cor e tela",
+  "Entradas de texto"
+ ],
+ "fonte": "editor-cortes, editor-reels (+DNAs.md), editor-animacao e os módulos do estudio-video que elas abrem (formatos/falado, cortes, vsl-venda, animado; reference/camera-rosto, densidade)",
+ "ticket": "OPR-79, OPR-85 (entradas de texto)",
+ "base_dos_clips": "o mesmo vídeo base em todos: bruto desenhado de ensaio do estudio-video (plano A e plano B) + b-roll de ensaio; render local com render_movimentos.py (ffmpeg), 3 s, 270x480, mudo; as 5 entradas de texto (OPR-85): camada de texto desenhada no Chrome local, quadro a quadro, sobre o mesmo plano A (render_entradas.mjs)",
+ "fora": "pausa dramática e corte na cauda da voz (+0,35 s) são só de som: não dá para ver num clip mudo de 3 s; ficam no texto da skill",
+ "itens": [
+  {
+   "codigo": "video:movimento:jump-cut",
+   "nome": "Jump cut (pausa tirada)",
+   "categoria": "Cortes",
+   "o_que_faz": "tira pausa, respiro ou erro no mesmo plano; a pessoa dá um pulinho no quadro",
+   "quando_usar": "sempre que a pessoa fala: aula, VSL, Reels, corte de live",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-cortes",
+    "editor-reels"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/falado.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "nunca corta negação nem pausa dramática"
+  },
+  {
+   "codigo": "video:movimento:corte-seco",
+   "nome": "Corte seco",
+   "categoria": "Cortes",
+   "o_que_faz": "troca de imagem sem efeito nenhum, na palavra certa (pessoa ↔ b-roll ou tela)",
+   "quando_usar": "a transição padrão dos dois DNAs; volta para a pessoa na palavra da virada",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-cortes",
+    "editor-reels",
+    "editor-animacao"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/vsl-venda.md",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:movimento:quem-fala",
+   "nome": "Corte para quem fala",
+   "categoria": "Cortes",
+   "o_que_faz": "em conversa com 2 ou mais pessoas, o corte segue quem está falando (mínimo 1 s em cada)",
+   "quando_usar": "podcast, entrevista, reunião gravada",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-cortes"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/cortes.md",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:movimento:troca-de-tela",
+   "nome": "Troca seca de tela",
+   "categoria": "Cortes",
+   "o_que_faz": "uma tela nova a cada ~1-2 s, corte seco na palavra",
+   "quando_usar": "vídeo animado sem pessoa (explicativo, narração)",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-animacao"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/animado.md",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:movimento:camera-viva",
+   "nome": "Troca de zoom no corte",
+   "categoria": "Câmera",
+   "o_que_faz": "a cada frase o enquadramento alterna entre normal e 12 % mais perto, em troca seca",
+   "quando_usar": "pessoa falando parada na câmera; tira a cara de vídeo estático",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-cortes",
+    "editor-reels"
+   ],
+   "onde": ".claude/skills/estudio-video/reference/camera-rosto.md",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:movimento:punch-in",
+   "nome": "Zoom punch",
+   "categoria": "Câmera",
+   "o_que_faz": "aproximação seca e rápida na palavra de ênfase (número, negação, palavra forte)",
+   "quando_usar": "palavra que precisa bater; no Reels, com som de zoom",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels",
+    "editor-cortes"
+   ],
+   "onde": ".claude/skills/estudio-video/reference/camera-rosto.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "com texto atrás da pessoa a câmera fica parada"
+  },
+  {
+   "codigo": "video:movimento:aproximacao-lenta",
+   "nome": "Aproximação lenta",
+   "categoria": "Câmera",
+   "o_que_faz": "a imagem chega devagar mais perto durante a cena",
+   "quando_usar": "cena de janela, tela cheia, emoção, b-roll",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels",
+    "editor-animacao",
+    "editor-cortes"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/falado.md",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:movimento:punch-tranco",
+   "nome": "Punch com tranco",
+   "categoria": "Câmera",
+   "o_que_faz": "zoom forte de uma vez com um tremor curto",
+   "quando_usar": "momento de impacto no criativo de venda",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels"
+   ],
+   "onde": ".claude/skills/editor-reels/DNAs.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "só no DNA Impacto"
+  },
+  {
+   "codigo": "video:movimento:corte-de-vidro",
+   "nome": "Corte de vidro",
+   "categoria": "Transições",
+   "o_que_faz": "faixas coloridas cruzam a tela por 0,22 s em cima do corte",
+   "quando_usar": "criativo de venda: no máximo 1 a cada ~10 s, sem esconder o rosto",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels"
+   ],
+   "onde": ".claude/skills/estudio-video/reference/densidade.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "só no DNA Impacto"
+  },
+  {
+   "codigo": "video:movimento:whoosh-corte",
+   "nome": "Chicote (whoosh)",
+   "categoria": "Transições",
+   "o_que_faz": "a imagem nova empurra a antiga de lado, rápido, com som de whoosh",
+   "quando_usar": "troca de assunto no criativo de venda",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels"
+   ],
+   "onde": ".claude/skills/editor-reels/DNAs.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "só no DNA Impacto"
+  },
+  {
+   "codigo": "video:movimento:wipe",
+   "nome": "Cortina (wipe)",
+   "categoria": "Transições",
+   "o_que_faz": "a imagem nova entra varrendo a tela de um lado ao outro",
+   "quando_usar": "mudança de bloco ou de cenário",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels"
+   ],
+   "onde": ".claude/skills/editor-reels/DNAs.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "só no DNA Impacto"
+  },
+  {
+   "codigo": "video:movimento:glitch",
+   "nome": "Glitch",
+   "categoria": "Transições",
+   "o_que_faz": "tremida digital com cores separadas no corte",
+   "quando_usar": "virada, revelação, tom tecnológico",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels"
+   ],
+   "onde": ".claude/skills/editor-reels/DNAs.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "só no DNA Impacto; proibido na VSL e no Editorial"
+  },
+  {
+   "codigo": "video:movimento:flash-de-luz",
+   "nome": "Flash de luz",
+   "categoria": "Transições",
+   "o_que_faz": "a tela estoura em branco e volta na cena nova",
+   "quando_usar": "antes e depois, revelação, mudança de tempo",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels"
+   ],
+   "onde": ".claude/skills/editor-reels/DNAs.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "só no DNA Impacto"
+  },
+  {
+   "codigo": "video:movimento:iris",
+   "nome": "Íris",
+   "categoria": "Transições",
+   "o_que_faz": "a cena nova abre num círculo a partir do centro",
+   "quando_usar": "entrada de tela cheia no vídeo falado (no lugar da fusão)",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels",
+    "editor-cortes"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/falado.md",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:movimento:crossfade",
+   "nome": "Fusão curta (0,3 s)",
+   "categoria": "Transições",
+   "o_que_faz": "uma imagem se dissolve na outra em 0,3 s",
+   "quando_usar": "emendar dois trechos do mesmo instante (ex.: dois trechos animados)",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-animacao"
+   ],
+   "onde": ".claude/skills/editor-animacao/SKILL.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "no falado, troque por íris ou corte seco"
+  },
+  {
+   "codigo": "video:movimento:pb-para-cor",
+   "nome": "P&B que volta a cor",
+   "categoria": "Cor e tela",
+   "o_que_faz": "a dor em preto e branco; no alívio, a cor volta num corte seco",
+   "quando_usar": "VSL e criativo com antes e depois: dor → solução",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-cortes",
+    "editor-reels"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/vsl-venda.md",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:movimento:split",
+   "nome": "Tela dividida",
+   "categoria": "Cor e tela",
+   "o_que_faz": "painel com a peça em cima e a pessoa embaixo",
+   "quando_usar": "explicar mecanismo ou passo a passo sem tirar a pessoa da tela",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-cortes",
+    "editor-reels"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/vsl-venda.md",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:movimento:entrada-lista",
+   "nome": "Lista que entra de lado (pop)",
+   "categoria": "Entradas de texto",
+   "o_que_faz": "cada item da lista entra da esquerda (60 px) com um pop, um depois do outro",
+   "quando_usar": "lista de entregas, passos, o que a pessoa leva",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels",
+    "editor-animacao"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/vsl-venda.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "regra R20: a entrada é pelo tipo do texto; não use pop em emoção",
+   "ver_tambem": [
+    "video:peca:lista-x-check",
+    "video:peca:pilha-de-valor"
+   ]
+  },
+  {
+   "codigo": "video:movimento:entrada-titulo",
+   "nome": "Título que bate (escala 1,35→1)",
+   "categoria": "Entradas de texto",
+   "o_que_faz": "o título grande chega maior e assenta em 0,22 s, seco",
+   "quando_usar": "frase de virada, título de bloco, palavra-chave grande",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels",
+    "editor-animacao"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/vsl-venda.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "regra R20: a entrada é pelo tipo do texto; não use pop em emoção",
+   "ver_tambem": [
+    "video:peca:two"
+   ]
+  },
+  {
+   "codigo": "video:movimento:entrada-emocao",
+   "nome": "Frase de emoção (só fade)",
+   "categoria": "Entradas de texto",
+   "o_que_faz": "a frase aparece devagar (0,4 a 0,5 s), sem pop nem pulo",
+   "quando_usar": "momento de dor, história, frase calma",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels",
+    "editor-animacao"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/vsl-venda.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "regra R20: a entrada é pelo tipo do texto; não use pop em emoção",
+   "ver_tambem": [
+    "video:peca:emo",
+    "video:peca:frase-sobre-broll"
+   ]
+  },
+  {
+   "codigo": "video:movimento:entrada-cards",
+   "nome": "Cards que caem e quicam",
+   "categoria": "Entradas de texto",
+   "o_que_faz": "os cards caem de cima (160 px) e quicam ao assentar, um depois do outro",
+   "quando_usar": "números curtos, entregas, categorias",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels",
+    "editor-animacao"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/vsl-venda.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "regra R20: a entrada é pelo tipo do texto; não use pop em emoção",
+   "ver_tambem": [
+    "video:peca:cards-caindo",
+    "video:peca:cards-categoria"
+   ]
+  },
+  {
+   "codigo": "video:movimento:entrada-preco",
+   "nome": "Preço que bate e brilha",
+   "categoria": "Entradas de texto",
+   "o_que_faz": "o preço chega maior (1,3→1) e acende um brilho",
+   "quando_usar": "revelação do preço, parcela, oferta",
+   "estado": "demo",
+   "nivel": "aluno",
+   "skills": [
+    "editor-reels",
+    "editor-animacao"
+   ],
+   "onde": ".claude/skills/estudio-video/formatos/vsl-venda.md",
+   "previa": {
+    "tipo": "video"
+   },
+   "aviso": "regra R20: a entrada é pelo tipo do texto; não use pop em emoção",
+   "ver_tambem": [
+    "video:peca:preco-cta"
+   ]
+  }
+ ],
+ "subaba": "Vídeo"
+}

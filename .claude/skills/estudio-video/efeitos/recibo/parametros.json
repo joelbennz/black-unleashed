@@ -1,0 +1,68 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "recibo",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "entra": 0.2,
+    "l1": 0.9,
+    "l2": 1.7,
+    "l3": 2.5,
+    "total": 3.4,
+    "carimbo": 4.1,
+    "sai": 5.3
+  },
+  "titulo": "Recibo da semana",
+  "colunas": [
+    "Peça",
+    "Custo"
+  ],
+  "moeda": "R$",
+  "linhas": [
+    {
+      "rotulo": "Roteiro do vídeo",
+      "detalhe": "feito em 4 minutos",
+      "valor": 0.36,
+      "palavra": "l1"
+    },
+    {
+      "rotulo": "Edição com legenda",
+      "detalhe": "10 versões",
+      "valor": 2.1,
+      "palavra": "l2"
+    },
+    {
+      "rotulo": "Página no ar",
+      "valor": 0.64,
+      "palavra": "l3"
+    }
+  ],
+  "total": {
+    "rotulo": "Total",
+    "valor": 3.1,
+    "palavra": "total"
+  },
+  "carimbo": {
+    "texto": "PAGO\nPELO PLANO",
+    "palavra": "carimbo"
+  },
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra · uma chave por linha (a que a linha usa em 'palavra') · total · carimbo · sai (opcional)",
+    "titulo": "o cabeçalho do recibo (sai em caixa alta, fonte de rótulo)",
+    "colunas": "opcional: os dois títulos das colunas",
+    "moeda": "padrão R$; \"\" para valores sem moeda",
+    "linhas": "rotulo (o item, igual à fala), detalhe (opcional, linha pequena), valor (número = conta de 0 até ele, com vírgula; texto = aparece como está), palavra (chave de T)",
+    "total": "rotulo, valor (número ou texto) e palavra. Só número verdadeiro: o total não é calculado, é o que foi dito",
+    "carimbo": "texto (\\n quebra a linha), palavra e lugar (opcional: rodape · total; padrão: rodapé se couber, senão no vão à esquerda do valor total). Cor: destaque_no_claro da marca, ou a tinta do papel (nunca o destaque sobre paper). Nunca cobre número nem rótulo",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "USO NORMAL: [x0, y0, x1, y1] do layout dividido (a pessoa desce e a peça fica na área de cima). Sem area, a peça se encaixa sozinha fora do rosto",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: fenda, sai_papel, linha, conta, carimbo, sai (s)",
+    "escala_min": "opcional: a menor escala aceita (padrão 0,72). Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo, acima da legenda), nunca sobre a cabeça; as peças de altura flexível encurtam para caber"
+  }
+}

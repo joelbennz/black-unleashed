@@ -1,0 +1,127 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- orbita-de-reels (Os reels do cliente girando em volta). Cena cheia 1080 x 1920 com o bruto e o recorte dentro:
+     primeiro e último quadro são o bruto intocado. As capas dos reels do próprio cliente giram num anel inclinado em
+     volta da cabeça: passam por TRÁS da pessoa (em cima, menores e mais escuras, o recorte por cima) e pela FRENTE
+     (embaixo, abaixo do queixo, maiores e nítidas). Número de visualizações em cada capa só se o cliente der.
+     O anel abre na palavra "entra", gira sem parar e fecha na palavra "sai". Evolução da `orbita` (ícones). -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .or-camada { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .or-guarda { display: none; }
+    .or-capa { position: absolute; left: 0; top: 0; border-radius: var(--raio); overflow: hidden; opacity: 0;
+      border: var(--fio) solid rgba(var(--line2-rgb), .9); background: var(--panel);
+      box-shadow: 0 22px 50px rgba(var(--bg-rgb), .55); transform-origin: 50% 50%; will-change: transform, filter; }
+    .or-capa img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .or-num { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 12px; text-align: left;
+      background: linear-gradient(180deg, rgba(var(--bg-rgb), 0), rgba(var(--bg-rgb), .82));
+      font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo);
+      color: var(--destaque); line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .or-num svg { vertical-align: -0.12em; margin-right: 6px; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-atras" class="or-camada"></div>
+      <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      <div id="__ID__-frente" class="or-camada"></div>
+      <div id="__ID__-guarda" class="or-guarda">
+        <img id="__ID__-c1" src="{{midia.capa1}}" alt=""><img id="__ID__-c2" src="{{midia.capa2}}" alt="">
+        <img id="__ID__-c3" src="{{midia.capa3}}" alt=""><img id="__ID__-c4" src="{{midia.capa4}}" alt="">
+        <img id="__ID__-c5" src="{{midia.capa5}}" alt=""><img id="__ID__-c6" src="{{midia.capa6}}" alt="">
+        <img id="__ID__-c7" src="{{midia.capa7}}" alt=""><img id="__ID__-c8" src="{{midia.capa8}}" alt="">
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ abre: 0.7, fecha: 0.45, volta: 7.5, fundo: 0.58, escuro: 0.55 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+
+    // ---------- as capas: as que a cena trouxe (capa1 a capa8), na ordem ----------
+    const imgs = [];
+    for (let i = 1; i <= 8; i++) { const im = document.getElementById(`${ID}-c${i}`); if (im) imgs.push(im); }
+    if (!imgs.length) throw new Error("orbita-de-reels: sem capas do cliente (sem elas o efeito não entra; use a `orbita` de ícones)");
+    if (imgs.length < 4) console.warn(`orbita-de-reels: ${imgs.length} capa(s): o ESPEC pede pelo menos 4 (6 enchem o anel)`);
+    const N = imgs.length;
+    const nums = (P.capas || []).map((c) => (c && typeof c === "object" ? c.numero : c));
+
+    // ---------- o anel: centro na cabeça, inclinado; a frente passa abaixo do queixo, o fundo acima da cabeça ----------
+    const close = R.h / 1920 >= 0.36;
+    // a capa cabe ao lado da cabeça sem sair da zona segura: rosto largo pede capa menor
+    const cabe = Math.floor(((Z.x1 - Z.x0) / 2 - R.w * 0.5 - 30) / 1.12);
+    const CW = Math.max(110, Math.min(P.largura_capa || (close ? 170 : 210), cabe)), CH = Math.round(CW * 16 / 9);
+    if (cabe < 120) console.warn(`orbita-de-reels: rosto largo (${Math.round(R.w)} px): a capa não cabe ao lado da cabeça; close: não entra`);
+    const sF = 1, sB = RITMO.fundo;                                   // escala na frente e no fundo
+    const cy = R.y + 0.42 * R.h;                                     // altura dos olhos
+    let rx = Math.max(R.w * 0.5 + CW * 0.62 + 30, 230);
+    rx = Math.min(rx, (Z.x1 - Z.x0) / 2 - CW * 0.5);
+    const cx = FX.prende(R.cx, Z.x0 + rx + CW / 2, Z.x1 - rx - CW / 2);
+    let ry = Math.max(R.queixo - cy + CH * 0.5 * sF + 24, 120);
+    // a capa da frente nunca sobre olhos e boca: confere o meio anel da frente e desce a frente se tocar
+    const caixa = (a, rxx, ryy) => {
+      const d = Math.sin(a), s = sB + (sF - sB) * (d + 1) / 2;
+      const x = cx + rxx * Math.cos(a), y = cy + ryy * d;
+      return [x - CW * s / 2, y - CH * s / 2, x + CW * s / 2, y + CH * s / 2];
+    };
+    const tocaFrente = (ryy) => { for (let a = 0.15; a < Math.PI - 0.15; a += 0.05) if (FX.tocaRosto(caixa(a, rx, ryy))) return true; return false; };
+    let passos = 0;
+    while (tocaFrente(ry) && passos++ < 40) ry += 12;
+    if (tocaFrente(ry)) console.warn("orbita-de-reels: a capa da frente passa sobre olhos ou boca (close ou pessoa fora do centro)");
+    if (cy + ry + CH * 0.5 > Z.y1 + 120) console.warn("orbita-de-reels: a frente do anel sai embaixo da zona segura (plano fechado)");
+    if (Math.abs(cx - R.cx) > 40) console.warn("orbita-de-reels: pessoa fora do centro: o anel não está centrado nela");
+    // a metade de trás (em cima) não passa do topo da zona segura: o anel fica mais baixo atrás do que na frente
+    const ryB = Math.max(60, Math.min(ry, cy - Z.y0 - CH * sB * 0.5));
+    FX.CENA.dataset.anel = `${N} capas, centro ${Math.round(cx)},${Math.round(cy)}, raios ${Math.round(rx)} x ${Math.round(ry)} (atrás ${Math.round(ryB)})`;
+
+    // ---------- as capas (cada uma muda de camada conforme passa na frente ou atrás da pessoa) ----------
+    const atras = FX.$(`#${ID}-atras`), frente = FX.$(`#${ID}-frente`);
+    const capas = imgs.map((im, i) => {
+      const el = FX.cria("div", "or-capa", "", atras);
+      el.id = `${ID}-capa${i + 1}`;
+      Object.assign(el.style, { width: CW + "px", height: CH + "px" });
+      el.appendChild(im);
+      if (nums[i] != null && String(nums[i]).trim() !== "") {
+        const n = FX.cria("div", "or-num", FX.icone("play", M.cores.destaque, Math.round(CW * 0.13)) + FX.esc(nums[i]), el);
+        n.style.fontSize = Math.round(CW * 0.17) + "px";
+      }
+      return { el, lado: "atras" };
+    });
+
+    // ---------- giro: posição é função do tempo (seek em qualquer direção dá o mesmo quadro) ----------
+    const tE = FX.nP("entra"), tS = FX.nP("sai");
+    const w = (2 * Math.PI) / RITMO.volta;
+    const aber = (s) => (s < tE ? 0 : s < tE + RITMO.abre ? gsap.parseEase("power3.out")((s - tE) / RITMO.abre) : 1);
+    const fech = (s) => (s < tS ? 1 : s < tS + RITMO.fecha ? 1 - gsap.parseEase("power2.in")((s - tS) / RITMO.fecha) : 0);
+    const rel = { s: 0 };
+    const desenha = () => {
+      const s = rel.s, k = Math.min(aber(s), fech(s));
+      capas.forEach((c, i) => {
+        // começa com uma capa de frente, embaixo; gira da esquerda para a direita pela frente
+        const a = Math.PI / 2 + (i * 2 * Math.PI) / N - w * Math.max(0, s - tE) + (1 - aber(s)) * 0.9;
+        const d = Math.sin(a), f = (d + 1) / 2;                      // 1 = frente, 0 = fundo
+        const raio = 0.55 + 0.45 * k;
+        const x = cx + rx * raio * Math.cos(a), y = cy + (d >= 0 ? ry : ryB) * raio * d;
+        const esc = (sB + (sF - sB) * f) * (0.6 + 0.4 * k);
+        const lado = d >= 0 ? "frente" : "atras";
+        if (lado !== c.lado) { (lado === "frente" ? frente : atras).appendChild(c.el); c.lado = lado; }
+        c.el.style.zIndex = String(Math.round(f * 100));
+        gsap.set(c.el, { x: x - CW / 2, y: y - CH / 2, scale: esc, opacity: k,
+          filter: `brightness(${(RITMO.escuro + (1 - RITMO.escuro) * f).toFixed(3)}) blur(${((1 - f) * 2.2).toFixed(2)}px)` });
+      });
+    };
+    tl.fromTo(rel, { s: 0 }, { s: DUR, duration: DUR, ease: "none", onUpdate: desenha }, 0);
+    // o recorte só aparece enquanto o anel está aberto (fora disso o quadro é o bruto puro)
+    const rec = FX.$(`#${ID}-rec`);
+    tl.set(rec, { opacity: 0 }, 0);
+    tl.set(rec, { opacity: 1 }, tE);
+    tl.set(rec, { opacity: 0 }, tS + RITMO.fecha);
+    if (tS + RITMO.fecha > DUR) console.warn("orbita-de-reels: o anel não fecha antes do fim da cena");
+    if (tS - tE < RITMO.volta * 0.4) console.warn(`orbita-de-reels: o anel fica ${(tS - tE).toFixed(2)} s: gira menos de meia volta`);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

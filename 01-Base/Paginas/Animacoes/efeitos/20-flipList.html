@@ -1,0 +1,35 @@
+<!--
+  Efeito 20 · Reordenar lista (Listas e layout)
+  Mede onde cada item estava, troca a ordem, mede onde ficou e anima a diferença. Sem isso, os itens saltariam de posição.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.flipList(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="flipList">
+        <div class="vm-flip-zone">
+          <div class="vm-flip-item"><i>01</i>Receber o material</div>
+          <div class="vm-flip-item"><i>02</i>Calibrar</div>
+          <div class="vm-flip-item"><i>03</i>Conferir</div>
+          <div class="vm-flip-item"><i>04</i>Exportar</div>
+        </div>
+      </div>
+
+<script>
+/* 20 */ FX.flipList = function (box, api) {
+    var zone = box.querySelector(".vm-flip-zone");
+    function run() {
+      var items = Array.prototype.slice.call(zone.children);
+      var first = new Map();
+      items.forEach(function (i) { first.set(i, i.getBoundingClientRect().top); });
+      items.slice().sort(function () { return Math.random() - 0.5; }).forEach(function (i) { zone.appendChild(i); });
+      items.forEach(function (it) {
+        var dy = first.get(it) - it.getBoundingClientRect().top;
+        it.style.transition = "none"; it.style.transform = "translateY(" + dy + "px)";
+        requestAnimationFrame(function () {
+          it.style.transition = "transform .55s cubic-bezier(.22,1,.36,1)";
+          it.style.transform = "translateY(0)";
+        });
+      });
+    }
+    api.replay(run, "embaralhar");
+  };
+// ligar: document.querySelectorAll('[data-fx="flipList"]').forEach(function (el) { FX.flipList(el, { replay: function () {} }); });
+</script>

@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-campo="titulo_pagina">Magnésio Bisglicinato+ · Sua Marca</title>
+    <script>document.documentElement.classList.add('js')</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Página de vendas de produto físico 02 (azul-noite e névoa, índigo e menta, magnésio quelado)
+   Página de produto no estilo marca premium: hero azul-noite com partículas que brilham, problema contado
+   em quatro etapas fixas na rolagem com grade de pontos, tecnologia (quelato), vitrine da linha em
+   grade de cards, benefícios semana a semana numa linha do tempo que corre para o lado, depoimentos em
+   faixas que andam, garantias, chamada final e rodapé com a marca gigante ao fundo.
+
+   Tokens:      cores (--cor-principal = cor_principal, --cor-principal-escura, --cor-dourada,
+                --cor-sobre-principal), fundos (escuro, preto, creme, areia, tons dos cards), textos,
+                fontes (--fonte-titulo, --fonte-texto, --fonte-mono), escala de texto (--fs-*),
+                entrelinhas (--lh-*), espaçamento (--esp-*, --secao-y, --gutter), larguras, raios (--raio-*),
+                sombras, movimento (--dur-*, --ease, --deslocamento, --desfoque)
+   Fontes:      Instrument Serif (títulos, itálico no destaque), Manrope (texto e botões),
+                DM Mono (chapéus, rótulos e legendas em caixa alta), do Google Fonts
+   Componentes: .marca (logo em texto), .botao (--escuro, --contorno), .botao__seta, .link-sublinhado,
+                .chapeu (rótulo mono com ponto), .titulo (h2 fino com <em> em destaque), .seta-card,
+                .preco, .estrelas, .card-produto (--destaque, --tom-1/2/3), .depoimento, .garantia
+   Seções:      .progresso (barra de leitura), .menu, .hero (+ .numeros), .etapas (problema),
+                .quelato, .linha, .linha-tempo, .depoimentos, .garantias, .chamada, .rodape
+   Comportamento: partículas do hero ([data-particulas]), menu que vira pílula ao rolar, menu do celular,
+                etapas fixas com grade de pontos ([data-etapas]), linha do tempo horizontal ([data-linha-tempo]),
+                faixas de depoimentos em loop ([data-faixa]), entrada de elementos ([data-entrada])
+   Pontos de quebra: 768 e 1024 (celular primeiro)
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores */
+    --cor-principal: #5B6CFF;           /* data-campo="cor_principal": botões, destaques em itálico, pontos, setas */
+    --cor-principal-escura: #2F37B8;    /* fim do degradê do card de destaque e da chamada final */
+    --cor-dourada: #7EF2D2;             /* menta: pontos acesos, números, brilho das partículas */
+    --cor-dourada-clara: #D4FBEF;       /* início do degradê dos títulos em itálico no escuro */
+    --cor-sobre-principal: #FFFFFF;     /* texto sobre a cor principal (botões) */
+
+    --cor-fundo-escuro: #080C1C;        /* hero, etapas, chamada, rodapé */
+    --cor-preto: #03050D;               /* quelato */
+    --cor-creme: #F4F6FB;               /* linha de produtos, depoimentos, garantias */
+    --cor-areia: #E7EBF6;               /* linha do tempo */
+    --cor-tom-1: #E9F6F2;               /* card de produto 2 */
+    --cor-tom-2: #EEEAF8;               /* card de produto 3 */
+    --cor-tom-3: #E4E9F7;               /* card de produto 4 */
+    --cor-branco: #FFFFFF;
+
+    --cor-texto-claro: #EEF1FA;                                   /* texto no fundo escuro */
+    --cor-texto-claro-suave: rgb(238 241 250 / 0.66);             /* parágrafos no escuro */
+    --cor-texto-claro-fraco: rgb(238 241 250 / 0.4);              /* legendas no escuro */
+    --cor-tinta: #0E1330;                                         /* texto no fundo claro, botão escuro */
+    --cor-tinta-suave: rgb(14 19 48 / 0.64);                      /* parágrafos no claro */
+    --cor-tinta-fraca: rgb(14 19 48 / 0.4);                       /* legendas e preço riscado no claro */
+    --cor-linha-escura: rgb(238 241 250 / 0.1);                   /* divisórias no escuro */
+    --cor-linha-clara: rgb(14 19 48 / 0.08);                      /* divisórias e bordas no claro */
+
+    /* Fontes */
+    --fonte-titulo: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --fonte-texto: "Manrope", system-ui, -apple-system, sans-serif;
+    --fonte-mono: "DM Mono", ui-monospace, Menlo, monospace;
+
+    /* Tamanhos de texto */
+    --fs-gigante: clamp(3.5rem, 1.6rem + 7.6vw, 8.1rem);       /* 56 → 130  headline do hero */
+    --fs-h2: clamp(2.5rem, 1.6rem + 3.6vw, 5rem);              /* 40 → 80   títulos de seção */
+    --fs-h3: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);          /* 28 → 44   títulos das etapas e dos cards grandes */
+    --fs-etapa: clamp(1.5rem, 1rem + 2vw, 2.75rem);         /* 24 → 44   títulos das etapas (menor no celular para caber na tela fixa) */
+    --fs-h4: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);         /* 22 → 28   títulos de card */
+    --fs-numero: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem);      /* 36 → 60   números do hero */
+    --fs-numero-grande: clamp(3rem, 2rem + 4vw, 6.5rem);       /* 48 → 104  número das etapas, números da linha do tempo */
+    --fs-lead: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3rem);     /* 17 → 21   subtítulo do hero e das seções */
+    --fs-corpo: 1rem;                                          /* 16        texto corrido */
+    --fs-pequeno: 0.875rem;                                    /* 14        textos de card */
+    --fs-mini: 0.75rem;                                        /* 12        rótulos mono, legendas */
+    --fs-botao: 1rem;                                          /* 16        botões */
+
+    /* Entrelinhas e espaçamento entre letras */
+    --lh-titulo: 0.95;
+    --lh-h3: 1.08;
+    --lh-lead: 1.5;
+    --lh-corpo: 1.6;
+    --ls-titulo: -0.025em;
+    --ls-mono: 0.18em;
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  --esp-2: 0.5rem;  --esp-3: 0.75rem;  --esp-4: 1rem;   --esp-5: 1.5rem;
+    --esp-6: 2rem;     --esp-7: 3rem;    --esp-8: 4rem;     --esp-9: 6rem;   --esp-10: 8rem;
+    --secao-y: clamp(5rem, 3rem + 6vw, 9rem);                  /* 80 → 144: em cima e embaixo de cada seção */
+    --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3.5rem);          /* 20 → 56: margem lateral */
+    --container: 80rem;                                        /* 1280: largura máxima */
+    --medida-texto: 36rem;                                     /* largura máxima dos parágrafos */
+
+    /* Raios */
+    --raio-p: 0.75rem;     /* 12  */
+    --raio-m: 1.25rem;     /* 20  cards de depoimento e linha do tempo */
+    --raio-g: 2rem;        /* 32  cards de produto e chamada final */
+    --raio-pilula: 999px;
+
+    /* Sombras */
+    --sombra-card: 0 1px 2px rgb(14 19 48 / 0.04), 0 12px 32px -16px rgb(14 19 48 / 0.18);
+    --sombra-botao: 0 10px 30px -8px color-mix(in srgb, var(--cor-principal) 70%, transparent);
+    --brilho-ponto: 0 0 12px 2px color-mix(in srgb, var(--cor-dourada) 70%, transparent);
+
+    /* Botões */
+    --botao-altura: 3.5rem;   /* 56 */
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-lenta: 450ms;
+    --dur-entrada: 900ms;
+    --dur-flutuar: 6s;          /* frasco e cápsulas do hero */
+    --dur-girar: 60s;           /* anéis atrás do frasco */
+    --dur-faixa: 60s;           /* volta completa das faixas de depoimentos */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 2.5rem;
+    --desfoque: 10px;
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+    margin: 0;
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    color: var(--cor-tinta);
+    background: var(--cor-fundo-escuro);
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.secao { padding-block: var(--secao-y); position: relative; }
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Marca (logo em texto: menu e rodapé) --- */
+.marca {
+    font-family: var(--fonte-titulo);
+    font-size: 1.75rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--cor-principal);
+}
+
+/* --- Botão (hero, menu, cards e chamada final) --- */
+.botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-3);
+    min-height: var(--botao-altura);
+    padding: var(--esp-2) var(--esp-2) var(--esp-2) var(--esp-6);
+    border: 0; border-radius: var(--raio-pilula);
+    background: var(--cor-principal);
+    color: var(--cor-sobre-principal);
+    font-size: var(--fs-botao); font-weight: 600; line-height: 1.3; text-align: center;
+    box-shadow: var(--sombra-botao);
+    cursor: pointer;
+    transition: transform var(--dur-rapida) var(--ease), filter var(--dur-rapida) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.botao:hover { filter: brightness(1.08); }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 3px; }
+.botao--escuro { background: var(--cor-tinta); color: var(--cor-texto-claro); box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.5); }
+.botao--pequeno { min-height: 2.75rem; padding: var(--esp-2) var(--esp-5); font-size: var(--fs-pequeno); white-space: nowrap; }
+.botao__seta {
+    display: grid; place-items: center; flex: none;
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background: rgb(255 255 255 / 0.22);
+    transition: transform var(--dur) var(--ease);
+}
+.botao--escuro .botao__seta { background: var(--cor-principal); color: var(--cor-sobre-principal); }
+.botao:hover .botao__seta { transform: translateX(3px); }
+.botao__seta svg { width: 1rem; height: 1rem; }
+
+/* --- Link sublinhado (hero) --- */
+.link-sublinhado {
+    display: inline-flex; align-items: center; min-height: 3rem;
+    font-size: var(--fs-corpo);
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.6rem) / 100% 1px no-repeat;
+    transition: background-size var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.link-sublinhado:hover { opacity: 0.75; }
+.link-sublinhado:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 3px; }
+
+/* --- Chapéu (rótulo mono acima dos títulos: todas as seções) --- */
+.chapeu {
+    display: inline-flex; align-items: center; gap: var(--esp-3);
+    font-family: var(--fonte-mono);
+    font-size: var(--fs-mini);
+    letter-spacing: var(--ls-mono);
+    text-transform: uppercase;
+    color: var(--cor-tinta-suave);
+}
+.chapeu::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--cor-principal); flex: none; }
+.chapeu--claro { color: var(--cor-texto-claro-fraco); }
+.chapeu--pilula {
+    padding: var(--esp-2) var(--esp-4);
+    border: 1px solid var(--cor-linha-escura); border-radius: var(--raio-pilula);
+    background: rgb(238 241 250 / 0.04);
+    color: var(--cor-dourada);
+}
+
+/* --- Título (h2 fino com <em> em destaque: todas as seções) --- */
+.titulo {
+    font-family: var(--fonte-titulo);
+    font-weight: 400;
+    font-size: var(--fs-h2);
+    line-height: var(--lh-titulo);
+    letter-spacing: var(--ls-titulo);
+}
+.titulo em, .hero__titulo em { font-style: italic; color: var(--cor-principal); }
+.fundo-escuro .titulo em, .hero__titulo em {
+    background: linear-gradient(100deg, var(--cor-dourada-clara), var(--cor-principal) 70%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: 0.08em;
+}
+.texto-lead { font-size: var(--fs-lead); line-height: var(--lh-lead); max-width: var(--medida-texto); }
+
+/* --- Seta redonda (cards de produto) --- */
+.seta-card {
+    display: grid; place-items: center; flex: none;
+    width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    background: var(--cor-tinta); color: var(--cor-texto-claro);
+    transition: transform var(--dur) var(--ease);
+}
+.seta-card svg { width: 1rem; height: 1rem; }
+.seta-card--clara { background: transparent; border: 1px solid rgb(255 255 255 / 0.6); color: var(--cor-branco); }
+
+/* --- Preço (cards de produto) --- */
+.preco { display: inline-flex; align-items: baseline; gap: var(--esp-2); font-weight: 600; white-space: nowrap; }
+.preco s { font-weight: 400; font-size: var(--fs-mini); opacity: 0.55; }
+
+/* --- Estrelas (depoimentos) --- */
+.estrelas { display: inline-flex; gap: 2px; color: var(--cor-principal); }
+.estrelas svg { width: 0.85rem; height: 0.85rem; }
+
+/* --- Card de produto (linha de produtos) --- */
+.card-produto {
+    position: relative; isolation: isolate; overflow: clip;
+    display: flex; flex-direction: column;
+    min-height: 26rem;
+    padding: var(--esp-6);
+    border-radius: var(--raio-g);
+    background: var(--cor-tom-1);
+    color: var(--cor-tinta);
+    transition: transform var(--dur-lenta) var(--ease), box-shadow var(--dur-lenta) var(--ease);
+}
+.card-produto:hover { transform: translateY(-4px); box-shadow: var(--sombra-card); }
+.card-produto:hover .seta-card { transform: rotate(-45deg); }
+.card-produto:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 4px; }
+.card-produto--tom-2 { background: var(--cor-tom-2); }
+.card-produto--tom-3 { background: var(--cor-tom-3); }
+.card-produto__topo { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--esp-4); }
+.card-produto__etiqueta {
+    display: inline-block; margin-bottom: var(--esp-3);
+    padding: var(--esp-1) var(--esp-3); border-radius: var(--raio-pilula);
+    background: rgb(14 19 48 / 0.07);
+    font-family: var(--fonte-mono); font-size: 0.6875rem; letter-spacing: var(--ls-mono); text-transform: uppercase;
+}
+.card-produto__nome { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--fs-h4); line-height: var(--lh-h3); letter-spacing: -0.02em; }
+.card-produto__texto { margin-top: var(--esp-3); font-size: var(--fs-pequeno); color: var(--cor-tinta-suave); max-width: 22rem; }
+.card-produto__imagem { flex: 1; display: grid; place-items: center; padding-block: var(--esp-4); }
+.card-produto__imagem img { width: min(100%, 13rem); mix-blend-mode: multiply; transition: transform var(--dur-lenta) var(--ease); }
+.card-produto:hover .card-produto__imagem img { transform: scale(1.05) rotate(-2deg); }
+.card-produto__rodape { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--esp-4); font-size: var(--fs-mini); color: var(--cor-tinta-suave); }
+.card-produto__rodape .preco { font-size: var(--fs-pequeno); color: var(--cor-tinta); }
+
+/* Variação: card de destaque, índigo, com frasco grande e número no fundo */
+.card-produto--destaque {
+    min-height: 34rem;
+    background: radial-gradient(120% 90% at 70% 100%, var(--cor-principal-escura), transparent 60%),
+                linear-gradient(160deg, var(--cor-principal), color-mix(in srgb, var(--cor-principal) 80%, var(--cor-principal-escura)));
+    color: var(--cor-branco);
+}
+.card-produto--destaque .card-produto__etiqueta { background: rgb(14 19 48 / 0.25); color: var(--cor-dourada-clara); }
+.card-produto--destaque .card-produto__nome { font-size: var(--fs-h3); }
+.card-produto--destaque .card-produto__texto, .card-produto--destaque .card-produto__rodape { color: rgb(255 255 255 / 0.78); }
+.card-produto--destaque .card-produto__rodape .preco { color: var(--cor-branco); }
+.card-produto--destaque .card-produto__imagem { position: relative; }
+.card-produto--destaque .card-produto__imagem img { mix-blend-mode: normal; width: min(78%, 22rem); filter: drop-shadow(0 30px 40px rgb(10 14 70 / 0.45)); }
+.card-produto__capsulas { position: absolute; left: -4%; bottom: 8%; width: min(34%, 10rem) !important; transform: rotate(-12deg); }
+.card-produto__fundo-numero {
+    position: absolute; right: -0.05em; bottom: 0.2em; z-index: -1;
+    font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(7rem, 4rem + 12vw, 14rem); line-height: 1; letter-spacing: -0.05em;
+    color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / 0.35);
+    pointer-events: none;
+}
+
+/* --- Depoimento (faixas de depoimentos) --- */
+.depoimento {
+    flex: none;
+    display: flex; flex-direction: column; justify-content: space-between; gap: var(--esp-5);
+    width: min(78vw, 22rem); min-height: 11rem;
+    padding: var(--esp-5) var(--esp-5) var(--esp-4);
+    border: 1px solid var(--cor-linha-clara); border-radius: var(--raio-m);
+    background: var(--cor-branco);
+    box-shadow: var(--sombra-card);
+}
+.depoimento__texto { font-family: var(--fonte-titulo); font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.01em; }
+.depoimento__rodape { display: flex; justify-content: space-between; align-items: center; gap: var(--esp-3); font-size: var(--fs-mini); color: var(--cor-tinta-suave); }
+
+/* --- Garantia (faixa de garantias) --- */
+.garantia { display: grid; gap: var(--esp-2); }
+.garantia__icone {
+    display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: var(--esp-2);
+    border: 1px solid var(--cor-linha-clara); border-radius: var(--raio-p);
+    color: var(--cor-principal); background: var(--cor-branco);
+}
+.garantia__icone svg { width: 1.125rem; height: 1.125rem; }
+.garantia__titulo { font-family: var(--fonte-titulo); font-size: 1.25rem; font-weight: 400; letter-spacing: -0.01em; }
+.garantia__texto { font-size: var(--fs-pequeno); color: var(--cor-tinta-suave); max-width: 18rem; }
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Barra de progresso da leitura --- */
+.progresso {
+    position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px;
+    background: linear-gradient(90deg, var(--cor-dourada), var(--cor-principal));
+    transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+}
+
+/* --- Menu --- */
+.menu { position: fixed; inset: 0 0 auto 0; z-index: 50; padding-top: var(--esp-3); color: var(--cor-texto-claro); }
+.menu__barra {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3);
+    min-height: 3.75rem;
+    padding: var(--esp-2) var(--esp-2) var(--esp-2) var(--esp-4);
+    border: 1px solid transparent; border-radius: var(--raio-pilula);
+    transition: background var(--dur-lenta) var(--ease), color var(--dur-lenta) var(--ease), border-color var(--dur-lenta) var(--ease), backdrop-filter var(--dur-lenta) var(--ease);
+}
+.menu.rolou .menu__barra {
+    background: rgb(238 241 250 / 0.86);
+    border-color: rgb(255 255 255 / 0.4);
+    color: var(--cor-tinta);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.35);
+}
+.menu__links { display: none; gap: var(--esp-6); font-size: var(--fs-pequeno); }
+.menu__links a, .menu__conta { transition: opacity var(--dur) var(--ease); }
+.menu__links a:hover, .menu__conta:hover { opacity: 0.65; }
+.menu__acoes { display: flex; align-items: center; gap: var(--esp-2); }
+.menu .marca { font-size: 1.5rem; }
+.menu__conta { display: none; font-size: var(--fs-pequeno); opacity: 0.75; }
+.menu__abrir {
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+    border: 0; border-radius: 50%; background: rgb(238 241 250 / 0.1); cursor: pointer;
+}
+.menu.rolou .menu__abrir { background: rgb(14 19 48 / 0.08); }
+.menu__abrir svg { width: 1.125rem; height: 1.125rem; }
+.menu__gaveta {
+    display: none;
+    margin-top: var(--esp-2); padding: var(--esp-4) var(--esp-5);
+    border-radius: var(--raio-m);
+    background: rgb(238 241 250 / 0.96); color: var(--cor-tinta);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.menu.aberto .menu__gaveta { display: grid; }
+.menu__gaveta a { display: flex; align-items: center; min-height: 3rem; border-bottom: 1px solid var(--cor-linha-clara); }
+.menu__gaveta a:last-child { border-bottom: 0; }
+
+/* --- Seção 1 · Hero --- */
+.hero {
+    position: relative; isolation: isolate; overflow: clip;
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    background:
+        radial-gradient(60% 55% at 72% 45%, rgb(47 55 184 / 0.38), transparent 70%),
+        radial-gradient(50% 60% at 15% 100%, rgb(47 55 184 / 0.18), transparent 70%),
+        var(--cor-fundo-escuro);
+    color: var(--cor-texto-claro);
+}
+.hero__particulas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.hero__conteudo {
+    flex: 1;
+    display: grid; gap: var(--esp-7); align-items: center;
+    padding-top: calc(var(--esp-10) + var(--esp-2));
+    padding-bottom: var(--esp-8);
+}
+.hero__texto { display: grid; gap: var(--esp-6); justify-items: start; }
+.hero__titulo {
+    font-family: var(--fonte-titulo); font-weight: 400;
+    font-size: var(--fs-gigante); line-height: 0.92; letter-spacing: var(--ls-titulo);
+}
+.hero__titulo span { display: block; }
+.hero__subtitulo { color: var(--cor-texto-claro-suave); }
+.hero__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-4) var(--esp-6); }
+.hero__visual { position: relative; display: grid; place-items: center; aspect-ratio: 1; width: min(100%, 36rem); margin-inline: auto; }
+.hero__anel {
+    position: absolute; inset: 4%; border-radius: 50%;
+    border: 1px dashed rgb(126 242 210 / 0.16);
+    animation: girar var(--dur-girar) linear infinite;
+}
+.hero__anel--2 { inset: 16%; border-style: solid; border-color: rgb(126 242 210 / 0.08); animation-direction: reverse; }
+.hero__brilho { position: absolute; inset: 22%; border-radius: 50%; background: radial-gradient(circle, rgb(91 108 255 / 0.45), transparent 70%); filter: blur(30px); }
+.hero__frasco { position: relative; width: 72%; filter: drop-shadow(0 40px 50px rgb(0 0 0 / 0.55)); animation: flutuar var(--dur-flutuar) ease-in-out infinite; }
+.hero__capsula { position: absolute; width: 26%; pointer-events: none; animation: flutuar var(--dur-flutuar) ease-in-out infinite; }
+.hero__capsula--1 { top: 6%; left: 2%; transform: rotate(-24deg); filter: blur(2px); opacity: 0.85; animation-delay: -2s; }
+.hero__capsula--2 { right: -2%; bottom: 8%; width: 30%; transform: rotate(18deg); animation-delay: -4s; }
+@keyframes flutuar { 50% { translate: 0 -14px; } }
+@keyframes girar { to { rotate: 360deg; } }
+
+.numeros { border-top: 1px solid var(--cor-linha-escura); }
+.numeros__lista { display: grid; grid-template-columns: 1fr 1fr; }
+.numeros__item { display: grid; gap: var(--esp-1); padding: var(--esp-5) var(--esp-4); border-left: 1px solid var(--cor-linha-escura); }
+.numeros__item:nth-child(odd) { border-left: 0; padding-left: 0; }
+.numeros__item:nth-child(-n+2) { border-bottom: 1px solid var(--cor-linha-escura); }
+.numeros__valor { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--fs-numero); line-height: 1; letter-spacing: -0.03em; color: var(--cor-dourada); }
+.numeros__rotulo { font-family: var(--fonte-mono); font-size: 0.6875rem; letter-spacing: var(--ls-mono); text-transform: uppercase; color: var(--cor-texto-claro-fraco); }
+
+/* --- Seção 2 · Etapas (o problema, fixo na rolagem) --- */
+.etapas { position: relative; background: var(--cor-fundo-escuro); color: var(--cor-texto-claro); }
+.etapas__fixo {
+    display: grid; gap: var(--esp-6); align-content: center;
+    padding-block: var(--secao-y);
+    background: radial-gradient(45% 50% at 75% 50%, rgb(47 55 184 / 0.16), transparent 70%);
+}
+.etapas__cabeca { display: grid; gap: var(--esp-4); }
+.etapas__barras { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--esp-2); max-width: 30rem; }
+.etapas__barras span { height: 2px; background: var(--cor-linha-escura); overflow: hidden; }
+.etapas__barras span::after { content: ""; display: block; height: 100%; background: var(--cor-dourada); transform-origin: 0 50%; transform: scaleX(var(--p, 1)); }
+.etapas__textos { display: grid; gap: var(--esp-7); }
+.etapa { display: grid; gap: var(--esp-4); align-content: start; }
+.etapa__rotulo { font-family: var(--fonte-mono); font-size: var(--fs-mini); letter-spacing: var(--ls-mono); text-transform: uppercase; color: var(--cor-dourada); }
+.etapa__titulo { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--fs-etapa); line-height: var(--lh-h3); letter-spacing: -0.03em; max-width: 16ch; }
+.etapa__texto { color: var(--cor-texto-claro-suave); max-width: 30rem; font-size: var(--fs-pequeno); line-height: 1.55; }
+.etapas__visual { position: relative; width: min(100%, 34svh); margin-inline: auto; }
+.grade-pontos { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(0.35rem, 0.2rem + 0.5vw, 0.75rem); }
+.grade-pontos i {
+    aspect-ratio: 1; border-radius: 50%;
+    background: rgb(238 241 250 / 0.09);
+    transform: scale(0.55);
+    transition: background var(--dur-lenta) var(--ease), box-shadow var(--dur-lenta) var(--ease), transform var(--dur-lenta) var(--ease);
+}
+.grade-pontos i.aceso { background: var(--cor-dourada); box-shadow: var(--brilho-ponto), 0 0 0 3px rgb(126 242 210 / 0.18); transform: scale(0.85); }
+.grade-pontos i.fraco { background: color-mix(in srgb, var(--cor-principal) 55%, transparent); transform: scale(0.5); }
+.etapas__numeros { position: absolute; right: 0; bottom: 0; display: grid; justify-items: end; text-align: right; }
+.etapas__numero {
+    display: grid; justify-items: end; gap: var(--esp-1);
+    padding: var(--esp-3) 0 var(--esp-3) var(--esp-4);
+    background: linear-gradient(90deg, transparent, var(--cor-fundo-escuro) 25%);
+}
+.etapas__numero strong { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--fs-numero-grande); line-height: 1; letter-spacing: -0.04em; color: var(--cor-texto-claro); }
+.etapas__numero span { font-family: var(--fonte-mono); font-size: 0.6875rem; letter-spacing: var(--ls-mono); text-transform: uppercase; color: var(--cor-texto-claro-fraco); max-width: 16rem; }
+.etapas__legenda { display: none; margin-top: var(--esp-5); font-family: var(--fonte-mono); font-size: 0.625rem; letter-spacing: var(--ls-mono); text-transform: uppercase; color: rgb(238 241 250 / 0.28); text-align: center; }
+/* Sem JS: só o último número aparece. Com JS: tudo vira pilha e troca na rolagem. */
+.etapas__numero:not(:last-child) { display: none; }
+.js .etapas { height: 420vh; }
+.js .etapas__fixo { position: sticky; top: 0; min-height: 100svh; gap: var(--esp-4); padding-block: calc(var(--esp-8) + var(--esp-5)) var(--esp-4); }
+.js .etapas__textos, .js .etapas__numeros { grid-template-areas: "pilha"; }
+.js .etapa, .js .etapas__numero { grid-area: pilha; display: grid; opacity: 0; transform: translateY(var(--esp-4)); filter: blur(6px); transition: opacity var(--dur-lenta) var(--ease), transform var(--dur-lenta) var(--ease), filter var(--dur-lenta) var(--ease); pointer-events: none; }
+.js .etapa.ativa, .js .etapas__numero.ativa { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+
+/* --- Seção 3 · Quelato (a tecnologia) --- */
+.quelato { overflow: clip; background: var(--cor-preto); color: var(--cor-texto-claro); text-align: center; }
+.quelato__cabeca { display: grid; justify-items: center; gap: var(--esp-5); }
+.quelato__cabeca .texto-lead { color: var(--cor-texto-claro-suave); margin-inline: auto; }
+.quelato__palco { position: relative; margin-top: var(--esp-7); display: grid; gap: var(--esp-6); }
+.quelato__imagem { width: min(100%, 50rem); margin-inline: auto; -webkit-mask-image: radial-gradient(70% 70% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(70% 70% at 50% 50%, #000 55%, transparent 100%); }
+.quelato__notas { display: grid; gap: var(--esp-6); text-align: left; }
+.nota-tecnica { display: grid; gap: var(--esp-2); max-width: 16rem; }
+.nota-tecnica__numero { font-family: var(--fonte-mono); font-size: 0.6875rem; letter-spacing: var(--ls-mono); color: var(--cor-dourada); }
+.nota-tecnica__titulo { font-family: var(--fonte-titulo); font-size: 1.375rem; font-weight: 400; letter-spacing: -0.01em; }
+.nota-tecnica__texto { font-size: var(--fs-pequeno); color: var(--cor-texto-claro-suave); }
+.nota-tecnica::after { content: ""; display: block; width: 3.5rem; height: 1px; margin-top: var(--esp-2); background: var(--cor-dourada); opacity: 0.6; }
+
+/* --- Seção 4 · Linha de produtos --- */
+.linha { background: var(--cor-creme); }
+.linha__cabeca { display: grid; gap: var(--esp-5); margin-bottom: var(--esp-7); }
+.linha__cabeca .texto-lead { color: var(--cor-tinta-suave); font-size: var(--fs-corpo); max-width: 24rem; }
+.linha__grade { display: grid; gap: var(--esp-4); }
+
+/* --- Seção 5 · Linha do tempo (benefícios semana a semana) --- */
+.linha-tempo { position: relative; background: var(--cor-areia); color: var(--cor-tinta); }
+.linha-tempo__fixo { padding-block: var(--secao-y); display: grid; gap: var(--esp-7); align-content: center; overflow: clip; }
+.linha-tempo__janela { min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.linha-tempo__janela::-webkit-scrollbar { display: none; }
+.linha-tempo__trilho {
+    --largura-item: min(80vw, 23rem);
+    position: relative; display: flex; gap: var(--esp-5); width: max-content;
+    padding-inline: var(--gutter);
+    will-change: transform;
+}
+.linha-tempo__trilho::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--fs-numero-grande) * 0.55); height: 1px; background: color-mix(in srgb, var(--cor-principal) 35%, transparent); }
+.marco { position: relative; width: var(--largura-item); flex: none; display: grid; gap: var(--esp-5); scroll-snap-align: start; }
+.marco__numero {
+    position: relative; display: flex; align-items: center; gap: var(--esp-4);
+    font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--fs-numero-grande); line-height: 1.1; letter-spacing: -0.04em;
+    color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--cor-principal) 60%, transparent);
+}
+.marco__numero::after {
+    content: ""; width: 0.75rem; height: 0.75rem; margin-left: auto; margin-right: 20%; border-radius: 50%;
+    background: var(--cor-principal); box-shadow: 0 0 0 6px color-mix(in srgb, var(--cor-principal) 18%, transparent);
+    transition: transform var(--dur-lenta) var(--ease);
+}
+.marco__card {
+    display: grid; gap: var(--esp-4); align-content: start;
+    padding: var(--esp-6);
+    border: 1px solid var(--cor-linha-clara); border-radius: var(--raio-m);
+    background: rgb(255 255 255 / 0.35);
+    transition: background var(--dur-lenta) var(--ease), opacity var(--dur-lenta) var(--ease), box-shadow var(--dur-lenta) var(--ease);
+}
+.marco__semana { font-family: var(--fonte-mono); font-size: 0.6875rem; letter-spacing: var(--ls-mono); text-transform: uppercase; color: var(--cor-principal); }
+.marco__titulo { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--fs-h4); line-height: var(--lh-h3); letter-spacing: -0.02em; }
+.marco__lista { display: grid; gap: var(--esp-3); font-size: var(--fs-pequeno); color: var(--cor-tinta-suave); }
+.marco__lista li { display: grid; grid-template-columns: 0.875rem 1fr; gap: var(--esp-3); align-items: baseline; }
+.marco__lista li::before { content: ""; height: 2px; border-radius: 2px; background: var(--cor-principal); opacity: 0.7; transform: translateY(-0.25em); }
+/* Com JS: a seção fica presa e a trilha anda para o lado. O marco do momento fica em destaque. */
+.js .linha-tempo { height: 320vh; }
+.js .linha-tempo__fixo { position: sticky; top: 0; min-height: 100svh; padding-block: var(--esp-9) var(--esp-6); }
+.js .linha-tempo__janela { overflow: visible; }
+.js .marco__card { opacity: 0.5; }
+.js .marco.ativo .marco__card { opacity: 1; background: var(--cor-creme); box-shadow: var(--sombra-card); }
+.js .marco:not(.ativo) .marco__numero::after { transform: scale(0.55); }
+
+/* --- Seção 6 · Depoimentos --- */
+.depoimentos { overflow: clip; background: var(--cor-creme); }
+.depoimentos__cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--esp-5); margin-bottom: var(--esp-7); }
+.depoimentos__cabeca > div { display: grid; gap: var(--esp-5); }
+.depoimentos__cabeca .estrelas svg { width: 1.125rem; height: 1.125rem; }
+.depoimentos__faixas { display: grid; gap: var(--esp-4); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.faixa { overflow-x: auto; scrollbar-width: none; }
+.faixa::-webkit-scrollbar { display: none; }
+.faixa__trilho { display: flex; gap: var(--esp-4); width: max-content; padding: var(--esp-2) var(--gutter); }
+.js .faixa { overflow: visible; }
+.js .faixa__trilho.em-loop { animation: correr var(--dur-faixa) linear infinite; }
+.js .faixa--volta .faixa__trilho.em-loop { animation-direction: reverse; }
+.faixa:hover .faixa__trilho { animation-play-state: paused; }
+@keyframes correr { to { transform: translateX(-50%); } }
+
+/* --- Seção 7 · Garantias --- */
+.garantias { padding-block: var(--esp-9); background: var(--cor-creme); border-top: 1px solid var(--cor-linha-clara); }
+.garantias__grade { display: grid; gap: var(--esp-7) var(--esp-6); grid-template-columns: 1fr; }
+
+/* --- Seção 8 · Chamada final --- */
+.chamada { padding: var(--esp-3) var(--esp-3) 0; background: var(--cor-fundo-escuro); }
+.chamada__card {
+    position: relative; isolation: isolate; overflow: clip;
+    display: grid; align-items: center;
+    min-height: 34rem;
+    padding: var(--esp-8) var(--gutter) 0;
+    border-radius: var(--raio-g);
+    background:
+        radial-gradient(80% 90% at 85% 60%, color-mix(in srgb, var(--cor-dourada) 45%, transparent), transparent 60%),
+        linear-gradient(135deg, var(--cor-principal-escura), var(--cor-principal) 60%);
+    color: var(--cor-branco);
+}
+.chamada__texto { position: relative; z-index: 1; display: grid; gap: var(--esp-6); justify-items: start; max-width: 40rem; }
+.chamada__titulo { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--fs-h2); line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); }
+.chamada__titulo em { font-style: italic; color: var(--cor-dourada-clara); }
+.chamada__texto p { color: rgb(255 255 255 / 0.82); max-width: 28rem; }
+.chamada__capsulas { justify-self: center; width: min(100%, 26rem); margin-top: var(--esp-6); margin-bottom: -18%; transform: rotate(-8deg); filter: drop-shadow(0 30px 40px rgb(10 14 70 / 0.45)); }
+
+/* --- Rodapé --- */
+.rodape { position: relative; overflow: clip; padding-top: var(--esp-9); padding-bottom: var(--esp-7); background: var(--cor-fundo-escuro); color: var(--cor-texto-claro); }
+.rodape__grade { display: grid; gap: var(--esp-8); }
+.rodape__marca { display: grid; gap: var(--esp-4); max-width: 24rem; }
+.rodape__marca p { font-size: var(--fs-pequeno); color: var(--cor-texto-claro-suave); }
+.rodape__boletim { display: grid; gap: var(--esp-2); margin-top: var(--esp-5); }
+.rodape__boletim-titulo { font-family: var(--fonte-titulo); font-size: 1.25rem; font-weight: 400; }
+.rodape__boletim small { font-size: var(--fs-mini); color: var(--cor-texto-claro-fraco); }
+.rodape__form {
+    display: flex; gap: var(--esp-2); margin-top: var(--esp-2);
+    padding: var(--esp-1); border: 1px solid var(--cor-linha-escura); border-radius: var(--raio-pilula);
+    background: rgb(238 241 250 / 0.04);
+}
+.rodape__form input { flex: 1; min-width: 0; min-height: 2.75rem; padding-inline: var(--esp-4); border: 0; background: none; font-size: var(--fs-pequeno); }
+.rodape__form input::placeholder { color: var(--cor-texto-claro-fraco); }
+.rodape__form input:focus-visible { outline: none; }
+.rodape__form:focus-within { border-color: var(--cor-principal); }
+.rodape__colunas { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--esp-7) var(--esp-5); }
+.rodape__coluna h3 { margin-bottom: var(--esp-4); font-family: var(--fonte-mono); font-size: 0.6875rem; font-weight: 400; letter-spacing: var(--ls-mono); text-transform: uppercase; color: var(--cor-texto-claro-fraco); }
+.rodape__coluna ul { display: grid; gap: var(--esp-1); }
+.rodape__coluna a { display: inline-flex; align-items: center; min-height: 2rem; font-size: var(--fs-pequeno); color: var(--cor-texto-claro-suave); transition: color var(--dur) var(--ease); }
+.rodape__coluna a:hover { color: var(--cor-principal); }
+.rodape__gigante {
+    margin-block: var(--esp-8) var(--esp-6);
+    font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(4rem, 1rem + 15vw, 17rem); line-height: 0.85; letter-spacing: -0.05em; white-space: nowrap; text-align: center;
+    color: rgb(238 241 250 / 0.05);
+    user-select: none;
+}
+.rodape__aviso { font-size: var(--fs-mini); color: var(--cor-texto-claro-fraco); max-width: 48rem; }
+.rodape__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--esp-4); margin-top: var(--esp-6); padding-top: var(--esp-5); border-top: 1px solid var(--cor-linha-escura); font-size: var(--fs-mini); color: var(--cor-texto-claro-fraco); }
+.rodape__redes { display: flex; gap: var(--esp-5); }
+.rodape__redes a:hover { color: var(--cor-principal); }
+
+/* ==================== 4b. RESPONSIVO ==================== */
+@media (min-width: 768px) {
+    .numeros__lista { grid-template-columns: repeat(4, 1fr); }
+    .numeros__item { padding: var(--esp-6) var(--esp-6); border-bottom: 0 !important; }
+    .numeros__item:nth-child(odd) { border-left: 1px solid var(--cor-linha-escura); padding-left: var(--esp-6); }
+    .numeros__item:first-child { border-left: 0; padding-left: 0; }
+    .linha__cabeca { grid-template-columns: 1fr auto; align-items: end; }
+    .linha__grade { grid-template-columns: 1fr 1fr; }
+    .card-produto--destaque { grid-column: 1 / -1; }
+    .garantias__grade { grid-template-columns: repeat(2, 1fr); }
+    .rodape__colunas { grid-template-columns: repeat(3, 1fr); }
+    .quelato__notas { grid-template-columns: 1fr 1fr; }
+    .menu .marca { font-size: 1.75rem; }
+    .menu__acoes { gap: var(--esp-4); }
+    .etapa__texto { font-size: var(--fs-corpo); }
+    .etapas__visual { width: min(100%, 27rem, 46svh); }
+    .etapas__legenda { display: block; }
+    .quelato__notas .nota-tecnica:last-child { justify-self: end; text-align: right; }
+    .quelato__notas .nota-tecnica:last-child::after { margin-left: auto; }
+}
+@media (min-width: 1024px) {
+    .menu__links, .menu__conta { display: flex; }
+    .menu__abrir, .menu__gaveta, .menu.aberto .menu__gaveta { display: none; }
+    .hero__conteudo { grid-template-columns: 1.1fr 0.9fr; padding-bottom: var(--esp-7); }
+    .hero__visual { width: 100%; }
+    .etapas__fixo { grid-template-columns: 1fr 1fr; column-gap: var(--esp-9); align-items: center; }
+    .etapas__cabeca { grid-column: 1; }
+    .etapas__textos { grid-column: 1; }
+    .etapas__visual { grid-column: 2; grid-row: 1 / span 2; }
+    .js .etapas__fixo { padding-block: var(--esp-9); }
+    .quelato__palco { margin-top: var(--esp-6); }
+    .quelato__notas { position: absolute; inset: 22% 0 auto; }
+    .linha__grade { grid-template-columns: 1.15fr 1fr 1fr; grid-template-rows: auto auto; }
+    .card-produto--destaque { grid-column: 1; grid-row: 1 / span 2; min-height: 44rem; }
+    .linha__grade .card-produto:nth-child(2) { grid-column: 2 / 4; flex-direction: row; flex-wrap: wrap; min-height: 21rem; }
+    .linha__grade .card-produto:nth-child(2) > div:first-child { flex: 1 1 60%; }
+    .linha__grade .card-produto:nth-child(2) .card-produto__imagem { order: 3; flex: 0 0 30%; padding: 0; }
+    .linha__grade .card-produto:nth-child(2) .card-produto__rodape { order: 4; flex: 1 1 100%; }
+    .linha-tempo__trilho { --largura-item: 26rem; gap: var(--esp-6); }
+    .garantias__grade { grid-template-columns: repeat(4, 1fr); }
+    .chamada { padding: var(--esp-5) var(--esp-5) 0; }
+    .chamada__card { grid-template-columns: 1.2fr 0.8fr; padding: var(--esp-9) var(--esp-9) var(--esp-9); min-height: 38rem; }
+    .chamada__capsulas { position: absolute; right: 2%; bottom: -14%; width: 42%; max-width: 34rem; margin: 0; }
+    .rodape__grade { grid-template-columns: 1fr 1.3fr; }
+}
+
+/* ==================== 5. ANIMAÇÕES E UTILITÁRIOS ==================== */
+/* --- Entrada de elementos ([data-entrada="lado"]): entra uma vez, desfocado --- */
+[data-entrada] { --dx: 0px; --dy: var(--deslocamento); }
+[data-entrada="esquerda"] { --dx: calc(var(--deslocamento) * -1); --dy: 0px; }
+[data-entrada="direita"] { --dx: var(--deslocamento); --dy: 0px; }
+[data-entrada="nenhuma"] { --dx: 0px; --dy: 0px; }
+.js [data-entrada] {
+    opacity: 0; filter: blur(var(--desfoque)); transform: translate(var(--dx), var(--dy));
+    transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+    transition-delay: var(--atraso, 0ms);
+}
+.js [data-entrada].entrou { opacity: 1; filter: none; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Ícone de seta reutilizado nos botões -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="progresso" aria-hidden="true"></div>
+
+<!-- ================= MENU ================= -->
+<header class="menu" data-menu>
+    <div class="container">
+        <nav class="menu__barra" aria-label="Principal">
+            <a class="marca" href="#" data-campo="logo">Sua Marca</a>
+            <div class="menu__links">
+                <a href="#linha" data-campo="menu_link_1">Magnésio+</a>
+                <a href="#linha" data-campo="menu_link_2">Loja</a>
+                <a href="#ciencia" data-campo="menu_link_3">Ciência</a>
+                <a href="#avaliacoes" data-campo="menu_link_4">Avaliações</a>
+                <a href="#problema" data-campo="menu_link_5">Nossa história</a>
+            </div>
+            <div class="menu__acoes">
+                <a class="menu__conta" href="#" data-campo="menu_conta">Minha conta</a>
+                <a class="botao botao--pequeno" href="#" data-campo="carrinho_link"><span data-campo="carrinho_texto">Carrinho · 0</span></a>
+                <button class="menu__abrir" type="button" aria-label="Abrir menu" aria-expanded="false" data-menu-abrir>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+        </nav>
+        <div class="menu__gaveta" data-menu-gaveta>
+            <a href="#linha">Magnésio+</a>
+            <a href="#linha">Loja</a>
+            <a href="#ciencia">Ciência</a>
+            <a href="#avaliacoes">Avaliações</a>
+            <a href="#problema">Nossa história</a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     Os botões de compra estão com link "#" de exemplo. Antes de entregar, AVISE a pessoa e PERGUNTE:
+       1. Qual é a loja ou o checkout (Shopify, Nuvemshop, Yampi, Mercado Pago, Stripe…)?
+       2. Qual é o link de cada produto da linha e o do botão principal (hero e chamada final)?
+       3. Quais são os preços reais de cada produto?
+     Não invente link nem preço. Com a resposta, troque os href com data-campo "hero_botao_link",
+     "produto_link_1" a "produto_link_4", "chamada_botao_link" e "carrinho_link", e os textos "produto_preco_…". -->
+
+<!-- ================= SEÇÃO 1 · HERO ================= -->
+<section class="hero" id="topo">
+    <canvas class="hero__particulas" data-particulas aria-hidden="true"></canvas>
+    <div class="container hero__conteudo">
+        <div class="hero__texto">
+            <span class="chapeu chapeu--pilula" data-entrada="nenhuma" data-campo="hero_chapeu">Novo · Magnésio Bisglicinato+ em cápsulas</span>
+            <h1 class="hero__titulo" data-entrada data-campo="hero_titulo" style="--atraso: 100ms">
+                <span>Magnésio</span>
+                <span>que o corpo</span>
+                <span><em>aproveita.</em></span>
+            </h1>
+            <p class="texto-lead hero__subtitulo" data-entrada data-campo="hero_subtitulo" style="--atraso: 200ms">Bisglicinato de magnésio 100% quelado: cada átomo de magnésio viaja preso a duas moléculas de glicina. O intestino reconhece a carona e deixa passar. Você sente no sono, nos músculos e na disposição.*</p>
+            <div class="hero__acoes" data-entrada style="--atraso: 300ms">
+                <a class="botao" href="#" data-campo="hero_botao_link">
+                    <span data-campo="hero_botao_texto">Comprar Magnésio+</span>
+                    <span class="botao__seta" aria-hidden="true"><svg><use href="#i-seta"/></svg></span>
+                </a>
+                <a class="link-sublinhado" href="#ciencia" data-campo="hero_link_texto">Veja por que o óxido falha</a>
+            </div>
+        </div>
+
+        <!-- ORIENTAÇÃO DE TROCA · Frasco do produto (hero e card 1 da linha) e cápsulas (hero, card 1 e chamada final).
+             Arquivos: img/produto-frasco.webp (900 × 900, fundo transparente) e img/capsulas.webp (fundo transparente).
+             Imagens ilustrativas geradas com IA, com rótulo sem texto. Para personalizar, siga gerar-imagens.md desta pasta:
+             use a foto do seu frasco ou gere um mockup com o seu rótulo. Preserve proporção, transparência e data-campo;
+             a troca deve alcançar todas as ocorrências do arquivo. Confira o resultado na página. -->
+        <div class="hero__visual" data-entrada="direita" style="--atraso: 200ms" aria-hidden="true">
+            <span class="hero__anel"></span>
+            <span class="hero__anel hero__anel--2"></span>
+            <span class="hero__brilho"></span>
+            <img class="hero__capsula hero__capsula--1" src="img/capsulas.webp" width="832" height="832" alt="" data-campo="hero_capsulas">
+            <img class="hero__frasco" src="img/produto-frasco.webp" width="900" height="900" alt="Frasco do Magnésio Bisglicinato+ com 60 cápsulas" data-campo="hero_imagem">
+            <img class="hero__capsula hero__capsula--2" src="img/capsulas.webp" width="832" height="832" alt="">
+        </div>
+    </div>
+
+    <div class="numeros">
+        <ul class="container numeros__lista">
+            <li class="numeros__item"><span class="numeros__valor" data-campo="numero_valor_1">100%</span><span class="numeros__rotulo" data-campo="numero_rotulo_1">Quelado à glicina</span></li>
+            <li class="numeros__item"><span class="numeros__valor" data-campo="numero_valor_2">400 mg</span><span class="numeros__rotulo" data-campo="numero_rotulo_2">Bisglicinato por dose</span></li>
+            <li class="numeros__item"><span class="numeros__valor" data-campo="numero_valor_3">Zero</span><span class="numeros__rotulo" data-campo="numero_rotulo_3">Óxido na fórmula</span></li>
+            <li class="numeros__item"><span class="numeros__valor" data-campo="numero_valor_4">4,8★</span><span class="numeros__rotulo" data-campo="numero_rotulo_4">[número] avaliações</span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 2 · ETAPAS (o problema, fixo na rolagem) =================
+     Com JS, a seção fica presa enquanto a pessoa rola e troca de etapa a cada 1/4 da rolagem.
+     A grade tem 100 pontos (cada ponto é 1% da dose). Em cada etapa, data-acesos diz quantos pontos acendem
+     e data-fracos quantos ficam apagando. Troque os números se o seu produto tiver outra conta. -->
+<section class="etapas fundo-escuro" id="problema" data-etapas>
+    <div class="container etapas__fixo">
+        <div class="etapas__cabeca">
+            <span class="chapeu chapeu--claro" data-campo="etapas_chapeu">Por que a maioria do magnésio falha</span>
+            <div class="etapas__barras" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="etapas__textos">
+            <article class="etapa" data-acesos="60" data-fracos="0">
+                <p class="etapa__rotulo" data-campo="etapa_rotulo_1">01 · O rótulo</p>
+                <h2 class="etapa__titulo" data-campo="etapa_titulo_1">O óxido de magnésio promete muito no rótulo.</h2>
+                <p class="etapa__texto" data-campo="etapa_texto_1">É a forma mais barata e a mais vendida. Por peso, cerca de 60% dela é magnésio, por isso o número na embalagem parece generoso.</p>
+            </article>
+            <article class="etapa" data-acesos="4" data-fracos="56">
+                <p class="etapa__rotulo" data-campo="etapa_rotulo_2">02 · O caminho</p>
+                <h2 class="etapa__titulo" data-campo="etapa_titulo_2">Mas ele mal se dissolve no intestino.</h2>
+                <p class="etapa__texto" data-campo="etapa_texto_2">O óxido é uma pedra pouco solúvel. A maior parte atravessa o intestino sem ser absorvida, puxa água junto e sai do corpo. Daí o efeito laxante que tanta gente conhece.</p>
+            </article>
+            <article class="etapa" data-acesos="4" data-fracos="0">
+                <p class="etapa__rotulo" data-campo="etapa_rotulo_3">03 · O resultado</p>
+                <h2 class="etapa__titulo" data-campo="etapa_titulo_3">Óxido comum: perto de 4% de aproveitamento.</h2>
+                <p class="etapa__texto" data-campo="etapa_texto_3">Essa é a fração que costuma chegar à circulação. O resto você pagou, engoliu e perdeu no caminho.*</p>
+            </article>
+            <article class="etapa" data-acesos="100" data-fracos="0">
+                <p class="etapa__rotulo" data-campo="etapa_rotulo_4">04 · A solução</p>
+                <h2 class="etapa__titulo" data-campo="etapa_titulo_4">No Magnésio+, todo o magnésio viaja de carona.</h2>
+                <p class="etapa__texto" data-campo="etapa_texto_4">100% bisglicinato, sem óxido misturado para baratear. Preso à glicina, o magnésio entra pelas mesmas portas que o intestino usa para os aminoácidos dos alimentos.*</p>
+            </article>
+        </div>
+
+        <div class="etapas__visual">
+            <div class="grade-pontos" data-grade aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="etapas__numeros">
+                <p class="etapas__numero"><strong data-campo="etapa_numero_1">60%</strong><span data-campo="etapa_numero_rotulo_1">de magnésio no peso do óxido</span></p>
+                <p class="etapas__numero"><strong data-campo="etapa_numero_2">Perdido</strong><span data-campo="etapa_numero_rotulo_2">no intestino</span></p>
+                <p class="etapas__numero"><strong data-campo="etapa_numero_3">≈4%</strong><span data-campo="etapa_numero_rotulo_3">chega ao sangue</span></p>
+                <p class="etapas__numero"><strong data-campo="etapa_numero_4">100%</strong><span data-campo="etapa_numero_rotulo_4">do magnésio quelado no Magnésio+</span></p>
+            </div>
+            <p class="etapas__legenda" data-campo="etapas_legenda">Ilustração · cada ponto é 1% de uma dose</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 3 · QUELATO (a tecnologia) ================= -->
+<section class="secao quelato fundo-escuro" id="ciencia">
+    <div class="container">
+        <div class="quelato__cabeca">
+            <span class="chapeu chapeu--claro" data-entrada data-campo="quelato_chapeu">A forma quelada</span>
+            <h2 class="titulo" data-entrada data-campo="quelato_titulo">Um mineral que viaja <em>de carona.</em></h2>
+            <p class="texto-lead" data-entrada data-campo="quelato_texto">A glicina é um aminoácido que o seu corpo absorve todos os dias, em cada refeição. Abraçado por duas delas, o magnésio fica protegido no caminho e é levado para dentro junto com elas.</p>
+        </div>
+
+        <div class="quelato__palco">
+            <!-- ORIENTAÇÃO DE TROCA · Ilustração 3D do quelato (magnésio entre duas glicinas), gerada com IA.
+                 Arquivo: img/quelato.webp, 4:3, fundo preto (as bordas somem pela máscara do CSS). Pode ficar,
+                 ou siga gerar-imagens.md desta pasta para ilustrar a tecnologia do seu produto. -->
+            <img class="quelato__imagem" src="img/quelato.webp" width="960" height="720" loading="lazy" data-entrada="nenhuma"
+                 alt="Ilustração 3D de um quelato: um núcleo de magnésio preso entre duas moléculas de glicina" data-campo="quelato_imagem">
+            <div class="quelato__notas">
+                <div class="nota-tecnica" data-entrada="esquerda">
+                    <span class="nota-tecnica__numero">01</span>
+                    <h3 class="nota-tecnica__titulo" data-campo="quelato_nota_titulo_1">Duas moléculas de glicina</h3>
+                    <p class="nota-tecnica__texto" data-campo="quelato_nota_texto_1">Seguram o magnésio e evitam que ele reaja com o resto da refeição.</p>
+                </div>
+                <div class="nota-tecnica" data-entrada="direita">
+                    <span class="nota-tecnica__numero">02</span>
+                    <h3 class="nota-tecnica__titulo" data-campo="quelato_nota_titulo_2">Núcleo de magnésio</h3>
+                    <p class="nota-tecnica__texto" data-campo="quelato_nota_texto_2">Entra pelas vias dos aminoácidos, que o intestino já usa todos os dias.*</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 4 · LINHA DE PRODUTOS ================= -->
+<section class="secao linha" id="linha">
+    <div class="container">
+        <div class="linha__cabeca">
+            <div style="display:grid; gap: var(--esp-5)">
+                <span class="chapeu" data-entrada data-campo="linha_chapeu">A linha</span>
+                <h2 class="titulo" data-entrada data-campo="linha_titulo">Uma lista curta,<br><em>de propósito.</em></h2>
+            </div>
+            <p class="texto-lead" data-entrada data-campo="linha_texto">Preferimos fazer poucas fórmulas muito bem a encher uma prateleira. Cada uma usa a forma de magnésio certa para um momento do seu dia.</p>
+        </div>
+
+        <!-- ORIENTAÇÃO DE TROCA · Fotos dos produtos da linha, geradas com IA, com rótulos sem texto.
+             Arquivos: card 1 img/produto-frasco.webp (fundo transparente); cards 2 a 4 img/produto-2.webp, produto-3.webp
+             e produto-4.webp (frasco ou embalagem de frente sobre fundo branco, 720 × 720; o branco some no tom do card).
+             Para personalizar, siga gerar-imagens.md desta pasta. Preserve proporção, fundo e data-campo. -->
+        <div class="linha__grade">
+            <a class="card-produto card-produto--destaque" href="#" data-campo="produto_link_1" data-entrada>
+                <div>
+                    <div class="card-produto__topo">
+                        <div>
+                            <span class="card-produto__etiqueta" data-campo="produto_etiqueta_1">Novo · Carro-chefe</span>
+                            <h3 class="card-produto__nome" data-campo="produto_nome_1">Magnésio Bisglicinato+</h3>
+                        </div>
+                        <span class="seta-card seta-card--clara" aria-hidden="true"><svg><use href="#i-seta"/></svg></span>
+                    </div>
+                    <p class="card-produto__texto" data-campo="produto_texto_1">400 mg de bisglicinato 100% quelado por dose, em cápsula vegetal. Para dormir melhor e acordar inteiro.</p>
+                </div>
+                <div class="card-produto__imagem">
+                    <span class="card-produto__fundo-numero" aria-hidden="true" data-campo="produto_numero_1">Mg</span>
+                    <img class="card-produto__capsulas" src="img/capsulas.webp" width="832" height="832" alt="" loading="lazy">
+                    <img src="img/produto-frasco.webp" width="900" height="900" loading="lazy" alt="Frasco do Magnésio Bisglicinato+" data-campo="produto_imagem_1">
+                </div>
+                <div class="card-produto__rodape">
+                    <span data-campo="produto_info_1">60 cápsulas vegetais · 30 dias</span>
+                    <span class="preco"><span data-campo="produto_preco_1">R$ 119</span><s data-campo="produto_preco_de_1">R$ 149</s></span>
+                </div>
+            </a>
+
+            <a class="card-produto" href="#" data-campo="produto_link_2" data-entrada style="--atraso: 100ms">
+                <div>
+                    <div class="card-produto__topo">
+                        <div>
+                            <span class="card-produto__etiqueta" data-campo="produto_etiqueta_2">Mais vendido</span>
+                            <h3 class="card-produto__nome" data-campo="produto_nome_2">Magnésio Dimalato</h3>
+                        </div>
+                        <span class="seta-card" aria-hidden="true"><svg><use href="#i-seta"/></svg></span>
+                    </div>
+                    <p class="card-produto__texto" data-campo="produto_texto_2">O magnésio do dia. Ligado ao ácido málico, que participa da produção de energia nas células. Para quem treina ou chega cansado às 15h.*</p>
+                </div>
+                <div class="card-produto__imagem">
+                    <img src="img/produto-2.webp" width="720" height="720" loading="lazy" alt="Frasco do Magnésio Dimalato" data-campo="produto_imagem_2">
+                </div>
+                <div class="card-produto__rodape">
+                    <span data-campo="produto_info_2">60 cápsulas · Tomar de manhã</span>
+                    <span class="preco"><span data-campo="produto_preco_2">R$ 109</span><s data-campo="produto_preco_de_2">R$ 139</s></span>
+                </div>
+            </a>
+
+            <a class="card-produto card-produto--tom-2" href="#" data-campo="produto_link_3" data-entrada style="--atraso: 150ms">
+                <div class="card-produto__topo">
+                    <h3 class="card-produto__nome" data-campo="produto_nome_3">Magnésio L-Treonato</h3>
+                    <span class="seta-card" aria-hidden="true"><svg><use href="#i-seta"/></svg></span>
+                </div>
+                <div class="card-produto__imagem">
+                    <img src="img/produto-3.webp" width="720" height="720" loading="lazy" alt="Frasco do Magnésio L-Treonato" data-campo="produto_imagem_3">
+                </div>
+                <div class="card-produto__rodape">
+                    <span data-campo="produto_info_3">60 cápsulas · Foco e memória*</span>
+                    <span class="preco"><span data-campo="produto_preco_3">R$ 169</span><s data-campo="produto_preco_de_3">R$ 199</s></span>
+                </div>
+            </a>
+
+            <a class="card-produto card-produto--tom-3" href="#" data-campo="produto_link_4" data-entrada style="--atraso: 200ms">
+                <div class="card-produto__topo">
+                    <h3 class="card-produto__nome" data-campo="produto_nome_4">Magnésio Noite em pó</h3>
+                    <span class="seta-card" aria-hidden="true"><svg><use href="#i-seta"/></svg></span>
+                </div>
+                <div class="card-produto__imagem">
+                    <img src="img/produto-4.webp" width="720" height="720" loading="lazy" alt="Embalagem do Magnésio Noite em pó" data-campo="produto_imagem_4">
+                </div>
+                <div class="card-produto__rodape">
+                    <span data-campo="produto_info_4">Pó · Maracujá · 30 doses</span>
+                    <span class="preco"><span data-campo="produto_preco_4">R$ 129</span><s data-campo="produto_preco_de_4">R$ 159</s></span>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 5 · LINHA DO TEMPO (benefícios semana a semana) =================
+     Com JS, a seção fica presa e os marcos correm para o lado conforme a rolagem. Sem JS, a trilha rola para o lado com o dedo. -->
+<section class="linha-tempo" data-linha-tempo>
+    <div class="linha-tempo__fixo">
+        <div class="container" style="display:grid; gap: var(--esp-5)">
+            <span class="chapeu" data-campo="tempo_chapeu">Benefícios que crescem com o tempo</span>
+            <h2 class="titulo" data-campo="tempo_titulo">A primeira mudança<br><em>vem à noite.</em></h2>
+        </div>
+        <div class="linha-tempo__janela">
+            <ol class="linha-tempo__trilho" style="list-style:none; margin:0">
+                <li class="marco">
+                    <span class="marco__numero" aria-hidden="true" data-campo="marco_numero_1">01</span>
+                    <div class="marco__card">
+                        <span class="marco__semana" data-campo="marco_semana_1">Semana 1</span>
+                        <h3 class="marco__titulo" data-campo="marco_titulo_1">O sono fica mais fundo</h3>
+                        <ul class="marco__lista">
+                            <li data-campo="marco_1_item_1">Adormecer fica mais fácil</li>
+                            <li data-campo="marco_1_item_2">Menos despertares no meio da noite</li>
+                            <li data-campo="marco_1_item_3">Acordar com a sensação de descanso de verdade</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="marco">
+                    <span class="marco__numero" aria-hidden="true" data-campo="marco_numero_2">02</span>
+                    <div class="marco__card">
+                        <span class="marco__semana" data-campo="marco_semana_2">Semana 2</span>
+                        <h3 class="marco__titulo" data-campo="marco_titulo_2">Músculos mais soltos</h3>
+                        <ul class="marco__lista">
+                            <li data-campo="marco_2_item_1">Menos cãibras na panturrilha à noite</li>
+                            <li data-campo="marco_2_item_2">Menos tensão no pescoço e nos ombros</li>
+                            <li data-campo="marco_2_item_3">Recuperação mais rápida depois do treino</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="marco">
+                    <span class="marco__numero" aria-hidden="true" data-campo="marco_numero_3">04</span>
+                    <div class="marco__card">
+                        <span class="marco__semana" data-campo="marco_semana_3">Semana 4</span>
+                        <h3 class="marco__titulo" data-campo="marco_titulo_3">Energia sem altos e baixos</h3>
+                        <ul class="marco__lista">
+                            <li data-campo="marco_3_item_1">Menos cansaço no meio da tarde</li>
+                            <li data-campo="marco_3_item_2">Humor mais estável nos dias puxados</li>
+                            <li data-campo="marco_3_item_3">Menos vontade de recorrer ao terceiro café</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="marco">
+                    <span class="marco__numero" aria-hidden="true" data-campo="marco_numero_4">08</span>
+                    <div class="marco__card">
+                        <span class="marco__semana" data-campo="marco_semana_4">Semana 8 em diante</span>
+                        <h3 class="marco__titulo" data-campo="marco_titulo_4">A reserva reposta</h3>
+                        <ul class="marco__lista">
+                            <li data-campo="marco_4_item_1">Níveis de magnésio refeitos com constância</li>
+                            <li data-campo="marco_4_item_2">Apoio ao coração, aos ossos e aos nervos</li>
+                            <li data-campo="marco_4_item_3">Benefícios que se somam a cada mês</li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 6 · DEPOIMENTOS (faixas em loop) =================
+     Depoimentos de exemplo. Troque por depoimentos reais e autorizados dos seus clientes.
+     Com JS, cada faixa é duplicada para andar sem fim (a de baixo anda ao contrário) e pausa com o mouse em cima. -->
+<section class="secao depoimentos" id="avaliacoes">
+    <div class="container depoimentos__cabeca">
+        <div>
+            <span class="chapeu" data-entrada data-campo="depoimentos_chapeu">Nota 4,8 · [número] avaliações</span>
+            <h2 class="titulo" data-entrada data-campo="depoimentos_titulo">Nas palavras <em>de quem usa.</em></h2>
+        </div>
+        <span class="estrelas" aria-label="Nota 5 de 5" data-entrada="nenhuma">
+            <svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg>
+        </span>
+    </div>
+
+    <div class="depoimentos__faixas">
+        <div class="faixa" data-faixa>
+            <div class="faixa__trilho">
+                <figure class="depoimento" style="margin:0">
+                    <blockquote class="depoimento__texto" style="margin:0" data-campo="depoimento_texto_1">“Tomo duas cápsulas depois do jantar. Na primeira semana já dormia a noite inteira.”</blockquote>
+                    <figcaption class="depoimento__rodape"><span class="estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span><span data-campo="depoimento_produto_1">Magnésio Bisglicinato+</span></figcaption>
+                </figure>
+                <figure class="depoimento" style="margin:0">
+                    <blockquote class="depoimento__texto" style="margin:0" data-campo="depoimento_texto_2">“As cãibras que me acordavam de madrugada simplesmente pararam.”</blockquote>
+                    <figcaption class="depoimento__rodape"><span class="estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span><span data-campo="depoimento_produto_2">Magnésio Bisglicinato+</span></figcaption>
+                </figure>
+                <figure class="depoimento" style="margin:0">
+                    <blockquote class="depoimento__texto" style="margin:0" data-campo="depoimento_texto_3">“O óxido da farmácia me dava dor de barriga. Este eu tomo e esqueço.”</blockquote>
+                    <figcaption class="depoimento__rodape"><span class="estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span><span data-campo="depoimento_produto_3">Magnésio Bisglicinato+</span></figcaption>
+                </figure>
+                <figure class="depoimento" style="margin:0">
+                    <blockquote class="depoimento__texto" style="margin:0" data-campo="depoimento_texto_4">“Acordo sem o pescoço travado. Parece pouco, mas muda o meu dia inteiro.”</blockquote>
+                    <figcaption class="depoimento__rodape"><span class="estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span><span data-campo="depoimento_produto_4">Magnésio Bisglicinato+</span></figcaption>
+                </figure>
+                <figure class="depoimento" style="margin:0">
+                    <blockquote class="depoimento__texto" style="margin:0" data-campo="depoimento_texto_5">“A cápsula é pequena e não deixa gosto. Fica fácil manter a rotina.”</blockquote>
+                    <figcaption class="depoimento__rodape"><span class="estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span><span data-campo="depoimento_produto_5">Magnésio Bisglicinato+</span></figcaption>
+                </figure>
+                <figure class="depoimento" style="margin:0">
+                    <blockquote class="depoimento__texto" style="margin:0" data-campo="depoimento_texto_6">“Uso o dimalato de manhã e o bisglicinato à noite. A tarde ficou bem mais leve.”</blockquote>
+                    <figcaption class="depoimento__rodape"><span class="estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span><span data-campo="depoimento_produto_6">Magnésio Dimalato</span></figcaption>
+                </figure>
+            </div>
+        </div>
+        <div class="faixa faixa--volta" data-faixa>
+            <div class="faixa__trilho">
+                <figure class="depoimento" style="margin:0">
+                    <blockquote class="depoimento__texto" style="margin:0" data-campo="depoimento_texto_7">“Indiquei para a minha irmã e agora a gente compra junto.”</blockquote>
+                    <figcaption class="depoimento__rodape"><span class="estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span><span data-campo="depoimento_produto_7">Magnésio Bisglicinato+</span></figcaption>
+                </figure>
+                <figure class="depoimento" style="margin:0">
+                    <blockquote class="depoimento__texto" style="margin:0" data-campo="depoimento_texto_8">“Depois do treino, a recuperação ficou bem mais rápida.”</blockquote>
+                    <figcaption class="depoimento__rodape"><span class="estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span><span data-campo="depoimento_produto_8">Magnésio Dimalato</span></figcaption>
+                </figure>
+                <figure class="depoimento" style="margin:0">
+                    <blockquote class="depoimento__texto" style="margin:0" data-campo="depoimento_texto_9">“Mais disposição à tarde, sem precisar do terceiro café.”</blockquote>
+                    <figcaption class="depoimento__rodape"><span class="estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span><span data-campo="depoimento_produto_9">Magnésio Dimalato</span></figcaption>
+                </figure>
+                <figure class="depoimento" style="margin:0">
+                    <blockquote class="depoimento__texto" style="margin:0" data-campo="depoimento_texto_10">“O Noite de maracujá virou o meu chá antes de deitar.”</blockquote>
+                    <figcaption class="depoimento__rodape"><span class="estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span><span data-campo="depoimento_produto_10">Magnésio Noite em pó</span></figcaption>
+                </figure>
+                <figure class="depoimento" style="margin:0">
+                    <blockquote class="depoimento__texto" style="margin:0" data-campo="depoimento_texto_11">“Estudo para concurso e sinto a cabeça mais clara no fim do dia.”</blockquote>
+                    <figcaption class="depoimento__rodape"><span class="estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span><span data-campo="depoimento_produto_11">Magnésio L-Treonato</span></figcaption>
+                </figure>
+                <figure class="depoimento" style="margin:0">
+                    <blockquote class="depoimento__texto" style="margin:0" data-campo="depoimento_texto_12">“Assino há um ano. Chega sempre no prazo e nunca precisei lembrar de pedir.”</blockquote>
+                    <figcaption class="depoimento__rodape"><span class="estrelas" aria-label="5 estrelas"><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg><svg aria-hidden="true"><use href="#i-estrela"/></svg></span><span data-campo="depoimento_produto_12">Magnésio Bisglicinato+</span></figcaption>
+                </figure>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 7 · GARANTIAS ================= -->
+<section class="garantias">
+    <ul class="container garantias__grade" data-entrada>
+        <li class="garantia">
+            <span class="garantia__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span>
+            <h3 class="garantia__titulo" data-campo="garantia_titulo_1">Testado por laboratório independente</h3>
+            <p class="garantia__texto" data-campo="garantia_texto_1">Cada lote passa por análise independente de pureza e potência.</p>
+        </li>
+        <li class="garantia">
+            <span class="garantia__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l5 3V10l5 3V6l8 4v11z"/><path d="M8 17h1M12 17h1M16 17h1"/></svg></span>
+            <h3 class="garantia__titulo" data-campo="garantia_titulo_2">Fabricado no Brasil</h3>
+            <p class="garantia__texto" data-campo="garantia_texto_2">Produzido em fábrica certificada em Boas Práticas de Fabricação.</p>
+        </li>
+        <li class="garantia">
+            <span class="garantia__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c8 0 14-5 14-15C9 4 5 9 5 15z"/><path d="M5 19c2-4 5-7 9-9"/></svg></span>
+            <h3 class="garantia__titulo" data-campo="garantia_titulo_3">Fórmula limpa</h3>
+            <p class="garantia__texto" data-campo="garantia_texto_3">Muitos rótulos de bisglicinato misturam óxido para baratear. O nosso é 100% quelado, sem corantes.</p>
+        </li>
+        <li class="garantia">
+            <span class="garantia__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+            <h3 class="garantia__titulo" data-campo="garantia_titulo_4">Garantia de 90 dias</h3>
+            <p class="garantia__texto" data-campo="garantia_texto_4">Não sentiu diferença? Devolvemos todo o valor em até 90 dias.</p>
+        </li>
+    </ul>
+</section>
+
+<!-- ================= SEÇÃO 8 · CHAMADA FINAL ================= -->
+<section class="chamada">
+    <div class="chamada__card">
+        <div class="chamada__texto">
+            <h2 class="chamada__titulo" data-entrada data-campo="chamada_titulo">Durma como quem <em>repôs o que faltava.</em></h2>
+            <p data-entrada data-campo="chamada_texto">Comece hoje, com a garantia de 90 dias ou o seu dinheiro de volta. Frete grátis em toda assinatura.</p>
+            <a class="botao botao--escuro" href="#" data-campo="chamada_botao_link" data-entrada>
+                <span data-campo="chamada_botao_texto">Começar com o Magnésio+</span>
+                <span class="botao__seta" aria-hidden="true"><svg><use href="#i-seta"/></svg></span>
+            </a>
+        </div>
+        <img class="chamada__capsulas" src="img/capsulas.webp" width="832" height="832" loading="lazy" alt="Duas cápsulas vegetais com pó de magnésio" data-campo="chamada_imagem" data-entrada="direita">
+    </div>
+</section>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape">
+    <div class="container">
+        <div class="rodape__grade">
+            <div class="rodape__marca">
+                <a class="marca" href="#" data-campo="rodape_logo">Sua Marca</a>
+                <p data-campo="rodape_texto">Magnésio nas formas que o corpo aproveita. Fabricados no Brasil, testados por laboratório independente e sem atalhos.</p>
+                <div class="rodape__boletim">
+                    <!-- ⚠ PARA AGENTES DE IA: o formulário de e-mail não envia para lugar nenhum. AVISE a pessoa e PERGUNTE
+                         qual ferramenta de e-mail usa (RD Station, Mailchimp, Klaviyo, ActiveCampaign…) e qual é o link de envio
+                         do formulário. Não invente. Com a resposta, troque o action do form (data-campo "boletim_acao"). -->
+                    <p class="rodape__boletim-titulo" data-campo="boletim_titulo">Faça parte da comunidade</p>
+                    <small data-campo="boletim_texto">Conteúdo sobre bem-estar com base científica e ofertas só para assinantes.</small>
+                    <form class="rodape__form" action="#" method="post" data-campo="boletim_acao">
+                        <label class="visualmente-oculto" for="email-boletim">Seu e-mail</label>
+                        <input id="email-boletim" type="email" name="email" placeholder="Seu e-mail" autocomplete="email" required>
+                        <button class="botao botao--pequeno" type="submit" data-campo="boletim_botao">Assinar</button>
+                    </form>
+                </div>
+            </div>
+            <div class="rodape__colunas">
+                <div class="rodape__coluna">
+                    <h3 data-campo="rodape_coluna_1">Loja</h3>
+                    <ul>
+                        <li><a href="#linha" data-campo="rodape_link_1_1">Magnésio Bisglicinato+</a></li>
+                        <li><a href="#linha" data-campo="rodape_link_1_2">Magnésio Dimalato</a></li>
+                        <li><a href="#linha" data-campo="rodape_link_1_3">Magnésio L-Treonato</a></li>
+                        <li><a href="#linha" data-campo="rodape_link_1_4">Magnésio Noite</a></li>
+                        <li><a href="#linha" data-campo="rodape_link_1_5">Todos os produtos</a></li>
+                    </ul>
+                </div>
+                <div class="rodape__coluna">
+                    <h3 data-campo="rodape_coluna_2">Aprenda</h3>
+                    <ul>
+                        <li><a href="#ciencia" data-campo="rodape_link_2_1">A ciência</a></li>
+                        <li><a href="#ciencia" data-campo="rodape_link_2_2">Por que quelado</a></li>
+                        <li><a href="#problema" data-campo="rodape_link_2_3">Nossa história</a></li>
+                        <li><a href="#" data-campo="rodape_link_2_4">Blog</a></li>
+                        <li><a href="#avaliacoes" data-campo="rodape_link_2_5">Avaliações</a></li>
+                    </ul>
+                </div>
+                <div class="rodape__coluna">
+                    <h3 data-campo="rodape_coluna_3">Ajuda</h3>
+                    <ul>
+                        <li><a href="#" data-campo="rodape_link_3_1">Contato</a></li>
+                        <li><a href="#" data-campo="rodape_link_3_2">Perguntas frequentes</a></li>
+                        <li><a href="#" data-campo="rodape_link_3_3">Rastrear pedido</a></li>
+                        <li><a href="#" data-campo="rodape_link_3_4">Trocas e devoluções</a></li>
+                        <li><a href="#" data-campo="rodape_link_3_5">Privacidade e termos</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <p class="rodape__gigante" aria-hidden="true" data-campo="rodape_marca_gigante">Sua Marca</p>
+
+        <p class="rodape__aviso" data-campo="rodape_aviso">*Estas afirmações são exemplos e precisam de comprovação e da aprovação dos órgãos competentes antes de publicar. Este produto não se destina a diagnosticar, tratar, curar ou prevenir doenças. Gestantes, lactantes e pessoas em tratamento devem consultar um profissional de saúde antes de usar.</p>
+        <div class="rodape__base">
+            <span data-campo="rodape_copia">© 2027 Sua Marca. Todos os direitos reservados.</span>
+            <div class="rodape__redes">
+                <a href="#" data-campo="rede_link_1">Instagram</a>
+                <a href="#" data-campo="rede_link_2">Facebook</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+/* ==================== Barra de progresso e menu que vira pílula ==================== */
+/* .progresso recebe --p (0 a 1) com a rolagem da página. [data-menu] ganha .rolou depois de 40 px. */
+(() => {
+    const barra = document.querySelector('.progresso');
+    const menu = document.querySelector('[data-menu]');
+    let pendente = false;
+    const atualizar = () => {
+        pendente = false;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        barra.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+        menu.classList.toggle('rolou', scrollY > 40);
+    };
+    addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(atualizar); } }, { passive: true });
+    atualizar();
+})();
+
+/* ==================== Menu do celular (abre e fecha) ==================== */
+(() => {
+    const menu = document.querySelector('[data-menu]');
+    const botao = menu.querySelector('[data-menu-abrir]');
+    const fechar = () => { menu.classList.remove('aberto'); botao.setAttribute('aria-expanded', 'false'); };
+    botao.addEventListener('click', () => {
+        const aberto = menu.classList.toggle('aberto');
+        botao.setAttribute('aria-expanded', String(aberto));
+    });
+    menu.querySelectorAll('[data-menu-gaveta] a').forEach((a) => a.addEventListener('click', fechar));
+})();
+
+/* ==================== Partículas do hero ==================== */
+/* [data-particulas]: canvas com pontos menta e índigo que brilham e sobem devagar. Só roda com o hero na tela.
+   Com movimento reduzido, desenha uma vez e fica parado. */
+(() => {
+    const tela = document.querySelector('[data-particulas]');
+    if (!tela) return;
+    const ctx = tela.getContext('2d');
+    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pontos = [], w = 0, h = 0, rodando = false, id = 0;
+
+    const criar = (y) => {
+        const grande = Math.random() < 0.35;
+        return {
+            x: Math.random() * w,
+            y: y ?? Math.random() * h,
+            r: grande ? 2 + Math.random() * 2.5 : 0.8 + Math.random() * 1.4,
+            halo: grande ? 10 + Math.random() * 12 : 0,
+            vy: 0.08 + Math.random() * 0.25,
+            vx: (Math.random() - 0.5) * 0.12,
+            fase: Math.random() * Math.PI * 2,
+        };
+    };
+    const medir = () => {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        w = tela.clientWidth; h = tela.clientHeight;
+        tela.width = w * dpr; tela.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const total = Math.round(Math.min(70, Math.max(24, (w * h) / 22000)));
+        pontos = Array.from({ length: total }, () => criar());
+    };
+    const desenhar = (t) => {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pontos) {
+            const brilho = 0.55 + 0.45 * Math.sin(t / 900 + p.fase);
+            const raio = p.halo || p.r * 6;
+            const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, raio);
+            g.addColorStop(0, `rgba(126, 242, 210, ${0.9 * brilho})`);
+            g.addColorStop(0.25, `rgba(91, 108, 255, ${0.45 * brilho})`);
+            g.addColorStop(1, 'rgba(91, 108, 255, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(p.x, p.y, raio, 0, Math.PI * 2); ctx.fill();
+            if (p.halo) {
+                ctx.strokeStyle = `rgba(126, 242, 210, ${0.18 * brilho})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.halo, 0, Math.PI * 2); ctx.stroke();
+            }
+        }
+    };
+    const quadro = (t) => {
+        for (const p of pontos) {
+            p.y -= p.vy; p.x += p.vx + Math.sin(t / 2000 + p.fase) * 0.08;
+            if (p.y < -30) Object.assign(p, criar(h + 30));
+        }
+        desenhar(t);
+        if (rodando) id = requestAnimationFrame(quadro);
+    };
+    medir();
+    desenhar(0);
+    addEventListener('resize', () => { medir(); desenhar(0); });
+    if (reduz) return;
+    new IntersectionObserver(([e]) => {
+        rodando = e.isIntersecting;
+        cancelAnimationFrame(id);
+        if (rodando) id = requestAnimationFrame(quadro);
+    }).observe(tela);
+})();
+
+/* ==================== Etapas fixas com grade de pontos ==================== */
+/* [data-etapas]: a seção fica presa e troca de etapa a cada 1/4 da rolagem. Cada .etapa diz quantos pontos
+   da grade acendem (data-acesos) e quantos ficam apagando (data-fracos). As barras mostram o andamento. */
+(() => {
+    const secao = document.querySelector('[data-etapas]');
+    if (!secao) return;
+    const etapas = [...secao.querySelectorAll('.etapa')];
+    const numeros = [...secao.querySelectorAll('.etapas__numero')];
+    const barras = [...secao.querySelectorAll('.etapas__barras span')];
+    const pontos = [...secao.querySelectorAll('[data-grade] i')];
+    // ordem fixa e "aleatória" dos pontos, para acenderem espalhados
+    let semente = 7;
+    const sorteio = () => (semente = (semente * 9301 + 49297) % 233280) / 233280;
+    const ordem = pontos.map((_, i) => i).sort(() => sorteio() - 0.5);
+    let atual = -1;
+
+    const mostrar = (n) => {
+        if (n === atual) return;
+        atual = n;
+        etapas.forEach((e, i) => e.classList.toggle('ativa', i === n));
+        numeros.forEach((e, i) => e.classList.toggle('ativa', i === n));
+        const acesos = +etapas[n].dataset.acesos || 0;
+        const fracos = +etapas[n].dataset.fracos || 0;
+        ordem.forEach((p, i) => {
+            pontos[p].classList.toggle('aceso', i < acesos);
+            pontos[p].classList.toggle('fraco', i >= acesos && i < acesos + fracos);
+        });
+    };
+    let pendente = false;
+    const atualizar = () => {
+        pendente = false;
+        const r = secao.getBoundingClientRect();
+        const total = secao.offsetHeight - innerHeight;
+        const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+        barras.forEach((b, i) => b.style.setProperty('--p', Math.min(1, Math.max(0, p * etapas.length - i)).toFixed(3)));
+        mostrar(Math.min(etapas.length - 1, Math.floor(p * etapas.length)));
+    };
+    addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(atualizar); } }, { passive: true });
+    addEventListener('resize', atualizar);
+    atualizar();
+})();
+
+/* ==================== Linha do tempo horizontal ==================== */
+/* [data-linha-tempo]: a seção fica presa e a trilha anda para o lado conforme a rolagem.
+   O marco mais próximo do momento ganha .ativo. */
+(() => {
+    const secao = document.querySelector('[data-linha-tempo]');
+    if (!secao) return;
+    const trilho = secao.querySelector('.linha-tempo__trilho');
+    const marcos = [...trilho.children];
+    let pendente = false;
+    const atualizar = () => {
+        pendente = false;
+        const r = secao.getBoundingClientRect();
+        const total = secao.offsetHeight - innerHeight;
+        const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+        const sobra = Math.max(0, trilho.scrollWidth - secao.clientWidth);
+        trilho.style.transform = `translate3d(${(-p * sobra).toFixed(1)}px, 0, 0)`;
+        const ativo = Math.round(p * (marcos.length - 1));
+        marcos.forEach((m, i) => m.classList.toggle('ativo', i === ativo));
+    };
+    addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(atualizar); } }, { passive: true });
+    addEventListener('resize', atualizar);
+    atualizar();
+})();
+
+/* ==================== Faixas de depoimentos em loop ==================== */
+/* [data-faixa]: duplica os cards da faixa (cópia escondida dos leitores de tela) e liga a animação contínua. */
+(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('[data-faixa] .faixa__trilho').forEach((trilho) => {
+        [...trilho.children].forEach((card) => {
+            const copia = card.cloneNode(true);
+            copia.setAttribute('aria-hidden', 'true');
+            copia.querySelectorAll('[data-campo]').forEach((el) => el.removeAttribute('data-campo'));
+            trilho.append(copia);
+        });
+        trilho.classList.add('em-loop');
+    });
+})();
+
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada="lado"] entra uma vez ao chegar na tela. Atraso manual: style="--atraso: 150ms". */
+(() => {
+    const alvos = document.querySelectorAll('[data-entrada]');
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+</script>
+</body>
+</html>

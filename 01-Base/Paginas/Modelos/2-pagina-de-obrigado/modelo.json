@@ -1,0 +1,18 @@
+{
+  "nome": "Obrigado com barra de progresso",
+  "tipo": "obrigado",
+  "descricao": "Página de obrigado de uma tela, par da captura de evento (vinho, vermelho e verde, títulos em Teko e texto em Barlow): logo em texto, título \"ainda falta um passo\", barra de progresso listrada (90%) que enche ao abrir e um card com o botão verde para entrar no grupo de WhatsApp. Faixas listradas em cima e embaixo.",
+  "campos": [
+    "titulo_pagina",
+    "logo",
+    "titulo",
+    "progresso",
+    "texto",
+    "botao_link",
+    "botao_texto",
+    "cor_principal",
+    "cor_botao",
+    "cor_botao_escuro"
+  ],
+  "autor": "BLACK UNLEASHED"
+}

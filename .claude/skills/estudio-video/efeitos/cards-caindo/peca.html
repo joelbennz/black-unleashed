@@ -1,0 +1,66 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- cards-caindo (Entregas que caem com bounce + visto). Sobreposição 1080 x 1920 com alfa. Cada card cai de cima,
+     levemente torto, na sua palavra; quica ao chegar, endireita e o selo de visto estala no canto (com um anel que
+     se abre). Na saída, os cards tombam para trás um atrás do outro e somem. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .cc { position: absolute; opacity: 0; overflow: hidden; }   /* a queda acontece dentro do lugar da peça: nunca passa pelo rosto */
+    .cc-card { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      background: var(--panel); border: var(--fio) solid var(--line2); border-radius: calc(var(--raio) * 1.2); opacity: 0;
+      box-shadow: 0 22px 46px rgba(var(--bg-rgb), .6); transform-origin: 50% 100%; }
+    .cc-card b { font: var(--w-apoio) 32px/1.12 var(--f-apoio), sans-serif; color: var(--ink); text-align: center; padding: 0 14px; }
+    .cc-ok { position: absolute; right: -14px; top: -14px; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: var(--destaque); color: var(--bg); opacity: 0; box-shadow: 0 0 calc(var(--brilho-px) * 1.2) rgba(var(--destaque-rgb), .7); }
+    .cc-anel { position: absolute; right: -14px; top: -14px; width: 54px; height: 54px; border-radius: 50%; border: 3px solid var(--destaque); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-cc" class="cc"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ cai: 0.55, estala: 0.22, depois: 0.3, sai: 0.45 }, P.ritmo);
+    const LARG = 800, GAP = 24;
+    const cards = P.cards || [];
+    if (!cards.length) throw new Error("cards-caindo: falta cards[] (texto, icone, palavra)");
+    const col = Math.min(P.colunas || 4, cards.length), lin = Math.ceil(cards.length / col);
+    const MAR = 18, cw = (LARG - 2 * MAR - GAP * (col - 1)) / col, ch = P.altura_card || Math.round(Math.min(280, cw * 1.25));
+    const ALT = 20 + lin * ch + (lin - 1) * GAP + 30;
+    const box = FX.$("#" + ID + "-cc");
+    box.style.setProperty("--brilho-px", FX.brilhoPx + "px");
+    const C = M.cores;
+    const icPx = Math.round(Math.min(96, cw * 0.4));
+    box.innerHTML = cards.map((c, i) => {
+      const r = Math.floor(i / col), k = i % col;
+      const n = r === lin - 1 ? cards.length - r * col : col;
+      const x0 = MAR + (LARG - 2 * MAR - (n * cw + (n - 1) * GAP)) / 2;
+      const cor = c.cor ? (C[c.cor] || FX.assunto(c.cor, i)) : C.destaque;
+      return `<div class="cc-card" style="left:${x0 + k * (cw + GAP)}px;top:${20 + r * (ch + GAP)}px;width:${cw}px;height:${ch}px">
+        ${FX.icone(c.icone || "feito", cor, icPx)}<b>${FX.esc(c.texto)}</b><i class="cc-anel"></i><i class="cc-ok">${FX.icone("check", C.bg, 34).replace(/filter:[^;]*;/, "")}</i></div>`;
+    }).join("");
+    FX.poe(box, LARG, ALT, P.lugar);
+
+    const tE = FX.nP("entra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    tl.set(box, { opacity: 1 }, tE);
+    const acaso = FX.acaso(cards.length * 7 + 3);
+    box.querySelectorAll(".cc-card").forEach((el, i) => {
+      const t0 = cards[i].palavra != null ? FX.nP(cards[i].palavra) : tE + i * 0.25;
+      const giro = (acaso() - 0.5) * 18;
+      FX.ft(tl, el, { opacity: 0, y: -(20 + (Math.floor(i / col) + 1) * (ch + GAP)), rotation: giro }, { opacity: 1, y: 0, duration: RITMO.cai, ease: "bounce.out" }, t0);
+      FX.ft(tl, el, { rotation: giro }, { rotation: 0, duration: RITMO.cai * 0.9, ease: "power2.out" }, t0 + RITMO.cai * 0.25);
+      const tOk = t0 + RITMO.cai * 0.8;
+      FX.ft(tl, el.querySelector(".cc-ok"), { opacity: 0, scale: 0, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: RITMO.estala, ease: "back.out(3.5)" }, tOk);
+      FX.ft(tl, el.querySelector(".cc-anel"), { opacity: 1, scale: 1 }, { opacity: 0, scale: 2.4, duration: RITMO.depois, ease: "power2.out" }, tOk + 0.05);
+      // Saída: tomba para trás (inclina e afunda), um atrás do outro.
+      tl.to(el, { opacity: 0, rotationX: 70, transformPerspective: 700, y: 40, duration: RITMO.sai * 0.6, ease: "power2.in" }, tS + (i / Math.max(1, cards.length)) * RITMO.sai * 0.4);
+    });
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai + 0.03);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

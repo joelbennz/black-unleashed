@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-campo="titulo_pagina">Programa Premium · Sua Marca</title>
+
+    <!-- ================= CONFIGURAÇÃO DA PÁGINA =================
+         Troque aqui os links: todos os botões de compra (data-checkout) usam "checkout"
+         e todos os botões "Falar com um especialista" (data-especialista) usam "especialista". -->
+    <script data-campo="checkout_link">
+        document.documentElement.classList.add('js');
+        window.CONFIG_PAGINA = {
+            checkout: '#', // campo checkout_link: link do checkout (todos os botões de compra usam este endereço)
+        };
+    </script>
+    <script data-campo="especialista_link">
+        window.CONFIG_PAGINA.especialista = '#'; // campo especialista_link: WhatsApp ou formulário de contato com a equipe
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Página de vendas sem VSL 01 (escura, azul com brilho)
+   Página de vendas de programa premium com implementação feita pela equipe: hero com pessoa e
+   homem ao celular, duas possibilidades, perfis em carrossel 3D, base do programa, três
+   diferenciais em cards empilhados, implementação em degraus com linha do tempo,
+   comparativo, três caminhos depois da implementação, investimento com garantia, fechamento e rodapé.
+
+   Tokens:      cores (--cor-principal = cor_principal, --cor-brilho = cor_brilho,
+                --cor-sucesso = cor_secundaria ), fundos, textos, grifo,
+                fontes, escala de texto (--fs-*), espaçamento (--esp-*, --secao-y, --gutter),
+                raios (--raio-*), sombras e brilhos, movimento (--dur-*, --ease)
+   Fontes:      Atkinson Hyperlegible (texto e títulos, 400 e 700) e Instrument Serif itálico (grifos e números),
+                do Google Fonts
+   Componentes: .icone, .logo-imagem, .tag, .titulo, .grifo, .texto, .botao (--principal, --secundario),
+                .grupo-botoes, .moldura, .card, .painel (--brilho-baixo, --brilho-cima), .divisor,
+                .cabecalho-secao, .linha-tempo, .degraus,
+                .tabela, .carrossel, .perfil, .diferencial, .chip-info, .caminho, .cena-caminho, .aviso, .preco,
+                .garantia, .selo-garantia, .rodape, .desfoque-base, .holofote
+   Seções:      .hero, .possibilidades, .perfis, .base, .diferenciais, .implementacao,
+                .comparativo, .caminhos, .investimento, .fechamento, .rodape
+   Animações:   entrada ao rolar ([data-entrada], [data-entrada-grupo]), texto que acende letra a
+                letra na rolagem ([data-revelar]), carrossel 3D de perfis ([data-carrossel]),
+                linha do tempo que acende os pontos ([data-linha-tempo]), cenas dos caminhos por etapas ([data-sequencia]),
+                selo de garantia girando com brilho, brilho passando no botão, luz que segue o mouse (.holofote) e
+                desfoque progressivo na base da tela (.desfoque-base). Tudo em CSS e JS puro.
+                Sem JS a página aparece inteira; com movimento reduzido tudo fica parado.
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores que o aluno troca */
+    --cor-principal: #2F46E4;      /* data-campo="cor_principal": botão de compra, ícones, destaques */
+    --cor-brilho: #4977FF;         /* data-campo="cor_brilho": brilhos azuis dos painéis, pontos e bordas acesas */
+    --cor-sucesso: #23D756;        /* data-campo="cor_secundaria": botão "Falar com um especialista", checks */
+    --cor-sobre-principal: #FFFFFF;  /* texto em cima da cor principal */
+    --cor-sobre-sucesso: #000000;    /* texto em cima da cor secundária */
+
+    /* Derivadas (saem das cores acima; não precisa trocar) */
+    --cor-principal-clara: color-mix(in srgb, var(--cor-principal) 62%, #ffffff);
+    --cor-sucesso-clara: color-mix(in srgb, var(--cor-sucesso) 40%, #ffffff);
+    --grifo-1: color-mix(in srgb, var(--cor-principal) 70%, #b8c4ff);     /* começo do degradê do grifo */
+    --grifo-2: color-mix(in srgb, var(--cor-brilho) 35%, #a9c9ef);        /* fim do degradê do grifo */
+    --gradiente-grifo: linear-gradient(to right, var(--grifo-1) 0%, var(--grifo-2) 100%);
+
+    /* Fundos */
+    --cor-fundo: #171A24;           /* fundo da página e das seções claras */
+    --cor-fundo-escuro: #0A0B0E;    /* hero, painéis e seções escuras */
+    --cor-superficie: #1A1E2A;      /* cards */
+    --cor-superficie-2: #232838;    /* itens dentro de cards */
+    --cor-borda: rgba(132, 169, 255, 0.14);
+    --cor-borda-forte: rgba(47, 58, 90, 0.58);
+    --cor-linha: #1A2A4A;           /* trilho da linha do tempo */
+
+    /* Textos */
+    --cor-texto: #EEEEEE;
+    --cor-texto-suave: #9EADBD;
+    --cor-rotulo: rgba(194, 218, 247, 0.59);
+    --cor-numero: rgba(194, 218, 247, 0.31);
+
+    /* Brilhos (degradês que saem da cor do brilho) */
+    --brilho-baixo: radial-gradient(140% 107% at 50% 10%,
+        transparent 47%,
+        color-mix(in srgb, var(--cor-brilho) 19%, transparent) 65%,
+        color-mix(in srgb, var(--cor-brilho) 67%, transparent) 77%,
+        var(--cor-brilho) 83%,
+        #ffffff 100%);
+    --brilho-cima: radial-gradient(140% 107% at 50% 90%,
+        transparent 47%,
+        color-mix(in srgb, var(--cor-brilho) 19%, transparent) 65%,
+        color-mix(in srgb, var(--cor-brilho) 67%, transparent) 77%,
+        var(--cor-brilho) 85%,
+        #ffffff 100%);
+
+    /* Fontes */
+    --fonte-texto: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --fonte-grifo: 'Instrument Serif', Georgia, serif;
+    --peso-regular: 400;
+    --peso-titulo: 700;
+
+    /* Escala de texto (celular → computador) */
+    --fs-h1: clamp(2.125rem, 1.6rem + 2.2vw, 3.375rem);  /* 34 → 54   headline */
+    --fs-h2: clamp(2rem, 1.55rem + 1.9vw, 3rem);         /* 32 → 48   título de seção */
+    --fs-h3: clamp(1.5rem, 1.25rem + 1vw, 2rem);         /* 24 → 32   título de item grande */
+    --fs-numero: clamp(2.5rem, 2.2rem + 1.2vw, 3rem);    /* 40 → 48   números 01 e 02 */
+    --fs-preco: clamp(3.25rem, 2.6rem + 2.6vw, 4.5rem);  /* 52 → 72   preço */
+    --fs-card: 1.25rem;                                  /* 20        título de card */
+    --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);   /* 17 → 19   subtítulo */
+    --fs-corpo: 1rem;                                    /* 16        texto corrido */
+    --fs-pequeno: 0.9rem;                                /* 14        tags, rótulos, textos de card */
+    --fs-mini: 0.75rem;                                  /* 12        rótulos da tabela */
+    --fs-botao: 1rem;                                    /* 16        botões */
+
+    --lh-titulo: 1.1;
+    --lh-corpo: 1.5;
+    --ls-titulo: -0.02em;
+    --ls-texto: -0.02em;
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+    --esp-8: 4rem;     /* 64 */
+    --esp-9: 6rem;     /* 96 */
+
+    --secao-y: clamp(4rem, 2.8rem + 3.6vw, 6.5rem);   /* 64 → 104: em cima e embaixo de cada seção */
+    --gutter: clamp(1rem, 0.4rem + 2.6vw, 3rem);      /* 16 → 48: margem lateral */
+    --container: 80rem;                               /* 1280: largura máxima do conteúdo */
+    --container-estreito: 45rem;                      /* 720: textos centrais */
+    --painel-margem: clamp(0.5rem, 0.2rem + 0.8vw, 0.9375rem); /* 8 → 15: respiro do painel arredondado até a borda da tela */
+
+    /* Raios */
+    --raio-painel: clamp(1.5rem, 1rem + 2vw, 2.5rem); /* 24 → 40 */
+    --raio-card: 1.25rem;                              /* 20 */
+    --raio-moldura: 1.8rem;                            /* 29: anel em volta do card */
+    --raio-item: 0.75rem;                              /* 12 */
+    --raio-pilula: 999px;
+
+    /* Sombras */
+    --sombra-card: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
+    --sombra-botao: 0 0 1.25rem color-mix(in srgb, var(--cor-principal) 60%, transparent);
+
+    /* Botões */
+    --botao-altura: 3.5rem;   /* 56 */
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-lenta: 450ms;
+    --dur-entrada: 800ms;
+    --dur-brilho-botao: 2.5s;
+    --dur-linha: 2.2s;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 1.875rem;  /* 30 px: de onde o elemento vem nas entradas */
+    --desfoque: 10px;
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto-suave);
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    letter-spacing: var(--ls-texto);
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { color: var(--cor-texto); font-weight: var(--peso-titulo); line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--cor-brilho); outline-offset: 3px; }
+
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.container--estreito { max-width: calc(var(--container-estreito) + var(--gutter) * 2); }
+.secao { position: relative; padding-block: var(--secao-y); }
+.secao--escura { background: var(--cor-fundo-escuro); }
+.centro { text-align: center; }
+.visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Ícone (sprite no começo do body; usado na página toda) --- */
+.icone { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* --- Logo em arquivo (hero e investimento; o rodapé usa .rodape__logo) --- */
+.logo-imagem { width: clamp(15rem, 12rem + 8vw, 18.75rem); height: auto; }   /* logo em arquivo (hero e investimento) */
+
+/* --- Tag (rótulo em pílula acima dos títulos; usada em quase todas as seções) --- */
+.tag {
+    display: inline-flex; align-items: center; gap: var(--esp-2);
+    padding: var(--esp-1) var(--esp-3);
+    border: 1px solid var(--cor-borda); border-radius: var(--raio-pilula);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: var(--fs-pequeno); letter-spacing: 0.02em; line-height: 1.5;
+}
+.tag > span { background: var(--gradiente-grifo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* --- Título e grifo (h1/h2 da página; o grifo é o trecho em itálico com degradê) --- */
+.titulo { font-size: var(--fs-h2); text-wrap: balance; }
+.grifo {
+    font-family: var(--fonte-grifo); font-style: italic; font-weight: var(--peso-regular);
+    letter-spacing: -0.01em;
+    background: var(--gradiente-grifo); -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: 0.06em;
+}
+.texto { font-size: var(--fs-lead); line-height: var(--lh-corpo); }
+
+/* --- Botão (hero, investimento e fechamento) --- */
+.botao {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    min-height: var(--botao-altura); padding: var(--esp-3) var(--esp-6);
+    border: 0; border-radius: var(--raio-pilula);
+    font-size: var(--fs-botao); font-weight: var(--peso-titulo); line-height: 1.2; letter-spacing: 0;
+    text-decoration: none; cursor: pointer;
+    transition: transform var(--dur-rapida) var(--ease), filter var(--dur-rapida) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.botao::after { /* brilho que passa pelo botão */
+    content: ""; position: absolute; inset: 0 auto 0 -100%; width: 200%; z-index: -1;
+    background: linear-gradient(130deg, transparent, transparent, rgba(255, 255, 255, 0.55), transparent, transparent);
+    animation: brilho-botao var(--dur-brilho-botao) linear infinite;
+    pointer-events: none;
+}
+.botao:hover { filter: brightness(1.08); }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 2px solid var(--cor-texto); outline-offset: 3px; }
+.botao--principal {
+    color: var(--cor-sobre-principal);
+    background: radial-gradient(at 50% 100%, var(--cor-principal-clara) 0%, var(--cor-principal) 100%);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor-principal) 22%, transparent), var(--sombra-botao);
+}
+.botao--secundario {
+    color: var(--cor-sobre-sucesso);
+    background: radial-gradient(at 50% 100%, var(--cor-sucesso-clara) 0%, var(--cor-sucesso) 100%);
+    min-height: 3.2rem;
+}
+@keyframes brilho-botao { from { transform: translateX(-50%); } to { transform: translateX(100%); } }
+
+/* --- Grupo de botões em cápsula (fechamento) --- */
+.grupo-botoes {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-3);
+    padding: var(--esp-2); border: 1px solid var(--cor-borda); border-radius: var(--raio-card);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* --- Moldura (anel fino 8 px em volta de cards: diferenciais, preço, tabela) --- */
+.moldura { position: relative; }
+.moldura::after {
+    content: ""; position: absolute; inset: -8px;
+    border: 1px solid var(--cor-borda-forte); border-radius: calc(var(--raio-r, var(--raio-card)) + 8px);
+    pointer-events: none;
+}
+
+/* --- Card (vidro escuro com borda clara no alto; base do programa, perfis, caminhos) --- */
+.card {
+    position: relative;
+    border-radius: var(--raio-card);
+    background: linear-gradient(180deg, rgba(35, 40, 58, 0.55), rgba(23, 26, 36, 0.35));
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.card::before {
+    content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--cor-brilho) 32%, transparent), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+}
+
+/* --- Painel (bloco arredondado que ocupa a largura da tela; hero, perfis, investimento) --- */
+.painel {
+    position: relative; isolation: isolate; overflow: clip;
+    margin-inline: var(--painel-margem);
+    border-radius: var(--raio-painel);
+    background-color: var(--cor-fundo-escuro);
+}
+.painel--brilho-baixo { background-image: var(--brilho-baixo); }
+.painel--brilho-cima { background-image: var(--brilho-cima); }
+
+/* --- Divisor (aba com seta que liga um bloco ao seguinte; fim do hero, perfis, implementação e caminhos) --- */
+.divisor {
+    position: absolute; left: 50%; bottom: -1px; z-index: 3;
+    width: min(23.25rem, 80%); transform: translateX(-50%);
+    color: var(--cor-fundo);   /* cor da seção de baixo */
+    pointer-events: none;
+}
+.divisor svg { width: 100%; height: auto; }
+.divisor--topo { top: -1px; bottom: auto; transform: translateX(-50%) rotate(180deg); }
+.divisor--topo .divisor__seta { transform: rotate(180deg); transform-origin: 186px 21.8px; }
+
+/* --- Cabeçalho de seção (tag + título à esquerda e texto à direita, ou tudo centralizado) --- */
+.cabecalho-secao { display: grid; gap: var(--esp-5); margin-bottom: var(--esp-7); }
+.cabecalho-secao__titulo { display: grid; gap: var(--esp-4); justify-items: start; }
+.cabecalho-secao--centro { justify-items: center; text-align: center; }
+.cabecalho-secao--centro .cabecalho-secao__titulo { justify-items: center; }
+.cabecalho-secao--centro .texto { max-width: 34rem; }
+
+/* --- Linha do tempo (trilho com pontos que acendem; implementação) --- */
+.linha-tempo { position: relative; height: 2px; }
+.linha-tempo__trilho, .linha-tempo__progresso {
+    position: absolute; left: 0; top: 0; height: 2px; width: calc(100% + 50vw);
+    -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent);
+}
+.linha-tempo__trilho { background: var(--cor-linha); }
+.linha-tempo__progresso {
+    background: linear-gradient(90deg, var(--cor-brilho) 0%, color-mix(in srgb, var(--cor-brilho) 40%, #ffffff) 70%, transparent);
+    transform-origin: left; transform: scaleX(1);
+}
+.js .linha-tempo__progresso { transform: scaleX(0); transition: transform var(--dur-linha) cubic-bezier(.4, 0, .2, 1); }
+.js .linha-tempo.acesa .linha-tempo__progresso { transform: scaleX(1); }
+
+/* --- Degraus (itens em escada pendurados na linha do tempo; implementação) --- */
+.degraus { display: grid; gap: var(--esp-4); }
+.degrau { position: relative; display: flex; gap: var(--esp-3); align-items: flex-start; font-size: var(--fs-pequeno); line-height: 1.5; }
+.degrau .icone { color: var(--cor-principal-clara); width: 1.375rem; height: 1.375rem; margin-top: 1px; }
+.degrau__ponto {
+    position: absolute; width: 9px; height: 9px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--cor-brilho);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-brilho) 19%, transparent), 0 0 10px color-mix(in srgb, var(--cor-brilho) 50%, transparent);
+    display: none;
+}
+.js .degrau__ponto { background: #0D1A2E; border-color: color-mix(in srgb, var(--cor-brilho) 19%, transparent); box-shadow: none; transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); transition-delay: calc(var(--i) * 200ms + 180ms); }
+.js .acesa .degrau__ponto { background: #fff; border-color: var(--cor-brilho); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-brilho) 19%, transparent), 0 0 10px color-mix(in srgb, var(--cor-brilho) 50%, transparent); }
+
+/* --- Tabela comparativa (comparativo) --- */
+.tabela-rolagem { overflow-x: auto; border-radius: var(--raio-card); }
+.tabela { width: 100%; border-collapse: collapse; font-size: var(--fs-pequeno); }
+.tabela th, .tabela td { padding: var(--esp-3) var(--esp-2); border-bottom: 1px solid rgba(255, 255, 255, 0.06); text-align: center; vertical-align: middle; }
+.tabela th:first-child, .tabela td:first-child { text-align: left; color: var(--cor-texto); }
+.tabela thead th { font-size: var(--fs-mini); font-weight: var(--peso-regular); letter-spacing: 0.08em; text-transform: uppercase; color: var(--cor-rotulo); background: rgba(255, 255, 255, 0.02); }
+.tabela__plano { display: grid; justify-items: center; gap: var(--esp-2); }
+.tabela__plano img { width: 1.875rem; height: 1.875rem; }
+.tabela col.tabela__destaque { background: color-mix(in srgb, var(--cor-brilho) 7%, transparent); }
+.tabela .tabela__coluna-destaque { color: var(--cor-principal-clara); box-shadow: inset 1px 0 0 var(--cor-brilho), inset -1px 0 0 var(--cor-brilho); }
+.tabela thead .tabela__coluna-destaque { box-shadow: inset 1px 0 0 var(--cor-brilho), inset -1px 0 0 var(--cor-brilho), inset 0 1px 0 var(--cor-brilho); }
+.tabela tbody tr:last-child .tabela__coluna-destaque { box-shadow: inset 1px 0 0 var(--cor-brilho), inset -1px 0 0 var(--cor-brilho), inset 0 -1px 0 var(--cor-brilho); }
+.tabela tbody tr:last-child td { border-bottom: 0; }
+.sim, .nao { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; }
+.sim { color: var(--cor-sucesso); }
+.nao { color: rgba(255, 255, 255, 0.25); }
+.sim .icone, .nao .icone { width: 1rem; height: 1rem; stroke-width: 2.4; }
+.selo-exclusivo { display: block; width: max-content; margin: var(--esp-1) auto 0; padding: 2px var(--esp-2); border-radius: var(--raio-pilula); border: 1px solid var(--cor-borda); font-size: 0.625rem; letter-spacing: 0.08em; color: var(--cor-principal-clara); }
+
+/* --- Carrossel 3D (perfis). Sem JS: fila com rolagem lateral. Com JS: cartas em leque. --- */
+.carrossel { position: relative; }
+.carrossel__palco {
+    display: flex; gap: var(--esp-4); overflow-x: auto; scroll-snap-type: x mandatory;
+    padding-bottom: var(--esp-4);
+}
+.carrossel__palco > * { scroll-snap-align: center; flex: none; }
+.js .carrossel__palco { display: block; position: relative; overflow: visible; perspective: 75rem; padding: 0; height: var(--altura-palco, 34rem); }
+.js .carrossel .perfil {
+    position: absolute; left: 50%; top: 0;
+    transform: translateX(-50%) translateX(calc(var(--d, 0) * var(--passo))) rotateY(calc(var(--d, 0) * -24deg)) scale(calc(1 - var(--ad, 0) * 0.1));
+    opacity: calc(1 - var(--ad, 0) * 0.32);
+    filter: brightness(calc(1 - var(--ad, 0) * 0.28));
+    z-index: calc(10 - var(--ad, 0));
+    transition: transform var(--dur-lenta) var(--ease), opacity var(--dur-lenta) var(--ease), filter var(--dur-lenta) var(--ease);
+}
+.carrossel { --passo: 78%; }
+.carrossel__controles { display: flex; justify-content: center; gap: var(--esp-4); margin-top: var(--esp-6); }
+.carrossel__seta {
+    display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
+    border: 1px solid var(--cor-borda); background: rgba(255, 255, 255, 0.05); color: var(--cor-texto);
+    cursor: pointer; transition: background var(--dur) var(--ease);
+}
+.carrossel__seta:hover { background: rgba(255, 255, 255, 0.12); }
+.carrossel__pontos { display: flex; justify-content: center; gap: var(--esp-2); margin-top: var(--esp-4); }
+.carrossel__ponto { width: 0.5rem; height: 0.5rem; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.2); cursor: pointer; position: relative; }
+.carrossel__ponto::before { content: ""; position: absolute; inset: -0.75rem; } /* área de toque maior */
+.carrossel__ponto[aria-current="true"] { background: var(--cor-brilho); }
+.carrossel:not(.carrossel--pronto) .carrossel__controles, .carrossel:not(.carrossel--pronto) .carrossel__pontos { display: none; }
+
+/* --- Perfil (carta do carrossel com aba "Perfil N") --- */
+.perfil {
+    width: min(19rem, 78vw); padding: var(--esp-3); border-radius: var(--raio-card) 0 var(--raio-card) var(--raio-card);
+    background: #131722; border: 1px solid var(--cor-borda);
+    box-shadow: var(--sombra-card);
+}
+.perfil__aba {
+    position: absolute; right: -1px; bottom: 100%;
+    padding: var(--esp-1) var(--esp-4) 0; border-radius: var(--raio-item) var(--raio-item) 0 0;
+    background: #131722; border: 1px solid var(--cor-borda); border-bottom: 0;
+    font-size: var(--fs-pequeno); color: var(--cor-principal-clara);
+}
+.perfil__foto { width: 100%; aspect-ratio: 435 / 325; object-fit: cover; border-radius: var(--raio-item); }
+.perfil__titulo { margin: var(--esp-4) var(--esp-2) var(--esp-3); font-size: var(--fs-card); }
+.perfil__texto { margin: 0 var(--esp-2) var(--esp-3); font-size: var(--fs-pequeno); line-height: 1.6; }
+.perfil { position: relative; margin-top: 2rem; }
+.js .carrossel .perfil { margin-top: 2rem; }
+
+/* --- Diferencial (card grande com imagem e conteúdo; cards empilhados no computador) --- */
+.diferencial {
+    --raio-r: var(--raio-card);
+    display: grid; overflow: visible;
+    border-radius: var(--raio-card); border: 1px solid var(--cor-borda);
+    background: linear-gradient(160deg, #1B2030 0%, #121521 100%);
+    box-shadow: var(--sombra-card);
+}
+.diferencial__midia {
+    position: relative; overflow: hidden; display: grid; place-items: center; padding: 0;
+    border-radius: var(--raio-card) var(--raio-card) 0 0;
+    background: radial-gradient(80% 80% at 30% 20%, color-mix(in srgb, var(--cor-brilho) 35%, transparent), transparent 70%), #10131C;
+    min-height: 15rem;
+}
+.diferencial__midia > img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; padding: 0; }
+.diferencial__corpo { display: grid; align-content: center; gap: var(--esp-4); padding: var(--esp-6) var(--esp-5); }
+.diferencial__titulo { font-size: var(--fs-h3); }
+.diferencial__texto { line-height: 1.6; }
+.diferencial__infos { display: flex; flex-wrap: wrap; gap: var(--esp-2); padding-top: var(--esp-4); border-top: 1px solid rgba(255, 255, 255, 0.06); }
+
+/* --- Chip de informação (rótulo: valor; diferenciais) --- */
+.chip-info {
+    padding: var(--esp-1) var(--esp-3); border-radius: var(--raio-pilula);
+    border: 1px solid var(--cor-borda); background: rgba(255, 255, 255, 0.03);
+    font-size: var(--fs-pequeno); line-height: 1.5;
+}
+.chip-info b { color: var(--cor-texto); font-weight: var(--peso-titulo); }
+
+/* --- Caminho (card com cena animada, rótulo, título e texto; caminhos) --- */
+.caminho { display: grid; align-content: start; gap: var(--esp-3); padding: var(--esp-4) var(--esp-4) var(--esp-5); }
+
+/* --- Cena do caminho (três cartões empilhados; o do caminho acende por etapas; caminhos) --- */
+.cena-caminho {
+    position: relative; overflow: hidden;
+    display: grid; align-content: center; gap: var(--esp-2);
+    aspect-ratio: 342 / 238; padding: var(--esp-4);
+    border-radius: var(--raio-item);
+    background: radial-gradient(90% 70% at 50% 110%, color-mix(in srgb, var(--cor-brilho) 35%, transparent), transparent 70%), #10131C;
+}
+.cartao-caminho {
+    position: relative;
+    display: flex; align-items: center; gap: var(--esp-3);
+    padding: var(--esp-2) var(--esp-3); border-radius: 1rem;
+    background: linear-gradient(180deg, #1C2233, #121622);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    opacity: 0.22; filter: blur(1.5px); transform: scale(0.94);
+}
+.cartao-caminho--destaque {
+    z-index: 1; opacity: 1; filter: none; transform: scale(1.04);
+    border-color: color-mix(in srgb, var(--cor-brilho) 55%, transparent);
+    box-shadow: 0 0 1.5rem color-mix(in srgb, var(--cor-brilho) 35%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.cartao-caminho__icone {
+    flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--cor-principal-clara), var(--cor-principal));
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); color: #fff;
+}
+.cartao-caminho__icone .icone { width: 1.25rem; height: 1.25rem; }
+.cartao-caminho__corpo { display: grid; gap: var(--esp-1); min-width: 0; }
+.cartao-caminho__corpo strong { color: var(--cor-texto); font-size: 1rem; line-height: 1.2; }
+.cartao-caminho__tags {
+    display: flex; gap: var(--esp-1); overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent);
+}
+.cartao-caminho__tag {
+    flex: none; display: inline-flex; align-items: center; gap: 3px;
+    padding: 1px var(--esp-2); border-radius: var(--raio-pilula);
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.75rem; line-height: 1.5; color: var(--cor-texto-suave); white-space: nowrap;
+}
+.cartao-caminho__tag .icone { width: 0.8rem; height: 0.8rem; color: var(--cor-principal-clara); stroke-width: 2.2; }
+.cartao-caminho__selo {
+    position: absolute; left: var(--esp-3); top: 0; transform: translateY(-60%);
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 1px var(--esp-2); border-radius: var(--raio-pilula);
+    background: #FFD978; color: #1A1400; font-size: 0.625rem; font-weight: var(--peso-titulo); white-space: nowrap;
+}
+.cartao-caminho__selo .icone { width: 0.7rem; height: 0.7rem; fill: currentColor; stroke: none; }
+
+/* Etapas (só com JS; sem JS a cena já nasce na etapa final) */
+.js .cena-caminho [data-etapa] { transition: opacity var(--dur-lenta) var(--ease), transform var(--dur-lenta) var(--ease), filter var(--dur-lenta) var(--ease); }
+.js .cena-caminho .cartao-caminho--destaque[data-etapa]:not(.visivel) { opacity: 0.22; filter: blur(1.5px); transform: scale(0.94); box-shadow: none; border-color: rgba(255, 255, 255, 0.06); }
+.js .cena-caminho :is(.cartao-caminho__tag, .cartao-caminho__selo)[data-etapa]:not(.visivel) { opacity: 0; transform: translateY(var(--esp-2)); }
+.js .cena-caminho .cartao-caminho__selo[data-etapa]:not(.visivel) { transform: translateY(-20%) scale(0.8); }
+.caminho__rotulo { font-size: var(--fs-pequeno); color: var(--cor-rotulo); margin-top: var(--esp-2); }
+.caminho__titulo { font-size: var(--fs-card); padding-bottom: var(--esp-3); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.caminho__texto { font-size: var(--fs-pequeno); line-height: 1.6; }
+
+/* --- Aviso (caixa verde com megafone; caminhos) --- */
+.aviso {
+    display: flex; gap: var(--esp-4); align-items: flex-start;
+    max-width: 38rem; margin: var(--esp-7) auto 0; padding: var(--esp-4) var(--esp-5);
+    border-radius: var(--raio-item);
+    border: 1px solid color-mix(in srgb, var(--cor-sucesso) 35%, transparent);
+    background: color-mix(in srgb, var(--cor-sucesso) 8%, transparent);
+    color: var(--cor-sucesso-clara); font-size: var(--fs-pequeno); line-height: 1.6;
+}
+.aviso .icone { width: 2.25rem; height: 2.25rem; color: var(--cor-sucesso); }
+
+/* --- Preço (card de investimento) --- */
+.preco {
+    --raio-r: var(--raio-card);
+    display: grid; gap: var(--esp-4); justify-items: center; text-align: center;
+    padding: var(--esp-6) var(--esp-5);
+    border-radius: var(--raio-card); border: 1px solid var(--cor-borda);
+    background: linear-gradient(180deg, #232838 0%, #12151E 100%);
+    box-shadow: var(--sombra-card);
+}
+.preco__titulo { font-family: var(--fonte-grifo); font-style: italic; font-weight: var(--peso-regular); font-size: var(--fs-h2); letter-spacing: 0; color: var(--cor-texto); }
+.preco__codigo { width: min(100%, 13rem); }
+.preco__separador { width: 100%; height: 1px; border: 0; margin: var(--esp-2) 0; background: rgba(255, 255, 255, 0.08); }
+.preco__valor { color: var(--cor-texto); font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); line-height: 1; white-space: nowrap; }
+.preco__valor strong { font-size: var(--fs-preco); font-weight: var(--peso-titulo); letter-spacing: -0.03em; background: var(--gradiente-grifo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.preco__moeda { color: var(--grifo-1); font-weight: var(--peso-titulo); }
+.preco__avista { color: var(--cor-texto-suave); font-size: var(--fs-pequeno); margin-top: calc(var(--esp-3) * -1); }
+.preco .botao { width: 100%; }
+.preco .logo-imagem { width: min(100%, 16.75rem); }
+.preco__pagamento { width: min(100%, 13rem); opacity: 0.7; }
+
+/* --- Garantia (selo + título + texto; investimento) --- */
+.garantia { display: grid; gap: var(--esp-5); align-content: center; }
+.garantia__topo { display: flex; align-items: center; gap: var(--esp-4); }
+.garantia__selo { width: clamp(6.5rem, 5rem + 5vw, 9rem); flex: none; }
+
+/* --- Selo de garantia animado (borda ondulada girando, miolo furta-cor, check pulsando) --- */
+.selo-garantia { position: relative; aspect-ratio: 1; display: grid; place-items: center; container-type: inline-size; }
+.selo-garantia__borda { position: absolute; inset: 0; width: 100%; height: 100%; animation: girar-selo 24s linear infinite; }
+.selo-garantia__borda path { fill: #1A1F2C; stroke: color-mix(in srgb, var(--cor-brilho) 35%, transparent); stroke-width: 1.2; }
+.selo-garantia__miolo {
+    position: relative; width: 74%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+    display: grid; place-content: center; justify-items: center;
+    color: #0D1220; isolation: isolate;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08), 0 0 2rem color-mix(in srgb, var(--cor-brilho) 45%, transparent);
+}
+.selo-garantia__miolo::before {
+    content: ""; position: absolute; inset: -30%; z-index: -1;
+    background: conic-gradient(#C9C2FF, #9FE6FF, #FFD3F1, #BFFFE4, #E9D9FF, #C9C2FF);
+    animation: girar-selo 8s linear infinite reverse;
+}
+.selo-garantia__miolo::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%) no-repeat;
+    background-size: 250% 100%; animation: brilho-selo 4s var(--ease) infinite;
+}
+.selo-garantia__numero { font-family: var(--fonte-texto); font-weight: var(--peso-titulo); font-size: 46cqi; line-height: 0.85; letter-spacing: -0.04em; }
+.selo-garantia__rotulo { font-family: var(--fonte-texto); font-weight: var(--peso-titulo); font-size: 11cqi; line-height: 1; margin-top: 2cqi; text-transform: uppercase; letter-spacing: 0.06em; }
+.selo-garantia__check { position: absolute; right: 6%; bottom: 6%; width: 30%; filter: drop-shadow(0 0.3rem 0.6rem rgba(0, 0, 0, 0.45)); animation: pulsar-selo 2.4s var(--ease) infinite; }
+.selo-garantia__check path:first-child { fill: var(--cor-brilho); }
+.selo-garantia__traco { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes girar-selo { to { transform: rotate(360deg); } }
+@keyframes brilho-selo { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+@keyframes pulsar-selo { 50% { transform: scale(1.12); } }
+.garantia__titulo { font-size: var(--fs-h3); font-weight: var(--peso-titulo); }
+.garantia__texto { font-size: var(--fs-pequeno); line-height: 1.7; }
+
+/* --- Desfoque na base da tela (camadas de desfoque crescente; página toda) --- */
+.desfoque-base { position: fixed; left: 0; right: 0; bottom: 0; height: 7rem; z-index: 40; pointer-events: none; }
+.desfoque-base span { position: absolute; inset: 0; }
+.desfoque-base span:nth-child(1) { -webkit-backdrop-filter: blur(0.5px); backdrop-filter: blur(0.5px); -webkit-mask-image: linear-gradient(transparent 0%, #000 25%, #000 50%, transparent 75%); mask-image: linear-gradient(transparent 0%, #000 25%, #000 50%, transparent 75%); }
+.desfoque-base span:nth-child(2) { -webkit-backdrop-filter: blur(1px); backdrop-filter: blur(1px); -webkit-mask-image: linear-gradient(transparent 25%, #000 50%, #000 75%, transparent 100%); mask-image: linear-gradient(transparent 25%, #000 50%, #000 75%, transparent 100%); }
+.desfoque-base span:nth-child(3) { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); -webkit-mask-image: linear-gradient(transparent 50%, #000 75%, #000); mask-image: linear-gradient(transparent 50%, #000 75%, #000); }
+.desfoque-base span:nth-child(4) { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(transparent 75%, #000); mask-image: linear-gradient(transparent 75%, #000); }
+
+/* --- Holofote (luz suave que segue o mouse; página toda, só no computador) --- */
+.holofote {
+    position: fixed; inset: 0; z-index: 39; pointer-events: none; opacity: 0;
+    background: radial-gradient(22rem circle at var(--x, -50%) var(--y, -50%),
+        color-mix(in srgb, var(--cor-brilho) 9%, transparent),
+        color-mix(in srgb, var(--cor-principal) 3%, transparent) 50%, transparent 100%);
+    transition: opacity var(--dur-lenta) var(--ease);
+}
+.holofote.ligado { opacity: 1; }
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Seção 1 · Hero --- */
+.hero { padding-top: var(--painel-margem); background: var(--cor-fundo); }
+.hero__painel { padding-top: clamp(4rem, 3rem + 4vw, 6rem); text-align: center; }
+.hero__marca-dagua { position: absolute; top: -2%; left: 50%; transform: translateX(-50%); z-index: -1; font-family: var(--fonte-grifo); font-style: italic; font-size: 30cqi; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; color: transparent; background: linear-gradient(180deg, #2A2B45, #101423); -webkit-background-clip: text; background-clip: text; opacity: 0.55; pointer-events: none; user-select: none; }
+.hero__painel { container-type: inline-size; }
+.hero__forma { position: absolute; left: 50%; top: -10%; width: min(73rem, 140%); transform: translateX(-50%); z-index: -1; opacity: 0.55; pointer-events: none; filter: blur(40px); animation: girar-forma 60s linear infinite; }
+@keyframes girar-forma { to { transform: translateX(-50%) rotate(360deg); } }
+.hero__conteudo { position: relative; z-index: 2; display: grid; gap: var(--esp-5); justify-items: center; }
+.hero__titulo { font-size: var(--fs-h1); max-width: 17ch; text-wrap: balance; }
+.hero__texto { max-width: 36rem; font-size: var(--fs-lead); }
+.hero__botao { margin-top: var(--esp-3); }
+.hero__imagem { position: relative; z-index: 1; margin-top: var(--esp-6); margin-inline: calc(var(--gutter) * -1); }
+.hero__imagem img { width: 100%; max-width: 40rem; margin-inline: auto; }
+
+/* --- Seção 2 · Duas possibilidades --- */
+.possibilidade { display: grid; gap: var(--esp-3); padding-block: var(--esp-6); border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.possibilidade:last-of-type { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.possibilidade__numero { font-family: var(--fonte-grifo); font-style: italic; font-size: var(--fs-numero); line-height: 1; color: var(--cor-numero); }
+.possibilidade__corpo { display: grid; gap: var(--esp-3); justify-items: start; }
+.possibilidade__titulo { font-size: var(--fs-h3); }
+.possibilidade__texto { max-width: 46rem; line-height: 1.6; }
+.possibilidades__destaque { margin: var(--esp-8) auto 0; max-width: 32rem; text-align: center; font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); font-weight: var(--peso-titulo); line-height: 1.25; color: var(--cor-texto); text-wrap: balance; }
+
+/* --- Seção 3 · Perfis --- */
+.perfis { padding-top: var(--esp-2); }
+.perfis__painel { padding-block: var(--secao-y) calc(var(--secao-y) + 1rem); }
+.perfis .cabecalho-secao { margin-bottom: var(--esp-5); }
+
+/* --- Seção 4 · Base do programa --- */
+.base__vitrine {
+    position: relative; margin-top: var(--esp-2);
+    padding: var(--esp-4) var(--esp-4) var(--esp-5);
+    border-radius: var(--raio-painel); border: 1px solid var(--cor-borda);
+    background: var(--cor-fundo-escuro) var(--brilho-baixo);
+    overflow: clip;
+}
+.base__cards { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; gap: var(--esp-3); margin-top: var(--esp-3); }
+.base__card { display: grid; gap: var(--esp-2); align-content: start; padding: var(--esp-5); }
+.base__card .icone-redondo { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-bottom: var(--esp-3); border-radius: 50%; background: color-mix(in srgb, var(--cor-brilho) 18%, #10131B); color: var(--cor-principal-clara); }
+.base__card .icone-redondo .icone { width: 1.25rem; height: 1.25rem; }
+.base__card h3 { font-size: var(--fs-card); }
+.base__card p { font-size: var(--fs-pequeno); line-height: 1.6; }
+
+/* --- Seção 5 · Diferenciais --- */
+.diferenciais__titulo { margin: 0 auto var(--esp-8); max-width: 22ch; text-align: center; }
+.diferenciais__lista { display: grid; gap: var(--esp-7); max-width: 61rem; margin-inline: auto; }
+
+/* --- Seção 6 · Implementação --- */
+.implementacao { overflow-x: clip; }
+.implementacao__grupo { margin-top: var(--esp-7); }
+.implementacao__grupo-titulo { font-size: var(--fs-card); margin-bottom: var(--esp-5); }
+.implementacao .linha-tempo { display: none; }
+
+/* --- Seção 7 · Comparativo --- */
+.comparativo { padding-top: calc(var(--secao-y) + 1.5rem); } /* espaço para o divisor que desce da seção de cima */
+.comparativo__tabela { --raio-r: var(--raio-card); border: 1px solid var(--cor-borda); border-radius: var(--raio-card); background: #141824; }
+
+/* --- Seção 8 · Caminhos --- */
+.caminhos__vitrine { padding: var(--esp-4); border-radius: var(--raio-painel); border: 1px solid var(--cor-borda); background: var(--cor-fundo-escuro) var(--brilho-baixo); }
+.caminhos__lista { display: grid; gap: var(--esp-4); }
+.caminhos { padding-bottom: calc(var(--secao-y) + 2rem); }
+
+/* --- Seção 9 · Investimento --- */
+.investimento__painel { padding-block: var(--secao-y); }
+.investimento__grade { display: grid; gap: var(--esp-8); align-items: center; }
+.investimento .preco { max-width: 25rem; width: 100%; margin-inline: auto; }
+
+/* --- Seção 10 · Fechamento --- */
+.fechamento__conteudo { display: grid; gap: var(--esp-5); justify-items: center; text-align: center; }
+.fechamento__titulo { max-width: 20ch; }
+.fechamento .texto { max-width: 37rem; }
+.fechamento .grupo-botoes { margin-top: var(--esp-3); }
+.fechamento .grupo-botoes .botao { flex: 1 1 15rem; }
+
+/* --- Seção 11 · Rodapé --- */
+.rodape { padding: 0 var(--painel-margem) var(--painel-margem); background: var(--cor-fundo); }
+.rodape__painel {
+    position: relative; isolation: isolate; overflow: clip;
+    padding: var(--esp-8) var(--gutter) var(--esp-5);
+    border-radius: var(--raio-painel);
+    background: var(--cor-fundo-escuro);
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-suave); font-size: var(--fs-pequeno);
+}
+.rodape__painel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("img/textura-ruido.webp"); opacity: 0.12; mix-blend-mode: overlay; }
+.rodape__grade { display: grid; gap: var(--esp-6); justify-items: center; text-align: center; max-width: var(--container); margin-inline: auto; }
+.rodape__contatos { display: grid; gap: var(--esp-2); }
+.rodape__contatos a, .rodape__contatos span { display: inline-flex; align-items: center; gap: var(--esp-2); text-decoration: none; }
+.rodape__contatos .icone { width: 1rem; height: 1rem; }
+.rodape__empresa { display: grid; gap: var(--esp-2); justify-items: center; }
+.rodape__logo { width: 8.25rem; height: auto; }
+.rodape__empresa strong { font-weight: var(--peso-titulo); color: var(--cor-texto); }
+.rodape__empresa p { opacity: 0.8; font-size: var(--fs-mini); line-height: 1.6; }
+.rodape__redes { display: grid; gap: var(--esp-3); justify-items: center; }
+.rodape__redes ul { display: flex; gap: var(--esp-2); }
+.rodape__redes a { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--cor-borda); background: rgba(255, 255, 255, 0.05); color: var(--cor-texto); transition: background var(--dur) var(--ease); }
+.rodape__redes a:hover { background: rgba(255, 255, 255, 0.12); }
+.rodape__redes .icone { width: 1.1rem; height: 1.1rem; }
+.rodape__base { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-3) var(--esp-6); max-width: var(--container); margin: var(--esp-7) auto 0; padding-top: var(--esp-5); border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: var(--fs-mini); }
+.rodape__base nav { display: flex; gap: var(--esp-5); }
+.rodape__base a { text-decoration: none; }
+.rodape__base a:hover { text-decoration: underline; }
+.rodape__marca-dagua { width: 100%; max-width: var(--container); margin: var(--esp-6) auto calc(var(--esp-5) * -1 - 6%); opacity: 0.06; user-select: none; }
+
+/* ==================== 5. RESPONSIVO E UTILITÁRIOS ==================== */
+@media (min-width: 768px) {
+    .grupo-botoes { display: inline-flex; flex-wrap: nowrap; border-radius: var(--raio-pilula); }
+    .fechamento .grupo-botoes .botao { flex: none; }
+    .tabela th, .tabela td { padding: var(--esp-4); }
+    .base__cards { grid-template-columns: repeat(2, 1fr); }
+    .caminhos__lista { grid-template-columns: repeat(3, 1fr); }
+    .caminhos__vitrine { padding: var(--esp-5); }
+    .rodape__grade { grid-template-columns: 1fr auto 1fr; align-items: center; text-align: left; justify-items: stretch; }
+    .rodape__empresa { text-align: center; }
+    .rodape__redes { justify-items: end; }
+    .rodape__base { justify-content: space-between; }
+    .carrossel { --passo: 22rem; }
+    .possibilidade { grid-template-columns: 10rem 1fr; }
+    .diferencial { grid-template-columns: 1fr 1fr; }
+    .diferencial__midia { border-radius: var(--raio-card) 0 0 var(--raio-card); min-height: 20rem; }
+    .diferencial__corpo { padding: var(--esp-7) var(--esp-6); }
+}
+
+@media (min-width: 1024px) {
+    .cabecalho-secao:not(.cabecalho-secao--centro) { grid-template-columns: 1.1fr 0.9fr; align-items: end; column-gap: var(--esp-8); }
+    .base__cards { grid-template-columns: repeat(4, 1fr); }
+        .base__vitrine { padding: var(--esp-5) var(--esp-5) var(--esp-6); }
+    .diferencial { position: sticky; top: calc(6rem + var(--i, 0) * 1.5rem); }
+    .investimento__grade { grid-template-columns: 25rem 1fr; gap: var(--esp-9); max-width: 64rem; margin-inline: auto; }
+    .investimento .preco { margin: 0; }
+
+    /* Implementação em degraus pendurados na linha do tempo */
+    .implementacao .linha-tempo { display: block; margin-bottom: 0; }
+    .degraus { grid-template-columns: repeat(var(--colunas), 1fr); gap: 0; }
+    .degrau {
+        flex-direction: column; gap: var(--esp-4);
+        margin-top: calc(var(--esp-5) + var(--i) * 1.4rem);
+        padding: var(--esp-4) var(--esp-4) var(--esp-7);
+        border-left: 1px solid rgba(255, 255, 255, 0.06);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent);
+        min-height: 12rem;
+    }
+    .degrau:first-child { border-left: 0; }
+    .degrau__ponto { display: block; left: 1.25rem; top: calc((var(--esp-5) + var(--i) * 1.4rem) * -1); transform: translate(-50%, -50%); }
+}
+
+@media (min-width: 1200px) {
+    /* Hero com texto à esquerda e pessoa à direita (atrás do texto) */
+    .hero__painel { display: flex; align-items: center; min-height: 54rem; padding-block: 6rem; text-align: left; } /* texto centralizado na altura do painel */
+    .hero__conteudo { justify-items: start; max-width: 36rem; }
+    .hero__texto { max-width: 33rem; }
+    .hero__imagem { position: absolute; inset: auto 0 0 0; margin: 0; z-index: 1; }
+    .hero__imagem img { width: 100%; max-width: none; height: 51rem; object-fit: cover; object-position: 35% 100%; } /* telas médias: pessoa mais à direita, longe do texto */
+}
+
+@media (min-width: 1440px) {
+    .hero__imagem img { object-position: 50% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
+}
+
+/* --- Entrada ao rolar (data-entrada="lado" e data-entrada-grupo="lado") --- */
+[data-entrada], [data-entrada-grupo] > * { --dx: 0px; --dy: var(--deslocamento); }
+:is([data-entrada="esquerda"], [data-entrada-grupo="esquerda"] > *) { --dx: calc(var(--deslocamento) * -1); --dy: 0px; }
+:is([data-entrada="direita"], [data-entrada-grupo="direita"] > *) { --dx: var(--deslocamento); --dy: 0px; }
+:is([data-entrada="nenhuma"], [data-entrada-grupo="nenhuma"] > *) { --dx: 0px; --dy: 0px; }
+.js :is([data-entrada], [data-entrada-grupo] > *) {
+    opacity: 0; filter: blur(var(--desfoque));
+    translate: var(--dx) var(--dy);
+    transition: opacity var(--dur-entrada) var(--ease), translate var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+    transition-delay: var(--atraso, 0ms);
+}
+.js :is([data-entrada], [data-entrada-grupo] > *).entrou { opacity: 1; filter: none; translate: none; }
+
+/* --- Texto que acende letra a letra na rolagem ([data-revelar]) --- */
+.js [data-revelar] .letra { opacity: var(--o, 0.2); transition: opacity 120ms linear; }
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= ÍCONES (sprite) =================
+     Cada ícone é usado com <svg class="icone"><use href="#i-nome"/></svg>. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 2.8l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 17l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z"/></symbol>
+    <symbol id="i-livro" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5M8 7h8"/></symbol>
+    <symbol id="i-ferramenta" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+    <symbol id="i-pasta" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-chave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M17 6l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-camadas" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+    <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M3 20h18M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></symbol>
+    <symbol id="i-funil" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></symbol>
+    <symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-3.5-5.4"/></symbol>
+    <symbol id="i-conversa" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-megafone" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h3l7 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17.5 8.5a5 5 0 0 1 0 7M7 15l1 5h3l-1-4"/></symbol>
+    <symbol id="i-telefone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-caneta" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-rede" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5l-5.6 5.6M12 12l5.6 5.6"/></symbol>
+    <symbol id="i-atualizar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-4M4 3v4h4M4 13a8 8 0 0 0 14.9 4M20 21v-4h-4"/></symbol>
+    <symbol id="i-encaixe" viewBox="0 0 24 24"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></symbol>
+    <symbol id="i-engrenagem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-seta-esquerda" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-globo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-check-duplo" viewBox="0 0 24 24"><path d="M2 12.5l4 4 8-8M10.5 16l.5.5 9-9"/></symbol>
+    <symbol id="i-seta-direita" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H16V3z"/></symbol>
+</svg>
+
+<div class="holofote" aria-hidden="true"></div>
+<div class="desfoque-base" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+<main>
+
+<!-- ================= SEÇÃO 1 · HERO ================= -->
+<section class="hero">
+    <div class="painel painel--brilho-baixo hero__painel">
+        <!-- ORIENTAÇÃO DE COPY · Palavra gigante de fundo ("premium"), em texto para a copy poder trocar, se quiser.
+             Use o nome do plano ou do produto do usuário, de preferência uma palavra só. O tamanho se ajusta sozinho
+             para ocupar a largura toda do painel (JS "Palavra de fundo da hero"). Preserve o data-campo. -->
+        <span class="hero__marca-dagua" aria-hidden="true" data-campo="hero_marca_dagua">premium</span>
+        <svg class="hero__forma" viewBox="0 0 1134 1216" fill="none" aria-hidden="true"><path opacity=".4" d="M881.3 245.3C1091.1-22.8 843.3-18.4 693.2 17.4 607.4 84 384.2 251.2 176.8 387-82.4 556.7 18.6 634.1 23.1 783.7c4.5 149.6 240.9 429.1 278.6 431.9 37.7 2.9 690.7-333.1 810.2-458.5 119.5-125.4-275.8-20.6-559.9 115.5-284.1 136-197.8-87.1-190.7-270.7 7.2-183.6 257.8-21.3 520-356.6z" fill="url(#forma-hero)"/><defs><linearGradient id="forma-hero" x1="1028.3" y1="308.1" x2="-35" y2="753.4" gradientUnits="userSpaceOnUse"><stop stop-color="#6682BE"/><stop offset="1" stop-color="#103687" stop-opacity=".88"/></linearGradient></defs></svg>
+
+        <div class="container">
+            <div class="hero__conteudo">
+                <!-- ORIENTAÇÃO DE TROCA · Logo de exemplo (img/logo.svg, 341 × 42, claro para fundo escuro; também no card de preço).
+                     Use o logo do usuário nas duas posições, sem regenerar uma marca existente. Preserve a proporção e o data-campo. -->
+                <img class="logo-imagem" src="img/logo.svg" width="341" height="42" alt="Sua Marca premium" data-campo="logo">
+                <h1 class="hero__titulo" data-campo="hero_titulo">Seu <i class="grifo">negócio digital</i> pronto para vender, implementado por <i class="grifo">especialistas da nossa equipe.</i></h1>
+                <p class="hero__texto" data-campo="hero_subtitulo">Nossa equipe configura e entrega a estrutura do seu negócio funcionando. Você ainda conta com mentoria exclusiva e um grupo VIP com especialistas. E, se já empreende, pode usar as horas de implementação para melhorar o negócio que já tem.</p>
+                <a class="botao botao--principal hero__botao" href="#" data-checkout data-campo="botao_texto_1">Quero o Programa Premium</a>
+            </div>
+        </div>
+
+        <!-- ORIENTAÇÃO DE TROCA · Homem ilustrativo gerado com IA (fundo transparente).
+             Arquivos: img/hero-pessoa.webp (computador, 1920 × 820, pessoa no terço direito, fica atrás do texto)
+             e img/hero-pessoa-celular.webp (celular e tablet, 979 × 799, pessoa centralizada abaixo do texto).
+             Para personalizar, siga gerar-imagens.md desta pasta. Pode usar foto pronta ou gerar/adaptar com IA,
+             se desejar; para pessoa real, usar referência e autorização, preservando identidade. Confirme apenas
+             o que ainda faltar. Preserve proporção, transparência, data-campo e as duas versões; confira o resultado na página. -->
+        <picture class="hero__imagem">
+            <source media="(min-width: 1200px)" srcset="img/hero-pessoa.webp" width="1920" height="820" data-campo="hero_imagem">
+            <img src="img/hero-pessoa-celular.webp" width="979" height="799" alt="Homem de colete azul sorrindo enquanto olha para o celular" fetchpriority="high" data-campo="hero_imagem_celular">
+        </picture>
+
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 372 44" fill="none"><path d="M25.8 43.1c36.3-2.9 59.8-11.9 80.4-20.9C131.4 11.4 152.2.5 187 .5c40.1 0 60.7 10.9 84.1 21.8 19.2 8.9 40.2 17.9 75.3 20.8z" fill="currentColor" stroke="url(#divisor-borda)"/><path class="divisor__seta" d="M174 15.7l12.1 12.2 12.1-12.2" stroke="var(--cor-principal-clara)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="divisor-borda" x1="186" y1="0" x2="186" y2="41.5" gradientUnits="userSpaceOnUse"><stop stop-color="#8CA7F4"/><stop offset="1" stop-color="#8CA7F4" stop-opacity="0"/></linearGradient></defs></svg></div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 2 · DUAS POSSIBILIDADES ================= -->
+<section class="secao possibilidades">
+    <div class="container">
+        <header class="cabecalho-secao">
+            <div class="cabecalho-secao__titulo" data-entrada="esquerda">
+                <span class="tag"><span data-campo="possibilidades_tag">Duas possibilidades</span></span>
+                <h2 class="titulo" data-campo="possibilidades_titulo">Um programa, duas possibilidades. <i class="grifo">Você escolhe como usar.</i></h2>
+            </div>
+            <p class="texto" data-entrada="direita" data-campo="possibilidades_subtitulo">O Programa Premium foi criado para quem quer resultado sem precisar implementar sozinho. E o melhor: você decide como usar as suas horas de implementação com a nossa equipe.</p>
+        </header>
+
+        <article class="possibilidade" data-entrada>
+            <span class="possibilidade__numero" aria-hidden="true">01</span>
+            <div class="possibilidade__corpo">
+                <span class="tag"><span data-campo="possibilidades_rotulo_1">Possibilidade 1</span></span>
+                <h3 class="possibilidade__titulo" data-campo="possibilidades_item_titulo_1">Montar um negócio digital do zero</h3>
+                <p class="possibilidade__texto" data-campo="possibilidades_item_texto_1">Nossa equipe configura toda a operação: funil de vendas, CRM, anúncios, páginas e automações. Você recebe o negócio pronto para operar e crescer.</p>
+            </div>
+        </article>
+        <article class="possibilidade" data-entrada>
+            <span class="possibilidade__numero" aria-hidden="true">02</span>
+            <div class="possibilidade__corpo">
+                <span class="tag"><span data-campo="possibilidades_rotulo_2">Possibilidade 2</span></span>
+                <h3 class="possibilidade__titulo" data-campo="possibilidades_item_titulo_2">Melhorar o negócio que você já tem</h3>
+                <p class="possibilidade__texto" data-campo="possibilidades_item_texto_2">Se você já tem um negócio, pode usar as horas de implementação para organizar a operação: CRM, atendimento, automações de acompanhamento, integrações técnicas e soluções sob medida para o seu mercado.</p>
+            </div>
+        </article>
+
+        <p class="possibilidades__destaque" data-entrada data-campo="possibilidades_destaque">Você pode <i class="grifo">combinar as duas possibilidades</i> dentro do seu limite de horas de implementação.</p>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 3 · PERFIS ================= -->
+<section class="perfis">
+    <div class="painel painel--brilho-cima perfis__painel">
+        <div class="divisor divisor--topo" aria-hidden="true"><svg viewBox="0 0 372 44" fill="none"><path d="M25.8 43.1c36.3-2.9 59.8-11.9 80.4-20.9C131.4 11.4 152.2.5 187 .5c40.1 0 60.7 10.9 84.1 21.8 19.2 8.9 40.2 17.9 75.3 20.8z" fill="currentColor" stroke="url(#divisor-borda)"/><path class="divisor__seta" d="M174 15.7l12.1 12.2 12.1-12.2" stroke="var(--cor-principal-clara)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="container">
+            <header class="cabecalho-secao cabecalho-secao--centro" data-entrada>
+                <div class="cabecalho-secao__titulo">
+                    <span class="tag"><span data-campo="perfis_tag">Perfis</span></span>
+                    <h2 class="titulo" data-campo="perfis_titulo">O <i class="grifo">Programa Premium</i> foi desenhado para estes perfis</h2>
+                </div>
+                <p class="texto" data-campo="perfis_subtitulo">Se você se identifica com um destes perfis, o Programa Premium foi pensado para você.</p>
+            </header>
+
+            <!-- ORIENTAÇÃO DE TROCA · Fotos ilustrativas dos 5 perfis (img/perfil-1.webp a perfil-5.webp, 435 × 325).
+                 Para personalizar, siga gerar-imagens.md desta pasta. Pode usar foto pronta ou gerar/adaptar com IA;
+                 para pessoa real, usar referência e autorização. Troque as 5 juntas, no mesmo estilo e proporção, e preserve os data-campo. -->
+            <div class="carrossel" data-carrossel aria-roledescription="carrossel" aria-label="Perfis para quem o programa foi pensado">
+                <div class="carrossel__palco">
+                    <article class="perfil">
+                        <span class="perfil__aba" data-campo="perfis_rotulo_1">Perfil 1</span>
+                        <img class="perfil__foto" src="img/perfil-1.webp" width="435" height="325" alt="Pessoa trabalhando concentrada no computador" loading="lazy" data-campo="perfis_imagem_1">
+                        <h3 class="perfil__titulo" data-campo="perfis_item_titulo_1">Empreendedor que quer investir</h3>
+                        <p class="perfil__texto" data-campo="perfis_item_texto_1">Tem capital para investir e quer ganhar tempo. Prefere receber o negócio pronto, com toda a implementação feita por profissionais, para começar a operar o quanto antes.</p>
+                    </article>
+                    <article class="perfil">
+                        <span class="perfil__aba" data-campo="perfis_rotulo_2">Perfil 2</span>
+                        <img class="perfil__foto" src="img/perfil-2.webp" width="435" height="325" alt="Empresário em reunião no escritório" loading="lazy" data-campo="perfis_imagem_2">
+                        <h3 class="perfil__titulo" data-campo="perfis_item_titulo_2">Empresário que quer organizar o próprio negócio</h3>
+                        <p class="perfil__texto" data-campo="perfis_item_texto_2">Já tem uma empresa e quer melhorar a operação: CRM, automações de vendas e um atendimento mais rápido. Prefere que especialistas cuidem de toda a parte técnica.</p>
+                    </article>
+                    <article class="perfil">
+                        <span class="perfil__aba" data-campo="perfis_rotulo_3">Perfil 3</span>
+                        <img class="perfil__foto" src="img/perfil-3.webp" width="435" height="325" alt="Mulher de braços cruzados em um café" loading="lazy" data-campo="perfis_imagem_3">
+                        <h3 class="perfil__titulo" data-campo="perfis_item_titulo_3">Quem busca um modelo mais acessível</h3>
+                        <p class="perfil__texto" data-campo="perfis_item_texto_3">Compara com modelos de negócio tradicionais, que exigem muito mais investimento, e enxerga o Premium como uma opção acessível e 100% digital.</p>
+                    </article>
+                    <article class="perfil">
+                        <span class="perfil__aba" data-campo="perfis_rotulo_4">Perfil 4</span>
+                        <img class="perfil__foto" src="img/perfil-4.webp" width="435" height="325" alt="Profissional lendo documentos no escritório" loading="lazy" data-campo="perfis_imagem_4">
+                        <h3 class="perfil__titulo" data-campo="perfis_item_titulo_4">Profissional de alto cargo</h3>
+                        <p class="perfil__texto" data-campo="perfis_item_texto_4">Ganha bem no emprego e quer montar uma operação digital paralela sem largar o cargo. Precisa que alguém implemente enquanto mantém a rotina.</p>
+                    </article>
+                    <article class="perfil">
+                        <span class="perfil__aba" data-campo="perfis_rotulo_5">Perfil 5</span>
+                        <img class="perfil__foto" src="img/perfil-5.webp" width="435" height="325" alt="Mulher usando um tablet no escritório" loading="lazy" data-campo="perfis_imagem_5">
+                        <h3 class="perfil__titulo" data-campo="perfis_item_titulo_5">Líder experiente</h3>
+                        <p class="perfil__texto" data-campo="perfis_item_texto_5">Já atua no mercado digital e quer uma estrutura pronta, com suporte profissional de alto nível, para crescer mais rápido.</p>
+                    </article>
+                </div>
+                <div class="carrossel__controles">
+                    <button class="carrossel__seta" type="button" data-anterior aria-label="Perfil anterior"><svg class="icone" aria-hidden="true"><use href="#i-seta-esquerda"/></svg></button>
+                    <button class="carrossel__seta" type="button" data-proximo aria-label="Próximo perfil"><svg class="icone" aria-hidden="true"><use href="#i-seta-direita"/></svg></button>
+                </div>
+                <div class="carrossel__pontos"></div>
+            </div>
+        </div>
+        <div class="divisor" aria-hidden="true"><svg viewBox="0 0 372 44" fill="none"><path d="M25.8 43.1c36.3-2.9 59.8-11.9 80.4-20.9C131.4 11.4 152.2.5 187 .5c40.1 0 60.7 10.9 84.1 21.8 19.2 8.9 40.2 17.9 75.3 20.8z" fill="currentColor" stroke="url(#divisor-borda)"/><path d="M174 15.7l12.1 12.2 12.1-12.2" stroke="var(--cor-principal-clara)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 4 · BASE DO PROGRAMA ================= -->
+<section class="secao base">
+    <div class="container">
+        <header class="cabecalho-secao">
+            <div class="cabecalho-secao__titulo" data-entrada="esquerda">
+                <span class="tag"><span data-campo="base_tag">O programa</span></span>
+                <h2 class="titulo" data-campo="base_titulo">Tudo o que o Programa Essencial entrega já <i class="grifo">está incluído no Premium</i></h2>
+            </div>
+            <p class="texto" data-entrada="direita" data-campo="base_subtitulo">O Programa Premium inclui a base completa do Programa Essencial, com 12 meses de acesso a todos os entregáveis:</p>
+        </header>
+
+        <div class="base__vitrine moldura" style="--raio-r: var(--raio-painel)">
+            <div class="base__cards" data-entrada-grupo>
+                <article class="card base__card">
+                    <span class="icone-redondo"><svg class="icone" aria-hidden="true"><use href="#i-livro"/></svg></span>
+                    <h3 data-campo="base_item_titulo_1">Educacional</h3>
+                    <p data-campo="base_item_texto_1">Todos os cursos da plataforma (iniciante, intermediário e avançado) + mentorias ao vivo por 12 meses</p>
+                </article>
+                <article class="card base__card">
+                    <span class="icone-redondo"><svg class="icone" aria-hidden="true"><use href="#i-ferramenta"/></svg></span>
+                    <h3 data-campo="base_item_titulo_2">Ferramentas</h3>
+                    <p data-campo="base_item_texto_2">Acesso completo por 12 meses a todas as ferramentas e modelos prontos</p>
+                </article>
+                <article class="card base__card">
+                    <span class="icone-redondo"><svg class="icone" aria-hidden="true"><use href="#i-pasta"/></svg></span>
+                    <h3 data-campo="base_item_titulo_3">Materiais</h3>
+                    <p data-campo="base_item_texto_3">Biblioteca de modelos, roteiros e planilhas para usar no dia a dia</p>
+                </article>
+                <article class="card base__card">
+                    <span class="icone-redondo"><svg class="icone" aria-hidden="true"><use href="#i-chave"/></svg></span>
+                    <h3 data-campo="base_item_titulo_4">Ativação</h3>
+                    <p data-campo="base_item_texto_4">12 meses inclusos, sem custo adicional</p>
+                </article>
+                <article class="card base__card">
+                    <span class="icone-redondo"><svg class="icone" aria-hidden="true"><use href="#i-camadas"/></svg></span>
+                    <h3 data-campo="base_item_titulo_5">Estrutura completa</h3>
+                    <p data-campo="base_item_texto_5">Funis, anúncios, CRM e materiais prontos por 12 meses</p>
+                </article>
+                <article class="card base__card">
+                    <span class="icone-redondo"><svg class="icone" aria-hidden="true"><use href="#i-video"/></svg></span>
+                    <h3 data-campo="base_item_titulo_6">Eventos ao vivo</h3>
+                    <p data-campo="base_item_texto_6">Suporte, treinamentos e workshops por 12 meses</p>
+                </article>
+                <article class="card base__card">
+                    <span class="icone-redondo"><svg class="icone" aria-hidden="true"><use href="#i-grafico"/></svg></span>
+                    <h3 data-campo="base_item_titulo_7">Crescimento</h3>
+                    <p data-campo="base_item_texto_7">Sem limite de crescimento dentro do programa</p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 5 · DIFERENCIAIS ================= -->
+<section class="secao secao--escura diferenciais">
+    <div class="container">
+        <h2 class="titulo diferenciais__titulo" data-revelar data-campo="diferenciais_titulo">Além de tudo isso, o Premium entrega <i class="grifo">três camadas exclusivas de valor</i></h2>
+
+        <div class="diferenciais__lista">
+            <article class="diferencial moldura" style="--i: 0">
+                <div class="diferencial__midia">
+                    <!-- ORIENTAÇÃO DE TROCA · Mentoria ao vivo (img/diferencial-1.webp, 541 × 342): cena ilustrativa gerada com IA, com personagens fictícios.
+                         Pode usar foto do especialista do usuário ou gerar/adaptar com IA; para pessoa real, usar referência e autorização.
+                         Siga gerar-imagens.md desta pasta; preserve a proporção e o data-campo. -->
+                    <img src="img/diferencial-1.webp" width="541" height="342" alt="Ilustração de mentoria ao vivo com mentor e dois participantes em videochamada" loading="lazy" data-campo="diferenciais_imagem_1">
+
+                </div>
+                <div class="diferencial__corpo">
+                    <span class="tag" style="justify-self: start"><span data-campo="diferenciais_rotulo_1">Diferencial 1</span></span>
+                    <h3 class="diferencial__titulo" data-campo="diferenciais_item_titulo_1">Mentoria mensal exclusiva</h3>
+                    <p class="diferencial__texto" data-campo="diferenciais_item_texto_1">Sessões de mentoria ao vivo, só para alunos Premium. Conduzidas pelos especialistas da nossa equipe, com foco em estratégia, otimização de resultados e tendências do mercado.</p>
+                    <div class="diferencial__infos" data-campo="diferenciais_infos_1">
+                        <span class="chip-info"><b>Frequência:</b> mensal</span>
+                        <span class="chip-info"><b>Duração:</b> 6 meses a partir da compra</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="diferencial moldura" style="--i: 1">
+                <div class="diferencial__midia">
+                    <!-- ORIENTAÇÃO DE TROCA · Grupo VIP (img/diferencial-2.webp, 541 × 416): retratos ilustrativos gerados com IA, sem etiquetas de cargos.
+                         Use fotos da equipe do usuário (com autorização) ou avatares gerados/adaptados com IA, sem assumir identidade de ninguém.
+                         Siga gerar-imagens.md desta pasta; preserve a proporção e o data-campo. -->
+                    <img src="img/diferencial-2.webp" width="541" height="416" alt="Quatro retratos ilustrativos de especialistas" loading="lazy" data-campo="diferenciais_imagem_2">
+
+                </div>
+                <div class="diferencial__corpo">
+                    <span class="tag" style="justify-self: start"><span data-campo="diferenciais_rotulo_2">Diferencial 2</span></span>
+                    <h3 class="diferencial__titulo" data-campo="diferenciais_item_titulo_2">Grupo VIP com especialistas</h3>
+                    <p class="diferencial__texto" data-campo="diferenciais_item_texto_2">Grupo exclusivo e restrito com alunos Premium e especialistas de várias áreas: estratégia, copywriting, tráfego, automação, funis, CRM e vendas. Networking de alto nível, respostas rápidas e acesso direto a quem decide.</p>
+                    <div class="diferencial__infos" data-campo="diferenciais_infos_2">
+                        <span class="chip-info"><b>Duração:</b> 6 meses a partir da compra</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="diferencial moldura" style="--i: 2">
+                <div class="diferencial__midia">
+                    <!-- ORIENTAÇÃO DE TROCA · Ilustração de exemplo da implementação (img/diferencial-3.svg, 543 × 468, fundo transparente):
+                         símbolo da marca no centro e ferramentas em volta. Pode trocar pelo símbolo da marca do usuário
+                         e pelas ferramentas que ele usa. Siga gerar-imagens.md desta pasta; preserve a proporção e o data-campo. -->
+                    <img src="img/diferencial-3.svg" width="543" height="468" alt="Ferramentas conectadas em volta do símbolo da marca" loading="lazy" data-campo="diferenciais_imagem_3">
+
+                </div>
+                <div class="diferencial__corpo">
+                    <span class="tag" style="justify-self: start"><span data-campo="diferenciais_rotulo_3">Diferencial 3</span></span>
+                    <h3 class="diferencial__titulo" data-campo="diferenciais_item_titulo_3">Implementação feita pela nossa equipe</h3>
+                    <p class="diferencial__texto" data-campo="diferenciais_item_texto_3">Nossa equipe implementa toda a estrutura técnica e operacional para você. Pode ser para montar um negócio do zero, para melhorar o que você já tem ou para combinar as duas coisas. Você pede, a equipe executa e entrega funcionando. São 27 horas de trabalho com desenvolvedores e especialistas, distribuídas ao longo de 6 meses.</p>
+                    <div class="diferencial__infos" data-campo="diferenciais_infos_3">
+                        <span class="chip-info"><b>Prazo:</b> até 6 meses a partir da compra</span>
+                        <span class="chip-info"><b>Dinâmica:</b> você pede, a equipe implementa e entrega funcionando</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 6 · IMPLEMENTAÇÃO ================= -->
+<section class="secao secao--escura implementacao">
+    <div class="container">
+        <header class="cabecalho-secao">
+            <div class="cabecalho-secao__titulo" data-entrada="esquerda">
+                <span class="tag"><span data-campo="implementacao_tag">Implementação</span></span>
+                <h2 class="titulo" data-campo="implementacao_titulo">Você pede. A nossa equipe <i class="grifo">entrega funcionando.</i></h2>
+            </div>
+            <p class="texto" data-entrada="direita" data-campo="implementacao_subtitulo">As horas de implementação podem ser usadas para montar um negócio do zero, melhorar o negócio que você já tem ou combinar as duas coisas.</p>
+        </header>
+
+        <div class="implementacao__grupo" data-linha-tempo>
+            <h3 class="implementacao__grupo-titulo" data-campo="implementacao_grupo_1">Para um negócio novo:</h3>
+            <div class="linha-tempo" aria-hidden="true"><span class="linha-tempo__trilho"></span><span class="linha-tempo__progresso"></span></div>
+            <ul class="degraus" style="--colunas: 7">
+                <li class="degrau" style="--i: 0"><span class="degrau__ponto"></span><svg class="icone" aria-hidden="true"><use href="#i-funil"/></svg><span data-campo="implementacao_item_1">Configuração completa do funil de vendas</span></li>
+                <li class="degrau" style="--i: 1"><span class="degrau__ponto"></span><svg class="icone" aria-hidden="true"><use href="#i-pessoas"/></svg><span data-campo="implementacao_item_2">Configuração e personalização do CRM</span></li>
+                <li class="degrau" style="--i: 2"><span class="degrau__ponto"></span><svg class="icone" aria-hidden="true"><use href="#i-conversa"/></svg><span data-campo="implementacao_item_3">Criação dos atendimentos automáticos</span></li>
+                <li class="degrau" style="--i: 3"><span class="degrau__ponto"></span><svg class="icone" aria-hidden="true"><use href="#i-alvo"/></svg><span data-campo="implementacao_item_4">Criação das contas de anúncio e configuração do pixel</span></li>
+                <li class="degrau" style="--i: 4"><span class="degrau__ponto"></span><svg class="icone" aria-hidden="true"><use href="#i-megafone"/></svg><span data-campo="implementacao_item_5">Criação das primeiras campanhas de tráfego</span></li>
+                <li class="degrau" style="--i: 5"><span class="degrau__ponto"></span><svg class="icone" aria-hidden="true"><use href="#i-telefone"/></svg><span data-campo="implementacao_item_6">Configuração do WhatsApp oficial da empresa</span></li>
+                <li class="degrau" style="--i: 6"><span class="degrau__ponto"></span><svg class="icone" aria-hidden="true"><use href="#i-caneta"/></svg><span data-campo="implementacao_item_7">Personalização de páginas e materiais de marketing</span></li>
+            </ul>
+        </div>
+
+        <div class="implementacao__grupo" data-linha-tempo>
+            <h3 class="implementacao__grupo-titulo" data-campo="implementacao_grupo_2">Para o negócio que você já tem:</h3>
+            <div class="linha-tempo" aria-hidden="true"><span class="linha-tempo__trilho"></span><span class="linha-tempo__progresso"></span></div>
+            <ul class="degraus" style="--colunas: 5">
+                <li class="degrau" style="--i: 0"><span class="degrau__ponto"></span><svg class="icone" aria-hidden="true"><use href="#i-rede"/></svg><span data-campo="implementacao_item_8">Implantação de um CRM ajustado ao seu mercado</span></li>
+                <li class="degrau" style="--i: 1"><span class="degrau__ponto"></span><svg class="icone" aria-hidden="true"><use href="#i-atualizar"/></svg><span data-campo="implementacao_item_9">Automações de atendimento, acompanhamento e nutrição de contatos</span></li>
+                <li class="degrau" style="--i: 2"><span class="degrau__ponto"></span><svg class="icone" aria-hidden="true"><use href="#i-encaixe"/></svg><span data-campo="implementacao_item_10">Integrações técnicas (WhatsApp, plataformas de pagamento, e-mail marketing)</span></li>
+                <li class="degrau" style="--i: 3"><span class="degrau__ponto"></span><svg class="icone" aria-hidden="true"><use href="#i-engrenagem"/></svg><span data-campo="implementacao_item_11">Fluxos personalizados para vendas, suporte ou processos internos</span></li>
+                <li class="degrau" style="--i: 4"><span class="degrau__ponto"></span><svg class="icone" aria-hidden="true"><use href="#i-estrela"/></svg><span data-campo="implementacao_item_12">Soluções sob medida dentro do programa</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 7 · COMPARATIVO ================= -->
+<section class="secao comparativo">
+    <div class="divisor divisor--topo" aria-hidden="true"><svg viewBox="0 0 372 44" fill="none"><path d="M25.8 43.1c36.3-2.9 59.8-11.9 80.4-20.9C131.4 11.4 152.2.5 187 .5c40.1 0 60.7 10.9 84.1 21.8 19.2 8.9 40.2 17.9 75.3 20.8z" fill="var(--cor-fundo-escuro)" stroke="url(#divisor-borda)"/><path class="divisor__seta" d="M174 15.7l12.1 12.2 12.1-12.2" stroke="var(--cor-principal-clara)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="container">
+        <header class="cabecalho-secao cabecalho-secao--centro" data-entrada>
+            <div class="cabecalho-secao__titulo">
+                <span class="tag"><span data-campo="comparativo_tag">Compare</span></span>
+                <h2 class="titulo" data-campo="comparativo_titulo">Outras empresas <i class="grifo">x</i> Sua Marca</h2>
+                <p class="texto" data-campo="comparativo_subtitulo">Muita gente entrega curso e ferramenta e deixa você sozinho na hora de colocar para rodar. Aqui, a equipe põe a mão na massa com você.</p>
+            </div>
+        </header>
+
+        <div class="comparativo__tabela moldura" data-entrada>
+            <div class="tabela-rolagem">
+                <table class="tabela">
+                    <colgroup><col><col><col class="tabela__destaque"></colgroup>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-campo="comparativo_coluna_1">O que você recebe</th>
+                            <th scope="col"><span class="tabela__plano"><img src="img/icone-outras-empresas.svg" width="186" height="186" alt="" loading="lazy" data-campo="comparativo_icone_1"><span data-campo="comparativo_coluna_2">Outras empresas</span></span></th>
+                            <th scope="col" class="tabela__coluna-destaque"><span class="tabela__plano"><img src="img/icone-sua-marca.svg" width="186" height="186" alt="" loading="lazy" data-campo="comparativo_icone_2"><span data-campo="comparativo_coluna_3">Sua Marca</span></span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td data-campo="comparativo_criterio_1">Cursos e aulas gravadas</td><td><span class="sim" aria-label="Sim"><svg class="icone"><use href="#i-check"/></svg></span></td><td class="tabela__coluna-destaque"><span class="sim" aria-label="Sim"><svg class="icone"><use href="#i-check"/></svg></span></td></tr>
+                        <tr><td data-campo="comparativo_criterio_2">Ferramentas e modelos prontos</td><td><span class="sim" aria-label="Sim"><svg class="icone"><use href="#i-check"/></svg></span></td><td class="tabela__coluna-destaque"><span class="sim" aria-label="Sim"><svg class="icone"><use href="#i-check"/></svg></span></td></tr>
+                        <tr><td data-campo="comparativo_criterio_3">Suporte com resposta rápida</td><td><span class="nao" aria-label="Não"><svg class="icone"><use href="#i-x"/></svg></span></td><td class="tabela__coluna-destaque"><span class="sim" aria-label="Sim"><svg class="icone"><use href="#i-check"/></svg></span></td></tr>
+                        <tr><td data-campo="comparativo_criterio_4">Mentoria mensal ao vivo com especialistas</td><td><span class="nao" aria-label="Não"><svg class="icone"><use href="#i-x"/></svg></span></td><td class="tabela__coluna-destaque"><span class="sim" aria-label="Sim"><svg class="icone"><use href="#i-check"/></svg></span></td></tr>
+                        <tr><td data-campo="comparativo_criterio_5">Grupo VIP com especialistas de várias áreas</td><td><span class="nao" aria-label="Não"><svg class="icone"><use href="#i-x"/></svg></span></td><td class="tabela__coluna-destaque"><span class="sim" aria-label="Sim"><svg class="icone"><use href="#i-check"/></svg></span></td></tr>
+                        <tr><td data-campo="comparativo_criterio_6">Implementação feita pela equipe</td><td><span class="nao" aria-label="Não"><svg class="icone"><use href="#i-x"/></svg></span></td><td class="tabela__coluna-destaque"><span class="sim" aria-label="Sim"><svg class="icone"><use href="#i-check"/></svg></span></td></tr>
+                        <tr><td data-campo="comparativo_criterio_7">Entrega funcionando, não só orientação</td><td><span class="nao" aria-label="Não"><svg class="icone"><use href="#i-x"/></svg></span></td><td class="tabela__coluna-destaque"><span class="sim" aria-label="Sim"><svg class="icone"><use href="#i-check"/></svg></span></td></tr>
+                        <tr><td data-campo="comparativo_criterio_8">Soluções sob medida para o seu negócio</td><td><span class="nao" aria-label="Não"><svg class="icone"><use href="#i-x"/></svg></span></td><td class="tabela__coluna-destaque"><span class="sim" aria-label="Sim"><svg class="icone"><use href="#i-check"/></svg></span></td></tr>
+                        <tr><td data-campo="comparativo_criterio_9">Garantia incondicional de 7 dias</td><td><span class="nao" aria-label="Não"><svg class="icone"><use href="#i-x"/></svg></span></td><td class="tabela__coluna-destaque"><span class="sim" aria-label="Sim"><svg class="icone"><use href="#i-check"/></svg></span></td></tr>
+                        <tr><td data-campo="comparativo_criterio_10">Contratar a equipe depois da implementação</td><td><span class="nao" aria-label="Não"><svg class="icone"><use href="#i-x"/></svg></span></td><td class="tabela__coluna-destaque"><span class="sim" aria-label="Sim"><svg class="icone"><use href="#i-check"/></svg></span><span class="selo-exclusivo" data-campo="comparativo_selo">EXCLUSIVO</span></td></tr>
+                        <tr><td data-campo="comparativo_criterio_11">Modelo de trabalho</td><td data-campo="comparativo_modelo_1">Você implementa sozinho</td><td class="tabela__coluna-destaque" data-campo="comparativo_modelo_2">A equipe implementa com você</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 8 · CAMINHOS DEPOIS DA IMPLEMENTAÇÃO ================= -->
+<section class="secao caminhos">
+    <div class="container">
+        <header class="cabecalho-secao cabecalho-secao--centro" data-entrada>
+            <div class="cabecalho-secao__titulo">
+                <span class="tag"><span data-campo="caminhos_tag">Depois da implementação</span></span>
+                <h2 class="titulo" data-campo="caminhos_titulo">O que acontece depois que a implementação é concluída</h2>
+            </div>
+            <p class="texto" data-campo="caminhos_subtitulo">Com toda a operação implementada e funcionando, você tem três caminhos para continuar:</p>
+        </header>
+
+        <div class="caminhos__vitrine moldura" style="--raio-r: var(--raio-painel)">
+            <!-- Cenas animadas dos três caminhos (HTML e CSS, sem imagem): os três cartões empilhados, o do caminho
+                 acende e as etiquetas aparecem uma a uma, em loop enquanto a cena está na tela ([data-sequencia]).
+                 Para trocar os textos, edite os cartões de cada .cena-caminho (os três se repetem nas três cenas). -->
+            <div class="caminhos__lista" data-entrada-grupo>
+                <article class="card caminho">
+                    <div class="cena-caminho" data-sequencia="600,500,350,350" data-campo="caminhos_cena_1">
+                        <div class="cartao-caminho cartao-caminho--destaque" data-etapa="1"><span class="cartao-caminho__icone"><svg class="icone" aria-hidden="true"><use href="#i-estrela"/></svg></span><span class="cartao-caminho__corpo"><strong>Tudo pronto</strong><span class="cartao-caminho__tags"><span class="cartao-caminho__tag" data-etapa="2"><svg class="icone" aria-hidden="true"><use href="#i-check-duplo"/></svg>Aulas</span><span class="cartao-caminho__tag" data-etapa="3"><svg class="icone" aria-hidden="true"><use href="#i-check-duplo"/></svg>Suporte</span><span class="cartao-caminho__tag" data-etapa="4"><svg class="icone" aria-hidden="true"><use href="#i-check-duplo"/></svg>Ferramentas</span></span></span></div>
+                        <div class="cartao-caminho" aria-hidden="true"><span class="cartao-caminho__icone"><svg class="icone" aria-hidden="true"><use href="#i-globo"/></svg></span><span class="cartao-caminho__corpo"><strong>Equipe externa</strong><span class="cartao-caminho__tags"><span class="cartao-caminho__tag">Ajustes</span><span class="cartao-caminho__tag">Adaptações</span><span class="cartao-caminho__tag">Automações</span></span></span></div>
+                        <div class="cartao-caminho" aria-hidden="true"><span class="cartao-caminho__icone"><svg class="icone" aria-hidden="true"><use href="#i-pessoa"/></svg></span><span class="cartao-caminho__corpo"><strong>Equipe interna</strong><span class="cartao-caminho__tags"><span class="cartao-caminho__tag">Acompanhamento</span><span class="cartao-caminho__tag">Ajustes</span><span class="cartao-caminho__tag">Novas automações</span></span></span></div>
+                    </div>
+                    <span class="caminho__rotulo" data-campo="caminhos_rotulo_1">Caminho 01</span>
+                    <h3 class="caminho__titulo" data-campo="caminhos_item_titulo_1">Seguir com o programa</h3>
+                    <p class="caminho__texto" data-campo="caminhos_item_texto_1">Com tudo pronto e rodando, você segue usando o programa completo: aulas, tutoriais, sessões de suporte, ferramentas e comunidade. Você aprende a manter, otimizar e escalar a operação sozinho.</p>
+                </article>
+                <article class="card caminho">
+                    <div class="cena-caminho" data-sequencia="600,500,350,350" data-campo="caminhos_cena_2">
+                        <div class="cartao-caminho" aria-hidden="true"><span class="cartao-caminho__icone"><svg class="icone" aria-hidden="true"><use href="#i-estrela"/></svg></span><span class="cartao-caminho__corpo"><strong>Tudo pronto</strong><span class="cartao-caminho__tags"><span class="cartao-caminho__tag">Aulas</span><span class="cartao-caminho__tag">Suporte</span><span class="cartao-caminho__tag">Ferramentas</span></span></span></div>
+                        <div class="cartao-caminho cartao-caminho--destaque" data-etapa="1"><span class="cartao-caminho__icone"><svg class="icone" aria-hidden="true"><use href="#i-globo"/></svg></span><span class="cartao-caminho__corpo"><strong>Equipe externa</strong><span class="cartao-caminho__tags"><span class="cartao-caminho__tag" data-etapa="2"><svg class="icone" aria-hidden="true"><use href="#i-check-duplo"/></svg>Ajustes</span><span class="cartao-caminho__tag" data-etapa="3"><svg class="icone" aria-hidden="true"><use href="#i-check-duplo"/></svg>Adaptações</span><span class="cartao-caminho__tag" data-etapa="4"><svg class="icone" aria-hidden="true"><use href="#i-check-duplo"/></svg>Automações</span></span></span></div>
+                        <div class="cartao-caminho" aria-hidden="true"><span class="cartao-caminho__icone"><svg class="icone" aria-hidden="true"><use href="#i-pessoa"/></svg></span><span class="cartao-caminho__corpo"><strong>Equipe interna</strong><span class="cartao-caminho__tags"><span class="cartao-caminho__tag">Acompanhamento</span><span class="cartao-caminho__tag">Ajustes</span><span class="cartao-caminho__tag">Novas automações</span></span></span></div>
+                    </div>
+                    <span class="caminho__rotulo" data-campo="caminhos_rotulo_2">Caminho 02</span>
+                    <h3 class="caminho__titulo" data-campo="caminhos_item_titulo_2">Contratar profissionais externos</h3>
+                    <p class="caminho__texto" data-campo="caminhos_item_texto_2">Você tem liberdade total para contratar qualquer empresa ou profissional do mercado para continuar o projeto, fazer ajustes, criar novas automações ou expandir a operação.</p>
+                </article>
+                <article class="card caminho">
+                    <div class="cena-caminho" data-sequencia="600,500,350,350,450" data-campo="caminhos_cena_3">
+                        <div class="cartao-caminho" aria-hidden="true"><span class="cartao-caminho__icone"><svg class="icone" aria-hidden="true"><use href="#i-estrela"/></svg></span><span class="cartao-caminho__corpo"><strong>Tudo pronto</strong><span class="cartao-caminho__tags"><span class="cartao-caminho__tag">Aulas</span><span class="cartao-caminho__tag">Suporte</span><span class="cartao-caminho__tag">Ferramentas</span></span></span></div>
+                        <div class="cartao-caminho" aria-hidden="true"><span class="cartao-caminho__icone"><svg class="icone" aria-hidden="true"><use href="#i-globo"/></svg></span><span class="cartao-caminho__corpo"><strong>Equipe externa</strong><span class="cartao-caminho__tags"><span class="cartao-caminho__tag">Ajustes</span><span class="cartao-caminho__tag">Adaptações</span><span class="cartao-caminho__tag">Automações</span></span></span></div>
+                        <div class="cartao-caminho cartao-caminho--destaque" data-etapa="1"><span class="cartao-caminho__selo" data-etapa="5"><svg class="icone" aria-hidden="true"><use href="#i-estrela"/></svg>Exclusivo Premium</span><span class="cartao-caminho__icone"><svg class="icone" aria-hidden="true"><use href="#i-pessoa"/></svg></span><span class="cartao-caminho__corpo"><strong>Equipe interna</strong><span class="cartao-caminho__tags"><span class="cartao-caminho__tag" data-etapa="2"><svg class="icone" aria-hidden="true"><use href="#i-check-duplo"/></svg>Acompanhamento</span><span class="cartao-caminho__tag" data-etapa="3"><svg class="icone" aria-hidden="true"><use href="#i-check-duplo"/></svg>Ajustes</span><span class="cartao-caminho__tag" data-etapa="4"><svg class="icone" aria-hidden="true"><use href="#i-check-duplo"/></svg>Novas automações</span></span></span></div>
+                    </div>
+                    <span class="caminho__rotulo" data-campo="caminhos_rotulo_3">Caminho 03</span>
+                    <h3 class="caminho__titulo" data-campo="caminhos_item_titulo_3">Contratar a nossa equipe (exclusivo Premium)</h3>
+                    <p class="caminho__texto" data-campo="caminhos_item_texto_3">Só alunos Premium podem contratar a nossa equipe para acompanhamento e implementação contínua. Essa opção não está disponível nos outros planos.</p>
+                </article>
+            </div>
+        </div>
+
+        <p class="aviso" data-entrada>
+            <svg class="icone" aria-hidden="true"><use href="#i-megafone"/></svg>
+            <span data-campo="caminhos_aviso">Mesmo que você já tenha usado todas as horas de implementação, a mentoria mensal exclusiva e o grupo VIP com especialistas continuam ativos durante os 6 meses completos a partir da data da compra.</span>
+        </p>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 9 · INVESTIMENTO E GARANTIA ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     Os botões de compra e de contato usam os links do CONFIG_PAGINA no topo do arquivo (checkout e especialista).
+     Antes de entregar, AVISE a pessoa e PERGUNTE:
+       1. Qual é o link do checkout?
+       2. O botão "Falar com um especialista" vai para o WhatsApp, para um formulário ou para outra página? Qual link?
+       3. Qual é o preço (parcelado e à vista) e quais formas de pagamento aparecem?
+     Não invente link nem preço. Com a resposta: troque checkout e especialista no CONFIG_PAGINA,
+     o preço nos data-campo oferta_* e, se a plataforma de pagamento mudar, a imagem img/formas-de-pagamento.svg. -->
+<section class="investimento" id="investimento">
+    <div class="painel painel--brilho-baixo investimento__painel">
+        <div class="container">
+            <div class="investimento__grade">
+                <div class="preco moldura" data-entrada="esquerda">
+                    <h2 class="preco__titulo" data-campo="oferta_titulo">Investimento</h2>
+                    <img class="preco__codigo" src="img/codigo-decorativo.svg" width="331" height="42" alt="" loading="lazy">
+                    <img class="logo-imagem" src="img/logo.svg" width="341" height="42" alt="Sua Marca premium" loading="lazy" data-campo="logo_oferta">
+                    <hr class="preco__separador">
+                    <p class="preco__valor"><span data-campo="oferta_parcelas">12x de</span> <span class="preco__moeda">R$</span> <strong data-campo="oferta_preco">99</strong><span data-campo="oferta_centavos">,70</span></p>
+                    <p class="preco__avista" data-campo="oferta_avista">ou R$ 997 à vista</p>
+                    <a class="botao botao--principal" href="#" data-checkout data-campo="botao_texto_2">Quero o Programa Premium</a>
+                    <!-- ORIENTAÇÃO DE TROCA · Formas de pagamento de exemplo (img/formas-de-pagamento.svg, 331 × 42). Troque pelas formas aceitas no checkout do usuário. -->
+                    <img class="preco__pagamento" src="img/formas-de-pagamento.svg" width="331" height="42" alt="Formas de pagamento aceitas" loading="lazy" data-campo="oferta_formas_pagamento">
+                    <hr class="preco__separador">
+                    <a class="botao botao--secundario" href="#" data-especialista data-campo="botao_texto_3">Falar com um especialista</a>
+                </div>
+
+                <div class="garantia" data-entrada="direita">
+                    <div class="garantia__topo">
+                        <!-- ORIENTAÇÃO DE TROCA · Selo de garantia animado, feito em código (sem imagem).
+                             O número e a palavra são texto: se o prazo mudar, troque garantia_selo_numero junto com o título,
+                             o rótulo de acessibilidade (aria-label) e a linha da garantia no comparativo. -->
+                        <div class="garantia__selo selo-garantia" role="img" aria-label="Selo de garantia de 7 dias" data-campo="garantia_selo">
+                            <svg class="selo-garantia__borda" viewBox="0 0 200 200" aria-hidden="true"><path d="M198.0 100.0L197.3 102.5L195.4 105.0L192.7 107.3L190.0 109.5L187.9 111.6L186.9 113.8L187.2 116.2L188.5 118.8L190.4 121.7L192.2 124.7L193.3 127.6L193.2 130.3L191.7 132.5L189.2 134.2L185.9 135.6L182.7 136.8L180.0 138.2L178.4 140.0L177.9 142.3L178.4 145.2L179.3 148.6L180.1 152.0L180.2 155.1L179.3 157.6L177.2 159.3L174.2 160.1L170.7 160.4L167.3 160.6L164.3 161.0L162.2 162.2L161.0 164.3L160.6 167.3L160.4 170.7L160.1 174.2L159.3 177.2L157.6 179.3L155.1 180.2L152.0 180.1L148.6 179.3L145.2 178.4L142.3 177.9L140.0 178.4L138.2 180.0L136.8 182.7L135.6 185.9L134.2 189.2L132.5 191.7L130.3 193.2L127.6 193.3L124.7 192.2L121.7 190.4L118.8 188.5L116.2 187.2L113.8 186.9L111.6 187.9L109.5 190.0L107.3 192.7L105.0 195.4L102.5 197.3L100.0 198.0L97.5 197.3L95.0 195.4L92.7 192.7L90.5 190.0L88.4 187.9L86.2 186.9L83.8 187.2L81.2 188.5L78.3 190.4L75.3 192.2L72.4 193.3L69.7 193.2L67.5 191.7L65.8 189.2L64.4 185.9L63.2 182.7L61.8 180.0L60.0 178.4L57.7 177.9L54.8 178.4L51.4 179.3L48.0 180.1L44.9 180.2L42.4 179.3L40.7 177.2L39.9 174.2L39.6 170.7L39.4 167.3L39.0 164.3L37.8 162.2L35.7 161.0L32.7 160.6L29.3 160.4L25.8 160.1L22.8 159.3L20.7 157.6L19.8 155.1L19.9 152.0L20.7 148.6L21.6 145.2L22.1 142.3L21.6 140.0L20.0 138.2L17.3 136.8L14.1 135.6L10.8 134.2L8.3 132.5L6.8 130.3L6.7 127.6L7.8 124.7L9.6 121.7L11.5 118.8L12.8 116.2L13.1 113.8L12.1 111.6L10.0 109.5L7.3 107.3L4.6 105.0L2.7 102.5L2.0 100.0L2.7 97.5L4.6 95.0L7.3 92.7L10.0 90.5L12.1 88.4L13.1 86.2L12.8 83.8L11.5 81.2L9.6 78.3L7.8 75.3L6.7 72.4L6.8 69.7L8.3 67.5L10.8 65.8L14.1 64.4L17.3 63.2L20.0 61.8L21.6 60.0L22.1 57.7L21.6 54.8L20.7 51.4L19.9 48.0L19.8 44.9L20.7 42.4L22.8 40.7L25.8 39.9L29.3 39.6L32.7 39.4L35.7 39.0L37.8 37.8L39.0 35.7L39.4 32.7L39.6 29.3L39.9 25.8L40.7 22.8L42.4 20.7L44.9 19.8L48.0 19.9L51.4 20.7L54.7 21.6L57.7 22.1L60.0 21.6L61.8 20.0L63.2 17.3L64.4 14.1L65.8 10.8L67.5 8.3L69.7 6.8L72.4 6.7L75.3 7.8L78.3 9.6L81.2 11.5L83.8 12.8L86.2 13.1L88.4 12.1L90.5 10.0L92.7 7.3L95.0 4.6L97.5 2.7L100.0 2.0L102.5 2.7L105.0 4.6L107.3 7.3L109.5 10.0L111.6 12.1L113.8 13.1L116.2 12.8L118.8 11.5L121.7 9.6L124.7 7.8L127.6 6.7L130.3 6.8L132.5 8.3L134.2 10.8L135.6 14.1L136.8 17.3L138.2 20.0L140.0 21.6L142.3 22.1L145.3 21.6L148.6 20.7L152.0 19.9L155.1 19.8L157.6 20.7L159.3 22.8L160.1 25.8L160.4 29.3L160.6 32.7L161.0 35.7L162.2 37.8L164.3 39.0L167.3 39.4L170.7 39.6L174.2 39.9L177.2 40.7L179.3 42.4L180.2 44.9L180.1 48.0L179.3 51.4L178.4 54.8L177.9 57.7L178.4 60.0L180.0 61.8L182.7 63.2L185.9 64.4L189.2 65.8L191.7 67.5L193.2 69.7L193.3 72.4L192.2 75.3L190.4 78.3L188.5 81.2L187.2 83.8L186.9 86.2L187.9 88.4L190.0 90.5L192.7 92.7L195.4 95.0L197.3 97.5Z"/></svg>
+                            <span class="selo-garantia__miolo" aria-hidden="true">
+                                <strong class="selo-garantia__numero" data-campo="garantia_selo_numero">7</strong>
+                                <span class="selo-garantia__rotulo" data-campo="garantia_selo_rotulo">Dias</span>
+                            </span>
+                            <svg class="selo-garantia__check" viewBox="0 0 100 100" aria-hidden="true"><path d="M100.0 50.0L99.4 52.6L97.7 55.0L95.4 57.2L93.0 59.1L91.1 61.0L89.9 63.0L89.7 65.2L90.2 67.9L91.0 70.9L91.6 74.0L91.5 76.9L90.5 79.4L88.4 81.1L85.7 82.1L82.5 82.5L79.4 82.7L76.8 83.1L74.7 84.0L73.2 85.7L72.0 88.1L70.9 91.0L69.5 93.9L67.7 96.2L65.5 97.6L62.8 97.8L60.0 97.0L57.2 95.4L54.6 93.8L52.2 92.5L50.0 92.0L47.8 92.5L45.4 93.8L42.8 95.4L40.0 97.0L37.2 97.8L34.5 97.6L32.3 96.2L30.5 93.9L29.1 91.0L28.0 88.1L26.8 85.7L25.3 84.0L23.2 83.1L20.6 82.7L17.5 82.5L14.3 82.1L11.6 81.1L9.5 79.4L8.5 76.9L8.4 74.0L9.0 70.9L9.8 67.9L10.3 65.2L10.1 63.0L8.9 61.0L7.0 59.1L4.6 57.2L2.3 55.0L0.6 52.6L0.0 50.0L0.6 47.4L2.3 45.0L4.6 42.8L7.0 40.9L8.9 39.0L10.1 37.0L10.3 34.8L9.8 32.1L9.0 29.1L8.4 26.0L8.5 23.1L9.5 20.6L11.6 18.9L14.3 17.9L17.5 17.5L20.6 17.3L23.2 16.9L25.3 16.0L26.8 14.3L28.0 11.9L29.1 9.0L30.5 6.1L32.3 3.8L34.5 2.4L37.2 2.2L40.0 3.0L42.8 4.6L45.4 6.2L47.8 7.5L50.0 8.0L52.2 7.5L54.6 6.2L57.2 4.6L60.0 3.0L62.8 2.2L65.5 2.4L67.7 3.8L69.5 6.1L70.9 9.0L72.0 11.9L73.2 14.3L74.7 16.0L76.8 16.9L79.4 17.3L82.5 17.5L85.7 17.9L88.4 18.9L90.5 20.6L91.5 23.1L91.6 26.0L91.0 29.1L90.2 32.1L89.7 34.8L89.9 37.0L91.1 39.0L93.0 40.9L95.4 42.8L97.7 45.0L99.4 47.4Z"/><path class="selo-garantia__traco" d="M32 51l12 12 24-26"/></svg>
+                        </div>
+                        <h3 class="garantia__titulo" data-campo="garantia_titulo">Garantia incondicional de 7 dias</h3>
+                    </div>
+                    <p class="garantia__texto" data-campo="garantia_texto">Ao comprar o Programa Premium, você tem acesso imediato a toda a base do programa: cursos, ferramentas, materiais, comunidade e eventos ao vivo. Ainda dentro do prazo de garantia, você faz a sua primeira reunião individual de boas-vindas com os especialistas de implementação. Se mesmo assim achar que não é para você, basta enviar um e-mail para o suporte e devolvemos 100% do valor da sua compra. Sem burocracia.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 10 · FECHAMENTO ================= -->
+<section class="secao fechamento">
+    <div class="container">
+        <div class="fechamento__conteudo" data-entrada>
+            <span class="tag"><span data-campo="fechamento_tag">Vagas limitadas</span></span>
+            <h2 class="titulo fechamento__titulo" data-campo="fechamento_titulo">O seu negócio novo ou a melhoria do que você já tem. <i class="grifo">Feito por quem criou o método.</i></h2>
+            <p class="texto" data-campo="fechamento_texto">Vagas limitadas por mês para garantir a qualidade da implementação. Quando o limite do mês for atingido, novos interessados entram na lista de espera.</p>
+            <div class="grupo-botoes">
+                <a class="botao botao--principal" href="#" data-checkout data-campo="botao_texto_4">Quero o Programa Premium</a>
+                <a class="botao botao--secundario" href="#" data-especialista data-campo="botao_texto_5">Falar com um especialista</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ================= SEÇÃO 11 · RODAPÉ ================= -->
+<footer class="rodape">
+    <div class="rodape__painel">
+        <div class="rodape__grade">
+            <div class="rodape__contatos" data-campo="rodape_contatos">
+                <a href="mailto:contato@suamarca.com.br"><svg class="icone" aria-hidden="true"><use href="#i-email"/></svg>contato@suamarca.com.br</a>
+                <a href="tel:+5500000000000"><svg class="icone" aria-hidden="true"><use href="#i-telefone"/></svg>+55 (00) 0000-0000</a>
+            </div>
+            <div class="rodape__empresa">
+                <!-- ORIENTAÇÃO DE TROCA · Logo de exemplo do rodapé (img/logo-rodape.svg, 333 × 92) e nome ao fundo (img/marca-dagua-rodape.svg, 1920 × 342).
+                     Use o logo e o nome da marca do usuário; preserve as proporções e os data-campo. -->
+                <img class="rodape__logo" src="img/logo-rodape.svg" width="333" height="92" alt="Sua Marca" loading="lazy" data-campo="logo_rodape">
+                <strong data-campo="rodape_empresa">Sua Marca · Nome da Empresa</strong>
+                <p data-campo="rodape_cnpj">CNPJ 00.000.000/0001-00</p>
+            </div>
+            <div class="rodape__redes">
+                <span data-campo="rodape_redes_titulo">Redes sociais</span>
+                <ul data-campo="rodape_redes">
+                    <li><a href="#" aria-label="Instagram"><svg class="icone" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+                    <li><a href="#" aria-label="YouTube"><svg class="icone" aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+                    <li><a href="#" aria-label="Facebook"><svg class="icone" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="rodape__base">
+            <span data-campo="rodape_texto">© 2027 Sua Marca. Todos os direitos reservados.</span>
+            <nav aria-label="Links legais" data-campo="rodape_links">
+                <a href="#">Política de Privacidade</a>
+                <a href="#">Termos de Uso</a>
+            </nav>
+        </div>
+        <img class="rodape__marca-dagua" src="img/marca-dagua-rodape.svg" width="1920" height="342" alt="" aria-hidden="true" loading="lazy" data-campo="rodape_marca_dagua">
+    </div>
+</footer>
+
+<script>
+/* ==================== Configuração da página ==================== */
+/* Lê window.CONFIG_PAGINA (topo do arquivo) e aplica os links nos botões [data-checkout] e [data-especialista]. */
+(() => {
+    const config = window.CONFIG_PAGINA || {};
+    if (config.checkout) document.querySelectorAll('[data-checkout]').forEach((a) => { a.href = config.checkout; });
+    if (config.especialista) document.querySelectorAll('[data-especialista]').forEach((a) => { a.href = config.especialista; });
+})();
+
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada="lado"] entra uma vez ao chegar na tela. [data-entrada-grupo="lado"]: os filhos entram em escada.
+   Passo da escada no grupo: data-passo="100" (ms). */
+(() => {
+    document.querySelectorAll('[data-entrada-grupo]').forEach((g) => {
+        const passo = +(g.dataset.passo || 100);
+        [...g.children].forEach((f, i) => f.style.setProperty('--atraso', `${i * passo}ms`));
+    });
+    const alvos = document.querySelectorAll('[data-entrada], [data-entrada-grupo] > *');
+    if (!('IntersectionObserver' in window)) { alvos.forEach((el) => el.classList.add('entrou')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+/* ==================== Texto que acende letra a letra ==================== */
+/* [data-revelar]: o texto é quebrado em letras (mantendo <i> e outras tags) e cada letra vai de 20% a 100%
+   de opacidade conforme o título sobe da base da tela até um terço da altura. Volta ao rolar para cima. */
+(() => {
+    const titulos = [...document.querySelectorAll('[data-revelar]')];
+    if (!titulos.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const grupos = titulos.map((t) => {
+        t.setAttribute('aria-label', t.textContent.replace(/\s+/g, ' ').trim());
+        const letras = [];
+        const quebrar = (no) => {
+            [...no.childNodes].forEach((filho) => {
+                if (filho.nodeType === 3) {
+                    const frag = document.createDocumentFragment();
+                    filho.textContent.split(/(\s+)/).forEach((pedaco) => {
+                        if (!pedaco) return;
+                        if (/^\s+$/.test(pedaco)) { frag.append(pedaco); return; }
+                        const palavra = document.createElement('span');
+                        palavra.style.whiteSpace = 'nowrap';
+                        palavra.setAttribute('aria-hidden', 'true');
+                        [...pedaco].forEach((c) => {
+                            const l = document.createElement('span');
+                            l.className = 'letra'; l.textContent = c;
+                            palavra.append(l); letras.push(l);
+                        });
+                        frag.append(palavra);
+                    });
+                    filho.replaceWith(frag);
+                } else if (filho.nodeType === 1) quebrar(filho);
+            });
+        };
+        quebrar(t);
+        return { t, letras };
+    });
+    let pendente = false;
+    const atualizar = () => {
+        pendente = false;
+        grupos.forEach(({ t, letras }) => {
+            const topo = t.getBoundingClientRect().top;
+            const p = Math.min(1, Math.max(0, (innerHeight - topo) / (innerHeight * 0.66)));
+            const n = letras.length;
+            letras.forEach((l, i) => {
+                const o = Math.min(1, Math.max(0, p * (n + 8) - i) / 8);
+                l.style.setProperty('--o', (0.2 + 0.8 * o).toFixed(2));
+            });
+        });
+    };
+    const pedir = () => { if (!pendente) { pendente = true; requestAnimationFrame(atualizar); } };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    atualizar();
+})();
+
+/* ==================== Carrossel 3D de perfis ==================== */
+/* [data-carrossel]: as cartas ficam em leque (a do meio em destaque, as dos lados giradas e apagadas).
+   Setas, pontos, teclado (← →) e arrastar com o dedo. Sem JS, vira uma fila com rolagem lateral. */
+(() => {
+    document.querySelectorAll('[data-carrossel]').forEach((carrossel) => {
+        const palco = carrossel.querySelector('.carrossel__palco');
+        const cartas = [...palco.children];
+        const pontos = carrossel.querySelector('.carrossel__pontos');
+        const n = cartas.length;
+        let atual = Math.floor(n / 2);
+
+        const botoesPonto = cartas.map((_, i) => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'carrossel__ponto';
+            b.setAttribute('aria-label', `Mostrar perfil ${i + 1}`);
+            b.addEventListener('click', () => ir(i));
+            pontos.append(b);
+            return b;
+        });
+
+        const medir = () => {
+            const alta = Math.max(...cartas.map((c) => c.offsetHeight));
+            palco.style.setProperty('--altura-palco', `${alta + 40}px`);
+        };
+        const desenhar = () => {
+            cartas.forEach((c, i) => {
+                let d = i - atual;
+                if (d > n / 2) d -= n;
+                if (d < -n / 2) d += n;
+                c.style.setProperty('--d', d);
+                c.style.setProperty('--ad', Math.abs(d));
+                c.inert = d !== 0;
+                c.setAttribute('aria-hidden', d !== 0);
+            });
+            botoesPonto.forEach((b, i) => b.setAttribute('aria-current', i === atual));
+        };
+        const ir = (i) => { atual = (i + n) % n; desenhar(); };
+
+        carrossel.querySelector('[data-anterior]').addEventListener('click', () => ir(atual - 1));
+        carrossel.querySelector('[data-proximo]').addEventListener('click', () => ir(atual + 1));
+        carrossel.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') ir(atual - 1);
+            if (e.key === 'ArrowRight') ir(atual + 1);
+        });
+        let x0 = null;
+        palco.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+        palco.addEventListener('pointerup', (e) => {
+            if (x0 === null) return;
+            const dx = e.clientX - x0; x0 = null;
+            if (Math.abs(dx) > 40) ir(atual + (dx < 0 ? 1 : -1));
+        });
+        palco.style.touchAction = 'pan-y';
+
+        carrossel.classList.add('carrossel--pronto');
+        medir(); desenhar();
+        addEventListener('resize', medir);
+        addEventListener('load', medir);
+    });
+})();
+
+/* ==================== Cenas por etapas ==================== */
+/* [data-sequencia="ms,ms,..."]: mostra os [data-etapa="n"] um a um (classe .visivel). Toca em loop enquanto está na tela
+   e recomeça do zero ao voltar. Com movimento reduzido, fica parado na etapa final. Usado nas cenas dos caminhos. */
+(() => {
+    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-sequencia]').forEach((palco) => {
+        const itens = [...palco.querySelectorAll('[data-etapa]')];
+        const tempos = palco.dataset.sequencia.split(',').map(Number);
+        const mostrar = (n) => itens.forEach((i) => i.classList.toggle('visivel', +i.dataset.etapa <= n));
+        if (reduz || !('IntersectionObserver' in window)) return mostrar(tempos.length);
+        let timers = [];
+        const tocar = () => {
+            mostrar(0);
+            let t = 0;
+            tempos.forEach((ms, n) => { t += ms; timers.push(setTimeout(() => mostrar(n + 1), t)); });
+            timers.push(setTimeout(tocar, t + 2500));
+        };
+        new IntersectionObserver(([e]) => {
+            timers.forEach(clearTimeout); timers = [];
+            e.isIntersecting ? tocar() : mostrar(0);
+        }, { threshold: 0.4 }).observe(palco);
+    });
+})();
+
+/* ==================== Palavra de fundo da hero ==================== */
+/* Ajusta o tamanho da letra para a palavra ocupar a largura toda do painel, seja qual for a palavra. */
+(() => {
+    const palavra = document.querySelector('.hero__marca-dagua');
+    if (!palavra) return;
+    const painel = palavra.parentElement;
+    const regua = document.createElement('canvas').getContext('2d');
+    const ajustar = () => {
+        const estilo = getComputedStyle(palavra);
+        regua.font = `${estilo.fontStyle} ${estilo.fontWeight} 100px ${estilo.fontFamily}`;
+        const texto = palavra.textContent.trim();
+        const largura = regua.measureText(texto).width - 2 * texto.length; /* letter-spacing de -0.02em */
+        if (largura > 0) palavra.style.fontSize = (100 * painel.clientWidth / largura) + 'px';
+    };
+    ajustar();
+    if (document.fonts) {
+        document.fonts.ready.then(ajustar);
+        document.fonts.addEventListener('loadingdone', ajustar);
+        document.fonts.load('italic 100px "Instrument Serif"', palavra.textContent).then(ajustar);
+    }
+    addEventListener('load', ajustar);
+    new ResizeObserver(ajustar).observe(painel);
+})();
+
+/* ==================== Linha do tempo ==================== */
+/* [data-linha-tempo]: ao entrar na tela, a linha corre da esquerda para a direita e os pontos dos degraus acendem
+   um a um (atraso pelo --i de cada degrau). */
+(() => {
+    const blocos = document.querySelectorAll('[data-linha-tempo]');
+    if (!('IntersectionObserver' in window)) { blocos.forEach((b) => { b.classList.add('acesa'); b.querySelector('.linha-tempo')?.classList.add('acesa'); }); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('acesa');
+        e.target.querySelector('.linha-tempo')?.classList.add('acesa');
+        io.unobserve(e.target);
+    }), { threshold: 0.3 });
+    blocos.forEach((b) => io.observe(b));
+})();
+
+/* ==================== Holofote do mouse ==================== */
+/* .holofote: luz azul suave que acompanha o mouse. Só em telas com mouse e sem movimento reduzido. */
+(() => {
+    const luz = document.querySelector('.holofote');
+    if (!luz || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let pendente = false, x = 0, y = 0;
+    addEventListener('pointermove', (e) => {
+        x = e.clientX; y = e.clientY; luz.classList.add('ligado');
+        if (pendente) return;
+        pendente = true;
+        requestAnimationFrame(() => { pendente = false; luz.style.setProperty('--x', `${x}px`); luz.style.setProperty('--y', `${y}px`); });
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => luz.classList.remove('ligado'));
+})();
+</script>
+</body>
+</html>

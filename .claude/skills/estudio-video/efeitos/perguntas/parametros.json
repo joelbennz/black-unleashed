@@ -1,0 +1,20 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "perguntas",
+  "duracao": 6.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "pergunta": 0.2, "resposta": 1.9, "marca": 3.3, "sai": 5.2 },
+  "pergunta": { "texto": "Preciso de forno profissional?", "palavra": "pergunta" },
+  "resposta": { "texto": "Não. O forno da sua casa dá conta, com uma assadeira de ferro.", "destaque": "O forno da sua casa", "palavra": "resposta", "destaque_palavra": "marca" },
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "a chave da pergunta · a da resposta · a do destaque (opcional) · sai (opcional). Tempos relativos ao início da peça",
+    "pergunta": "texto (igual à fala; balão claro, cor paper com tinta paper_ink) e palavra (chave de T: o balão infla nela)",
+    "resposta": "texto (igual à fala) · destaque (opcional: trecho EXATO do texto, mesma grafia e acento, que ganha o marca-texto) · palavra (chave de T: os três pontinhos começam nela e o texto vem ~0,55 s depois) · destaque_palavra (opcional: chave de T do marca-texto; sem ela, logo depois do texto)",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] do layout dividido (uso normal)",
+    "escala_min": "opcional: escala mínima no encaixe automático (padrão 0,72)",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: infla, pontinhos, texto, marca, sai (s)"
+  }
+}

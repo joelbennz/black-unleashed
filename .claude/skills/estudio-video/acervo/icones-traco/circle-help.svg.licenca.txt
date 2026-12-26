@@ -1,0 +1,13 @@
+arquivo: circle-help.svg
+papel: ícone de traço
+autor: Lucide Icons and Contributors
+pagina: https://lucide.dev/icons/circle-help
+download: https://registry.npmjs.org/lucide-static/-/lucide-static-1.61.0.tgz
+pacote: lucide-static 1.61.0
+texto_da_licenca_na_fonte: ISC License. Copyright (c) 2027 Lucide Icons and Contributors. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+licenca: ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)
+licenca_original: LICENSE-lucide.txt
+nome_original: circle-help.svg
+sha256: 2617f32e3ffe4a0591a0d57f21f1c67fda961b4f15f779ecfe246a09593f9ae0
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

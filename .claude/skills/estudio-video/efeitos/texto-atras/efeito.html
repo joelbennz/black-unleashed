@@ -1,0 +1,167 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- texto-atras (Palavras gigantes atrás da pessoa). Cena cheia 1080 x 1920 com o bruto e o recorte dentro: primeiro e
+     último quadro são o bruto intocado. Na palavra "p1" a parede atrás da pessoa se enche de linhas de caixa alta
+     enorme, que andam devagar de lado em direções alternadas; uma linha (a logo acima da cabeça) vai na cor de
+     destaque. Só a linha de destaque (a frase inteira, centrada na zona segura, logo acima da cabeça) é para ler; as outras são textura (OPR-151). A cada palavra seguinte ("p2", "p3", "p4") o texto do fundo troca com corte seco. A pessoa (recorte)
+     fica sempre na frente. Na palavra "sai" o texto some de uma vez e volta o bruto.
+     Modo "papel-de-parede" (OPR-153, ESPEC §32): em "imprime" uma palavra se repete em faixas pela parede, em line; em
+     "g1" e "g2" duas palavras grandes caem secas por cima. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ta-escuro { background: var(--bg); opacity: 0; }
+    .ta-grupo { position: absolute; inset: 0; opacity: 0; }
+    .ta-linha { position: absolute; left: 0; white-space: nowrap; text-transform: uppercase;
+      font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo);
+      line-height: 1; color: rgba(var(--ink-rgb), var(--ta-alfa, .8)); will-change: transform; }
+    .ta-linha.ta-destaque { color: var(--destaque); }
+    .ta-faixa { position: absolute; left: 0; width: 1080px; white-space: nowrap; overflow: hidden; text-transform: uppercase;
+      font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo); line-height: 1; color: var(--line); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-escuro" class="fx-cheio ta-escuro"></div>
+      <div id="__ID__-parede" class="fx-cheio"></div>
+      <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    // anda = px que cada linha anda por segundo (lento: dá para ler); sai = corte seco (0) ou fade curto em s.
+    const RITMO = Object.assign({ anda: 34, sai: 0 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+
+    if (P.modo === "papel-de-parede") {
+      // ---------- modo papel-de-parede (OPR-153, ESPEC §32) ----------
+      // imprime = s até a última faixa terminar; faixa = s de cada faixa; cai = s da queda seca
+      const RP = Object.assign({ imprime: 1.0, faixa: 0.32, cai: 0.12, sai: 0 }, P.ritmo);
+      const padrao = String(P.padrao || "").trim(), grandes = (P.grandes || []).map((s) => String(s || "").trim()).filter(Boolean);
+      if (!padrao) throw new Error("texto-atras: modo papel-de-parede sem a palavra do padrão");
+      if (grandes.length !== 2) throw new Error("texto-atras: modo papel-de-parede pede duas palavras grandes (ESPEC §32)");
+      const tI = FX.nP("imprime"), tG = [FX.nP("g1"), FX.nP("g2")], tS = FX.nP("sai");
+      if (!(tI < tG[0] && tG[0] < tG[1] && tG[1] < tS)) throw new Error("texto-atras: a ordem é imprime, g1, g2, sai");
+      if (tI + RP.imprime > tG[0]) console.warn("texto-atras: a primeira palavra grande cai antes do padrão terminar de imprimir");
+      const parede = FX.$(`#${ID}-parede`), rec = FX.$(`#${ID}-rec`), escuro = FX.$(`#${ID}-escuro`);
+      // a parede inteira, de borda a borda: as faixas ficam desencontradas, como papel de parede
+      const corpoP = Math.round(P.tamanho_padrao || 104), passoP = Math.round(corpoP * 1.12), nF = Math.ceil(1920 / passoP);
+      const unidade = FX.esc(padrao) + "&nbsp;&nbsp;";
+      const faixas = Array.from({ length: nF }, (_, i) => {
+        const f = FX.cria("div", "ta-faixa", unidade.repeat(Math.ceil(2200 / (padrao.length * corpoP * 0.45)) + 2), parede);
+        Object.assign(f.style, { top: i * passoP + "px", height: passoP + "px", fontSize: corpoP + "px", textIndent: -(i % 2 ? Math.round(corpoP * 1.4) : 0) + "px" });
+        return f;
+      });
+      // as duas palavras grandes: acima da cabeça, a segunda logo abaixo da primeira; a pessoa fica na frente
+      const LARG = Z.x1 - Z.x0, LETRA = P.largura_letra || 0.56;
+      const espaco = Math.max(R.topo + 60 - Z.y0, 200);
+      const corpoG = Math.round(Math.min(P.tamanho || 250, LARG / (Math.max(...grandes.map((g) => g.length)) * LETRA), espaco / 1.84));
+      if (corpoG < 96) console.warn(`texto-atras: as palavras grandes só cabem com ${corpoG} px acima da cabeça: close sem parede não entra (ESPEC §32)`);
+      const els = grandes.map((g, i) => {
+        const d = FX.cria("div", "ta-linha", FX.esc(g), parede);
+        Object.assign(d.style, { top: Z.y0 + i * corpoG * 0.92 + "px", left: Z.x0 + "px", width: LARG + "px", textAlign: "center", fontSize: corpoG + "px",
+          color: i ? M.cores.destaque : M.cores.ink, opacity: 0, textShadow: `0 4px ${Math.round(corpoG * 0.16)}px ${FX.rgba(M.cores.bg, 0.55)}` });
+        return d;
+      });
+      tl.set(rec, { opacity: 0 }, 0);
+      tl.set(rec, { opacity: 1 }, tI);
+      tl.set(escuro, { opacity: P.escurece != null ? P.escurece : 0.28 }, tI);
+      // o padrão "imprime" faixa a faixa, de cima para baixo, cada faixa correndo de um lado (alterna a direção)
+      const entre = nF > 1 ? (RP.imprime - RP.faixa) / (nF - 1) : 0;
+      faixas.forEach((f, i) => tl.fromTo(f, { clipPath: i % 2 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0%)", duration: RP.faixa, ease: "none", immediateRender: true }, tI + i * entre));
+      els.forEach((d, i) => tl.fromTo(d, { opacity: 0, y: -80 }, { opacity: 1, y: 0, duration: RP.cai, ease: "power4.in", immediateRender: false }, tG[i]));
+      const leitura = 0.4 + 0.25 * grandes.length;
+      if (tS - tG[1] < leitura) console.warn(`texto-atras: as palavras grandes ficam ${(tS - tG[1]).toFixed(2)} s (leitura pede ${leitura.toFixed(2)} s)`);
+      if (RP.sai > 0) {
+        tl.to([parede, escuro], { opacity: 0, duration: RP.sai, ease: "power1.in" }, tS);
+        tl.set(rec, { opacity: 0 }, tS + RP.sai);
+      } else {
+        tl.set([parede, escuro, rec], { opacity: 0 }, tS);
+      }
+      if (tS + RP.sai > DUR) console.warn("texto-atras: o texto não sai antes do fim da cena");
+      FX.CENA.dataset.parede = `papel-de-parede: ${nF} faixas de ${corpoP} px, palavras grandes de ${corpoG} px`;
+    } else {   // modo frases (o original, sem reindentar: o diff fica só de acréscimo)
+    // ---------- textos: 1 a 4, cada um com a sua palavra (p1..p4) ----------
+    const frases = (P.frases || []).map((s) => String(s || "").trim()).filter(Boolean);
+    if (!frases.length) throw new Error("texto-atras: sem frases");
+    if (frases.length > 4) throw new Error(`texto-atras: ${frases.length} frases (o ESPEC pede de 1 a 4)`);
+    const tempos = frases.map((_, i) => FX.nP("p" + (i + 1)));
+    tempos.forEach((t, i) => { if (i && t <= tempos[i - 1]) throw new Error(`texto-atras: p${i + 1} não vem depois de p${i}`); });
+    const tSai = FX.nP("sai");
+    if (tSai <= tempos[tempos.length - 1]) throw new Error("texto-atras: 'sai' tem de vir depois da última troca");
+
+    // ---------- a parede (OPR-151) ----------
+    // Uma linha que se lê + a textura. A linha de destaque traz a frase INTEIRA, uma vez, centrada e cabendo na zona
+    // segura (x 140 a 940, a partir de y 230), logo acima da cabeça: é ela que se lê. As outras linhas, abaixo dela,
+    // são a textura da parede (a frase repetida, mais apagada, andando de lado em direções alternadas) e a pessoa
+    // tampa boa parte delas. Nenhuma linha começa acima de y 230 (zona segura); o corte da palavra pela borda do
+    // quadro ou pela pessoa só acontece na textura, nunca na linha que se lê.
+    const LARG = Z.x1 - Z.x0, LETRA = P.largura_letra || 0.56;     // largura média da letra em corpos (fonte condensada)
+    const corpoMax = Math.round(P.tamanho || 250);
+    const yD = P.topo != null ? Math.max(P.topo, Z.y0) : Z.y0;
+    // a linha de destaque não passa da cabeça: a base da letra fica no máximo 60 px abaixo do topo da cabeça
+    const corpoCabeca = (R.topo + 60 - yD) / 0.82;
+    const corpoD = frases.map((f) => Math.round(Math.min(corpoMax, LARG / (f.length * LETRA), corpoCabeca)));
+    corpoD.forEach((c, k) => { if (c < 96) console.warn(`texto-atras: "${frases[k]}" só cabe com ${c} px acima da cabeça: close sem parede não entra (ESPEC §14, Espaço)`); });
+    const corpo = Math.round(P.tamanho_textura || Math.min(corpoMax, 230));
+    const passo = Math.round(corpo * (P.entrelinha || 0.92));
+    const y0 = yD + Math.max(...corpoD) * 0.9, y1 = FX.BAIXO;        // a legenda do Editor mora abaixo de BAIXO
+    const n = Math.max(1, Math.floor((y1 - y0) / passo));
+    
+    const dur = tSai - tempos[0];
+    const anda = RITMO.anda * (dur + 0.5);
+    const parede = FX.$(`#${ID}-parede`);
+    const grupos = frases.map((frase, k) => {
+      const g = FX.cria("div", "ta-grupo", null, parede);
+      g.style.setProperty("--ta-alfa", P.transparencia_textura != null ? P.transparencia_textura : 0.38);
+      const unidade = FX.esc(frase) + "&nbsp;&nbsp;·&nbsp;&nbsp;";
+      const linhas = [];
+      for (let i = 0; i < n; i++) {
+        const el = FX.cria("div", "ta-linha", unidade.repeat(Math.max(4, Math.ceil(2600 / (frase.length * corpo * 0.5)) + 1)), g);
+        Object.assign(el.style, { top: y0 + i * passo + "px", fontSize: corpo + "px" });
+        linhas.push(el);
+      }
+      const d = FX.cria("div", "ta-linha ta-destaque", FX.esc(frase), g);
+      Object.assign(d.style, { top: yD + "px", left: Z.x0 + "px", width: LARG + "px", textAlign: "center", fontSize: corpoD[k] + "px" });
+      return { g, linhas, d };
+    });
+
+    // ---------- tempos presos à palavra ----------
+    const rec = FX.$(`#${ID}-rec`), escuro = FX.$(`#${ID}-escuro`);
+    tl.set(rec, { opacity: 0 }, 0);
+    tl.set(rec, { opacity: 1 }, tempos[0]);
+    tl.set(escuro, { opacity: P.escurece != null ? P.escurece : 0.28 }, tempos[0]);
+    // todas as linhas andam o tempo todo (o movimento não para na troca): pares para a esquerda, ímpares para a direita
+    grupos.forEach(({ d }) => tl.fromTo(d, { x: -14 }, { x: 14, duration: dur + 0.5, ease: "none", immediateRender: true }, tempos[0]));
+    grupos.forEach(({ linhas }) => linhas.forEach((el, i) => {
+      const esq = i % 2 === 1;
+      const ini = -(i * 137 % 420) - 200;                                     // cada linha começa num ponto do texto
+      tl.fromTo(el, { x: esq ? ini : ini - anda }, { x: esq ? ini - anda : ini, duration: dur + 0.5, ease: "none", immediateRender: true }, tempos[0]);
+    }));
+    // troca seca: cada grupo aparece na sua palavra e some na palavra do próximo
+    grupos.forEach(({ g }, k) => {
+      tl.set(g, { opacity: 1 }, tempos[k]);
+      if (k + 1 < grupos.length) tl.set(g, { opacity: 0 }, tempos[k + 1]);
+    });
+    const ultimo = grupos[grupos.length - 1].g;
+    if (RITMO.sai > 0) {
+      tl.to([ultimo, escuro], { opacity: 0, duration: RITMO.sai, ease: "power1.in" }, tSai);
+      tl.set(rec, { opacity: 0 }, tSai + RITMO.sai);
+    } else {
+      tl.set([ultimo, escuro, rec], { opacity: 0 }, tSai);
+    }
+    // tempo de leitura: cada texto fica o bastante para ser lido uma vez
+    frases.forEach((f, k) => {
+      const fica = (k + 1 < tempos.length ? tempos[k + 1] : tSai) - tempos[k];
+      const leitura = 0.4 + 0.25 * f.split(/\s+/).length;
+      if (fica < leitura) console.warn(`texto-atras: "${f}" fica ${fica.toFixed(2)} s (leitura pede ${leitura.toFixed(2)} s)`);
+    });
+    if (tSai + RITMO.sai > DUR) console.warn("texto-atras: o texto não sai antes do fim da cena");
+    FX.CENA.dataset.parede = `destaque em y ${yD} (${corpoD.join("/")} px) + ${n} linhas de textura de ${corpo} px a partir de y ${Math.round(y0)}`;
+    }   // fim do modo frases
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

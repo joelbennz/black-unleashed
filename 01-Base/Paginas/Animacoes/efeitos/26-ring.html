@@ -1,0 +1,33 @@
+<!--
+  Efeito 26 · Anel de progresso (Dados que se constroem)
+  O círculo é um traço tracejado do tamanho da própria volta, e o vazio vai sendo puxado até completar a porcentagem.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.ring(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="ring">
+        <div class="vm-ring-zone">
+          <svg width="180" height="180" viewBox="0 0 180 180">
+            <circle cx="90" cy="90" r="72" fill="none" stroke="currentColor" opacity=".13" stroke-width="10"></circle>
+            <circle class="vm-ring-arc" cx="90" cy="90" r="72" fill="none" stroke="#F97316" stroke-width="10" stroke-linecap="round"></circle>
+          </svg>
+          <div class="vm-ring-num">0%</div>
+        </div>
+      </div>
+
+<script>
+/* 26 */ FX.ring = function (box, api) {
+    var arc = box.querySelector(".vm-ring-arc"), num = box.querySelector(".vm-ring-num");
+    var C = 2 * Math.PI * 72, pct = 78;
+    arc.style.strokeDasharray = C;
+    function run() {
+      var t0 = performance.now();
+      (function step(t) {
+        var p = ease(clamp((t - t0) / 1400, 0, 1));
+        arc.style.strokeDashoffset = C * (1 - (pct / 100) * p);
+        num.textContent = Math.round(pct * p) + "%";
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+    api.replay(onEnter(box, run));
+  };
+// ligar: document.querySelectorAll('[data-fx="ring"]').forEach(function (el) { FX.ring(el, { replay: function () {} }); });
+</script>

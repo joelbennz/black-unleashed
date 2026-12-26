@@ -1,0 +1,110 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- codigo-na-tela (A imagem vira código), ESPEC §34, Via B (pré-render em Python). Cena cheia 1080 x 1920 com o bruto
+     e, por cima dele, o mesmo trecho já refeito como grade de caracteres (_base/prerender.py: numpy + Pillow, cores da
+     marca, pessoa mais clara pela máscara do recorte). Na palavra "entra" a resolução para código passa como uma onda
+     de cima para baixo; um terminal pequeno digita duas linhas nas palavras "l1" e "l2"; na palavra "sai" a imagem
+     volta ao normal pelo mesmo caminho (de baixo para cima). O primeiro e o último quadro são o bruto intocado. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ct-codigo { clip-path: inset(0px 0px 1920px 0px); }
+    .ct-borda { position: absolute; left: 0; top: -3px; width: 1080px; height: 6px; opacity: 0; background: var(--destaque);
+      box-shadow: 0 0 36px 12px rgba(var(--destaque-rgb), .55), 0 0 120px 40px rgba(var(--destaque-rgb), .22); }
+    .ct-term { position: absolute; opacity: 0; overflow: hidden; background: var(--panel); border: var(--fio) solid var(--line2);
+      border-radius: var(--raio); box-shadow: 0 24px 70px rgba(var(--bg-rgb), .8); font-family: var(--fe-mono), monospace; }
+    .ct-barra { height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 20px; background: var(--panel2);
+      border-bottom: var(--fio) solid var(--line); font-size: 22px; letter-spacing: .08em; color: var(--dim); text-transform: uppercase; }
+    .ct-barra i { width: 13px; height: 13px; border-radius: 50%; background: var(--line2); flex: none; }
+    .ct-corpo { padding: 18px 26px 20px; }
+    .ct-linha { height: 54px; line-height: 54px; font-size: 34px; font-weight: 500; white-space: pre; color: var(--ink); }
+    .ct-ps { color: var(--destaque); margin-right: 14px; }
+    .ct-cur { display: inline-block; width: 17px; height: 32px; margin-left: 3px; vertical-align: -5px; background: var(--destaque); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <video id="__ID__-codigo" class="clip fx-cheio ct-codigo" src="{{midia.codigo}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-borda" class="ct-borda"></div>
+      <div id="__ID__-term" class="ct-term">
+        <div class="ct-barra"><i></i><i></i><i></i><span id="__ID__-titulo"></span></div>
+        <div class="ct-corpo">
+          <div class="ct-linha"><span class="ct-ps">$</span><span id="__ID__-l1"></span><span id="__ID__-c1" class="ct-cur"></span></div>
+          <div class="ct-linha"><span class="ct-ps">&gt;</span><span id="__ID__-l2"></span><span id="__ID__-c2" class="ct-cur"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio, medido na folha; a cena ajusta com P.ritmo. onda = duração da passada; tecla = segundos por caractere.
+    const RITMO = Object.assign({ onda: 0.9, tecla: 0.05, pop: 0.22, some: 0.2 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+    const linhas = (P.linhas || []).map(String);
+    if (!linhas.length) throw new Error("codigo-na-tela: sem as linhas do terminal (P.linhas)");
+    if (linhas.length > 2) console.warn("codigo-na-tela: o ESPEC pede duas linhas; só as duas primeiras entram");
+    const [t1, t2 = ""] = linhas;
+    if (Math.max(t1.length, t2.length) > 34) console.warn("codigo-na-tela: linha com mais de 34 caracteres: o terminal fica largo demais");
+
+    // ---------- o terminal: pequeno, na zona segura, fora do rosto (acima da cabeça, senão embaixo) ----------
+    const LC = 34 * 0.6;                                              // largura de um caractere mono de 34 px
+    const w = Math.min(Z.x1 - Z.x0, Math.round(Math.max(t1.length, t2.length, 14) * LC + 26 * 2 + 14 + 40 + 24));
+    const h = 52 + 18 + 2 * 54 + 20;
+    const toca = (r) => { const f = R.zona; return !(r[2] < f[0] || r[0] > f[2] || r[3] < f[1] || r[1] > f[3]); };
+    const x = Math.round(540 - w / 2);
+    const candidatos = { alto: Math.max(Z.y0, Math.round(R.topo - 40 - h)), baixo: Z.y1 - h };
+    const ordem = P.lugar && candidatos[P.lugar] != null ? [P.lugar] : ["alto", "baixo"];
+    let lugar = null;
+    for (const k of ordem) { const y = candidatos[k]; if (R.topo - 40 >= y + h || !toca([x, y, x + w, y + h])) { lugar = [k, y]; break; } }
+    if (!lugar) throw new Error("codigo-na-tela: sem lugar para o terminal fora do rosto");
+    const [lugarNome, y0] = lugar;
+    const term = FX.$(`#${ID}-term`);
+    Object.assign(term.style, { left: x + "px", top: y0 + "px", width: w + "px", height: h + "px" });
+    FX.$(`#${ID}-titulo`).textContent = P.titulo || "terminal";
+    FX.CENA.dataset.terminal = `${lugarNome}, ${w} x ${h}`;
+
+    // ---------- tempos presos à palavra ----------
+    const tE = FX.nP("entra"), tA = FX.nP("l1"), tB = FX.nP("l2"), tS = FX.nP("sai");
+    const cod = FX.$(`#${ID}-codigo`), borda = FX.$(`#${ID}-borda`);
+    // a onda de cima para baixo: a mesma curva leva o recorte e a linha de luz; na volta, o mesmo caminho ao contrário
+    tl.set(cod, { clipPath: "inset(0px 0px 1920px 0px)" }, 0);
+    tl.fromTo(cod, { clipPath: "inset(0px 0px 1920px 0px)" }, { clipPath: "inset(0px 0px 0px 0px)", duration: RITMO.onda, ease: "power1.inOut", immediateRender: false }, tE);
+    tl.fromTo(borda, { y: 0, opacity: 0 }, { y: 1920, opacity: 1, duration: RITMO.onda, ease: "power1.inOut", immediateRender: false }, tE);
+    tl.set(borda, { opacity: 0 }, tE + RITMO.onda);
+    tl.fromTo(cod, { clipPath: "inset(0px 0px 0px 0px)" }, { clipPath: "inset(0px 0px 1920px 0px)", duration: RITMO.onda, ease: "power1.inOut", immediateRender: false }, tS);
+    tl.fromTo(borda, { y: 1920, opacity: 1 }, { y: 0, duration: RITMO.onda, ease: "power1.inOut", immediateRender: false }, tS);
+    tl.set(borda, { opacity: 0 }, tS + RITMO.onda);
+
+    // o terminal entra com a imagem já em código; digita nas palavras l1 e l2; some antes da volta
+    const tPop = Math.max(tE + 0.4 * RITMO.onda, Math.min(tE + 0.75 * RITMO.onda, tA - RITMO.pop));
+    tl.set(term, { opacity: 0 }, 0);
+    tl.fromTo(term, { opacity: 0, y: 24, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: RITMO.pop, ease: "power3.out", immediateRender: false }, tPop);
+    tl.to(term, { opacity: 0, y: 10, duration: RITMO.some, ease: "power1.in" }, tS - 0.05);
+    const digita = (id, txt, t0, limite) => {
+      const el = FX.$(`#${ID}-${id}`);
+      const d = Math.max(0.2, Math.min(txt.length * RITMO.tecla, limite - t0));
+      const o = { n: 0 };
+      tl.set(el, { textContent: "" }, 0);
+      tl.fromTo(o, { n: 0 }, { n: txt.length, duration: d, ease: "none", immediateRender: false, onUpdate: () => { el.textContent = txt.slice(0, Math.round(o.n)); } }, t0);
+      return t0 + d;
+    };
+    const fim1 = digita("l1", t1, tA, t2 ? tB - 0.1 : tS - 0.3);
+    const fim2 = t2 ? digita("l2", t2, tB, tS - 0.3) : fim1;
+    const cursor = (id, ini, fim) => {
+      const c = FX.$(`#${ID}-${id}`);
+      tl.set(c, { opacity: 0 }, 0);
+      tl.set(c, { opacity: 1 }, ini);
+      const n = Math.max(1, Math.floor((fim - ini) / 0.5));
+      tl.fromTo(c, { opacity: 1 }, { opacity: 0.1, duration: 0.5, ease: "steps(1)", repeat: n, yoyo: true, immediateRender: false }, ini);
+      tl.set(c, { opacity: 0 }, fim);
+    };
+    cursor("c1", tA, t2 ? tB : tS - 0.05);
+    if (t2) cursor("c2", tB, tS - 0.05);
+    const leitura = 0.8;
+    if (tS - fim2 < leitura) console.warn(`codigo-na-tela: o terminal fica ${(tS - fim2).toFixed(2)} s inteiro antes da volta (leitura pede ${leitura} s)`);
+    if (tS + RITMO.onda > DUR) console.warn("codigo-na-tela: a volta não termina antes do fim da cena");
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

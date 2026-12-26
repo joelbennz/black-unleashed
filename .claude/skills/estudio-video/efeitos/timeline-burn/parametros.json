@@ -1,0 +1,97 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "timeline-burn",
+  "duracao": 5.6,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "monta": 0.3,
+    "corta": 1.5,
+    "arrasta": 2.4,
+    "fogo": 3.5
+  },
+  "titulo": "EDIÇÃO · V3",
+  "tc_inicio": 12.4,
+  "trilhas": [
+    {
+      "rotulo": "V2",
+      "blocos": [
+        [
+          0.04,
+          0.22,
+          "sand"
+        ],
+        [
+          0.5,
+          0.7,
+          "coral"
+        ]
+      ]
+    },
+    {
+      "rotulo": "V1",
+      "blocos": [
+        [
+          0.0,
+          0.3,
+          "teal"
+        ],
+        [
+          0.31,
+          0.58,
+          "teal"
+        ],
+        [
+          0.6,
+          0.98,
+          "teal"
+        ]
+      ]
+    },
+    {
+      "rotulo": "A1",
+      "blocos": [
+        [
+          0.0,
+          0.62,
+          "mint"
+        ],
+        [
+          0.64,
+          0.98,
+          "mint"
+        ]
+      ]
+    }
+  ],
+  "edicoes": [
+    {
+      "palavra": "corta",
+      "tipo": "corta",
+      "bloco": 3,
+      "onde": 0.45
+    },
+    {
+      "palavra": "arrasta",
+      "tipo": "arrasta",
+      "bloco": 1,
+      "dx": 0.08
+    }
+  ],
+  "escurece": 0.0,
+  "semente": 7,
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "monta = palavra em que a linha do tempo se monta; fogo = a palavra do fogo (obrigatórias). As das edições são opcionais (chave em T citada em edicoes[].palavra). A cena continua depois do fogo até a última brasa sumir (o efeito avisa)",
+    "titulo / trilhas": "o texto da tela é o efeito, não fala: rótulos curtos. blocos = [início, fim, assunto] de 0 a 1 na largura; assunto = chave de cores.assuntos da marca (sem assuntos, usa a cor de destaque). Dá para pôr os cortes reais do vídeo aqui",
+    "edicoes": "até 2. tipo corta (bloco = índice do bloco na ordem em que aparecem, onde = 0 a 1) ou arrasta (dx = fração da largura)",
+    "tc_inicio": "segundo do vídeo no início da cena (o tempo mostrado na linha do tempo)",
+    "escurece": "0 a 0,6: degradê do bg da marca atrás, de baixo para cima (some com as brasas)",
+    "semente": "muda a dança do fogo e das brasas (mesma semente = mesmo render)",
+    "rosto": "o trecho da cena no rosto.json (a linha do tempo fica 60 px abaixo do queixo)",
+    "ritmo": "opcional: tempos dos movimentos (s) que a folha pedir para mudar; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

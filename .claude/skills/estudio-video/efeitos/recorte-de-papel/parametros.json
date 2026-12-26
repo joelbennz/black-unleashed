@@ -1,0 +1,63 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "recorte-de-papel",
+  "duracao": 5.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "rasga": 0.5,
+    "frase": 1.0,
+    "volta": 4.3
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    }
+  },
+  "frase": "feito à mão",
+  "lugar": "auto",
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §29, Riscos (espaço, movimento, recorte) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto", "medio"],
+      "olhar": ["close"]
+    },
+    "camera": {
+      "entra": ["parada", "balanca"]
+    },
+    "parede": null,
+    "recorte": true,
+    "texto_fora_do_rosto": "OLHAR",
+    "material": ["a frase (até 5 palavras), tirada da fala ou da copy aprovada"],
+    "motivos": {
+      "rosto": "sem rosto: a frase vai para fora do rosto e não há rosto para medir",
+      "enquadramento:close": "close: sobra pouco espaço para a frase; confira se as letras cabem grandes",
+      "enquadramento:colado": "rosto enchendo a tela nos dois sentidos: não entra",
+      "camera:anda": "câmera andando ou zoom dentro da cena: a colagem não acompanha",
+      "texto_fora_do_rosto": "não sobra faixa acima, abaixo nem ao lado do rosto: as letras ficam pequenas",
+      "recorte:tremido": "a borda de papel em volta da pessoa deixa o recorte à mostra: se treme, não entra"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: rasga (a sala rasga e vira colagem) e volta (a colagem rasga de volta) são obrigatórias; frase é opcional (sem ela, as letras começam logo depois do rasgo)",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0)",
+    "frase": "até 5 palavras, da fala ou da copy aprovada. Vira letras recortadas de papel (caixa alta), quebrando em linhas pelo espaço",
+    "lugar": "auto (padrão: a faixa fora do rosto em que as letras saem maiores) · acima · abaixo · esq · dir",
+    "tamanho": "opcional: corpo máximo das letras em px (padrão 130)",
+    "semente": "opcional: muda o desenho da colagem, do rasgo e das letras (mesma semente = mesmo desenho em toda rodada)",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: tempos dos movimentos (s) que a folha pedir para mudar; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

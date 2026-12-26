@@ -1,0 +1,15 @@
+arquivo: click-2.ogg
+papel: click
+nome_original: click_004.ogg
+sha256: 09e2c1b643b71b9aff9932b4e02d78db116446b9a14b00a5b2a9b28d2668fd8e
+duracao_s: 0.01
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/interface-sounds
+download: https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip
+pacote: Interface Sounds 1.0
+texto_da_licenca_na_fonte: License: (Creative Commons Zero, CC0). Free to use in personal, educational and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-interface-sounds-License.txt
+baixado_em: 2027-10-21
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)
+nota: Clique seco alternativo.

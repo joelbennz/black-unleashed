@@ -1,0 +1,53 @@
+/* BLACK UNLEASHED · carrossel-unleashed · look K2 editorial-forte · código original */
+.look-editorial-forte{--m:72px;--fundo:var(--bg);--tinta:var(--ink);--acento:var(--destaque)}
+/* blocos de cor chapada: o look decide onde vai cada cor da marca */
+.look-editorial-forte.k2-bloco-destaque{--fundo:var(--destaque);--tinta:var(--paper-ink);--acento:var(--paper-ink)}
+.look-editorial-forte.k2-bloco-claro{--fundo:var(--paper);--tinta:var(--paper-ink);--acento:var(--destaque-claro)}
+.look-editorial-forte .slide{background:var(--fundo);color:var(--tinta);font-family:"Inter",sans-serif}
+
+/* foto de tom quente, de ponta a ponta */
+.k2-foto{filter:sepia(.22) saturate(1.12) contrast(1.06) brightness(.98)}
+.k2-veu{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 88%,transparent) 0%,color-mix(in srgb,var(--bg) 40%,transparent) 38%,transparent 62%)}
+.k2-com-foto{--tinta:var(--ink);--acento:var(--destaque)}
+
+.k2-topo{position:absolute;top:58px;left:var(--m);right:var(--m);display:flex;justify-content:space-between;
+  font:600 25px "Inter",sans-serif;letter-spacing:-.01em;opacity:.85;z-index:5}
+
+.k2-titulo{font-family:"Inter",sans-serif;font-weight:900;text-transform:lowercase;font-size:176px;line-height:.86;letter-spacing:-.055em;word-spacing:.14em;color:var(--tinta)}
+.k2-titulo .dq.k2-serifa{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:var(--acento);font-size:1.08em}
+.k2-titulo .dq.k2-roda{position:relative;color:var(--tinta)}
+.k2-apoio{font:500 42px/1.28 "Inter",sans-serif;letter-spacing:-.02em;color:var(--tinta);opacity:.86;max-width:900px}
+.k2-apoio .forte{font-weight:800;opacity:1}
+
+.k2-z-titulo{left:var(--m);right:var(--m);top:150px;height:760px;justify-content:flex-end}
+.k2-z-apoio{left:var(--m);right:var(--m);top:950px;height:250px;justify-content:flex-start}
+.k2-com-foto .k2-z-titulo{top:560px;height:470px}
+.k2-com-foto .k2-z-apoio{top:1060px;height:170px}
+.k2-com-foto .k2-titulo{font-size:150px}
+
+/* lista */
+.k2-z-itens{left:var(--m);right:var(--m);top:610px;height:620px;justify-content:center}
+.tipo-lista .k2-z-titulo{top:140px;height:430px}
+.tipo-lista .k2-titulo{font-size:130px}
+.k2-item{display:flex;gap:28px;align-items:baseline;padding:22px 0}
+.k2-item-n{font:900 64px/1 "Inter";letter-spacing:-.06em;color:var(--acento);flex:0 0 90px}
+.k2-item .item-txt{font:700 50px/1.12 "Inter";letter-spacing:-.04em;text-transform:lowercase}
+
+/* número */
+.k2-numero{font:900 400px/.8 "Inter";letter-spacing:-.08em;color:var(--acento);white-space:nowrap;text-transform:lowercase}
+.k2-z-numero{left:var(--m);right:var(--m);top:140px;height:420px;justify-content:flex-end}
+.tipo-numero .k2-z-titulo{top:600px;height:330px;justify-content:flex-start}
+.tipo-numero .k2-titulo{font-size:96px}
+
+/* caixa */
+.k2-caixa{border:3px solid var(--tinta);padding:28px 32px;font:500 36px/1.36 "JetBrains Mono",monospace;border-radius:var(--raio,6px)}
+.k2-z-caixa{left:var(--m);right:var(--m);top:820px;height:300px;justify-content:center}
+.k2-tem-caixa .k2-z-titulo{top:150px;height:630px}
+.k2-tem-caixa .k2-z-apoio{top:1140px;height:90px}
+.k2-tem-caixa .k2-apoio{font-size:34px}
+
+/* cta */
+.k2-chamada{align-self:flex-start;font:900 70px "Inter";letter-spacing:-.05em;text-transform:lowercase;background:var(--tinta);color:var(--fundo);
+  padding:16px 36px 24px;border-radius:999px;margin-bottom:26px;max-width:100%}
+
+.k2-circulo{position:absolute;z-index:6;pointer-events:none}

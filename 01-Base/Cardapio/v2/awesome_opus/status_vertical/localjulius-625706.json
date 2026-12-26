@@ -1,0 +1,7 @@
+{
+ "slug": "localjulius-625706",
+ "ok": true,
+ "tentativas": 1,
+ "acerto": "quase",
+ "obs": "Olhei 5 quadros e a checagem de texto. Único ponto abaixo de 26 px é o texto dos cartões fadindo durante o encolhimento (4,5-4,9 s), em transição. Limite: o ícone fica no alto e há bastante área vazia abaixo do botão."
+}

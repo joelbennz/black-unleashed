@@ -1,0 +1,1506 @@
+{
+ "itens": [
+  {
+   "arquivo": "file.svg",
+   "caminho": "icones-traco/file.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/file",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "document"
+  },
+  {
+   "arquivo": "video.svg",
+   "caminho": "icones-traco/video.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/video",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "camera, movie, film, recording, motion picture, camcorder, reel"
+  },
+  {
+   "arquivo": "scissors.svg",
+   "caminho": "icones-traco/scissors.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/scissors",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "cut, snip, chop, stationery, crafts"
+  },
+  {
+   "arquivo": "audio-waveform.svg",
+   "caminho": "icones-traco/audio-waveform.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/audio-waveform",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "sound, noise, listen, hearing, hertz, frequency, wavelength, vibrate"
+  },
+  {
+   "arquivo": "captions.svg",
+   "caminho": "icones-traco/captions.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/captions",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "closed captions, subtitles, subhead, transcription, transcribe, dialogue, accessibility"
+  },
+  {
+   "arquivo": "zoom-in.svg",
+   "caminho": "icones-traco/zoom-in.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/zoom-in",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "magnifying glass, plus"
+  },
+  {
+   "arquivo": "music.svg",
+   "caminho": "icones-traco/music.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/music",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": ""
+  },
+  {
+   "arquivo": "volume-2.svg",
+   "caminho": "icones-traco/volume-2.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/volume-2",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "music, sound, speaker"
+  },
+  {
+   "arquivo": "wand-sparkles.svg",
+   "caminho": "icones-traco/wand-sparkles.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/wand-sparkles",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "magic, wizard, magician"
+  },
+  {
+   "arquivo": "circle-check.svg",
+   "caminho": "icones-traco/circle-check.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/circle-check",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "done, todo, tick, complete, task"
+  },
+  {
+   "arquivo": "clock.svg",
+   "caminho": "icones-traco/clock.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/clock",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "time, watch, alarm"
+  },
+  {
+   "arquivo": "calendar.svg",
+   "caminho": "icones-traco/calendar.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/calendar",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "date, month, year, event, birthday, birthdate"
+  },
+  {
+   "arquivo": "send.svg",
+   "caminho": "icones-traco/send.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/send",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "email, message, mail, paper airplane, paper aeroplane, submit"
+  },
+  {
+   "arquivo": "paperclip.svg",
+   "caminho": "icones-traco/paperclip.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/paperclip",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "attachment, file"
+  },
+  {
+   "arquivo": "play.svg",
+   "caminho": "icones-traco/play.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/play",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "music, audio, video, start, run"
+  },
+  {
+   "arquivo": "stethoscope.svg",
+   "caminho": "icones-traco/stethoscope.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/stethoscope",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "phonendoscope, medical, heart, lungs, sound"
+  },
+  {
+   "arquivo": "scale.svg",
+   "caminho": "icones-traco/scale.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/scale",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "balance, legal, license, right, rule, law, justice, weight"
+  },
+  {
+   "arquivo": "house.svg",
+   "caminho": "icones-traco/house.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/house",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "home, living, building, residence, architecture"
+  },
+  {
+   "arquivo": "apple.svg",
+   "caminho": "icones-traco/apple.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/apple",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "fruit, food, healthy, snack, nutrition, fresh, produce, grocery"
+  },
+  {
+   "arquivo": "dumbbell.svg",
+   "caminho": "icones-traco/dumbbell.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/dumbbell",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "barbell, weight, workout, gym"
+  },
+  {
+   "arquivo": "ruler.svg",
+   "caminho": "icones-traco/ruler.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/ruler",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "measurements, centimeters, cm, millimeters, mm, metre, foot, feet"
+  },
+  {
+   "arquivo": "brain.svg",
+   "caminho": "icones-traco/brain.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/brain",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "medical, mind, mental, intellect, cerebral, consciousness, genius, artificial intelligence"
+  },
+  {
+   "arquivo": "calculator.svg",
+   "caminho": "icones-traco/calculator.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/calculator",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "count, calculating unleashed"
+  },
+  {
+   "arquivo": "graduation-cap.svg",
+   "caminho": "icones-traco/graduation-cap.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/graduation-cap",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "school, university, learn, study, mortarboard, education, ceremony, academic"
+  },
+  {
+   "arquivo": "cake.svg",
+   "caminho": "icones-traco/cake.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/cake",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "birthday, birthdate, celebration, party, surprise, gateaux, dessert, fondant"
+  },
+  {
+   "arquivo": "camera.svg",
+   "caminho": "icones-traco/camera.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/camera",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "photography, lens, focus, capture, shot, visual, image, device"
+  },
+  {
+   "arquivo": "smartphone.svg",
+   "caminho": "icones-traco/smartphone.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/smartphone",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "phone, cellphone, device, mobile, screen, display, touchscreen, portable"
+  },
+  {
+   "arquivo": "shopping-bag.svg",
+   "caminho": "icones-traco/shopping-bag.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/shopping-bag",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "ecommerce, cart, purchase, store"
+  },
+  {
+   "arquivo": "dollar-sign.svg",
+   "caminho": "icones-traco/dollar-sign.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/dollar-sign",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "currency, money, payment"
+  },
+  {
+   "arquivo": "coins.svg",
+   "caminho": "icones-traco/coins.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/coins",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "money, cash, finance, gamble"
+  },
+  {
+   "arquivo": "trending-up.svg",
+   "caminho": "icones-traco/trending-up.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/trending-up",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "statistics"
+  },
+  {
+   "arquivo": "target.svg",
+   "caminho": "icones-traco/target.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/target",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "logo, bullseye, deadline, projects, overview, work, productivity"
+  },
+  {
+   "arquivo": "magnet.svg",
+   "caminho": "icones-traco/magnet.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/magnet",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "horseshoe, lock, science, snap"
+  },
+  {
+   "arquivo": "rocket.svg",
+   "caminho": "icones-traco/rocket.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/rocket",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "release, boost, launch, space, version"
+  },
+  {
+   "arquivo": "lock.svg",
+   "caminho": "icones-traco/lock.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/lock",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "security, password, secure, admin"
+  },
+  {
+   "arquivo": "shield.svg",
+   "caminho": "icones-traco/shield.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/shield",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "cybersecurity, secure, safety, protection, guardian, armored, armoured, defense"
+  },
+  {
+   "arquivo": "users.svg",
+   "caminho": "icones-traco/users.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/users",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "group, people"
+  },
+  {
+   "arquivo": "megaphone.svg",
+   "caminho": "icones-traco/megaphone.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/megaphone",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "advertisement, announcement, attention, alert, loudspeaker, megaphone, notification"
+  },
+  {
+   "arquivo": "gift.svg",
+   "caminho": "icones-traco/gift.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/gift",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "present, box, birthday, party"
+  },
+  {
+   "arquivo": "heart.svg",
+   "caminho": "icones-traco/heart.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/heart",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "like, love, emotion, suit, playing, cards"
+  },
+  {
+   "arquivo": "star.svg",
+   "caminho": "icones-traco/star.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/star",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "bookmark, favorite, like, review, rating"
+  },
+  {
+   "arquivo": "zap.svg",
+   "caminho": "icones-traco/zap.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/zap",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "flash, camera, lightning, electricity, energy, power, quick"
+  },
+  {
+   "arquivo": "lightbulb.svg",
+   "caminho": "icones-traco/lightbulb.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/lightbulb",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "idea, bright, lights"
+  },
+  {
+   "arquivo": "map-pin.svg",
+   "caminho": "icones-traco/map-pin.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/map-pin",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "location, waypoint, marker, drop"
+  },
+  {
+   "arquivo": "train-front.svg",
+   "caminho": "icones-traco/train-front.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/train-front",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "railway, metro, subway, underground, high-speed, bullet, fast, track"
+  },
+  {
+   "arquivo": "school.svg",
+   "caminho": "icones-traco/school.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/school",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "building, education, childhood, university, learning, campus, scholar, student"
+  },
+  {
+   "arquivo": "store.svg",
+   "caminho": "icones-traco/store.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/store",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "shop, supermarket, stand, boutique, building"
+  },
+  {
+   "arquivo": "hospital.svg",
+   "caminho": "icones-traco/hospital.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/hospital",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "infirmary, sanatorium, healthcare, doctor, hospice, clinic, emergency room, ward"
+  },
+  {
+   "arquivo": "building-2.svg",
+   "caminho": "icones-traco/building-2.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/building-2",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": ""
+  },
+  {
+   "arquivo": "car.svg",
+   "caminho": "icones-traco/car.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/car",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "vehicle, drive, trip, journey"
+  },
+  {
+   "arquivo": "message-circle.svg",
+   "caminho": "icones-traco/message-circle.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/message-circle",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "comment, chat, conversation, dialog, feedback, speech bubble"
+  },
+  {
+   "arquivo": "bell.svg",
+   "caminho": "icones-traco/bell.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/bell",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "alarm, notification, sound, reminder"
+  },
+  {
+   "arquivo": "search.svg",
+   "caminho": "icones-traco/search.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/search",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "find, scan, magnifier, magnifying glass, lens, locate, explore, discover"
+  },
+  {
+   "arquivo": "settings.svg",
+   "caminho": "icones-traco/settings.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/settings",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "cog, edit, gear, preferences"
+  },
+  {
+   "arquivo": "menu.svg",
+   "caminho": "icones-traco/menu.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/menu",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "bars, navigation, hamburger, options"
+  },
+  {
+   "arquivo": "plus.svg",
+   "caminho": "icones-traco/plus.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/plus",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "add, new, increase, increment, positive, calculate, toolbar, crosshair"
+  },
+  {
+   "arquivo": "x.svg",
+   "caminho": "icones-traco/x.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/x",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "cancel, close, cross, delete, ex, remove, times, clear"
+  },
+  {
+   "arquivo": "check.svg",
+   "caminho": "icones-traco/check.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/check",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "done, todo, tick, complete, task"
+  },
+  {
+   "arquivo": "mouse-pointer-2.svg",
+   "caminho": "icones-traco/mouse-pointer-2.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/mouse-pointer-2",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "click, select"
+  },
+  {
+   "arquivo": "hand.svg",
+   "caminho": "icones-traco/hand.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/hand",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "wave, move, mouse, grab"
+  },
+  {
+   "arquivo": "pointer.svg",
+   "caminho": "icones-traco/pointer.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/pointer",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "mouse"
+  },
+  {
+   "arquivo": "upload.svg",
+   "caminho": "icones-traco/upload.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/upload",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "file"
+  },
+  {
+   "arquivo": "download.svg",
+   "caminho": "icones-traco/download.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/download",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "import, export, save"
+  },
+  {
+   "arquivo": "film.svg",
+   "caminho": "icones-traco/film.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/film",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "movie, video, reel, camera, cinema, entertainment"
+  },
+  {
+   "arquivo": "mic.svg",
+   "caminho": "icones-traco/mic.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/mic",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "record, sound, listen, radio, podcast, microphone"
+  },
+  {
+   "arquivo": "headphones.svg",
+   "caminho": "icones-traco/headphones.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/headphones",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "music, audio, sound"
+  },
+  {
+   "arquivo": "sparkles.svg",
+   "caminho": "icones-traco/sparkles.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/sparkles",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "stars, effect, filter, night, magic"
+  },
+  {
+   "arquivo": "circle-x.svg",
+   "caminho": "icones-traco/circle-x.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/circle-x",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "cancel, close, cross, delete, remove, times, clear, error"
+  },
+  {
+   "arquivo": "triangle-alert.svg",
+   "caminho": "icones-traco/triangle-alert.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/triangle-alert",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "warning, alert, danger, exclamation mark, linter"
+  },
+  {
+   "arquivo": "chart-bar.svg",
+   "caminho": "icones-traco/chart-bar.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/chart-bar",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "statistics, analytics, diagram, graph"
+  },
+  {
+   "arquivo": "chart-line.svg",
+   "caminho": "icones-traco/chart-line.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/chart-line",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "statistics, analytics, diagram, graph"
+  },
+  {
+   "arquivo": "chart-pie.svg",
+   "caminho": "icones-traco/chart-pie.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/chart-pie",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "statistics, analytics, diagram, presentation"
+  },
+  {
+   "arquivo": "wallet.svg",
+   "caminho": "icones-traco/wallet.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/wallet",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "money, finance, pocket"
+  },
+  {
+   "arquivo": "credit-card.svg",
+   "caminho": "icones-traco/credit-card.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/credit-card",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "bank, purchase, payment, cc"
+  },
+  {
+   "arquivo": "receipt.svg",
+   "caminho": "icones-traco/receipt.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/receipt",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "bill, voucher, slip, check, counterfoil, currency, dollar, usd"
+  },
+  {
+   "arquivo": "percent.svg",
+   "caminho": "icones-traco/percent.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/percent",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "percentage, modulo, modulus, remainder, %, sale, discount, offer"
+  },
+  {
+   "arquivo": "timer.svg",
+   "caminho": "icones-traco/timer.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/timer",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "time, timer, stopwatch"
+  },
+  {
+   "arquivo": "hourglass.svg",
+   "caminho": "icones-traco/hourglass.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/hourglass",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "timer, time, sandglass"
+  },
+  {
+   "arquivo": "list-checks.svg",
+   "caminho": "icones-traco/list-checks.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/list-checks",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "todo, done, check, tick, complete, tasks, items, pending"
+  },
+  {
+   "arquivo": "square-check.svg",
+   "caminho": "icones-traco/square-check.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/square-check",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "done, todo, tick, complete, task"
+  },
+  {
+   "arquivo": "thumbs-up.svg",
+   "caminho": "icones-traco/thumbs-up.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/thumbs-up",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "like, good, emotion"
+  },
+  {
+   "arquivo": "eye.svg",
+   "caminho": "icones-traco/eye.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/eye",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "view, watch, see, show, expose, reveal, display, visible"
+  },
+  {
+   "arquivo": "globe.svg",
+   "caminho": "icones-traco/globe.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/globe",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "world, browser, language, translate"
+  },
+  {
+   "arquivo": "link.svg",
+   "caminho": "icones-traco/link.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/link",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "chain, url"
+  },
+  {
+   "arquivo": "share-2.svg",
+   "caminho": "icones-traco/share-2.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/share-2",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "network, connections"
+  },
+  {
+   "arquivo": "bookmark.svg",
+   "caminho": "icones-traco/bookmark.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/bookmark",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "save, favorite, mark, label, attachment, file, stick, pin"
+  },
+  {
+   "arquivo": "image.svg",
+   "caminho": "icones-traco/image.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/image",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "picture, photo"
+  },
+  {
+   "arquivo": "palette.svg",
+   "caminho": "icones-traco/palette.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/palette",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "colors, colours, theme, scheme, paint, watercolor, watercolour, artist"
+  },
+  {
+   "arquivo": "brush.svg",
+   "caminho": "icones-traco/brush.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/brush",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "clean, sweep, refactor, remove, draw, paint, color, artist"
+  },
+  {
+   "arquivo": "pen-tool.svg",
+   "caminho": "icones-traco/pen-tool.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/pen-tool",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "vector, drawing, path"
+  },
+  {
+   "arquivo": "type.svg",
+   "caminho": "icones-traco/type.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/type",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "text, font, typography"
+  },
+  {
+   "arquivo": "layout-template.svg",
+   "caminho": "icones-traco/layout-template.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/layout-template",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "window, webpage, block, section"
+  },
+  {
+   "arquivo": "monitor.svg",
+   "caminho": "icones-traco/monitor.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/monitor",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "tv, computer, desktop, screen, display, external display, screen sharing, virtual unleashed"
+  },
+  {
+   "arquivo": "laptop.svg",
+   "caminho": "icones-traco/laptop.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/laptop",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "computer, screen, remote"
+  },
+  {
+   "arquivo": "keyboard.svg",
+   "caminho": "icones-traco/keyboard.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/keyboard",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "layout, spell, settings, mouse"
+  },
+  {
+   "arquivo": "folder.svg",
+   "caminho": "icones-traco/folder.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/folder",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "directory"
+  },
+  {
+   "arquivo": "folder-open.svg",
+   "caminho": "icones-traco/folder-open.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/folder-open",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "directory"
+  },
+  {
+   "arquivo": "cloud-upload.svg",
+   "caminho": "icones-traco/cloud-upload.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/cloud-upload",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "file"
+  },
+  {
+   "arquivo": "circle-play.svg",
+   "caminho": "icones-traco/circle-play.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/circle-play",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "music, start, run"
+  },
+  {
+   "arquivo": "circle-pause.svg",
+   "caminho": "icones-traco/circle-pause.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/circle-pause",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "music, audio, stop"
+  },
+  {
+   "arquivo": "rewind.svg",
+   "caminho": "icones-traco/rewind.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/rewind",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "music"
+  },
+  {
+   "arquivo": "fast-forward.svg",
+   "caminho": "icones-traco/fast-forward.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/fast-forward",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "music"
+  },
+  {
+   "arquivo": "repeat.svg",
+   "caminho": "icones-traco/repeat.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/repeat",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "loop, arrows"
+  },
+  {
+   "arquivo": "shuffle.svg",
+   "caminho": "icones-traco/shuffle.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/shuffle",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "music, random, reorder"
+  },
+  {
+   "arquivo": "crop.svg",
+   "caminho": "icones-traco/crop.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/crop",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "photo, image"
+  },
+  {
+   "arquivo": "move.svg",
+   "caminho": "icones-traco/move.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/move",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "arrows"
+  },
+  {
+   "arquivo": "maximize.svg",
+   "caminho": "icones-traco/maximize.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/maximize",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "fullscreen, expand, dashed"
+  },
+  {
+   "arquivo": "minimize.svg",
+   "caminho": "icones-traco/minimize.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/minimize",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "exit fullscreen, close, shrink"
+  },
+  {
+   "arquivo": "layers.svg",
+   "caminho": "icones-traco/layers.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/layers",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "stack, pile, pages, sheets, paperwork, copies, copy"
+  },
+  {
+   "arquivo": "sliders-horizontal.svg",
+   "caminho": "icones-traco/sliders-horizontal.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/sliders-horizontal",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "settings, filters, controls"
+  },
+  {
+   "arquivo": "tag.svg",
+   "caminho": "icones-traco/tag.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/tag",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "label, badge, ticket, mark"
+  },
+  {
+   "arquivo": "ticket.svg",
+   "caminho": "icones-traco/ticket.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/ticket",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "entry, pass, voucher, event, concert, show, perforated, dashed"
+  },
+  {
+   "arquivo": "badge-check.svg",
+   "caminho": "icones-traco/badge-check.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/badge-check",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "verified, check"
+  },
+  {
+   "arquivo": "award.svg",
+   "caminho": "icones-traco/award.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/award",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "achievement, badge, rosette, prize, winner"
+  },
+  {
+   "arquivo": "crown.svg",
+   "caminho": "icones-traco/crown.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/crown",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "diadem, tiara, circlet, corona, king, ruler, winner, favourite"
+  },
+  {
+   "arquivo": "flame.svg",
+   "caminho": "icones-traco/flame.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/flame",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "heat, burn, light, glow, ignite, passion, ember, fire"
+  },
+  {
+   "arquivo": "droplet.svg",
+   "caminho": "icones-traco/droplet.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/droplet",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "water, weather, liquid, fluid, wet, moisture, damp, bead"
+  },
+  {
+   "arquivo": "sun.svg",
+   "caminho": "icones-traco/sun.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/sun",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "brightness, weather, light, summer"
+  },
+  {
+   "arquivo": "moon.svg",
+   "caminho": "icones-traco/moon.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/moon",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "dark, night"
+  },
+  {
+   "arquivo": "leaf.svg",
+   "caminho": "icones-traco/leaf.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/leaf",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "sustainability, nature, energy, plant, autumn"
+  },
+  {
+   "arquivo": "coffee.svg",
+   "caminho": "icones-traco/coffee.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/coffee",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "drink, cup, mug, tea, cafe, hot, beverage"
+  },
+  {
+   "arquivo": "utensils.svg",
+   "caminho": "icones-traco/utensils.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/utensils",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "fork, knife, cutlery, flatware, tableware, silverware, food, restaurant"
+  },
+  {
+   "arquivo": "baby.svg",
+   "caminho": "icones-traco/baby.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/baby",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "child, childproof, children"
+  },
+  {
+   "arquivo": "heart-pulse.svg",
+   "caminho": "icones-traco/heart-pulse.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/heart-pulse",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "heartbeat, pulse, health, medical, blood pressure, cardiac, systole, diastole"
+  },
+  {
+   "arquivo": "pill.svg",
+   "caminho": "icones-traco/pill.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/pill",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "medicine, medication, drug, prescription, tablet, pharmacy"
+  },
+  {
+   "arquivo": "syringe.svg",
+   "caminho": "icones-traco/syringe.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/syringe",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "medicine, medical, needle, pump, plunger, nozzle, blood"
+  },
+  {
+   "arquivo": "briefcase.svg",
+   "caminho": "icones-traco/briefcase.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/briefcase",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "work, bag, baggage, folder"
+  },
+  {
+   "arquivo": "handshake.svg",
+   "caminho": "icones-traco/handshake.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/handshake",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "agreement, partnership, deal, business, assistance, cooperation, friendship, union"
+  },
+  {
+   "arquivo": "gavel.svg",
+   "caminho": "icones-traco/gavel.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/gavel",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "justice, law, court, judgment, legal, hands, penalty, decision"
+  },
+  {
+   "arquivo": "landmark.svg",
+   "caminho": "icones-traco/landmark.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/landmark",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "bank, building, capitol, finance, money, museum, art gallery, hall"
+  },
+  {
+   "arquivo": "key.svg",
+   "caminho": "icones-traco/key.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/key",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "password, login, authentication, secure, unlock, keychain, key ring, fob"
+  },
+  {
+   "arquivo": "file-text.svg",
+   "caminho": "icones-traco/file-text.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/file-text",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "data, txt, pdf, document"
+  },
+  {
+   "arquivo": "clipboard-list.svg",
+   "caminho": "icones-traco/clipboard-list.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/clipboard-list",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "copy, paste, tasks"
+  },
+  {
+   "arquivo": "notebook-pen.svg",
+   "caminho": "icones-traco/notebook-pen.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/notebook-pen",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "pencil, notepad, notes, noted, stationery, sketchbook, organizer, organiser"
+  },
+  {
+   "arquivo": "book-open.svg",
+   "caminho": "icones-traco/book-open.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/book-open",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "reading, pages, booklet, magazine, leaflet, pamphlet, library, writing"
+  },
+  {
+   "arquivo": "presentation.svg",
+   "caminho": "icones-traco/presentation.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/presentation",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "screen, whiteboard, marker pens, markers, blackboard, chalk, easel, school"
+  },
+  {
+   "arquivo": "trophy.svg",
+   "caminho": "icones-traco/trophy.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/trophy",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "prize, sports, winner, achievement, award, champion, celebration, victory"
+  },
+  {
+   "arquivo": "medal.svg",
+   "caminho": "icones-traco/medal.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/medal",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "prize, sports, winner, trophy, award, achievement"
+  },
+  {
+   "arquivo": "party-popper.svg",
+   "caminho": "icones-traco/party-popper.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/party-popper",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "emoji, congratulations, celebration, party, tada, 🎉, 🎊, excitement"
+  },
+  {
+   "arquivo": "smile.svg",
+   "caminho": "icones-traco/smile.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/smile",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": ""
+  },
+  {
+   "arquivo": "frown.svg",
+   "caminho": "icones-traco/frown.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/frown",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": ""
+  },
+  {
+   "arquivo": "circle-help.svg",
+   "caminho": "icones-traco/circle-help.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/circle-help",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": ""
+  },
+  {
+   "arquivo": "info.svg",
+   "caminho": "icones-traco/info.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/info",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "about, advice, clue, details, help, hint, indicator, information"
+  },
+  {
+   "arquivo": "arrow-right.svg",
+   "caminho": "icones-traco/arrow-right.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/arrow-right",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "forward, next, direction, east, ->"
+  },
+  {
+   "arquivo": "arrow-up-right.svg",
+   "caminho": "icones-traco/arrow-up-right.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/arrow-up-right",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "direction, north-east, diagonal"
+  },
+  {
+   "arquivo": "arrow-down.svg",
+   "caminho": "icones-traco/arrow-down.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/arrow-down",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "backwards, reverse, direction, south"
+  },
+  {
+   "arquivo": "move-right.svg",
+   "caminho": "icones-traco/move-right.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/move-right",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "arrow, direction, trend flat, east"
+  },
+  {
+   "arquivo": "corner-down-right.svg",
+   "caminho": "icones-traco/corner-down-right.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors (desenho derivado do Feather, Cole Bemis)",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/corner-down-right",
+   "licenca": "MIT (Feather) (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "arrow, indent, tab"
+  },
+  {
+   "arquivo": "refresh-cw.svg",
+   "caminho": "icones-traco/refresh-cw.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/refresh-cw",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "rotate, reload, rerun, synchronise, synchronize, arrows, circular, cycle"
+  },
+  {
+   "arquivo": "loader-circle.svg",
+   "caminho": "icones-traco/loader-circle.svg",
+   "papel": "ícone de traço",
+   "autor": "Lucide Icons and Contributors",
+   "pacote": "lucide-static 1.61.0",
+   "pagina": "https://lucide.dev/icons/loader-circle",
+   "licenca": "ISC (manter o aviso: icones-traco/LICENSE-lucide.txt)",
+   "palavras_en": "loading, wait, busy, progress, spinner, spinning, throbber, circle"
+  }
+ ],
+ "licencas": "trilhas e efeitos: CC0 1.0 · icones-3d: MIT (Microsoft Fluent Emoji) · icones-traco: ISC (Lucide) e MIT (ícones derivados do Feather) · fontes: SIL OFL 1.1. Cada arquivo tem o recibo <arquivo>.licenca.txt ao lado e cada pasta tem o texto da licença do pacote. · objetos-3d e broll: gerados por IA (Magnific/Higgsfield), saída cedida ao assinante; recibo por arquivo e LICENCA-gerados-ia.txt na pasta.",
+ "nota": "Só os ícones de traço (SVG) ficam na skill. Sons, trilhas, ícones 3D, objetos e b-roll estão no Banco-Estudio (catalogo/*.json), achado pelo _Sistema/config.md do cofre."
+}

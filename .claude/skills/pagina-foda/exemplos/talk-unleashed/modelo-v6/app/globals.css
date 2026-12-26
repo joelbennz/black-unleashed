@@ -1,0 +1,331 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Sistema visual espelhado da apresentação de negócio. */
+@theme inline {
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #0b0c12;
+  --color-plum: #3a1636;
+  --color-panel: #14121f;
+  --color-panel-2: #1c1420;
+  --color-line: #2a2133;
+  --color-line-2: #4a2a44;
+  --color-ink: #f4f5fa;
+  --color-ink-2: #d6d3e2;
+  --color-dim: #a9a4bb;
+  --color-faint: #8f88a3;
+
+  --color-orange: #ffab49;
+  --color-coral: #ff5a3c;
+  --color-pink: #ff1a8c;
+  --color-rose: #ff7ad2;
+  --color-blush: #ffb3d9;
+  --color-violet: #8e3bd8;
+  --color-lilac: #c98bff;
+  --color-blue: #6e87ff;
+  --color-indigo: #4a5be0;
+  --color-mint: #3ddc97;
+}
+
+:root {
+  --grad-word: linear-gradient(90deg, #ffab49 0%, #ff5a3c 30%, #ff1a8c 62%, #8e3bd8 85%, #4a5be0 100%);
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+a, button {
+  touch-action: manipulation;
+}
+
+section[id], article[id] {
+  scroll-margin-top: 24px;
+}
+
+::selection {
+  background: #ff1a8c;
+  color: #0b0c12;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4a2a44 transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #ffab49;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+h1, h2, h3 {
+  text-wrap-style: balance;
+}
+
+/* text-wrap-style (e não text-wrap) para não anular o whitespace-nowrap. */
+p, dd, li {
+  text-wrap-style: pretty;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A palavra-chave do título, como no deck. */
+.grad-word {
+  background: var(--grad-word);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-bottom: 0.04em;
+}
+
+/* Fundos: o brilho ameixa muda de lugar a cada dobra. */
+.plum-c { background: radial-gradient(ellipse 90% 70% at 50% 38%, #3a1636 0%, #0b0c12 64%); }
+.plum-t { background: radial-gradient(ellipse 80% 60% at 50% 0%, #3a1a3a 0%, #0b0c12 62%); }
+.plum-r { background: radial-gradient(ellipse 70% 70% at 82% 40%, #3a1636 0%, #0b0c12 62%); }
+.plum-l { background: radial-gradient(ellipse 70% 70% at 18% 45%, #3a1636 0%, #0b0c12 62%); }
+.plum-b { background: radial-gradient(ellipse 90% 60% at 50% 92%, #3a1636 0%, #0b0c12 62%); }
+
+/* Cartão com borda acesa, como os cabeçalhos do deck. */
+.lit {
+  background: #1c1420;
+  border: 2px solid var(--lit, #ff1a8c);
+  border-radius: 28px;
+  box-shadow: 0 0 48px color-mix(in srgb, var(--lit, #ff1a8c) 28%, transparent);
+}
+
+/* O nó: círculo escuro com brilho que respira atrás. */
+.node-glow {
+  animation: node-breathe 3s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes node-breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+.ripple {
+  animation: ripple 2.4s ease-out infinite;
+}
+@keyframes ripple {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .node-glow, .ripple { animation: none !important; }
+  .node-glow { opacity: 0.6; }
+}
+
+/* Costura entre dobras: um filete aceso com um ponto de luz no meio. */
+.seam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(86%, 880px);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #4a2a44 18%, #ff1a8c 50%, #4a2a44 82%, transparent);
+  pointer-events: none;
+}
+.seam::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #ff7ad2;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 18px 4px rgba(255, 26, 140, 0.55);
+  animation: node-breathe 3s ease-in-out infinite;
+}
+
+/* Cards que acendem: no mouse (computador) e quando passam pelo meio da tela (celular). */
+.glow-card {
+  border: 1.5px solid #2a2133;
+  transition:
+    border-color 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glow-card:hover,
+.glow-card[data-lit="true"] {
+  border-color: var(--c, #ff1a8c);
+  background-color: #1c1420;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--c, #ff1a8c) 30%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seam::after { animation: none; }
+  .glow-card { transition: none; }
+}
+
+/* ═══════════════ v4 · hierarquia, temas de seção, liquid glass, interação ═══════════════ */
+
+/* Temas de seção: base quase preta; cor forte só em três momentos. */
+.t-black { background: #050508; }
+.t-graph { background: #0f1017; }
+.t-plum { background: linear-gradient(180deg, #2a0a2b, #14061a); }
+.t-coral { background: linear-gradient(165deg, #c2361f 0%, #a8145c 55%, #42197f 100%); }
+.t-violet { background: linear-gradient(160deg, #2f3dbd 0%, #5b25a8 100%); }
+.t-brand { background: linear-gradient(135deg, #d9412a 0%, #c3126e 55%, #5b25a8 100%); }
+
+
+/* Onda na entrada das seções coloridas. */
+.wave-top { position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: clamp(22px, 4vw, 56px); pointer-events: none; z-index: 3; }
+.wave-top svg { width: 100%; height: 100%; display: block; }
+
+/* Luzes de fundo (aurora) que o vidro desfoca. */
+.aurora { position: absolute; border-radius: 9999px; filter: blur(110px); opacity: 0.22; pointer-events: none; animation: drift 18s ease-in-out infinite alternate; }
+.on-color .aurora { opacity: 0.35; mix-blend-mode: screen; }
+@keyframes drift { to { transform: translate(60px, 40px) scale(1.15); } }
+.dots-bg { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.13) 1px, transparent 1.4px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 15%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 30%, #000 15%, transparent 70%); }
+
+/* Liquid glass. */
+.glass {
+  position: relative;
+  background: linear-gradient(160deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(255,255,255,.03), 0 28px 60px -34px rgba(0,0,0,.9);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.glass-strong { background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.05)); border-color: rgba(255,255,255,.28); }
+.on-color .glass { background: linear-gradient(160deg, rgba(20,6,30,.42), rgba(20,6,30,.22)); border-color: rgba(255,255,255,.26); }
+
+/* Brilho que segue o mouse dentro do card (desktop). */
+.spot { --mx: 50%; --my: 50%; }
+.spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255,255,255,.10), transparent 45%); }
+.spot:hover::after { opacity: 1; }
+
+/* Inclinação 3D leve (desktop). */
+.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+
+/* Reflexo que passa pelo botão. */
+.shine { position: relative; overflow: hidden; isolation: isolate; }
+.shine::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent); transform: skewX(-20deg); animation: shine 3.6s ease-in-out infinite; z-index: -1; }
+@keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+
+/* Entrada ao rolar. */
+.js .rv { opacity: 0; translate: 0 24px; transition: opacity .7s cubic-bezier(.2,.7,.2,1), translate .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--d, 0) * 90ms); }
+.js .rv.in { opacity: 1; translate: 0 0; }
+
+/* Faixa que corre. */
+.marquee { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Barra de progresso e topo de vidro. */
+.progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: var(--grad-word); z-index: 70; }
+
+/* Controles deslizantes da calculadora. */
+.range { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 9999px; background: linear-gradient(90deg, #ff5a3c, #ff1a8c var(--p, 50%), rgba(255,255,255,.12) var(--p, 50%)); outline-offset: 6px; }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 9999px; background: #fff; border: 5px solid #ff1a8c; box-shadow: 0 4px 16px rgba(255,26,140,.6); cursor: grab; }
+.range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 9999px; background: #fff; border: 5px solid #ff1a8c; cursor: grab; }
+
+/* Digitando… */
+.typing i { width: 7px; height: 7px; border-radius: 9999px; background: #a9a4bb; display: inline-block; animation: typing 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .marquee, .shine::after, .typing i { animation: none !important; }
+  .js .rv { opacity: 1; translate: none; transition: none; }
+  .tilt { transform: none; }
+}
+/* Texto secundário legível sobre as seções coloridas. */
+.on-color .text-ink-2 { color: #fbeef7; }
+.on-color .text-dim, .on-color .text-faint { color: #f1d7e8; }
+/* Palavra-chave sobre fundo colorido: degradê claro, para não sumir. */
+.on-color .grad-word { background: linear-gradient(90deg, #fff6d8, #ffd27a 45%, #ffffff); -webkit-background-clip: text; background-clip: text; }
+/* Números e acentos coloridos sobre seção colorida: claros. */
+.on-color .tabular[style*="color"] { color: #fff6d8 !important; }
+
+/* ═══════════════ v6 · lentes Apple (HIG): material, toque, acessibilidade ═══════════════ */
+
+:root {
+  /* Curvas e tempos no estilo Apple. */
+  --ease-out-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --dur-instant: 100ms;
+  --dur-fast: 200ms;
+  --dur-normal: 300ms;
+}
+
+/* Camada funcional (topo, botão fixo, abas): o liquid glass "de verdade". */
+.glass-bar {
+  background: rgba(14, 12, 22, 0.62);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+/* Borda de rolagem: o conteúdo some suave por baixo da barra em vez de bater nela. */
+.scroll-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 18px;
+  pointer-events: none;
+  background: linear-gradient(rgba(14, 12, 22, 0.55), transparent);
+}
+
+/* Camada de conteúdo: material mais espesso (lê melhor, pesa menos que o vidro das barras). */
+.glass {
+  background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.035));
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
+}
+
+/* Toque: retorno imediato ao apertar. */
+a, button, [role="tab"] {
+  transition-timing-function: var(--ease-out-apple);
+}
+a:active, button:active { transform: scale(0.97); }
+
+/* Sem suporte a desfoque, ou pedido de "reduzir transparência": superfícies opacas. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-bar { background: #17141f; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-bar, .on-color .glass { background: #17141f !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .aurora { display: none; }
+}
+/* "Aumentar contraste": bordas e textos secundários mais fortes. */
+@media (prefers-contrast: more) {
+  .glass, .glass-bar, .glow-card { border-color: rgba(255, 255, 255, 0.45) !important; }
+  .text-dim, .text-faint { color: #e4e1ee !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  a:active, button:active { transform: none; }
+}
+
+/* HIG · vidro com moderação: o conteúdo usa material sem desfoque;
+   só a camada funcional e os blocos de destaque (.glass-feature) desfocam o fundo. */
+.glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); }
+.glass-feature { -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%); }
+
+/* HIG · alvo de toque de 44 px no controle deslizante (a trilha continua fina). */
+.range { height: 44px; background: transparent; cursor: pointer; }
+.range::-webkit-slider-runnable-track { height: 8px; border-radius: 9999px; background: linear-gradient(90deg, #ff5a3c, #ff1a8c var(--p, 50%), rgba(255,255,255,.12) var(--p, 50%)); }
+.range::-webkit-slider-thumb { margin-top: -9px; }
+.range::-moz-range-track { height: 8px; border-radius: 9999px; background: rgba(255,255,255,.12); }
+.range::-moz-range-progress { height: 8px; border-radius: 9999px; background: linear-gradient(90deg, #ff5a3c, #ff1a8c); }

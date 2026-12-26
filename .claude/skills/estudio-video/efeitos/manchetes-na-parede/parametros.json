@@ -1,0 +1,74 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "manchetes-na-parede",
+  "duracao": 7.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "m1": 0.4,
+    "m2": 1.1,
+    "m3": 1.8,
+    "m4": 2.5,
+    "aproxima": 3.3,
+    "sai": 6.2
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    }
+  },
+  "manchetes": [
+    { "texto": "Pequenas empresas trocam agência por método próprio", "marca": "método próprio" },
+    { "texto": "Vídeo curto vira o primeiro canal de venda", "marca": "primeiro canal" },
+    { "texto": "Donos de negócio aprendem a editar no celular", "marca": "editar no celular" },
+    { "texto": "O que mudou no anúncio em vídeo este ano", "marca": "anúncio em vídeo" }
+  ],
+  "lugar": "auto",
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §20, Riscos (texto, espaço) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto", "medio"],
+      "olhar": ["close"]
+    },
+    "camera": {
+      "entra": ["parada"],
+      "olhar": ["balanca"]
+    },
+    "parede": {
+      "lados": ["esq", "dir"],
+      "minimo": 1,
+      "sem": "FORA"
+    },
+    "recorte": true,
+    "material": ["3 a 6 manchetes: reais, fornecidas pelo cliente, ou genéricas SEM nome de veículo", "a palavra-chave de cada uma"],
+    "motivos": {
+      "rosto": "sem rosto: a parede livre ao lado se mede pela caixa do rosto",
+      "enquadramento:close": "close: sobra pouca parede ao lado; os cartões ficam estreitos e se cobrem",
+      "enquadramento:colado": "rosto ocupando a tela: sem parede ao lado, não entra",
+      "camera:balanca": "câmera na mão: os cartões não acompanham a parede; só entra se balançar pouco",
+      "camera:anda": "câmera andando: os cartões soltam da parede, não entra",
+      "parede": "sem parede livre ao lado da pessoa: não entra",
+      "recorte:tremido": "o ombro e o cabelo passam na frente dos cartões: é o ponto a olhar no zoom da folha"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: m1..m6 (um cartão por palavra, em ordem), aproxima (opcional: a última palavra; a câmera aproxima devagar; sem ela, 0,6 s depois do último cartão) e sai (cartões somem e a câmera volta)",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0). MediaPipe; não use o recorte_janela.py (RVM)",
+    "manchetes": "3 a 6 [{texto, marca, fonte?}]: texto = a manchete ou o post; marca = o trecho do texto que vem marcado; fonte = só se a manchete é real e fornecida pelo cliente. Manchete inventada com nome de veículo real é proibida",
+    "lugar": "auto (padrão: o lado com mais parede) · esq · dir. Ou area = [x0, y0, x1, y1] para mandar no lugar",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: entra (s), zoom (quanto aproxima, padrão 1,07), volta (s), some (s); as chaves estão no objeto RITMO do efeito.html"
+  }
+}

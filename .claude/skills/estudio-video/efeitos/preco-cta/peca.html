@@ -1,0 +1,93 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- preco-cta (Preço parcelado e botão). Sobreposição 1080 x 1920 com alfa. O rótulo abre o espaçamento; o preço
+     parcelado aparece com os dígitos rolando até o valor (como um contador de bomba de gasolina); o à vista entra
+     pequeno embaixo; a seta desce e o botão nasce de um ponto e se abre na largura. Sai descendo. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .pc { position: absolute; opacity: 0; text-align: center; }
+    .pc-rot { font: var(--w-rotulo) 30px/1 var(--f-rotulo), monospace; letter-spacing: .26em; text-transform: uppercase; color: var(--numero);
+      opacity: 0; text-shadow: 0 2px 12px rgba(var(--bg-rgb), .9); }
+    .pc-preco { margin-top: 18px; display: flex; align-items: baseline; justify-content: center; gap: 16px; white-space: nowrap;
+      filter: drop-shadow(0 10px 40px rgba(var(--destaque-rgb), .35)) drop-shadow(0 4px 14px rgba(var(--bg-rgb), .8)); }
+    .pc-pre { font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); font-size: 64px; line-height: 1; color: var(--ink); opacity: 0; }
+    .pc-val { display: flex; font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo);
+      font-size: 156px; line-height: 1; font-variant-numeric: tabular-nums; opacity: 0; }
+    .pc-dig { position: relative; display: inline-block; height: 1em; overflow: hidden; }
+    .pc-col { display: flex; flex-direction: column; }
+    .pc-col span, .pc-sep { display: block; height: 1em; line-height: 1em; }
+    .pc-val .pc-col span, .pc-val .pc-sep { background: var(--deg); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .pc-sep { opacity: 0; }
+    .pc-vista { margin-top: 14px; font: var(--w-apoio) 36px/1.15 var(--f-apoio), sans-serif; color: var(--ink2); opacity: 0;
+      text-shadow: 0 3px 14px rgba(var(--bg-rgb), .9); }
+    .pc-seta { position: relative; width: 84px; height: 100px; margin: 26px auto 0; opacity: 0; }
+    .pc-seta svg { width: 100%; height: 100%; overflow: visible; }
+    .pc-seta path { fill: none; stroke: var(--destaque); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+    .pc-bt { position: relative; margin: 22px auto 0; width: 760px; height: 118px; border-radius: 999px; background: var(--destaque);
+      box-shadow: 0 0 60px rgba(var(--destaque-rgb), .55), 0 16px 40px rgba(var(--bg-rgb), .6); opacity: 0; }
+    .pc-bt b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 30px;
+      font: 800 46px/1 var(--f-apoio), sans-serif; color: var(--paper-ink); white-space: nowrap; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-pc" class="pc"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ rotulo: 0.35, rola: 0.9, passo: 0.07, vista: 0.25, abre: 0.32, sai: 0.3, pulso: 0.45 }, P.ritmo);
+    const LARG = 800;
+    const box = FX.$("#" + ID + "-pc");
+    const valor = String(P.valor || "");
+    // O valor vira colunas de dígitos (cada uma rola de 0 até o seu dígito); vírgula e ponto ficam parados.
+    const cel = [...valor].map((ch) => {
+      if (!/\d/.test(ch)) return `<span class="pc-sep">${FX.esc(ch)}</span>`;
+      const d = +ch, seq = [...Array(10).keys(), ...Array(d + 1).keys()];
+      return `<span class="pc-dig"><span class="pc-col">${seq.map((n) => `<span>${n}</span>`).join("")}</span></span>`;
+    }).join("");
+    const pre = [P.parcelas ? `${P.parcelas}${P.de === false ? "" : " de"}` : "", P.moeda || "R$"].filter(Boolean).join(" ");
+    box.innerHTML = (P.rotulo ? `<div class="pc-rot">${FX.esc(P.rotulo)}</div>` : "") +
+      `<div class="pc-preco"><span class="pc-pre">${FX.esc(pre)}</span><span class="pc-val">${cel}</span></div>` +
+      (P.a_vista ? `<div class="pc-vista">${FX.esc(P.a_vista)}</div>` : "") +
+      (P.botao ? `<div class="pc-seta"><svg viewBox="0 0 84 100"><path d="M42 6 V88 M10 58 L42 92 L74 58"/></svg></div><div class="pc-bt"><b>${FX.esc(P.botao)}</b></div>` : "");
+    const alt = (P.rotulo ? 48 : 0) + 176 + (P.a_vista ? 56 : 0) + (P.botao ? 270 : 0);
+    FX.poe(box, LARG, alt, P.lugar || "abaixo");
+    // Botão: o texto nunca passa da largura do botão.
+    const btTxt = box.querySelector(".pc-bt b");
+    const cabe = () => { if (btTxt && btTxt.scrollWidth > 760) btTxt.style.fontSize = Math.floor(46 * 740 / btTxt.scrollWidth) + "px"; };
+    cabe();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe);
+
+    const tR = FX.nP(P.rotulo ? "rotulo" : "preco"), tP = FX.nP("preco");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    tl.set(box, { opacity: 1 }, tR);
+    const rot = box.querySelector(".pc-rot");
+    if (rot) FX.ft(tl, rot, { opacity: 0, letterSpacing: "0.7em" }, { opacity: 1, letterSpacing: "0.26em", duration: RITMO.rotulo, ease: "power3.out" }, tR);
+    FX.ft(tl, box.querySelector(".pc-pre"), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out" }, tP);
+    FX.ft(tl, box.querySelector(".pc-val"), { opacity: 0 }, { opacity: 1, duration: 0.08 }, tP);
+    box.querySelectorAll(".pc-sep").forEach((el) => FX.ft(tl, el, { opacity: 0 }, { opacity: 1, duration: 0.15 }, tP));
+    // Rolagem: da esquerda para a direita, cada dígito termina um passo depois do anterior; o último assenta com folga.
+    box.querySelectorAll(".pc-col").forEach((col, i) => {
+      const n = col.children.length;
+      FX.ft(tl, col, { yPercent: 0 }, { yPercent: (-100 * (n - 1)) / n, duration: RITMO.rola + i * RITMO.passo, ease: "power3.out" }, tP);
+    });
+    const tFim = tP + RITMO.rola + box.querySelectorAll(".pc-col").length * RITMO.passo;
+    const vista = box.querySelector(".pc-vista");
+    if (vista) FX.ft(tl, vista, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: RITMO.vista, ease: "power2.out" }, Math.max(FX.nP(P.a_vista && "a_vista" in T ? "a_vista" : tFim), tFim - 0.2));
+    const bt = box.querySelector(".pc-bt"), seta = box.querySelector(".pc-seta");
+    if (bt) {
+      const tB = FX.nP("botao");
+      FX.ft(tl, seta, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out" }, tB);
+      // A seta desce e volta (idas contadas até a saída, nada de repetição infinita).
+      const idas = Math.max(1, Math.floor((tS - tB - 0.3) / RITMO.pulso));
+      FX.ft(tl, seta, { y: 0 }, { y: 16, duration: RITMO.pulso / 2, ease: "sine.inOut", yoyo: true, repeat: idas * 2 - 1 }, tB + 0.3);
+      FX.ft(tl, bt, { opacity: 0, scaleX: 0.14, scaleY: 0.9 }, { opacity: 1, scaleX: 1, scaleY: 1, duration: RITMO.abre, ease: "back.out(1.6)" }, tB + 0.08);
+      FX.ft(tl, bt.querySelector("b"), { opacity: 0 }, { opacity: 1, duration: 0.15 }, tB + 0.08 + RITMO.abre * 0.6);
+    }
+    tl.to(box, { opacity: 0, y: 50, duration: RITMO.sai, ease: "power2.in" }, tS);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,15 @@
+arquivo: click-3.ogg
+papel: click
+duracao_s: 0.09
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/ui-audio
+download: https://kenney.nl/media/pages/assets/ui-audio/490d233f68-1677590494/kenney_ui-audio.zip
+pacote: UI Audio 1.0
+texto_da_licenca_na_fonte: License (Creative Commons Zero, CC0) You may use these assets in personal and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-ui-audio-License.txt
+nota: Clique de botão.
+nome_original: click1.ogg
+sha256: 59175ac17cd49a68dd736285738441287636112a84a6f7ce0d89921bda5a5360
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

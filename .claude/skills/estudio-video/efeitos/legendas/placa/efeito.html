@@ -1,0 +1,50 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L2 placa. Sobreposição 1080 x 1920 com alfa. Letras largas em caixa-alta sobre uma placa escura fosca
+     (vidro escuro, com o raio de canto da marca), logo abaixo do queixo: nunca cobre a boca. As palavras do grupo
+     ficam apagadas e cada uma acende no tempo em que é falada; a palavra-chave acende na cor de destaque. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-placa .lg-pl { display: inline-block; white-space: nowrap; padding: 0.34em 0.62em 0.3em; border-radius: var(--raio);
+      background: linear-gradient(180deg, rgba(var(--bg-rgb), .80), rgba(var(--bg2-rgb), .70));
+      border: var(--fio) solid rgba(var(--line2-rgb), .75);
+      box-shadow: 0 18px 40px rgba(var(--bg-rgb), .45), inset 0 1px 0 rgba(var(--ink-rgb), .10);
+      font-family: var(--f-apoio), sans-serif; font-weight: 800; line-height: 1; letter-spacing: 0.07em; text-transform: uppercase;
+      color: rgba(var(--ink-rgb), .34); }
+    .lg-placa .lg3-p { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const TAM = P.tamanho || 48;
+    const ACESA = M.cores.ink, CHAVE = M.cores[P.cor_chave || "destaque"] || M.cores.destaque;
+    LEG(tl, {
+      classe: "lg-placa",
+      ritmo: { max_palavras: 4, max_car: 22 },
+      lugar: (caixa, geo) => { caixa.style.top = (P.y != null ? P.y : geo.abaixo(TAM * 1.9, P.folga == null ? 50 : P.folga)) + "px"; },
+      monta: (el, g) => {
+        const pl = FX.cria("div", "lg-pl", null, el);
+        g.palavras.forEach((w, i) => {
+          w.span = FX.cria("span", "lg3-p" + (w.chave ? " lg3-k" : ""), FX.esc(w.limpa), pl);
+          if (i < g.palavras.length - 1) pl.appendChild(document.createTextNode(" "));
+        });
+        LEG_CABE(pl, 800, TAM, Math.round(TAM * 0.68));
+      },
+      entra: (tl, el, g, t0) => tl.fromTo(el, { opacity: 0, scale: 0.97, y: 8 }, { opacity: 1, scale: 1, y: 0, duration: 0.14, ease: "power3.out", immediateRender: false }, t0),
+      // a palavra falada acende (e fica acesa até o grupo sair)
+      palavra: (tl, s, w, g, t) => {
+        const cor = w.chave ? CHAVE : ACESA;
+        tl.fromTo(s, { color: FX.rgba(M.cores.ink, 0.34), textShadow: "0 0 0px rgba(0,0,0,0)" },
+          { color: cor, textShadow: `0 0 ${Math.round(FX.brilhoPx * (w.chave ? 1 : 0.5))}px ${FX.rgba(cor, w.chave ? 0.7 : 0.35)}`, duration: 0.1, ease: "none", immediateRender: false }, t);
+      },
+      sai: (tl, el, g) => tl.to(el, { opacity: 0, duration: 0.08, ease: "none" }, Math.max(g.ini, g.fim - 0.08)),
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

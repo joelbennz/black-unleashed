@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,u=x=>x*S;const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const F="'Helvetica Neue',Arial,sans-serif",SF="Georgia,serif",MO="ui-monospace,Menlo,monospace";
+const K=(t,k,e=E.inOutCubic)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*e((t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+const txt=(s,x,y,px,col,w=700,fam=F,al="center")=>{g.font=w+" "+u(px)+"px "+fam;g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill()};
+const DUR=6;const R=M.rng(33),N=900;
+const P=[];for(let i=0;i<N;i++){P.push({a:R()*6.283,r:R(),h:R(),sp:0.3+R()*0.7})}
+function render(t){
+ g.fillStyle='rgba(6,4,16,1)';g.fillRect(0,0,W,H);
+ const cx=W/2,cy=H/2,k=M.seg(t,0,5);
+ // ondas de partículas em espiral galáctica que respiram
+ for(const p of P){
+  const arm=Math.floor(p.h*3)*2.094,rad=p.r*(0.35+0.65*E.outCubic(M.seg(t,0,2.2)));
+  const ang=arm+rad*5+t*p.sp*0.8*(1-rad*0.5),rr2=u(60+rad*560)*(1+0.06*Math.sin(t*3+p.a));
+  const x=cx+Math.cos(ang)*rr2,y=cy+Math.sin(ang)*rr2*0.55;
+  g.fillStyle=`hsl(${260+rad*120+p.h*40},90%,${55+rad*25}%)`;g.globalAlpha=0.55+0.45*Math.sin(t*2+p.a*5);g.beginPath();g.arc(x,y,u(3+p.sp*3)*(1.4-rad*0.6),0,7);g.fill()}
+ g.globalAlpha=1;
+ // núcleo
+ const gr=g.createRadialGradient(cx,cy,0,cx,cy,u(190));gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(0.3,'rgba(255,170,230,.6)');gr.addColorStop(1,'rgba(120,60,255,0)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,u(190)*(1+0.08*Math.sin(t*4)),0,7);g.fill();
+ // anéis de pulso
+ for(let i=0;i<3;i++){const q=M.loop(t*0.5+i/3,1);g.strokeStyle='rgba(200,170,255,'+(1-q)*0.7+')';g.lineWidth=u(5);g.beginPath();g.ellipse(cx,cy,u(80)+q*u(700),(u(80)+q*u(700))*0.55,0,0,7);g.stroke()}
+ g.globalAlpha=M.seg(t,3.6,4.4);txt('sem limites',cx,H*0.9,70,'#fff',300,F);g.globalAlpha=1;
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

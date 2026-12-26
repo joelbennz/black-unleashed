@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-campo="titulo_pagina">Lorem ipsum dolor sit amet</title>
+    <meta name="robots" content="noindex">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Upsell tabela comparativa
+   Página de upsell de uma tela: título, thumb de vídeo vertical com play e, abaixo, a oferta com
+   a lista de módulos e a tabela que compara a oferta normal com a especial.
+
+   Tokens:      cores (principal laranja = cor_principal, botão verde = cor_botao),
+                fonte, escala de texto, espaçamento, raios, sombras, movimento
+   Componentes: .titulo-destaque, .selo, .cartao, .botao, .botao--compra,
+                .botao--secundario, .tabela-modulos, .compara
+   Seções:      .topo, .video, .oferta, .rodape
+   Animações:   pulso do botão de compra (.botao--compra), play pulsando na thumb (.video__play),
+                oferta que aparece depois de N segundos ([data-revelar-apos])
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores · o aluno troca cor_principal e cor_botao */
+    --cor-principal: #ff6d30;                 /* data-campo="cor_principal": destaques, bordas, selo */
+    --cor-principal-clara: color-mix(in srgb, var(--cor-principal) 80%, #fff);
+    --cor-principal-escura: color-mix(in srgb, var(--cor-principal) 85%, #000);
+    --cor-botao: #1fb866;                     /* data-campo="cor_botao": botão de compra */
+    --cor-botao-media: color-mix(in srgb, var(--cor-botao) 70%, #000);
+    --cor-botao-escura: color-mix(in srgb, var(--cor-botao) 50%, #000);
+    --cor-sobre-botao: #fff;                  /* texto em cima do botão de compra */
+    --cor-sobre-principal: #fff;              /* ícone em cima da cor principal (play) */
+    --cor-economia: #24574d;                  /* selo "você economiza" */
+
+    --cor-fundo: #000;
+    --cor-fundo-luz: #181818;                 /* brilho no topo do fundo */
+    --cor-superficie: #0b0b0b;                /* moldura do cartão */
+    --cor-superficie-topo: #1f1f1f;           /* degradê de dentro do cartão */
+    --cor-superficie-base: #0e0e0e;
+    --cor-elevada: #1b1b1b;                   /* linhas da tabela, coluna normal */
+    --cor-elevada-hover: #2e2e2e;
+    --cor-secundario: #252525;                /* botão secundário */
+    --cor-borda: #2c2c2c;
+    --cor-borda-forte: #3a3a3a;
+
+    --cor-texto: #fff;
+    --cor-texto-suave: #d0d0d0;
+    --cor-texto-apagado: #9a9a9a;
+    --cor-texto-rodape: rgb(190 190 190 / 0.6);
+
+    /* Fonte */
+    --fonte: "DM Sans", Arial, sans-serif;
+
+    /* Tamanhos de texto (celular → computador) */
+    --fs-h1:      clamp(1.75rem, 1.3rem + 1.9vw, 2.625rem);   /* 28 → 42  título do topo */
+    --fs-preco:   clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);  /* 22 → 28  total de cada coluna */
+    --fs-lead:    clamp(1rem, 0.92rem + 0.35vw, 1.1875rem);   /* 16 → 19  subtítulo do topo */
+    --fs-botao:   1.125rem;                                   /* 18  botão de compra */
+    --fs-corpo:   1.0625rem;                                  /* 17  texto corrido, título da tabela */
+    --fs-tabela:  1rem;                                       /* 16  linhas da tabela, valores */
+    --fs-pequeno: 0.9375rem;                                  /* 15  garantia, rodapé, selo de economia */
+    --fs-legenda: 0.875rem;                                   /* 14  rótulos das linhas, selo do vídeo */
+    --fs-rotulo:  0.8125rem;                                  /* 13  rótulo das colunas */
+    --fs-mini:    0.75rem;                                    /* 12  "ou à vista" */
+
+    --lh-titulo: 1.05;
+    --lh-corpo: 1.5;
+    --ls-titulo: -0.02em;
+    --ls-rotulo: 0.04em;
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+
+    --pagina-topo: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);   /* 28 → 40 */
+    --pagina-base: 3.5rem;                                     /* 56 */
+    --gutter: 1.25rem;                                         /* 20 */
+    --container: 47.5rem;                                      /* 760 */
+    --video-largura: 25rem;                                    /* 400: thumb vertical 9:16 */
+    --play-tamanho: clamp(4.5rem, 4rem + 2vw, 5.5rem);         /* 72 → 88: botão de play */
+    --cartao-padding: clamp(1.375rem, 1rem + 1.6vw, 2.125rem); /* 22 → 34 */
+
+    /* Raios */
+    --raio-cartao: 26px;
+    --raio-cartao-dentro: 21px;     /* raio do cartão menos a moldura de 5 px */
+    --raio-video: 16px;
+    --raio-coluna: 16px;
+    --raio-tabela: 14px;
+    --raio-selo: 10px;
+    --raio-pilula: 999px;
+
+    /* Sombras */
+    --sombra-botao: 0 0 0 6px color-mix(in srgb, var(--cor-botao) 15%, transparent),
+                    0 8px 24px color-mix(in srgb, var(--cor-botao) 35%, transparent);
+    --sombra-video: 0 0 0 1px color-mix(in srgb, var(--cor-principal) 35%, transparent),
+                    0 18px 50px rgb(0 0 0 / 0.6);
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-lenta: 450ms;
+    --dur-pulso: 1.8s;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    --botao-altura: 3.5rem;          /* 56 */
+    --botao-altura-grande: 3.875rem; /* 62: botão de compra */
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    isolation: isolate;
+    font-family: var(--fonte);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    color: var(--cor-texto);
+    background: radial-gradient(at 50% 0%, var(--cor-fundo-luz) 0%, var(--cor-fundo) 100%);
+    -webkit-font-smoothing: antialiased;
+}
+/* Texturas do fundo: granulado + grade de pixels (img/) */
+body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body::before { opacity: 0.8; background: url("img/textura-granulado.webp") 0 0 / 180px 180px repeat; }
+body::after { opacity: 0.1; background: url("img/textura-pixels.svg") 0 0 / 450px 450px repeat; }
+h1, h2, p { margin: 0; text-wrap: balance; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--cor-principal); outline-offset: 3px; }
+
+.pagina {
+    flex: 1;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--esp-5);
+    width: min(100%, var(--container));
+    margin-inline: auto;
+    padding: var(--pagina-topo) var(--gutter) var(--pagina-base);
+    text-align: center;
+}
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Título com degradê (usado no topo) --- */
+.titulo-destaque {
+    background: linear-gradient(180deg, var(--cor-principal-clara) 0%, var(--cor-principal) 45%, var(--cor-principal-escura) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* --- Selo (usado em cima do vídeo) --- */
+.selo {
+    padding: var(--esp-1) var(--esp-3);
+    border: 1px solid color-mix(in srgb, var(--cor-principal) 50%, transparent);
+    border-radius: var(--raio-pilula);
+    background: color-mix(in srgb, var(--cor-principal) 10%, transparent);
+    color: var(--cor-principal);
+    font-size: var(--fs-legenda);
+    font-weight: 700;
+}
+
+/* --- Cartão com moldura dupla (usado na oferta) --- */
+.cartao {
+    width: 100%;
+    padding: 5px;
+    border: 1px solid color-mix(in srgb, var(--cor-principal) 40%, transparent);
+    border-radius: var(--raio-cartao);
+    background: var(--cor-superficie);
+    text-align: left;
+}
+.cartao__dentro {
+    padding: var(--cartao-padding);
+    border-radius: var(--raio-cartao-dentro);
+    background: linear-gradient(180deg, var(--cor-superficie-topo) 0%, var(--cor-superficie-base) 100%);
+}
+
+/* --- Botão (usado na oferta: compra e WhatsApp) --- */
+.botao {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--esp-3);
+    width: 100%;
+    min-height: var(--botao-altura);
+    padding: var(--esp-3) var(--esp-6);
+    border: 0;
+    border-radius: var(--raio-pilula);
+    color: var(--cor-texto);
+    font: inherit;
+    font-size: var(--fs-corpo);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--dur) var(--ease), filter var(--dur-rapida) var(--ease), background-color var(--dur-rapida) var(--ease);
+}
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 3px solid var(--cor-principal); outline-offset: 3px; }
+.botao svg { flex: none; width: 22px; height: 22px; }
+
+/* Botão de compra: verde, com pulso */
+.botao--compra {
+    min-height: var(--botao-altura-grande);
+    border: 2px solid color-mix(in srgb, var(--cor-botao) 45%, transparent);
+    background: radial-gradient(at 50% 100%, var(--cor-botao) 0%, var(--cor-botao-media) 50%, var(--cor-botao-escura) 100%);
+    box-shadow: var(--sombra-botao);
+    color: var(--cor-sobre-botao);
+    font-size: var(--fs-botao);
+}
+.botao--compra:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.08); }
+@media (prefers-reduced-motion: no-preference) {
+    .botao--compra { animation: pulso var(--dur-pulso) ease-in-out infinite; }
+    .botao--compra:hover { animation-play-state: paused; }
+}
+@keyframes pulso {
+    0%, 100% { transform: scale(1);     box-shadow: 0 0 0 0 color-mix(in srgb, var(--cor-botao) 55%, transparent), 0 8px 24px color-mix(in srgb, var(--cor-botao) 35%, transparent); }
+    50%      { transform: scale(1.045); box-shadow: 0 0 0 16px transparent, 0 8px 30px color-mix(in srgb, var(--cor-botao) 50%, transparent); }
+}
+
+/* Botão secundário: escuro, discreto */
+.botao--secundario {
+    border: 1px solid var(--cor-borda-forte);
+    background: var(--cor-secundario);
+    font-size: var(--fs-pequeno);
+}
+.botao--secundario:hover { background: var(--cor-elevada-hover); }
+
+/* --- Tabela de módulos (usada na oferta) --- */
+.tabela-modulos {
+    width: 100%;
+    margin: 0 0 var(--esp-5);
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-tabela);
+    overflow: hidden;
+    font-size: var(--fs-tabela);
+}
+.tabela-modulos caption { padding: 0 0 var(--esp-3); text-align: left; font-size: var(--fs-corpo); font-weight: 700; }
+.tabela-modulos td { padding: var(--esp-3) var(--esp-4); border-top: 1px solid var(--cor-borda); background: var(--cor-elevada); vertical-align: middle; }
+.tabela-modulos tr:first-child td { border-top: 0; }
+.tabela-modulos td:first-child { width: 1%; padding-right: 0; color: var(--cor-principal); }
+.tabela-modulos td:first-child svg { width: 20px; max-width: none; height: 20px; }
+.tabela-modulos__bonus td { background: color-mix(in srgb, var(--cor-principal) 10%, var(--cor-elevada)); }
+.tabela-modulos__bonus strong { color: var(--cor-principal); }
+
+/* --- Comparativo de preços (usado na oferta) --- */
+.compara { display: grid; grid-template-columns: 1fr; gap: var(--esp-3); margin-bottom: var(--esp-5); }
+.compara__col { display: grid; align-content: start; gap: var(--esp-2); padding: var(--esp-4) var(--esp-4) var(--esp-5); border-radius: var(--raio-coluna); text-align: center; }
+.compara__col--normal { background: var(--cor-elevada); color: var(--cor-texto-apagado); }
+.compara__col--especial { border: 1.5px solid var(--cor-principal); background: var(--cor-fundo); }
+.compara__rotulo { font-size: var(--fs-rotulo); font-weight: 700; text-transform: uppercase; letter-spacing: var(--ls-rotulo); }
+.compara__col--especial .compara__rotulo { color: var(--cor-principal); }
+.compara__linhas { display: grid; gap: var(--esp-2); margin: var(--esp-2) 0 var(--esp-1); padding-bottom: var(--esp-3); border-bottom: 1px dashed var(--cor-borda-forte); text-align: left; }
+.compara__col--especial .compara__linhas { border-bottom-color: color-mix(in srgb, var(--cor-principal) 35%, transparent); }
+.compara__linhas > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--esp-3); }
+.compara__linhas dt { font-size: var(--fs-legenda); }
+.compara__linhas dd { margin: 0; font-size: var(--fs-tabela); font-weight: 700; text-align: right; }
+.compara__linhas small { display: block; font-size: var(--fs-mini); font-weight: 400; color: var(--cor-texto-suave); }
+.compara__col--especial dd { color: var(--cor-texto); }
+.compara__col--especial dd.compara__gratis { color: var(--cor-principal); }
+.compara__total-rotulo { margin-top: var(--esp-1); font-size: var(--fs-rotulo); }
+.compara__preco { font-size: var(--fs-preco); font-weight: 700; line-height: 1.1; }
+.compara__col--especial .compara__preco { color: var(--cor-texto); }
+.compara__economia { margin-top: var(--esp-2); padding: var(--esp-2) var(--esp-3); border-radius: var(--raio-selo); background: var(--cor-economia); color: var(--cor-texto); font-size: var(--fs-pequeno); }
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Topo --- */
+.topo { display: grid; justify-items: center; gap: var(--esp-4); }
+.topo h1 { font-size: var(--fs-h1); font-weight: 700; line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); }
+.topo p { max-width: 30em; font-size: var(--fs-lead); color: var(--cor-texto-suave); }
+
+/* --- Vídeo --- */
+.video { display: grid; justify-items: center; gap: var(--esp-3); width: 100%; }
+.video__moldura {
+    position: relative;
+    width: 100%;
+    max-width: var(--video-largura);
+    aspect-ratio: 9 / 16;
+    border-radius: var(--raio-video);
+    overflow: hidden;
+    background: var(--cor-fundo);
+    box-shadow: var(--sombra-video);
+}
+.video__thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video__play {
+    position: absolute;
+    top: 50%; left: 50%;
+    display: grid;
+    place-items: center;
+    width: var(--play-tamanho);
+    height: var(--play-tamanho);
+    margin: calc(var(--play-tamanho) / -2) 0 0 calc(var(--play-tamanho) / -2);
+    border-radius: 50%;
+    background: var(--cor-principal);
+    color: var(--cor-sobre-principal);
+    box-shadow: 0 8px 30px rgb(0 0 0 / 0.45);
+}
+.video__play svg { width: 42%; height: 42%; margin-left: 8%; }
+/* anéis que se espalham em volta do play */
+.video__play::before, .video__play::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--cor-principal);
+    opacity: 0;
+    pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .video__play { animation: play-batida var(--dur-pulso) ease-in-out infinite; }
+    .video__play::before, .video__play::after { animation: play-anel var(--dur-pulso) var(--ease) infinite; }
+    .video__play::after { animation-delay: calc(var(--dur-pulso) / 2); }
+}
+@keyframes play-batida { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes play-anel { from { transform: scale(1); opacity: 0.7; } to { transform: scale(1.9); opacity: 0; } }
+
+/* --- Oferta --- */
+.oferta__cta { display: grid; gap: var(--esp-3); }
+.oferta__garantia { margin-bottom: var(--esp-1); font-size: var(--fs-pequeno); text-align: center; color: var(--cor-texto-suave); }
+/* aparece depois de N segundos (veja o JS); sem JS, já aparece */
+.js .oferta.oculta { display: none; }
+.oferta.revelada { animation: revela var(--dur-lenta) var(--ease) both; }
+@keyframes revela { from { opacity: 0; transform: translateY(var(--esp-4)); } to { opacity: 1; transform: none; } }
+
+/* --- Rodapé --- */
+.rodape { display: grid; justify-items: center; gap: var(--esp-4); padding: var(--esp-6) var(--gutter) var(--esp-7); text-align: center; }
+.rodape p { font-size: var(--fs-pequeno); color: var(--cor-texto-rodape); }
+.rodape__marca { font-size: 1.375rem; font-weight: 700; letter-spacing: var(--ls-titulo); color: var(--cor-texto); }
+
+/* ==================== 5. UTILITÁRIOS ==================== */
+@media (min-width: 560px) {
+    .compara { grid-template-columns: 1fr 1.25fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+</style>
+</head>
+<body>
+    <main class="pagina">
+
+        <!-- ================= SEÇÃO 1 · TOPO ================= -->
+        <header class="topo">
+            <h1>
+                <span data-campo="titulo_linha">Seu título deve chamar a atenção do lead para</span>
+                <span class="titulo-destaque" data-campo="titulo_destaque">ver o vídeo</span>
+            </h1>
+            <p data-campo="subtitulo">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+        </header>
+
+        <!-- ================= SEÇÃO 2 · VÍDEO ================= -->
+        <!-- Thumb do vídeo (vertical 9:16) com play pulsando. Não toca vídeo: é só a imagem.
+             Troque img/thumb-video.webp pela thumb da oferta (campo "video_thumb"), no mesmo formato vertical. -->
+        <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+             Esta seção NÃO tem vídeo: é só uma thumb PROVISÓRIA (img/thumb-video.webp) com um play decorativo.
+             Antes de entregar a página, AVISE a pessoa que ela precisa colocar o vídeo da oferta aqui e PERGUNTE:
+               1. Qual vídeo será usado? (link do YouTube, Vimeo, Panda, Vturb ou arquivo .mp4/.webm)
+               2. O vídeo é vertical (9:16) ou horizontal (16:9)?
+               3. A oferta (seção 3) deve aparecer só depois de alguns segundos de vídeo? Quantos? (data-revelar-apos)
+             Não invente link nem entregue a página com a thumb provisória sem perguntar.
+             Com o link em mãos, troque o <img class="video__thumb"> e o <span class="video__play"> por um iframe
+             (ou <video controls playsinline>) dentro de .video__moldura, ocupando a moldura inteira:
+               - YouTube: https://www.youtube.com/embed/ID_DO_VIDEO (de watch?v=ID, youtu.be/ID ou shorts/ID, pegue só o ID);
+               - Vimeo: https://player.vimeo.com/video/ID_DO_VIDEO;
+               - Panda, Vturb ou outro player: use o código de incorporação (embed) que a plataforma fornece;
+               - arquivo .mp4/.webm: <video src="..." controls playsinline preload="metadata">.
+             Estilo do iframe/vídeo: position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover.
+             Se o vídeo for horizontal, mude o aspect-ratio de .video__moldura para 16 / 9 e aumente --video-largura.
+             Se a pessoa ainda não tiver o vídeo, ao menos peça a thumb dela para trocar a provisória (imagem vertical, .webp).
+             Obs.: o YouTube só carrega com a página publicada (http/https); aberta direto do arquivo, mostra "Error 153". -->
+        <section class="video" aria-label="Vídeo da oferta">
+            <span class="selo" data-campo="video_selo">▶ 1 min</span>
+            <div class="video__moldura">
+                <img class="video__thumb" src="img/thumb-video.webp" width="800" height="1421" alt="" data-campo="video_thumb">
+                <span class="video__play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+                </span>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 3 · OFERTA ================= -->
+        <!-- data-revelar-apos: segundos até a oferta aparecer (0 = aparece logo). Use quando a página tiver vídeo de verdade. -->
+        <section class="cartao oferta" id="oferta" data-revelar-apos="0" data-campo="oferta_atraso">
+            <div class="cartao__dentro">
+
+                <table class="tabela-modulos">
+                    <caption data-campo="modulos_titulo">Veja todos os módulos:</caption>
+                    <tbody>
+                        <tr><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td data-campo="modulo_1">Lorem ipsum dolor sit amet</td></tr>
+                        <tr><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td data-campo="modulo_2">Consectetur adipiscing elit</td></tr>
+                        <tr><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td data-campo="modulo_3">Sed do eiusmod tempor</td></tr>
+                        <tr><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td data-campo="modulo_4">Incididunt ut labore et dolore</td></tr>
+                        <tr><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td data-campo="modulo_5">Magna aliqua ut enim ad minim</td></tr>
+                        <tr><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td data-campo="modulo_6">Veniam quis nostrud exercitation</td></tr>
+                        <tr><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></td><td data-campo="modulo_7">Ullamco laboris nisi ut aliquip</td></tr>
+                        <tr class="tabela-modulos__bonus"><td><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-1.5-3-5-3.5-5-1s3 1 5 1zm0 0c1.5-3 5-3.5 5-1s-3 1-5 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></td><td data-campo="bonus_texto"><strong>Bônus:</strong> lorem ipsum dolor sit amet</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="compara">
+                    <div class="compara__col compara__col--normal">
+                        <span class="compara__rotulo" data-campo="normal_rotulo">Oferta normal</span>
+                        <dl class="compara__linhas">
+                            <div><dt data-campo="linha_1_rotulo">Lorem ipsum</dt><dd data-campo="normal_linha_1">R$&nbsp;xxx,xx</dd></div>
+                            <div><dt data-campo="linha_2_rotulo">Dolor sit amet</dt><dd data-campo="normal_linha_2">+ R$&nbsp;xxx,xx</dd></div>
+                        </dl>
+                        <span class="compara__total-rotulo" data-campo="total_rotulo">Total lorem ipsum</span>
+                        <span class="compara__preco"><s data-campo="normal_total">R$&nbsp;xxx,xx</s></span>
+                    </div>
+                    <div class="compara__col compara__col--especial">
+                        <span class="compara__rotulo" data-campo="especial_rotulo">Oferta especial</span>
+                        <dl class="compara__linhas">
+                            <div><dt data-campo="linha_1_rotulo">Lorem ipsum</dt><dd><span data-campo="especial_parcelas">12x R$&nbsp;xxx,xx</span><small data-campo="especial_avista">ou R$&nbsp;xxx,xx à vista</small></dd></div>
+                            <div><dt data-campo="linha_2_rotulo">Dolor sit amet</dt><dd class="compara__gratis" data-campo="especial_linha_2">GRÁTIS</dd></div>
+                        </dl>
+                        <span class="compara__total-rotulo" data-campo="total_rotulo">Total lorem ipsum</span>
+                        <span class="compara__preco" data-campo="especial_total">R$&nbsp;xxx,xx</span>
+                        <span class="compara__economia" data-campo="economia_texto">💰 Você economiza <strong>R$&nbsp;xxx</strong> (xx%)</span>
+                    </div>
+                </div>
+
+                <div class="oferta__cta">
+                    <a class="botao botao--compra" href="#" data-campo="botao_link">
+                        <span data-campo="botao_texto">Garantir acesso</span>
+                    </a>
+                    <p class="oferta__garantia" data-campo="garantia_texto">Garantia de 7 dias</p>
+                    <a class="botao botao--secundario" href="#" data-campo="whatsapp_link">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.41Z"/></svg>
+                        <span data-campo="whatsapp_texto">Tirar dúvidas no WhatsApp</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="rodape">
+        <p data-campo="rodape_texto">Sua Marca • Todos os direitos reservados</p>
+        <span class="rodape__marca" data-campo="logo">Sua Marca</span>
+    </footer>
+
+<script>
+/* ==================== Oferta que aparece depois de N segundos ==================== */
+/* [data-revelar-apos="segundos"]: esconde a oferta e mostra depois de N segundos, contados a partir da abertura da página.
+   0 = aparece logo. Sem JS, a oferta já aparece (o estado escondido depende da classe .js). */
+(() => {
+    document.querySelectorAll('[data-revelar-apos]').forEach((el) => {
+        const segundos = parseFloat(el.dataset.revelarApos) || 0;
+        if (segundos <= 0) return;
+        el.classList.add('oculta');
+        setTimeout(() => { el.classList.remove('oculta'); el.classList.add('revelada'); }, segundos * 1000);
+    });
+})();
+
+</script>
+</body>
+</html>

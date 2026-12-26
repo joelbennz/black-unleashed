@@ -1,0 +1,13 @@
+arquivo: BarlowCondensed-SemiBoldItalic.ttf
+papel: fonte · título condensado itálico com uma palavra na cor de destaque
+autor: 2017 The Barlow Project Authors (https://github.com/jpt/barlow
+pagina: https://fonts.google.com/specimen/Barlow+Condensed
+download: https://raw.githubusercontent.com/google/fonts/45e3d5269e4a17d823f6d84470bc084dc5ae46f6/ofl/barlowcondensed/BarlowCondensed-SemiBoldItalic.ttf
+pacote: google/fonts @ 45e3d52 · ofl/barlowcondensed
+texto_da_licenca_na_fonte: Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow) This Font Software is licensed under the SIL Open Font License, Version 1.1.
+licenca: SIL Open Font License 1.1 (texto em fontes/barlowcondensed/OFL.txt; pode ir em produto vendido junto com o OFL, não pode ser vendida sozinha)
+licenca_original: OFL.txt
+nome_original: BarlowCondensed-SemiBoldItalic.ttf
+sha256: dc83cbbb7545a117ab9e4c10ed07d35eef6f563b77621a1d357f25a3194987d1
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

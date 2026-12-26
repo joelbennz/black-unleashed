@@ -1,0 +1,185 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- timeline-burn (A linha do tempo pega fogo). Sobreposição 1080 x 1920 com alfa. Uma linha do tempo de editor
+     se monta abaixo do queixo, o cursor faz duas edições, ela esquenta, pega fogo na palavra, queima da direita
+     para a esquerda e vira brasas que sobem e somem. A imagem volta limpa. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .tb-painel { position: absolute; width: 800px; height: 372px; }
+    .tb-corpo { position: absolute; inset: 0; background: var(--panel); border: var(--fio) solid var(--line2);
+      border-radius: var(--raio); overflow: hidden; box-shadow: 0 24px 60px rgba(var(--bg-rgb), .65); }
+    .tb-topo { position: absolute; left: 0; right: 0; top: 0; height: 58px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; background: var(--panel2); border-bottom: var(--fio) solid var(--line); }
+    .tb-tc { font: var(--w-rotulo) 26px/1 var(--f-rotulo), monospace; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+    .tb-regua { position: absolute; left: 104px; right: 18px; top: 66px; height: 22px;
+      background: repeating-linear-gradient(90deg, var(--line2) 0 2px, transparent 2px 34px); opacity: .7; }
+    .tb-faixa { position: absolute; left: 0; right: 0; height: 72px; }
+    .tb-rot { position: absolute; left: 18px; top: 20px; width: 72px; font: var(--w-rotulo) 22px/32px var(--f-rotulo), monospace;
+      color: var(--dim); letter-spacing: .08em; }
+    .tb-trilho { position: absolute; left: 104px; right: 18px; top: 6px; bottom: 6px; background: var(--bg2); border-radius: calc(var(--raio) * .35); }
+    .tb-bloco { position: absolute; top: 6px; bottom: 6px; border-radius: calc(var(--raio) * .3); opacity: .92;
+      box-shadow: inset 0 0 0 2px rgba(var(--bg-rgb), .25); }
+    .tb-cabeca { position: absolute; top: 60px; bottom: 10px; width: 3px; margin-left: -1.5px; background: var(--destaque); }
+    .tb-cabeca::before { content: ""; position: absolute; left: -9px; top: 0; width: 21px; height: 16px; background: var(--destaque);
+      clip-path: polygon(0 0, 100% 0, 50% 100%); }
+    .tb-calor { position: absolute; inset: 0; background: var(--deg); mix-blend-mode: screen; opacity: 0; border-radius: var(--raio); }
+    .tb-aura { position: absolute; inset: -6px; border-radius: calc(var(--raio) + 6px); opacity: 0; }
+    .tb-frente { position: absolute; top: -26px; bottom: -26px; width: 64px; margin-left: -32px; opacity: 0; border-radius: 40px; }
+    .tb-lingua { position: absolute; width: 30px; height: 70px; margin: -70px 0 0 -15px; border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%; opacity: 0; }
+    .tb-brasa { position: absolute; border-radius: 50%; opacity: 0; }
+    .tb-escuro { position: absolute; left: 0; right: 0; bottom: 0; height: 960px; opacity: 0;
+      background: linear-gradient(0deg, rgba(var(--bg-rgb), .75), rgba(var(--bg-rgb), 0)); }
+    .tb-corte { position: absolute; top: 2px; bottom: 2px; width: 3px; background: var(--ink); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-escuro" class="tb-escuro"></div>
+      <div id="__ID__-painel" class="tb-painel">
+        <div id="__ID__-aura" class="tb-aura"></div>
+        <div id="__ID__-corpo" class="tb-corpo">
+          <div class="tb-topo"><span id="__ID__-titulo" class="fx-rotulo"></span><span id="__ID__-tc" class="tb-tc">00:00:00:00</span></div>
+          <div id="__ID__-regua" class="tb-regua"></div>
+          <div id="__ID__-cab" class="tb-cabeca"></div>
+          <div id="__ID__-calor" class="tb-calor"></div>
+        </div>
+      </div>
+      <div id="__ID__-fogo" class="fx-cheio"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ calor: 0.65, queima: 0.75, brasa: 1.05 }, P.ritmo);
+    const C = M.cores, deg = C.degrade_destaque;
+    const R = FX.R;
+    const PW = 800, PH = 372, X0 = 140;
+    const Y0 = FX.prende(R.queixo + 60, 900, FX.ZONA.y1 - PH);     // abaixo do queixo, dentro da zona segura
+    const painel = FX.$("#" + ID + "-painel"), corpo = FX.$("#" + ID + "-corpo");
+    Object.assign(painel.style, { left: X0 + "px", top: Y0 + "px" });
+    FX.$("#" + ID + "-titulo").textContent = P.titulo || "";
+    FX.$("#" + ID + "-aura").style.boxShadow = `0 0 60px 10px ${FX.rgba(deg[deg.length - 1], 0.75)}`;
+
+    // Trilhas e blocos (posições de 0 a 1 na largura do trilho; cor = assunto da marca).
+    const TW = PW - 104 - 18;
+    const trilhas = P.trilhas || [];
+    const blocos = [];
+    trilhas.forEach((tr, i) => {
+      const f = FX.cria("div", "tb-faixa", `<div class="tb-rot">${FX.esc(tr.rotulo)}</div><div class="tb-trilho"></div>`, corpo);
+      f.style.top = 96 + i * 88 + "px";
+      f.id = `${ID}-f${i}`;
+      (tr.blocos || []).forEach(([a, b, assunto], j) => {
+        const el = FX.cria("div", "tb-bloco", "", f.querySelector(".tb-trilho"));
+        el.id = `${ID}-b${i}-${j}`;
+        Object.assign(el.style, { left: a * TW + "px", width: (b - a) * TW - 4 + "px", background: FX.assunto(assunto, i + j) });
+        blocos.push({ el, i, j, a, b });
+      });
+    });
+
+    // 1. Montagem em cascata rápida na palavra.
+    const tM = FX.nP("monta");
+    tl.fromTo(painel, { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out" }, tM);
+    trilhas.forEach((_, i) => tl.fromTo(`#${ID}-f${i}`, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out" }, tM + 0.12 + i * 0.07));
+    blocos.forEach((b, k) => tl.fromTo(b.el, { opacity: 0, y: -26 }, { opacity: 0.92, y: 0, duration: 0.22, ease: "back.out(2)" }, tM + 0.2 + k * 0.035));
+    tl.fromTo(`#${ID}-regua`, { opacity: 0 }, { opacity: 0.7, duration: 0.2 }, tM + 0.3);
+
+    // Cabeça de leitura corre e o tempo conta.
+    const tcEl = FX.$("#" + ID + "-tc");
+    const tc = (s) => { const f = Math.floor(s * 30); const p = (n) => String(n).padStart(2, "0");
+      return `00:00:${p(Math.floor(f / 30) % 60)}:${p(f % 30)}`; };
+    const tF = FX.t("fogo");
+    const leitura = { s: 0 };
+    tl.fromTo(leitura, { s: 0 }, { s: tF - tM, duration: Math.max(0.1, tF - tM), ease: "none",
+      onUpdate: () => { tcEl.textContent = tc(leitura.s + (P.tc_inicio || 0)); } }, tM);
+    FX.$("#" + ID + "-cab").style.left = "104px";
+    tl.fromTo(`#${ID}-cab`, { x: 0 }, { x: TW * 0.8, duration: Math.max(0.1, tF - tM), ease: "none" }, tM);
+
+    // 2. Duas edições do cursor, com pausa humana (opcionais).
+    const cur = FX.cria("div", "", FX.icone("cursor", C.ink, 46));
+    cur.id = ID + "-cursor";
+    Object.assign(cur.style, { position: "absolute", left: "0px", top: "0px", opacity: 0 });
+    const naTela = (b, k) => [X0 + 104 + (b.a + (b.b - b.a) * k) * TW, Y0 + 96 + b.i * 88 + 36];
+    const ed = (P.edicoes || []).filter((e) => e.palavra in T);
+    if (ed.length) {
+      const b0 = blocos[ed[0].bloco || 0];
+      const [sx, sy] = naTela(b0, 0.5);
+      tl.fromTo(cur, { opacity: 0, x: sx + 160, y: sy + 140 }, { opacity: 1, x: sx + 120, y: sy + 110, duration: 0.2 }, FX.nP(ed[0].palavra) - 0.55);
+    }
+    ed.forEach((e) => {
+      const b = blocos[e.bloco || 0];
+      const t0 = FX.nP(e.palavra);
+      if (e.tipo === "arrasta") {
+        const [x, y] = naTela(b, 0.4);
+        tl.to(cur, { x, y, duration: 0.35, ease: "power2.inOut" }, t0 - 0.4);
+        tl.to(cur, { scale: 0.88, duration: 0.08 }, t0);
+        tl.to([cur], { x: x + (e.dx || 0.1) * TW, duration: 0.45, ease: "power2.inOut" }, t0 + 0.12);
+        tl.to(b.el, { x: (e.dx || 0.1) * TW, duration: 0.45, ease: "power2.inOut" }, t0 + 0.12);
+        tl.to(cur, { scale: 1, duration: 0.08 }, t0 + 0.6);
+      } else {
+        const k = e.onde || 0.5;
+        const [x, y] = naTela(b, k);
+        const corte = FX.cria("div", "tb-corte", "", b.el);
+        corte.style.left = (b.b - b.a) * TW * k + "px";
+        tl.to(cur, { x, y, duration: 0.35, ease: "power2.inOut" }, t0 - 0.4);
+        tl.to(cur, { scale: 0.88, duration: 0.06, yoyo: true, repeat: 1 }, t0);
+        tl.fromTo(corte, { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.12 }, t0);
+        tl.to(corte, { opacity: 0.35, duration: 0.3 }, t0 + 0.3);
+      }
+    });
+    if (ed.length) tl.to(cur, { opacity: 0, duration: 0.2 }, tF - RITMO.calor - 0.05);
+
+    // 3. Esquenta um pouco antes da palavra (degradê de destaque da marca por cima, aura acendendo).
+    tl.fromTo(`#${ID}-calor`, { opacity: 0 }, { opacity: 0.38, duration: RITMO.calor, ease: "power2.in" }, tF - RITMO.calor);
+    tl.fromTo(`#${ID}-aura`, { opacity: 0 }, { opacity: 1, duration: RITMO.calor, ease: "power2.in" }, tF - RITMO.calor);
+    tl.to(painel, { x: 2, duration: 0.04, yoyo: true, repeat: 9, ease: "none" }, tF - 0.4);
+
+    // 4. Queima da direita para a esquerda sem parar, frente de fogo com línguas.
+    const QD = RITMO.queima;
+    tl.fromTo(painel, { clipPath: "inset(-60px 0px -60px -60px)" }, { clipPath: `inset(-60px ${PW + 60}px -60px -60px)`, duration: QD, ease: "power1.in" }, tF);
+    const fogo = FX.$("#" + ID + "-fogo");
+    const frente = FX.cria("div", "tb-frente", "", fogo);
+    Object.assign(frente.style, { left: X0 + "px", top: Y0 - 26 + "px", height: PH + 52 + "px", background: `linear-gradient(90deg, ${deg[deg.length - 1]}, ${deg[0]}, ${deg[deg.length - 1]})`,
+      boxShadow: `0 0 50px 18px ${FX.rgba(deg[Math.floor(deg.length / 2)], 0.8)}` });
+    tl.fromTo(frente, { x: PW, opacity: 0 }, { x: 0, duration: QD, ease: "power1.in" }, tF);
+    tl.to(frente, { opacity: 1, duration: 0.08 }, tF);
+    tl.to(frente, { opacity: 0, scaleX: 0.3, duration: 0.18 }, tF + QD);
+    const acaso = FX.acaso(P.semente || 7);
+    for (let k = 0; k < 9; k++) {
+      const l = FX.cria("div", "tb-lingua", "", fogo);
+      const cy = Y0 + 30 + (PH - 40) * (k / 8);
+      Object.assign(l.style, { left: X0 - 10 + "px", top: cy + "px", background: `linear-gradient(0deg, ${deg[deg.length - 1]}, ${deg[0]})`, filter: FX.brilho(deg[1] || deg[0], 0.8) });
+      tl.fromTo(l, { x: PW + 20, opacity: 0, scaleY: 0.5 }, { x: 0, duration: QD, ease: "power1.in" }, tF);
+      for (let q = 0; q < 6; q++) {
+        const tq = tF + (QD / 6) * q;
+        tl.to(l, { opacity: 0.6 + acaso() * 0.4, scaleY: 0.7 + acaso() * 0.9, scaleX: 0.8 + acaso() * 0.5, duration: QD / 6, ease: "sine.inOut" }, tq);
+      }
+      tl.to(l, { opacity: 0, duration: 0.15 }, tF + QD);
+    }
+
+    // 5. Brasas: nascem onde a frente passa, sobem devagar e somem.
+    for (let k = 0; k < 46; k++) {
+      const u = acaso();
+      const x = X0 + PW * (1 - u), y = Y0 + PH * acaso();
+      const nasce = tF + QD * u * u * 0.95;              // a frente acelera (power1.in): mesmo caminho no tempo
+      const b = FX.cria("div", "tb-brasa", "", fogo);
+      const r = 4 + acaso() * 8;
+      const c = deg[Math.floor(acaso() * deg.length)];
+      Object.assign(b.style, { left: x + "px", top: y + "px", width: r + "px", height: r + "px", background: c, boxShadow: `0 0 ${r * 2}px ${FX.rgba(c, 0.9)}` });
+      const vida = RITMO.brasa * (0.7 + acaso() * 0.3);
+      tl.fromTo(b, { opacity: 0, x: 0, y: 0, scale: 1 }, { opacity: 1, duration: 0.06 }, nasce);
+      tl.to(b, { x: (acaso() - 0.5) * 140, y: -(160 + acaso() * 260), scale: 0.2, duration: vida, ease: "power1.out" }, nasce);
+      tl.to(b, { opacity: 0, duration: vida * 0.6, ease: "power1.in" }, nasce + vida * 0.4);
+    }
+
+    // Escurecimento opcional do fundo, some junto com as brasas.
+    if (P.escurece) {
+      tl.fromTo(`#${ID}-escuro`, { opacity: 0 }, { opacity: P.escurece, duration: 0.3 }, tM);
+      tl.to(`#${ID}-escuro`, { opacity: 0, duration: RITMO.brasa }, tF + QD);
+    }
+    const tLimpo = tF + QD + RITMO.brasa;
+    if (tLimpo > DUR) console.warn(`timeline-burn: a cena acaba antes das brasas (${tLimpo.toFixed(2)} s > ${DUR} s)`);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

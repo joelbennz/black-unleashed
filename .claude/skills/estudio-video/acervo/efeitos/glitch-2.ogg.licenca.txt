@@ -1,0 +1,14 @@
+arquivo: glitch-2.ogg
+papel: glitch
+duracao_s: 0.03
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/interface-sounds
+download: https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip
+pacote: Interface Sounds 1.0
+texto_da_licenca_na_fonte: License: (Creative Commons Zero, CC0) This content is free to use in personal, educational and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-interface-sounds-License.txt
+nome_original: glitch_002.ogg
+sha256: 1da06a2e63ce131f5e0316ca27c75fc0d672db7a8f9b986c70693f2bd992eabc
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

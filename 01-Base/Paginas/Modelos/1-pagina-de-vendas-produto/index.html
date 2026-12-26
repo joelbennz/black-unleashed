@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-campo="titulo_pagina">Petisco Articulações · Sua Marca</title>
+
+    <!-- ================= CONFIGURAÇÃO DA PÁGINA =================
+         Troque aqui os links de compra. Cada pacote (1, 2 ou 3 potes) tem um link para assinatura e outro para
+         compra única. O botão "Adicionar ao carrinho" e a barra fixa usam o link do pacote escolhido.
+         ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+         Antes de entregar, AVISE a pessoa e PERGUNTE:
+           1. Qual é a loja ou o checkout (Shopify, Nuvemshop, Yampi, Mercado Pago, Stripe…)?
+           2. Qual é o link de cada pacote, na assinatura e na compra única? Os extras entram no mesmo carrinho?
+           3. Quais são os preços reais de cada pacote e de cada extra?
+         Não invente link nem preço. Com a resposta, troque os valores abaixo e os preços nos cartões de pacote
+         (os textos com data-campo "pacote_preco_…"); o total do botão é calculado a partir desses textos. -->
+    <script data-campo="checkout_link">
+        document.documentElement.classList.add('js');
+        window.CONFIG_PAGINA = {
+            checkout: '#compra', // campo checkout_link: link padrão, usado quando o pacote não tem link próprio
+            pacotes: {
+                assinatura: ['#compra', '#compra', '#compra'], // 1 pote, 2 potes, 3 potes
+                unica: ['#compra', '#compra', '#compra'],      // 1 pote, 2 potes, 3 potes
+            },
+        };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Página de vendas de produto físico 01 (clara, verde, suplemento pet)
+   Página de produto físico no estilo loja: abas de navegação fixas, faixa de avisos rotativa, galeria do
+   produto ao lado da caixa de compra (porte, assinatura ou compra única, três pacotes, extras com desconto
+   e total calculado), ciência em painel escuro, veterinária, carrossel de ingredientes, qualidade,
+   modo de uso em tabela, benefícios, o que esperar mês a mês, notas das plataformas, avaliações,
+   resultados em vídeo, por que assinar, perguntas, notas, rodapé e barra fixa de compra.
+
+   Tokens:      cores (--cor-principal = cor_principal, com derivadas por color-mix; --cor-sobre-principal),
+                fundos (branco, cinza quente, azulado, escuro), textos, estrela, etiquetas,
+                fontes, escala de texto (--fs-*), entrelinhas, espaçamento (--esp-*, --secao-y, --gutter),
+                larguras, raios (--raio-*), sombras, movimento (--dur-*, --ease)
+   Fontes:      Source Serif 4 (títulos, com itálico no destaque) e Inter (texto, botões, preços), do Google Fonts
+   Componentes: .marca (logo em texto), .botao (--contorno, --largo), .seta (botão redondo do carrossel),
+                .estrelas (nota por --nota), .icone-check, .etiqueta (--verde, --amarela, --azul),
+                .titulo-secao, .chapeu, .lista-check, .card-imagem, .imagem-vazia, .tabela-uso, .faq
+   Seções:      .abas, .avisos, .compra (com .galeria, .caixa-compra, .opcao, .extra), .ciencia,
+                .veterinaria, .ingredientes, .qualidade, .uso, .beneficios, .expectativa, .plataformas,
+                .avaliacoes, .resultados, .assinatura, .faq-secao, .notas, .rodape, .barra-fixa
+   Comportamento: avisos que trocam sozinhos ([data-avisos]), galeria com setas e pontos ([data-galeria]),
+                escolha de porte, tipo e pacote em CSS puro (radio + :has), extras e total do carrinho ([data-compra]),
+                carrosséis com setas ([data-carrossel]), mais avaliações ([data-mais-avaliacoes]),
+                perguntas que abrem uma de cada vez ([data-faq]), aba ativa conforme a rolagem ([data-abas])
+                e barra fixa que aparece depois da caixa de compra ([data-barra-fixa]). JS puro, sem biblioteca.
+                Sem JS a página aparece inteira; com movimento reduzido nada se move.
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores que o aluno troca */
+    --cor-principal: #008900;        /* data-campo="cor_principal": verde dos botões, preços, seleção, checks e links */
+    --cor-sobre-principal: #ffffff;  /* texto em cima da cor principal (botão) */
+
+    /* Derivadas da principal (mudam sozinhas quando a principal muda) */
+    --cor-principal-escura: color-mix(in srgb, var(--cor-principal) 82%, black);
+    --cor-principal-clara: color-mix(in srgb, var(--cor-principal) 9%, white);
+    --cor-principal-suave: color-mix(in srgb, var(--cor-principal) 18%, white);
+
+    /* Fundos */
+    --cor-fundo: #ffffff;
+    --cor-fundo-cinza: #f5f5f1;      /* cards, caixa de compra, faixa da assinatura */
+    --cor-fundo-azulado: #f2f4f8;    /* caixa "o que esperar" */
+    --cor-escura: #0f1324;           /* painel da ciência, rodapé */
+    --cor-escura-2: #1e1f24;         /* faixa de avisos, faixa das plataformas */
+
+    /* Textos e linhas */
+    --cor-texto: #1e1f24;
+    --cor-texto-suave: #3f424d;
+    --cor-texto-apagado: #6b7080;
+    --cor-borda: #d8dadf;
+    --cor-borda-clara: #e8e9ec;
+    --cor-sobre-escuro: #ffffff;
+    --cor-sobre-escuro-suave: #c5c9d6;
+
+    /* Detalhes */
+    --cor-estrela: #ff9a0a;
+    --cor-etiqueta-amarela: #ffe37a;
+    --cor-etiqueta-azul: #d6e2ff;
+    --cor-etiqueta-azul-texto: #1d3a8a;
+
+    /* Fontes */
+    --fonte-titulo: "Source Serif 4", Georgia, serif;
+    --fonte-texto: "Inter", system-ui, sans-serif;
+
+    /* Tamanhos de texto */
+    --fs-h1: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);       /* 28 → 36   nome do produto */
+    --fs-h2: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);     /* 28 → 44   título de seção */
+    --fs-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); /* 18 → 21   título de card, citação */
+    --fs-lead: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);    /* 16 → 18   subtítulo, item de lista */
+    --fs-corpo: 0.9375rem;                                /* 15        texto corrido */
+    --fs-pequeno: 0.8125rem;                              /* 13        legendas, notas, etiquetas */
+    --fs-mini: 0.6875rem;                                 /* 11        etiquetas pequenas */
+    --fs-botao: 1rem;                                     /* 16        botões */
+    --fs-preco: 1.0625rem;                                /* 17        preço dos pacotes */
+    --fs-nota: clamp(2.5rem, 2rem + 2vw, 3.25rem);        /* 40 → 52   nota média das avaliações */
+
+    --lh-titulo: 1.15;
+    --lh-lead: 1.35;
+    --lh-corpo: 1.55;
+    --ls-titulo: -0.01em;
+    --medida-texto: 62ch;
+
+    /* Espaçamento (base 4) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+    --esp-8: 4rem;     /* 64 */
+
+    --secao-y: clamp(3.5rem, 2.6rem + 3vw, 5.5rem);   /* 56 → 88 em cima e embaixo de cada seção */
+    --gutter: clamp(1rem, 0.4rem + 2.6vw, 4rem);       /* 16 → 64 margem lateral */
+    --container: 82rem;                                /* 1312 largura do conteúdo */
+    --container-estreito: 46rem;                       /* 736 textos centralizados */
+    --abas-altura: 3.25rem;                            /* 52 altura das abas fixas */
+
+    /* Raios */
+    --raio-p: 0.5rem;     /* 8  botões, opções */
+    --raio-m: 0.75rem;    /* 12 cards pequenos */
+    --raio-g: 1.25rem;    /* 20 cards de imagem, caixas */
+    --raio-total: 999px;  /* pílulas */
+
+    /* Sombras */
+    --sombra-p: 0 1px 2px rgb(16 24 40 / 0.06);
+    --sombra-m: 0 10px 30px rgb(16 24 40 / 0.10);
+
+    /* Botões */
+    --botao-altura: 3.25rem; /* 52 */
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-lenta: 450ms;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2 { font-family: var(--fonte-titulo); font-weight: 600; line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); }
+h2 em, h1 em { font-style: italic; }
+h3, h4 { font-weight: 600; line-height: var(--lh-lead); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 3px; }
+section[id] { scroll-margin-top: calc(var(--abas-altura) + var(--esp-4)); }
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.container--estreito { max-width: calc(var(--container-estreito) + var(--gutter) * 2); }
+.secao { padding-block: var(--secao-y); }
+.secao--continua { padding-top: calc(var(--secao-y) * 0.5); } /* seção que continua a anterior no mesmo fundo */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ==================== 3. COMPONENTES ==================== */
+/* --- Marca (logo em texto: abas e rodapé) --- */
+.marca { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.5rem; letter-spacing: -0.02em; text-decoration: none; line-height: 1; }
+
+/* --- Botão (carrinho, barra fixa, "ver todos", "mostrar mais") --- */
+.botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+    min-height: var(--botao-altura); padding: var(--esp-3) var(--esp-6);
+    border: 2px solid var(--cor-principal); border-radius: var(--raio-p);
+    background: var(--cor-principal); color: var(--cor-sobre-principal);
+    font-weight: 600; font-size: var(--fs-botao); line-height: 1.2; text-align: center; text-decoration: none;
+    transition: transform var(--dur-rapida) var(--ease), filter var(--dur-rapida) var(--ease), background var(--dur-rapida) var(--ease);
+}
+.botao:hover { filter: brightness(1.08); }
+.botao:active { transform: scale(0.98); }
+.botao svg { width: 1.25em; height: 1.25em; flex: none; }
+.botao--largo { width: 100%; }
+.botao--contorno { min-height: 3rem; padding-inline: var(--esp-5); border-radius: var(--raio-total); background: transparent; color: var(--cor-principal); font-size: var(--fs-corpo); }
+.botao--contorno:hover { background: var(--cor-principal-clara); filter: none; }
+
+/* --- Seta redonda (carrosséis da galeria, ingredientes e resultados) --- */
+.seta {
+    display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none;
+    border: 1.5px solid var(--cor-principal); border-radius: 50%; background: var(--cor-fundo); color: var(--cor-principal);
+    transition: background var(--dur-rapida) var(--ease), opacity var(--dur-rapida) var(--ease);
+}
+.seta:hover { background: var(--cor-principal-clara); }
+.seta:disabled { border-color: var(--cor-borda); background: var(--cor-borda-clara); color: var(--cor-texto-apagado); cursor: default; }
+.seta svg { width: 1.125rem; height: 1.125rem; }
+.setas { display: flex; gap: var(--esp-3); }
+
+/* --- Estrelas (nota pela variável --nota, de 0 a 5) --- */
+.estrelas {
+    display: inline-block; flex: none; width: 5.4em; height: 1em; vertical-align: -0.125em; font-size: var(--estrela-tamanho, 1rem);
+    background: linear-gradient(90deg, var(--cor-estrela) calc(var(--nota, 5) / 5 * 100%), var(--cor-borda) 0);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.3l-6.4 3.6 1.5-7.1L1.7 8.9l7.2-.8z'/%3E%3C/svg%3E") 0 0 / 1.08em 1em repeat-x;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.3l-6.4 3.6 1.5-7.1L1.7 8.9l7.2-.8z'/%3E%3C/svg%3E") 0 0 / 1.08em 1em repeat-x;
+}
+
+/* --- Ícone de check em círculo (listas, caixa "o que esperar", assinatura) --- */
+.icone-check {
+    display: inline-block; flex: none; width: 1.125rem; height: 1.125rem; background: var(--cor-icone-check, var(--cor-texto));
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.3-4.2-4.2 1.4-1.4 2.8 2.8 5.8-5.8 1.4 1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.3 14.3-4.2-4.2 1.4-1.4 2.8 2.8 5.8-5.8 1.4 1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* --- Etiqueta (economia, mais vendido, melhor custo, desconto dos extras, selo do topo) --- */
+.etiqueta {
+    display: inline-flex; align-items: center; gap: var(--esp-1); padding: 0.125rem var(--esp-2);
+    border-radius: var(--raio-p); font-size: var(--fs-mini); font-weight: 600; line-height: 1.5; white-space: nowrap;
+    background: var(--cor-fundo-azulado); color: var(--cor-texto);
+}
+.etiqueta svg { width: 0.875rem; height: 0.875rem; }
+.etiqueta--verde { background: var(--cor-principal-suave); color: var(--cor-principal-escura); }
+.etiqueta--cheia { background: var(--cor-principal); color: var(--cor-sobre-principal); }
+.etiqueta--amarela { background: var(--cor-etiqueta-amarela); }
+.etiqueta--azul { background: var(--cor-etiqueta-azul); color: var(--cor-etiqueta-azul-texto); }
+
+/* --- Título de seção e chapéu (todas as seções) --- */
+.titulo-secao { font-size: var(--fs-h2); max-width: 22ch; }
+.titulo-secao--centro { margin-inline: auto; text-align: center; max-width: 28ch; }
+.chapeu { display: flex; align-items: center; gap: var(--esp-2); font-size: var(--fs-pequeno); font-weight: 600; }
+.chapeu--centro { justify-content: center; }
+.chapeu svg { width: 1rem; height: 1rem; }
+.texto-secao { margin-top: var(--esp-4); color: var(--cor-texto-suave); max-width: var(--medida-texto); }
+
+/* --- Lista com check (qualidade, benefícios) --- */
+.lista-check { margin-top: var(--esp-6); }
+.lista-check__item { display: flex; gap: var(--esp-4); padding-block: var(--esp-4); border-bottom: 1px solid var(--cor-borda); }
+.lista-check__item .icone-check { margin-top: 0.2rem; }
+.lista-check__titulo { font-size: var(--fs-lead); font-weight: 600; line-height: var(--lh-lead); }
+.lista-check__texto { margin-top: var(--esp-1); font-size: var(--fs-pequeno); color: var(--cor-texto-suave); }
+
+/* --- Card de imagem (fotos arredondadas: qualidade, uso, benefícios, veterinária, assinatura) --- */
+.card-imagem { overflow: hidden; border-radius: var(--raio-g); background: var(--cor-fundo-cinza); }
+.card-imagem img { width: 100%; height: 100%; object-fit: cover; }
+
+/* --- Imagem vazia (vaga para foto do cliente nas avaliações) --- */
+.imagem-vazia {
+    display: grid; place-items: center; align-content: center; gap: var(--esp-1);
+    aspect-ratio: 1; border-radius: var(--raio-m); background: var(--cor-fundo-cinza); color: var(--cor-texto-apagado);
+    font-size: var(--fs-mini); text-align: center;
+}
+.imagem-vazia svg { width: 1.25rem; height: 1.25rem; }
+
+/* --- Tabela de uso (modo de uso) --- */
+.tabela-uso { width: 100%; margin-top: var(--esp-6); border-collapse: collapse; }
+.tabela-uso th { padding-bottom: var(--esp-3); font-weight: 400; color: var(--cor-texto-suave); text-align: left; border-bottom: 1px solid var(--cor-borda); }
+.tabela-uso td { padding-block: var(--esp-4); vertical-align: top; border-bottom: 1px solid var(--cor-borda); }
+.tabela-uso td:first-child, .tabela-uso th:first-child { width: 50%; }
+.tabela-uso strong { display: block; font-weight: 600; }
+.tabela-uso span { color: var(--cor-texto-suave); }
+.pontos { display: flex; gap: 0.2rem; margin-bottom: var(--esp-1); }
+.pontos i { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--cor-texto); }
+
+/* --- FAQ (perguntas frequentes) --- */
+.faq { border-bottom: 1px solid var(--cor-borda); }
+.faq summary {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--esp-4);
+    min-height: 3.5rem; padding-block: var(--esp-4); list-style: none; cursor: pointer;
+    font-size: var(--fs-lead); font-weight: 600; line-height: var(--lh-lead);
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { width: 1.25rem; height: 1.25rem; flex: none; transition: transform var(--dur) var(--ease); }
+.faq[open] summary svg { transform: rotate(180deg); }
+.faq__resposta { padding-bottom: var(--esp-5); color: var(--cor-texto-suave); max-width: var(--medida-texto); }
+
+/* ==================== 4. SEÇÕES ==================== */
+/* --- Abas (logo e menu fixo no topo) --- */
+.topo { padding-top: var(--esp-4); text-align: center; }
+.abas { position: sticky; top: 0; z-index: 50; background: var(--cor-fundo); border-bottom: 1px solid var(--cor-borda-clara); }
+.abas__lista {
+    display: flex; gap: var(--esp-5); justify-content: flex-start; height: var(--abas-altura);
+    overflow-x: auto; scrollbar-width: none; padding-inline: var(--gutter);
+}
+.abas__lista::-webkit-scrollbar { display: none; }
+.abas__link {
+    display: flex; align-items: center; flex: none; min-height: 3rem; position: relative;
+    font-size: var(--fs-pequeno); font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.abas__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--cor-principal); transform: scaleX(0); transition: transform var(--dur) var(--ease); }
+.abas__link.ativo::after, .abas__link:hover::after { transform: scaleX(1); }
+
+/* --- Avisos (faixa escura que troca sozinha) --- */
+.avisos { background: var(--cor-escura-2); color: var(--cor-sobre-escuro); }
+.avisos__caixa { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); min-height: 3.5rem; max-width: 34rem; margin-inline: auto; padding: var(--esp-2) var(--esp-2); }
+.avisos__setas { display: grid; place-items: center; width: 3rem; height: 3rem; flex: none; border: 0; background: none; color: inherit; }
+.avisos__setas svg { width: 1rem; height: 1rem; }
+.avisos__lista { flex: 1; text-align: center; }
+.js .aviso:not(.ativo) { display: none; }
+.aviso__titulo { display: inline-flex; align-items: center; gap: var(--esp-2); font-weight: 600; }
+.aviso__titulo img { width: 1.125rem; height: 1.125rem; }
+.aviso__texto { font-size: var(--fs-pequeno); color: var(--cor-sobre-escuro-suave); }
+
+/* --- Compra (galeria + caixa de compra) --- */
+.compra { padding-top: var(--esp-5); padding-bottom: var(--secao-y); }
+.compra__grade { display: grid; gap: var(--esp-6); }
+/* grades de uma coluna no celular: minmax(0, 1fr) impede que galeria e carrosséis estiquem a coluna */
+.compra__grade, .duas-colunas, .resumo, .faq-secao__grade, .resultado, .meses, .veterinaria__palco { grid-template-columns: minmax(0, 1fr); }
+.galeria { position: relative; align-self: start; width: 100%; max-width: 36rem; margin-inline: auto; }
+.galeria__trilho {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    border-radius: var(--raio-g); background: var(--cor-fundo-cinza);
+}
+.galeria__trilho::-webkit-scrollbar { display: none; }
+.galeria__item { flex: 0 0 100%; scroll-snap-align: start; }
+.galeria__item img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.galeria__seta { position: absolute; top: 50%; translate: 0 -50%; z-index: 2; border-color: transparent; box-shadow: var(--sombra-m); color: var(--cor-texto); }
+.galeria__seta:disabled { opacity: 0; pointer-events: none; }
+.galeria__seta--anterior { left: var(--esp-3); }
+.galeria__seta--proximo { right: var(--esp-3); }
+.galeria__pontos { position: absolute; left: 0; right: 0; bottom: var(--esp-4); display: flex; justify-content: center; gap: var(--esp-2); }
+.galeria__ponto { width: 0.5rem; height: 0.5rem; padding: 0; border: 0; border-radius: 50%; background: var(--cor-borda); }
+.galeria__ponto.ativo { background: var(--cor-texto); }
+/* área de toque maior nos pontos sem mudar o desenho */
+.galeria__ponto { position: relative; }
+.galeria__ponto::before { content: ""; position: absolute; inset: -0.5rem; }
+
+.produto__selo { display: inline-flex; }
+.produto__nome { margin-top: var(--esp-3); font-size: var(--fs-h1); }
+.produto__nota { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2) var(--esp-3); margin-top: var(--esp-2); font-size: var(--fs-pequeno); }
+.produto__nota strong { font-size: var(--fs-corpo); }
+.produto__nota a { text-underline-offset: 2px; }
+.produto__ler { display: inline-flex; align-items: center; gap: var(--esp-1); margin-top: var(--esp-1); font-size: var(--fs-pequeno); color: var(--cor-texto-suave); text-decoration: none; }
+.produto__ler svg { width: 0.75rem; height: 0.75rem; }
+.produto__descricao { margin-top: var(--esp-4); padding-bottom: var(--esp-5); border-bottom: 1px solid var(--cor-borda); color: var(--cor-texto-suave); }
+.compra__titulo { margin-top: var(--esp-5); font-size: var(--fs-lead); font-weight: 600; }
+
+.caixa-compra { margin-top: var(--esp-4); padding: var(--esp-4); border-radius: var(--raio-g); background: var(--cor-fundo-cinza); }
+.citacao-vet { display: flex; gap: var(--esp-3); align-items: center; font-size: var(--fs-pequeno); }
+.citacao-vet img { width: 3rem; height: 3rem; flex: none; border-radius: 50%; object-fit: cover; }
+.citacao-vet strong { font-weight: 600; }
+.caixa-compra__rotulo { margin-top: var(--esp-5); margin-bottom: var(--esp-2); font-size: var(--fs-pequeno); }
+
+/* escolhas em pílula (porte e tipo de compra): radio escondido + rótulo */
+.escolhas { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--esp-2); }
+.escolhas input, .opcao input { position: absolute; opacity: 0; pointer-events: none; }
+.escolha {
+    display: grid; place-items: center; min-height: 3rem; padding: var(--esp-2); position: relative;
+    border: 1.5px solid var(--cor-borda); border-radius: var(--raio-p); background: var(--cor-fundo);
+    font-size: var(--fs-pequeno); font-weight: 600; text-align: center; line-height: 1.25; cursor: pointer;
+    transition: border-color var(--dur-rapida) var(--ease), background var(--dur-rapida) var(--ease);
+}
+.escolha:has(input:checked) { border-color: var(--cor-principal); background: var(--cor-principal-clara); box-shadow: inset 0 0 0 1px var(--cor-principal); }
+.escolha:has(input:focus-visible) { outline: 2px solid var(--cor-principal); outline-offset: 2px; }
+.escolhas--tipo { grid-template-columns: 1fr 1fr; gap: 0; padding: 0.25rem; border-radius: var(--raio-total); background: var(--cor-borda-clara); }
+.escolhas--tipo .escolha { border: 0; border-radius: var(--raio-total); background: transparent; min-height: 2.75rem; }
+.escolhas--tipo .escolha:has(input:checked) { background: var(--cor-fundo); box-shadow: var(--sombra-p); color: var(--cor-principal); }
+.escolha svg { display: inline; width: 1rem; height: 1rem; vertical-align: -0.2em; margin-right: var(--esp-1); }
+.caixa-compra__aviso { margin-top: var(--esp-2); font-size: var(--fs-pequeno); color: var(--cor-texto-suave); }
+.caixa-compra__aviso strong { color: var(--cor-principal); font-weight: 600; }
+
+/* opção de pacote (1, 2 ou 3 potes) */
+.opcoes { display: grid; gap: var(--esp-2); margin-top: var(--esp-3); }
+.opcao {
+    display: block; position: relative; padding: var(--esp-3) var(--esp-4);
+    border: 1.5px solid var(--cor-borda-clara); border-radius: var(--raio-m); background: var(--cor-fundo); cursor: pointer;
+    transition: border-color var(--dur-rapida) var(--ease), background var(--dur-rapida) var(--ease);
+}
+.opcao:has(input:checked) { border-color: var(--cor-principal); background: var(--cor-principal-clara); box-shadow: inset 0 0 0 1px var(--cor-principal); }
+.opcao:has(input:focus-visible) { outline: 2px solid var(--cor-principal); outline-offset: 2px; }
+.opcao__linha { display: grid; grid-template-columns: auto 1fr auto; gap: var(--esp-3); align-items: start; }
+.opcao__radio { width: 1.25rem; height: 1.25rem; margin-top: 0.125rem; border: 1.5px solid var(--cor-texto-suave); border-radius: 50%; background: var(--cor-fundo); }
+.opcao:has(input:checked) .opcao__radio { border: 6px solid var(--cor-texto); }
+.opcao__nome { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-1) var(--esp-2); font-weight: 600; font-size: var(--fs-lead); line-height: 1.3; }
+.opcao__detalhe { margin-top: 0.125rem; font-size: var(--fs-pequeno); color: var(--cor-texto-suave); }
+.opcao__precos { text-align: right; line-height: 1.3; }
+.opcao__preco { display: block; font-size: var(--fs-preco); font-weight: 700; }
+.riscado { color: var(--cor-texto-apagado); text-decoration: line-through; font-size: var(--fs-pequeno); }
+.opcao__vantagens { display: none; margin-top: var(--esp-3); padding-left: calc(1.25rem + var(--esp-3)); font-size: var(--fs-pequeno); }
+.opcao:has(input:checked) .opcao__vantagens { display: grid; gap: var(--esp-1); }
+.opcao__vantagens li { display: flex; gap: var(--esp-2); align-items: center; }
+.opcao__vantagens svg { width: 0.875rem; height: 0.875rem; flex: none; }
+.opcao__vantagens u { text-underline-offset: 2px; }
+
+/* o que muda entre assinatura e compra única (CSS puro: segue o radio marcado) */
+.compra:has(#tipo-unica:checked) .so-assinatura { display: none !important; }
+.compra:not(:has(#tipo-unica:checked)) .so-unica { display: none !important; }
+
+/* extras com desconto */
+.extras__titulo { margin-top: var(--esp-5); font-size: var(--fs-pequeno); font-weight: 600; }
+.extras { display: flex; gap: var(--esp-3); margin-top: var(--esp-3); padding-top: var(--esp-3); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: var(--esp-2); }
+.extra {
+    position: relative; flex: 0 0 min(18.5rem, 86%); scroll-snap-align: start;
+    display: grid; grid-template-columns: 4.5rem 1fr; gap: var(--esp-3); padding: var(--esp-3);
+    border: 1.5px solid var(--cor-borda-clara); border-radius: var(--raio-m); background: var(--cor-fundo);
+}
+.extra .etiqueta { position: absolute; top: calc(var(--esp-3) * -1); right: var(--esp-3); }
+.extra img { width: 4.5rem; height: 4.5rem; align-self: center; object-fit: contain; border-radius: var(--raio-p); background: var(--cor-fundo-azulado); }
+.extra__nome { font-size: var(--fs-pequeno); font-weight: 600; line-height: 1.3; }
+.extra__texto { margin-top: 0.125rem; font-size: var(--fs-mini); color: var(--cor-texto-suave); line-height: 1.4; }
+.extra__rodape { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-2); margin-top: var(--esp-2); }
+.extra__preco { font-size: var(--fs-pequeno); font-weight: 700; color: var(--cor-principal); line-height: 1.2; white-space: nowrap; }
+.extra__preco .riscado { display: block; font-weight: 400; font-size: var(--fs-mini); }
+.extra__botao {
+    display: inline-flex; align-items: center; gap: var(--esp-1); min-height: 2.25rem; padding-inline: var(--esp-3);
+    border: 1.5px solid var(--cor-principal); border-radius: var(--raio-total); background: var(--cor-fundo); color: var(--cor-principal);
+    font-size: var(--fs-pequeno); font-weight: 600; white-space: nowrap;
+}
+.extra__botao[aria-pressed="true"] { background: var(--cor-principal); color: var(--cor-sobre-principal); }
+.extra__botao svg { width: 0.875rem; height: 0.875rem; }
+.extra__botao .icone-adicionado, .extra__botao[aria-pressed="true"] .icone-adicionar { display: none; }
+.extra__botao[aria-pressed="true"] .icone-adicionado { display: inline; }
+.extra:has([aria-pressed="true"]) { border-color: var(--cor-principal); }
+
+.descontos { display: flex; justify-content: center; margin-top: var(--esp-4); }
+.descontos .etiqueta { background: var(--cor-escura); color: var(--cor-sobre-escuro); }
+.carrinho { flex-wrap: wrap; gap: 0 var(--esp-2); margin-top: var(--esp-3); font-size: var(--fs-lead); }
+.carrinho [data-campo] { white-space: nowrap; }
+.carrinho__separador, .carrinho__icone { display: none; } /* aparecem a partir de 768 px */
+.carrinho s { opacity: 0.8; font-weight: 400; }
+.carrinho__separador { opacity: 0.6; }
+.pagamentos { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-2); margin-top: var(--esp-5); }
+.pagamentos img { width: 2.5rem; height: 1.5rem; }
+.seguro { display: flex; justify-content: center; align-items: center; gap: var(--esp-2); margin-top: var(--esp-2); font-size: var(--fs-mini); color: var(--cor-texto-suave); }
+.seguro svg { width: 0.875rem; height: 0.875rem; }
+.entrega { display: flex; gap: var(--esp-3); margin-top: var(--esp-5); padding: var(--esp-4); border-radius: var(--raio-m); background: var(--cor-fundo-azulado); font-size: var(--fs-pequeno); }
+.entrega svg { width: 1.375rem; height: 1.375rem; flex: none; }
+.entrega strong { display: block; font-size: var(--fs-corpo); font-weight: 600; }
+
+/* --- Mídia (logos "como visto em") --- */
+
+/* --- Ciência (painel escuro com imagem) --- */
+.ciencia { position: relative; overflow: clip; background: var(--cor-escura); color: var(--cor-sobre-escuro); }
+.ciencia__imagem img { width: 100%; aspect-ratio: 1600 / 888; object-fit: cover; }
+.ciencia__conteudo { position: relative; z-index: 1; padding-block: var(--esp-7) var(--secao-y); }
+.ciencia__chapeu { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); font-size: var(--fs-pequeno); font-weight: 600; }
+.ciencia__titulo { margin-top: var(--esp-3); font-size: var(--fs-h2); max-width: 19ch; }
+.ciencia__grade { display: grid; gap: var(--esp-6) var(--esp-5); margin-top: var(--esp-7); }
+.item-ciencia img { width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover; }
+.item-ciencia__titulo { margin-top: var(--esp-4); font-size: var(--fs-lead); }
+.item-ciencia__texto { margin-top: var(--esp-1); font-size: var(--fs-pequeno); color: var(--cor-sobre-escuro-suave); }
+.ciencia__selo { position: absolute; top: var(--esp-4); right: var(--gutter); z-index: 2; width: 5.5rem; height: auto; }
+
+/* --- Veterinária (citação sobre a foto) --- */
+.veterinaria__palco { display: grid; margin-top: var(--esp-7); }
+.veterinaria__foto { aspect-ratio: 1080 / 863; }
+.veterinaria__card {
+    position: relative; z-index: 1; margin: calc(var(--esp-7) * -1) var(--esp-4) 0; padding: var(--esp-5);
+    border-radius: var(--raio-g); background: var(--cor-fundo-cinza); box-shadow: var(--sombra-m);
+}
+.veterinaria__frase { font-size: var(--fs-h3); font-weight: 600; line-height: var(--lh-lead); }
+.veterinaria__nome { display: flex; align-items: center; gap: var(--esp-1); margin-top: var(--esp-4); font-size: var(--fs-pequeno); font-weight: 600; }
+.veterinaria__nome svg { width: 1rem; height: 1rem; color: var(--cor-principal); }
+.veterinaria__cargo { font-size: var(--fs-mini); color: var(--cor-texto-suave); }
+
+/* --- Ingredientes (carrossel de cards) --- */
+.ingredientes__topo { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--esp-4); }
+.carrossel__trilho { display: flex; gap: var(--esp-4); margin-top: var(--esp-6); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding-inline: var(--gutter); }
+.carrossel__trilho::-webkit-scrollbar { display: none; }
+.card-ingrediente {
+    position: relative; flex: 0 0 min(19rem, 80%); scroll-snap-align: start; overflow: hidden;
+    display: flex; flex-direction: column; border-radius: var(--raio-g); background: var(--cor-fundo-cinza);
+}
+.card-ingrediente__titulo { padding: var(--esp-5) var(--esp-5) 0; font-family: var(--fonte-titulo); font-size: var(--fs-h3); }
+.card-ingrediente img { width: 100%; aspect-ratio: 840 / 1050; object-fit: cover; margin-top: auto; }
+.card-ingrediente__mais { position: absolute; inset: auto 0 0 0; }
+.card-ingrediente__mais summary {
+    position: absolute; right: var(--esp-4); bottom: var(--esp-4); z-index: 2; display: grid; place-items: center;
+    width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--cor-fundo); box-shadow: var(--sombra-m); list-style: none; cursor: pointer;
+}
+.card-ingrediente__mais summary::-webkit-details-marker { display: none; }
+.card-ingrediente__mais summary svg { width: 1.125rem; height: 1.125rem; transition: transform var(--dur) var(--ease); }
+.card-ingrediente__mais[open] summary svg { transform: rotate(45deg); }
+.card-ingrediente__detalhes {
+    position: absolute; inset: auto 0 0 0; max-height: 100%; overflow: auto; padding: var(--esp-5) var(--esp-5) 4.5rem;
+    background: var(--cor-fundo); font-size: var(--fs-pequeno); color: var(--cor-texto-suave);
+    border-top: 1px solid var(--cor-borda-clara);
+}
+.card-ingrediente__detalhes ul { display: grid; gap: var(--esp-2); margin-top: var(--esp-3); color: var(--cor-texto); }
+.card-ingrediente__detalhes li { display: flex; gap: var(--esp-2); }
+.card-ingrediente__detalhes li .icone-check { margin-top: 0.1rem; --cor-icone-check: var(--cor-principal); }
+.ingredientes__acao { display: flex; justify-content: center; margin-top: var(--esp-6); }
+
+/* --- Duas colunas (qualidade, uso, benefícios, assinatura) --- */
+.duas-colunas { display: grid; gap: var(--esp-7); align-items: center; }
+.qualidade__foto { aspect-ratio: 1080 / 863; }
+.uso__foto { aspect-ratio: 1080 / 863; }
+.beneficios__foto { aspect-ratio: 1080 / 1351; max-height: 46rem; }
+
+/* --- Benefícios (lista com foto redonda) --- */
+.beneficio { display: flex; gap: var(--esp-4); padding-block: var(--esp-4); border-bottom: 1px solid var(--cor-borda); }
+.beneficio img { width: 3.5rem; height: 3.5rem; flex: none; border-radius: 50%; object-fit: cover; }
+
+/* --- O que esperar (caixa de checks e meses) --- */
+.expectativa { text-align: center; }
+.expectativa .texto-secao { margin-inline: auto; }
+.expectativa__caixa { margin-top: var(--esp-6); padding: var(--esp-5); border-radius: var(--raio-g); background: var(--cor-fundo-azulado); }
+.expectativa__caixa-titulo { font-size: var(--fs-lead); font-weight: 600; }
+.expectativa__checks { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-2) var(--esp-5); margin-top: var(--esp-3); font-size: var(--fs-pequeno); font-weight: 600; }
+.expectativa__checks li { display: flex; gap: var(--esp-2); align-items: center; }
+.meses { display: grid; gap: var(--esp-6); margin-top: var(--esp-6); text-align: left; }
+.mes .card-imagem { aspect-ratio: 840 / 670; }
+.mes__titulo { margin-top: var(--esp-4); font-size: var(--fs-lead); }
+.mes__texto { margin-top: var(--esp-2); color: var(--cor-texto-suave); }
+.expectativa__nota { margin-top: var(--esp-6); font-size: var(--fs-mini); color: var(--cor-texto-suave); }
+
+/* --- Plataformas (faixa escura com notas) --- */
+.plataformas { padding-block: var(--esp-6); background: var(--cor-escura-2); color: var(--cor-sobre-escuro); }
+.plataformas__lista { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--esp-5); max-width: 48rem; margin-inline: auto; text-align: center; }
+.plataforma__nome { font-family: var(--fonte-titulo); font-size: var(--fs-lead); font-weight: 600; }
+.plataforma p { margin-top: var(--esp-1); font-size: var(--fs-pequeno); }
+.plataforma .estrelas { --estrela-tamanho: 0.875rem; }
+
+/* --- Avaliações (resumo e lista) --- */
+.avaliacoes__titulo { margin-top: var(--esp-3); }
+.resumo { display: grid; gap: var(--esp-6); margin-top: var(--esp-7); }
+.resumo__media { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2) var(--esp-3); }
+.resumo__nota { font-size: var(--fs-h3); font-weight: 700; }
+.resumo__base { font-size: var(--fs-mini); color: var(--cor-texto-suave); }
+.barras { display: grid; gap: var(--esp-2); margin-top: var(--esp-4); max-width: 22rem; }
+.barra { display: grid; grid-template-columns: 2.25rem 1fr 2.5rem; gap: var(--esp-2); align-items: center; font-size: var(--fs-mini); }
+.barra__rotulo { display: flex; align-items: center; gap: 0.2rem; }
+.barra__rotulo .estrelas { width: 0.85em; --estrela-tamanho: 0.75rem; }
+.barra__trilho { height: 0.375rem; border-radius: var(--raio-total); background: var(--cor-borda-clara); overflow: hidden; }
+.barra__trilho i { display: block; height: 100%; border-radius: inherit; background: var(--cor-texto-apagado); }
+.barra__qtd { text-align: right; color: var(--cor-texto-suave); }
+.resumo__recomenda { font-size: var(--fs-pequeno); color: var(--cor-texto-suave); }
+.resumo__recomenda strong { font-size: var(--fs-h3); color: var(--cor-texto); }
+.fotos-clientes { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--esp-2); }
+.avaliacoes__contagem { margin-top: var(--esp-7); padding-bottom: var(--esp-3); border-bottom: 1px solid var(--cor-borda); font-size: var(--fs-pequeno); color: var(--cor-texto-suave); }
+
+.avaliacao { display: grid; gap: var(--esp-4); padding-block: var(--esp-5); border-bottom: 1px solid var(--cor-borda); }
+.js .avaliacao--extra:not(.visivel) { display: none; }
+.avaliacao__autor { padding: var(--esp-4); border-radius: var(--raio-m); background: var(--cor-fundo-cinza); font-size: var(--fs-mini); }
+.avaliacao__pessoa { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2) var(--esp-3); }
+.avaliacao__iniciais { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--cor-borda-clara); font-weight: 600; }
+.avaliacao__nome { font-size: var(--fs-pequeno); font-weight: 600; }
+.avaliacao__verificada { color: var(--cor-principal); font-weight: 600; }
+.avaliacao__recomendo { display: flex; align-items: center; gap: var(--esp-2); margin-top: var(--esp-3); }
+.avaliacao__recomendo .icone-check { --cor-icone-check: var(--cor-principal); width: 1rem; height: 1rem; }
+.avaliacao__dados { display: grid; gap: var(--esp-2); margin-top: var(--esp-3); }
+.avaliacao__dados div { display: flex; justify-content: space-between; gap: var(--esp-3); }
+.avaliacao__dados dt { font-weight: 600; }
+.avaliacao__dados dd { margin: 0; text-align: right; }
+.avaliacao__dados .bloco { display: block; }
+.avaliacao__dados .bloco dd { text-align: left; margin-top: 0.125rem; }
+.avaliacao__topo { display: flex; justify-content: space-between; gap: var(--esp-3); font-size: var(--fs-mini); color: var(--cor-texto-suave); }
+.avaliacao__titulo { margin-top: var(--esp-3); font-size: var(--fs-corpo); }
+.avaliacao__texto { margin-top: var(--esp-2); font-size: var(--fs-pequeno); color: var(--cor-texto-suave); }
+.avaliacao__foto { width: 7.5rem; }
+.resposta { display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--esp-3); margin-top: var(--esp-5); padding-top: var(--esp-5); border-top: 1px solid var(--cor-borda-clara); font-size: var(--fs-mini); color: var(--cor-texto-suave); }
+.resposta__topo { display: flex; justify-content: space-between; gap: var(--esp-3); color: var(--cor-texto); font-weight: 600; }
+.resposta__topo span { font-weight: 400; color: var(--cor-texto-suave); }
+.resposta p + p { margin-top: var(--esp-2); }
+.avaliacoes__acao { display: flex; justify-content: center; margin-top: var(--esp-5); }
+
+/* --- Resultados (vídeos de clientes em carrossel) --- */
+.resultados__painel { padding: var(--esp-7) var(--esp-4); border-radius: var(--raio-g); background: var(--cor-fundo-cinza); text-align: center; }
+.resultados__titulo { margin-top: var(--esp-3); }
+.resultados .carrossel__trilho { margin-top: var(--esp-6); scroll-padding-inline: 0; }
+.resultado { flex: 0 0 100%; scroll-snap-align: start; display: grid; gap: var(--esp-5); align-items: center; text-align: left; }
+.resultado__video { position: relative; display: block; overflow: hidden; border-radius: var(--raio-p); }
+.resultado__video img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.resultado__play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: rgb(255 255 255 / 0.92); color: var(--cor-texto); box-shadow: var(--sombra-m); transition: transform var(--dur-rapida) var(--ease); }
+.resultado__video:hover .resultado__play { transform: scale(1.06); }
+.resultado__play svg { width: 1.25rem; height: 1.25rem; margin-left: 0.15rem; }
+.resultado__frase { font-size: var(--fs-h3); font-weight: 600; line-height: var(--lh-lead); }
+.resultado__autor { margin-top: var(--esp-3); font-size: var(--fs-pequeno); font-weight: 600; }
+.resultados .setas { margin-top: var(--esp-5); }
+
+/* --- Assinatura (por que assinar) --- */
+.assinatura { background: var(--cor-fundo-cinza); }
+.assinatura__resumo { margin-top: var(--esp-6); max-width: 30rem; }
+.assinatura__rotulo { font-size: var(--fs-pequeno); font-weight: 600; padding-bottom: var(--esp-3); border-bottom: 1px solid var(--cor-borda); }
+.linha-conta { display: flex; justify-content: space-between; gap: var(--esp-3); padding-block: var(--esp-3); border-bottom: 1px solid var(--cor-borda); font-size: var(--fs-pequeno); }
+.linha-conta__valor { font-weight: 700; color: var(--cor-principal); white-space: nowrap; }
+.linha-conta--total { font-size: var(--fs-corpo); font-weight: 600; }
+.verde { color: var(--cor-principal); }
+.assinatura__economia { margin-top: var(--esp-4); font-size: var(--fs-h3); font-weight: 700; color: var(--cor-principal); }
+.assinatura__checks { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-5); margin-top: var(--esp-3); font-size: var(--fs-pequeno); font-weight: 600; }
+.assinatura__checks li { display: flex; align-items: center; gap: var(--esp-2); }
+.assinatura__foto { aspect-ratio: 1; background: transparent; }
+
+/* --- Perguntas frequentes --- */
+.faq-secao__grade { display: grid; gap: var(--esp-6); }
+
+/* --- Notas (rodapé das afirmações) --- */
+.notas { padding-bottom: var(--esp-6); font-size: var(--fs-mini); color: var(--cor-texto-suave); }
+.notas p + p { margin-top: var(--esp-3); }
+
+/* --- Rodapé --- */
+.rodape { padding-block: var(--esp-7) calc(var(--esp-7) + 5rem); background: var(--cor-escura); color: var(--cor-sobre-escuro); text-align: center; }
+.rodape__copia { font-weight: 600; }
+.rodape__aviso { max-width: 44rem; margin: var(--esp-4) auto 0; font-size: var(--fs-mini); color: var(--cor-sobre-escuro-suave); }
+.rodape__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-2) var(--esp-4); margin-top: var(--esp-5); font-size: var(--fs-pequeno); font-weight: 600; }
+.rodape__links a { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: 3px; }
+
+/* --- Barra fixa de compra --- */
+.barra-fixa {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: var(--cor-fundo); border-top: 1px solid var(--cor-borda-clara); box-shadow: 0 -8px 24px rgb(16 24 40 / 0.08);
+    transition: transform var(--dur-lenta) var(--ease);
+}
+.js .barra-fixa:not(.visivel) { transform: translateY(110%); }
+.barra-fixa__caixa { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3); padding-block: var(--esp-3); }
+.barra-fixa__texto { font-size: var(--fs-pequeno); line-height: 1.3; }
+.barra-fixa__texto strong { display: block; font-size: var(--fs-corpo); white-space: nowrap; }
+.barra-fixa .botao { flex: none; min-height: 3rem; padding-inline: var(--esp-4); }
+
+/* ==================== 5. TELAS MAIORES ==================== */
+@media (min-width: 768px) {
+    .carrinho__separador, .carrinho__icone { display: inline; }
+    .abas__lista { justify-content: center; gap: var(--esp-6); }
+    .caixa-compra { padding: var(--esp-5); }
+    .ciencia__grade { grid-template-columns: repeat(2, minmax(0, 15rem)); }
+    .plataformas__lista { grid-template-columns: repeat(4, 1fr); }
+    .meses { grid-template-columns: repeat(3, 1fr); gap: var(--esp-4); }
+    .avaliacao { grid-template-columns: 16rem 1fr; gap: var(--esp-5); }
+    .avaliacao__corpo { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--esp-6); align-content: start; }
+    .avaliacao__foto { grid-column: 2; grid-row: 1 / span 4; width: 9rem; }
+    .resposta { grid-column: 1 / -1; }
+    .resultados__painel { padding-inline: var(--esp-7); }
+    .resultado { grid-template-columns: 1.2fr 1fr; gap: var(--esp-8); }
+    .resultados .setas { justify-content: flex-start; }
+    .veterinaria__card { margin: calc(var(--esp-8) * -1) var(--esp-7) 0; }
+}
+
+@media (min-width: 1024px) {
+    .compra__grade { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--esp-7); align-items: start; }
+    .galeria { position: sticky; top: calc(var(--abas-altura) + var(--esp-4)); max-width: none; }
+    .duas-colunas { grid-template-columns: 1fr 1fr; gap: var(--esp-8); }
+    .duas-colunas--invertida > :first-child { order: 2; }
+    .ciencia { min-height: 36rem; display: flex; align-items: center; }
+    .ciencia__imagem { position: absolute; inset: 0 0 0 38%; }
+    .ciencia__imagem img { height: 100%; aspect-ratio: auto; object-position: 75% center; }
+    .ciencia__imagem::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--cor-escura) 0%, transparent 35%); }
+    .ciencia__conteudo { padding-block: var(--secao-y); }
+    .ciencia__selo { top: var(--esp-6); width: 7rem; }
+    .veterinaria__palco { grid-template-columns: 1fr 1fr; align-items: center; max-width: 62rem; margin-inline: auto; }
+    .veterinaria__foto { grid-column: 2; grid-row: 1; }
+    .veterinaria__card { grid-column: 1 / span 1; grid-row: 1; margin: 0 -4rem 0 0; padding: var(--esp-6); }
+    .card-ingrediente { flex-basis: calc((100% - var(--esp-4) * 2) / 3.2); }
+    .resumo { grid-template-columns: 1fr 1fr 1.3fr; align-items: start; }
+    .faq-secao__grade { grid-template-columns: 1fr 1.4fr; gap: var(--esp-8); }
+    .barra-fixa__caixa { justify-content: center; gap: var(--esp-6); }
+}
+
+/* --- Movimento reduzido: nada se move --- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+</style>
+</head>
+
+<body>
+<!-- Ícones usados em vários lugares (setas, check, play) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-seta-esq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-seta-dir" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-baixo" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-verificado" viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-.9 2.9.9 2.9-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9L3.2 15.8l.9-2.9-.9-2.9L5.7 8.3l.9-2.9 3 .2z" fill="currentColor"/><path d="M8.5 12.2l2.3 2.3 4.7-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ================= TOPO · LOGO ================= -->
+<div class="topo">
+    <a class="marca" href="#" data-campo="logo">Sua Marca</a>
+</div>
+
+<!-- ================= ABAS (menu fixo no topo) ================= -->
+<nav class="abas" aria-label="Seções da página" data-abas>
+    <div class="abas__lista">
+        <a class="abas__link" href="#compra" data-campo="aba_1">Produto</a>
+        <a class="abas__link" href="#veterinaria" data-campo="aba_2">Veterinária</a>
+        <a class="abas__link" href="#ingredientes" data-campo="aba_3">Ingredientes</a>
+        <a class="abas__link" href="#uso" data-campo="aba_4">Modo de uso</a>
+        <a class="abas__link" href="#beneficios" data-campo="aba_5">Benefícios</a>
+        <a class="abas__link" href="#expectativa" data-campo="aba_6">O que esperar</a>
+        <a class="abas__link" href="#avaliacoes" data-campo="aba_7">Avaliações</a>
+        <a class="abas__link" href="#assinatura" data-campo="aba_8">Por que assinar</a>
+    </div>
+</nav>
+
+<!-- ================= FAIXA DE AVISOS ================= -->
+<div class="avisos" data-avisos>
+    <div class="avisos__caixa">
+        <button class="avisos__setas" type="button" aria-label="Aviso anterior" data-avisos-anterior><svg><use href="#i-seta-esq"/></svg></button>
+        <div class="avisos__lista" aria-live="polite">
+            <p class="aviso ativo">
+                <span class="aviso__titulo"><span data-campo="aviso_titulo_1">Fabricado no Brasil</span>
+                    <img src="img/aviso-bandeira.svg" width="48" height="48" alt="" data-campo="aviso_icone_1"></span><br>
+                <span class="aviso__texto" data-campo="aviso_texto_1">com ingredientes nacionais e importados de alta qualidade</span>
+            </p>
+            <p class="aviso">
+                <span class="aviso__titulo"><span data-campo="aviso_titulo_2">Frete grátis de R$ 19,90</span>
+                    <img src="img/aviso-frete.webp" width="48" height="47" alt="" data-campo="aviso_icone_2"></span><br>
+                <span class="aviso__texto" data-campo="aviso_texto_2">em todos os pedidos por assinatura</span>
+            </p>
+            <p class="aviso">
+                <span class="aviso__titulo"><span data-campo="aviso_titulo_3">Economize até 40% todo mês</span>
+                    <img src="img/aviso-desconto.webp" width="48" height="48" alt="" data-campo="aviso_icone_3"></span><br>
+                <span class="aviso__texto" data-campo="aviso_texto_3">em todos os pedidos por assinatura</span>
+            </p>
+        </div>
+        <button class="avisos__setas" type="button" aria-label="Próximo aviso" data-avisos-proximo><svg><use href="#i-seta-dir"/></svg></button>
+    </div>
+</div>
+
+<main>
+<!-- ================= SEÇÃO 1 · COMPRA (galeria + caixa de compra) ================= -->
+<section class="compra" id="compra" data-compra>
+    <div class="container compra__grade">
+
+        <!-- Galeria do produto: 8 fotos quadradas (1:1, 1120 × 1120).
+             As fotos atuais são mockups gerados com IA para a marca fictícia "Sua Marca": troque pelas fotos do seu produto
+             (foto própria ou gerada/adaptada com IA a partir de fotos reais do produto). Siga o gerar-imagens.md desta pasta.
+             Para ter menos fotos, apague o <div class="galeria__item"> inteiro; os pontos se ajustam sozinhos. -->
+        <div class="galeria" data-galeria>
+            <div class="galeria__trilho" data-galeria-trilho>
+                <div class="galeria__item"><img src="img/produto-1.webp" width="1120" height="1120" alt="Pote do Petisco Articulações com a oferta da assinatura" data-campo="produto_imagem_1"></div>
+                <div class="galeria__item"><img src="img/produto-2.webp" width="1120" height="1120" alt="Principais benefícios do Petisco Articulações" loading="lazy" data-campo="produto_imagem_2"></div>
+                <div class="galeria__item"><img src="img/produto-3.webp" width="1120" height="1120" alt="Principais ingredientes e quantidades" loading="lazy" data-campo="produto_imagem_3"></div>
+                <div class="galeria__item"><img src="img/produto-4.webp" width="1120" height="1120" alt="Modo de uso por porte do cão" loading="lazy" data-campo="produto_imagem_4"></div>
+                <div class="galeria__item"><img src="img/produto-5.webp" width="1120" height="1120" alt="Golden retriever ao lado do pote, para cães de todas as idades" loading="lazy" data-campo="produto_imagem_5"></div>
+                <div class="galeria__item"><img src="img/produto-6.webp" width="1120" height="1120" alt="89% dos assinantes viram resultados na mobilidade" loading="lazy" data-campo="produto_imagem_6"></div>
+                <div class="galeria__item"><img src="img/produto-7.webp" width="1120" height="1120" alt="Tutora oferecendo o petisco a um beagle" loading="lazy" data-campo="produto_imagem_7"></div>
+                <div class="galeria__item"><img src="img/produto-8.webp" width="1120" height="1120" alt="Pote aberto cheio de petiscos em formato de osso" loading="lazy" data-campo="produto_imagem_8"></div>
+            </div>
+            <button class="seta galeria__seta galeria__seta--anterior" type="button" aria-label="Foto anterior" data-galeria-anterior><svg><use href="#i-seta-esq"/></svg></button>
+            <button class="seta galeria__seta galeria__seta--proximo" type="button" aria-label="Próxima foto" data-galeria-proximo><svg><use href="#i-seta-dir"/></svg></button>
+            <div class="galeria__pontos" data-galeria-pontos></div>
+        </div>
+
+        <!-- Informações e caixa de compra -->
+        <div class="produto">
+            <span class="etiqueta etiqueta--azul produto__selo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <span data-campo="produto_selo">Escolha de mais de 50 mil tutores no Brasil</span>
+            </span>
+            <h1 class="produto__nome" data-campo="produto_nome">Petisco Articulações</h1>
+            <div class="produto__nota">
+                <strong data-campo="produto_nota_texto">Excelente</strong>
+                <span class="estrelas" style="--nota: 4.5" role="img" aria-label="Nota 4,5 de 5"></span>
+                <a href="#avaliacoes" data-campo="produto_nota_avaliacoes">12.480 avaliações</a>
+            </div>
+            <a class="produto__ler" href="#avaliacoes">Ler avaliações <svg><use href="#i-baixo"/></svg></a>
+            <p class="produto__descricao" data-campo="produto_descricao">O petisco que cuida das articulações do seu cão todos os dias. Nosso complexo exclusivo apoia a mobilidade, o conforto e a flexibilidade das juntas. Sabor salmão, macio e fácil de mastigar, indicado para cães de todas as idades a partir de 12 semanas.</p>
+
+            <h2 class="compra__titulo" data-campo="compra_titulo">Escolha o pacote</h2>
+            <div class="caixa-compra">
+                <!-- Foto da veterinária: quadrada (1:1). A atual é de banco de imagens. Use uma foto real e autorizada
+                     da profissional que assina a citação, ou siga o gerar-imagens.md desta pasta. -->
+                <figure class="citacao-vet">
+                    <img src="img/veterinaria-avatar.webp" width="120" height="120" alt="" data-campo="citacao_foto">
+                    <figcaption><strong data-campo="citacao_texto">“Com 90 dias de uso diário, os tutores veem os maiores ganhos de mobilidade.”</strong>
+                        <span data-campo="citacao_autora">Dra. Nome Sobrenome, médica-veterinária consultora da Sua Marca</span></figcaption>
+                </figure>
+
+                <p class="caixa-compra__rotulo" id="rotulo-porte" data-campo="porte_titulo">Porte do cão:</p>
+                <div class="escolhas" role="radiogroup" aria-labelledby="rotulo-porte">
+                    <label class="escolha"><input type="radio" name="porte" value="pequeno" checked><span data-campo="porte_1">Até 10 kg</span></label>
+                    <label class="escolha"><input type="radio" name="porte" value="medio"><span data-campo="porte_2">10 a 35 kg</span></label>
+                    <label class="escolha"><input type="radio" name="porte" value="grande"><span data-campo="porte_3">Acima de 35 kg</span></label>
+                </div>
+
+                <p class="caixa-compra__rotulo" id="rotulo-tipo" data-campo="tipo_titulo">Quantidade:</p>
+                <div class="escolhas escolhas--tipo" role="radiogroup" aria-labelledby="rotulo-tipo">
+                    <label class="escolha"><input type="radio" name="tipo" id="tipo-assinatura" value="assinatura" checked>
+                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-campo="tipo_assinatura">Assine e economize</span></span></label>
+                    <label class="escolha"><input type="radio" name="tipo" id="tipo-unica" value="unica"><span data-campo="tipo_unica">Compra única</span></label>
+                </div>
+                <p class="caixa-compra__aviso so-assinatura" data-campo="assinatura_aviso">Como assinante, você paga o nosso <strong>menor preço</strong></p>
+                <p class="caixa-compra__aviso so-unica" data-campo="unica_aviso">Assine e economize até <strong>40%</strong> com frete grátis</p>
+
+                <!-- Pacotes: cada cartão tem o preço da assinatura e o da compra única.
+                     O total do botão é calculado a partir destes textos (formato R$ 0,00). -->
+                <div class="opcoes" role="radiogroup" aria-label="Pacotes">
+                    <label class="opcao">
+                        <input type="radio" name="pacote" value="0" checked>
+                        <span class="opcao__linha">
+                            <span class="opcao__radio" aria-hidden="true"></span>
+                            <span>
+                                <span class="opcao__nome"><span data-campo="pacote_nome_1">1 pote</span>
+                                    <span class="etiqueta etiqueta--verde so-assinatura" data-campo="pacote_economia_1">Economize 20%</span></span>
+                                <span class="opcao__detalhe so-assinatura" data-campo="pacote_detalhe_1">30 petiscos · R$ 3,00 cada</span>
+                                <span class="opcao__detalhe so-unica" data-campo="pacote_detalhe_unico_1">30 petiscos · R$ 3,75 cada</span>
+                            </span>
+                            <span class="opcao__precos">
+                                <span class="opcao__preco so-assinatura" data-preco data-campo="pacote_preco_1">R$ 89,90</span>
+                                <s class="riscado so-assinatura" data-preco-de data-campo="pacote_preco_de_1">R$ 112,40</s>
+                                <span class="opcao__preco so-unica" data-preco data-campo="pacote_preco_unico_1">R$ 112,40</span>
+                            </span>
+                        </span>
+                        <ul class="opcao__vantagens so-assinatura">
+                            <li><svg><use href="#i-check"/></svg><span data-campo="assinatura_vantagem_1">Enviado e cobrado a cada 30 dias</span></li>
+                            <li><svg><use href="#i-check"/></svg><span data-campo="assinatura_vantagem_2">Frete grátis em todos os pedidos</span></li>
+                            <li><svg><use href="#i-check"/></svg><span data-campo="assinatura_vantagem_3"><u>Cancele</u> ou ajuste quando quiser</span></li>
+                        </ul>
+                    </label>
+
+                    <label class="opcao">
+                        <input type="radio" name="pacote" value="1">
+                        <span class="opcao__linha">
+                            <span class="opcao__radio" aria-hidden="true"></span>
+                            <span>
+                                <span class="opcao__nome"><span data-campo="pacote_nome_2">2 potes</span>
+                                    <span class="etiqueta etiqueta--verde so-assinatura" data-campo="pacote_economia_2">Economize 36%</span>
+                                    <span class="etiqueta etiqueta--verde so-unica" data-campo="pacote_economia_unico_2">Economize 10%</span>
+                                    <span class="etiqueta etiqueta--amarela" data-campo="pacote_etiqueta_2">★ Mais vendido</span></span>
+                                <span class="opcao__detalhe so-assinatura" data-campo="pacote_detalhe_2">60 petiscos · R$ 2,40 cada</span>
+                                <span class="opcao__detalhe so-unica" data-campo="pacote_detalhe_unico_2">60 petiscos · R$ 3,37 cada</span>
+                            </span>
+                            <span class="opcao__precos">
+                                <span class="opcao__preco so-assinatura" data-preco data-campo="pacote_preco_2">R$ 143,90</span>
+                                <s class="riscado so-assinatura" data-preco-de data-campo="pacote_preco_de_2">R$ 224,80</s>
+                                <span class="opcao__preco so-unica" data-preco data-campo="pacote_preco_unico_2">R$ 202,30</span>
+                                <s class="riscado so-unica" data-preco-de data-campo="pacote_preco_de_unico_2">R$ 224,80</s>
+                            </span>
+                        </span>
+                        <ul class="opcao__vantagens so-assinatura">
+                            <li><svg><use href="#i-check"/></svg><span data-campo="assinatura_frequencia_2">Enviado e cobrado a cada 60 dias</span></li>
+                            <li><svg><use href="#i-check"/></svg><span>Frete grátis em todos os pedidos</span></li>
+                            <li><svg><use href="#i-check"/></svg><span><u>Cancele</u> ou ajuste quando quiser</span></li>
+                        </ul>
+                    </label>
+
+                    <label class="opcao">
+                        <input type="radio" name="pacote" value="2">
+                        <span class="opcao__linha">
+                            <span class="opcao__radio" aria-hidden="true"></span>
+                            <span>
+                                <span class="opcao__nome"><span data-campo="pacote_nome_3">3 potes</span>
+                                    <span class="etiqueta etiqueta--verde so-assinatura" data-campo="pacote_economia_3">Economize 40%</span>
+                                    <span class="etiqueta etiqueta--verde so-unica" data-campo="pacote_economia_unico_3">Economize 15%</span>
+                                    <span class="etiqueta etiqueta--azul" data-campo="pacote_etiqueta_3">Melhor custo</span></span>
+                                <span class="opcao__detalhe so-assinatura" data-campo="pacote_detalhe_3">90 petiscos · R$ 2,25 cada</span>
+                                <span class="opcao__detalhe so-unica" data-campo="pacote_detalhe_unico_3">90 petiscos · R$ 3,18 cada</span>
+                            </span>
+                            <span class="opcao__precos">
+                                <span class="opcao__preco so-assinatura" data-preco data-campo="pacote_preco_3">R$ 202,30</span>
+                                <s class="riscado so-assinatura" data-preco-de data-campo="pacote_preco_de_3">R$ 337,20</s>
+                                <span class="opcao__preco so-unica" data-preco data-campo="pacote_preco_unico_3">R$ 286,60</span>
+                                <s class="riscado so-unica" data-preco-de data-campo="pacote_preco_de_unico_3">R$ 337,20</s>
+                            </span>
+                        </span>
+                        <ul class="opcao__vantagens so-assinatura">
+                            <li><svg><use href="#i-check"/></svg><span data-campo="assinatura_frequencia_3">Enviado e cobrado a cada 90 dias</span></li>
+                            <li><svg><use href="#i-check"/></svg><span>Frete grátis em todos os pedidos</span></li>
+                            <li><svg><use href="#i-check"/></svg><span><u>Cancele</u> ou ajuste quando quiser</span></li>
+                        </ul>
+                    </label>
+                </div>
+
+                <!-- Extras com desconto: fotos quadradas (1:1) dos produtos, sem fundo de preferência.
+                     As atuais são mockups gerados com IA para a marca fictícia: troque pelas fotos dos seus produtos
+                     (foto própria ou adaptada com IA). Para ter menos extras, apague o <div class="extra"> inteiro. -->
+                <p class="extras__titulo" data-campo="extras_titulo">Leve junto com 50% de desconto</p>
+                <div class="extras">
+                    <div class="extra">
+                        <span class="etiqueta etiqueta--cheia" data-campo="extra_etiqueta_1">50% off</span>
+                        <img src="img/extra-1.webp" width="200" height="200" alt="" loading="lazy" data-campo="extra_imagem_1">
+                        <div>
+                            <h4 class="extra__nome" data-campo="extra_nome_1">Palitos Dentais</h4>
+                            <p class="extra__texto" data-campo="extra_texto_1">Hálito forte? Ajude seu cão com estes palitos.</p>
+                            <div class="extra__rodape">
+                                <span class="extra__preco"><s class="riscado" data-preco-de data-campo="extra_preco_de_1">R$ 59,80</s><span data-preco data-campo="extra_preco_1">R$ 29,90</span></span>
+                                <button class="extra__botao" type="button" aria-pressed="false"><svg class="icone-adicionar"><use href="#i-mais"/></svg><svg class="icone-adicionado"><use href="#i-check"/></svg>Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="extra">
+                        <span class="etiqueta etiqueta--cheia" data-campo="extra_etiqueta_2">50% off</span>
+                        <img src="img/extra-2.webp" width="200" height="200" alt="" loading="lazy" data-campo="extra_imagem_2">
+                        <div>
+                            <h4 class="extra__nome" data-campo="extra_nome_2">Óleo Mobilidade</h4>
+                            <p class="extra__texto" data-campo="extra_texto_2">Alivia a rigidez ocasional e apoia os movimentos.</p>
+                            <div class="extra__rodape">
+                                <span class="extra__preco"><s class="riscado" data-preco-de data-campo="extra_preco_de_2">R$ 83,70</s><span data-preco data-campo="extra_preco_2">R$ 41,85</span></span>
+                                <button class="extra__botao" type="button" aria-pressed="false"><svg class="icone-adicionar"><use href="#i-mais"/></svg><svg class="icone-adicionado"><use href="#i-check"/></svg>Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="extra">
+                        <span class="etiqueta etiqueta--cheia" data-campo="extra_etiqueta_3">50% off</span>
+                        <img src="img/extra-3.webp" width="200" height="200" alt="" loading="lazy" data-campo="extra_imagem_3">
+                        <div>
+                            <h4 class="extra__nome" data-campo="extra_nome_3">Petisco de Salmão</h4>
+                            <p class="extra__texto" data-campo="extra_texto_3">Todo cão merece um petisco saudável. Prove este.</p>
+                            <div class="extra__rodape">
+                                <span class="extra__preco"><s class="riscado" data-preco-de data-campo="extra_preco_de_3">R$ 59,80</s><span data-preco data-campo="extra_preco_3">R$ 29,90</span></span>
+                                <button class="extra__botao" type="button" aria-pressed="false"><svg class="icone-adicionar"><use href="#i-mais"/></svg><svg class="icone-adicionado"><use href="#i-check"/></svg>Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="extra">
+                        <span class="etiqueta etiqueta--cheia" data-campo="extra_etiqueta_4">50% off</span>
+                        <img src="img/extra-4.webp" width="200" height="200" alt="" loading="lazy" data-campo="extra_imagem_4">
+                        <div>
+                            <h4 class="extra__nome" data-campo="extra_nome_4">Petisco de Carne</h4>
+                            <p class="extra__texto" data-campo="extra_texto_4">Rico em proteína, do jeito que seu cão adora.</p>
+                            <div class="extra__rodape">
+                                <span class="extra__preco"><s class="riscado" data-preco-de data-campo="extra_preco_de_4">R$ 59,80</s><span data-preco data-campo="extra_preco_4">R$ 29,90</span></span>
+                                <button class="extra__botao" type="button" aria-pressed="false"><svg class="icone-adicionar"><use href="#i-mais"/></svg><svg class="icone-adicionado"><use href="#i-check"/></svg>Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="extra">
+                        <span class="etiqueta etiqueta--cheia" data-campo="extra_etiqueta_5">50% off</span>
+                        <img src="img/extra-5.webp" width="200" height="200" alt="" loading="lazy" data-campo="extra_imagem_5">
+                        <div>
+                            <h4 class="extra__nome" data-campo="extra_nome_5">Bálsamo para Patas</h4>
+                            <p class="extra__texto" data-campo="extra_texto_5">Patas ressecadas? Proteção para o ano inteiro.</p>
+                            <div class="extra__rodape">
+                                <span class="extra__preco"><s class="riscado" data-preco-de data-campo="extra_preco_de_5">R$ 86,00</s><span data-preco data-campo="extra_preco_5">R$ 43,00</span></span>
+                                <button class="extra__botao" type="button" aria-pressed="false"><svg class="icone-adicionar"><use href="#i-mais"/></svg><svg class="icone-adicionado"><use href="#i-check"/></svg>Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="extra">
+                        <span class="etiqueta etiqueta--cheia" data-campo="extra_etiqueta_6">50% off</span>
+                        <img src="img/extra-6.webp" width="200" height="200" alt="" loading="lazy" data-campo="extra_imagem_6">
+                        <div>
+                            <h4 class="extra__nome" data-campo="extra_nome_6">Mousse Pele e Pelo</h4>
+                            <p class="extra__texto" data-campo="extra_texto_6">Hidrata as áreas de pele seca e seca sozinha.</p>
+                            <div class="extra__rodape">
+                                <span class="extra__preco"><s class="riscado" data-preco-de data-campo="extra_preco_de_6">R$ 89,80</s><span data-preco data-campo="extra_preco_6">R$ 44,90</span></span>
+                                <button class="extra__botao" type="button" aria-pressed="false"><svg class="icone-adicionar"><use href="#i-mais"/></svg><svg class="icone-adicionado"><use href="#i-check"/></svg>Adicionar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="descontos"><span class="etiqueta"><svg><use href="#i-verificado"/></svg><span data-campo="descontos_texto">Descontos aplicados automaticamente</span></span></div>
+                <a class="botao botao--largo carrinho" href="#compra" data-checkout data-carrinho>
+                    <svg class="carrinho__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11h10.8L21 7H7M10 20a1 1 0 1 0 0-.1M18 20a1 1 0 1 0 0-.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span data-campo="carrinho_texto">Adicionar ao carrinho</span>
+                    <span class="carrinho__separador" aria-hidden="true">|</span>
+                    <s data-total-de>R$ 112,40</s> <span data-total>R$ 89,90</span>
+                </a>
+            </div>
+
+            <div class="pagamentos">
+                <img src="img/pagamento-visa.svg" width="41" height="24" alt="Visa" loading="lazy">
+                <img src="img/pagamento-mastercard.svg" width="41" height="24" alt="Mastercard" loading="lazy">
+                <img src="img/pagamento-elo.svg" width="41" height="24" alt="Elo" loading="lazy">
+                <img src="img/pagamento-hipercard.svg" width="41" height="24" alt="Hipercard" loading="lazy">
+                <img src="img/pagamento-pix.svg" width="41" height="24" alt="Pix" loading="lazy">
+                <img src="img/pagamento-boleto.svg" width="41" height="24" alt="Boleto" loading="lazy">
+            </div>
+            <p class="seguro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-campo="seguro_texto">Todas as transações são seguras e criptografadas</span></p>
+
+            <div class="entrega">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7M6.5 19a1.5 1.5 0 1 0 0-.1M17.5 19a1.5 1.5 0 1 0 0-.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <p><strong data-campo="entrega_titulo">Entrega prevista em 3 a 5 dias úteis</strong>
+                    <span data-campo="entrega_texto">Todos os produtos saem do nosso centro de distribuição no Brasil</span></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 3 · CIÊNCIA (painel escuro) ================= -->
+<section class="ciencia" aria-labelledby="ciencia-titulo">
+    <!-- Imagem do painel: horizontal (1600 × 888), produto na mão sobre fundo escuro, com espaço livre à esquerda
+         para o texto no computador. A atual é um mockup gerado com IA: troque pela foto do seu produto (siga o gerar-imagens.md desta pasta). -->
+    <div class="ciencia__imagem">
+        <img src="img/ciencia-fundo.webp" width="1600" height="888" alt="" loading="lazy" data-campo="ciencia_imagem">
+    </div>
+    <img class="ciencia__selo" src="img/selo-qualidade.svg" width="130" height="97" alt="Selo de qualidade garantida" loading="lazy" data-campo="ciencia_selo">
+    <div class="container ciencia__conteudo">
+        <p class="ciencia__chapeu"><span class="estrelas" style="--nota: 5" role="img" aria-label="5 estrelas"></span><span data-campo="ciencia_chapeu">Junte-se aos mais de 500 mil tutores que escolhem a Sua Marca</span></p>
+        <h2 class="ciencia__titulo" id="ciencia-titulo" data-campo="ciencia_titulo">Um suplemento para articulações com o respaldo da <em>ciência</em></h2>
+        <div class="ciencia__grade">
+            <div class="item-ciencia">
+                <img src="img/icone-fabricacao.svg" width="200" height="200" alt="" loading="lazy" data-campo="ciencia_icone_1">
+                <h3 class="item-ciencia__titulo" data-campo="ciencia_item_titulo_1">Fabricado no Brasil</h3>
+                <p class="item-ciencia__texto" data-campo="ciencia_item_texto_1">Com ingredientes de alta qualidade, nacionais e importados.</p>
+            </div>
+            <div class="item-ciencia">
+                <img src="img/icone-formula.webp" width="200" height="200" alt="" loading="lazy" data-campo="ciencia_icone_2">
+                <h3 class="item-ciencia__titulo" data-campo="ciencia_item_titulo_2">Fórmula exclusiva</h3>
+                <p class="item-ciencia__texto" data-campo="ciencia_item_texto_2">Ingredientes escolhidos para apoiar a flexibilidade e a força das articulações e aliviar o desconforto e a rigidez ocasionais.</p>
+            </div>
+            <div class="item-ciencia">
+                <img src="img/icone-pesquisa.webp" width="200" height="200" alt="" loading="lazy" data-campo="ciencia_icone_3">
+                <h3 class="item-ciencia__titulo" data-campo="ciencia_item_titulo_3">Pesquisa e desenvolvimento</h3>
+                <p class="item-ciencia__texto" data-campo="ciencia_item_texto_3">Desenvolvemos esta fórmula ao lado de especialistas, com base em estudos científicos.</p>
+            </div>
+            <div class="item-ciencia">
+                <img src="img/icone-exercicio.webp" width="200" height="200" alt="" loading="lazy" data-campo="ciencia_icone_4">
+                <h3 class="item-ciencia__titulo" data-campo="ciencia_item_titulo_4">Mais disposição para se exercitar</h3>
+                <p class="item-ciencia__texto" data-campo="ciencia_item_texto_4">Com as juntas flexíveis e confortáveis, seu cão volta a se exercitar, mantém o peso saudável e vive com mais alegria.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 4 · VETERINÁRIA ================= -->
+<section class="secao veterinaria" id="veterinaria">
+    <div class="container">
+        <h2 class="titulo-secao titulo-secao--centro" data-campo="veterinaria_titulo">Fórmula revisada por veterinários</h2>
+        <div class="veterinaria__palco">
+            <!-- Foto da veterinária: horizontal (1080 × 863), pessoa à direita. A atual é de banco de imagens.
+                 Use uma foto real e autorizada da profissional, ou siga o gerar-imagens.md desta pasta. -->
+            <div class="card-imagem veterinaria__foto">
+                <img src="img/veterinaria.webp" width="1080" height="863" alt="Médica-veterinária consultora da marca" loading="lazy" data-campo="veterinaria_foto">
+            </div>
+            <blockquote class="veterinaria__card">
+                <p class="veterinaria__frase" data-campo="veterinaria_frase">“Para um cuidado completo das articulações, a Sua Marca é a marca em que eu confio.”</p>
+                <p class="veterinaria__nome"><span data-campo="veterinaria_nome">Dra. Nome Sobrenome</span><svg><use href="#i-verificado"/></svg></p>
+                <p class="veterinaria__cargo" data-campo="veterinaria_cargo">Médica-veterinária, CRMV 00000, consultora da Sua Marca</p>
+            </blockquote>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 5 · INGREDIENTES (carrossel) ================= -->
+<section class="secao ingredientes" id="ingredientes" data-carrossel>
+    <div class="container">
+        <div class="ingredientes__topo">
+            <h2 class="titulo-secao" data-campo="ingredientes_titulo">Ingredientes ativos com respaldo em <em>pesquisas</em></h2>
+            <div class="setas">
+                <button class="seta" type="button" aria-label="Ingrediente anterior" data-carrossel-anterior><svg><use href="#i-seta-esq"/></svg></button>
+                <button class="seta" type="button" aria-label="Próximo ingrediente" data-carrossel-proximo><svg><use href="#i-seta-dir"/></svg></button>
+            </div>
+        </div>
+        <!-- Fotos dos ingredientes: verticais (4:5, 840 × 1050), ingrediente sobre fundo claro. -->
+        <div class="carrossel__trilho" data-carrossel-trilho>
+            <article class="card-ingrediente">
+                <h3 class="card-ingrediente__titulo" data-campo="ingrediente_nome_1">Glucosamina (de camarão)</h3>
+                <img src="img/ingrediente-1.webp" width="840" height="1050" alt="" loading="lazy" data-campo="ingrediente_imagem_1">
+                <details class="card-ingrediente__mais">
+                    <summary aria-label="Ver detalhes da glucosamina"><svg><use href="#i-mais"/></svg></summary>
+                    <div class="card-ingrediente__detalhes">
+                        <p data-campo="ingrediente_texto_1">Este aminoaçúcar ajuda a manter a lubrificação das juntas e a saúde da cartilagem, para movimentos confortáveis e soltos.</p>
+                        <ul>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_1_item_1">Apoia a mobilidade e a flexibilidade das articulações</span></li>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_1_item_2">Ajuda a manter a cartilagem e o líquido sinovial saudáveis</span></li>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_1_item_3">Contribui para uma resposta inflamatória normal</span></li>
+                        </ul>
+                    </div>
+                </details>
+            </article>
+            <article class="card-ingrediente">
+                <h3 class="card-ingrediente__titulo" data-campo="ingrediente_nome_2">Mexilhão de lábios verdes</h3>
+                <img src="img/ingrediente-2.webp" width="840" height="1050" alt="" loading="lazy" data-campo="ingrediente_imagem_2">
+                <details class="card-ingrediente__mais">
+                    <summary aria-label="Ver detalhes do mexilhão de lábios verdes"><svg><use href="#i-mais"/></svg></summary>
+                    <div class="card-ingrediente__detalhes">
+                        <p data-campo="ingrediente_texto_2">Extrato rico em nutrientes que apoia o conforto e a flexibilidade, principalmente durante e depois do exercício.</p>
+                        <ul>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_2_item_1">Apoia a saúde e a mobilidade das articulações</span></li>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_2_item_2">Ajuda a manter o conforto nas atividades do dia a dia</span></li>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_2_item_3">Contribui para uma resposta inflamatória normal</span></li>
+                        </ul>
+                    </div>
+                </details>
+            </article>
+            <article class="card-ingrediente">
+                <h3 class="card-ingrediente__titulo" data-campo="ingrediente_nome_3">Ômega 3</h3>
+                <img src="img/ingrediente-3.webp" width="840" height="1050" alt="" loading="lazy" data-campo="ingrediente_imagem_3">
+                <details class="card-ingrediente__mais">
+                    <summary aria-label="Ver detalhes do ômega 3"><svg><use href="#i-mais"/></svg></summary>
+                    <div class="card-ingrediente__detalhes">
+                        <p data-campo="ingrediente_texto_3">Fonte rica de ácidos graxos ômega 3, que apoiam a flexibilidade das juntas, a imunidade e o conforto no dia a dia.</p>
+                        <ul>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_3_item_1">Ajuda a manter a mobilidade das articulações</span></li>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_3_item_2">Apoia o sistema imunológico com ação antioxidante</span></li>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_3_item_3">Favorece a saúde do quadril, das juntas e da cartilagem</span></li>
+                        </ul>
+                    </div>
+                </details>
+            </article>
+            <article class="card-ingrediente">
+                <h3 class="card-ingrediente__titulo" data-campo="ingrediente_nome_4">Frutoborato de cálcio</h3>
+                <img src="img/ingrediente-4.webp" width="840" height="1050" alt="" loading="lazy" data-campo="ingrediente_imagem_4">
+                <details class="card-ingrediente__mais">
+                    <summary aria-label="Ver detalhes do frutoborato de cálcio"><svg><use href="#i-mais"/></svg></summary>
+                    <div class="card-ingrediente__detalhes">
+                        <p data-campo="ingrediente_texto_4">Composto mineral que ajuda no desconforto do quadril e das juntas causado pela atividade diária e apoia a flexibilidade.</p>
+                        <ul>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_4_item_1">Apoia a amplitude de movimento durante o exercício</span></li>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_4_item_2">Contribui para uma resposta inflamatória normal</span></li>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_4_item_3">Favorece o conforto das juntas em cães ativos</span></li>
+                        </ul>
+                    </div>
+                </details>
+            </article>
+            <article class="card-ingrediente">
+                <h3 class="card-ingrediente__titulo" data-campo="ingrediente_nome_5">Cúrcuma</h3>
+                <img src="img/ingrediente-5.webp" width="840" height="1050" alt="" loading="lazy" data-campo="ingrediente_imagem_5">
+                <details class="card-ingrediente__mais">
+                    <summary aria-label="Ver detalhes da cúrcuma"><svg><use href="#i-mais"/></svg></summary>
+                    <div class="card-ingrediente__detalhes">
+                        <p data-campo="ingrediente_texto_5">Usamos um extrato de cúrcuma estudado em pesquisas clínicas, que apoia a mobilidade e o conforto de cães de todas as idades.</p>
+                        <ul>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_5_item_1">Contribui para uma resposta inflamatória normal</span></li>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_5_item_2">Oferece ação antioxidante e conforto para as juntas</span></li>
+                            <li><span class="icone-check"></span><span data-campo="ingrediente_5_item_3">Apoia os tecidos conectivos e a imunidade</span></li>
+                        </ul>
+                    </div>
+                </details>
+            </article>
+        </div>
+        <div class="ingredientes__acao">
+            <a class="botao botao--contorno" href="#" data-campo="ingredientes_botao_link"><span data-campo="ingredientes_botao_texto">Ver todos os ingredientes</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 6 · QUALIDADE ================= -->
+<section class="secao qualidade">
+    <div class="container duas-colunas">
+        <div>
+            <h2 class="titulo-secao" data-campo="qualidade_titulo">Ciência de ponta, qualidade sem igual</h2>
+            <p class="texto-secao" data-campo="qualidade_texto">Acompanhamos as pesquisas mais recentes sobre saúde animal e trabalhamos ao lado de especialistas. Cada fórmula leva ingredientes da mais alta qualidade, escolhidos para o bem-estar do seu pet.</p>
+            <ul class="lista-check">
+                <li class="lista-check__item"><span class="icone-check"></span><div><h3 class="lista-check__titulo" data-campo="qualidade_item_titulo_1">Ingredientes com base científica</h3><p class="lista-check__texto" data-campo="qualidade_item_texto_1">Cada ingrediente tem respaldo em pesquisas científicas</p></div></li>
+                <li class="lista-check__item"><span class="icone-check"></span><div><h3 class="lista-check__titulo" data-campo="qualidade_item_titulo_2">Revisado por veterinários</h3><p class="lista-check__texto" data-campo="qualidade_item_texto_2">Cada fórmula passa pela revisão de um médico-veterinário</p></div></li>
+                <li class="lista-check__item"><span class="icone-check"></span><div><h3 class="lista-check__titulo" data-campo="qualidade_item_titulo_3">Testado por laboratório independente</h3><p class="lista-check__texto" data-campo="qualidade_item_texto_3">Análises rigorosas de qualidade e concentração</p></div></li>
+                <li class="lista-check__item"><span class="icone-check"></span><div><h3 class="lista-check__titulo" data-campo="qualidade_item_titulo_4">Mais de 10 mil avaliações 5 estrelas</h3><p class="lista-check__texto" data-campo="qualidade_item_texto_4">Tutores de todo o Brasil confiam na Sua Marca pelos resultados</p></div></li>
+            </ul>
+        </div>
+        <!-- Foto: horizontal (1080 × 863), petisco na mão sobre fundo claro. -->
+        <div class="card-imagem qualidade__foto">
+            <img src="img/qualidade.webp" width="1080" height="863" alt="Mão segurando um petisco em formato de osso" loading="lazy" data-campo="qualidade_imagem">
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 7 · MODO DE USO ================= -->
+<section class="secao secao--continua uso" id="uso">
+    <div class="container duas-colunas duas-colunas--invertida">
+        <div>
+            <h2 class="titulo-secao" data-campo="uso_titulo">Modo de uso diário para resultados <em>ideais</em></h2>
+            <table class="tabela-uso">
+                <thead><tr><th scope="col" data-campo="uso_coluna_1">Porte do cão</th><th scope="col" data-campo="uso_coluna_2">Por dia</th></tr></thead>
+                <tbody>
+                    <tr><td><strong data-campo="uso_porte_1">Pequeno</strong><span data-campo="uso_peso_1">Até 10 kg</span></td>
+                        <td><span class="pontos" aria-hidden="true"><i></i></span><strong data-campo="uso_dose_1">1 petisco</strong></td></tr>
+                    <tr><td><strong data-campo="uso_porte_2">Médio</strong><span data-campo="uso_peso_2">10 a 35 kg</span></td>
+                        <td><span class="pontos" aria-hidden="true"><i></i><i></i></span><strong data-campo="uso_dose_2">2 petiscos</strong></td></tr>
+                    <tr><td><strong data-campo="uso_porte_3">Grande</strong><span data-campo="uso_peso_3">Acima de 35 kg</span></td>
+                        <td><span class="pontos" aria-hidden="true"><i></i><i></i><i></i></span><strong data-campo="uso_dose_3">3 petiscos</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <!-- Foto: horizontal (1080 × 863), tutor oferecendo o produto ao cão. A atual é de banco de imagens:
+             troque por uma foto com o seu produto (siga o gerar-imagens.md desta pasta). -->
+        <div class="card-imagem uso__foto">
+            <img src="img/modo-de-uso.webp" width="1080" height="863" alt="Tutor oferecendo um petisco ao cão na praia" loading="lazy" data-campo="uso_imagem">
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 8 · BENEFÍCIOS ================= -->
+<section class="secao secao--continua beneficios" id="beneficios">
+    <div class="container duas-colunas">
+        <div>
+            <h2 class="titulo-secao" data-campo="beneficios_titulo">Leve a saúde das articulações do seu cão a um <em>novo patamar</em></h2>
+            <!-- Fotos redondas dos benefícios: quadradas (1:1, 128 × 128). As atuais são de banco de imagens:
+                 use fotos reais e autorizadas, ou siga o gerar-imagens.md desta pasta. -->
+            <ul class="lista-check">
+                <li class="beneficio"><img src="img/beneficio-1.webp" width="128" height="128" alt="" loading="lazy" data-campo="beneficio_imagem_1">
+                    <div><h3 class="lista-check__titulo" data-campo="beneficio_titulo_1">Mais flexibilidade nas juntas</h3><p class="lista-check__texto" data-campo="beneficio_texto_1">Nosso complexo exclusivo, com mexilhão de lábios verdes, ajuda a manter os movimentos confortáveis.</p></div></li>
+                <li class="beneficio"><img src="img/beneficio-2.webp" width="128" height="128" alt="" loading="lazy" data-campo="beneficio_imagem_2">
+                    <div><h3 class="lista-check__titulo" data-campo="beneficio_titulo_2">Alívio do desconforto e da rigidez ocasionais</h3><p class="lista-check__texto" data-campo="beneficio_texto_2">A cúrcuma apoia a mobilidade e uma resposta inflamatória normal.</p></div></li>
+                <li class="beneficio"><img src="img/beneficio-3.webp" width="128" height="128" alt="" loading="lazy" data-campo="beneficio_imagem_3">
+                    <div><h3 class="lista-check__titulo" data-campo="beneficio_titulo_3">Disposição para uma vida ativa</h3><p class="lista-check__texto" data-campo="beneficio_texto_3">Entra na rotina sem esforço e mantém seu cão brincalhão e ativo.</p></div></li>
+                <li class="beneficio"><img src="img/beneficio-4.webp" width="128" height="128" alt="" loading="lazy" data-campo="beneficio_imagem_4">
+                    <div><h3 class="lista-check__titulo" data-campo="beneficio_titulo_4">Articulações saudáveis em todas as fases da vida</h3><p class="lista-check__texto" data-campo="beneficio_texto_4">Indicado para cães a partir de 12 semanas, com cuidado contínuo ao longo dos anos.</p></div></li>
+            </ul>
+        </div>
+        <!-- Foto: vertical (4:5, 1080 × 1351), tutor e cão em momento ativo. A atual é de banco de imagens:
+             use uma foto real e autorizada, ou siga o gerar-imagens.md desta pasta. -->
+        <div class="card-imagem beneficios__foto">
+            <img src="img/beneficios.webp" width="1080" height="1351" alt="Tutor abraçado ao cão à beira-mar ao pôr do sol" loading="lazy" data-campo="beneficios_imagem">
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 9 · O QUE ESPERAR ================= -->
+<section class="secao expectativa" id="expectativa">
+    <div class="container">
+        <h2 class="titulo-secao titulo-secao--centro" data-campo="expectativa_titulo">O que esperar</h2>
+        <p class="texto-secao" data-campo="expectativa_texto">89% dos assinantes viram resultados positivos em até 3 meses de uso diário.<sup>1</sup></p>
+        <div class="expectativa__caixa">
+            <p class="expectativa__caixa-titulo" data-campo="expectativa_caixa_titulo">Um cão mais confortável e ativo a cada petisco</p>
+            <ul class="expectativa__checks">
+                <li><span class="icone-check"></span><span data-campo="expectativa_check_1">Mobilidade ideal</span></li>
+                <li><span class="icone-check"></span><span data-campo="expectativa_check_2">Movimentos mais fáceis</span></li>
+                <li><span class="icone-check"></span><span data-campo="expectativa_check_3">Juntas confortáveis</span></li>
+                <li><span class="icone-check"></span><span data-campo="expectativa_check_4">Petisco macio sabor salmão</span></li>
+            </ul>
+        </div>
+        <!-- Fotos dos meses: horizontais (840 × 670), o cão em três momentos de melhora. -->
+        <div class="meses">
+            <article class="mes">
+                <div class="card-imagem"><img src="img/mes-1.webp" width="840" height="670" alt="Cão recebendo carinho" loading="lazy" data-campo="mes_imagem_1"></div>
+                <h3 class="mes__titulo" data-campo="mes_titulo_1">Mês 1</h3>
+                <p class="mes__texto" data-campo="mes_texto_1">Os ingredientes começam a apoiar a lubrificação das juntas e a aliviar a rigidez ocasional.</p>
+            </article>
+            <article class="mes">
+                <div class="card-imagem"><img src="img/mes-2.webp" width="840" height="670" alt="Cão deitado na grama" loading="lazy" data-campo="mes_imagem_2"></div>
+                <h3 class="mes__titulo" data-campo="mes_titulo_2">Mês 2</h3>
+                <p class="mes__texto" data-campo="mes_texto_2">Seu cão pode se movimentar com mais facilidade e ficar ativo por mais tempo.</p>
+            </article>
+            <article class="mes">
+                <div class="card-imagem"><img src="img/mes-3.webp" width="840" height="670" alt="Cão correndo na grama" loading="lazy" data-campo="mes_imagem_3"></div>
+                <h3 class="mes__titulo" data-campo="mes_titulo_3">Mês 3</h3>
+                <p class="mes__texto" data-campo="mes_texto_3">Você vê a diferença: mais conforto, mais energia e articulações mais soltas.</p>
+            </article>
+        </div>
+        <p class="expectativa__nota" data-campo="expectativa_nota">1. Resultados com base em pesquisa interna com assinantes do Petisco Articulações, realizada em 2025 com 180 participantes.</p>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 10 · PLATAFORMAS (notas em outras plataformas) ================= -->
+<!-- Plataformas de avaliação, com o nome em texto. As notas são de exemplo: troque pelos nomes e notas reais
+     da SUA marca, ou apague esta faixa. -->
+<section class="plataformas" aria-label="Notas em plataformas de avaliação">
+    <div class="container">
+        <ul class="plataformas__lista">
+            <li class="plataforma"><p class="plataforma__nome" data-campo="plataforma_nome_1">Google</p><p data-campo="plataforma_nota_1">Nota 4,5</p><span class="estrelas" style="--nota: 4.5" role="img" aria-label="4,5 de 5"></span></li>
+            <li class="plataforma"><p class="plataforma__nome" data-campo="plataforma_nome_2">Facebook</p><p data-campo="plataforma_nota_2">Nota 4,0</p><span class="estrelas" style="--nota: 4" role="img" aria-label="4 de 5"></span></li>
+            <li class="plataforma"><p class="plataforma__nome" data-campo="plataforma_nome_3">Trustpilot</p><p data-campo="plataforma_nota_3">Nota 4,4</p><span class="estrelas" style="--nota: 4.4" role="img" aria-label="4,4 de 5"></span></li>
+            <li class="plataforma"><p class="plataforma__nome" data-campo="plataforma_nome_4">Reclame Aqui</p><p data-campo="plataforma_nota_4">Nota 4,7</p><span class="estrelas" style="--nota: 4.7" role="img" aria-label="4,7 de 5"></span></li>
+        </ul>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 11 · AVALIAÇÕES ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     As avaliações abaixo são TEXTOS DE EXEMPLO. Antes de entregar, AVISE a pessoa e PERGUNTE se ela tem avaliações
+     reais de clientes (nome, texto, nota e fotos, com autorização). Não invente depoimentos como se fossem reais.
+     Com a resposta: troque nome, iniciais, dados do pet, título, texto e data de cada cartão; coloque as fotos
+     no lugar das .imagem-vazia (img quadrada, 1:1) e ajuste a nota média, as barras e o total. -->
+<section class="secao avaliacoes" id="avaliacoes">
+    <div class="container">
+        <p class="chapeu chapeu--centro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="currentColor"/></svg><span data-campo="avaliacoes_chapeu">Aprovado por tutores de todo o Brasil</span></p>
+        <h2 class="titulo-secao titulo-secao--centro avaliacoes__titulo" data-campo="avaliacoes_titulo">Veja o que os tutores contam depois do primeiro pote<sup>2</sup></h2>
+
+        <div class="resumo">
+            <div>
+                <div class="resumo__media">
+                    <span class="resumo__nota" data-campo="avaliacoes_media">4,8</span>
+                    <span class="estrelas" style="--nota: 4.8; --estrela-tamanho: 1.125rem" role="img" aria-label="Nota 4,8 de 5"></span>
+                    <span class="resumo__base" data-campo="avaliacoes_total">Com base em 1.250 avaliações</span>
+                </div>
+                <ul class="barras">
+                    <li class="barra"><span class="barra__rotulo">5 <span class="estrelas" style="--nota: 1"></span></span><span class="barra__trilho"><i style="width: 86%"></i></span><span class="barra__qtd">1.080</span></li>
+                    <li class="barra"><span class="barra__rotulo">4 <span class="estrelas" style="--nota: 1"></span></span><span class="barra__trilho"><i style="width: 10%"></i></span><span class="barra__qtd">128</span></li>
+                    <li class="barra"><span class="barra__rotulo">3 <span class="estrelas" style="--nota: 1"></span></span><span class="barra__trilho"><i style="width: 2.5%"></i></span><span class="barra__qtd">28</span></li>
+                    <li class="barra"><span class="barra__rotulo">2 <span class="estrelas" style="--nota: 1"></span></span><span class="barra__trilho"><i style="width: 1%"></i></span><span class="barra__qtd">9</span></li>
+                    <li class="barra"><span class="barra__rotulo">1 <span class="estrelas" style="--nota: 1"></span></span><span class="barra__trilho"><i style="width: 0.5%"></i></span><span class="barra__qtd">5</span></li>
+                </ul>
+            </div>
+            <p class="resumo__recomenda"><strong data-campo="avaliacoes_recomendam">97%</strong> <span data-campo="avaliacoes_recomendam_texto">recomendariam este produto</span></p>
+            <div class="fotos-clientes" data-campo="avaliacoes_fotos">
+                <div class="imagem-vazia"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+                <div class="imagem-vazia"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+                <div class="imagem-vazia"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+                <div class="imagem-vazia"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+                <div class="imagem-vazia"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+                <div class="imagem-vazia"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+                <div class="imagem-vazia"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+                <div class="imagem-vazia"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+                <div class="imagem-vazia"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+                <div class="imagem-vazia"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+            </div>
+        </div>
+
+        <p class="avaliacoes__contagem" data-campo="avaliacoes_contagem">1.250 avaliações</p>
+
+        <article class="avaliacao">
+            <div class="avaliacao__autor">
+                <div class="avaliacao__pessoa"><span class="avaliacao__iniciais" data-campo="avaliacao_iniciais_1">MS</span><span class="avaliacao__nome" data-campo="avaliacao_nome_1">Mariana S.</span><span class="avaliacao__verificada">Compra verificada</span></div>
+                <p class="avaliacao__recomendo"><span class="icone-check"></span>Eu recomendo este produto</p>
+                <dl class="avaliacao__dados">
+                    <div><dt>Peso do pet</dt><dd data-campo="avaliacao_peso_1">10 a 35 kg</dd></div>
+                    <div><dt>Raça</dt><dd data-campo="avaliacao_raca_1">Pastor-alemão</dd></div>
+                    <div><dt>Motivo</dt><dd data-campo="avaliacao_motivo_1">Articulações</dd></div>
+                    <div class="bloco"><dt>Há quanto tempo usa?</dt><dd data-campo="avaliacao_tempo_1">6 a 12 meses</dd></div>
+                </dl>
+            </div>
+            <div class="avaliacao__corpo">
+                <div class="avaliacao__topo"><span class="estrelas" style="--nota: 5" role="img" aria-label="5 de 5"></span><span data-campo="avaliacao_data_1">há 7 meses</span></div>
+                <h3 class="avaliacao__titulo" data-campo="avaliacao_titulo_1">Produto extraordinário!</h3>
+                <p class="avaliacao__texto" data-campo="avaliacao_texto_1">Meu pastor de 13 anos sofria com as patas traseiras. Comecei o Petisco Articulações há quase um ano e a diferença do começo para hoje é enorme. Ele hesitava para subir e descer a escada e agora me acompanha todas as vezes. Mudou da água para o vinho!</p>
+                <div class="imagem-vazia avaliacao__foto" data-campo="avaliacao_foto_1"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+            </div>
+        </article>
+
+        <article class="avaliacao">
+            <div class="avaliacao__autor">
+                <div class="avaliacao__pessoa"><span class="avaliacao__iniciais" data-campo="avaliacao_iniciais_2">CM</span><span class="avaliacao__nome" data-campo="avaliacao_nome_2">Carlos M.</span><span class="avaliacao__verificada">Compra verificada</span></div>
+                <p class="avaliacao__recomendo"><span class="icone-check"></span>Eu recomendo este produto</p>
+                <dl class="avaliacao__dados">
+                    <div><dt>Peso do pet</dt><dd data-campo="avaliacao_peso_2">10 a 35 kg</dd></div>
+                    <div><dt>Raça</dt><dd data-campo="avaliacao_raca_2">Border collie</dd></div>
+                    <div><dt>Motivo</dt><dd data-campo="avaliacao_motivo_2">Articulações</dd></div>
+                    <div class="bloco"><dt>Há quanto tempo usa?</dt><dd data-campo="avaliacao_tempo_2">6 a 12 meses</dd></div>
+                </dl>
+            </div>
+            <div class="avaliacao__corpo">
+                <div class="avaliacao__topo"><span class="estrelas" style="--nota: 5" role="img" aria-label="5 de 5"></span><span data-campo="avaliacao_data_2">há 7 meses</span></div>
+                <h3 class="avaliacao__titulo" data-campo="avaliacao_titulo_2">Mudou a vida dele</h3>
+                <p class="avaliacao__texto" data-campo="avaliacao_texto_2">Meu border collie de 13 anos tinha dificuldade para subir a escada do quintal. Hoje ele sobe e desce sem a minha ajuda e acompanha os outros cães. Um cachorro feliz! Obrigado!</p>
+                <div class="imagem-vazia avaliacao__foto" data-campo="avaliacao_foto_2"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+            </div>
+        </article>
+
+        <article class="avaliacao">
+            <div class="avaliacao__autor">
+                <div class="avaliacao__pessoa"><span class="avaliacao__iniciais" data-campo="avaliacao_iniciais_3">LT</span><span class="avaliacao__nome" data-campo="avaliacao_nome_3">Luciana T.</span><span class="avaliacao__verificada">Compra verificada</span></div>
+                <p class="avaliacao__recomendo"><span class="icone-check"></span>Eu recomendo este produto</p>
+                <dl class="avaliacao__dados">
+                    <div><dt>Peso do pet</dt><dd data-campo="avaliacao_peso_3">10 a 35 kg</dd></div>
+                    <div><dt>Raça</dt><dd data-campo="avaliacao_raca_3">Labrador</dd></div>
+                    <div><dt>Motivo</dt><dd data-campo="avaliacao_motivo_3">Articulações</dd></div>
+                    <div class="bloco"><dt>Há quanto tempo usa?</dt><dd data-campo="avaliacao_tempo_3">Mais de 1 ano</dd></div>
+                </dl>
+            </div>
+            <div class="avaliacao__corpo">
+                <div class="avaliacao__topo"><span class="estrelas" style="--nota: 5" role="img" aria-label="5 de 5"></span><span data-campo="avaliacao_data_3">há 8 meses</span></div>
+                <h3 class="avaliacao__titulo" data-campo="avaliacao_titulo_3">A Mel tem 16 anos e segue caminhando comigo</h3>
+                <p class="avaliacao__texto" data-campo="avaliacao_texto_3">Todas as manhãs eu caminho 2 km com a Mel e com o nosso labradoodle de 4 anos. Sem o petisco, não sei se ela conseguiria continuar nas caminhadas. Ela toma todos os dias há alguns anos.</p>
+                <div class="imagem-vazia avaliacao__foto" data-campo="avaliacao_foto_3"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+            </div>
+        </article>
+
+        <article class="avaliacao">
+            <div class="avaliacao__autor">
+                <div class="avaliacao__pessoa"><span class="avaliacao__iniciais" data-campo="avaliacao_iniciais_4">PS</span><span class="avaliacao__nome" data-campo="avaliacao_nome_4">Patrícia S.</span><span class="avaliacao__verificada">Compra verificada</span></div>
+                <p class="avaliacao__recomendo"><span class="icone-check"></span>Eu recomendo este produto</p>
+                <dl class="avaliacao__dados">
+                    <div><dt>Peso do pet</dt><dd data-campo="avaliacao_peso_4">10 a 35 kg</dd></div>
+                    <div><dt>Raça</dt><dd data-campo="avaliacao_raca_4">Sem raça definida</dd></div>
+                    <div class="bloco"><dt>Motivo</dt><dd data-campo="avaliacao_motivo_4">Articulações, digestão, coceira e lambedura das patas</dd></div>
+                    <div class="bloco"><dt>Há quanto tempo usa?</dt><dd data-campo="avaliacao_tempo_4">6 a 12 meses</dd></div>
+                </dl>
+            </div>
+            <div class="avaliacao__corpo">
+                <div class="avaliacao__topo"><span class="estrelas" style="--nota: 5" role="img" aria-label="5 de 5"></span><span data-campo="avaliacao_data_4">há 9 meses</span></div>
+                <h3 class="avaliacao__titulo" data-campo="avaliacao_titulo_4">Cachorro feliz</h3>
+                <p class="avaliacao__texto" data-campo="avaliacao_texto_4">Nossa cadela amava andar de carro até não conseguir mais pular para dentro. Tentamos levantá-la, mas ela não é leve. Três dias depois de começar o petisco, ela voltou a pular no carro sozinha! Estamos encantados.</p>
+                <div class="imagem-vazia avaliacao__foto" data-campo="avaliacao_foto_4"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+                <div class="resposta">
+                    <span class="avaliacao__iniciais">SM</span>
+                    <div>
+                        <p class="resposta__topo"><span>Sua Marca</span><span data-campo="resposta_data_1">há 9 meses</span></p>
+                        <p data-campo="resposta_texto_1">Oi, Patrícia! Obrigado por dividir essa história com a gente. Ficamos muito felizes em saber que o petisco fez diferença tão rápido e que ela voltou a pular no carro. São momentos assim que dão sentido ao nosso trabalho.</p>
+                        <p>Um abraço, Equipe Sua Marca</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="avaliacao avaliacao--extra">
+            <div class="avaliacao__autor">
+                <div class="avaliacao__pessoa"><span class="avaliacao__iniciais" data-campo="avaliacao_iniciais_5">JA</span><span class="avaliacao__nome" data-campo="avaliacao_nome_5">Jefferson A.</span><span class="avaliacao__verificada">Compra verificada</span></div>
+                <p class="avaliacao__recomendo"><span class="icone-check"></span>Eu recomendo este produto</p>
+                <dl class="avaliacao__dados">
+                    <div><dt>Peso do pet</dt><dd data-campo="avaliacao_peso_5">10 a 35 kg</dd></div>
+                    <div><dt>Raça</dt><dd data-campo="avaliacao_raca_5">Poodle</dd></div>
+                    <div><dt>Motivo</dt><dd data-campo="avaliacao_motivo_5">Articulações</dd></div>
+                    <div class="bloco"><dt>Há quanto tempo usa?</dt><dd data-campo="avaliacao_tempo_5">Mais de 1 ano</dd></div>
+                </dl>
+            </div>
+            <div class="avaliacao__corpo">
+                <div class="avaliacao__topo"><span class="estrelas" style="--nota: 5" role="img" aria-label="5 de 5"></span><span data-campo="avaliacao_data_5">há 1 ano</span></div>
+                <h3 class="avaliacao__titulo" data-campo="avaliacao_titulo_5">Ótimo produto</h3>
+                <p class="avaliacao__texto" data-campo="avaliacao_texto_5">Meu cão toma o petisco há dois anos e não mancou mais desde que começou.</p>
+                <div class="imagem-vazia avaliacao__foto" data-campo="avaliacao_foto_5"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+                <div class="resposta">
+                    <span class="avaliacao__iniciais">SM</span>
+                    <div>
+                        <p class="resposta__topo"><span>Sua Marca</span><span data-campo="resposta_data_2">há 1 ano</span></p>
+                        <p data-campo="resposta_texto_2">Oi, Jefferson! Que notícia boa saber que ele está bem há tanto tempo com o petisco. Obrigado pela confiança e por escolher a Sua Marca.</p>
+                        <p>Um abraço, Equipe Sua Marca</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="avaliacao avaliacao--extra">
+            <div class="avaliacao__autor">
+                <div class="avaliacao__pessoa"><span class="avaliacao__iniciais" data-campo="avaliacao_iniciais_6">RB</span><span class="avaliacao__nome" data-campo="avaliacao_nome_6">Renata B.</span><span class="avaliacao__verificada">Compra verificada</span></div>
+                <p class="avaliacao__recomendo"><span class="icone-check"></span>Eu recomendo este produto</p>
+                <dl class="avaliacao__dados">
+                    <div><dt>Peso do pet</dt><dd data-campo="avaliacao_peso_6">Acima de 35 kg</dd></div>
+                    <div><dt>Raça</dt><dd data-campo="avaliacao_raca_6">Golden retriever</dd></div>
+                    <div><dt>Motivo</dt><dd data-campo="avaliacao_motivo_6">Articulações</dd></div>
+                    <div class="bloco"><dt>Há quanto tempo usa?</dt><dd data-campo="avaliacao_tempo_6">3 a 6 meses</dd></div>
+                </dl>
+            </div>
+            <div class="avaliacao__corpo">
+                <div class="avaliacao__topo"><span class="estrelas" style="--nota: 5" role="img" aria-label="5 de 5"></span><span data-campo="avaliacao_data_6">há 1 ano</span></div>
+                <h3 class="avaliacao__titulo" data-campo="avaliacao_titulo_6">Voltou a buscar a bolinha</h3>
+                <p class="avaliacao__texto" data-campo="avaliacao_texto_6">Minha golden de 11 anos voltou a buscar a bolinha no parque. Ela adora o sabor e pede o petisco todas as manhãs.</p>
+                <div class="imagem-vazia avaliacao__foto" data-campo="avaliacao_foto_6"><svg><use href="#i-foto"/></svg>Foto do cliente</div>
+            </div>
+        </article>
+
+        <div class="avaliacoes__acao">
+            <button class="botao botao--contorno" type="button" data-mais-avaliacoes><span data-campo="avaliacoes_botao_texto">Mostrar mais</span></button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 12 · RESULTADOS (vídeos de clientes) ================= -->
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     As capas e os links dos vídeos são PROVISÓRIOS (capas geradas com IA, sem vídeo real por trás).
+     Antes de entregar, AVISE a pessoa e PERGUNTE:
+       1. Quais vídeos de clientes serão usados? (YouTube, Instagram, Vimeo, Panda ou .mp4), com autorização deles.
+       2. Qual frase e qual nome acompanham cada vídeo?
+     Não invente link. Com a resposta: troque o href de cada .resultado__video (campos resultado_video_*),
+     a capa (img horizontal 16:9, 640 × 360 ou maior) e os textos. O link abre o vídeo em nova aba. -->
+<section class="secao resultados" data-carrossel>
+    <div class="container">
+        <div class="resultados__painel">
+            <p class="chapeu chapeu--centro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z" fill="currentColor"/></svg><span data-campo="resultados_chapeu">Não acredite só na nossa palavra</span></p>
+            <h2 class="titulo-secao titulo-secao--centro resultados__titulo" data-campo="resultados_titulo">Resultados reais de clientes reais<sup>2</sup></h2>
+            <div class="carrossel__trilho" data-carrossel-trilho>
+                <div class="resultado">
+                    <a class="resultado__video" href="#" target="_blank" rel="noopener" data-campo="resultado_video_1" aria-label="Assistir ao vídeo do Thor">
+                        <img src="img/resultado-1.webp" width="640" height="360" alt="Shiba correndo feliz pela sala" loading="lazy" data-campo="resultado_capa_1">
+                        <span class="resultado__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span>
+                    </a>
+                    <div>
+                        <p class="resultado__frase" data-campo="resultado_frase_1">“Desde que ele começou o Petisco Articulações, olha como ele corre! Voltou a ser o cachorro feliz de sempre.”</p>
+                        <p class="resultado__autor" data-campo="resultado_nome_1">Tutora do Thor</p>
+                    </div>
+                </div>
+                <div class="resultado">
+                    <a class="resultado__video" href="#" target="_blank" rel="noopener" data-campo="resultado_video_2" aria-label="Assistir ao vídeo do Bento">
+                        <img src="img/resultado-2.webp" width="640" height="360" alt="Labrador idoso subindo os degraus da varanda" loading="lazy" data-campo="resultado_capa_2">
+                        <span class="resultado__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span>
+                    </a>
+                    <div>
+                        <p class="resultado__frase" data-campo="resultado_frase_2">“Ele finalmente voltou a ser quem era! Quero agradecer muito à Sua Marca.”</p>
+                        <p class="resultado__autor" data-campo="resultado_nome_2">Tutor do Bento</p>
+                    </div>
+                </div>
+            </div>
+            <div class="setas" style="justify-content: center">
+                <button class="seta" type="button" aria-label="Vídeo anterior" data-carrossel-anterior><svg><use href="#i-seta-esq"/></svg></button>
+                <button class="seta" type="button" aria-label="Próximo vídeo" data-carrossel-proximo><svg><use href="#i-seta-dir"/></svg></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 13 · POR QUE ASSINAR ================= -->
+<section class="secao assinatura" id="assinatura">
+    <div class="container duas-colunas">
+        <div>
+            <h2 class="titulo-secao" data-campo="assinatura_titulo">Por que assinar?</h2>
+            <p class="texto-secao" data-campo="assinatura_texto">O Petisco Articulações foi feito para uso contínuo, e é a constância que traz os resultados. Por isso criamos a assinatura: você recebe todo mês sem se preocupar, economiza até 40% e não paga frete.</p>
+            <div class="assinatura__resumo">
+                <p class="assinatura__rotulo" data-campo="assinatura_rotulo">Assinatura de 1 pote:</p>
+                <div class="linha-conta"><span><span data-campo="assinatura_linha_produto">Petisco Articulações</span> <span class="verde" data-campo="assinatura_linha_desconto">20% OFF</span></span><span><span class="linha-conta__valor" data-campo="assinatura_valor_produto">R$ 89,90</span> <s class="riscado" data-campo="assinatura_valor_produto_de">R$ 112,40</s></span></div>
+                <div class="linha-conta"><span data-campo="assinatura_linha_frete">Frete</span><span><span class="linha-conta__valor" data-campo="assinatura_valor_frete">GRÁTIS</span> <s class="riscado" data-campo="assinatura_valor_frete_de">R$ 19,90</s></span></div>
+                <div class="linha-conta linha-conta--total"><span>Total</span><span><span class="linha-conta__valor" data-campo="assinatura_valor_total">R$ 89,90</span> <s class="riscado" data-campo="assinatura_valor_total_de">R$ 132,30</s></span></div>
+                <p class="assinatura__economia" data-campo="assinatura_economia">Economia total de R$ 42,40</p>
+                <ul class="assinatura__checks">
+                    <li><span class="icone-check"></span><span data-campo="assinatura_check_1">Você no controle</span></li>
+                    <li><span class="icone-check"></span><span data-campo="assinatura_check_2">Altere ou cancele pela internet</span></li>
+                </ul>
+            </div>
+        </div>
+        <!-- Foto: quadrada (1:1, 1000 × 1000), embalagem do produto sobre fundo claro. A atual é um mockup
+             gerado com IA: troque pela foto da sua embalagem (foto própria ou adaptada com IA). -->
+        <div class="card-imagem assinatura__foto">
+            <img src="img/assinatura.webp" width="1000" height="1000" alt="Pote do Petisco Articulações com petiscos ao lado" loading="lazy" data-campo="assinatura_imagem">
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 14 · PERGUNTAS FREQUENTES ================= -->
+<section class="secao faq-secao">
+    <div class="container faq-secao__grade">
+        <h2 class="titulo-secao" data-campo="faq_titulo">Perguntas frequentes</h2>
+        <div data-faq>
+            <details class="faq"><summary><span data-campo="faq_pergunta_1">Com que idade meu cão pode começar a usar o Petisco Articulações?</span><svg><use href="#i-baixo"/></svg></summary>
+                <p class="faq__resposta" data-campo="faq_resposta_1">Recomendamos começar aos poucos a partir das 12 semanas de vida. Se tiver qualquer dúvida, converse com o médico-veterinário do seu cão.</p></details>
+            <details class="faq"><summary><span data-campo="faq_pergunta_2">Qual a diferença para outros produtos de articulação?</span><svg><use href="#i-baixo"/></svg></summary>
+                <p class="faq__resposta" data-campo="faq_resposta_2">Cada petisco cuida da estrutura das articulações como um todo e ajuda a manter uma resposta inflamatória normal. Pode ser usado como prevenção, para manter a mobilidade antes que os primeiros sinais apareçam.</p></details>
+            <details class="faq"><summary><span data-campo="faq_pergunta_3">Quais benefícios o Petisco Articulações oferece ao meu cão?</span><svg><use href="#i-baixo"/></svg></summary>
+                <p class="faq__resposta" data-campo="faq_resposta_3">A fórmula apoia a saúde, a mobilidade e o conforto das articulações. Ela reúne nosso complexo exclusivo com extrato de mexilhão de lábios verdes, cúrcuma, que contribui para uma resposta inflamatória normal, e glucosamina, que apoia a mobilidade e o conforto das juntas.</p></details>
+            <details class="faq"><summary><span data-campo="faq_pergunta_4">Petisco ou suplemento em pó: qual escolher?</span><svg><use href="#i-baixo"/></svg></summary>
+                <p class="faq__resposta" data-campo="faq_resposta_4">Depende da preferência do seu cão e da sua rotina. O petisco macio entra fácil no dia a dia. O pó vai misturado à ração e pode ser melhor para cães com problemas dentários ou que comem pouco.</p></details>
+            <details class="faq"><summary><span data-campo="faq_pergunta_5">Qual o melhor momento para começar?</span><svg><use href="#i-baixo"/></svg></summary>
+                <p class="faq__resposta" data-campo="faq_resposta_5">O ideal é começar cedo, antes dos primeiros sinais de desconforto, principalmente em raças com tendência a problemas nas juntas. Se o seu cão já mostra desconforto ou menos mobilidade, comece o quanto antes. Converse com o veterinário para montar a rotina ideal.</p></details>
+            <details class="faq"><summary><span data-campo="faq_pergunta_6">Qual é o sabor do Petisco Articulações?</span><svg><use href="#i-baixo"/></svg></summary>
+                <p class="faq__resposta" data-campo="faq_resposta_6">Sabor salmão, que agrada a maioria dos cães e transforma a hora do suplemento na hora do petisco.</p></details>
+            <details class="faq"><summary><span data-campo="faq_pergunta_7">Existe alguma restrição alimentar?</span><svg><use href="#i-baixo"/></svg></summary>
+                <p class="faq__resposta" data-campo="faq_resposta_7">A fórmula foi pensada para atender o maior número de cães. Se o seu tiver alguma alergia ou dieta especial, consulte o veterinário antes de oferecer.</p></details>
+            <details class="faq"><summary><span data-campo="faq_pergunta_8">E se eu der petiscos demais por engano?</span><svg><use href="#i-baixo"/></svg></summary>
+                <p class="faq__resposta" data-campo="faq_resposta_8">Procure um médico-veterinário imediatamente.</p></details>
+            <details class="faq"><summary><span data-campo="faq_pergunta_9">Cães com doença renal podem usar?</span><svg><use href="#i-baixo"/></svg></summary>
+                <p class="faq__resposta" data-campo="faq_resposta_9">Consulte o veterinário do seu cão antes de começar.</p></details>
+        </div>
+    </div>
+</section>
+
+<!-- ================= NOTAS ================= -->
+<div class="notas">
+    <div class="container">
+        <p data-campo="nota_1">1. Resultados com base em pesquisa interna com assinantes do Petisco Articulações, realizada em 2025 com 180 participantes.</p>
+        <p data-campo="nota_2">2. Os resultados podem variar. Produto de uso veterinário. Consulte o médico-veterinário antes de mudar o tratamento ou a suplementação do seu pet.</p>
+    </div>
+</div>
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape">
+    <div class="container">
+        <p class="rodape__copia" data-campo="rodape_copia">© 2027 Sua Marca</p>
+        <p class="rodape__aviso" data-campo="rodape_aviso">As informações desta página não substituem a orientação de um médico-veterinário. Se o seu pet tem ou pode ter algum problema de saúde, procure um veterinário. Este produto não se destina a diagnosticar, tratar, curar ou prevenir doenças.</p>
+        <nav class="rodape__links" aria-label="Links institucionais">
+            <a href="#" data-campo="rodape_link_1">Sobre</a>
+            <a href="#" data-campo="rodape_link_2">Produtos</a>
+            <a href="#" data-campo="rodape_link_3">Termos de uso</a>
+            <a href="#" data-campo="rodape_link_4">Privacidade</a>
+            <a href="#" data-campo="rodape_link_5">Contato</a>
+        </nav>
+    </div>
+</footer>
+
+<!-- ================= BARRA FIXA DE COMPRA ================= -->
+<div class="barra-fixa" data-barra-fixa>
+    <div class="container barra-fixa__caixa">
+        <p class="barra-fixa__texto"><strong data-campo="barra_titulo">Até 40% de desconto</strong><span data-campo="barra_texto">+ frete grátis na assinatura</span></p>
+        <a class="botao" href="#compra" data-campo="barra_botao_texto">Escolher pacote</a>
+    </div>
+</div>
+
+<script>
+/* ==================== Links de compra ==================== */
+/* Os [data-checkout] recebem o link padrão de CONFIG_PAGINA (definido no <head>). */
+(() => {
+    const link = window.CONFIG_PAGINA && window.CONFIG_PAGINA.checkout;
+    if (!link) return;
+    document.querySelectorAll('[data-checkout]').forEach((el) => { el.href = link; });
+})();
+
+/* ==================== Faixa de avisos (troca a cada 4 s e pelas setas) ==================== */
+(() => {
+    const faixa = document.querySelector('[data-avisos]');
+    if (!faixa) return;
+    const avisos = [...faixa.querySelectorAll('.aviso')];
+    let atual = 0;
+    let timer;
+    const mostrar = (i) => {
+        atual = (i + avisos.length) % avisos.length;
+        avisos.forEach((a, n) => a.classList.toggle('ativo', n === atual));
+    };
+    const parado = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ligar = () => { if (!parado) { clearInterval(timer); timer = setInterval(() => mostrar(atual + 1), 4000); } };
+    faixa.querySelector('[data-avisos-anterior]').addEventListener('click', () => { mostrar(atual - 1); ligar(); });
+    faixa.querySelector('[data-avisos-proximo]').addEventListener('click', () => { mostrar(atual + 1); ligar(); });
+    ligar();
+})();
+
+/* ==================== Galeria do produto (setas e pontos) ==================== */
+(() => {
+    const galeria = document.querySelector('[data-galeria]');
+    if (!galeria) return;
+    const trilho = galeria.querySelector('[data-galeria-trilho]');
+    const itens = [...trilho.children];
+    const pontos = galeria.querySelector('[data-galeria-pontos]');
+    const anterior = galeria.querySelector('[data-galeria-anterior]');
+    const proximo = galeria.querySelector('[data-galeria-proximo]');
+    const irPara = (i) => trilho.scrollTo({ left: itens[i].offsetLeft, behavior: 'smooth' });
+    itens.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'galeria__ponto';
+        b.setAttribute('aria-label', `Foto ${i + 1}`);
+        b.addEventListener('click', () => irPara(i));
+        pontos.append(b);
+    });
+    const atual = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
+    const atualizar = () => {
+        const i = atual();
+        [...pontos.children].forEach((p, n) => p.classList.toggle('ativo', n === i));
+        anterior.disabled = i === 0;
+        proximo.disabled = i === itens.length - 1;
+    };
+    anterior.addEventListener('click', () => irPara(Math.max(atual() - 1, 0)));
+    proximo.addEventListener('click', () => irPara(Math.min(atual() + 1, itens.length - 1)));
+    trilho.addEventListener('scroll', () => requestAnimationFrame(atualizar), { passive: true });
+    window.addEventListener('resize', atualizar);
+    atualizar();
+})();
+
+/* ==================== Caixa de compra (extras, total e link do pacote) ==================== */
+/* O porte, o tipo e o pacote mudam a tela só com CSS (radio + :has). Aqui: extras, total do botão e link. */
+(() => {
+    const compra = document.querySelector('[data-compra]');
+    if (!compra) return;
+    const carrinho = compra.querySelector('[data-carrinho]');
+    const total = carrinho.querySelector('[data-total]');
+    const totalDe = carrinho.querySelector('[data-total-de]');
+    const valor = (el) => (el ? Number(el.textContent.replace(/[^\d,]/g, '').replace(',', '.')) || 0 : 0);
+    const real = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    const visivel = (el) => el && el.offsetParent !== null;
+
+    const atualizar = () => {
+        const tipo = compra.querySelector('input[name="tipo"]:checked').value;
+        const radio = compra.querySelector('input[name="pacote"]:checked');
+        const opcao = radio.closest('.opcao');
+        const preco = [...opcao.querySelectorAll('[data-preco]')].find(visivel);
+        const de = [...opcao.querySelectorAll('[data-preco-de]')].find(visivel);
+        let soma = valor(preco);
+        let somaDe = de ? valor(de) : valor(preco);
+        compra.querySelectorAll('.extra').forEach((extra) => {
+            if (extra.querySelector('[aria-pressed="true"]')) {
+                soma += valor(extra.querySelector('[data-preco]'));
+                somaDe += valor(extra.querySelector('[data-preco-de]'));
+            }
+        });
+        total.textContent = real(soma);
+        totalDe.textContent = real(somaDe);
+        totalDe.hidden = Math.abs(somaDe - soma) < 0.01;
+
+        const config = window.CONFIG_PAGINA || {};
+        const lista = config.pacotes && config.pacotes[tipo];
+        const link = (lista && lista[Number(radio.value)]) || config.checkout;
+        if (link) carrinho.href = link;
+    };
+
+    compra.querySelectorAll('.extra__botao').forEach((botao) => {
+        botao.addEventListener('click', () => {
+            const ligado = botao.getAttribute('aria-pressed') !== 'true';
+            botao.setAttribute('aria-pressed', String(ligado));
+            botao.lastChild.textContent = ligado ? 'Adicionado' : 'Adicionar';
+            atualizar();
+        });
+    });
+    compra.addEventListener('change', atualizar);
+    atualizar();
+})();
+
+/* ==================== Carrosséis com setas (ingredientes e resultados) ==================== */
+(() => {
+    document.querySelectorAll('[data-carrossel]').forEach((caixa) => {
+        const trilho = caixa.querySelector('[data-carrossel-trilho]');
+        const anterior = caixa.querySelector('[data-carrossel-anterior]');
+        const proximo = caixa.querySelector('[data-carrossel-proximo]');
+        if (!trilho || !anterior || !proximo) return;
+        const passo = () => {
+            const item = trilho.children[0];
+            const gap = parseFloat(getComputedStyle(trilho).columnGap) || 0;
+            return item ? item.getBoundingClientRect().width + gap : trilho.clientWidth;
+        };
+        const atualizar = () => {
+            const fim = trilho.scrollWidth - trilho.clientWidth - 2;
+            anterior.disabled = trilho.scrollLeft <= 2;
+            proximo.disabled = trilho.scrollLeft >= fim;
+        };
+        anterior.addEventListener('click', () => trilho.scrollBy({ left: -passo(), behavior: 'smooth' }));
+        proximo.addEventListener('click', () => trilho.scrollBy({ left: passo(), behavior: 'smooth' }));
+        trilho.addEventListener('scroll', () => requestAnimationFrame(atualizar), { passive: true });
+        window.addEventListener('resize', atualizar);
+        atualizar();
+    });
+})();
+
+/* ==================== Mais avaliações ==================== */
+(() => {
+    const botao = document.querySelector('[data-mais-avaliacoes]');
+    if (!botao) return;
+    const extras = document.querySelectorAll('.avaliacao--extra');
+    if (!extras.length) { botao.hidden = true; return; }
+    botao.addEventListener('click', () => {
+        extras.forEach((a) => a.classList.add('visivel'));
+        botao.hidden = true;
+    });
+})();
+
+/* ==================== Perguntas frequentes (uma aberta por vez) ==================== */
+(() => {
+    const grupo = document.querySelector('[data-faq]');
+    if (!grupo) return;
+    const itens = grupo.querySelectorAll('details');
+    itens.forEach((item) => {
+        item.addEventListener('toggle', () => {
+            if (item.open) itens.forEach((outro) => { if (outro !== item) outro.open = false; });
+        });
+    });
+})();
+
+/* ==================== Aba ativa conforme a rolagem ==================== */
+(() => {
+    const abas = document.querySelector('[data-abas]');
+    if (!abas || !('IntersectionObserver' in window)) return;
+    const links = [...abas.querySelectorAll('a[href^="#"]')];
+    const secoes = links.map((l) => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+    const ativar = (id) => {
+        links.forEach((l) => {
+            const ligado = l.getAttribute('href') === '#' + id;
+            l.classList.toggle('ativo', ligado);
+            if (ligado) l.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        });
+    };
+    const obs = new IntersectionObserver((entradas) => {
+        entradas.forEach((e) => { if (e.isIntersecting) ativar(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secoes.forEach((s) => obs.observe(s));
+})();
+
+/* ==================== Barra fixa (aparece depois da caixa de compra) ==================== */
+(() => {
+    const barra = document.querySelector('[data-barra-fixa]');
+    const alvo = document.querySelector('[data-carrinho]');
+    if (!barra || !alvo || !('IntersectionObserver' in window)) { if (barra) barra.classList.add('visivel'); return; }
+    const obs = new IntersectionObserver(([e]) => {
+        barra.classList.toggle('visivel', !e.isIntersecting && e.boundingClientRect.top < 0);
+    });
+    obs.observe(alvo);
+})();
+
+</script>
+</body>
+</html>

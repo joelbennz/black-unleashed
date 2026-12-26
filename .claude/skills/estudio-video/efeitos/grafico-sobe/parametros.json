@@ -1,0 +1,70 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "grafico-sobe",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "inicio": 0.5,
+    "dispara": 2.6,
+    "sai": 5.2
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    }
+  },
+  "rotulo": "depois do método",
+  "eixo": [],
+  "virada": 0.68,
+  "escurece": 0.3,
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §18, Riscos (texto) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto", "medio"],
+      "olhar": ["close"]
+    },
+    "camera": {
+      "entra": ["parada"],
+      "olhar": ["balanca"]
+    },
+    "parede": {
+      "lados": ["esq", "dir"],
+      "minimo": 2,
+      "sem": "OLHAR"
+    },
+    "recorte": true,
+    "material": ["a palavra do início e a do disparo", "o rótulo curto", "números do eixo só se reais (sem número real, sem eixo numérico)", "resultado real do cliente ou promessa clara na fala"],
+    "motivos": {
+      "rosto": "sem rosto: a altura do gráfico se mede pela caixa do rosto (base nos ombros)",
+      "enquadramento:close": "close: a pessoa tampa quase todo o gráfico; o disparo fica escondido",
+      "enquadramento:colado": "rosto ocupando a tela: o gráfico não aparece, não entra",
+      "camera:balanca": "câmera na mão: a grade não acompanha a parede; só entra se balançar pouco",
+      "camera:anda": "câmera andando: o gráfico solta da parede, não entra",
+      "parede": "sem espaço dos dois lados da pessoa: a linha some atrás dela; olhar na folha",
+      "recorte:tremido": "a linha brilhante passa atrás da borda da pessoa: é o ponto a olhar no zoom da folha"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: inicio (a grade aparece e a linha começa plana), dispara (a palavra-chave: 'escalar', 'explodiu'; a linha sobe) e sai (tudo some). As três obrigatórias, nessa ordem",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0). MediaPipe; não use o recorte_janela.py (RVM)",
+    "rotulo": "curto, da fala ou da copy aprovada. Vazio = sem rótulo",
+    "eixo": "opcional: os números do eixo, de baixo para cima, SÓ se reais (ex.: [\"0\", \"10 mil\", \"20 mil\"]). Sem número real, deixe [] (sem eixo numérico)",
+    "virada": "0,45 a 0,85: onde, da esquerda para a direita, a linha dispara (padrão 0,68)",
+    "escurece": "0 a 0,5: quanto a parede escurece por trás do gráfico (a pessoa não escurece)",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: grade, sobe, pulsos, pulso, rotulo, some; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

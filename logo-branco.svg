@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="BLACK UNLEASHED">
+  <defs>
+    <linearGradient id="bu-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B1B20"/>
+      <stop offset="0.55" stop-color="#0C0C0E"/>
+      <stop offset="1" stop-color="#050506"/>
+    </linearGradient>
+    <radialGradient id="bu-glow" cx="80%" cy="6%" r="72%">
+      <stop offset="0" stop-color="#FF2D3A" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#FF2D3A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bu-volt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF6B72"/>
+      <stop offset="1" stop-color="#D10E22"/>
+    </linearGradient>
+    <linearGradient id="bu-plat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#A8A8A2"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(56,64) scale(0.375)">
+  <rect width="512" height="512" rx="112" fill="url(#bu-bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#bu-glow)"/>
+  <rect x="14" y="14" width="484" height="484" rx="101" fill="none" stroke="url(#bu-volt)" stroke-opacity="0.55" stroke-width="3"/>
+  <path d="M374 261 A120 120 0 1 1 277 164" fill="none" stroke="url(#bu-plat)" stroke-width="46" stroke-linecap="round"/>
+  <path d="M276 206 L216 296 H258 L240 372 L320 272 H278 L300 206 Z" fill="url(#bu-volt)"/>
+  </g>
+  <text x="290" y="148" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="92" font-weight="900" fill="#FFFFFF" letter-spacing="1">BLACK</text>
+  <text x="290" y="236" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="92" font-weight="900" fill="url(#bu-volt)" letter-spacing="1">UNLEASHED</text>
+  <text x="293" y="282" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#F4F3EE" letter-spacing="7">SEM FILTRO. SEM PEDIR OK.</text>
+</svg>

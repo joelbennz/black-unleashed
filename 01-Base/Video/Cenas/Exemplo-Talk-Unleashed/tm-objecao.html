@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"/><title>Objeção · nem entendo de tecnologia</title></head>
+<body>
+<template id="tm-objecao-template">
+<style>
+@font-face{font-family:Montserrat;src:url("assets/fonts/Montserrat.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800;font-display:block}
+#tm-objecao-root{position:absolute;inset:0;overflow:hidden;font-family:Montserrat;color:#fff}
+#tm-objecao-root .grad{background:linear-gradient(100deg,#FFC351,#FF4B29 45%,#FF0296);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+#tm-objecao-root .bgdark{position:absolute;inset:0;background:#0c0c0c;opacity:0}
+#tm-objecao-root .bgdark i{position:absolute;inset:0;background:radial-gradient(60% 35% at 15% 8%,rgba(255,75,41,.22),rgba(12,12,12,0) 70%),radial-gradient(60% 35% at 90% 95%,rgba(53,98,221,.25),rgba(12,12,12,0) 70%)}
+#tm-objecao-root .big{position:absolute;left:140px;width:800px;text-align:center;font-weight:900;line-height:1.02;letter-spacing:-1px;
+  text-shadow:0 8px 30px rgba(0,0,0,.55);opacity:0}
+#tm-objecao-root .chip{position:absolute;font-family:"JetBrains Mono";font-weight:700;opacity:0}
+
+#tm-objecao-q{position:absolute;left:150px;width:780px;top:250px;text-align:center;font-weight:800;font-size:50px;line-height:1.15;
+  color:#fff;text-shadow:0 6px 22px rgba(0,0,0,.7);opacity:0}
+#tm-objecao-strike{position:absolute;left:170px;top:308px;width:740px;height:10px;border-radius:5px;background:#FF0296;transform-origin:0 50%;transform:scaleX(0)}
+
+</style>
+<div id="tm-objecao-root" data-composition-id="tm-objecao" data-width="1080" data-height="1920" data-duration="2.45">
+  <div id="tm-objecao-q">“MAS EU NEM ENTENDO NADA DE TECNOLOGIA”</div>
+  <div id="tm-objecao-strike"></div>
+</div>
+<script>
+(function () {
+  const ID = "tm-objecao";
+  const C = Object.assign({ words: [], duration: 2.45 }, (window.__scenes || {})[ID] || {});
+  const DUR = C.duration;
+  const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  // Scene time of a spoken word (first match at or after `after`), falling back to the measured cut time.
+  const at = (txt, standard, after = 0) => { const a = norm(txt), w = (C.words || []).find((x) => x.t >= after - 1e-3 && norm(x.text).startsWith(a)); return w ? w.t : standard; };
+  const $ = (s) => document.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const CL = C.frame ? Math.max(0, C.frame.closedAt || 0) : 0;
+  const BG = document.querySelector("#tm-objecao-root .bgdark");
+  if (BG) {
+    if (C.frame && C.frame.box) {
+      const [fx, fy, fw, fh] = C.frame.box, r = 40;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='1080' height='1920' fill='white'/><rect x='${fx + 2}' y='${fy + 2}' width='${fw - 4}' height='${fh - 4}' rx='${r}' fill='black'/></svg>`;
+      const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+      Object.assign(BG.style, { webkitMaskImage: url, maskImage: url, maskMode: "luminance", webkitMaskSize: "1080px 1920px", maskSize: "1080px 1920px" });
+    }
+    tl.to(BG, { opacity: 1, duration: Math.max(0.2, CL * 0.8), ease: "power1.inOut" }, 0);
+  }
+
+  tl.fromTo("#tm-objecao-q", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.3 }, 0.05);
+  tl.to("#tm-objecao-strike", { scaleX: 1, duration: 0.3, ease: "power2.out" }, Math.min(DUR - 0.5, at("justamente", 2.0) - 0.1));
+tl.to("#tm-objecao-root", { opacity: 0, duration: 0.2, ease: "power1.in" }, DUR - 0.2);
+  const imgs = [...document.querySelectorAll("#tm-objecao-root img")];
+  if (imgs.length) ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})[ID] = Promise.all(imgs.map((im) => im.decode().catch(() => console.error(`[${ID}] could not open image ${im.src}`))));
+  window.__timelines["tm-objecao"] = tl;
+})();
+</script>
+</template>
+</body></html>

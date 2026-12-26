@@ -1,0 +1,96 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- contador-de-itens (Bolinhas ou pílulas da lista). Sobreposição 1080 x 1920 com alfa, sem recorte. Quando a pessoa
+     anuncia a lista ("são 3 coisas"), uma fileira de marcadores vazios entra em sequência rápida logo acima da
+     legenda, sem escondê-la. A cada item dito, o marcador da vez enche na cor de destaque com o brilho da marca e um
+     pulso curto. Modo pílula: cada marcador é uma pílula com o nome curto do item (até 2 palavras); mais de 5 itens
+     ou pílulas que não cabem viram bolinha. Some antes do fim. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ci-fila { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; align-items: center; }
+    .ci-bola { position: relative; flex: none; border-radius: 50%; opacity: 0; box-sizing: border-box; border: 4px solid var(--line2);
+      background: rgba(var(--bg-rgb), .55); box-shadow: 0 0 0 2px rgba(var(--ink-rgb), .3), 0 6px 18px rgba(var(--bg-rgb), .5); }
+    .ci-bola i, .ci-pil i { position: absolute; inset: -4px; border-radius: inherit; background: var(--destaque); opacity: 0; }
+    .ci-pil { position: relative; flex: none; height: 62px; padding: 0 24px; border-radius: 31px; opacity: 0; box-sizing: border-box;
+      display: flex; align-items: center; white-space: nowrap; border: 3px solid var(--line2); background: rgba(var(--bg-rgb), .6);
+      box-shadow: 0 0 0 2px rgba(var(--ink-rgb), .22), 0 6px 18px rgba(var(--bg-rgb), .5); }
+    .ci-pil i { background: transparent; border: 3px solid var(--destaque); }
+    .ci-pil span { position: relative; font: var(--w-apoio) 28px/1 var(--f-apoio), sans-serif; color: var(--ink); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-fila" class="ci-fila"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ entra: 0.18, escada: 0.07, enche: 0.12, pulso: 0.22, sai: 0.2, folga: 0.1 }, P.ritmo);
+    const fila = FX.$("#" + ID + "-fila");
+    const itens = P.itens || [];
+    if (!itens.length) throw new Error("contador-de-itens: falta itens (um por item dito)");
+    if (P.quantos != null && Number(P.quantos) !== itens.length) console.warn(`contador-de-itens: a fala diz ${P.quantos} e a lista tem ${itens.length} itens`);
+
+    // ---------- modo: pílula só se couber (até 5 e dentro da zona segura) ----------
+    const GAP_B = 28, BOLA = 42, GAP_P = 16;
+    const largPil = (t) => 54 + [...String(t)].length * 28 * 0.58;
+    let modo = P.modo === "pilula" ? "pilula" : "bolinha";
+    if (modo === "pilula") {
+      const total = itens.reduce((a, it) => a + largPil(it.nome || ""), 0) + GAP_P * (itens.length - 1);
+      const longos = itens.filter((it) => String(it.nome || "").trim().split(/\s+/).length > 2);
+      if (itens.length > 5) { console.warn(`contador-de-itens: ${itens.length} pílulas não cabem (máximo 5): vira bolinha`); modo = "bolinha"; }
+      else if (total > FX.ZONA.x1 - FX.ZONA.x0) { console.warn(`contador-de-itens: pílulas largas demais (${Math.round(total)} px): vira bolinha`); modo = "bolinha"; }
+      else if (itens.some((it) => !it.nome)) { console.warn("contador-de-itens: pílula sem nome: vira bolinha"); modo = "bolinha"; }
+      if (longos.length) console.warn(`contador-de-itens: nome com mais de 2 palavras: "${longos[0].nome}"`);
+    }
+    FX.CENA.dataset.modo = modo;
+    fila.style.gap = (modo === "pilula" ? GAP_P : GAP_B) + "px";
+
+    // ---------- lugar: logo acima da faixa da legenda, sem escondê-la ----------
+    const altF = modo === "pilula" ? 62 : BOLA;
+    let y = P.y != null ? P.y : FX.LEG_Y0 - 34 - altF;
+    const larguraF = modo === "pilula" ? itens.reduce((a, it) => a + largPil(it.nome), 0) + GAP_P * (itens.length - 1) : itens.length * BOLA + GAP_B * (itens.length - 1);
+    if (FX.tocaRosto([540 - larguraF / 2, y, 540 + larguraF / 2, y + altF])) {
+      console.warn("contador-de-itens: a fileira acima da legenda toca a boca: vai para baixo da legenda");
+      y = 1580 + 24;
+    }
+    Object.assign(fila.style, { top: y + "px", height: altF + "px" });
+
+    // ---------- marcadores ----------
+    const marc = itens.map((it, i) => {
+      const el = modo === "pilula"
+        ? FX.cria("div", "ci-pil", `<i></i><span>${FX.esc(it.nome)}</span>`, fila)
+        : FX.cria("div", "ci-bola", "<i></i>", fila);
+      if (modo === "bolinha") Object.assign(el.style, { width: BOLA + "px", height: BOLA + "px" });
+      el.id = `${ID}-m${i}`;
+      return el;
+    });
+
+    // ---------- tempos ----------
+    const tLista = FX.nP("lista");
+    const tSai = Math.min("sai" in T ? FX.nP("sai") : DUR, DUR - RITMO.sai - RITMO.folga);
+    // Fileira entra com os marcadores em sequência rápida.
+    marc.forEach((el, i) => FX.ft(tl, el, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: RITMO.entra, ease: "back.out(2)" }, tLista + i * RITMO.escada));
+    // Cada item dito enche o marcador da vez, com pulso curto e o brilho da marca.
+    let antes = tLista + (marc.length - 1) * RITMO.escada + RITMO.entra;
+    itens.forEach((it, i) => {
+      const t0 = Math.max(FX.nP(it.palavra), antes);
+      if (FX.nP(it.palavra) < antes - 0.01) console.warn(`contador-de-itens: item ${i + 1} dito antes da fileira montar`);
+      antes = t0 + 0.05;
+      const el = marc[i], cheio = el.querySelector("i");
+      tl.set(el, { filter: FX.brilho(M.cores.destaque, 0.7) }, t0);
+      tl.fromTo(cheio, { opacity: 0 }, { opacity: 1, duration: RITMO.enche, ease: "power2.out", immediateRender: false }, t0);
+      if (modo === "pilula") {
+        tl.set(el, { borderColor: "transparent" }, t0);
+        tl.fromTo(el.querySelector("span"), { opacity: 0 }, { opacity: 1, duration: RITMO.enche, immediateRender: false }, t0);
+        if (tSai - t0 < 0.5 + 0.3 * String(it.nome).split(/\s+/).length) console.warn(`contador-de-itens: pílula ${i + 1} sem tempo de leitura`);
+      }
+      tl.fromTo(el, { scale: 1 }, { scale: 1.28, duration: RITMO.pulso / 2, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, t0);
+    });
+    tl.to(marc, { opacity: 0, y: 10, duration: RITMO.sai, ease: "power2.in" }, tSai);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

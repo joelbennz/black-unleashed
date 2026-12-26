@@ -1,0 +1,57 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- clone (Clones). Sala limpa: escrito só a partir do comportamento descrito no catálogo (a pessoa recortada duplicada em
+     2 a 3 cópias atrasadas e deslocadas). Cena cheia 1080 x 1920 com o bruto e o recorte dentro: primeiro e último quadro
+     são o bruto intocado. Na palavra "entra" as cópias surgem uma a uma ao lado da pessoa; cada cópia repete o movimento
+     dela com atraso (o vídeo da cópia começa mais tarde, então mostra o que a pessoa fez `atraso` segundos antes), menor e
+     mais escura que a anterior, alternando direita e esquerda, sempre ATRÁS da pessoa real. Na palavra "sai" somem. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .cl-copia { opacity: 0; transform-origin: 50% 100%; will-change: transform, opacity, filter; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <video id="__ID__-c3" class="clip fx-cheio cl-copia" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      <video id="__ID__-c2" class="clip fx-cheio cl-copia" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      <video id="__ID__-c1" class="clip fx-cheio cl-copia" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const R = FX.R, Z = FX.ZONA;
+    const N = Math.max(1, Math.min(3, Math.round(P.clones || 2)));
+    const ATRASO = Math.max(0.1, P.atraso || 0.35);
+    const AFAST = P.afastamento || 1.7, ESC = P.escala || 0.82;
+    const ESCURO = Math.max(0, Math.min(0.6, P.escuro == null ? 0.35 : P.escuro));
+    const tE = FX.nP("entra"), tS = FX.nP("sai");
+    if (!(tE < tS)) throw new Error("clone: a ordem das palavras tem de ser entra < sai");
+    if (R.h / 1920 >= 0.55) console.warn("clone: plano fechado: as cópias não cabem ao lado da pessoa");
+    // a primeira cópia fica a `AFAST` larguras de pessoa do centro; as seguintes vão mais longe, uma de cada lado
+    const passo = Math.max(140, R.w * AFAST);
+    for (let k = 1; k <= 3; k++) {
+      const el = FX.$(`#${ID}-c${k}`);
+      if (!el) continue;
+      if (k > N) { el.remove(); continue; }
+      const lado = k % 2 === 1 ? 1 : -1;                         // 1 direita, 2 esquerda, 3 direita
+      const dist = passo * (1 + 0.55 * Math.floor((k - 1) / 2));
+      const dx = FX.prende(lado * dist, Z.x0 - R.cx - R.w * 0.3, Z.x1 - R.cx + R.w * 0.3);
+      const s = Math.pow(ESC, k);
+      // a cópia fica com os pés no mesmo chão da pessoa (origem embaixo); `y` mantém a base
+      const t0 = tE + (k - 1) * ATRASO;
+      // o vídeo da cópia começa `k * ATRASO` depois do início da cena: mostra o que a pessoa fez k*ATRASO antes
+      el.setAttribute("data-start", String(+(k * ATRASO).toFixed(3)));
+      el.setAttribute("data-duration", String(+(Math.max(0.5, DUR - k * ATRASO)).toFixed(3)));
+      tl.set(el, { x: dx * 0.4, scale: s * 0.9, transformOrigin: `${R.cx}px 100%`, filter: `brightness(${1 - ESCURO * k > 0.3 ? (1 - ESCURO * k).toFixed(2) : 0.3})` }, 0);
+      tl.fromTo(el, { opacity: 0, x: dx * 0.4, scale: s * 0.9 },
+        { opacity: 1, x: dx, scale: s, duration: 0.3, ease: "power3.out", immediateRender: false }, Math.max(t0, k * ATRASO));
+      tl.to(el, { opacity: 0, duration: 0.2, ease: "power2.in" }, tS + (k - 1) * 0.05);
+    }
+    FX.CENA.dataset.clones = `${N} cópia(s), atraso ${ATRASO}s, passo ${Math.round(passo)}px`;
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

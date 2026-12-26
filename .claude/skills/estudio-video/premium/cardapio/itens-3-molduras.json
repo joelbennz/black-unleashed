@@ -1,0 +1,2030 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Molduras",
+ "ordem_categorias": [
+  "Moldura de filme"
+ ],
+ "fonte": "05-Midia/Banco-Premium/catalogo/efeitos.json",
+ "ticket": "OPR-76",
+ "itens": [
+  {
+   "codigo": "video:moldura:moldura-1-frame-cinestill-50d-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame cinestill 50d b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-cinestill-50d-b-w.png",
+   "id_catalogo": "pr-moldura-1-frame-cinestill-50d-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-cinestill-50d-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-cinestill-50d",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame cinestill 50d)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-cinestill-50d.png",
+   "id_catalogo": "pr-moldura-1-frame-cinestill-50d",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-cinestill-50d",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-cinestill-800t-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame cinestill 800t b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-cinestill-800t-b-w.png",
+   "id_catalogo": "pr-moldura-1-frame-cinestill-800t-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-cinestill-800t-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-cinestill-800t",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame cinestill 800t)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-cinestill-800t.png",
+   "id_catalogo": "pr-moldura-1-frame-cinestill-800t",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-cinestill-800t",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-fuji-pro-400",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame fuji pro 400)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-fuji-pro-400.png",
+   "id_catalogo": "pr-moldura-1-frame-fuji-pro-400",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-fuji-pro-400",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-fuji-400-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame fuji 400 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-fuji-400-b-w.png",
+   "id_catalogo": "pr-moldura-1-frame-fuji-400-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-fuji-400-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-kodak-400",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame kodak 400)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-kodak-400.png",
+   "id_catalogo": "pr-moldura-1-frame-kodak-400",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-kodak-400",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-kodak-160-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame kodak 160 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-kodak-160-b-w.png",
+   "id_catalogo": "pr-moldura-1-frame-kodak-160-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-kodak-160-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-kodak-160",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame kodak 160)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-kodak-160.png",
+   "id_catalogo": "pr-moldura-1-frame-kodak-160",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-kodak-160",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-kodak-200-flashed-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame kodak 200 flashed b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-kodak-200-flashed-b-w.png",
+   "id_catalogo": "pr-moldura-1-frame-kodak-200-flashed-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-kodak-200-flashed-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-kodak-200-flashed",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame kodak 200 flashed)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-kodak-200-flashed.png",
+   "id_catalogo": "pr-moldura-1-frame-kodak-200-flashed",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-kodak-200-flashed",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-kodak-400-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame kodak 400 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-kodak-400-b-w.png",
+   "id_catalogo": "pr-moldura-1-frame-kodak-400-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-kodak-400-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-kodak-400-flashed-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame kodak 400 flashed b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-kodak-400-flashed-b-w.png",
+   "id_catalogo": "pr-moldura-1-frame-kodak-400-flashed-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-kodak-400-flashed-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-kodak-400-flashed",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame kodak 400 flashed)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-kodak-400-flashed.png",
+   "id_catalogo": "pr-moldura-1-frame-kodak-400-flashed",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-kodak-400-flashed",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-kodak-800-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame kodak 800 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-kodak-800-b-w.png",
+   "id_catalogo": "pr-moldura-1-frame-kodak-800-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-kodak-800-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-1-frame-kodak-800",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (1 frame kodak 800)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/1-frame-kodak-800.png",
+   "id_catalogo": "pr-moldura-1-frame-kodak-800",
+   "codigo_banco": "banco:premium:moldura:moldura-1-frame-kodak-800",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-4-strip-cinestill-50-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (4 strip cinestill 50 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/4-strip-cinestill-50-b-w.png",
+   "id_catalogo": "pr-moldura-4-strip-cinestill-50-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-4-strip-cinestill-50-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-4-strip-cinestill-50",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (4 strip cinestill 50)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/4-strip-cinestill-50.png",
+   "id_catalogo": "pr-moldura-4-strip-cinestill-50",
+   "codigo_banco": "banco:premium:moldura:moldura-4-strip-cinestill-50",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-4-strip-fuji-400-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (4 strip fuji 400 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/4-strip-fuji-400-b-w.png",
+   "id_catalogo": "pr-moldura-4-strip-fuji-400-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-4-strip-fuji-400-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-4-strip-fuji-400",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (4 strip fuji 400)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/4-strip-fuji-400.png",
+   "id_catalogo": "pr-moldura-4-strip-fuji-400",
+   "codigo_banco": "banco:premium:moldura:moldura-4-strip-fuji-400",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-4-strip-kodak-160-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (4 strip kodak 160 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/4-strip-kodak-160-b-w.png",
+   "id_catalogo": "pr-moldura-4-strip-kodak-160-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-4-strip-kodak-160-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-4-strip-kodak-160",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (4 strip kodak 160)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/4-strip-kodak-160.png",
+   "id_catalogo": "pr-moldura-4-strip-kodak-160",
+   "codigo_banco": "banco:premium:moldura:moldura-4-strip-kodak-160",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-4-strip-kodak-200-flashed-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (4 strip kodak 200 flashed b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/4-strip-kodak-200-flashed-b-w.png",
+   "id_catalogo": "pr-moldura-4-strip-kodak-200-flashed-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-4-strip-kodak-200-flashed-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-4-strip-kodak-200-flashed",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (4 strip kodak 200 flashed)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/4-strip-kodak-200-flashed.png",
+   "id_catalogo": "pr-moldura-4-strip-kodak-200-flashed",
+   "codigo_banco": "banco:premium:moldura:moldura-4-strip-kodak-200-flashed",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-4-strip-kodak-400-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (4 strip kodak 400 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/4-strip-kodak-400-b-w.png",
+   "id_catalogo": "pr-moldura-4-strip-kodak-400-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-4-strip-kodak-400-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-4-strip-kodak-400",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (4 strip kodak 400)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/4-strip-kodak-400.png",
+   "id_catalogo": "pr-moldura-4-strip-kodak-400",
+   "codigo_banco": "banco:premium:moldura:moldura-4-strip-kodak-400",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-4-strip-kodak-800-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (4 strip kodak 800 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/4-strip-kodak-800-b-w.png",
+   "id_catalogo": "pr-moldura-4-strip-kodak-800-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-4-strip-kodak-800-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-4-strip-kodak-800",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (4 strip kodak 800)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/4-strip-kodak-800.png",
+   "id_catalogo": "pr-moldura-4-strip-kodak-800",
+   "codigo_banco": "banco:premium:moldura:moldura-4-strip-kodak-800",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-cinestill-50d-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (cinestill 50d b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/cinestill-50d-b-w.png",
+   "id_catalogo": "pr-moldura-cinestill-50d-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-cinestill-50d-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-cinestill-50d",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (cinestill 50d)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/cinestill-50d.png",
+   "id_catalogo": "pr-moldura-cinestill-50d",
+   "codigo_banco": "banco:premium:moldura:moldura-cinestill-50d",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-fuji-400-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (fuji 400 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/fuji-400-b-w.png",
+   "id_catalogo": "pr-moldura-fuji-400-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-fuji-400-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-fuji-400",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (fuji 400)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/fuji-400.png",
+   "id_catalogo": "pr-moldura-fuji-400",
+   "codigo_banco": "banco:premium:moldura:moldura-fuji-400",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-kodak-160-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (kodak 160 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/kodak-160-b-w.png",
+   "id_catalogo": "pr-moldura-kodak-160-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-kodak-160-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-kodak-160",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (kodak 160)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/kodak-160.png",
+   "id_catalogo": "pr-moldura-kodak-160",
+   "codigo_banco": "banco:premium:moldura:moldura-kodak-160",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-kodak-3200-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (kodak 3200 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/kodak-3200-b-w.png",
+   "id_catalogo": "pr-moldura-kodak-3200-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-kodak-3200-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-kodak-3200",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (kodak 3200)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/kodak-3200.png",
+   "id_catalogo": "pr-moldura-kodak-3200",
+   "codigo_banco": "banco:premium:moldura:moldura-kodak-3200",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-kodak-400-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (kodak 400 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/kodak-400-b-w.png",
+   "id_catalogo": "pr-moldura-kodak-400-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-kodak-400-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-kodak-400",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (kodak 400)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/kodak-400.png",
+   "id_catalogo": "pr-moldura-kodak-400",
+   "codigo_banco": "banco:premium:moldura:moldura-kodak-400",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-kodak-800-b-w",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (kodak 800 b w)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/kodak-800-b-w.png",
+   "id_catalogo": "pr-moldura-kodak-800-b-w",
+   "codigo_banco": "banco:premium:moldura:moldura-kodak-800-b-w",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-kodak-800",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (kodak 800)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/kodak-800.png",
+   "id_catalogo": "pr-moldura-kodak-800",
+   "codigo_banco": "banco:premium:moldura:moldura-kodak-800",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vertical-matte-box-01",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vertical matte box 01)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vertical-matte-box-01.png",
+   "id_catalogo": "pr-moldura-vertical-matte-box-01",
+   "codigo_banco": "banco:premium:moldura:moldura-vertical-matte-box-01",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vertical-matte-box-02",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vertical matte box 02)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vertical-matte-box-02.png",
+   "id_catalogo": "pr-moldura-vertical-matte-box-02",
+   "codigo_banco": "banco:premium:moldura:moldura-vertical-matte-box-02",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vertical-matte-box-03",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vertical matte box 03)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vertical-matte-box-03.png",
+   "id_catalogo": "pr-moldura-vertical-matte-box-03",
+   "codigo_banco": "banco:premium:moldura:moldura-vertical-matte-box-03",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vertical-matte-box-04",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vertical matte box 04)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vertical-matte-box-04.png",
+   "id_catalogo": "pr-moldura-vertical-matte-box-04",
+   "codigo_banco": "banco:premium:moldura:moldura-vertical-matte-box-04",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vertical-matte-box-05",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vertical matte box 05)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vertical-matte-box-05.png",
+   "id_catalogo": "pr-moldura-vertical-matte-box-05",
+   "codigo_banco": "banco:premium:moldura:moldura-vertical-matte-box-05",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vertical-matte-box-06",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vertical matte box 06)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vertical-matte-box-06.png",
+   "id_catalogo": "pr-moldura-vertical-matte-box-06",
+   "codigo_banco": "banco:premium:moldura:moldura-vertical-matte-box-06",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-01",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 01)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-01.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-01",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-01",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-10",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 10)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-10.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-10",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-10",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-11",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 11)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-11.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-11",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-11",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-12",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 12)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-12.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-12",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-12",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-13",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 13)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-13.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-13",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-13",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-14",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 14)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-14.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-14",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-14",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-15",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 15)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-15.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-15",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-15",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-16",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 16)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-16.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-16",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-16",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-17",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 17)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-17.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-17",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-17",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-18",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 18)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-18.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-18",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-18",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-19",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 19)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-19.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-19",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-19",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-02",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 02)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-02.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-02",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-02",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-20",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 20)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-20.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-20",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-20",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-21",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 21)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-21.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-21",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-21",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-22",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 22)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-22.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-22",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-22",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-23",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 23)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-23.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-23",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-23",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-24",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 24)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-24.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-24",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-24",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-25",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 25)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-25.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-25",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-25",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-26",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 26)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-26.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-26",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-26",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-03",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 03)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-03.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-03",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-03",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-04",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 04)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-04.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-04",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-04",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-05",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 05)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-05.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-05",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-05",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-06",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 06)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-06.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-06",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-06",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-07",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 07)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-07.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-07",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-07",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-08",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 08)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-08.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-08",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-08",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:moldura:moldura-vintage-aspect-09",
+   "nome": "Moldura de filme (Kodak, Fuji, Cinestill) com a janela transparente (vintage aspect 09)",
+   "categoria": "Moldura de filme",
+   "o_que_faz": "com transparência",
+   "quando_usar": "foto ou print 'de filme', lembrança, prova, antes e depois",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Molduras",
+   "onde": "05-Midia/Banco-Premium/molduras/vintage-aspect-09.png",
+   "id_catalogo": "pr-moldura-vintage-aspect-09",
+   "codigo_banco": "banco:premium:moldura:moldura-vintage-aspect-09",
+   "mistura": "",
+   "palavras_chave": [
+    "foto",
+    "filme",
+    "lembrança",
+    "prova",
+    "polaroid",
+    "analógico"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "alfa": true
+   }
+  }
+ ]
+}

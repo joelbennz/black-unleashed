@@ -1,0 +1,84 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- pagina-celular (A página rolando no celular). Sobreposição 1080 x 1920 com alfa. Um celular sobe de dentro do seu
+     lugar (recortado, nunca cruza a legenda) com a tela apagada e a tela acende; a página real (gravação da página rolando, ou uma imagem longa que rola por
+     CSS) desce e para em cada dobra na sua palavra, com um pulso de luz na borda e, se houver, uma etiqueta na
+     parte de baixo da tela. Na saída, a tela apaga e o celular desce. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .pg { position: absolute; opacity: 0; overflow: hidden; border-radius: 58px; }   /* o celular nasce de dentro do seu lugar: nunca passa pela legenda */
+    .pg-cel { position: absolute; left: 0; top: 0; width: 400px; height: 800px; border-radius: 58px; padding: 14px;
+      background: linear-gradient(160deg, var(--line2), var(--panel2) 40%, var(--line) 100%);
+      box-shadow: inset 0 0 0 2px rgba(var(--ink-rgb), .14), 0 40px 90px rgba(var(--bg-rgb), .65); }
+    .pg-tela { position: relative; width: 100%; height: 100%; border-radius: 45px; overflow: hidden; background: var(--bg); }
+    .pg-rola { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 100% auto; background-position: 50% 0%; }
+    .pg-tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .pg-apaga { position: absolute; inset: 0; background: var(--bg); z-index: 3; }
+    .pg-ilha { position: absolute; left: 50%; top: 14px; width: 104px; height: 30px; margin-left: -52px; border-radius: 15px; background: var(--bg); z-index: 4; }
+    .pg-borda { position: absolute; inset: 6px; border-radius: 52px; border: 4px solid var(--destaque); box-shadow: 0 0 40px rgba(var(--destaque-rgb), .8); opacity: 0; z-index: 5; }
+    .pg-et { position: absolute; left: 24px; right: 24px; bottom: 34px; padding: 14px 18px; border-radius: var(--raio); background: rgba(var(--panel-rgb), .94);
+      border: var(--fio) solid var(--destaque); font: var(--w-apoio) 26px/1.15 var(--f-apoio), sans-serif; color: var(--ink); text-align: center; opacity: 0; z-index: 4; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-pg" class="pg">
+        <div id="__ID__-cel" class="pg-cel">
+          <div id="__ID__-tela" class="pg-tela">
+            <div id="__ID__-rola" class="pg-rola"></div>
+            <video id="__ID__-vid" class="clip" src="{{midia.pagina_video}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+            <div id="__ID__-apaga" class="pg-apaga"></div>
+          </div>
+          <div class="pg-ilha"></div>
+          <div id="__ID__-borda" class="pg-borda"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ sobe: 0.45, acende: 0.3, rola: 0.7, pulso: 0.5, sai: 0.4 }, P.ritmo);
+    const md = P.midia || {};
+    if (!md.pagina && !md.pagina_video) throw new Error("pagina-celular: falta midia.pagina (imagem longa) ou midia.pagina_video (gravação da página). Nada de página desenhada.");
+    const box = FX.$("#" + ID + "-pg"), cel = FX.$("#" + ID + "-cel"), rola = FX.$("#" + ID + "-rola");
+    if (md.pagina) rola.style.backgroundImage = `url("${md.pagina}")`;
+    const pref = { esq: "esq", dir: "dir", abaixo: "abaixo", topo: "topo" }[P.lado] || "auto";
+    // Volta 1: o celular encurta (até 16:9) para caber no lugar livre sem ficar abaixo da escala mínima.
+    const CH = Math.round(FX.prende(FX.altLivre(400), 640, 800)), CW = Math.round(Math.min(400, CH * 0.5));
+    Object.assign(cel.style, { width: CW + "px", height: CH + "px" });
+    FX.poe(box, CW, CH, pref);
+
+    const tE = FX.nP("entra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    tl.set(box, { opacity: 1 }, tE);
+    // Sobe da borda de baixo com a tela apagada; a tela acende depois de assentar.
+    FX.ft(tl, cel, { y: CH + 20, rotation: 3 }, { y: 0, rotation: 0, duration: RITMO.sobe, ease: "power3.out" }, tE);
+    FX.ft(tl, "#" + ID + "-apaga", { opacity: 1 }, { opacity: 0, duration: RITMO.acende, ease: "power1.out" }, tE + RITMO.sobe * 0.8);
+    // Dobras: a imagem rola até a posição da dobra (0 = topo da página, 1 = fim) e para na palavra.
+    const dobras = P.dobras || [];
+    let antes = 0;
+    dobras.forEach((d, i) => {
+      const t0 = FX.nP(d.palavra);
+      const y = d.y != null ? d.y : dobras.length > 1 ? i / (dobras.length - 1) : 0;
+      if (md.pagina && Math.abs(y - antes) > 0.001) {
+        const tR = Math.max(tE + RITMO.sobe, t0 - RITMO.rola);
+        FX.ft(tl, rola, { backgroundPosition: `50% ${antes * 100}%` }, { backgroundPosition: `50% ${y * 100}%`, duration: Math.max(0.15, t0 - tR), ease: "power2.inOut" }, tR);
+      }
+      antes = y;
+      FX.ft(tl, "#" + ID + "-borda", { opacity: 0.9, scale: 1.02 }, { opacity: 0, scale: 1, duration: RITMO.pulso, ease: "power2.out" }, t0);
+      if (d.rotulo) {
+        const et = FX.cria("div", "pg-et", FX.esc(d.rotulo), FX.$("#" + ID + "-tela"));
+        FX.ft(tl, et, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, t0);
+        const fim = dobras[i + 1] ? FX.nP(dobras[i + 1].palavra) - RITMO.rola - 0.05 : tS;
+        tl.to(et, { opacity: 0, duration: 0.15 }, Math.max(t0 + 0.6, fim));
+      }
+    });
+    // Saída: a tela apaga e o celular desce.
+    tl.to("#" + ID + "-apaga", { opacity: 1, duration: 0.15 }, tS);
+    tl.to(cel, { y: CH + 20, rotation: -3, duration: RITMO.sai, ease: "power3.in" }, tS + 0.1);
+    tl.set(box, { opacity: 0 }, tS + 0.1 + RITMO.sai + 0.02);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

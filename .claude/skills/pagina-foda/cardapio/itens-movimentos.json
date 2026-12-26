@@ -1,0 +1,631 @@
+{
+ "$schema": "../../cardapio/itens.schema.json",
+ "versao": 1,
+ "skill": "pagina-foda",
+ "aba": "movimento",
+ "subaba": "Página",
+ "ordem": 60,
+ "ticket": "OPR-85",
+ "ordem_categorias": [
+  "Rolagem",
+  "Ponteiro",
+  "Texto por partes",
+  "Listas e layout",
+  "Dados",
+  "Fundo vivo",
+  "Troca de tela"
+ ],
+ "fonte": "pagina-foda/padrao/animacoes (biblioteca de 35 efeitos em JavaScript puro, do Augusto Fonteboa, designer do time); textos do README.md dela",
+ "base_dos_clips": "a própria biblioteca.html offline, um efeito por vez, gravada no Chrome local com rolagem, ponteiro ou clique simulados (render_movimentos_pagina.mjs)",
+ "itens": [
+  {
+   "codigo": "pagina:movimento:cartoes-que-empilham",
+   "nome": "Cartões que empilham",
+   "categoria": "Rolagem",
+   "o_que_faz": "o cartão trava no topo e o próximo sobe por cima; os de baixo encolhem",
+   "quando_usar": "passo a passo, os 3 agentes, módulos do curso",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "stack",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/01-stack.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "ver_tambem": [
+    "pagina:depoimentos:animated-cards-stack",
+    "pagina:beneficios:sticky-scroll-cards-section"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:galeria-de-lado",
+   "nome": "Galeria que anda de lado",
+   "categoria": "Rolagem",
+   "o_que_faz": "rola para baixo e a fita anda para o lado",
+   "quando_usar": "prints do produto, depoimentos, cases",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "hgal",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/02-hgal.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "ver_tambem": [
+    "pagina:hero:hero-gallery-scroll-animation"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:quadro-a-quadro",
+   "nome": "Sequência quadro a quadro",
+   "categoria": "Rolagem",
+   "o_que_faz": "a rolagem vira a linha do tempo de uma animação",
+   "quando_usar": "produto girando ou montando ao rolar (hero de produto físico)",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "frames",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/03-frames.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "pesa no celular: no máximo 1 ou 2 desses por página",
+   "ver_tambem": [
+    "pagina:hero:animated-video-on-scroll"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:texto-que-preenche",
+   "nome": "Texto que se preenche",
+   "categoria": "Rolagem",
+   "o_que_faz": "as palavras ganham cor conforme a rolagem",
+   "quando_usar": "frase-tese, manifesto",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "fillText",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/04-fillText.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "ver_tambem": [
+    "pagina:texto-animado:text-scroll-animation"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:mascara-que-revela",
+   "nome": "Máscara que revela",
+   "categoria": "Rolagem",
+   "o_que_faz": "um círculo cresce e revela a camada de baixo",
+   "quando_usar": "antes e depois, o problema → a solução",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "mask",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/05-mask.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "ver_tambem": [
+    "pagina:hero:scroll-expansion-hero"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:faixas-que-montam",
+   "nome": "Faixas que se montam",
+   "categoria": "Rolagem",
+   "o_que_faz": "a imagem chega em tiras que se encaixam",
+   "quando_usar": "entrada da foto do expert ou do mockup principal",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "slats",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/06-slats.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   }
+  },
+  {
+   "codigo": "pagina:movimento:linha-do-tempo",
+   "nome": "Linha do tempo que se desenha",
+   "categoria": "Rolagem",
+   "o_que_faz": "o traço cresce e os marcos acendem",
+   "quando_usar": "história do dono, jornada do cliente, cronograma",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "timeline",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/07-timeline.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   }
+  },
+  {
+   "codigo": "pagina:movimento:objeto-que-gira",
+   "nome": "Objeto que gira",
+   "categoria": "Rolagem",
+   "o_que_faz": "a rolagem gira um objeto de 4 faces",
+   "quando_usar": "4 pilares, 4 etapas da jornada",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "cube",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/08-cube.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   }
+  },
+  {
+   "codigo": "pagina:movimento:cursor-com-atraso",
+   "nome": "Cursor com atraso",
+   "categoria": "Ponteiro",
+   "o_que_faz": "ponto + anel que chega depois",
+   "quando_usar": "páginas premium no computador",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "cursor",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/09-cursor.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "só no computador (no celular não tem ponteiro); evite em página de venda longa",
+   "ver_tambem": [
+    "pagina:texto-animado:morphing-cursor"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:rolagem-com-inercia",
+   "nome": "Rolagem com inércia",
+   "categoria": "Ponteiro",
+   "o_que_faz": "o conteúdo persegue a rolagem",
+   "quando_usar": "sites institucionais e portfólio",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "inertia",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/10-inertia.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "em página de venda, com cuidado (mexe na rolagem)",
+   "ver_tambem": [
+    "pagina:hero:smooth-scroll-hero"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:arrastar-e-soltar",
+   "nome": "Arrastar e deslizar",
+   "categoria": "Ponteiro",
+   "o_que_faz": "arrasta e continua com atrito",
+   "quando_usar": "carrossel de depoimentos ou prints no celular",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "drag",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/11-drag.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "ver_tambem": [
+    "pagina:beneficios:feature-carousel"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:holofote-no-ponteiro",
+   "nome": "Holofote no ponteiro",
+   "categoria": "Ponteiro",
+   "o_que_faz": "um brilho segue o mouse",
+   "quando_usar": "cards de vidro",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "spotlight",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/12-spotlight.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "só no computador (no celular não tem ponteiro)"
+  },
+  {
+   "codigo": "pagina:movimento:particulas-que-fogem",
+   "nome": "Partículas que fogem",
+   "categoria": "Ponteiro",
+   "o_que_faz": "pontos fogem do ponteiro e voltam",
+   "quando_usar": "fundo do hero de produto de tecnologia",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "escape",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/13-escape.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "só no computador (no celular não tem ponteiro); pesa no celular: no máximo 1 ou 2 desses por página",
+   "ver_tambem": [
+    "pagina:fundo:fluid-particles-background"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:botao-com-mola",
+   "nome": "Botão com mola",
+   "categoria": "Ponteiro",
+   "o_que_faz": "botão magnético com mola de verdade",
+   "quando_usar": "botão principal de compra (no computador)",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "elastic",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/14-elastic.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "só no computador (no celular não tem ponteiro)"
+  },
+  {
+   "codigo": "pagina:movimento:letras-embaralham",
+   "nome": "Embaralhar letras",
+   "categoria": "Texto por partes",
+   "o_que_faz": "as letras giram como painel de aeroporto",
+   "quando_usar": "palavra-chave de tecnologia, revelação do segredo",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "scramble",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/15-scramble.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "ver_tambem": [
+    "pagina:texto-animado:text-scramble"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:palavra-por-palavra",
+   "nome": "Revelar palavra por palavra",
+   "categoria": "Texto por partes",
+   "o_que_faz": "cada palavra entra com atraso",
+   "quando_usar": "headline do hero, frase de fechamento",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "wordReveal",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/16-wordReveal.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "ver_tambem": [
+    "pagina:texto-animado:blurred-stagger-text",
+    "pagina:texto-animado:text-reveal"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:palavra-que-alterna",
+   "nome": "Palavras que se alternam",
+   "categoria": "Texto por partes",
+   "o_que_faz": "a palavra troca dentro do título",
+   "quando_usar": "\"conversa no seu Instagram / WhatsApp / direct\"",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "rotWords",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/17-rotWords.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "ver_tambem": [
+    "pagina:texto-animado:text-rotate"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:odometro",
+   "nome": "Odômetro",
+   "categoria": "Texto por partes",
+   "o_que_faz": "os dígitos rolam até o número",
+   "quando_usar": "números de prova (R$ 21 mi+, 15 anos), preço",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "odometer",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/18-odometer.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "ver_tambem": [
+    "pagina:contador:number-flow",
+    "pagina:contador:sliding-number"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:contador-regressivo",
+   "nome": "Contador regressivo",
+   "categoria": "Texto por partes",
+   "o_que_faz": "conta o tempo até uma data",
+   "quando_usar": "fim do lote, fim do bônus",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "countdown",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/19-countdown.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "só com prazo real: contador falso é promessa falsa",
+   "ver_tambem": [
+    "pagina:contador:flip-countdown"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:lista-que-reordena",
+   "nome": "Lista que reordena",
+   "categoria": "Listas e layout",
+   "o_que_faz": "os itens deslizam ao trocar a ordem",
+   "quando_usar": "ranking, antes e depois de prioridade",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "flipList",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/20-flipList.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   }
+  },
+  {
+   "codigo": "pagina:movimento:filtro-de-galeria",
+   "nome": "Filtro de galeria",
+   "categoria": "Listas e layout",
+   "o_que_faz": "filtra e os itens deslizam para as vagas",
+   "quando_usar": "modelos por nicho, galeria de cases",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "flipFilter",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/21-flipFilter.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   }
+  },
+  {
+   "codigo": "pagina:movimento:janela-que-nasce-do-card",
+   "nome": "Janela que nasce do card",
+   "categoria": "Listas e layout",
+   "o_que_faz": "o modal abre a partir do card clicado",
+   "quando_usar": "detalhe de bônus, de módulo, de agente",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "morph",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/22-morph.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   }
+  },
+  {
+   "codigo": "pagina:movimento:paineis-que-cedem",
+   "nome": "Painéis que cedem espaço",
+   "categoria": "Listas e layout",
+   "o_que_faz": "um painel abre e os outros encolhem",
+   "quando_usar": "os 3 agentes no computador, planos",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "accordionH",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/23-accordionH.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "ver_tambem": [
+    "pagina:hero:interactive-image-accordion"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:carregar-no-fim",
+   "nome": "Carregar ao chegar no fim",
+   "categoria": "Listas e layout",
+   "o_que_faz": "itens novos entram no fim da lista",
+   "quando_usar": "mural de depoimentos e prints",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "infinite",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/24-infinite.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   }
+  },
+  {
+   "codigo": "pagina:movimento:barras-que-sobem",
+   "nome": "Gráfico de barras",
+   "categoria": "Dados",
+   "o_que_faz": "as barras sobem e o número conta",
+   "quando_usar": "comparativo com x sem, resultados",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "bars",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/25-bars.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   }
+  },
+  {
+   "codigo": "pagina:movimento:anel-de-progresso",
+   "nome": "Anel de progresso",
+   "categoria": "Dados",
+   "o_que_faz": "o círculo se completa",
+   "quando_usar": "garantia, % de resposta",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "ring",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/26-ring.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "ver_tambem": [
+    "pagina:contador:animated-circular-progress-bar"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:linha-que-se-desenha",
+   "nome": "Gráfico de linha",
+   "categoria": "Dados",
+   "o_que_faz": "a linha se desenha e os pontos aparecem",
+   "quando_usar": "evolução de faturamento ou leads",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "lineChart",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/27-lineChart.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   }
+  },
+  {
+   "codigo": "pagina:movimento:rede-de-pontos",
+   "nome": "Partículas conectadas",
+   "categoria": "Fundo vivo",
+   "o_que_faz": "pontos ligados por linhas",
+   "quando_usar": "fundo de cérebro/rede",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "net",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/28-net.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "pesa no celular: no máximo 1 ou 2 desses por página",
+   "ver_tambem": [
+    "pagina:fundo:constellation-grid"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:confete",
+   "nome": "Confete",
+   "categoria": "Fundo vivo",
+   "o_que_faz": "confete com física",
+   "quando_usar": "ao clicar em comprar, terminar um simulador ou marcar um checklist",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "confetti",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/29-confetti.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "ver_tambem": [
+    "pagina:captura:confetti"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:rastro-de-fluido",
+   "nome": "Rastro de fluido",
+   "categoria": "Fundo vivo",
+   "o_que_faz": "um rastro que some aos poucos",
+   "quando_usar": "fundo interativo de hero",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "trail",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/30-trail.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "só no computador (no celular não tem ponteiro); pesa no celular: no máximo 1 ou 2 desses por página"
+  },
+  {
+   "codigo": "pagina:movimento:malha-que-ondula",
+   "nome": "Malha que ondula",
+   "categoria": "Fundo vivo",
+   "o_que_faz": "grade em perspectiva ondulando",
+   "quando_usar": "fundo de seção de tecnologia ou dados",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "mesh",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/31-mesh.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "pesa no celular: no máximo 1 ou 2 desses por página",
+   "ver_tambem": [
+    "pagina:fundo:the-infinite-grid"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:viagem-nas-estrelas",
+   "nome": "Viagem pelas estrelas",
+   "categoria": "Fundo vivo",
+   "o_que_faz": "estrelas vindo na sua direção",
+   "quando_usar": "abertura, o futuro, revelação",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "stars",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/32-stars.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "pesa no celular: no máximo 1 ou 2 desses por página",
+   "ver_tambem": [
+    "pagina:fundo:space-background",
+    "pagina:fundo:warp-background"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:fundo-shader",
+   "nome": "Fundo com shader",
+   "categoria": "Fundo vivo",
+   "o_que_faz": "cor animada calculada pela placa de vídeo",
+   "quando_usar": "fundo do hero ou do fechamento",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "shader",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/33-shader.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "pesa no celular: no máximo 1 ou 2 desses por página",
+   "ver_tambem": [
+    "pagina:fundo:shader-animation",
+    "pagina:fundo:web-gl-shader"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:texto-de-particulas",
+   "nome": "Texto de partículas",
+   "categoria": "Fundo vivo",
+   "o_que_faz": "a palavra vira pontos vivos",
+   "quando_usar": "nome do produto no hero, revelação",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "particleText",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/34-particleText.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   },
+   "aviso": "pesa no celular: no máximo 1 ou 2 desses por página",
+   "ver_tambem": [
+    "pagina:texto-animado:particle-text-effect"
+   ]
+  },
+  {
+   "codigo": "pagina:movimento:transicao-entre-telas",
+   "nome": "Transição entre telas",
+   "categoria": "Troca de tela",
+   "o_que_faz": "passagem suave entre telas (View Transitions)",
+   "quando_usar": "funis de várias etapas, quiz, abas",
+   "estado": "testada",
+   "nivel": "aluno",
+   "efeito": "viewT",
+   "onde": ".claude/skills/pagina-foda/padrao/animacoes/efeitos/35-viewT.html",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado"
+   }
+  }
+ ]
+}

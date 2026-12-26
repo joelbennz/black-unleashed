@@ -1,0 +1,28 @@
+<!--
+  Efeito 14 · Botão com mola (Ponteiro e física)
+  Mola de verdade, com velocidade e amortecimento recalculados a cada quadro, em vez de uma curva pronta. Ele oscila e assenta sozinho.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.elastic(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="elastic">
+        <div class="vm-elastic-zone"><button class="vm-elastic">Me puxa</button></div>
+      </div>
+
+<script>
+/* 14 */ FX.elastic = function (box) {
+    var btn = box.querySelector(".vm-elastic");
+    var px = 0, py = 0, vx = 0, vy = 0, tx = 0, ty = 0, K = 0.14, D = 0.78;
+    pointer(box, function (x, y, on) {
+      if (!on) { tx = ty = 0; return; }
+      var r = btn.getBoundingClientRect(), b = box.getBoundingClientRect();
+      var dx = x - (r.left - b.left + r.width / 2), dy = y - (r.top - b.top + r.height / 2);
+      if (Math.hypot(dx, dy) < 130) { tx = dx * 0.4; ty = dy * 0.5; } else { tx = ty = 0; }
+    });
+    loop(box, function () {
+      vx = (vx + (tx - px) * K) * D; vy = (vy + (ty - py) * K) * D;
+      px += vx; py += vy;
+      btn.style.transform = "translate3d(" + px.toFixed(2) + "px," + py.toFixed(2) + "px,0) scale(" +
+        (1 + Math.min(Math.hypot(px, py) / 260, 0.14)).toFixed(3) + ")";
+    });
+  };
+// ligar: document.querySelectorAll('[data-fx="elastic"]').forEach(function (el) { FX.elastic(el, { replay: function () {} }); });
+</script>

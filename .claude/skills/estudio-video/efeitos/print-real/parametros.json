@@ -1,0 +1,72 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "print-real",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "entra": 0.2,
+    "d1": 1.2,
+    "d2": 2.6,
+    "zoom": 3.6,
+    "sai": 5.3
+  },
+  "midia": {
+    "print": {
+      "src": "$PRINT"
+    }
+  },
+  "rotulo": "print real · painel de vendas",
+  "destaques": [
+    {
+      "caixa": [
+        60,
+        300,
+        960,
+        230
+      ],
+      "palavra": "d1",
+      "rotulo": "faturamento do mês"
+    },
+    {
+      "caixa": [
+        60,
+        600,
+        470,
+        210
+      ],
+      "palavra": "d2",
+      "rotulo": "vendas",
+      "zoom_em": "zoom"
+    }
+  ],
+  "tampas": [
+    [
+      60,
+      1180,
+      600,
+      60
+    ]
+  ],
+  "escurecer": 0.55,
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra · uma chave por destaque · a chave do zoom (opcional) · sai (opcional)",
+    "midia.print": "o print REAL que a cena manda (png ou jpg). Sem ele a peça não monta: nada de print desenhado",
+    "tamanho_imagem": "opcional: [largura, altura] do print em px (o montador lê sozinho de png e jpg)",
+    "rotulo": "opcional: a linha pequena em cima do painel (de onde é o print)",
+    "destaques": "caixa [x, y, w, h] em px do PRINT ORIGINAL (abra o print e meça), palavra (chave de T), rotulo (opcional: etiqueta na cor de destaque), zoom_em (opcional: chave de T em que a câmera aproxima desse destaque)",
+    "tampas": "caixas [x, y, w, h] em px do print a cobrir (nome, e-mail, telefone, dado de terceiro). A cor sai do próprio print (amostrada ao lado da caixa); ou { caixa, cor: 'panel' | 'bg' | 'paper' } para usar uma cor da marca",
+    "escurecer": "0 a 1: quanto o resto do print escurece em volta do destaque ativo (0 = não escurece)",
+    "zoom_em": "opcional, alternativa: chave de T no nível de cima, com zoom_alvo = índice do destaque (padrão 0)",
+    "altura_max": "opcional: altura máxima do print na peça, em px de referência (padrão 900; largura máxima 772)",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "USO NORMAL: [x0, y0, x1, y1] do layout dividido (a pessoa desce e a peça fica na área de cima). Sem area, a peça se encaixa sozinha fora do rosto",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: tomba, contorno, escurece, zoom, sai (s)",
+    "escala_min": "opcional: a menor escala aceita (padrão 0,72). Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo, acima da legenda), nunca sobre a cabeça; as peças de altura flexível encurtam para caber"
+  }
+}

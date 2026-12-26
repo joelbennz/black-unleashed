@@ -1,0 +1,63 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "antes-depois",
+  "duracao": 7.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "entra": 0.2,
+    "a1": 0.9,
+    "a2": 1.8,
+    "virada": 3.0,
+    "d1": 3.8,
+    "d2": 4.7,
+    "sai": 6.3
+  },
+  "antes": {
+    "rotulo": "Antes",
+    "numeros": [
+      {
+        "valor": "8 horas",
+        "texto": "por vídeo editado",
+        "palavra": "a1"
+      },
+      {
+        "valor": "1 por semana",
+        "texto": "no ritmo de quem faz sozinho",
+        "palavra": "a2"
+      }
+    ]
+  },
+  "depois": {
+    "rotulo": "Hoje",
+    "numeros": [
+      {
+        "valor": "20 minutos",
+        "texto": "por vídeo editado",
+        "palavra": "d1"
+      },
+      {
+        "valor": "1 por dia",
+        "texto": "com a mesma pessoa",
+        "palavra": "d2"
+      }
+    ]
+  },
+  "palavra_virada": "virada",
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra · virada (a palavra em que o cartão gira) · uma chave por número (opcional) · sai (opcional)",
+    "antes / depois": "rotulo (o título do lado) e numeros[]: cada um { valor (o número como foi dito, com a unidade), texto (opcional, linha pequena), palavra (opcional: chave de T; sem ela, entram um atrás do outro) } ou só o texto do valor",
+    "palavra_virada": "a chave de T da virada (padrão 'virada'); deixe igual à chave usada em T",
+    "midia.antes / midia.depois": "opcional: imagem (ou quadro) de cada lado, em cima dos números. Sem mídia nos dois: só o painel com os números",
+    "cores": "antes em tons apagados (dim, ink2); depois com borda e título no destaque e números na cor numero",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "USO NORMAL: [x0, y0, x1, y1] do layout dividido (a pessoa desce e a peça fica na área de cima). Sem area, a peça se encaixa sozinha fora do rosto",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: cortina, numero, entre, gira, sai (s)",
+    "escala_min": "opcional: a menor escala aceita (padrão 0,72). Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo, acima da legenda), nunca sobre a cabeça; as peças de altura flexível encurtam para caber"
+  }
+}

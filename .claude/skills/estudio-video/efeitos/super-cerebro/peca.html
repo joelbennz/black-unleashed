@@ -1,0 +1,105 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- super-cerebro (Centro que aprende e espalha). Sobreposição 1080 x 1920 com alfa. O centro acende; dele saem linhas
+     que crescem até o lugar de cada item, e o item estoura na ponta da linha. Na palavra da ida, um ponto de luz sai
+     do item escolhido e corre até o centro, que pulsa e solta um anel. Na palavra da volta, pontos saem do centro
+     para todos os itens ao mesmo tempo e cada item pisca quando o ponto chega. Na saída, os itens recolhem pelas
+     linhas para o centro, e o centro apaga. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .sc { position: absolute; opacity: 0; }
+    .sc svg.sc-ln { position: absolute; left: 0; top: 0; overflow: visible; }
+    .sc-ln line { stroke: var(--destaque); stroke-width: 3; stroke-opacity: .35; stroke-linecap: round; }
+    .sc-ln .pt { fill: var(--destaque); opacity: 0; }
+    .sc-it { position: absolute; width: 120px; margin-left: -60px; text-align: center; opacity: 0; }
+    .sc-bola { width: 104px; height: 104px; margin: 0 auto; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: var(--panel); border: var(--fio) solid var(--line2); box-shadow: 0 10px 26px rgba(var(--bg-rgb), .6); }
+    .sc-it small { display: block; margin: 10px -40px 0; font: var(--w-rotulo) 21px/1.1 var(--f-rotulo), monospace; letter-spacing: .06em; color: var(--ink);
+      text-shadow: 0 2px 10px rgba(var(--bg-rgb), .95); }
+    .sc-cen { position: absolute; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 40%, var(--panel2), var(--bg)); border: 4px solid var(--destaque);
+      box-shadow: 0 0 60px rgba(var(--destaque-rgb), .5), inset 0 0 30px rgba(var(--destaque-rgb), .2); opacity: 0; }
+    .sc-cen b { font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo); font-size: 40px; line-height: 1; color: var(--ink); text-align: center; padding: 0 16px; }
+    .sc-rot { position: absolute; left: 0; right: 0; text-align: center; font: var(--w-rotulo) 24px/1 var(--f-rotulo), monospace; letter-spacing: .24em;
+      text-transform: uppercase; color: var(--destaque); opacity: 0; text-shadow: 0 2px 12px rgba(var(--bg-rgb), .95); }
+    .sc-anel { position: absolute; border-radius: 50%; border: 3px solid var(--destaque); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-sc" class="sc"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ acende: 0.35, linha: 0.3, entre: 0.06, ida: 0.45, volta: 0.45, recolhe: 0.4 }, P.ritmo);
+    const C = M.cores, LADO = 860;
+    const LIV = P.area ? FX.altLivre(LADO) : Math.max(FX.altLivre(LADO), (FX.BAIXO - Math.max(FX.R.queixo, FX.R.zona[3]) - 24) / FX.escalaMin());
+    const ALTO = Math.max(520, Math.min(LADO + 40, LIV));
+    // Raio horizontal fixo; o vertical encolhe com a altura livre (a roda vira elipse), e o centro acompanha.
+    const CX = LADO / 2, CY = (ALTO - 40) / 2, RAIO = 330, RY = Math.min(330, CY - 70), RC = Math.min(96, Math.max(66, RY * 0.42));
+    const box = FX.$("#" + ID + "-sc");
+    const itens = (P.itens || []).slice(0, 16);
+    const N = itens.length;
+    const cen = P.centro || {};
+    const pts = itens.map((_, i) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / N; return [CX + RAIO * Math.cos(a), CY + RY * Math.sin(a)]; });
+    // Ícone do centro: da biblioteca (padrão cerebro) ou o .svg/.png da marca em midia.centro; ou só texto.
+    const icoCentro = (P.midia || {}).centro || cen.icone || (cen.texto ? null : "cerebro");
+    box.innerHTML = `<svg class="sc-ln" width="${LADO}" height="${ALTO}" viewBox="0 0 ${LADO} ${ALTO}">
+        ${pts.map(([x, y]) => `<line x1="${CX}" y1="${CY}" x2="${x}" y2="${y}"/>`).join("")}
+        ${pts.map(() => `<circle class="pt" cx="${CX}" cy="${CY}" r="11"/>`).join("")}</svg>
+      <div class="sc-anel" style="left:${CX - RC}px;top:${CY - RC}px;width:${2 * RC}px;height:${2 * RC}px"></div>
+      <div class="sc-cen" style="left:${CX - RC}px;top:${CY - RC}px;width:${2 * RC}px;height:${2 * RC}px">${icoCentro ? FX.icone(icoCentro, C.destaque, Math.round(RC * 1.15)) : ""}${cen.texto ? `<b>${FX.esc(cen.texto)}</b>` : ""}</div>
+      ${cen.rotulo ? `<div class="sc-rot" style="top:${CY + RC + 22}px">${FX.esc(cen.rotulo)}</div>` : ""}
+      ${itens.map((it, i) => `<div class="sc-it" style="left:${pts[i][0]}px;top:${pts[i][1] - 52}px"><div class="sc-bola">${FX.icone(it.icone || "pessoa", FX.assunto(it.assunto, i), 58)}</div>${it.rotulo ? `<small>${FX.esc(it.rotulo)}</small>` : ""}</div>`).join("")}`;
+    FX.poe(box, LADO, ALTO, P.lugar);
+
+    const tE = FX.nP("entra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.recolhe - 0.1), DUR - RITMO.recolhe - 2 / 30);
+    const cenEl = box.querySelector(".sc-cen"), anel = box.querySelector(".sc-anel"), rot = box.querySelector(".sc-rot");
+    const linhas = [...box.querySelectorAll(".sc-ln line")], pontos = [...box.querySelectorAll(".sc-ln .pt")], els = [...box.querySelectorAll(".sc-it")];
+    tl.set(box, { opacity: 1 }, tE);
+    FX.ft(tl, cenEl, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: RITMO.acende, ease: "back.out(2)" }, tE);
+    if (rot) FX.ft(tl, rot, { opacity: 0 }, { opacity: 1, duration: 0.25 }, tE + RITMO.acende);
+    // Entrada: as linhas crescem do centro até cada item, e o item estoura na ponta.
+    const tL = FX.tOu(P.palavra_itens, null) != null ? FX.nP(P.palavra_itens) : tE + RITMO.acende * 0.6;
+    linhas.forEach((ln, i) => {
+      const L = Math.hypot(pts[i][0] - CX, pts[i][1] - CY);
+      ln.style.strokeDasharray = L;
+      const t0 = tL + i * RITMO.entre;
+      FX.ft(tl, ln, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: RITMO.linha, ease: "power2.out" }, t0);
+      FX.ft(tl, els[i], { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, t0 + RITMO.linha * 0.8);
+    });
+    const pulsa = (t) => {
+      FX.ft(tl, cenEl, { scale: 1 }, { scale: 1.15, duration: 0.13, yoyo: true, repeat: 1, ease: "power2.out" }, t);
+      FX.ft(tl, anel, { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 1.9, duration: 0.6, ease: "power2.out" }, t);
+    };
+    // Ida: um ponto sai do item escolhido e corre até o centro.
+    if (P.ida && N) {
+      const k = Math.min(N - 1, P.ida.de || 0), t0 = FX.nP(P.ida.palavra);
+      FX.ft(tl, els[k], { scale: 1 }, { scale: 1.25, duration: 0.15, yoyo: true, repeat: 1 }, t0);
+      FX.ft(tl, linhas[k], { strokeOpacity: 0.35 }, { strokeOpacity: 1, duration: 0.15 }, t0);
+      FX.ft(tl, pontos[k], { attr: { cx: pts[k][0], cy: pts[k][1] }, opacity: 1 }, { attr: { cx: CX, cy: CY }, duration: RITMO.ida, ease: "power2.in" }, t0 + 0.05);
+      tl.set(pontos[k], { opacity: 0 }, t0 + 0.05 + RITMO.ida);
+      pulsa(t0 + 0.05 + RITMO.ida);
+    }
+    // Volta: pontos saem do centro para todos; cada item pisca quando o ponto chega.
+    if (P.volta_para_todos) {
+      const t0 = FX.nP(P.volta_para_todos.palavra);
+      pulsa(t0);
+      pontos.forEach((p, i) => {
+        FX.ft(tl, p, { attr: { cx: CX, cy: CY }, opacity: 1 }, { attr: { cx: pts[i][0], cy: pts[i][1] }, duration: RITMO.volta, ease: "power2.out" }, t0 + 0.1);
+        tl.set(p, { opacity: 0 }, t0 + 0.1 + RITMO.volta);
+        FX.ft(tl, linhas[i], { strokeOpacity: 0.35 }, { strokeOpacity: 0.9, duration: 0.2 }, t0 + 0.1);
+        FX.ft(tl, els[i], { scale: 1 }, { scale: 1.2, duration: 0.12, yoyo: true, repeat: 1 }, t0 + 0.1 + RITMO.volta);
+      });
+    }
+    // Saída: os itens recolhem pelas linhas para o centro e tudo apaga junto.
+    els.forEach((el, i) => tl.to(el, { x: CX - pts[i][0], y: CY - pts[i][1], scale: 0.2, opacity: 0, duration: RITMO.recolhe, ease: "power3.in" }, tS));
+    tl.to([...linhas, cenEl, rot].filter(Boolean), { opacity: 0, duration: RITMO.recolhe, ease: "power2.in" }, tS + 0.05);
+    tl.set(box, { opacity: 0 }, tS + RITMO.recolhe + 0.07);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,43 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "quadro-estilhaca",
+  "duracao": 5.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": false },
+  "T": { "racha": 1.0, "soco": 2.6 },
+  "midia": {
+    "bruto": { "src": "$BRUTO", "de": 0 },
+    "estilhaco": { "src": "$P/pecas/estilhaca/<id>/estilhaco.webm", "copia": true }
+  },
+  "pecas": 22,
+  "semente": 35,
+  "rosto": "$ROSTO",
+  "trilha_rosto": "$TRILHA",
+  "precisa": {
+    "_de_onde": "ESPEC §35, Riscos (tempo, movimento) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": { "entra": ["aberto", "medio"], "olhar": ["close"] },
+    "camera": { "entra": ["parada"], "olhar": ["balanca"] },
+    "parede": null,
+    "recorte": false,
+    "material": ["duas palavras da fala: a da rachadura e a do soco, com pelo menos meio segundo entre elas"],
+    "motivos": {
+      "rosto": "sem rosto: a peça inteira do rosto não tem onde ficar",
+      "enquadramento:close": "close: a peça do rosto toma quase a tela e o quadro quase não racha; confira na folha",
+      "enquadramento:colado": "rosto ocupando a tela: a peça do rosto cobre tudo, não há quadro para rachar",
+      "camera:balanca": "câmera na mão: as peças mostram o balanço do quadro por inteiro; só entra se balançar pouco",
+      "camera:anda": "câmera andando ou zoom com o quadro rachado: não entra"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: racha (as rachaduras abrem, com um tranco) e soco (tudo estilhaça para fora). As duas obrigatórias, com pelo menos 0,5 s entre elas; os mesmos valores vão ao pré-render",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho; o pré-render usa o mesmo corte)",
+    "midia.estilhaco": "o .webm do pré-render: `node _base/estilhaca_prerender.mjs --params <cena>.json --marca $P/marca.json --saida $P/pecas/estilhaca/<id>`. 'copia': true o usa como veio (sem reencodar)",
+    "pecas": "opcional: quantas peças (padrão 22). Mais peças = pedaços menores",
+    "semente": "opcional: semente das rachaduras (padrão 35): a mesma semente dá o mesmo desenho, sempre",
+    "impacto": "opcional: [x, y] de onde as rachaduras irradiam (padrão: o centro do rosto; a peça do rosto fica inteira)",
+    "rosto": "o trecho da cena no rosto.json (a caixa vira a peça do rosto)",
+    "trilha_rosto": "opcional: [[t, cx, cy, w], ...] de `_base/trilha.py` (tempo da cena); a peça do rosto anda com a pessoa até o soco",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: abre, tranco, amorte, fresta (pré-render) · entra, fundo, solta, claro, intervalo_min (efeito.html)"
+  }
+}

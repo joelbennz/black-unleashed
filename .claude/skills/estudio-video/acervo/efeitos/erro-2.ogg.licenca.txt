@@ -1,0 +1,14 @@
+arquivo: erro-2.ogg
+papel: erro
+duracao_s: 0.1
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/interface-sounds
+download: https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip
+pacote: Interface Sounds 1.0
+texto_da_licenca_na_fonte: License: (Creative Commons Zero, CC0) This content is free to use in personal, educational and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-interface-sounds-License.txt
+nome_original: error_004.ogg
+sha256: 0b574cea597d96507e782ae9764f88482ce49f46e931e57054bf7150047f2d69
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-campo="titulo_pagina">Evento online e gratuito · 3 aulas ao vivo</title>
+    <meta name="robots" content="noindex">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&family=Teko:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Captura de evento (3 aulas ao vivo)
+   Página de captura escura, em vermelho-vinho, para evento online gratuito de 3 dias:
+   formulário logo no topo, linha do tempo das aulas, para quem é, crachás dos professores e fechamento.
+
+   Tokens:      cores (vermelho de destaque = cor_principal; verde do botão = cor_botao e cor_botao_escuro;
+                vinhos do fundo), fontes (Teko nos títulos, Barlow no texto), escala de texto, espaçamento,
+                raios, sombras, movimento
+   Componentes: .botao (verde com brilho), .logo-evento, .info-evento (data, horário e selo "ao vivo"), .selo-vivo,
+                .campo (inputs), .formulario, .titulo-secao, .etiqueta (dia | horário, borda dupla),
+                .card-aula, .cena (ilustração animada da capa de cada aula), .lista-check, .cracha (card de professor), .hero__fundo (foto de fundo do topo, versão celular e computador),
+                .faixa (listras diagonais entre seções)
+   Seções:      .hero (topo com foto de fundo: texto + formulário à esquerda no computador, abaixo do rosto no celular), .aprender (linha do tempo), .publico (para quem é),
+                .professores, .fechamento, .rodape
+   Animações:   entrada desfocada ao chegar na tela ([data-entrada], [data-entrada-grupo]),
+                crachás que endireitam e crescem no hover (.cracha), brilho do card da aula no hover,
+                linha do tempo que cresce com a rolagem, com ponta brilhante (.linha-tempo, --p); os cards das aulas
+                entram desfocados pela esquerda/direita quando chegam na tela ([data-entrada]),
+                cenas das aulas em loop, pausadas fora da tela ([data-cena]):
+                  dia 1 · diagnóstico: varredura no painel, barras enchem e o alerta acende no gargalo (.cena--diagnostico)
+                  dia 2 · a virada: barras caem e voltam a subir, selo "a virada" aparece (.cena--virada)
+                  dia 3 · o plano: passos do checklist aparecem um a um ([data-sequencia], .cena--plano)
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores · o aluno troca cor_principal, cor_botao e cor_botao_escuro */
+    --cor-principal: #e4152d;                 /* data-campo="cor_principal": selo "ao vivo", destaques do texto, borda das fotos, linha do tempo */
+    --cor-botao: #00a35d;                     /* data-campo="cor_botao": meio do degradê do botão e brilho */
+    --cor-botao-escuro: #0b693d;              /* data-campo="cor_botao_escuro": pontas do degradê do botão */
+    --cor-sobre-botao: #fff;                  /* texto em cima do botão */
+
+    --cor-vermelho: #680101;                  /* luz vermelha dos fundos, sombras dos cards */
+    --cor-vermelho-vivo: #960000;             /* ponto de luz dentro do card da aula */
+    --cor-vinho: #1d0001;                     /* fundo dos degradês, rodapé */
+    --cor-vinho-listra: #290001;              /* listra escura da faixa */
+    --cor-fundo: #1b1c22;                     /* fundo geral (seções neutras) */
+    --cor-fundo-hero: #120403;                /* fundo do topo */
+    --cor-fundo-caixa: #0c0c0c;               /* caixa "para quem é" e crachás */
+    --cor-campo: #1b1b1b;                     /* fundo dos campos do formulário */
+
+    --cor-texto: #fff;
+    --cor-texto-suave: #c7c7c6;               /* parágrafos do topo e do fechamento */
+    --cor-texto-apagado: #a3a3a3;             /* textos dos cards, lista "não é para você" */
+    --cor-etiqueta: #dbdada;                  /* texto da etiqueta dia | horário */
+
+    --cor-borda: #2c2c2c;                     /* campos, divisórias */
+    --cor-borda-card: rgb(80 51 51 / 0.48);   /* borda do card da aula */
+    --cor-borda-cracha: rgb(56 56 56 / 0.67); /* borda do crachá */
+    --cor-borda-etiqueta: rgb(129 129 129 / 0.22);
+
+    /* Fontes */
+    --fonte-titulo: "Teko", "Arial Narrow", sans-serif;
+    --fonte-texto: "Barlow", Arial, sans-serif;
+
+    /* Tamanhos de texto (celular → computador) */
+    --fs-logo:     clamp(2rem, 1.75rem + 1vw, 2.5rem);          /* 32 → 40   logo em texto do evento (topo e fechamento) */
+    --fs-h1:       clamp(2.375rem, 1.9rem + 2vw, 3rem);         /* 38 → 48   título do topo */
+    --fs-h2:       clamp(2.375rem, 1.7rem + 2.8vw, 3.5rem);     /* 38 → 56   título de seção */
+    --fs-h3:       clamp(1.75rem, 1.5rem + 1vw, 2.25rem);       /* 28 → 36   nome do professor */
+    --fs-data:     1.75rem;                                     /* 28        data do card (25/MAR) */
+    --fs-lead:     clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);   /* 17 → 19   texto do topo, lista "para quem é" */
+    --fs-card:     clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);      /* 20 → 24   título do card da aula, título das colunas */
+    --fs-corpo:    1rem;                                        /* 16        texto corrido */
+    --fs-botao:    1.0625rem;                                   /* 17        botões e campos */
+    --fs-pequeno:  0.875rem;
+    --fs-cena:     clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);   /* 12 → 14   textos dentro das cenas das aulas */                                    /* 14        etiquetas, rodapé */
+
+    --lh-titulo: 1;
+    --lh-lead: 1.35;
+    --lh-corpo: 1.5;
+    --ls-titulo: -0.01em;
+    --ls-etiqueta: 0.06em;
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+    --esp-8: 4rem;     /* 64 */
+
+    --secao-y: clamp(4rem, 2.8rem + 3vw, 5.5rem);    /* 64 → 88: em cima e embaixo de cada seção */
+    --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);   /* 16 → 40: margem lateral */
+    --container: 66rem;                              /* 1056: linha do tempo, professores */
+    --container-estreito: 30rem;                     /* 480: coluna do topo e do fechamento */
+    --container-medio: 52rem;                        /* 832: caixa "para quem é" */
+    --faixa-altura: 1.5rem;                          /* 24: faixa listrada entre seções */
+    --linha-tempo: 4px;                              /* espessura da linha do tempo */
+    --ponta-tamanho: 1.5rem;                         /* 24: brilho na ponta da linha do tempo enquanto ela cresce */
+    --foto-cracha: 9rem;                             /* 144: foto redonda do crachá */
+    --hero-respiro-foto: 14vw;                       /* celular: quanto o texto do topo desce para deixar o rosto da foto livre */
+    --aula-desnivel: 14rem;                          /* 224: quanto um card sobe em relação ao fim do anterior na linha do tempo (computador) */
+
+    /* Raios */
+    --raio: 5px;              /* campos e botão do formulário */
+    --raio-card: 8px;         /* cards, botões soltos */
+    --raio-secao: 50px;       /* caixa da seção "para quem é" no computador */
+    --raio-pilula: 999px;
+
+    /* Sombras */
+    --sombra-botao: 0 0 1px 2px color-mix(in srgb, var(--cor-botao) 88%, transparent),
+                    0 0 28px color-mix(in srgb, var(--cor-botao) 35%, transparent);
+    --sombra-card: 0 87px 74px -67px var(--cor-vermelho);
+    --sombra-card-hover: 0 0 84px -22px var(--cor-vermelho);
+    --sombra-cracha: 0 24px 48px rgb(0 0 0 / 0.45);
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-lenta: 450ms;
+    --dur-entrada: 700ms;
+    --dur-cena: 5s;                  /* ciclo das cenas animadas dos dias 1 e 2 */
+    --dur-cena-passo: 250ms;         /* atraso entre uma barra e a próxima na cena do dia 2 */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 3rem;
+    --desfoque: 10px;
+
+    --botao-altura: 3.5rem;   /* 56 */
+    --campo-altura: 3.25rem;  /* 52 */
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }   /* sem rolagem lateral: no html e no body (só no body, o celular ainda afasta o zoom) */
+body {
+    margin: 0;
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+h1, h2, h3, p, ul { margin: 0; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+ul { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+strong { color: var(--cor-texto); font-weight: 700; }
+:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 3px; }
+
+.secao { position: relative; padding-block: var(--secao-y); }
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.container--estreito { max-width: calc(var(--container-estreito) + var(--gutter) * 2); }
+.container--medio { max-width: calc(var(--container-medio) + var(--gutter) * 2); }
+.destaque { color: var(--cor-principal); }
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Botão verde com brilho (usado no formulário, em "para quem é" e no fechamento) --- */
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--botao-altura);
+    padding: var(--esp-3) var(--esp-6);
+    border: 1px solid color-mix(in srgb, var(--cor-botao-escuro) 70%, var(--cor-botao));
+    border-radius: var(--raio-card);
+    background: linear-gradient(90deg, var(--cor-botao-escuro), var(--cor-botao), var(--cor-botao-escuro));
+    background-size: 200% 100%;
+    box-shadow: var(--sombra-botao);
+    color: var(--cor-sobre-botao);
+    font: 700 var(--fs-botao)/1.2 var(--fonte-texto);
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform var(--dur-rapida) var(--ease), filter var(--dur-rapida) var(--ease), background-position var(--dur-lenta) var(--ease);
+}
+.botao:hover { filter: brightness(1.1); background-position: 100% 0; }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline-color: var(--cor-texto); }
+.botao--largo { width: 100%; border-radius: var(--raio); }
+
+/* --- Informações do evento (topo e fechamento) --- */
+.info-evento { display: grid; gap: var(--esp-1); color: var(--cor-texto-suave); letter-spacing: -0.02em; }
+.info-evento__linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-1) var(--esp-2); }
+.info-evento__linha svg { width: 1.1875rem; height: 1.1875rem; flex: none; color: var(--cor-principal); }
+.info-evento--centro .info-evento__linha { justify-content: center; }
+
+/* --- Selo "ao vivo" (dentro da info do evento) --- */
+.selo-vivo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-1);
+    padding: 0 var(--esp-2);
+    border: 1px solid var(--cor-principal);
+    border-radius: 4px;
+    color: var(--cor-texto);
+    font-weight: 700;
+}
+.selo-vivo::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cor-principal); }
+
+/* --- Campos do formulário (usado no topo) --- */
+.campo {
+    width: 100%;
+    min-height: var(--campo-altura);
+    padding: var(--esp-3) var(--esp-4);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-campo);
+    color: var(--cor-texto);
+    font: 400 var(--fs-botao)/1.4 var(--fonte-texto);
+    letter-spacing: -0.03em;
+    transition: border-color var(--dur) var(--ease);
+}
+.campo::placeholder { color: var(--cor-texto-apagado); opacity: 1; }
+.campo:hover { border-color: color-mix(in srgb, var(--cor-borda) 50%, var(--cor-texto-apagado)); }
+.campo:focus { outline: none; border-color: var(--cor-principal); }
+
+/* --- Formulário (usado no topo) --- */
+.formulario { display: grid; gap: var(--esp-3); }
+.formulario__grade { display: grid; gap: var(--esp-3); }
+.formulario__rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.formulario__retorno { min-height: 1.5em; color: var(--cor-botao); font-weight: 700; text-align: center; }
+.formulario .botao { margin-top: var(--esp-2); }
+
+/* --- Título de seção (usado em todas as seções do meio) --- */
+.titulo-secao {
+    font-family: var(--fonte-titulo);
+    font-size: var(--fs-h2);
+    line-height: var(--lh-titulo);
+    letter-spacing: var(--ls-titulo);
+    text-align: center;
+    text-transform: uppercase;
+    margin-inline: auto;
+}
+
+/* --- Etiqueta "dia | horário", borda dupla (usada nos cards das aulas) --- */
+.etiqueta {
+    display: inline-block;
+    padding: var(--esp-1) var(--esp-3);
+    border: 4px double var(--cor-borda-etiqueta);
+    border-radius: 4px;
+    background: linear-gradient(146deg, rgb(46 46 46 / 0.07), rgb(226 226 226 / 0.11));
+    color: var(--cor-etiqueta);
+    font-size: var(--fs-pequeno);
+    font-weight: 700;
+    letter-spacing: var(--ls-etiqueta);
+    text-transform: uppercase;
+}
+.etiqueta .destaque { color: var(--cor-principal); }
+
+/* --- Card da aula (usado na linha do tempo) --- */
+.card-aula {
+    position: relative;
+    display: grid;
+    gap: var(--esp-4);
+    padding: var(--esp-4) var(--esp-4) var(--esp-6);
+    border: 1px solid var(--cor-borda-card);
+    border-radius: var(--raio-card);
+    background:
+        radial-gradient(at bottom left, var(--cor-vermelho-vivo) 0%, transparent 20%),
+        radial-gradient(at bottom left, var(--cor-vermelho) 0%, var(--cor-vinho) 41%);
+    box-shadow: var(--sombra-card);
+    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.card-aula:hover { border-color: var(--cor-vermelho); box-shadow: var(--sombra-card), var(--sombra-card-hover); }
+.card-aula__capa { aspect-ratio: 16 / 9; border-radius: calc(var(--raio-card) - 2px); }
+.card-aula__topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-2); }
+.card-aula__data {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    font-family: var(--fonte-titulo);
+    font-size: var(--fs-data);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.card-aula__data svg { width: 1.75rem; height: 1.25rem; flex: none; color: var(--cor-principal); }
+.card-aula__titulo { font-size: var(--fs-card); font-weight: 700; line-height: var(--lh-lead); }
+.card-aula__titulo .destaque { display: block; font-size: var(--fs-corpo); letter-spacing: var(--ls-etiqueta); }
+.card-aula__texto { display: grid; gap: var(--esp-3); color: var(--cor-texto-apagado); }
+
+/* --- Lista com ícone (usada em "para quem é") --- */
+.lista-check { display: grid; }
+.lista-check li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: var(--esp-3);
+    padding-block: var(--esp-4);
+    border-bottom: 1px solid var(--cor-borda);
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+}
+.lista-check li:last-child { border-bottom: 0; }
+.lista-check svg { width: 1.25rem; height: 1.25rem; margin-top: 0.15em; }
+.lista-check--sim svg { color: var(--cor-botao); }
+.lista-check--nao li { color: var(--cor-texto-apagado); }
+.lista-check--nao svg { color: var(--cor-principal); }
+
+/* --- Crachá de professor (usado em professores) --- */
+.cracha {
+    --giro: -4deg;
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--esp-4);
+    padding: var(--esp-7) var(--esp-5) var(--esp-5);
+    border: 1px solid var(--cor-borda-cracha);
+    border-radius: var(--raio-card);
+    background: var(--cor-fundo-caixa);
+    box-shadow: var(--sombra-cracha);
+    text-align: center;
+    transform: rotate(var(--giro));
+    transition: transform var(--dur-lenta) var(--ease), border-color var(--dur) var(--ease);
+}
+.cracha:nth-child(2) { --giro: 1deg; }
+.cracha:nth-child(3) { --giro: -2deg; }
+.cracha:hover { transform: rotate(0) scale(1.05); border-color: var(--cor-vermelho); z-index: 1; }
+/* furo do cordão, no topo do crachá */
+.cracha::before {
+    content: "";
+    position: absolute;
+    top: var(--esp-4);
+    left: 50%;
+    width: 3rem;
+    height: 0.5rem;
+    border-radius: var(--raio-pilula);
+    background: var(--cor-fundo);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.8);
+    transform: translateX(-50%);
+}
+.cracha__foto {
+    width: var(--foto-cracha);
+    aspect-ratio: 1;
+    border: 2px dotted var(--cor-principal);
+    border-radius: 50%;
+    padding: var(--esp-1);
+    background-clip: content-box;
+    object-fit: cover;
+}
+.cracha__nome { font-family: var(--fonte-titulo); font-size: var(--fs-h3); line-height: 1; }
+.cracha__bio { color: var(--cor-texto-apagado); }
+.cracha__codigo { width: 80%; color: var(--cor-texto); opacity: 0.12; }
+
+/* --- Cena animada da capa da aula (usada nos 3 cards da linha do tempo) ---
+   Ilustração em HTML/CSS no lugar de uma imagem. O estado final fica no CSS base:
+   sem JS ou com movimento reduzido, a cena aparece pronta e parada. */
+.cena {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    align-content: center;
+    padding: var(--esp-3) var(--esp-4);
+    border: 1px solid var(--cor-borda-card);
+    background:
+        radial-gradient(at 100% 0%, color-mix(in srgb, var(--cor-vermelho) 45%, transparent), transparent 60%),
+        linear-gradient(160deg, #160203, var(--cor-vinho));
+    font-size: var(--fs-cena);
+    line-height: 1.2;
+}
+.cena__topo { position: absolute; top: var(--esp-3); left: var(--esp-4); right: var(--esp-4); display: flex; justify-content: space-between; align-items: center; gap: var(--esp-2); }
+.cena__rotulo { color: var(--cor-texto-apagado); font-weight: 700; letter-spacing: var(--ls-etiqueta); text-transform: uppercase; }
+.cena__selo { padding: 2px var(--esp-2); border-radius: var(--raio-pilula); font-weight: 700; white-space: nowrap; }
+.cena__selo--alerta { border: 1px solid var(--cor-principal); background: color-mix(in srgb, var(--cor-principal) 18%, transparent); color: var(--cor-texto); }
+.cena__selo--ok { border: 1px solid var(--cor-botao); background: color-mix(in srgb, var(--cor-botao) 18%, transparent); color: var(--cor-texto); }
+
+/* dia 1 · diagnóstico */
+.cena--diagnostico .cena__metricas { display: grid; gap: var(--esp-2); margin-top: var(--esp-5); }
+.cena__metrica { display: grid; grid-template-columns: 6.5em 1fr; align-items: center; gap: var(--esp-2); color: var(--cor-texto-suave); }
+.cena__trilho { height: 0.5rem; border-radius: var(--raio-pilula); background: rgb(255 255 255 / 0.08); overflow: hidden; }
+.cena__trilho::before { content: ""; display: block; height: 100%; border-radius: inherit; background: var(--cor-botao); transform-origin: left; transform: scaleX(var(--v)); }
+.cena__metrica--alerta { color: var(--cor-texto); font-weight: 700; }
+.cena__metrica--alerta .cena__trilho::before { background: var(--cor-principal); }
+.cena__varredura {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent 0, color-mix(in srgb, var(--cor-principal) 22%, transparent) 85%, var(--cor-principal) 85.5%, transparent 87%);
+    opacity: 0;
+}
+
+/* dia 2 · a virada */
+.cena__grafico { display: flex; align-items: flex-end; gap: 6%; height: 7em; margin-top: var(--esp-5); padding-inline: 4%; border-bottom: 1px solid var(--cor-borda); }
+.cena__barra { flex: 1; height: 100%; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--cor-principal) 55%, var(--cor-vinho)); transform-origin: bottom; transform: scaleY(var(--h)); }
+.cena__barra--sobe { background: var(--cor-botao); }
+
+/* dia 3 · o plano */
+.cena__passos { display: grid; gap: var(--esp-2); margin-top: var(--esp-5); padding: 0; list-style: none; counter-reset: passo; }
+.cena__passo { display: flex; align-items: center; gap: var(--esp-2); color: var(--cor-texto-suave); }
+.cena__passo svg { width: 1.25em; height: 1.25em; flex: none; color: var(--cor-botao); }
+
+/* --- Faixa listrada (entre o topo e as aulas, e antes do fechamento) --- */
+.faixa {
+    height: var(--faixa-altura);
+    background: repeating-linear-gradient(45deg, var(--cor-vinho-listra) 0 30px, var(--cor-vermelho) 30px 60px);
+}
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Hero (topo + formulário, com foto de fundo) --- */
+.hero { overflow: hidden; isolation: isolate; background: var(--cor-fundo-hero); }
+.hero__fundo {                          /* foto de fundo. Celular: no topo, esmaecendo para o fundo; o texto entra por cima da parte de baixo */
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center top;
+    -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+}
+.hero__grade { display: grid; }
+.hero__conteudo { display: grid; gap: var(--esp-5); max-width: var(--container-estreito); padding-top: var(--hero-respiro-foto); }
+/* (logo em texto do evento: componente .logo-evento, usado no topo e no fechamento) */
+.logo-evento {
+    font-family: var(--fonte-titulo);
+    font-size: var(--fs-logo);
+    line-height: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+}
+.logo-evento span { display: block; color: var(--cor-principal); }
+.hero__divisor { height: 1px; border: 0; margin: 0; background: var(--cor-borda); }
+.hero__titulo { font-family: var(--fonte-titulo); font-size: var(--fs-h1); line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); text-transform: uppercase; }
+.hero__texto { color: var(--cor-texto-suave); font-size: var(--fs-lead); line-height: var(--lh-lead); letter-spacing: -0.02em; }
+
+/* --- O que você vai aprender (linha do tempo) --- */
+.aprender .titulo-secao { margin-bottom: var(--esp-7); }
+.linha-tempo { position: relative; display: grid; gap: var(--esp-6); padding-left: var(--esp-6); }
+.linha-tempo::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--linha-tempo) / -2 + var(--esp-2));
+    width: var(--linha-tempo);
+    border-radius: var(--raio-pilula);
+    background: linear-gradient(to bottom, transparent, var(--cor-principal) 8%, var(--cor-principal) 92%, transparent);
+    opacity: 0.6;
+    transform-origin: top;
+    scale: 1 var(--p, 1);            /* cresce de cima para baixo com a rolagem (bloco "Linha do tempo" no script) */
+}
+/* ponta brilhante que desce junto com a linha enquanto ela cresce */
+.linha-tempo::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--esp-2);              /* mesmo centro da linha */
+    width: var(--ponta-tamanho);
+    transform: translateX(-50%);
+    translate: 0 calc(var(--p, 1) * 100% - var(--ponta-tamanho) / 2);
+    background: radial-gradient(circle at 50% calc(var(--ponta-tamanho) / 2), var(--cor-texto) 0 2px, var(--cor-principal) 3px 5px, color-mix(in srgb, var(--cor-principal) 35%, transparent) 6px, transparent 70%) no-repeat 0 0 / 100% var(--ponta-tamanho);
+    opacity: var(--ponta, 0);
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease);
+}
+
+/* --- Para quem é --- */
+.publico {
+    background: radial-gradient(circle at 50% 40%, var(--cor-vermelho) 0%, var(--cor-vinho) 80%);
+}
+.publico .titulo-secao { margin-bottom: var(--esp-6); }
+.publico__caixa {
+    display: grid;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-card);
+    background: color-mix(in srgb, var(--cor-fundo-caixa) 92%, transparent);
+}
+.publico__coluna { padding: var(--esp-5); }
+.publico__coluna + .publico__coluna { border-top: 1px solid var(--cor-borda); }
+.publico__subtitulo { margin-bottom: var(--esp-2); font-size: var(--fs-card); font-weight: 700; line-height: 1; text-transform: uppercase; }
+.publico__subtitulo--nao { color: var(--cor-texto-apagado); }
+.publico__cta { display: flex; justify-content: center; margin-top: var(--esp-6); }
+
+/* --- Professores --- */
+.professores__intro { max-width: 40rem; margin: var(--esp-4) auto var(--esp-8); color: var(--cor-texto-suave); font-size: var(--fs-lead); line-height: var(--lh-lead); text-align: center; }
+.professores__grade { display: grid; gap: var(--esp-7); max-width: 22rem; margin-inline: auto; }
+
+/* --- Fechamento --- */
+.fechamento {
+    background:
+        repeating-linear-gradient(90deg, transparent 0 22px, rgb(150 0 0 / 0.07) 22px 26px, transparent 26px 41px, rgb(150 0 0 / 0.05) 41px 47px),
+        radial-gradient(at 0% 50%, var(--cor-vermelho) 0%, var(--cor-vinho) 62%);
+    text-align: center;
+}
+.fechamento .container { display: grid; justify-items: center; gap: var(--esp-5); }
+.fechamento__titulo { font-family: var(--fonte-titulo); font-size: var(--fs-h2); line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); text-transform: uppercase; }
+.fechamento__chamada { color: var(--cor-texto-suave); font-size: var(--fs-lead); }
+.fechamento__selo { font-weight: 700; letter-spacing: var(--ls-etiqueta); text-transform: uppercase; }
+
+/* --- Rodapé --- */
+.rodape { padding-block: var(--esp-6); background: var(--cor-vinho); color: var(--cor-texto-apagado); font-size: var(--fs-pequeno); text-align: center; }
+.rodape .container { display: grid; justify-items: center; gap: var(--esp-3); }
+.rodape__marca { color: var(--cor-texto); font-family: var(--fonte-titulo); font-size: 1.75rem; line-height: 1; text-transform: uppercase; }
+
+/* --- Computador e tablet --- */
+@media (min-width: 768px) {
+    .formulario__grade { grid-template-columns: 1fr 1fr; }
+    .card-aula { padding: var(--esp-5) var(--esp-5) var(--esp-6); }
+    .publico { margin-inline: var(--gutter); border-radius: var(--raio-secao); }
+    .publico__caixa { grid-template-columns: 1fr 1fr; }
+    .publico__coluna { padding: var(--esp-6); }
+    .publico__coluna + .publico__coluna { border-top: 0; border-left: 1px solid var(--cor-borda); }
+    .professores__grade { grid-template-columns: repeat(3, 1fr); gap: var(--esp-5); max-width: none; }
+}
+@media (min-width: 1024px) {
+    /* topo em duas colunas: texto e formulário à esquerda, imagem à direita */
+    /* topo: foto ocupa a seção inteira, metade esquerda escura livre para o texto */
+    .hero { display: flex; align-items: center; min-height: min(100svh, 56rem); }
+    .hero__grade { width: 100%; }
+    .hero__conteudo { padding-top: 0; }
+    /* escurece a metade esquerda por cima da foto, para o texto ficar legível em qualquer largura */
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, var(--cor-fundo-hero) 0%, color-mix(in srgb, var(--cor-fundo-hero) 75%, transparent) 35%, transparent 60%);
+    }
+    .hero__fundo {
+        height: 100%;
+        aspect-ratio: auto;
+        object-position: 50% center;      /* recorte central: a pessoa fica do meio para a direita, longe do formulário */
+        -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent 100%);
+        mask-image: linear-gradient(180deg, #000 85%, transparent 100%);
+    }
+
+    /* linha do tempo em zigue-zague: a linha fica no meio e os cards alternam os lados, um pouco sobrepostos na altura */
+    .linha-tempo { display: flex; flex-direction: column; gap: 0; padding-left: 0; }
+    .linha-tempo::before { left: 50%; transform: translateX(-50%); }
+    .linha-tempo::after { left: 50%; }
+    .card-aula { width: calc(50% - var(--esp-8) / 2); }
+    .card-aula:nth-child(odd) { align-self: flex-start; }
+    .card-aula:nth-child(even) { align-self: flex-end; }
+    .card-aula + .card-aula { margin-top: calc(var(--aula-desnivel) * -1); }
+    .card-aula::after {
+        content: "";
+        position: absolute;
+        top: var(--esp-8);
+        width: calc(var(--esp-8) / 2);
+        height: 2px;
+        background: var(--cor-principal);
+        opacity: 0.6;
+    }
+    .card-aula:nth-child(odd)::after { left: 100%; }
+    .card-aula:nth-child(even)::after { right: 100%; }
+}
+
+/* ==================== 5. UTILITÁRIOS E ANIMAÇÕES ==================== */
+/* Entrada desfocada ao chegar na tela ([data-entrada] e [data-entrada-grupo]) */
+[data-entrada], [data-entrada-grupo] > * { --dx: 0px; --dy: var(--deslocamento); }
+:is([data-entrada="esquerda"], [data-entrada-grupo="esquerda"] > *) { --dx: calc(var(--deslocamento) * -1); --dy: 0px; }
+:is([data-entrada="direita"], [data-entrada-grupo="direita"] > *) { --dx: var(--deslocamento); --dy: 0px; }
+.js :is([data-entrada], [data-entrada-grupo] > *) {
+    opacity: 0;
+    filter: blur(var(--desfoque));
+    translate: var(--dx) var(--dy);
+    transition: opacity var(--dur-entrada) var(--ease), translate var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease),
+                transform var(--dur-lenta) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+    transition-delay: var(--atraso, 0ms), var(--atraso, 0ms), var(--atraso, 0ms), 0ms, 0ms, 0ms;
+}
+.js :is([data-entrada], [data-entrada-grupo] > *).entrou { opacity: 1; filter: none; translate: none; }
+
+/* Cenas das aulas: só animam com JS, e só enquanto estão na tela (.ativa, posta pelo bloco "Cenas das aulas") */
+.js .cena.ativa .cena__varredura { animation: cena-varredura var(--dur-cena) linear infinite; }
+.js .cena.ativa .cena__trilho::before { animation: cena-encher var(--dur-cena) var(--ease) infinite; }
+.js .cena.ativa .cena__metrica:nth-child(2) .cena__trilho::before { animation-delay: 150ms; }
+.js .cena.ativa .cena__metrica:nth-child(3) .cena__trilho::before { animation-delay: 300ms; }
+.js .cena.ativa .cena__selo--alerta,
+.js .cena.ativa .cena__selo--virada { animation: cena-selo var(--dur-cena) var(--ease) infinite; }
+.js .cena.ativa .cena__barra { animation: cena-barra var(--dur-cena) var(--ease) infinite; animation-delay: calc(var(--i) * var(--dur-cena-passo)); }
+.js [data-etapa] { opacity: 0; transform: translateY(var(--esp-2)); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.js [data-etapa].visivel { opacity: 1; transform: none; }
+
+@keyframes cena-varredura {
+    0%   { opacity: 0; transform: translateY(-100%); }
+    8%   { opacity: 1; }
+    45%  { opacity: 1; transform: translateY(15%); }
+    55%, 100% { opacity: 0; transform: translateY(15%); }
+}
+@keyframes cena-encher {
+    0%, 5% { transform: scaleX(0); }
+    35%, 90% { transform: scaleX(var(--v)); }
+    100% { transform: scaleX(0); }
+}
+@keyframes cena-selo {
+    0%, 50% { opacity: 0; transform: scale(0.6); }
+    58%     { opacity: 1; transform: scale(1.12); }
+    64%, 90% { opacity: 1; transform: none; }
+    100%    { opacity: 0; transform: none; }
+}
+@keyframes cena-barra {
+    0%      { transform: scaleY(0); }
+    12%, 82% { transform: scaleY(var(--h)); }
+    95%, 100% { transform: scaleY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Ícones usados na página (SVG embutido, sem arquivo) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m6 10.2 2.7 2.7L14.2 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m7 7 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-online" viewBox="0 0 20 20"><rect x="2" y="3.5" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 17.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="13.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="currentColor"/><path d="m11 6 7 4-7 4z" fill="#fff"/></symbol>
+    <symbol id="i-codigo" viewBox="0 0 339 72"><path fill="currentColor" d="M0 0h4.4v72H0zM9.5 0h8.3v72H9.5zM22.9 0h2.2v72h-2.2zM30.2 0h2.2v72h-2.2zM37.5 0h14.3v72H37.5zM56.9 0h6v72h-6zM68 0h2.2v72H68zM75.3 0h14.3v72H75.3zM94.7 0h14.3v72H94.7zM114.2 0h4.4v72h-4.4zM123.6 0h4.4v72h-4.4zM133.1 0h8.3v72h-8.3zM146.5 0h4.4v72h-4.4zM156 0h4.4v72H156zM165.4 0h4.4v72h-4.4zM174.9 0h14.3v72h-14.3zM194.3 0h8.3v72h-8.3zM207.8 0h4.4v72h-4.4zM217.2 0h4.4v72h-4.4zM226.7 0h4.4v72h-4.4zM236.1 0h4.4v72h-4.4zM245.6 0h8.3v72h-8.3zM259 0h8.3v72H259zM272.4 0h8.3v72h-8.3zM285.9 0h8.3v72h-8.3zM299.3 0h2.2v72h-2.2zM306.6 0h8.3v72h-8.3zM320 0h2.2v72H320zM327.3 0h4.4v72h-4.4zM336.8 0h2.2v72h-2.2z"/></symbol>
+</svg>
+
+<!-- ================= SEÇÃO 1 · HERO (topo + formulário) ================= -->
+<section class="secao hero" id="inscricao">
+    <!-- Foto de fundo em duas versões: celular e tablet (pessoa centralizada) e computador (metade esquerda escura livre para o texto). -->
+    <!-- ORIENTAÇÃO DE TROCA · Imagem do topo, versões desktop e mobile.
+             Para trocar os arquivos do picture abaixo, siga gerar-imagens.md desta pasta.
+             Use foto pronta ou gere/adapte com IA conforme a escolha do usuário.
+             Para pessoa real, use referência e autorização. Pergunte apenas o que faltar.
+             Preserve proporção, campos editáveis e composição própria de cada versão. -->
+    <picture>
+        <source media="(max-width: 1023px)" srcset="img/hero-fundo-celular.webp" width="1440" height="1080" data-campo="hero_imagem_celular">
+        <img class="hero__fundo" src="img/hero-fundo.webp" width="2560" height="1000" alt="" fetchpriority="high" data-campo="hero_imagem">
+    </picture>
+    <div class="container hero__grade">
+      <div class="hero__conteudo">
+
+        <p class="logo-evento" data-campo="logo" data-entrada>Nome do<span>Evento</span></p>
+
+        <div class="info-evento" data-entrada style="--atraso: 100ms">
+            <p class="info-evento__linha"><svg aria-hidden="true"><use href="#i-online"/></svg><strong data-campo="evento_selo">100% online e gratuito</strong></p>
+            <p class="info-evento__linha">
+                <svg aria-hidden="true"><use href="#i-calendario"/></svg>
+                <span data-campo="evento_datas">25, 26 e 27 de março,</span>
+                <strong data-campo="evento_horario">20h</strong>
+                <span class="selo-vivo" data-campo="evento_selo_vivo">ao vivo</span>
+                <span data-campo="evento_local">no YouTube</span>
+            </p>
+        </div>
+
+        <hr class="hero__divisor">
+
+        <h1 class="hero__titulo" data-campo="titulo" data-entrada>Essa pode ser a <span class="destaque">virada</span> que o seu negócio precisa!</h1>
+
+        <p class="hero__texto" data-campo="subtitulo" data-entrada style="--atraso: 100ms">O mercado mudou, e muita gente ainda não percebeu. Alguns identificaram os sinais a tempo e encontraram o caminho. Outros ignoraram os avisos e ficaram para trás. <strong>Descubra em que ponto você está e o que fazer agora, antes que seja tarde demais.</strong></p>
+
+        <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+             O formulário ainda NÃO envia para lugar nenhum (action="#": só mostra uma mensagem de exemplo).
+             Antes de entregar, AVISE a pessoa e PERGUNTE:
+               1. Para onde vão os leads? (ferramenta de e-mail/CRM, webhook do n8n/Make/Zapier, planilha…)
+               2. Depois de enviar, o lead vai para uma página de obrigado ou direto para o link do grupo de WhatsApp?
+               3. Os campos ficam assim (e-mail e WhatsApp) ou muda algum?
+             Não invente link. Com a resposta: troque o action (e o method, se precisar) do <form data-campo="form_acao">,
+             ajuste os name dos campos ao que a ferramenta espera e ponha o link de destino no atributo data-redirecionar do mesmo <form>.
+             Os campos utm_* escondidos são preenchidos sozinhos a partir da URL (bloco "UTMs" no script). -->
+        <form class="formulario" id="form" action="#" method="post" data-campo="form_acao" data-redirecionar="" data-entrada style="--atraso: 150ms">
+            <div class="formulario__grade">
+                <label class="formulario__rotulo" for="campo-email">E-mail</label>
+                <input class="campo" id="campo-email" type="email" name="email" placeholder="Seu e-mail" autocomplete="email" required>
+
+                <label class="formulario__rotulo" for="campo-whatsapp">WhatsApp com DDD</label>
+                <input class="campo" id="campo-whatsapp" type="tel" name="whatsapp" placeholder="WhatsApp com DDD" autocomplete="tel-national" inputmode="tel" required>
+            </div>
+
+            <input type="hidden" name="utm_source">
+            <input type="hidden" name="utm_medium">
+            <input type="hidden" name="utm_campaign">
+            <input type="hidden" name="utm_content">
+            <input type="hidden" name="utm_term">
+
+            <button class="botao botao--largo" type="submit" data-campo="form_botao_texto">Me inscrever e entrar no grupo</button>
+            <p class="formulario__retorno" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+</section>
+
+<div class="faixa" aria-hidden="true"></div>
+
+<!-- ================= SEÇÃO 2 · O QUE VOCÊ VAI APRENDER (linha do tempo) ================= -->
+<section class="secao aprender">
+    <div class="container">
+        <h2 class="titulo-secao" data-campo="aprender_titulo" data-entrada>O que você vai aprender</h2>
+
+        <div class="linha-tempo">
+            <!-- Aula 1 -->
+            <a class="card-aula" href="#form" data-campo="cta_link" data-entrada="esquerda">
+                <!-- Capa da aula 1: cena animada (para usar imagem, troque este bloco por <img class="card-aula__capa" ...>) -->
+                <div class="card-aula__capa cena cena--diagnostico" role="img" aria-label="Painel de diagnóstico do negócio encontrando o gargalo no lucro" data-campo="aula1_imagem" data-cena>
+                    <div class="cena__topo" aria-hidden="true">
+                        <span class="cena__rotulo">Diagnóstico</span>
+                        <span class="cena__selo cena__selo--alerta">⚠ Gargalo</span>
+                    </div>
+                    <div class="cena__metricas" aria-hidden="true">
+                        <div class="cena__metrica"><span>Agenda</span><i class="cena__trilho" style="--v: 0.92"></i></div>
+                        <div class="cena__metrica"><span>Faturamento</span><i class="cena__trilho" style="--v: 0.78"></i></div>
+                        <div class="cena__metrica cena__metrica--alerta"><span>Lucro</span><i class="cena__trilho" style="--v: 0.2"></i></div>
+                    </div>
+                    <span class="cena__varredura" aria-hidden="true"></span>
+                </div>
+                <div class="card-aula__topo">
+                    <p class="card-aula__data"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-campo="aula1_data">25/mar</span></p>
+                    <p class="etiqueta" data-campo="aula1_dia">Terça | <span class="destaque">20h</span></p>
+                </div>
+                <h3 class="card-aula__titulo" data-campo="aula1_titulo"><span class="destaque">O diagnóstico:</span> entenda o que está travando o crescimento do seu negócio</h3>
+                <div class="card-aula__texto" data-campo="aula1_texto">
+                    <p>Você trabalha muito, a agenda está cheia, mas o dinheiro some no fim do mês. <strong>O que está acontecendo?</strong></p>
+                    <p>No primeiro dia, você vai descobrir os sinais invisíveis que estão travando negócios e se o seu também está nessa situação.</p>
+                </div>
+            </a>
+
+            <!-- Aula 2 -->
+            <a class="card-aula" href="#form" data-campo="cta_link" data-entrada="direita">
+                <!-- Capa da aula 2: cena animada (para usar imagem, troque este bloco por <img class="card-aula__capa" ...>) -->
+                <div class="card-aula__capa cena cena--virada" role="img" aria-label="Gráfico de resultados que cai e depois volta a subir" data-campo="aula2_imagem" data-cena>
+                    <div class="cena__topo" aria-hidden="true">
+                        <span class="cena__rotulo">Resultados</span>
+                        <span class="cena__selo cena__selo--ok cena__selo--virada">↗ A virada</span>
+                    </div>
+                    <div class="cena__grafico" aria-hidden="true">
+                        <i class="cena__barra" style="--h: 0.9; --i: 0"></i>
+                        <i class="cena__barra" style="--h: 0.72; --i: 1"></i>
+                        <i class="cena__barra" style="--h: 0.5; --i: 2"></i>
+                        <i class="cena__barra" style="--h: 0.3; --i: 3"></i>
+                        <i class="cena__barra cena__barra--sobe" style="--h: 0.45; --i: 4"></i>
+                        <i class="cena__barra cena__barra--sobe" style="--h: 0.7; --i: 5"></i>
+                        <i class="cena__barra cena__barra--sobe" style="--h: 1; --i: 6"></i>
+                    </div>
+                </div>
+                <div class="card-aula__topo">
+                    <p class="card-aula__data"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-campo="aula2_data">26/mar</span></p>
+                    <p class="etiqueta" data-campo="aula2_dia">Quarta | <span class="destaque">20h</span></p>
+                </div>
+                <h3 class="card-aula__titulo" data-campo="aula2_titulo"><span class="destaque">A virada:</span> o segredo de quem continua crescendo mesmo com o mercado difícil</h3>
+                <div class="card-aula__texto" data-campo="aula2_texto">
+                    <p>Uns fecham as portas sem aviso, enquanto outros continuam crescendo. <strong>Qual a diferença?</strong></p>
+                    <p>No segundo dia, você vai aprender o que separa os negócios que prosperam daqueles que estão à beira de fechar.</p>
+                </div>
+            </a>
+
+            <!-- Aula 3 -->
+            <a class="card-aula" href="#form" data-campo="cta_link" data-entrada="esquerda">
+                <!-- Capa da aula 3: cena animada (para usar imagem, troque este bloco por <img class="card-aula__capa" ...>) -->
+                <div class="card-aula__capa cena cena--plano" role="img" aria-label="Checklist do plano sendo preenchido passo a passo" data-campo="aula3_imagem" data-cena data-sequencia="500,700,700,700,700">
+                    <div class="cena__topo" aria-hidden="true">
+                        <span class="cena__rotulo">Seu plano</span>
+                        <span class="cena__selo cena__selo--ok" data-etapa="5">✓ Pronto</span>
+                    </div>
+                    <ol class="cena__passos" aria-hidden="true">
+                        <li class="cena__passo" data-etapa="1"><svg aria-hidden="true"><use href="#i-check"/></svg>Diagnóstico feito</li>
+                        <li class="cena__passo" data-etapa="2"><svg aria-hidden="true"><use href="#i-check"/></svg>Preço ajustado</li>
+                        <li class="cena__passo" data-etapa="3"><svg aria-hidden="true"><use href="#i-check"/></svg>Rotina de vendas</li>
+                        <li class="cena__passo" data-etapa="4"><svg aria-hidden="true"><use href="#i-check"/></svg>Metas da semana</li>
+                    </ol>
+                </div>
+                <div class="card-aula__topo">
+                    <p class="card-aula__data"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-campo="aula3_data">27/mar</span></p>
+                    <p class="etiqueta" data-campo="aula3_dia">Quinta | <span class="destaque">20h</span></p>
+                </div>
+                <h3 class="card-aula__titulo" data-campo="aula3_titulo"><span class="destaque">O plano:</span> o passo a passo para colocar tudo em prática</h3>
+                <div class="card-aula__texto" data-campo="aula3_texto">
+                    <p>Se nada mudar, o seu negócio pode seguir o mesmo destino de tantos outros: <strong>o fim.</strong></p>
+                    <p>No terceiro dia, você vai sair com um plano claro para aplicar já na semana seguinte e manter o seu negócio crescendo.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 3 · PARA QUEM É ================= -->
+<section class="secao publico">
+    <div class="container container--medio">
+        <h2 class="titulo-secao" data-campo="publico_titulo" data-entrada>Para quem é esse evento?</h2>
+
+        <div class="publico__caixa" data-entrada>
+            <div class="publico__coluna">
+                <h3 class="publico__subtitulo" data-campo="publico_sim_titulo">É para você que:</h3>
+                <ul class="lista-check lista-check--sim" data-campo="publico_sim_lista">
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tem um negócio e quer aumentar a lucratividade.</li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg>Está cansado de trabalhar muito e ganhar pouco.</li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quer aprender a cobrar o preço certo sem perder clientes.</li>
+                    <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quer entender o que mudou no mercado e como se adaptar.</li>
+                </ul>
+            </div>
+            <div class="publico__coluna">
+                <h3 class="publico__subtitulo publico__subtitulo--nao" data-campo="publico_nao_titulo">Não é para você se:</h3>
+                <ul class="lista-check lista-check--nao" data-campo="publico_nao_lista">
+                    <li><svg aria-hidden="true"><use href="#i-x"/></svg>Acha que tudo está bem e não quer mudar nada.</li>
+                    <li><svg aria-hidden="true"><use href="#i-x"/></svg>Prefere continuar na guerra de preços em vez de valorizar seu serviço.</li>
+                    <li><svg aria-hidden="true"><use href="#i-x"/></svg>Não quer crescer e tornar seu negócio mais eficiente.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="publico__cta" data-entrada>
+            <a class="botao" href="#form" data-campo="cta_link"><span data-campo="publico_botao_texto">Quero participar gratuitamente</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 4 · PROFESSORES ================= -->
+<section class="secao professores">
+    <div class="container">
+        <h2 class="titulo-secao" data-campo="professores_titulo" data-entrada>Quem serão<br>seus professores?</h2>
+        <p class="professores__intro" data-campo="professores_texto" data-entrada>Aprenda com quem vive o mercado na prática e sabe exatamente o que funciona para tornar o seu negócio <strong>mais lucrativa, eficiente e resistente à crise.</strong></p>
+
+        <!-- ORIENTAÇÃO DE TROCA · Professores: img/professor-1.webp,
+             img/professor-2.webp e img/professor-3.webp (1:1).
+             Siga gerar-imagens.md desta pasta. Use fotos prontas ou gere/adapte com IA,
+             se desejar, com referência e autorização de cada pessoa real.
+             Preserve identidade, campos e proporção; atualize nomes, bios e alt.
+             Confirme quantos professores haverá apenas se isso ainda não estiver definido. -->
+        <div class="professores__grade" data-entrada-grupo="baixo" data-passo="120">
+            <a class="cracha" href="#form" data-campo="cta_link">
+                <!-- ORIENTAÇÃO DE TROCA · Foto do professor: img/professor-1.webp. Pode usar foto pronta ou gerar/adaptar com IA, com referência e autorização.
+     Siga gerar-imagens.md desta pasta; preserve campos, dimensões e responsividade.
+     Para pessoa real, use referência e autorização; personagem ilustrativo só se autorizado. -->
+<img class="cracha__foto" src="img/professor-1.webp" width="144" height="144" alt="Foto do professor" loading="lazy" data-campo="professor1_foto">
+                <div>
+                    <h3 class="cracha__nome" data-campo="professor1_nome">Nome do Professor</h3>
+                    <p class="cracha__bio" data-campo="professor1_bio">Especialista em estratégia e gestão do negócio. Já ajudou centenas de empresas a fugirem da guerra de preços e aumentarem a lucratividade.</p>
+                </div>
+                <svg class="cracha__codigo" aria-hidden="true" viewBox="0 0 339 72"><use href="#i-codigo"/></svg>
+            </a>
+
+            <a class="cracha" href="#form" data-campo="cta_link">
+                <!-- ORIENTAÇÃO DE TROCA · Foto do professor: img/professor-2.webp. Pode usar foto pronta ou gerar/adaptar com IA, com referência e autorização.
+     Siga gerar-imagens.md desta pasta; preserve campos, dimensões e responsividade.
+     Para pessoa real, use referência e autorização; personagem ilustrativo só se autorizado. -->
+<img class="cracha__foto" src="img/professor-2.webp" width="144" height="144" alt="Foto da professora" loading="lazy" data-campo="professor2_foto">
+                <div>
+                    <h3 class="cracha__nome" data-campo="professor2_nome">Nome da Professora</h3>
+                    <p class="cracha__bio" data-campo="professor2_bio">Especialista em vendas e gestão comercial. Ensina como precificar certo, atrair clientes e bater metas sem depender de descontos.</p>
+                </div>
+                <svg class="cracha__codigo" aria-hidden="true" viewBox="0 0 339 72"><use href="#i-codigo"/></svg>
+            </a>
+
+            <a class="cracha" href="#form" data-campo="cta_link">
+                <!-- ORIENTAÇÃO DE TROCA · Foto do professor: img/professor-3.webp. Pode usar foto pronta ou gerar/adaptar com IA, com referência e autorização.
+     Siga gerar-imagens.md desta pasta; preserve campos, dimensões e responsividade.
+     Para pessoa real, use referência e autorização; personagem ilustrativo só se autorizado. -->
+<img class="cracha__foto" src="img/professor-3.webp" width="144" height="144" alt="Foto do convidado" loading="lazy" data-campo="professor3_foto">
+                <div>
+                    <h3 class="cracha__nome" data-campo="professor3_nome">Nome do Convidado</h3>
+                    <p class="cracha__bio" data-campo="professor3_bio">Empresário e mentor de negócios de alto desempenho. Especialista em organização e gestão para quem quer crescer de verdade.</p>
+                </div>
+                <svg class="cracha__codigo" aria-hidden="true" viewBox="0 0 339 72"><use href="#i-codigo"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<div class="faixa" aria-hidden="true"></div>
+
+<!-- ================= SEÇÃO 5 · FECHAMENTO ================= -->
+<section class="secao fechamento">
+    <div class="container container--estreito">
+        <p class="logo-evento" data-campo="logo" data-entrada>Nome do<span>Evento</span></p>
+        <h2 class="fechamento__titulo" data-campo="fechamento_titulo" data-entrada>O caminho já existe, mas <span class="destaque">só quem agir agora</span> vai sair na frente.</h2>
+        <p class="fechamento__chamada" data-campo="fechamento_texto" data-entrada>Inscreva-se <strong>agora</strong> antes que seja tarde!</p>
+        <div class="info-evento info-evento--centro" data-entrada>
+            <p class="info-evento__linha fechamento__selo" data-campo="evento_selo">100% online e gratuito</p>
+            <p class="info-evento__linha">
+                <span data-campo="evento_datas">25, 26 e 27 de março,</span>
+                <strong data-campo="evento_horario">20h</strong>
+                <span class="selo-vivo" data-campo="evento_selo_vivo">ao vivo</span>
+                <span data-campo="evento_local">no YouTube</span>
+            </p>
+        </div>
+        <a class="botao" href="#form" data-campo="cta_link" data-entrada><span data-campo="fechamento_botao_texto">Quero garantir minha vaga!</span></a>
+    </div>
+</section>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape">
+    <div class="container">
+        <p class="rodape__marca" data-campo="rodape_marca">Sua Marca</p>
+        <p data-campo="rodape_texto">Sua Marca • Todos os direitos reservados</p>
+    </div>
+</footer>
+
+<script>
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada="lado"] entra uma vez ao chegar na tela. [data-entrada-grupo="lado"]: os filhos entram em escada.
+   Atraso manual: style="--atraso: 150ms". Passo da escada no grupo: data-passo="100" (ms). */
+(() => {
+    if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('[data-entrada], [data-entrada-grupo] > *').forEach((el) => el.classList.add('entrou'));
+        return;
+    }
+    document.querySelectorAll('[data-entrada-grupo]').forEach((g) => {
+        const passo = +(g.dataset.passo || 100);
+        [...g.children].forEach((f, i) => f.style.setProperty('--atraso', `${i * passo}ms`));
+    });
+    const alvos = document.querySelectorAll('[data-entrada], [data-entrada-grupo] > *');
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+/* ==================== UTMs ==================== */
+/* Copia utm_source, utm_medium... da URL da página para os campos escondidos do formulário. */
+(() => {
+    const params = new URLSearchParams(location.search);
+    document.querySelectorAll('#form input[type="hidden"][name^="utm_"]').forEach((campo) => {
+        if (params.has(campo.name)) campo.value = params.get(campo.name);
+    });
+})();
+
+/* ==================== Máscara do WhatsApp ==================== */
+/* Formata enquanto digita: (11) 91234-5678. */
+(() => {
+    const campo = document.getElementById('campo-whatsapp');
+    if (!campo) return;
+    campo.addEventListener('input', () => {
+        const d = campo.value.replace(/\D/g, '').slice(0, 11);
+        let v = d;
+        if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+        if (d.length > 7) v = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+        campo.value = v;
+    });
+})();
+
+/* ==================== Linha do tempo ligada à rolagem ==================== */
+/* .linha-tempo: --p vai de 0 a 1 enquanto a seção sobe na tela (a linha cresce de cima para baixo e volta ao rolar
+   para cima). --ponta liga o brilho só enquanto a linha está crescendo. Os cards entram com [data-entrada]. */
+(() => {
+    const linha = document.querySelector('.linha-tempo');
+    if (!linha || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let pendente = false;
+    const atualizar = () => {
+        pendente = false;
+        const r = linha.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (innerHeight * 0.7 - r.top) / r.height));
+        linha.style.setProperty('--p', p.toFixed(3));
+        linha.style.setProperty('--ponta', p > 0 && p < 1 ? 1 : 0);
+    };
+    const pedir = () => { if (!pendente) { pendente = true; requestAnimationFrame(atualizar); } };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    atualizar();
+})();
+
+/* ==================== Cenas das aulas (dias 1 e 2) ==================== */
+/* [data-cena]: as animações em CSS só rodam com a classe .ativa, que fica ligada só enquanto a cena está na tela. */
+(() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('ativa', e.isIntersecting)), { threshold: 0.3 });
+    document.querySelectorAll('[data-cena]').forEach((el) => io.observe(el));
+})();
+
+/* ==================== Passos por etapas (cena do dia 3) ==================== */
+/* [data-sequencia="ms,ms,..."]: mostra os [data-etapa="n"] um a um; [data-some="n"] sai na etapa n. Loop na tela. */
+(() => {
+    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-sequencia]').forEach((palco) => {
+        const itens = [...palco.querySelectorAll('[data-etapa]')];
+        const tempos = palco.dataset.sequencia.split(',').map(Number);
+        const mostrar = (n) => itens.forEach((i) => {
+            i.classList.toggle('visivel', +i.dataset.etapa <= n);
+            i.classList.toggle('sumiu', !!i.dataset.some && +i.dataset.some <= n);
+        });
+        if (reduz || !('IntersectionObserver' in window)) return mostrar(tempos.length);
+        let timers = [];
+        const tocar = () => {
+            mostrar(0);
+            let t = 0;
+            tempos.forEach((ms, n) => { t += ms; timers.push(setTimeout(() => mostrar(n + 1), t)); });
+            timers.push(setTimeout(tocar, t + 2500));
+        };
+        new IntersectionObserver(([e]) => {
+            timers.forEach(clearTimeout); timers = [];
+            e.isIntersecting ? tocar() : mostrar(0);
+        }, { threshold: 0.4 }).observe(palco);
+    });
+})();
+
+/* ==================== Envio do formulário ==================== */
+/* Enquanto o action for "#", não envia: mostra uma mensagem de exemplo.
+   Com action real, envia normalmente. Se data-redirecionar tiver um link, vai para ele depois de enviar (fetch). */
+(() => {
+    const form = document.getElementById('form');
+    if (!form) return;
+    const retorno = form.querySelector('.formulario__retorno');
+    form.addEventListener('submit', async (ev) => {
+        const acao = form.getAttribute('action') || '#';
+        const destino = form.dataset.redirecionar;
+        if (acao === '#' || acao === '') {
+            ev.preventDefault();
+            retorno.textContent = 'Inscrição de exemplo: configure o envio do formulário.';
+            return;
+        }
+        if (!destino) return; // envio normal do navegador
+        ev.preventDefault();
+        try { await fetch(acao, { method: form.method || 'post', body: new FormData(form), mode: 'no-cors' }); } catch (e) {}
+        location.href = destino;
+    });
+})();
+
+</script>
+</body>
+</html>

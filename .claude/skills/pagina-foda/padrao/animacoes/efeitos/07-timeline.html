@@ -1,0 +1,30 @@
+<!--
+  Efeito 07 · Linha do tempo que se desenha (Rolagem como controle)
+  O traço cresce junto com a rolagem e cada marco acende quando a linha chega nele. Vira o esqueleto de qualquer história contada em página.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.timeline(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage vm-stage--scroll" data-fx="timeline">
+        <div class="vm-tl">
+          <div class="vm-tl-rail"></div><div class="vm-tl-fill"></div>
+          <div class="vm-tl-item"><b>Briefing</b><span>uma conversa, não um formulário</span></div>
+          <div class="vm-tl-item"><b>Direção</b><span>três caminhos, um escolhido</span></div>
+          <div class="vm-tl-item"><b>Execução</b><span>o caminho vira arquivo</span></div>
+          <div class="vm-tl-item"><b>Ajuste</b><span>duas rodadas incluídas</span></div>
+          <div class="vm-tl-item"><b>Entrega</b><span>com os fontes, sempre</span></div>
+        </div>
+      </div>
+
+<script>
+/* 07 */ FX.timeline = function (box) {
+    var fill = box.querySelector(".vm-tl-fill"), rail = box.querySelector(".vm-tl-rail");
+    var items = box.querySelectorAll(".vm-tl-item");
+    onScroll(box, function () {
+      var h = rail.offsetHeight * clamp(prog(box) * 1.15, 0, 1);
+      fill.style.height = h + "px";
+      items.forEach(function (it) { it.classList.toggle("on", it.offsetTop - rail.offsetTop <= h + 10); });
+    });
+  };
+
+  /* 08: objeto que gira */
+// ligar: document.querySelectorAll('[data-fx="timeline"]').forEach(function (el) { FX.timeline(el, { replay: function () {} }); });
+</script>

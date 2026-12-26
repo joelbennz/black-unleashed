@@ -1,0 +1,112 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- documento-campos (Documento campo a campo). Sobreposição 1080 x 1920 com alfa. A folha chega voando de lado,
+     girando, e assenta como papel jogado na mesa, já com os rótulos dos campos e as linhas vazias. Cada valor é
+     escrito no seu campo na sua palavra (o texto corre da esquerda para a direita). O selo de aprovação mora no
+     rodapé da folha, num lugar reservado só para ele (nunca cobre texto): primeiro o contorno se desenha, depois ele
+     enche de cor. Na saída, a folha é puxada para o outro lado, girando, inteira. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .dc { position: absolute; opacity: 0; }
+    .dc-folha { position: absolute; inset: 0; background: var(--paper); color: var(--paper-ink); border-radius: calc(var(--raio) * .5 + 4px);
+      padding: 44px 50px 0; box-shadow: 0 36px 90px rgba(var(--bg-rgb), .6), 0 6px 18px rgba(0, 0, 0, .25); transform-origin: 50% 60%; }
+    .dc-cab { display: flex; justify-content: space-between; font: var(--w-rotulo) 20px/1 var(--f-rotulo), monospace; letter-spacing: .2em;
+      text-transform: uppercase; opacity: .55; }
+    .dc-tit { margin-top: 22px; font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo);
+      font-size: 60px; line-height: 1; }
+    .dc-sub { margin-top: 10px; font: var(--w-apoio) 26px/1.2 var(--f-apoio), sans-serif; opacity: .6; }
+    .dc-campos { position: relative; margin-top: 26px; border-top: 3px solid var(--acento); overflow: hidden; }
+    .dc-rolo { position: relative; }
+    .dc-c { display: flex; gap: 22px; align-items: baseline; padding: 18px 0 16px; border-bottom: 2px solid rgba(var(--paper-ink-rgb), .12); }
+    .dc-r { flex: none; width: 210px; font: var(--w-rotulo) 20px/1.25 var(--f-rotulo), monospace; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+    .dc-v { flex: 1; min-width: 0; font: var(--w-apoio) 30px/1.25 var(--f-apoio), sans-serif; clip-path: inset(0 100% 0 0); }
+    .dc-pe { position: absolute; left: 50px; right: 50px; bottom: 0; height: var(--pe, 220px); display: flex; align-items: center; justify-content: space-between; }
+    .dc-ass { width: 300px; border-top: 2px solid rgba(var(--paper-ink-rgb), .35); padding-top: 10px;
+      font: var(--w-rotulo) 18px/1 var(--f-rotulo), monospace; letter-spacing: .16em; text-transform: uppercase; opacity: .5; }
+    .dc-selo { position: relative; width: 190px; height: 190px; transform: rotate(-10deg) scale(var(--sk, 1)); }
+    .dc-selo svg { position: absolute; inset: 0; overflow: visible; }
+    .dc-selo .an { fill: none; stroke: var(--acento); stroke-width: 6; }
+    .dc-selo .fu { fill: var(--acento); opacity: 0; }
+    .dc-selo span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 26px;
+      font: 800 26px/1.05 var(--f-apoio), sans-serif; text-transform: uppercase; color: var(--paper); opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-dc" class="dc"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ voa: 0.6, escreve: 0.45, contorno: 0.4, enche: 0.18, sai: 0.45 }, P.ritmo);
+    const C = M.cores, LARG = 860;
+    const box = FX.$("#" + ID + "-dc");
+    // Cor do selo e do fio no papel claro: a da marca para o claro; sem ela, a tinta do papel (nunca destaque sobre paper).
+    box.style.setProperty("--acento", C.destaque_no_claro || C.paper_ink);
+    const campos = (P.campos || []).slice(0, 8);
+    const sel = P.selo || null;
+    box.innerHTML = `<div class="dc-folha">
+      <div class="dc-cab"><span>${FX.esc(P.cabecalho || "")}</span><span>${FX.esc(P.cabecalho_dir || "")}</span></div>
+      <div class="dc-tit">${FX.esc(P.titulo_doc || "")}</div>${P.subtitulo ? `<div class="dc-sub">${FX.esc(P.subtitulo)}</div>` : ""}
+      <div class="dc-campos"><div class="dc-rolo">${campos.map((c) => `<div class="dc-c"><div class="dc-r">${FX.esc(c.rotulo)}</div><div class="dc-v">${FX.esc(c.valor)}</div></div>`).join("")}</div></div>
+      <div class="dc-pe"><div class="dc-ass">${FX.esc(P.assinatura || "")}</div>${sel ? `<div class="dc-selo"><svg viewBox="0 0 190 190">
+        <circle class="fu" cx="95" cy="95" r="86"/><circle class="an" cx="95" cy="95" r="86"/><circle class="an" cx="95" cy="95" r="72" style="stroke-width:2.5"/></svg>
+        <span>${FX.esc(sel.texto).replace(/\n/g, "<br>")}</span></div>` : ""}</div>
+    </div>`;
+    // Altura: cabeçalho + título + campos (o valor pode ter 2 linhas: ~38 caracteres por linha) + rodapé do selo.
+    const altCampo = (c) => 34 + Math.max(24, Math.ceil(String(c.valor).length / 34) * 38);
+    const altCampos = campos.reduce((s, c) => s + altCampo(c), 0);
+    // Altura livre sem cair abaixo da escala mínima (sobre o tronco, se for o caso). Sem altura para todos os campos,
+    // o rodapé fica compacto e os campos rolam dentro da folha, sempre mostrando o que está sendo escrito.
+    const LIV = P.area ? FX.altLivre(LARG) : Math.max(FX.altLivre(LARG), (FX.BAIXO - Math.max(FX.R.queixo, FX.R.zona[3]) - 24) / FX.escalaMin());
+    let PE = 220;
+    const CAB = 44 + 20 + 22 + 60 + (P.subtitulo ? 42 : 0) + 26;
+    if (CAB + altCampos + PE > LIV) PE = 150;
+    const VH = Math.max(150, Math.min(altCampos, LIV - CAB - PE));
+    box.style.setProperty("--pe", PE + "px");
+    box.style.setProperty("--sk", PE < 220 ? 0.72 : 1);
+    box.querySelector(".dc-campos").style.height = VH + "px";
+    const ALT = CAB + VH + PE;
+    FX.poe(box, LARG, ALT, P.lugar);
+
+    const tE = FX.nP("entra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    const folha = box.querySelector(".dc-folha");
+    tl.set(box, { opacity: 1 }, tE);
+    // Entrada: voa de lado girando e assenta (passa um pouco e volta, como papel que desliza na mesa).
+    FX.ft(tl, folha, { x: 900, y: -140, rotation: 24, opacity: 0 }, { x: 0, y: 0, rotation: -1.5, opacity: 1, duration: RITMO.voa, ease: "power3.out" }, tE);
+    FX.ft(tl, folha, { rotation: -1.5 }, { rotation: 0, duration: 0.25, ease: "sine.inOut" }, tE + RITMO.voa);
+    // Cada valor escrito no seu campo, na sua palavra.
+    const rolo = box.querySelector(".dc-rolo"), linhasC = [...box.querySelectorAll(".dc-c")];
+    const desce = (i) => -Math.max(0, linhasC[i].offsetTop + linhasC[i].offsetHeight - VH);
+    let ultimoY = 0;
+    box.querySelectorAll(".dc-v").forEach((el, i) => {
+      // A folha rola (se precisar) logo antes de escrever o campo, para ele estar à vista.
+      if (altCampos > VH) {
+        const t0 = Math.max(0, FX.nP(campos[i].palavra) - 0.3), de = ultimoY;
+        FX.ft(tl, rolo, { y: () => (typeof de === "function" ? de() : de) }, { y: () => desce(i), duration: 0.28, ease: "power2.inOut" }, t0);
+        ultimoY = () => desce(i);
+      }
+      FX.ft(tl, el, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: RITMO.escreve, ease: "power1.inOut" }, FX.nP(campos[i].palavra));
+    });
+    // Selo: o contorno se desenha, depois enche e o texto aparece; uma batida curta de escala.
+    if (sel) {
+      const t0 = FX.nP(sel.palavra), s = box.querySelector(".dc-selo");
+      const an = s.querySelectorAll(".an");
+      an.forEach((c, k) => {
+        const L = 2 * Math.PI * (k ? 72 : 86);
+        c.style.strokeDasharray = L;
+        FX.ft(tl, c, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: RITMO.contorno, ease: "power2.inOut" }, t0 + k * 0.08);
+      });
+      FX.ft(tl, s.querySelector(".fu"), { opacity: 0 }, { opacity: 1, duration: RITMO.enche }, t0 + RITMO.contorno);
+      FX.ft(tl, s.querySelector("span"), { opacity: 0 }, { opacity: 1, duration: RITMO.enche }, t0 + RITMO.contorno + 0.05);
+      FX.ft(tl, s, { scale: 1 }, { scale: 1.1, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, t0 + RITMO.contorno);
+    }
+    // Saída: a folha inteira é puxada para o outro lado, girando.
+    tl.to(folha, { x: -950, y: -80, rotation: -20, opacity: 0, duration: RITMO.sai, ease: "power3.in" }, tS);
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai + 0.02);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

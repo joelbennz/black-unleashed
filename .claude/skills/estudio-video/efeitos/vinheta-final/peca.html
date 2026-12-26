@@ -1,0 +1,67 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- vinheta-final (Vinheta de fim). Cena cheia 1080 x 1920 no fim do vídeo. O quadro escurece até a cor de fundo da
+     marca (nunca preto puro); na palavra, o logo da marca acende: aparece com um halo na cor de destaque e uma faixa de
+     luz passa por ele uma vez. A frase opcional entra embaixo. O logo e a frase somem e o vídeo termina no fundo da
+     marca: o primeiro quadro é transparente e o último é o fundo cheio (de propósito). -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .vf-bg { position: absolute; inset: 0; background: var(--bg); opacity: 0; }
+    .vf-halo { position: absolute; left: 140px; top: 600px; width: 800px; height: 520px; border-radius: 50%; opacity: 0;
+      background: radial-gradient(closest-side, rgba(var(--destaque-rgb), .32), rgba(var(--destaque-rgb), 0)); }
+    .vf-brilho { position: absolute; left: 190px; top: 710px; width: 700px; height: 300px; opacity: 0; }
+    .vf-logo { position: absolute; inset: 0; background: var(--ink); overflow: hidden;
+      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
+      -webkit-mask-size: contain; mask-size: contain; }
+    .vf-faixa { position: absolute; top: -20%; bottom: -20%; left: 0; width: 180px;
+      background: linear-gradient(90deg, rgba(var(--destaque-rgb), 0), rgba(var(--destaque-rgb), .95) 45%, rgba(255, 255, 255, .9) 50%, rgba(var(--destaque-rgb), .95) 55%, rgba(var(--destaque-rgb), 0));
+      transform: translateX(-260px) skewX(-18deg); }
+    .vf-src { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; }
+    .vf-frase { position: absolute; left: 140px; width: 800px; top: 1080px; text-align: center; opacity: 0;
+      font: var(--w-apoio) 44px/1.2 var(--f-apoio), sans-serif; color: var(--ink2); text-wrap: balance; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-bg" class="vf-bg"></div>
+      <div id="__ID__-halo" class="vf-halo"></div>
+      <div id="__ID__-brilho" class="vf-brilho"><div id="__ID__-logo" class="vf-logo"><div id="__ID__-faixa" class="vf-faixa"></div></div></div>
+      <img id="__ID__-src" class="vf-src" src="{{midia.logo}}" alt="" />
+      <div id="__ID__-frase" class="vf-frase"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ escurece: 0.6, logo: 0.7, faixa: 0.9, halo: 1.2, frase: 0.4, sai: 0.5 }, P.ritmo);
+    const C = M.cores;
+    const md = P.midia || {};
+    if (!md.logo) throw new Error("vinheta-final: falta midia.logo (SVG ou PNG da marca)");
+    // O logo vira máscara: pintado na cor ink da marca (serve para qualquer logo de uma cor só).
+    // Com P.logo_cor_original = true, o PNG/SVG entra com as cores dele.
+    const logo = FX.$("#" + ID + "-logo");
+    if (P.logo_cor_original) {
+      Object.assign(logo.style, { background: `center / contain no-repeat url("${md.logo}")` });
+      FX.$("#" + ID + "-faixa").style.mixBlendMode = "screen";
+    } else {
+      logo.style.webkitMaskImage = logo.style.maskImage = `url("${md.logo}")`;
+    }
+    const brilho = FX.$("#" + ID + "-brilho");
+    brilho.style.filter = FX.brilho(C.destaque, 1.2);
+    const fr = FX.$("#" + ID + "-frase");
+    if (P.frase) fr.textContent = P.frase;
+
+    const tE = FX.nP("entra"), tL = FX.nP("palavra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.4), DUR - RITMO.sai - 0.2);
+    FX.ft(tl, "#" + ID + "-bg", { opacity: 0 }, { opacity: 1, duration: RITMO.escurece, ease: "power1.in" }, tE);
+    FX.ft(tl, brilho, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: RITMO.logo, ease: "power3.out" }, tL);
+    FX.ft(tl, "#" + ID + "-halo", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.1, duration: RITMO.halo, ease: "power2.out" }, tL);
+    // A faixa de luz atravessa o logo uma vez só.
+    FX.ft(tl, "#" + ID + "-faixa", { x: -260 }, { x: 960, duration: RITMO.faixa, ease: "power2.inOut" }, tL + RITMO.logo * 0.5);
+    if (P.frase) FX.ft(tl, fr, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: RITMO.frase, ease: "power2.out" }, FX.nP(T.frase != null ? "frase" : "palavra") + (T.frase != null ? 0 : RITMO.logo));
+    // Fim: logo, halo e frase somem; fica só o fundo da marca até o último quadro.
+    tl.to([brilho, "#" + ID + "-halo", fr], { opacity: 0, duration: RITMO.sai, ease: "power1.in" }, tS);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

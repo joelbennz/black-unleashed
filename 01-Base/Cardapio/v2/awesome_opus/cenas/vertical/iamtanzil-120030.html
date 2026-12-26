@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,sg=M.seg;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const SF=M.safe,L=SF.left,R=W-SF.right,T=SF.top,Bt=H-SF.bottom,AW=R-L,CX=(L+R)/2,CY=(T+Bt)/2;
+const F="'Helvetica Neue',Helvetica,Arial,sans-serif",SE="Georgia,serif",MO="ui-monospace,Menlo,monospace";
+const txt=(s,x,y,px,col,w=700,fam=F,al="center",mx=AW)=>{let p=px;g.font=w+" "+p+"px "+fam;const m=g.measureText(s).width;if(m>mx){p*=mx/m;g.font=w+" "+p+"px "+fam}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)};
+const rr=(x,y,w,h,r,fill)=>{g.beginPath();g.roundRect(x,y,w,h,Math.max(0,Math.min(r,w/2,h/2)));g.fillStyle=fill;g.fill()};
+const circ=(x,y,r,fill)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,7);g.fillStyle=fill;g.fill()};
+const DUR=8;
+// Cabeçalho de produto com revelação por lanterna — marca fictícia ZÉFIRO, e-bike. Fundo #0a0a0d, cinza #c9ced8, ciano #00e5c8, laranja #ff9f1c
+const BX=CX,BY=CY+60,WR=170,DX=235; // bicicleta: centro, raio das rodas, meia distância entre eixos
+function bike(c,lw){
+ g.strokeStyle=c;g.lineWidth=lw;g.lineCap="round";g.lineJoin="round";
+ const x1=BX-DX,x2=BX+DX,y=BY+90;
+ g.beginPath();g.arc(x1,y,WR,0,7);g.stroke();g.beginPath();g.arc(x2,y,WR,0,7);g.stroke();
+ g.beginPath();g.moveTo(x1,y);g.lineTo(BX-40,BY-110);g.lineTo(BX+150,BY-110);g.lineTo(x2,y);
+ g.moveTo(BX-40,BY-110);g.lineTo(BX+20,y);g.lineTo(x1,y);g.moveTo(BX+20,y);g.lineTo(BX+150,BY-110);
+ g.moveTo(BX+150,BY-110);g.lineTo(BX+185,BY-210);g.lineTo(BX+250,BY-210);g.moveTo(BX-55,BY-130);g.lineTo(BX-115,BY-130);g.stroke();
+}
+function gear(x,y,r,a,col){g.save();g.translate(x,y);g.rotate(a);g.fillStyle=col;g.beginPath();for(let i=0;i<24;i++){const an=i*Math.PI/12,rad=i%2?r*0.82:r;g.lineTo(Math.cos(an)*rad,Math.sin(an)*rad)}g.closePath();g.fill();g.fillStyle='#06121f';g.beginPath();g.arc(0,0,r*0.4,0,7);g.fill();g.restore()}
+function inner(t){
+ g.fillStyle="#06121f";g.fillRect(0,0,W,H);
+ g.strokeStyle="rgba(0,229,200,.25)";g.lineWidth=1.5;
+ for(let i=0;i<=24;i++){g.beginPath();g.moveTo(i*W/24,0);g.lineTo(i*W/24,H);g.stroke()}
+ for(let j=0;j<=42;j++){g.beginPath();g.moveTo(0,j*H/42);g.lineTo(W,j*H/42);g.stroke()}
+ bike("#00e5c8",8);
+ const gx=BX+20,gy=BY+90;
+ rr(BX-110,BY-70,120,60,10,'rgba(0,229,200,.25)');g.strokeStyle='#00e5c8';g.lineWidth=5;g.beginPath();g.roundRect(BX-110,BY-70,120,60,10);g.stroke(); // bateria
+ gear(gx,gy,56,t*1.2,'#ff9f1c');gear(gx+88,gy-40,34,-t*1.2*56/34,'#ff9f1c');circ(gx,gy,12,'#00e5c8');
+ g.fillStyle='#00e5c8';g.font="500 28px "+MO;g.textAlign='left';g.fillText('motor 250W',BX+50,BY+310);g.fillText('bateria 36V',BX-210,BY-110);
+}
+function render(t){
+ const r=250*(0.8+0.2*E.outBack(sg(t,0,0.8)));
+ const rg=r+10; // lanterna dentro da área segura
+ const mx=CX+Math.sin(t*1.1)*(AW/2-rg),my=BY+Math.cos(t*1.7)*230-20;
+ g.fillStyle="#0a0a0d";g.fillRect(0,0,W,H);const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#1a1d26");gr.addColorStop(1,"#0a0a0d");g.fillStyle=gr;g.fillRect(0,0,W,H);
+ bike("#c9ced8",22);
+ g.save();g.beginPath();g.arc(mx,my,r,0,7);g.clip();inner(t);g.restore();
+ // brilho na borda
+ g.save();g.shadowColor='#00e5c8';g.shadowBlur=36;g.strokeStyle="rgba(0,229,200,.9)";g.lineWidth=6;g.beginPath();g.arc(mx,my,r,0,7);g.stroke();g.restore();
+ const a=E.outExpo(sg(t,0.3,1.1));
+ g.globalAlpha=a;txt("ZÉFIRO",CX,T+60+(1-a)*30,150,"#ffffff",900);txt("e-bike urbana X1",CX,T+170+(1-a)*30,46,"#9aa3b5",500);g.globalAlpha=1;
+ const b=sg(t,6.0,6.6);
+ txt("Passe o cursor e veja por dentro",CX,Bt-70,42,"rgba(154,163,181,"+(0.55+0.45*b)+")",500);
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

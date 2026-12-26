@@ -1,0 +1,30 @@
+{
+ "titulo_do_post": "amostra rolo-da-camera",
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "o que eu levo na bolsa todo dia",
+   "destaque": "bolsa",
+   "apoio": "spoiler: é menos do que parece",
+   "foto": "@cliente"
+  },
+  {
+   "tipo": "lista",
+   "titulo": "os 3 que nunca faltam",
+   "destaque": "nunca",
+   "itens": [
+    "protetor com cor",
+    "um batom que vira blush",
+    "óculos escuros"
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "qual você não vive sem?",
+   "destaque": "você",
+   "chamada": "me conta aqui",
+   "apoio": "respondo todos",
+   "foto": "@cliente"
+  }
+ ]
+}

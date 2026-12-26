@@ -1,0 +1,515 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Efeitos Studio",
+ "ordem_categorias": [
+  "Você e o fundo",
+  "Palavra na parede",
+  "Prova e números",
+  "Cartões e listas",
+  "Câmera e corte",
+  "Luz e clima"
+ ],
+ "fonte": ".claude/skills/estudio-video/studio/effects/index.json",
+ "ticket": "OPR-75",
+ "itens": [
+  {
+   "codigo": "video:efeito:orbit",
+   "nome": "Órbita de reels",
+   "categoria": "Você e o fundo",
+   "o_que_faz": "seus próprios reels giram em volta de você, passando atrás e na frente",
+   "quando_usar": "Funciona com plano aberto ou médio, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/orbit",
+   "id_studio": 1,
+   "aviso": "Precisa: capas dos seus reels (mín. 4).",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:couch-wall",
+   "nome": "Parede de reels",
+   "categoria": "Você e o fundo",
+   "o_que_faz": "as capas dos seus reels viram uma grade na parede atrás de você",
+   "quando_usar": "Funciona com plano aberto ou médio, parede lisa acima da cabeça, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/couch-wall",
+   "id_studio": 2,
+   "aviso": "Precisa: capas dos seus reels (mín. 4) e parede lisa acima da cabeça.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:ui-world",
+   "nome": "Mundo de app",
+   "categoria": "Você e o fundo",
+   "o_que_faz": "uma tela de app ocupa o quadro e você fica na frente dela",
+   "quando_usar": "Funciona com plano aberto ou médio, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/ui-world",
+   "id_studio": 3,
+   "aviso": "Precisa: o texto ou o print da tela.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:freeze-sticker",
+   "nome": "Adesivo congelado",
+   "categoria": "Cartões e listas",
+   "o_que_faz": "o quadro congela e vira adesivo recortado com notas à mão",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/freeze-sticker",
+   "id_studio": 4,
+   "aviso": "Precisa: as notas.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:frame-break",
+   "nome": "Sai do quadro",
+   "categoria": "Você e o fundo",
+   "o_que_faz": "o vídeo encolhe num cartão e a cabeça e as mãos saem para fora dele",
+   "quando_usar": "Funciona com plano aberto ou médio, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/frame-break",
+   "id_studio": 5,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:the-stack",
+   "nome": "Pilha de dados",
+   "categoria": "Prova e números",
+   "o_que_faz": "cartões com barras correndo empilham acima de você, que fica numa janela embaixo",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/the-stack",
+   "id_studio": 7,
+   "aviso": "Precisa: os números reais (título, rótulo, valor).",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:digital-zoom",
+   "nome": "Zoom digital",
+   "categoria": "Câmera e corte",
+   "o_que_faz": "aproxima devagar no rosto, dá um tranco na palavra-chave e volta rápido",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/digital-zoom",
+   "id_studio": 8,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:sticky-text",
+   "nome": "Etiqueta grudada",
+   "categoria": "Cartões e listas",
+   "o_que_faz": "uma etiqueta presa no boné ou no peito que se mexe, inclina e escala com você",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/sticky-text",
+   "id_studio": 9,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:freeze-and-label",
+   "nome": "Congela e rotula",
+   "categoria": "Cartões e listas",
+   "o_que_faz": "a imagem congela enquanto você fala e linhas com rótulo apontam para você",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/freeze-and-label",
+   "id_studio": 13,
+   "aviso": "Precisa: os rótulos.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:phone-mockup",
+   "nome": "Celular 3D",
+   "categoria": "Cartões e listas",
+   "o_que_faz": "um celular 3D entra ao seu lado mostrando uma tela; os toques caem nas suas palavras",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/phone-mockup",
+   "id_studio": 14,
+   "aviso": "Precisa: a gravação ou o print da tela.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:checklist",
+   "nome": "Checklist na parede",
+   "categoria": "Cartões e listas",
+   "o_que_faz": "um cartão monta na parede e cada passo ganha o check quando você fala",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/checklist",
+   "id_studio": 15,
+   "aviso": "Precisa: 2 a 4 passos.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:zoom-through-cut",
+   "nome": "Mergulho no corte",
+   "categoria": "Câmera e corte",
+   "o_que_faz": "a câmera mergulha em você e sai na próxima cena",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py), 2 trechos de vídeo.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/zoom-through-cut",
+   "id_studio": 17,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:clone",
+   "nome": "Clones",
+   "categoria": "Você e o fundo",
+   "o_que_faz": "mais de você aparecem ao lado nas palavras e sincronizam no fechamento",
+   "quando_usar": "Funciona com plano aberto, parede livre dos dois lados, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/clone",
+   "id_studio": 18,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:before-and-after",
+   "nome": "Antes e depois (cortina)",
+   "categoria": "Você e o fundo",
+   "o_que_faz": "uma linha varre o vídeo cru e revela a versão editada",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/before-and-after",
+   "id_studio": 19,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:pointer-callout",
+   "nome": "Cartões presos por fio",
+   "categoria": "Cartões e listas",
+   "o_que_faz": "cartões ligados a você por linhas que esticam e balançam quando você se mexe",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/pointer-callout",
+   "id_studio": 21,
+   "aviso": "Precisa: os textos dos cartões.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:timeline-burn",
+   "nome": "Linha do tempo em chamas",
+   "categoria": "Prova e números",
+   "o_que_faz": "uma timeline de edição monta na sua frente, superaquece, pega fogo e vira brasa",
+   "quando_usar": "Funciona com plano aberto ou médio, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/timeline-burn",
+   "id_studio": 23,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:pull-back-reveal",
+   "nome": "Recuo que revela a edição",
+   "categoria": "Prova e números",
+   "o_que_faz": "o vídeo encolhe numa janela de app: checklist da edição, timeline e contador até o seu número",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, sem recorte.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/pull-back-reveal",
+   "id_studio": 24,
+   "aviso": "Precisa: a lista real da edição.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:shatter-3d",
+   "nome": "Vidro estilhaçado 3D",
+   "categoria": "Câmera e corte",
+   "o_que_faz": "o quadro racha em placas em profundidades diferentes, treme na palavra e estilhaça",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/shatter-3d",
+   "id_studio": 27,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:paper-cut",
+   "nome": "Recorte de papel",
+   "categoria": "Palavra na parede",
+   "o_que_faz": "a sala rasga em papel, você fica como recorte de borda branca e a frase entra em letras recortadas",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/paper-cut",
+   "id_studio": 28,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:doodle-boil",
+   "nome": "Rabisco de giz",
+   "categoria": "Palavra na parede",
+   "o_que_faz": "um traço de giz contorna você e treme, e rabiscos se desenham nas palavras escolhidas",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/doodle-boil",
+   "id_studio": 29,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:code-scan",
+   "nome": "Varredura de código",
+   "categoria": "Luz e clima",
+   "o_que_faz": "a imagem vira código legível com você mais claro, um terminal digita duas linhas e volta",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/code-scan",
+   "id_studio": 30,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:word-pile",
+   "nome": "Palavras que caem",
+   "categoria": "Palavra na parede",
+   "o_que_faz": "o que você cita cai como blocos com física, bate na cabeça, assenta e voa",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/word-pile",
+   "id_studio": 31,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:vertigo",
+   "nome": "Vertigem (dolly zoom)",
+   "categoria": "Câmera e corte",
+   "o_que_faz": "você fica parado enquanto a sala estica para trás, depois volta num estalo",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, parede livre ao lado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/vertigo",
+   "id_studio": 32,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:inside-out",
+   "nome": "Avesso",
+   "categoria": "Você e o fundo",
+   "o_que_faz": "seu corpo vira janela para um clip; depois inverte e o clip vira a sala",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/inside-out",
+   "id_studio": 33,
+   "aviso": "Precisa: um b-roll ou imagem.",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:scene-text",
+   "nome": "Texto na parede real",
+   "categoria": "Palavra na parede",
+   "o_que_faz": "uma palavra se imprime na parede como papel de parede, atrás de você, e duas palavras grandes entram",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, parede livre ao lado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/scene-text",
+   "id_studio": 34,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:neon-sign",
+   "nome": "Letreiro neon",
+   "categoria": "Palavra na parede",
+   "o_que_faz": "sua frase vira neon na parede: pisca, a sala escurece e o letreiro ilumina a parede",
+   "quando_usar": "Funciona com plano aberto ou médio, parede livre ao lado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/neon-sign",
+   "id_studio": 36,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:spatial-glass",
+   "nome": "Vidros flutuantes",
+   "categoria": "Luz e clima",
+   "o_que_faz": "três placas de vidro fosco flutuam em volta de você, uma para cada passo",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, parede livre ao lado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/spatial-glass",
+   "id_studio": 37,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:rack-focus",
+   "nome": "Troca de foco",
+   "categoria": "Câmera e corte",
+   "o_que_faz": "um título começa desfocado, o foco vai para ele enquanto você desfoca, e volta",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/rack-focus",
+   "id_studio": 38,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:god-rays",
+   "nome": "Raios de luz",
+   "categoria": "Palavra na parede",
+   "o_que_faz": "a sala escurece e feixes de luz saem de trás da cabeça, com duas linhas de texto",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, parede lisa acima da cabeça, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/god-rays",
+   "id_studio": 39,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:glass-type",
+   "nome": "Letras de vidro",
+   "categoria": "Palavra na parede",
+   "o_que_faz": "uma palavra em letras grossas de vidro na parede, curvando a luz atrás",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, parede lisa acima da cabeça, recorte limpo da pessoa (rvm_cut.py).",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/glass-type",
+   "id_studio": 40,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  },
+  {
+   "codigo": "video:efeito:prompt-box",
+   "nome": "Caixa de prompt",
+   "categoria": "Cartões e listas",
+   "o_que_faz": "uma caixa de vidro aparece no peito e o que você fala se digita nela, com cursor",
+   "quando_usar": "Funciona com plano aberto ou médio ou fechado, sem recorte.",
+   "estado": "pronto (Studio)",
+   "nivel": "aluno",
+   "subaba": "Efeitos Studio",
+   "onde": ".claude/skills/estudio-video/studio/effects/prompt-box",
+   "id_studio": 45,
+   "aviso": "",
+   "previa": {
+    "tipo": "video"
+   }
+  }
+ ]
+}

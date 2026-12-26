@@ -1,0 +1,44 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- quadro-estilhaca (O quadro racha e estilhaça). Cena cheia 1080 x 1920 com o bruto dentro: primeiro e último
+     quadro são o bruto intocado. As peças, as rachaduras, o tranco e o estilhaço são pré-renderizados com three.js
+     (_base/estilhaca_prerender.mjs, semente fixa) num .webm com alfa por cima do bruto; aqui só entram o fundo da
+     marca entre as peças, o clarão do soco e o tempo preso às palavras `racha` e `soco`. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .qe-fundo { background: var(--bg); opacity: 0; }
+    .qe-sobre { opacity: 0; }
+    .qe-claro { opacity: 0; mix-blend-mode: screen; background: radial-gradient(900px 1100px at 50% 45%, rgba(var(--destaque-rgb), .55), rgba(var(--destaque-rgb), 0) 70%); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-fundo" class="fx-cheio qe-fundo"></div>
+      <video id="__ID__-sobre" class="clip fx-cheio qe-sobre" src="{{midia.estilhaco}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      <div id="__ID__-claro" class="fx-cheio qe-claro"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (ponto de partida medido na folha; a cena ajusta com P.ritmo). O formato das peças e o tranco
+    // (abre, tranco, amorte, fresta) vão para o pré-render; aqui ficam só os tempos da camada de HTML.
+    const RITMO = Object.assign({ entra: 0.067, fundo: 0.12, solta: 0.07, claro: 0.22, intervalo_min: 0.5 }, P.ritmo);
+    const tR = FX.nP("racha"), tS = FX.nP("soco");
+    if (tS - tR < RITMO.intervalo_min) console.warn(`quadro-estilhaca: só ${(tS - tR).toFixed(2)} s entre a rachadura e o soco (a rachadura precisa ser vista: o efeito não deveria entrar)`);
+    if (!P.midia || !P.midia.estilhaco) throw new Error("quadro-estilhaca: falta midia.estilhaco (rode _base/estilhaca_prerender.mjs e ponha o estilhaco.webm em midia)");
+    const sobre = FX.$(`#${ID}-sobre`), fundo = FX.$(`#${ID}-fundo`), claro = FX.$(`#${ID}-claro`);
+    // a camada pré-renderizada entra em 2 quadros na rachadura (as peças ainda estão no lugar: igual ao bruto) e sai transparente
+    tl.set(sobre, { opacity: 0 }, 0);
+    tl.fromTo(sobre, { opacity: 0 }, { opacity: 1, duration: RITMO.entra, ease: "none", immediateRender: false }, tR);
+    // entre as peças aparece o fundo da marca; no soco ele some para as peças revelarem o bruto limpo
+    tl.fromTo(fundo, { opacity: 0 }, { opacity: 1, duration: RITMO.fundo, ease: "power1.out", immediateRender: false }, tR + 0.04);
+    tl.to(fundo, { opacity: 0, duration: RITMO.solta, ease: "power1.in" }, tS);
+    tl.fromTo(claro, { opacity: 0 }, { opacity: 0.8, duration: 0.05, ease: "none", immediateRender: false }, tS);
+    tl.to(claro, { opacity: 0, duration: RITMO.claro, ease: "power2.out" }, tS + 0.05);
+    tl.set(sobre, { opacity: 0 }, DUR - 0.034);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

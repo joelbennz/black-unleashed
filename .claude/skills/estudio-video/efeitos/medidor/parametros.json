@@ -1,0 +1,30 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "medidor",
+  "duracao": 6.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "entra": 0.2, "b1": 0.8, "b2": 1.9, "b3": 3.0, "sai": 5.2 },
+  "modo": "comparativo",
+  "titulo": "Tempo por semana",
+  "unidade": "h",
+  "maximo": 20,
+  "barras": [
+    { "rotulo": "Fazer tudo sozinho", "valor": 18, "palavra": "b1" },
+    { "rotulo": "Com a planilha", "valor": 9, "palavra": "b2" },
+    { "rotulo": "Com o método", "valor": 2.5, "palavra": "b3" }
+  ],
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra (o painel abre) · uma chave por barra (a que a barra usa em 'palavra') · sai (opcional). Tempos relativos ao início da peça",
+    "modo": "barra = uma barra grande com o número gigante (usa só barras[0]: ex. '0 -> 87%') · comparativo = uma barra por linha, cada uma na sua palavra",
+    "titulo": "opcional: rótulo pequeno em cima (caixa alta)",
+    "unidade": "padrão %; ou 'h', 'min', 'x', '' (sem unidade). O número conta de 0 até o valor com as casas do jeito que foi dito",
+    "maximo": "opcional: o valor da barra cheia (padrão 100 com %, senão o maior valor)",
+    "barras": "rotulo (igual à fala), valor (número verdadeiro, o que foi dito) e palavra (chave de T; no modo barra pode faltar)",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] com layout dividido (uso normal)",
+    "escala_min": "opcional: padrão 0,72. Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo)",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: painel, fio, corpo, enche, entre, sai (s)"
+  }
+}

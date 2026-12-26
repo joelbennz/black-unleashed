@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Sistema visual espelhado da apresentação de negócio. */
+@theme inline {
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #0b0c12;
+  --color-plum: #3a1636;
+  --color-panel: #14121f;
+  --color-panel-2: #1c1420;
+  --color-line: #2a2133;
+  --color-line-2: #4a2a44;
+  --color-ink: #f4f5fa;
+  --color-ink-2: #d6d3e2;
+  --color-dim: #a9a4bb;
+  --color-faint: #8f88a3;
+
+  --color-orange: #ffab49;
+  --color-coral: #ff5a3c;
+  --color-pink: #ff1a8c;
+  --color-rose: #ff7ad2;
+  --color-blush: #ffb3d9;
+  --color-violet: #8e3bd8;
+  --color-lilac: #c98bff;
+  --color-blue: #6e87ff;
+  --color-indigo: #4a5be0;
+  --color-mint: #3ddc97;
+}
+
+:root {
+  --grad-word: linear-gradient(90deg, #ffab49 0%, #ff5a3c 30%, #ff1a8c 62%, #8e3bd8 85%, #4a5be0 100%);
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-bg);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+a, button {
+  touch-action: manipulation;
+}
+
+section[id], article[id] {
+  scroll-margin-top: 24px;
+}
+
+::selection {
+  background: #ff1a8c;
+  color: #0b0c12;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4a2a44 transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #ffab49;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p, dd, li {
+  text-wrap: pretty;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A palavra-chave do título, como no deck. */
+.grad-word {
+  background: var(--grad-word);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-bottom: 0.04em;
+}
+
+/* Fundos: o brilho ameixa muda de lugar a cada dobra. */
+.plum-c { background: radial-gradient(ellipse 90% 70% at 50% 38%, #3a1636 0%, #0b0c12 64%); }
+.plum-t { background: radial-gradient(ellipse 80% 60% at 50% 0%, #3a1a3a 0%, #0b0c12 62%); }
+.plum-r { background: radial-gradient(ellipse 70% 70% at 82% 40%, #3a1636 0%, #0b0c12 62%); }
+.plum-l { background: radial-gradient(ellipse 70% 70% at 18% 45%, #3a1636 0%, #0b0c12 62%); }
+.plum-b { background: radial-gradient(ellipse 90% 60% at 50% 92%, #3a1636 0%, #0b0c12 62%); }
+
+/* Cartão com borda acesa, como os cabeçalhos do deck. */
+.lit {
+  background: #1c1420;
+  border: 2px solid var(--lit, #ff1a8c);
+  border-radius: 28px;
+  box-shadow: 0 0 48px color-mix(in srgb, var(--lit, #ff1a8c) 28%, transparent);
+}
+
+/* O nó: círculo escuro com brilho que respira atrás. */
+.node-glow {
+  animation: node-breathe 3s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes node-breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+.ripple {
+  animation: ripple 2.4s ease-out infinite;
+}
+@keyframes ripple {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .node-glow, .ripple { animation: none !important; }
+  .node-glow { opacity: 0.6; }
+}
+
+/* Costura entre dobras: um filete aceso com um ponto de luz no meio. */
+.seam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(86%, 880px);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #4a2a44 18%, #ff1a8c 50%, #4a2a44 82%, transparent);
+  pointer-events: none;
+}
+.seam::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #ff7ad2;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 18px 4px rgba(255, 26, 140, 0.55);
+  animation: node-breathe 3s ease-in-out infinite;
+}
+
+/* Cards que acendem: no mouse (computador) e quando passam pelo meio da tela (celular). */
+.glow-card {
+  border: 1.5px solid #2a2133;
+  transition:
+    border-color 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 450ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glow-card:hover,
+.glow-card[data-lit="true"] {
+  border-color: var(--c, #ff1a8c);
+  background-color: #1c1420;
+  box-shadow: 0 0 40px color-mix(in srgb, var(--c, #ff1a8c) 30%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seam::after { animation: none; }
+  .glow-card { transition: none; }
+}

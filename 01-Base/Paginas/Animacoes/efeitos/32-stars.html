@@ -1,0 +1,37 @@
+<!--
+  Efeito 32 · Viagem pelas estrelas (Desenho direto na tela)
+  Cada estrela tem uma profundidade que diminui a cada quadro. Dividir a posição por ela cria a perspectiva, e com ela a sensação de velocidade.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.stars(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="stars"><canvas class="vm-cv"></canvas><span class="vm-cv-note">segure o clique para acelerar</span></div>
+
+<script>
+FX.stars = function (box) {
+    var cv = box.querySelector("canvas"), s = fitCanvas(cv), st = [];
+    function build() {
+      s = fitCanvas(cv); st = [];
+      for (var i = 0; i < 320; i++) st.push({ x: (Math.random() - .5) * s.w, y: (Math.random() - .5) * s.h, z: Math.random() * s.w });
+    }
+    build(); window.addEventListener("resize", build);
+    var fast = false;
+    box.addEventListener("pointerdown", function () { fast = true; });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(function (e) { box.addEventListener(e, function () { fast = false; }); });
+    loop(box, function () {
+      var c = s.ctx;
+      c.fillStyle = T.paper; c.fillRect(0, 0, s.w, s.h);
+      var sp = fast ? 22 : 6;
+      st.forEach(function (p) {
+        p.z -= sp;
+        if (p.z <= 1) { p.z = s.w; p.x = (Math.random() - .5) * s.w; p.y = (Math.random() - .5) * s.h; }
+        var k = s.w / p.z;
+        var x = s.w / 2 + p.x * k, y = s.h / 2 + p.y * k;
+        var r = clamp((1 - p.z / s.w) * 2.6, .2, 2.6);
+        c.fillStyle = ink(clamp(1 - p.z / s.w, .05, .9));
+        c.beginPath(); c.arc(x, y, r, 0, 6.284); c.fill();
+      });
+    });
+  };
+
+  /* 33 — fundo com shader (WebGL) */
+// ligar: document.querySelectorAll('[data-fx="stars"]').forEach(function (el) { FX.stars(el, { replay: function () {} }); });
+</script>

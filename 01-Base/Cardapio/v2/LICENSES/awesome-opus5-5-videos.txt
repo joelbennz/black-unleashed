@@ -1,0 +1,31 @@
+awesome-opus5-5-videos · https://github.com/yihui-dev/awesome-opus5-5-videos · commit 92aee2f586ac0715cb3cbcb6384834f98a33383d
+O Edit Unleashed usa este repositório só pela ESTRUTURA (lista de slugs, categoria e tags técnicas) para escolher 80 fichas de
+Vídeo → Motion graphics. Cada ficha é "inspirada em" o post do criador (nome e link); o pedido do botão Copiar é escrito por nós, em
+português, com palavras nossas, e a prévia é um render nosso. Nenhum prompt, vídeo ou imagem de terceiros é copiado.
+
+Os vídeos e os prompts originais pertencem aos seus criadores (a licença MIT cobre o repositório; não transfere a autoria).
+Pedido de remoção de um criador é atendido: a ficha sai do catálogo (tirar o slug de awesome_opus_selecao.json e rodar o importador).
+Aviso de copyright e licença do repositório reproduzidos abaixo, como a MIT exige.
+
+-------------------------------------------------------------------------------
+MIT License
+
+Copyright (c) 2027 yihui-dev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

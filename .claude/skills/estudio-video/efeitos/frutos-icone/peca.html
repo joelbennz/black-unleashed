@@ -1,0 +1,73 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- frutos-icone (Ícones nascendo como frutos no b-roll). Cena cheia sobre b-roll, com alfa nas bordas. O b-roll real
+     (imagem ou vídeo da árvore) sobe do chão sobre o bruto numa cortina inclinada; em cada palavra, um ícone nasce
+     pendurado num cabinho, crescendo a partir do ponto de cima, e balança como pêndulo até parar. Na saída, a mesma
+     cortina continua subindo e leva o b-roll e os frutos juntos (o bruto volta por baixo). -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .fr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; opacity: 0; }
+    .fr-veu { position: absolute; inset: 0; background: rgba(var(--bg-rgb), var(--veu, 0)); }
+    .fr-f { position: absolute; width: 0; height: 0; opacity: 0; transform-origin: 0 0; }
+    .fr-cabo { position: absolute; left: -2px; top: 0; width: 4px; border-radius: 2px; background: rgba(var(--ink-rgb), .75);
+      box-shadow: 0 0 6px rgba(var(--bg-rgb), .6); }
+    .fr-bola { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+      background: rgba(var(--panel-rgb), .92); border: calc(var(--fio) * 1.5) solid var(--destaque);
+      box-shadow: 0 0 calc(var(--brilho-px) * 1.6) rgba(var(--destaque-rgb), .6), 0 14px 30px rgba(var(--bg-rgb), .55); }
+    .fr-halo { position: absolute; border-radius: 50%; opacity: 0;
+      background: radial-gradient(closest-side, rgba(var(--destaque-rgb), .85), rgba(var(--destaque-rgb), 0)); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-fr" class="fr">
+        <img id="__ID__-img" class="fx-cheio" src="{{midia.fundo}}" alt="">
+        <video id="__ID__-vid" class="fx-cheio clip" src="{{midia.fundo_video}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+        <div class="fr-veu"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ cortina: 0.55, nasce: 0.35, balanco: 1.4, angulo: 24, inclina: 110, sai: 0.5 }, P.ritmo);
+    const md = P.midia || {};
+    if (!md.fundo && !md.fundo_video) throw new Error("frutos-icone: falta midia.fundo (imagem) ou midia.fundo_video (b-roll real da árvore). Nada de árvore desenhada.");
+    const box = FX.$("#" + ID + "-fr");
+    box.style.setProperty("--brilho-px", FX.brilhoPx + "px");
+    box.style.setProperty("--veu", P.escurecer || 0);
+    const C = M.cores, BOLA = P.tamanho || 120, CABO = P.cabo == null ? 34 : P.cabo;
+    const frutos = P.frutos || [];
+    frutos.forEach((f, i) => {
+      const x = f.x * 1080, y = f.y * 1920;
+      if (y + CABO + BOLA > FX.BAIXO) console.warn(`${ID}: o fruto ${i + 1} desce até a faixa da legenda (y ${Math.round(y + CABO + BOLA)})`);
+      const el = FX.cria("div", "fr-f", `<i class="fr-cabo" style="height:${CABO + 4}px"></i>
+        <i class="fr-halo" style="left:${-BOLA}px;top:${CABO + BOLA / 2 - BOLA}px;width:${2 * BOLA}px;height:${2 * BOLA}px"></i>
+        <div class="fr-bola" style="left:${-BOLA / 2}px;top:${CABO}px;width:${BOLA}px;height:${BOLA}px">${FX.icone(f.icone, f.cor ? (C[f.cor] || FX.assunto(f.cor, i)) : C.destaque, Math.round(BOLA * 0.55))}</div>`, box);
+      Object.assign(el.style, { left: x + "px", top: y + "px" });
+    });
+
+    // Cortina inclinada: a borda de cima (a) sobe do chão até o topo na entrada; na saída, a borda de baixo (b) sobe também.
+    const ALTO = 2120, BAIXO_FORA = -RITMO.inclina - 100, k = RITMO.inclina;
+    const corta = (o) => { box.style.clipPath = `polygon(0px ${o.a + k}px, 1080px ${o.a - k}px, 1080px ${o.b - k}px, 0px ${o.b + k}px)`; };
+    const cort = { a: ALTO + k, b: ALTO + k };
+    corta(cort);
+    const tE = FX.nP("entra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    tl.set(box, { opacity: 1 }, tE);
+    FX.ft(tl, cort, { a: ALTO + k }, { a: BAIXO_FORA, duration: RITMO.cortina, ease: "power2.inOut", onUpdate: () => corta(cort) }, tE);
+    box.querySelectorAll(".fr-f").forEach((el, i) => {
+      const f = frutos[i];
+      const t0 = Math.max(tE + RITMO.cortina * 0.6, f.palavra != null ? FX.nP(f.palavra) : tE + RITMO.cortina + i * 0.2);
+      FX.ft(tl, el, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: RITMO.nasce, ease: "back.out(1.6)" }, t0);
+      // Balanço de pêndulo a partir do cabinho, que amortece até parar (lado alternado).
+      FX.ft(tl, el, { rotation: (i % 2 ? -1 : 1) * RITMO.angulo }, { rotation: 0, duration: RITMO.balanco, ease: "elastic.out(1, 0.28)" }, t0);
+      FX.ft(tl, el.querySelector(".fr-halo"), { opacity: 1, scale: 0.2 }, { opacity: 0, scale: 1.3, duration: 0.5, ease: "power2.out" }, t0 + 0.05);
+    });
+    // Saída: a borda de baixo sobe e leva b-roll e frutos juntos.
+    tl.to(cort, { b: BAIXO_FORA, duration: RITMO.sai, ease: "power2.inOut", onUpdate: () => corta(cort) }, tS);
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai + 0.03);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

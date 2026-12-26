@@ -1,0 +1,14 @@
+arquivo: swish-1.wav
+papel: swish
+nome_original: air_move.wav
+sha256: b4e7bdf9f0c3d79dd4d48a0d56a5861847256b31e97bb74b948e95d5cb2fa26e
+duracao_s: 1.4
+autor: Almitory
+pagina: https://opengameart.org/content/air-woosh-move
+download: https://opengameart.org/sites/default/files/air_move.wav
+pacote: Air Woosh Move
+texto_da_licenca_na_fonte: License(s): CC0
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+baixado_em: 2027-10-21
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)
+nota: Whoosh de 1,4 s para troca de tela e janela.

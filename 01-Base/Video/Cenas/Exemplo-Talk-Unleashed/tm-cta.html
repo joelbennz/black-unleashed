@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"/><title>Chamada · clica aqui embaixo</title></head>
+<body>
+<template id="tm-cta-template">
+<style>
+@font-face{font-family:Montserrat;src:url("assets/fonts/Montserrat.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800;font-display:block}
+#tm-cta-root{position:absolute;inset:0;overflow:hidden;font-family:Montserrat;color:#fff}
+#tm-cta-root .grad{background:linear-gradient(100deg,#FFC351,#FF4B29 45%,#FF0296);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+#tm-cta-root .bgdark{position:absolute;inset:0;background:#0c0c0c;opacity:0}
+#tm-cta-root .bgdark i{position:absolute;inset:0;background:radial-gradient(60% 35% at 15% 8%,rgba(255,75,41,.22),rgba(12,12,12,0) 70%),radial-gradient(60% 35% at 90% 95%,rgba(53,98,221,.25),rgba(12,12,12,0) 70%)}
+#tm-cta-root .big{position:absolute;left:140px;width:800px;text-align:center;font-weight:900;line-height:1.02;letter-spacing:-1px;
+  text-shadow:0 8px 30px rgba(0,0,0,.55);opacity:0}
+#tm-cta-root .chip{position:absolute;font-family:"JetBrains Mono";font-weight:700;opacity:0}
+
+#tm-cta-pill{position:absolute;left:240px;top:1240px;width:600px;height:120px;border-radius:60px;background:linear-gradient(100deg,#FFC351,#FF4B29 35%,#FF0296 65%,#3562DD);
+  font-weight:900;font-size:50px;line-height:120px;text-align:center;color:#fff;opacity:0;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+#tm-cta-arrow{position:absolute;left:490px;top:1390px;width:100px;height:110px;opacity:0}
+#tm-cta-arrow:before{content:"";position:absolute;left:38px;top:0;width:24px;height:64px;border-radius:6px;background:#fff}
+#tm-cta-arrow:after{content:"";position:absolute;left:10px;top:56px;border-top:50px solid #fff;border-left:40px solid transparent;border-right:40px solid transparent}
+
+</style>
+<div id="tm-cta-root" data-composition-id="tm-cta" data-width="1080" data-height="1920" data-duration="1.4">
+  <div id="tm-cta-pill">CLICA AQUI EMBAIXO</div>
+  <div id="tm-cta-arrow"></div>
+</div>
+<script>
+(function () {
+  const ID = "tm-cta";
+  const C = Object.assign({ words: [], duration: 1.4 }, (window.__scenes || {})[ID] || {});
+  const DUR = C.duration;
+  const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  // Scene time of a spoken word (first match at or after `after`), falling back to the measured cut time.
+  const at = (txt, standard, after = 0) => { const a = norm(txt), w = (C.words || []).find((x) => x.t >= after - 1e-3 && norm(x.text).startsWith(a)); return w ? w.t : standard; };
+  const $ = (s) => document.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const CL = C.frame ? Math.max(0, C.frame.closedAt || 0) : 0;
+  const BG = document.querySelector("#tm-cta-root .bgdark");
+  if (BG) {
+    if (C.frame && C.frame.box) {
+      const [fx, fy, fw, fh] = C.frame.box, r = 40;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='1080' height='1920' fill='white'/><rect x='${fx + 2}' y='${fy + 2}' width='${fw - 4}' height='${fh - 4}' rx='${r}' fill='black'/></svg>`;
+      const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+      Object.assign(BG.style, { webkitMaskImage: url, maskImage: url, maskMode: "luminance", webkitMaskSize: "1080px 1920px", maskSize: "1080px 1920px" });
+    }
+    tl.to(BG, { opacity: 1, duration: Math.max(0.2, CL * 0.8), ease: "power1.inOut" }, 0);
+  }
+
+  tl.fromTo("#tm-cta-pill", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.05);
+  tl.fromTo("#tm-cta-arrow", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.2 }, 0.2);
+  tl.to("#tm-cta-arrow", { y: 18, duration: 0.25, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.4);
+tl.to("#tm-cta-root", { opacity: 0, duration: 0.2, ease: "power1.in" }, DUR - 0.2);
+  const imgs = [...document.querySelectorAll("#tm-cta-root img")];
+  if (imgs.length) ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})[ID] = Promise.all(imgs.map((im) => im.decode().catch(() => console.error(`[${ID}] could not open image ${im.src}`))));
+  window.__timelines["tm-cta"] = tl;
+})();
+</script>
+</template>
+</body></html>

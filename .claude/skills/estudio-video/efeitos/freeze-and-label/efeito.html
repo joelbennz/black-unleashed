@@ -1,0 +1,69 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- freeze-and-label (Congela e etiqueta). Sobreposição 1080 x 1920 com alfa: transparente até a palavra do
+     congelamento, quadro parado (fundo desfocado e escurecido para o bg da marca, pessoa nítida por cima) com as
+     etiquetas, e corte seco de volta (transparente) na palavra da volta. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .fl-gelo { opacity: 0; }
+    .fl-escuro { background: var(--bg); opacity: 0; }
+    .fl-fundo { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-gelo" class="fx-cheio fl-gelo">
+        <img id="__ID__-quadro" class="fx-cheio" src="{{midia.quadro}}" alt="" />
+        <img id="__ID__-fundo" class="fx-cheio fl-fundo" src="{{midia.fundo}}" alt="" />
+        <div id="__ID__-escuro" class="fx-cheio fl-escuro"></div>
+        <img id="__ID__-pessoa" class="fx-cheio" src="{{midia.pessoa}}" alt="" />
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ foco: 0.42, linha: 0.26, abre: 0.24 }, P.ritmo);
+    const gelo = FX.$("#" + ID + "-gelo");
+    const tC = FX.t("congela"), tV = FX.t("volta");
+
+    // Congela no quadro da palavra (instantâneo); desfoque e escurecimento chegam logo depois, sem pressa.
+    tl.set(gelo, { opacity: 1 }, tC);
+    tl.fromTo(FX.$("#" + ID + "-fundo"), { opacity: 0 }, { opacity: 1, duration: RITMO.foco, ease: "power2.out" }, tC);
+    tl.fromTo(FX.$("#" + ID + "-escuro"), { opacity: 0 }, { opacity: P.escurece != null ? P.escurece : 0.35, duration: RITMO.foco, ease: "power2.out" }, tC);
+
+    // Etiquetas: linha se desenha do ponto do corpo até a etiqueta, a etiqueta abre logo depois.
+    const ALT = 76;
+    const itens = P.etiquetas || [];
+    const pos = FX.arrumaEtiquetas(itens, ALT);
+    const svg = FX.cria("div", "", `<svg class="fx-svg" viewBox="0 0 1080 1920"></svg>`, gelo).firstChild;
+    svg.style.filter = FX.brilho(M.cores.destaque, 0.6);
+    itens.forEach((it, i) => {
+      const [px, py] = FX.corpo(it.ponto || "cabeca");
+      const p = pos[i];
+      // Linha: do ponto do corpo a um cotovelo e reta até a borda da etiqueta.
+      const lateral = p.ex === p.x || p.ex === p.x + p.w;
+      const cot = lateral ? [p.ex + (p.ex === p.x ? -44 : 44), p.ey] : [p.ex, p.ey + (py < p.ey ? -36 : 36)];
+      svg.insertAdjacentHTML("beforeend",
+        `<path class="fx-traco" id="${ID}-l${i}" pathLength="1" d="M${px},${py} L${cot[0]},${cot[1]} L${p.ex},${p.ey}" stroke-dasharray="1" stroke-dashoffset="1"/>` +
+        `<circle class="fx-anel" id="${ID}-a${i}" cx="${px}" cy="${py}" r="16" opacity="0"/>` +
+        `<circle class="fx-ponto" id="${ID}-p${i}" cx="${px}" cy="${py}" r="8" opacity="0"/>`);
+      const chip = FX.cria("div", "fx-chip",
+        (it.icone ? FX.icone(it.icone, FX.assunto(it.assunto, i), 34) : "") + `<span>${FX.esc(it.texto)}</span>`, gelo);
+      chip.id = `${ID}-c${i}`;
+      Object.assign(chip.style, { left: p.x + "px", top: p.y + "px",
+        transformOrigin: (p.ex === p.x ? "0%" : p.ex === p.x + p.w ? "100%" : "50%") + " 50%" });
+      const t0 = Math.max(FX.nP(it.palavra), tC + 0.05);
+      tl.fromTo(`#${ID}-p${i}`, { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(3)" }, t0);
+      tl.fromTo(`#${ID}-a${i}`, { opacity: 0.9, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 0, scale: 2.2, duration: 0.45, ease: "power2.out" }, t0);
+      tl.fromTo(`#${ID}-l${i}`, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: RITMO.linha, ease: "power2.inOut" }, t0 + 0.03);
+      tl.fromTo(chip, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: RITMO.abre, ease: "back.out(2)" }, t0 + 0.03 + RITMO.linha);
+    });
+
+    // Volta: corte seco, sem fade.
+    tl.set(gelo, { opacity: 0 }, tV);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

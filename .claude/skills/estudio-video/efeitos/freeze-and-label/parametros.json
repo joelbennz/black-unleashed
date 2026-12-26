@@ -1,0 +1,63 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "freeze-and-label",
+  "duracao": 4.6,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "congela": 0.5,
+    "e1": 1.1,
+    "e2": 2.0,
+    "e3": 2.9,
+    "volta": 4.1
+  },
+  "midia": {
+    "quadro": {
+      "src": "$BRUTO",
+      "t": 0.5
+    },
+    "fundo": {
+      "src": "$BRUTO",
+      "t": 0.5,
+      "desfoque": 16
+    },
+    "pessoa": {
+      "src": "$RECORTE",
+      "t": 0.5
+    }
+  },
+  "escurece": 0.35,
+  "etiquetas": [
+    {
+      "texto": "DONO DE AGÊNCIA",
+      "palavra": "e1",
+      "ponto": "cabeca",
+      "lado": "dir"
+    },
+    {
+      "texto": "10 ANOS DE TRÁFEGO",
+      "palavra": "e2",
+      "ponto": "ombro_esq",
+      "lado": "esq"
+    },
+    {
+      "texto": "CRIADOR DO MÉTODO",
+      "palavra": "e3",
+      "ponto": "peito",
+      "lado": "dir",
+      "icone": "brilho"
+    }
+  ],
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "tempos das palavras relativos ao início da cena (plano-de-cenas: t - de). congela e volta são obrigatórias; uma chave por etiqueta",
+    "midia.quadro / fundo / pessoa": "src = o corte.mp4 (quadro e fundo) e o pessoa.webm do scripts/recorte_cena.py (pessoa; use --png para ter o quadro RGBA); t = segundo NO ARQUIVO do quadro mais nítido perto da palavra do congelamento (no recorte, o tempo é contado do --de dele). fundo leva desfoque (sigma do ffmpeg, 12 a 22)",
+    "etiquetas": "texto literal da fala (caixa alta curta); palavra = chave em T; ponto = cabeca · topo · ombro_esq · ombro_dir · peito · barriga · mao_esq · mao_dir ou [x, y]; lado = esq · dir · cima · baixo (lado da TELA); icone opcional (feito, brilho, play, enviar, relogio, pessoa, grafico, raio, mensagem, cursor, tesoura ou um .svg da marca) e assunto opcional (cor do ícone)",
+    "escurece": "0 a 0,6: quanto o fundo puxa para o bg da marca",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "ritmo": "opcional: tempos dos movimentos (s) que a folha pedir para mudar; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#050505;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,sg=M.seg,clamp=M.clamp;
+const SF=M.safe,L=SF.left,R=W-SF.right,TP=SF.top,BT=H-SF.bottom,AW=R-L,AH=BT-TP,CX=(L+R)/2,CY=(TP+BT)/2;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const F="'Helvetica Neue',Helvetica,Arial,sans-serif",SER="Georgia,serif",MO="ui-monospace,Menlo,monospace";
+const K=(t,k,e=E.inOutCubic)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return k[i-1][1]+(k[i][1]-k[i-1][1])*e((t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
+function txt(s,x,y,px,col,w=700,fam=F,al="center",mx=AW){g.font=w+" "+px+"px "+fam;const m=g.measureText(s).width;if(m>mx){px*=mx/m;g.font=w+" "+px+"px "+fam}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y);return px}
+function rr(x,y,w,h,r,fill,st,lw){g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)));if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||2;g.stroke()}}
+function circ(x,y,r,fill,st,lw){g.beginPath();g.arc(x,y,Math.max(0,r),0,6.2832);if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||2;g.stroke()}}
+const DUR=8;
+const CARDS=[['Caso 01 · Lumen','+48%','#ff5a36'],['Caso 02 · Vértice','3x','#3a7bff'],['Caso 03 · Brisa','-60%','#22c48e']];
+function render(t){
+ g.fillStyle='#050505';g.fillRect(0,0,W,H);
+ // título: sobe letra a letra, depois encolhe e sobe
+ const mv=E.inOutCubic(sg(t,1.9,2.7)),sc=1-mv*0.62,ty=K(t,[[0,CY],[1.9,CY],[2.7,TP+110]],E.inOutCubic);
+ g.save();g.translate(CX,ty);g.scale(sc,sc);
+ const L1='ATELIÊ',L2='NORTE';
+ [[L1,-110,0],[L2,110,6]].forEach(([w,yy,off])=>{g.font='900 250px '+F;let fs=250;const m=g.measureText(w).width;if(m>AW*0.98)fs=250*AW*0.98/m;g.font='900 '+fs+'px '+F;const cw=[...w].map(c=>g.measureText(c).width),tot=cw.reduce((a,b)=>a+b,0);let x=-tot/2;
+  [...w].forEach((c,i)=>{const p=E.outExpo(sg(t,0.1+(i+off)*0.07,0.75+(i+off)*0.07));g.globalAlpha=p;g.textAlign='left';g.textBaseline='middle';g.fillStyle=w==L2?'#ff5a36':'#fff';g.fillText(c,x,yy+(1-p)*150);x+=cw[i]});g.globalAlpha=1});
+ const lp=E.outExpo(sg(t,0.9,1.7));rr(-AW/2*lp,235,AW*lp,12,6,'#ff5a36');
+ g.restore();
+ // cartões da direita, empilhados
+ CARDS.forEach((c,i)=>{const p=E.outExpo(sg(t,2.8+i*0.35,3.6+i*0.35));if(p<=0)return;const x0=L,y0=TP+250+i*300+Math.sin(t*2+i)*7*p,cw=AW,ch=270;
+  g.save();g.translate((1-p)*(W-L),0);const gr=g.createLinearGradient(x0,y0,x0+cw,y0+ch);gr.addColorStop(0,c[2]);gr.addColorStop(1,M.mix(c[2],'#000000',0.55));rr(x0,y0,cw,ch,34,gr);
+  txt(c[0],x0+40,y0+55,40,'#fff',700,F,'left',cw-80);txt(c[1],x0+40,y0+150,150,'#fff',900,F,'left',cw-300);rr(x0+40,y0+ch-45,cw*0.5,10,5,'rgba(255,255,255,0.6)');
+  txt('resultado',x0+cw-40,y0+215,30,'rgba(255,255,255,0.85)',600,F,'right',300);g.restore()});
+ const fp=E.outCubic(sg(t,5.6,6.3));g.globalAlpha=fp;txt('projetos reais,',CX,BT-70,62,'#fff',700);txt('resultados reais.',CX,BT+6,62,'#ff5a36',800);g.globalAlpha=1;
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

@@ -1,0 +1,37 @@
+<!--
+  Efeito 27 · Gráfico de linha (Dados que se constroem)
+  O caminho é calculado a partir dos números, se desenha da esquerda para a direita, e cada ponto aparece depois que a linha chega nele.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.lineChart(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="lineChart">
+        <div class="vm-line-zone"><svg viewBox="0 0 300 150" style="width:100%;height:auto"></svg></div>
+      </div>
+
+<script>
+/* 27 */ FX.lineChart = function (box, api) {
+    var data = [12, 34, 28, 55, 43, 72, 65, 90], svg = box.querySelector("svg");
+    var W = 300, H = 150, pd = 18, maxV = Math.max.apply(null, data);
+    var pts = data.map(function (v, i) {
+      return [pd + i * (W - pd * 2) / (data.length - 1), H - pd - (v / maxV) * (H - pd * 2)];
+    });
+    svg.innerHTML = '<path d="' + pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ") +
+      '" fill="none" stroke="' + VIOLET + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>' +
+      pts.map(function (p) { return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.5" fill="' + ORANGE + '" opacity="0"></circle>'; }).join("");
+    var path = svg.querySelector("path"), dots = svg.querySelectorAll("circle"), L = path.getTotalLength();
+    path.style.strokeDasharray = L;
+    function run() {
+      path.style.transition = "none"; path.style.strokeDashoffset = L;
+      dots.forEach(function (c) { c.style.transition = "none"; c.setAttribute("opacity", 0); });
+      requestAnimationFrame(function () {
+        path.style.transition = "stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)";
+        path.style.strokeDashoffset = 0;
+        dots.forEach(function (c, i) {
+          c.style.transition = "opacity .3s ease " + (0.16 + i * 0.16) + "s";
+          c.setAttribute("opacity", 1);
+        });
+      });
+    }
+    api.replay(onEnter(box, run));
+  };
+// ligar: document.querySelectorAll('[data-fx="lineChart"]').forEach(function (el) { FX.lineChart(el, { replay: function () {} }); });
+</script>

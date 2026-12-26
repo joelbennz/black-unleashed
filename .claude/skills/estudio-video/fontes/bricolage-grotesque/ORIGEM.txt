@@ -1,0 +1,5 @@
+Família: bricolage-grotesque
+Fonte: https://github.com/google/fonts/tree/main/ofl/bricolagegrotesque (repositório oficial do Google Fonts)
+Licença: OFL.txt (SIL Open Font License 1.1), texto ao lado
+Baixado em: 2027-10-26
+sha256 BricolageGrotesque[opsz,wdth,wght].ttf: 413e7357809ddd12fd80a96a8a396de0e401638d4acd3cb3e37532f0472ac682

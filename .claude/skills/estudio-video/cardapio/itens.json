@@ -1,0 +1,550 @@
+{
+ "$schema": "../../cardapio/itens.schema.json",
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "ordem_categorias": [
+  "Texto na tela",
+  "Telas e IA trabalhando",
+  "Prova e números",
+  "Oferta e preço",
+  "Sistema e time",
+  "Dor e alívio",
+  "Câmera na pessoa",
+  "Fechamento"
+ ],
+ "fonte": ".claude/skills/estudio-video/efeitos/CATALOGO.md",
+ "ticket": "OPR-68 · OPR-75 (código video:peca:)",
+ "itens": [
+  {
+   "codigo": "video:peca:two",
+   "nome": "Frase em dois tamanhos",
+   "categoria": "Texto na tela",
+   "o_que_faz": "título em 2 níveis: frase pequena + palavra gigante em degradê, entra em escala",
+   "quando_usar": "toda frase-chave",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/two/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "two",
+    "alfa": true
+   },
+   "codigo_antigo": "video:two",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:legenda",
+   "nome": "Legenda de uma linha",
+   "categoria": "Texto na tela",
+   "o_que_faz": "1 linha, palavra-chave em destaque, grupos por pausa",
+   "quando_usar": "sempre (é do Editor)",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/legenda/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "legenda",
+    "alfa": true
+   },
+   "codigo_antigo": "video:legenda",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:janela-chat",
+   "nome": "Conversa numa janela",
+   "categoria": "Telas e IA trabalhando",
+   "o_que_faz": "janela de chat de IA, mensagem palavra a palavra, rolagem",
+   "quando_usar": "mostrar a IA trabalhando",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/janela-chat/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "janela-chat",
+    "alfa": true
+   },
+   "codigo_antigo": "video:janela-chat",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:navegador-espiao",
+   "nome": "Navegador de pesquisa",
+   "categoria": "Telas e IA trabalhando",
+   "o_que_faz": "navegador com busca, biblioteca de anúncios, vídeos",
+   "quando_usar": "pesquisa, concorrente",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/navegador-espiao/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "navegador-espiao",
+    "alfa": true
+   },
+   "codigo_antigo": "video:navegador-espiao",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:ilha-de-edicao",
+   "nome": "Mesa de edição",
+   "categoria": "Telas e IA trabalhando",
+   "o_que_faz": "tira de quadros, onda de áudio, transcrição, caixas e timecodes",
+   "quando_usar": "edição, processo técnico",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/ilha-de-edicao/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "ilha-de-edicao",
+    "alfa": true
+   },
+   "codigo_antigo": "video:ilha-de-edicao",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:documento-campos",
+   "nome": "Documento campo a campo",
+   "categoria": "Telas e IA trabalhando",
+   "o_que_faz": "documento que sai campo a campo + selo de aprovação",
+   "quando_usar": "copy, briefing, entregável",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/documento-campos/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "documento-campos",
+    "alfa": true
+   },
+   "codigo_antigo": "video:documento-campos",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:recibo",
+   "nome": "Recibo que imprime",
+   "categoria": "Prova e números",
+   "o_que_faz": "recibo imprimindo linha a linha, valores contando, total + carimbo",
+   "quando_usar": "custo, prova de economia",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/recibo/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "recibo",
+    "alfa": true
+   },
+   "codigo_antigo": "video:recibo",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:medidor",
+   "nome": "Barra de uso / barras comparativas",
+   "categoria": "Prova e números",
+   "o_que_faz": "barra de uso de 0 → N % / barras comparativas",
+   "quando_usar": "consumo, progresso",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/medidor/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "medidor",
+    "alfa": true
+   },
+   "codigo_antigo": "video:medidor",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:orbita",
+   "nome": "Roda de ícones em volta de um centro",
+   "categoria": "Sistema e time",
+   "o_que_faz": "roda de ícones girando em volta de um centro",
+   "quando_usar": "time, ecossistema",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/orbita/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "orbita",
+    "alfa": true
+   },
+   "codigo_antigo": "video:orbita",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:super-cerebro",
+   "nome": "Centro que aprende e espalha",
+   "categoria": "Sistema e time",
+   "o_que_faz": "centro + elementos em volta, ponto vai do elemento ao centro e volta para todos",
+   "quando_usar": "memória, sistema central",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/super-cerebro/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "super-cerebro",
+    "alfa": true
+   },
+   "codigo_antigo": "video:super-cerebro",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:grade-time",
+   "nome": "Líder em cima, time nascendo em grade",
+   "categoria": "Sistema e time",
+   "o_que_faz": "líder em cima, time nascendo em grade, pulso em sequência",
+   "quando_usar": "apresentar o time",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/grade-time/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "grade-time",
+    "alfa": true
+   },
+   "codigo_antigo": "video:grade-time",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:instalar",
+   "nome": "Instalação em 1 clique",
+   "categoria": "Telas e IA trabalhando",
+   "o_que_faz": "janela, cursor clica, barra enche, \"✓ instalado\"",
+   "quando_usar": "instalação, 1 clique",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/instalar/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "instalar",
+    "alfa": true
+   },
+   "codigo_antigo": "video:instalar",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:cards-caindo",
+   "nome": "Entregas que caem com visto",
+   "categoria": "Oferta e preço",
+   "o_que_faz": "cards de entregas caem com bounce + ✓",
+   "quando_usar": "entregas, resultados",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/cards-caindo/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "cards-caindo",
+    "alfa": true
+   },
+   "codigo_antigo": "video:cards-caindo",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:frutos-icone",
+   "nome": "Ícones nascendo como frutos no b-roll",
+   "categoria": "Sistema e time",
+   "o_que_faz": "árvore (b-roll) com ícones nascendo como frutos",
+   "quando_usar": "revelação do produto",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/frutos-icone/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "frutos-icone",
+    "alfa": false
+   },
+   "codigo_antigo": "video:frutos-icone",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:print-real",
+   "nome": "Print de verdade em destaque",
+   "categoria": "Prova e números",
+   "o_que_faz": "print com destaque, fundo escurecido, partes tampadas",
+   "quando_usar": "toda prova de número",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/print-real/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "print-real",
+    "alfa": true
+   },
+   "codigo_antigo": "video:print-real",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:pagina-celular",
+   "nome": "A página rolando no celular",
+   "categoria": "Telas e IA trabalhando",
+   "o_que_faz": "gravação da página rolando dentro do celular, dobra a dobra",
+   "quando_usar": "mostrar a página",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/pagina-celular/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "pagina-celular",
+    "alfa": true
+   },
+   "codigo_antigo": "video:pagina-celular",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:antes-depois",
+   "nome": "Cartão que vira",
+   "categoria": "Prova e números",
+   "o_que_faz": "tela dividida P&B × cor com números",
+   "quando_usar": "transformação",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/antes-depois/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "antes-depois",
+    "alfa": true
+   },
+   "codigo_antigo": "video:antes-depois",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:pilha-de-valor",
+   "nome": "Pilha do que a pessoa leva",
+   "categoria": "Oferta e preço",
+   "o_que_faz": "itens com ícone + ✓, sub-itens recuados ligados ao pai",
+   "quando_usar": "oferta",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/pilha-de-valor/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "pilha-de-valor",
+    "alfa": true
+   },
+   "codigo_antigo": "video:pilha-de-valor",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:comparacao-riscada",
+   "nome": "Custos riscados + carimbo",
+   "categoria": "Prova e números",
+   "o_que_faz": "custos riscados + carimbo",
+   "quando_usar": "ancoragem de preço",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/comparacao-riscada/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "comparacao-riscada",
+    "alfa": true
+   },
+   "codigo_antigo": "video:comparacao-riscada",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:preco-cta",
+   "nome": "Preço parcelado e botão",
+   "categoria": "Oferta e preço",
+   "o_que_faz": "\"O VALOR DE HOJE\" + parcelado + botão pulsando + seta",
+   "quando_usar": "preço e CTA",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/preco-cta/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "preco-cta",
+    "alfa": true
+   },
+   "codigo_antigo": "video:preco-cta",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:selo-garantia",
+   "nome": "Selo de garantia girando",
+   "categoria": "Oferta e preço",
+   "o_que_faz": "selo circular girando + texto",
+   "quando_usar": "garantia",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/selo-garantia/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "selo-garantia",
+    "alfa": true
+   },
+   "codigo_antigo": "video:selo-garantia",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:cards-categoria",
+   "nome": "Categorias com contagem e chips",
+   "categoria": "Oferta e preço",
+   "o_que_faz": "categorias com contagem e nomes em chips",
+   "quando_usar": "bônus, acervo",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/cards-categoria/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "cards-categoria",
+    "alfa": true
+   },
+   "codigo_antigo": "video:cards-categoria",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:perguntas",
+   "nome": "Pergunta e resposta",
+   "categoria": "Texto na tela",
+   "o_que_faz": "balão de pergunta + resposta com destaque",
+   "quando_usar": "objeções",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/perguntas/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "perguntas",
+    "alfa": true
+   },
+   "codigo_antigo": "video:perguntas",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:frase-sobre-broll",
+   "nome": "Frase sobre b-roll",
+   "categoria": "Texto na tela",
+   "o_que_faz": "frase grande sobre b-roll em tela cheia + kicker",
+   "quando_usar": "cenário, futuro",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/frase-sobre-broll/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "frase-sobre-broll",
+    "alfa": false
+   },
+   "codigo_antigo": "video:frase-sobre-broll",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:emo",
+   "nome": "Frase calma sobre b-roll quente",
+   "categoria": "Texto na tela",
+   "o_que_faz": "texto calmo em fade sobre b-roll quente",
+   "quando_usar": "emoção",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/emo/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "emo",
+    "alfa": false
+   },
+   "codigo_antigo": "video:emo",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:pastas",
+   "nome": "Da bagunça às pastas",
+   "categoria": "Telas e IA trabalhando",
+   "o_que_faz": "arquivos bagunçados caem, pastas organizadas entram, busca digitando",
+   "quando_usar": "organização",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/pastas/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "pastas",
+    "alfa": true
+   },
+   "codigo_antigo": "video:pastas",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:lista-x-check",
+   "nome": "Lista dor ✕ / alívio ✓",
+   "categoria": "Dor e alívio",
+   "o_que_faz": "lista ✕ (dor) / ✓ (alívio) item a item",
+   "quando_usar": "dor e alívio",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/lista-x-check/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "lista-x-check",
+    "alfa": true
+   },
+   "codigo_antigo": "video:lista-x-check",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:vinheta-final",
+   "nome": "Vinheta de fim",
+   "categoria": "Fechamento",
+   "o_que_faz": "fade para preto + logo com brilho",
+   "quando_usar": "fim do vídeo",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/vinheta-final/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "vinheta-final",
+    "alfa": false
+   },
+   "codigo_antigo": "video:vinheta-final",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:zoom-fala",
+   "nome": "Zoom na fala",
+   "categoria": "Câmera na pessoa",
+   "o_que_faz": "punch-in na pessoa por trecho (z 1,04–1,2)",
+   "quando_usar": "ênfase",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/zoom-fala/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "zoom-fala",
+    "alfa": false
+   },
+   "codigo_antigo": "video:zoom-fala",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:transformacao",
+   "nome": "Trecho refeito por IA",
+   "categoria": "Câmera na pessoa",
+   "o_que_faz": "trecho da pessoa refeito por IA com a boca batendo",
+   "quando_usar": "gancho",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/transformacao/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "transformacao",
+    "alfa": false
+   },
+   "aviso": "A prévia usa o mesmo vídeo dos dois lados. A versão refeita por IA é geração paga e só sai com o ok do dono.",
+   "codigo_antigo": "video:transformacao",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  },
+  {
+   "codigo": "video:peca:pull-back-reveal",
+   "nome": "Recuo para a janela",
+   "categoria": "Câmera na pessoa",
+   "o_que_faz": "a câmera abre do detalhe para o quadro inteiro, revelando o contexto",
+   "quando_usar": "revelação, \"olha o todo\"",
+   "estado": "parametrizada",
+   "onde": ".claude/skills/estudio-video/efeitos/pull-back-reveal/",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "pull-back-reveal",
+    "alfa": false
+   },
+   "codigo_antigo": "video:pull-back-reveal",
+   "nivel": "aluno",
+   "subaba": "Peças Unleashed"
+  }
+ ],
+ "subaba": "Peças Unleashed"
+}

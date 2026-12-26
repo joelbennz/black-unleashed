@@ -1,0 +1,21 @@
+{
+  "titulo_do_post": "voce treina e nao sai do lugar",
+  "rede": "instagram",
+  "legenda": "Treino sem progressão vira rotina. Salva este post e usa no próximo treino. Quer o modelo de planilha? Comenta PRUMO.",
+  "slides": [
+    {"tipo": "capa", "titulo": "Você treina 5 vezes por semana e não sai do lugar", "destaque": "não sai do lugar",
+     "apoio": "O problema quase nunca é força de vontade.", "foto": "../fotos/retrato-1.png"},
+    {"tipo": "conteudo", "titulo": "Treino sem carga anotada é chute", "destaque": "chute",
+     "apoio": "Se você não sabe quanto levantou na semana passada, não tem como saber se evoluiu.", "foto": "../fotos/retrato-2.png"},
+    {"tipo": "lista", "titulo": "3 sinais de que você estagnou", "destaque": "estagnou",
+     "itens": ["A carga é a mesma há mais de um mês", "Você faz o treino inteiro no automático", "Sai da academia sem cansaço nenhum"]},
+    {"tipo": "numero", "numero": "48 h", "titulo": "de descanso entre dois treinos pesados do mesmo músculo", "destaque": "descanso",
+     "apoio": "É no descanso que o músculo cresce. Treinar o mesmo grupo todo dia atrasa o resultado."},
+    {"tipo": "frase", "titulo": "Constância sem progressão é só rotina.", "destaque": "rotina", "foto": "../fotos/retrato-3.png"},
+    {"tipo": "conteudo", "titulo": "Faça isto no próximo treino", "destaque": "próximo treino",
+     "caixa": "Anote a carga e as repetições da última série. Na semana seguinte, suba 1 repetição ou 2 kg.",
+     "apoio": "Uma linha no caderno por exercício."},
+    {"tipo": "cta", "titulo": "Quer o modelo de planilha que eu uso com meus alunos?", "destaque": "planilha",
+     "chamada": "Comenta PRUMO", "apoio": "E segue para ver o próximo.", "foto": "../fotos/retrato-4.png"}
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "neon-na-parede",
+  "duracao": 5.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "acende": 0.6,
+    "apaga": 4.2
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    }
+  },
+  "frase": "isso muda tudo",
+  "lugar": "auto",
+  "escurece": 0.32,
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §28, Riscos (espaço, movimento, visual) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto", "medio"],
+      "olhar": ["close"]
+    },
+    "camera": {
+      "entra": ["parada"],
+      "olhar": ["balanca"]
+    },
+    "parede": {
+      "lados": ["acima", "esq", "dir"],
+      "minimo": 1,
+      "sem": "FORA"
+    },
+    "recorte": true,
+    "material": ["a frase (até 4 palavras), tirada da fala ou da copy aprovada"],
+    "motivos": {
+      "rosto": "sem rosto: o neon se põe fora da pessoa, medida pela caixa do rosto",
+      "enquadramento:close": "close: sobra pouca parede; o neon fica pequeno ou vai para o canto",
+      "enquadramento:colado": "rosto ocupando a tela: não há parede para o neon",
+      "camera:balanca": "câmera na mão: o neon não acompanha a parede; só entra se balançar pouco",
+      "camera:anda": "câmera andando ou zoom dentro da cena: o neon solta da parede",
+      "parede": "sem parede livre ao lado, acima nem no canto: não entra",
+      "recorte:tremido": "a borda da pessoa treme contra o brilho do neon: é o ponto a olhar"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: acende (começa a piscar e acende de vez) e apaga (morre com um último piscar). As duas obrigatórias",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0)",
+    "frase": "até 4 palavras, da fala ou da copy aprovada. Quebra sozinha em 2 linhas se não couber em uma",
+    "lugar": "auto (padrão: onde o neon sai maior) · acima · esq · dir · canto_esq · canto_dir. Ou area = [x0, y0, x1, y1] para mandar no lugar (a parede lisa que a folha mostrar)",
+    "escurece": "0 a 0,5: quanto a sala escurece com o neon aceso (a pessoa não escurece)",
+    "peso": "opcional: peso da fonte de apoio da marca no tubo (padrão 400: traço fino, cara de tubo)",
+    "tamanho": "opcional: corpo máximo em px (padrão 150)",
+    "corpo_minimo": "opcional: abaixo deste corpo (px) o efeito avisa que não deveria entrar (padrão 64)",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: pisca (lista aceso/apagado em s), firma, escurece, morre, some; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

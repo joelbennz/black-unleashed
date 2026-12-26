@@ -1,0 +1,6 @@
+Família: playfair-display
+Fonte: https://github.com/google/fonts/tree/e7db6ca603fd4862010383ff17ffd6cc4ffac1c0/ofl/playfairdisplay (repositório oficial do Google Fonts)
+Licença: OFL.txt (SIL Open Font License 1.1), texto ao lado
+Baixado em: 2027-10-23
+sha256 PlayfairDisplay-Italic[wght].ttf: a5e26dc5e2e77fb2803a0bf02fd4f81ee136ec8dea863ccdb0c59a263b21378b
+sha256 PlayfairDisplay[wght].ttf: c40f2293766a503bc70cce9e512ef844a4ccb7cbcde792fe2ea31d191917d8d6

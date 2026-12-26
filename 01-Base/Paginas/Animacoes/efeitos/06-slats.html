@@ -1,0 +1,26 @@
+<!--
+  Efeito 06 · Faixas que se montam (Rolagem como controle)
+  A imagem chega dividida em tiras que deslizam em direções alternadas até se encaixarem. Cada tira tem um atraso próprio.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.slats(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage vm-stage--scroll" data-fx="slats">
+        <div class="vm-slats"><div class="vm-slats-pin"></div></div>
+      </div>
+
+<script>
+FX.slats = function (box) {
+    var pin = box.querySelector(".vm-slats-pin"), N = 9;
+    for (var i = 0; i < N; i++) pin.appendChild(Object.assign(document.createElement("div"), { className: "vm-slat" }));
+    var slats = pin.querySelectorAll(".vm-slat");
+    onScroll(box, function () {
+      var p = prog(box);
+      slats.forEach(function (s, i) {
+        var t = clamp(p * 1.6 - i * 0.05, 0, 1);
+        var dir = i % 2 ? 1 : -1;
+        s.style.transform = "translateY(" + (dir * (1 - ease(t)) * 130) + "%)";
+        s.style.opacity = 0.25 + t * 0.75;
+      });
+    });
+  };
+// ligar: document.querySelectorAll('[data-fx="slats"]').forEach(function (el) { FX.slats(el, { replay: function () {} }); });
+</script>

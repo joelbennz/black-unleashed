@@ -1,0 +1,555 @@
+{
+"selecionados": [
+{
+"slug": "brainextends-606193",
+"subgrupo": "Interface e produto",
+"score": 9
+},
+{
+"slug": "moritzkremb-466494",
+"subgrupo": "Interface e produto",
+"score": 8.3
+},
+{
+"slug": "ajith-io-615243",
+"subgrupo": "Partículas e fundos",
+"score": 8.2
+},
+{
+"slug": "ann-nnng-852885",
+"subgrupo": "Interface e produto",
+"score": 8.2
+},
+{
+"slug": "jackfriks-338762",
+"subgrupo": "Jogos e interativos",
+"score": 8.1
+},
+{
+"slug": "ajith-io-208546",
+"subgrupo": "Formas e fluxos",
+"score": 8.1
+},
+{
+"slug": "ishaaqahamed-107563",
+"subgrupo": "Interface e produto",
+"score": 8.1
+},
+{
+"slug": "prasad-pilla-496049",
+"subgrupo": "Interface e produto",
+"score": 8.1
+},
+{
+"slug": "1littlecoder-378066",
+"subgrupo": "Cenas e ambientes",
+"score": 8.1
+},
+{
+"slug": "sab8a-475686",
+"subgrupo": "Texto e tipografia",
+"score": 8.1
+},
+{
+"slug": "howdevelop-733090",
+"subgrupo": "Interface e produto",
+"score": 8
+},
+{
+"slug": "heyiamnick-119558",
+"subgrupo": "Formas e fluxos",
+"score": 8
+},
+{
+"slug": "twoclipping-402193",
+"subgrupo": "Interface e produto",
+"score": 7.8
+},
+{
+"slug": "annacher-433425",
+"subgrupo": "Interface e produto",
+"score": 7.5
+},
+{
+"slug": "majidmanzarpour-927543",
+"subgrupo": "Jogos e interativos",
+"score": 7.5
+},
+{
+"slug": "jake11moran-414633",
+"subgrupo": "Interface e produto",
+"score": 7.3
+},
+{
+"slug": "melvynx-638493",
+"subgrupo": "Formas e fluxos",
+"score": 7.1
+},
+{
+"slug": "viktoroddy-402509",
+"subgrupo": "Dados e gráficos",
+"score": 7.1
+},
+{
+"slug": "anabology-491441",
+"subgrupo": "Som e música",
+"score": 7
+},
+{
+"slug": "gdgtify-929495",
+"subgrupo": "Texto e tipografia",
+"score": 6.9
+},
+{
+"slug": "nezbuilds-294391",
+"subgrupo": "Interface e produto",
+"score": 6.8
+},
+{
+"slug": "demonugc-525162",
+"subgrupo": "Interface e produto",
+"score": 6.8
+},
+{
+"slug": "techhalla-498547",
+"subgrupo": "Texto e tipografia",
+"score": 6.6
+},
+{
+"slug": "gouthamjay8-910269",
+"subgrupo": "Interface e produto",
+"score": 6.4
+},
+{
+"slug": "techyoutbe-588678",
+"subgrupo": "Interface e produto",
+"score": 6.4
+},
+{
+"slug": "nolkeeg-635633",
+"subgrupo": "Partículas e fundos",
+"score": 6.3
+},
+{
+"slug": "monokern-832979",
+"subgrupo": "Partículas e fundos",
+"score": 6.1
+},
+{
+"slug": "itisrazak-332386",
+"subgrupo": "Formas e fluxos",
+"score": 6.1
+},
+{
+"slug": "manuelogomigo-052364",
+"subgrupo": "Formas e fluxos",
+"score": 6.1
+},
+{
+"slug": "miskinho-956105",
+"subgrupo": "Formas e fluxos",
+"score": 6.1
+},
+{
+"slug": "madebyjmayala-649220",
+"subgrupo": "Dados e gráficos",
+"score": 6.1
+},
+{
+"slug": "itsolelehmann-762215",
+"subgrupo": "Cenas e ambientes",
+"score": 6.1
+},
+{
+"slug": "gonzalomacagno-344202",
+"subgrupo": "Texto e tipografia",
+"score": 6.0
+},
+{
+"slug": "pankajkumar-dev-718609",
+"subgrupo": "Formas e fluxos",
+"score": 6.0
+},
+{
+"slug": "ghinaiya-nirmal-308943",
+"subgrupo": "Formas e fluxos",
+"score": 6.0
+},
+{
+"slug": "thegrootdev-966114",
+"subgrupo": "Jogos e interativos",
+"score": 6
+},
+{
+"slug": "iamtanzil-120030",
+"subgrupo": "Jogos e interativos",
+"score": 6
+},
+{
+"slug": "anjmaxx-459455",
+"subgrupo": "Cenas e ambientes",
+"score": 6
+},
+{
+"slug": "daniel-mac8-306214",
+"subgrupo": "Jogos e interativos",
+"score": 5.5
+},
+{
+"slug": "songkeys-384673",
+"subgrupo": "Cenas e ambientes",
+"score": 5.3
+},
+{
+"slug": "prasenx-693512",
+"subgrupo": "Som e música",
+"score": 5.3
+},
+{
+"slug": "ishuagra02-922825",
+"subgrupo": "Cenas e ambientes",
+"score": 5.2
+},
+{
+"slug": "mounnna-497266",
+"subgrupo": "Formas e fluxos",
+"score": 5.2
+},
+{
+"slug": "astrodevil-392708",
+"subgrupo": "Formas e fluxos",
+"score": 5.1
+},
+{
+"slug": "1littlecoder-914649",
+"subgrupo": "Formas e fluxos",
+"score": 5.1
+},
+{
+"slug": "micheleharmonic-244175",
+"subgrupo": "Cenas e ambientes",
+"score": 5.0
+},
+{
+"slug": "slvdev-975986",
+"subgrupo": "Formas e fluxos",
+"score": 5.0
+},
+{
+"slug": "chatgptastra-807540",
+"subgrupo": "Formas e fluxos",
+"score": 5.0
+},
+{
+"slug": "chrisjdimarco-808196",
+"subgrupo": "Texto e tipografia",
+"score": 4.5
+},
+{
+"slug": "doubleunplussed-181894",
+"subgrupo": "Som e música",
+"score": 4.5
+},
+{
+"slug": "dale-vaz-879074",
+"subgrupo": "Dados e gráficos",
+"score": 4.4
+},
+{
+"slug": "kloss-xyz-941143",
+"subgrupo": "Jogos e interativos",
+"score": 4.2
+},
+{
+"slug": "jrayon-054015",
+"subgrupo": "Partículas e fundos",
+"score": 4.2
+},
+{
+"slug": "johnsavage-ai-427263",
+"subgrupo": "Partículas e fundos",
+"score": 4.2
+},
+{
+"slug": "chrisjdimarco-524106",
+"subgrupo": "Partículas e fundos",
+"score": 4.1
+},
+{
+"slug": "ik-builds-585923",
+"subgrupo": "Texto e tipografia",
+"score": 4.1
+},
+{
+"slug": "macrohou-733862",
+"subgrupo": "Som e música",
+"score": 4.1
+},
+{
+"slug": "abhinayguptha-259981",
+"subgrupo": "Cenas e ambientes",
+"score": 4.1
+},
+{
+"slug": "rammanq-034553",
+"subgrupo": "Dados e gráficos",
+"score": 4.1
+},
+{
+"slug": "suryarajendhran-730437",
+"subgrupo": "Cenas e ambientes",
+"score": 4.1
+},
+{
+"slug": "faroukzy-138551",
+"subgrupo": "Cenas e ambientes",
+"score": 4.0
+},
+{
+"slug": "eric-khun-667455",
+"subgrupo": "Cenas e ambientes",
+"score": 3.8
+},
+{
+"slug": "pound75423-464968",
+"subgrupo": "Som e música",
+"score": 3.7
+},
+{
+"slug": "l3d1c-632524",
+"subgrupo": "Texto e tipografia",
+"score": 3.5
+},
+{
+"slug": "humzaakhalid-537875",
+"subgrupo": "Texto e tipografia",
+"score": 3.4
+},
+{
+"slug": "groundcontrol-230877",
+"subgrupo": "Dados e gráficos",
+"score": 3.4
+},
+{
+"slug": "nummanali-340931",
+"subgrupo": "Dados e gráficos",
+"score": 3.3
+},
+{
+"slug": "loicrambo-980558",
+"subgrupo": "Cenas e ambientes",
+"score": 3.3
+},
+{
+"slug": "iamshankhadeep-506266",
+"subgrupo": "Dados e gráficos",
+"score": 3.2
+},
+{
+"slug": "majin-appsheet-693327",
+"subgrupo": "Som e música",
+"score": 3.2
+},
+{
+"slug": "tycenjm-098014",
+"subgrupo": "Texto e tipografia",
+"score": 3.2
+},
+{
+"slug": "localjulius-625706",
+"subgrupo": "Som e música",
+"score": 3.2
+},
+{
+"slug": "alanschwegler-629665",
+"subgrupo": "Som e música",
+"score": 3.2
+},
+{
+"slug": "als-link-301108",
+"subgrupo": "Texto e tipografia",
+"score": 3.2
+},
+{
+"slug": "xanderwow-a-597063",
+"subgrupo": "Jogos e interativos",
+"score": 3.2
+},
+{
+"slug": "sonali-sahu-09-350200",
+"subgrupo": "Cenas e ambientes",
+"score": 3.2
+},
+{
+"slug": "piyushaaryan2-196586",
+"subgrupo": "Som e música",
+"score": 3.2
+},
+{
+"slug": "samuel-spitz-503053",
+"subgrupo": "Cenas e ambientes",
+"score": 3.1
+},
+{
+"slug": "advait-jayant-712107",
+"subgrupo": "Texto e tipografia",
+"score": 3.1
+},
+{
+"slug": "asei-ikarashi-437835",
+"subgrupo": "Dados e gráficos",
+"score": 3.1
+}
+],
+"backlog": [
+"pbteja1998-651644",
+"drrickio-009558",
+"techtactician-144474",
+"iammxfschr-955831",
+"jhylee95-452427",
+"sachaarbonel-673648",
+"andre-lucaxxs-846347",
+"bizibeast-505124",
+"ceowinkz-683602",
+"hugon001-609629",
+"justincooperman-188876",
+"l3d1c-752011",
+"0xfemyn-137833",
+"marklaunches-041046",
+"ai-baymax-416787",
+"mehul4795-417532",
+"ezshine-750731",
+"hicallmechai-878304",
+"dzhohola-249003",
+"ho-ba-761062",
+"leanzubrezki-766171",
+"hsanat-012699",
+"davidmarcus-686217",
+"ratheejaisal-154698",
+"majorbaguette-834228",
+"vahidf24-121886",
+"maxalexweber-459784",
+"daniel-haida-636937",
+"sanjeevn72-457691",
+"wani-shola-459278",
+"reflex-cloud-304046",
+"abderrahmen-g-899031",
+"cansincengiz-me-424245",
+"fire-ozgur-130104",
+"souravbhar871-477361",
+"mattbean-917572",
+"gizakdag-239768",
+"robvjourney-237474",
+"lepadev-475414",
+"lester-tyy-480587",
+"sahilvermaai-189237",
+"andginja-618685",
+"madpencil-753990",
+"aschapmann-724497",
+"wustep-884086",
+"helloshiva0801-438284",
+"heyiammallik-293397",
+"francoxavier33-341663",
+"georgejimenez98-427173",
+"chapi13-131449",
+"proanaliteg-458642",
+"bridgemindai-286423",
+"felipemoller-936736",
+"kmasiff-549880",
+"envoldev-017555",
+"fr-sorrentino-871017",
+"ehsanik-162993",
+"xelandre-687413",
+"priyansh0327-206409",
+"seantiffonnet-675262",
+"onewaysidewalks-440008",
+"signalz-jp-918002",
+"thallisribeiro-829318",
+"zakisbuilding-495680",
+"djadkison-394122",
+"seri-nonnon-231813",
+"heymrzak-349060",
+"maxhirsch13-600983",
+"xenit-v0-532873",
+"pisajeski-168993",
+"t4k1ra-cg-110846",
+"goldiez2599-685869",
+"inoue-aix-234322",
+"kikelopezdesign-173471",
+"mtvneo-148436",
+"stewchan2-369810",
+"ercankeskinx-897906",
+"supremebeme-306746",
+"kamstudiolabs-877996",
+"pranavclickks-254816",
+"triglyceee-161719",
+"zheke-622583",
+"rneayan-406275",
+"modaalbuilder-868989",
+"0xevinho-436195",
+"rneayan-441493",
+"hoyoyoda-543147",
+"rames-jusso-776559",
+"charliie-334026",
+"gautam-mer1-530003",
+"sudo-kiran-696074",
+"fornyapayzeka-135914",
+"kingokings-992769",
+"yarhmm-341449",
+"apoorvjain25-309680",
+"miaai-lab-774895",
+"zeezomb-726206",
+"apoorvjain25-150112",
+"qinelke-271655",
+"dys-hay-749645",
+"x4b47x-034026",
+"vince-builds-355650",
+"mousszy-baby-014197",
+"joao-felixl-809438",
+"andriyfernandes-807308",
+"anas0ra-952637",
+"nehalmax-802479",
+"madhav-xo-524440",
+"iammukeshm-421585",
+"fornyapayzeka-795431",
+"colecornelll-047465",
+"georgejimenez98-431559",
+"thesethian-384517",
+"dengent-412996",
+"dannyverkissen-101463",
+"samaote-124569",
+"rishit30g-568278",
+"davidshulmanfl-842921",
+"sciencedegens-843325",
+"tejasthange3-128242",
+"tankazunori0914-156748",
+"safaelmali-004843",
+"washow-cfo-175311",
+"saadpastadev-347341",
+"mycodecoach-459574",
+"kamstudiolabs-440893",
+"kamstudiolabs-100086",
+"nemtudo-614053",
+"spearwtf-029058",
+"thuggy-juice-072370",
+"kantamk-176511",
+"leowenai-125931",
+"dheepanratnam-706454",
+"javi-llofriu-059888",
+"genelab-999-088672",
+"saxxyweb3-690124",
+"ayumi-t820-871023",
+"allodev-069765",
+"dustindavis-644806",
+"palashbagchi11-389221",
+"leandroriviello-827135",
+"smitjaineditor-843957",
+"soumymaheshwri-825921",
+"ambiguous-ai-505873",
+"alex-leiro-867087",
+"0xrapzz-433554",
+"petert-350098",
+"zhang-baoqing-920413",
+"lnkiai-544254"
+]
+}

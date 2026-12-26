@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000;overflow:hidden}#stage{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:#0b1020;font-family:'Helvetica Neue',Arial,sans-serif}
+</style><script src="_kit/motion.js"></script></head><body><div id="stage"></div><script>
+const {W,H,S}=M,E=M.ease,sg=M.seg,st=M.$('#stage');const DUR=6;
+const cv=M.el('canvas',{width:W,height:H},st);const g=cv.getContext('2d');
+const WW=W/S,HH=H/S,CX=WW/2,CY=HH/2,PI=Math.PI;
+const T=(s,x,y,sz,c,o={})=>{g.font=(o.w||800)+' '+sz+"px 'Helvetica Neue',Arial,sans-serif";g.textAlign=o.a||'center';g.textBaseline='middle';g.globalAlpha=o.al===undefined?1:o.al;g.fillStyle=c;g.fillText(s,x,y);g.globalAlpha=1;};
+const RR=(x,y,w,h,r,f,s,lw)=>{g.beginPath();g.roundRect(x,y,w,h,r);if(f){g.fillStyle=f;g.fill();}if(s){g.strokeStyle=s;g.lineWidth=lw||4;g.stroke();}};
+const CI=(x,y,r,f,s,lw)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,PI*2);if(f){g.fillStyle=f;g.fill();}if(s){g.strokeStyle=s;g.lineWidth=lw||4;g.stroke();}};
+const LN=(a,b,c,d,s,lw)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.strokeStyle=s;g.lineWidth=lw||4;g.stroke();};
+const BG=(c)=>{g.fillStyle=c;g.fillRect(0,0,WW,HH);};
+const oe=(t,a,b)=>E.outExpo(sg(t,a,b)), ob=(t,a,b)=>E.outBack(sg(t,a,b));
+const fade=(t,a,b)=>sg(t,a,b)*(1-sg(t,DUR-0.5,DUR));
+
+function render(t){g.setTransform(S,0,0,S,0,0);g.clearRect(0,0,WW,HH);
+BG('#f3efe7');const ws=['Superinteligência','deve pertencer','a todos'];
+ws.forEach((s,i)=>{const p=oe(t,0.3+i*0.9,1.3+i*0.9);T(s,CX,CY-230+i*210+(1-p)*120,i==2?210:150,i==2?'#e5372b':'#16161d',{al:p*(1-sg(t,4.9,5.4))});});
+const q=sg(t,3.2,5.4);
+const dots=[];g.globalAlpha=0.85;
+for(let i=0;i<60;i++){const R2=M.rng(i*5+1);const a=R2()*PI*2,r=300+R2()*700;const ex=CX+Math.cos(i*0.8)*(120+(i%6)*95),ey=CY+HH*0.3+Math.sin(i*0.8)*40+(i%5)*12;const x=CX+Math.cos(a)*r+(ex-CX-Math.cos(a)*r)*E.inOutCubic(q),y=CY+Math.sin(a)*r*0.6+(ey-CY-Math.sin(a)*r*0.6)*E.inOutCubic(q);CI(x,y,9,i%7?'#16161d':'#e5372b');}
+g.globalAlpha=1;
+T('[SUA CAUSA]',CX,HH-90,60,'#16161d',{al:oe(t,4.6,5.2)});
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

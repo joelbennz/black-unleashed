@@ -1,0 +1,47 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "before-after",
+  "duracao": 4.5,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "preparo": 0.6,
+    "virada": 1.8
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "depois": {
+      "src": "$BRUTO",
+      "de": 0,
+      "tratamento": "padrao"
+    },
+    "recorte": {
+      "src": "$RECORTE",
+      "de": 0
+    }
+  },
+  "etiquetas": {
+    "antes": "BRUTO",
+    "depois": "EDITADO"
+  },
+  "legenda_depois": "isso aqui é *agência*",
+  "palavra_atras": "EDITADO",
+  "aproxima": 1.06,
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "preparo (a linha espia e espera ao lado da cabeça) e virada (a varredura)",
+    "midia.bruto": "corte.mp4 do trecho (de = início da cena no corte)",
+    "midia.depois": "o mesmo trecho com tratamento 'padrao' (cor, contraste e sombra nas bordas, feitos aqui com ffmpeg) ou outro filtro ffmpeg; ou um render pronto do vídeo editado (src = o render, sem tratamento)",
+    "midia.recorte": "opcional, só para a palavra atrás da cabeça: o pessoa.webm do scripts/recorte_cena.py $P --cena <id> (já é a janela da cena: de = 0)",
+    "legenda_depois": "a fala daquele trecho, literal; a palavra-chave entre *asteriscos* sai na cor de destaque",
+    "palavra_atras": "opcional (precisa do recorte)",
+    "aproxima": "escala final da aproximação lenta do depois",
+    "ritmo": "opcional: tempos dos movimentos (s) que a folha pedir para mudar; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

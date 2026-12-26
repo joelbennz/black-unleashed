@@ -1,0 +1,89 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "vertigem",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "estica": 1.0,
+    "volta": 3.6
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    },
+    "fundo": {
+      "src": "$P/pecas/vertigem/<id>/fundo.png"
+    }
+  },
+  "sala": {
+    "buraco_pct": 7.8,
+    "caixa_buraco": null
+  },
+  "buraco_max_pct": 12,
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §38, Riscos (visual, espaço) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": [
+        "aberto"
+      ],
+      "olhar": [
+        "medio"
+      ]
+    },
+    "camera": {
+      "entra": [
+        "parada"
+      ],
+      "olhar": [
+        "balanca"
+      ]
+    },
+    "parede": {
+      "lados": [
+        "acima",
+        "esq",
+        "dir"
+      ],
+      "minimo": 1,
+      "sem": "FORA"
+    },
+    "recorte": true,
+    "buraco_max_pct": 12,
+    "material": [
+      "a palavra do estique e a da volta (de 0,8 s a 3 s entre elas)"
+    ],
+    "motivos": {
+      "rosto": "sem rosto: o ponto de onde a sala cresce vem da caixa do rosto",
+      "enquadramento:close": "close: a pessoa cobre a sala quase toda em todos os quadros; o preenchimento vira mancha: não entra (o pré-render recusa acima de 12% de buraco)",
+      "enquadramento:medio": "plano médio: confira o buraco medido (até 12%); se passar, não entra",
+      "enquadramento:colado": "rosto ocupando a tela: não há sala para esticar",
+      "camera:balanca": "câmera na mão: a sala limpa borra e o estique é menor; só entra se balançar pouco",
+      "camera:anda": "câmera andando ou zoom dentro da cena: a sala limpa não existe: não entra",
+      "parede": "parede lisa: o estique não aparece; precisa de linhas ou objetos ao lado ou acima",
+      "visual": "o preenchimento atrás da pessoa aparece na borda quando a sala cresce; se na folha aparecer mancha, não entra"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: estica (a sala começa a crescer) e volta (tudo some de uma vez). As duas obrigatórias",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0)",
+    "midia.fundo": "a sala SEM a pessoa: `$PY efeitos/_base/prerender.py vertigem --bruto <corte.mp4> --recorte <pessoa.webm> --de <início> --dur <duracao> --saida $P/pecas/vertigem/<id>/fundo.png`. Recusa (código de saída 2) se a pessoa esconde mais que o limite da sala",
+    "sala": "cole aqui o conteúdo do fundo.json que o pré-render grava ao lado do fundo.png (buraco_pct e caixa_buraco); o efeito avisa se passar do limite e cresce a sala a partir do centro do buraco",
+    "buraco_max_pct": "opcional: acima disso o efeito avisa que não deveria entrar (padrão 12)",
+    "origem": "opcional: [x, y] de onde a sala cresce (padrão: o centro do buraco medido)",
+    "rosto": "o trecho da cena no rosto.json",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: entra (fusão, s), estique (1,3 = a sala cresce 30 %), vertical (1,3 = cresce 30 % a mais na vertical), desfoque (px no fim), vinheta (0 a 1)"
+  }
+}

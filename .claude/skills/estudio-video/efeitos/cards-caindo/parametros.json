@@ -1,0 +1,25 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "cards-caindo",
+  "duracao": 5.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "entra": 0.2, "c1": 0.3, "c2": 0.9, "c3": 1.5, "c4": 2.1, "sai": 4.2 },
+  "cards": [
+    { "texto": "receita", "icone": "livro", "palavra": "c1" },
+    { "texto": "aulas", "icone": "video", "palavra": "c2" },
+    { "texto": "planilha", "icone": "grafico", "palavra": "c3" },
+    { "texto": "grupo", "icone": "grupo", "palavra": "c4" }
+  ],
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra · uma chave por card (a que o card usa em 'palavra') · sai (opcional)",
+    "cards": "texto (curto, igual à fala: 1 a 2 palavras), icone (nome da biblioteca ou .svg da marca), palavra (chave de T), cor (opcional: chave de cor ou de assunto da marca)",
+    "colunas": "opcional: cards por linha (padrão 4; mais que isso abre outra linha, centralizada)",
+    "altura_card": "opcional: altura de cada card em px de referência",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] com layout dividido (uso normal)",
+    "escala_min": "opcional: padrão 0,72. Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo)",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: cai, estala, depois, sai (s)"
+  }
+}

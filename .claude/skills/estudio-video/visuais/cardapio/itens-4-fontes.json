@@ -1,0 +1,633 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Fontes",
+ "ordem_categorias": [
+  "Acervo (vai no cofre do aluno)",
+  "Banco-Estudio",
+  "Carrossel (módulo Studio)"
+ ],
+ "fonte": "acervo/fontes + Banco-Estudio/fontes + carrossel/fonts e looks/",
+ "ticket": "OPR-78",
+ "itens": [
+  {
+   "codigo": "video:fonte:barlow-condensed",
+   "nome": "Barlow Condensed",
+   "categoria": "Acervo (vai no cofre do aluno)",
+   "o_que_faz": "5 arquivo(s): BarlowCondensed-Bold.ttf, BarlowCondensed-BoldItalic.ttf, BarlowCondensed-ExtraBold.ttf, BarlowCondensed-ExtraBoldItalic.ttf, BarlowCondensed-SemiBoldItalic.ttf · licença: recibo próprio",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/fontes/barlow-condensed",
+   "aviso": "",
+   "banco": "acervo do estudio-video",
+   "arquivos": [
+    ".claude/skills/estudio-video/fontes/barlow-condensed/BarlowCondensed-Bold.ttf",
+    ".claude/skills/estudio-video/fontes/barlow-condensed/BarlowCondensed-BoldItalic.ttf",
+    ".claude/skills/estudio-video/fontes/barlow-condensed/BarlowCondensed-ExtraBold.ttf",
+    ".claude/skills/estudio-video/fontes/barlow-condensed/BarlowCondensed-ExtraBoldItalic.ttf",
+    ".claude/skills/estudio-video/fontes/barlow-condensed/BarlowCondensed-SemiBoldItalic.ttf"
+   ],
+   "licenca": ".claude/skills/estudio-video/fontes/barlow-condensed/BarlowCondensed-Bold.ttf.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:caveat",
+   "nome": "Caveat",
+   "categoria": "Acervo (vai no cofre do aluno)",
+   "o_que_faz": "1 arquivo(s): Caveat[wght].ttf · licença: recibo próprio",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/fontes/caveat/Caveat[wght].ttf",
+   "aviso": "",
+   "banco": "acervo do estudio-video",
+   "arquivos": [
+    ".claude/skills/estudio-video/fontes/caveat/Caveat[wght].ttf"
+   ],
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:instrument-serif",
+   "nome": "Instrument Serif",
+   "categoria": "Acervo (vai no cofre do aluno)",
+   "o_que_faz": "2 arquivo(s): InstrumentSerif-Italic.ttf, InstrumentSerif-Regular.ttf · licença: recibo próprio",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/fontes/instrument-serif",
+   "aviso": "",
+   "banco": "acervo do estudio-video",
+   "arquivos": [
+    ".claude/skills/estudio-video/fontes/instrument-serif/InstrumentSerif-Italic.ttf",
+    ".claude/skills/estudio-video/fontes/instrument-serif/InstrumentSerif-Regular.ttf"
+   ],
+   "licenca": ".claude/skills/estudio-video/fontes/instrument-serif/InstrumentSerif-Italic.ttf.licenca.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:inter",
+   "nome": "Inter",
+   "categoria": "Acervo (vai no cofre do aluno)",
+   "o_que_faz": "2 arquivo(s): Inter-Italic[opsz,wght].ttf, Inter[opsz,wght].ttf · licença: recibo próprio",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/fontes/inter",
+   "aviso": "",
+   "banco": "acervo do estudio-video",
+   "arquivos": [
+    ".claude/skills/estudio-video/fontes/inter/Inter[opsz,wght].ttf"
+   ],
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:jetbrains-mono",
+   "nome": "JetBrains Mono",
+   "categoria": "Banco-Estudio",
+   "o_que_faz": "1 arquivo(s): JetBrainsMono.ttf · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/fontes/JetBrainsMono.ttf",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "arquivos": [
+    "05-Midia/Banco-Estudio/fontes/JetBrainsMono.ttf"
+   ],
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:playfair",
+   "nome": "Playfair",
+   "categoria": "Acervo (vai no cofre do aluno)",
+   "o_que_faz": "2 arquivo(s): PlayfairDisplay-Italic[wght].ttf, PlayfairDisplay[wght].ttf · licença: OFL (texto ao lado)",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (acervo do estudio-video)",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/fontes/playfair-display",
+   "aviso": "",
+   "banco": "acervo do estudio-video",
+   "arquivos": [
+    ".claude/skills/estudio-video/fontes/playfair-display/PlayfairDisplay-Italic[wght].ttf",
+    ".claude/skills/estudio-video/fontes/playfair-display/PlayfairDisplay[wght].ttf"
+   ],
+   "licenca": ".claude/skills/estudio-video/fontes/playfair-display/OFL.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:sora",
+   "nome": "Sora",
+   "categoria": "Banco-Estudio",
+   "o_que_faz": "1 arquivo(s): Sora.ttf · licença: OFL, licença no CREDITOS.md do banco, sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/fontes/Sora.ttf",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "arquivos": [
+    "05-Midia/Banco-Estudio/fontes/Sora.ttf"
+   ],
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:anton",
+   "nome": "Anton",
+   "categoria": "Banco-Estudio",
+   "o_que_faz": "1 arquivo(s): Anton-Regular.ttf · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/fontes/anton/Anton-Regular.ttf",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "arquivos": [
+    "05-Midia/Banco-Estudio/fontes/anton/Anton-Regular.ttf"
+   ],
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:figtree",
+   "nome": "Figtree",
+   "categoria": "Banco-Estudio",
+   "o_que_faz": "1 arquivo(s): Figtree-Variable.ttf · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/fontes/figtree/Figtree-Variable.ttf",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "arquivos": [
+    "05-Midia/Banco-Estudio/fontes/figtree/Figtree-Variable.ttf"
+   ],
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:montserrat",
+   "nome": "Montserrat",
+   "categoria": "Banco-Estudio",
+   "o_que_faz": "1 arquivo(s): Montserrat-Variable.ttf · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/fontes/montserrat/Montserrat-Variable.ttf",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "arquivos": [
+    "05-Midia/Banco-Estudio/fontes/montserrat/Montserrat-Variable.ttf"
+   ],
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:permanent-marker",
+   "nome": "Permanent Marker",
+   "categoria": "Banco-Estudio",
+   "o_que_faz": "1 arquivo(s): PermanentMarker-Regular.ttf · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (Banco-Estudio)",
+   "nivel": "aluno",
+   "onde": "05-Midia/Banco-Estudio/fontes/permanentmarker/PermanentMarker-Regular.ttf",
+   "aviso": "",
+   "banco": "Banco-Estudio",
+   "arquivos": [
+    "05-Midia/Banco-Estudio/fontes/permanentmarker/PermanentMarker-Regular.ttf"
+   ],
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:archivo",
+   "nome": "Archivo",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): Archivo-var.woff2 · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/fonts/Archivo-var.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/fonts/Archivo-var.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/fonts/OFL.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:bricolage-grotesque",
+   "nome": "Bricolage Grotesque",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): BricolageGrotesque-var.woff2 · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/fonts/BricolageGrotesque-var.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/fonts/BricolageGrotesque-var.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/fonts/OFL.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:cormorant-garamond",
+   "nome": "Cormorant Garamond",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "2 arquivo(s): CormorantGaramond-italic-var.woff2, CormorantGaramond-var.woff2 · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/fonts",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/fonts/CormorantGaramond-italic-var.woff2",
+    ".claude/skills/estudio-video/carrossel/fonts/CormorantGaramond-var.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/fonts/OFL.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:courier-prime",
+   "nome": "Courier Prime",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "2 arquivo(s): CourierPrime-400.woff2, CourierPrime-700.woff2 · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/fonts",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/fonts/CourierPrime-400.woff2",
+    ".claude/skills/estudio-video/carrossel/fonts/CourierPrime-700.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/fonts/OFL.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:fraunces",
+   "nome": "Fraunces",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): Fraunces-italic-var.woff2 · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/fonts/Fraunces-italic-var.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/fonts/Fraunces-italic-var.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/fonts/OFL.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:ibm-plex-mono",
+   "nome": "IBM Plex Mono",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): IBMPlexMono-600.woff2 · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/fonts/IBMPlexMono-600.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/fonts/IBMPlexMono-600.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/fonts/OFL.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:inter-tight",
+   "nome": "Inter Tight",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): InterTight-var.woff2 · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/fonts/InterTight-var.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/fonts/InterTight-var.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/fonts/OFL.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:kalam",
+   "nome": "Kalam",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): Kalam-700.woff2 · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/fonts/Kalam-700.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/fonts/Kalam-700.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/fonts/OFL.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:mrs-saint-delafield",
+   "nome": "Mrs Saint Delafield",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): MrsSaintDelafield-regular.woff2 · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/fonts/MrsSaintDelafield-regular.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/fonts/MrsSaintDelafield-regular.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/fonts/OFL.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:nanum-pen-script",
+   "nome": "Nanum Pen Script",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): NanumPenScript-regular.woff2 · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/fonts/NanumPenScript-regular.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/fonts/NanumPenScript-regular.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/fonts/OFL.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:space-grotesk",
+   "nome": "Space Grotesk",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): SpaceGrotesk-var.woff2 · licença: licença da pasta (OFL/LICENSE da própria fonte), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/fonts/SpaceGrotesk-var.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/fonts/SpaceGrotesk-var.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/fonts/OFL.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:dm-sans",
+   "nome": "DM Sans",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): DMSans-var.woff2 · licença: FONTS.txt do look (cita o arquivo), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/girly-pop/DMSans-var.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/looks/girly-pop/DMSans-var.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/looks/girly-pop/FONTS.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:nothing-you-could-do",
+   "nome": "Nothing You Could Do",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): NothingYouCouldDo-400.woff2 · licença: FONTS.txt do look (cita o arquivo), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/girly-pop/NothingYouCouldDo-400.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/looks/girly-pop/NothingYouCouldDo-400.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/looks/girly-pop/FONTS.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:bodoni-moda",
+   "nome": "Bodoni Moda",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "2 arquivo(s): BodoniModa-italic-var.woff2, BodoniModa-var.woff2 · licença: FONTS.txt do look (cita o arquivo), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/old-money",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/looks/old-money/BodoniModa-italic-var.woff2",
+    ".claude/skills/estudio-video/carrossel/looks/old-money/BodoniModa-var.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/looks/old-money/FONTS.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:la-belle-aurore",
+   "nome": "La Belle Aurore",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): LaBelleAurore-regular.woff2 · licença: FONTS.txt do look (cita o arquivo), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/old-money/LaBelleAurore-regular.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/looks/old-money/LaBelleAurore-regular.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/looks/old-money/FONTS.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:pinyon-script",
+   "nome": "Pinyon Script",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): PinyonScript-regular.woff2 · licença: FONTS.txt do look (cita o arquivo), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/old-money/PinyonScript-regular.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/looks/old-money/PinyonScript-regular.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/looks/old-money/FONTS.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  },
+  {
+   "codigo": "video:fonte:sacramento",
+   "nome": "Sacramento",
+   "categoria": "Carrossel (módulo Studio)",
+   "o_que_faz": "1 arquivo(s): Sacramento-regular.woff2 · licença: FONTS.txt do look (cita o arquivo), sem recibo por arquivo",
+   "quando_usar": "título, legenda ou rótulo no vídeo e no carrossel; amostra com a frase, números e acentos",
+   "estado": "pronto (módulo Studio (carrossel))",
+   "nivel": "aluno",
+   "onde": ".claude/skills/estudio-video/carrossel/looks/soft-studio/Sacramento-regular.woff2",
+   "aviso": "",
+   "banco": "módulo Studio (carrossel)",
+   "arquivos": [
+    ".claude/skills/estudio-video/carrossel/looks/soft-studio/Sacramento-regular.woff2"
+   ],
+   "licenca": ".claude/skills/estudio-video/carrossel/looks/soft-studio/FONTS.txt",
+   "previa": {
+    "tipo": "imagem",
+    "externo": true,
+    "formato": "deitado"
+   },
+   "subaba": "Fontes"
+  }
+ ]
+}

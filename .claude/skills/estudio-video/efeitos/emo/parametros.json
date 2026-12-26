@@ -1,0 +1,24 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "emo",
+  "duracao": 6.5,
+  "saida": { "w": 1080, "h": 1920, "alfa": true, "cheia": true },
+  "T": { "entra": 0.2, "l1": 0.9, "l2": 2.0, "l3": 3.1, "sai": 5.4 },
+  "midia": { "fundo": { "src": "$BROLL_QUENTE", "copia": true } },
+  "linhas": [
+    { "texto": "e no fim do dia", "palavra": "l1" },
+    { "texto": "TEMPO", "palavra": "l2", "grande": true },
+    { "texto": "para o café com quem você ama", "palavra": "l3" }
+  ],
+  "tom": "quente",
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra = o b-roll começa a aparecer (fade lento de 1 s) · uma chave por linha · sai = o fade de saída (opcional; padrão: perto do fim)",
+    "midia.fundo": "o b-roll real em imagem ({ src, copia: true }). Ou midia.fundo_video = b-roll em vídeo. Sem um dos dois a peça não monta",
+    "linhas": "texto (igual à fala), palavra (chave de T) e grande (opcional, true = a linha de peso, na fonte de título, 120 px)",
+    "tom": "quente (padrão: véu bem leve na cor numero da marca) · neutro (sem véu)",
+    "y": "opcional: topo do bloco de texto em px (padrão 300). O bloco encolhe se passar de y 1410",
+    "rosto": "não usado (cena cheia)",
+    "ritmo": "opcional: entra (fade do b-roll), linha (fade de cada linha), sobe (px), zoom (escala final do Ken Burns, 1,08), sai (s)"
+  }
+}

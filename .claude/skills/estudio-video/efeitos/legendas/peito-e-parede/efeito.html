@@ -1,0 +1,80 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L4 peito-e-parede. Sobreposição 1080 x 1920 com alfa. Minúsculas pesadas sobre o peito, palavra a palavra;
+     as palavras que importam (as que o plano marca) vão gigantes ATRÁS da cabeça: a palavra gigante fica numa camada
+     por baixo do recorte da pessoa (scripts/recorte_cena.py, MediaPipe), então a cabeça passa na frente dela.
+     O recorte só aparece enquanto há palavra gigante (fora disso a sobreposição é só o texto do peito).
+     Precisa do recorte e de câmera parada. Sem recorte (ou com P.camera_parada = false) cai para L3 (minuscula-gigante). -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-pp-parede { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .lg-pp-gigante { position: absolute; left: 40px; width: 1000px; text-align: center; white-space: nowrap; opacity: 0;
+      font-family: var(--f-titulo), sans-serif; font-weight: 800; line-height: .86; letter-spacing: -0.05em;
+      color: var(--destaque); text-transform: lowercase; }
+    .lg-pp .lg3-grupo { white-space: nowrap; font-family: var(--f-titulo), sans-serif; font-weight: 800; line-height: 1;
+      letter-spacing: -0.03em; color: var(--ink);
+      text-shadow: 0 3px 6px rgba(var(--bg-rgb), .8), 0 0 26px rgba(var(--bg-rgb), .55); }
+    .lg-pp .lg3-k { color: var(--destaque); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-parede" class="lg-pp-parede"></div>
+      <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const rec = FX.$(`#${ID}-rec`);
+    const temRecorte = !!(P.midia && P.midia.recorte) && !!rec && P.camera_parada !== false;
+    if (!temRecorte) {
+      // queda para L3: o bruto não serve (sem recorte ou câmera andando)
+      FX.CENA.dataset.queda = "minuscula-gigante";
+      if (rec) rec.remove();
+      FX.cria("style", null, LEG_MINUSCULA_GIGANTE_CSS);
+      LEG(tl, LEG_MINUSCULA_GIGANTE({}));
+    } else {
+      const TAM = P.tamanho || 88;
+      const parede = FX.$(`#${ID}-parede`);
+      tl.set(rec, { opacity: 0 }, 0);
+      const { grupos, geo } = LEG(tl, {
+        classe: "lg-pp",
+        soChaveMarcada: true,                       // gigante só a palavra que o plano marcou
+        ritmo: { max_palavras: 4, max_car: 20 },
+        // sobre o peito: um pouco mais abaixo do queixo que as outras
+        lugar: (caixa, geo) => { caixa.style.top = (P.y != null ? P.y : geo.abaixo(TAM * 1.1, P.folga == null ? 110 : P.folga)) + "px"; },
+        monta: (el, g) => {
+          g.palavras.forEach((w, i) => {
+            w.span = FX.cria("span", "lg3-p" + (w.chave ? " lg3-k" : ""), FX.esc(w.limpa.toLowerCase()), el);
+            if (i < g.palavras.length - 1) el.appendChild(document.createTextNode(" "));
+          });
+          LEG_CABE(el, 800, TAM, Math.round(TAM * 0.7));
+        },
+        entra: (tl, el, g, t0) => tl.fromTo(el, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out", immediateRender: false }, t0),
+        palavra: (tl, s, w, g, t) => { if (w !== g.palavras[0]) tl.fromTo(s, { opacity: 0.3 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t); },
+      });
+      // a palavra gigante: atrás da cabeça, na altura do alto da cabeça (sobra palavra acima e dos lados); entra no tempo dela e fica até o
+      // fim do grupo (+ um respiro), sem passar da próxima
+      const centro = P.y_parede != null ? P.y_parede : Math.round(geo.topo + 0.2 * (geo.boca[3] - geo.topo));
+      const gigantes = grupos.filter((g) => g.chave);
+      gigantes.forEach((g, i) => {
+        const w = g.chave;
+        const el = FX.cria("div", "lg-pp-gigante", FX.esc(w.limpa.toLowerCase()), parede);
+        const px = LEG_CABE(el, P.largura_parede || 1000, P.tamanho_parede || 380, 150);
+        el.style.top = Math.max(FX.ZONA.y0, Math.round(centro - px * 0.5)) + "px";
+        const t0 = Math.max(1 / 30, w.t - 2 / 30);
+        const prox = gigantes[i + 1] ? gigantes[i + 1].chave.t - 0.1 : DUR - 2 / 30;
+        const t1 = Math.min(g.fim + 0.35, prox, DUR - 2 / 30);
+        tl.set(rec, { opacity: 1 }, t0);
+        tl.fromTo(el, { opacity: 0, scale: 1.12 }, { opacity: 0.96, scale: 1, duration: 0.22, ease: "power3.out", immediateRender: false }, t0);
+        tl.to(el, { opacity: 0, duration: 0.14, ease: "power1.in" }, t1 - 0.14);
+        tl.set(rec, { opacity: 0 }, t1);
+      });
+      FX.CENA.dataset.gigantes = String(gigantes.length);
+    }
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

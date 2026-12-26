@@ -1,0 +1,15 @@
+arquivo: brilho-2.ogg
+papel: brilho
+nome_original: glass_001.ogg
+sha256: 183eebee20eb0a532b0b85104d139cbf2673eb66d95c3cc733ac9ea98362e7e8
+duracao_s: 0.28
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/interface-sounds
+download: https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip
+pacote: Interface Sounds 1.0
+texto_da_licenca_na_fonte: License: (Creative Commons Zero, CC0). Free to use in personal, educational and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-interface-sounds-License.txt
+baixado_em: 2027-10-21
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)
+nota: Brilho mais longo (0,28 s).

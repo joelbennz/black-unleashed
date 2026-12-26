@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000;overflow:hidden}#stage{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:#0b1020;font-family:'Helvetica Neue',Arial,sans-serif}
+</style><script src="_kit/motion.js"></script></head><body><div id="stage"></div><script>
+const {W,H,S}=M,E=M.ease,sg=M.seg,st=M.$('#stage');const DUR=6;
+const cv=M.el('canvas',{width:W,height:H},st);const g=cv.getContext('2d');
+const WW=W/S,HH=H/S,CX=WW/2,CY=HH/2,PI=Math.PI;
+const T=(s,x,y,sz,c,o={})=>{g.font=(o.w||800)+' '+sz+"px 'Helvetica Neue',Arial,sans-serif";g.textAlign=o.a||'center';g.textBaseline='middle';g.globalAlpha=o.al===undefined?1:o.al;g.fillStyle=c;g.fillText(s,x,y);g.globalAlpha=1;};
+const RR=(x,y,w,h,r,f,s,lw)=>{g.beginPath();g.roundRect(x,y,w,h,r);if(f){g.fillStyle=f;g.fill();}if(s){g.strokeStyle=s;g.lineWidth=lw||4;g.stroke();}};
+const CI=(x,y,r,f,s,lw)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,PI*2);if(f){g.fillStyle=f;g.fill();}if(s){g.strokeStyle=s;g.lineWidth=lw||4;g.stroke();}};
+const LN=(a,b,c,d,s,lw)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.strokeStyle=s;g.lineWidth=lw||4;g.stroke();};
+const BG=(c)=>{g.fillStyle=c;g.fillRect(0,0,WW,HH);};
+const oe=(t,a,b)=>E.outExpo(sg(t,a,b)), ob=(t,a,b)=>E.outBack(sg(t,a,b));
+const fade=(t,a,b)=>sg(t,a,b)*(1-sg(t,DUR-0.5,DUR));
+
+function render(t){g.setTransform(S,0,0,S,0,0);g.clearRect(0,0,WW,HH);
+BG('#0b0720');const ms=['JAN','MAR','MAI','JUL','SET','NOV'];
+const bx=160,by=HH-210,bw=190;
+ms.forEach((m,i)=>{const p=E.outBack(sg(t,0.5+i*0.55,1.2+i*0.55));const h=(80+Math.pow(i/5,1.8)*540)*p;const x=bx+i*(bw+50);RR(x,by-h,bw,h,18,'hsl('+(250+i*18)+',85%,'+(52+i*3)+'%)');T(m,x+bw/2,by+55,52,'#cfc6ff');T(['Básico','Texto+','Código','Visão','Agentes','Autônomo'][i],x+bw/2,by-h-40,46,'#fff',{al:p});});
+const lp=E.inOutCubic(sg(t,0.8,4.2));g.beginPath();for(let k=0;k<=60*lp;k++){const q=k/60;const x=bx+90+q*5*(bw+50),y=by-(80+Math.pow(q,1.8)*540)-60-110;k?g.lineTo(x,y):g.moveTo(x,y);}g.strokeStyle='#ffd23f';g.lineWidth=8;g.stroke();
+const bo=E.outExpo(sg(t,4.4,5));T('E AGORA?',560,330,120,'#ffd23f',{al:bo,});
+g.fillStyle='rgba(255,210,63,'+0.25*M.pulse(t,4.6,0.3)+')';g.fillRect(0,0,WW,HH);
+T('[TÍTULO DO SEU VÍDEO]',CX,90,58,'#fff',{al:fade(t,0.1,0.7)});
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

@@ -1,0 +1,31 @@
+filters:
+  and:
+    - file.inFolder("02-Projetos/{{pasta-do-negocio}}/{{pasta-do-projeto}}")
+    - file.ext == "md"
+    - file.hasProperty("status")
+    - '!file.inFolder("02-Projetos/{{pasta-do-negocio}}/{{pasta-do-projeto}}/_Arquivo")'
+views:
+  - type: table
+    name: Esperando você
+    filters:
+      and:
+        - status == "em-revisao"
+    order: [file.name, tipo, funil, agente, file.folder, atualizado]
+  - type: table
+    name: No ar
+    filters:
+      and:
+        - status == "no-ar"
+    order: [file.name, tipo, funil, canais, publicado]
+  - type: table
+    name: Resultados
+    filters:
+      and:
+        - file.hasProperty("publicado")
+    order: [file.name, tipo, funil, canais, publicado, views_7d, salvamentos, comentarios, cliques, vendas, custo_por_venda]
+  - type: table
+    name: Por funil
+    order: [funil, file.name, tipo, status, atualizado]
+  - type: table
+    name: Tudo
+    order: [file.name, status, tipo, atualizado]

@@ -1,0 +1,123 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "texto-atras",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "p1": 0.5,
+    "p2": 2.1,
+    "p3": 3.6,
+    "sai": 5.3
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    }
+  },
+  "frases": [
+    "escalar",
+    "sem agência",
+    "com método"
+  ],
+  "padrao": "método",
+  "grandes": [
+    "sem",
+    "agência"
+  ],
+  "tamanho": 250,
+  "transparencia": 0.8,
+  "escurece": 0.28,
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §14, Riscos (recorte, movimento, espaço) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": [
+        "aberto",
+        "medio"
+      ],
+      "olhar": [
+        "close"
+      ]
+    },
+    "camera": {
+      "entra": [
+        "parada"
+      ],
+      "olhar": [
+        "balanca"
+      ]
+    },
+    "parede": {
+      "lados": [
+        "acima"
+      ],
+      "minimo": 1,
+      "sem": "OLHAR"
+    },
+    "recorte": true,
+    "material": [
+      "1 a 4 palavras ou frases curtas, tiradas da fala, cada uma com a palavra que a troca"
+    ],
+    "motivos": {
+      "rosto": "sem rosto: a linha de destaque se põe pela caixa do rosto (logo acima da cabeça)",
+      "enquadramento:close": "close: pouca parede acima da cabeça; a linha de destaque fica tampada",
+      "enquadramento:colado": "rosto ocupando a tela: sem parede visível, não entra",
+      "camera:balanca": "câmera na mão: o texto não acompanha a parede; só entra se balançar pouco",
+      "camera:anda": "câmera andando: o texto solta da parede, não entra",
+      "parede": "sem parede acima da cabeça: o texto só aparece nos lados; olhar na folha",
+      "recorte:tremido": "cabelo solto ou roupa da cor da parede deixam borda: é o ponto a olhar no zoom da folha"
+    },
+    "modos": {
+      "papel-de-parede": {
+        "_de_onde": "ESPEC §32, Riscos (visual, movimento) e 'Do bruto'.",
+        "parede": {
+          "lados": [
+            "acima",
+            "esq",
+            "dir"
+          ],
+          "minimo": 1,
+          "sem": "FORA"
+        },
+        "material": [
+          "a palavra do padrão, as duas palavras grandes, a palavra de cada uma; confira a parede: o padrão não passa por trás de quadros e objetos, só da pessoa (parede cheia de coisas: não entra)"
+        ],
+        "motivos": {
+          "parede": "sem parede lisa atrás ou ao lado da pessoa: o padrão não tem onde imprimir, não entra",
+          "camera:anda": "câmera andando: o padrão solta da parede, não entra"
+        }
+      }
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: p1 (o fundo se enche com a 1ª frase), p2..p4 (troca seca para a 2ª, 3ª, 4ª), sai (o texto some e volta o bruto). Um p por frase, em ordem; sai obrigatório. Modo papel-de-parede: imprime (o padrão começa), g1 e g2 (cada palavra grande cai), sai",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0). MediaPipe; não use o recorte_janela.py (RVM)",
+    "frases": "1 a 4 palavras ou frases curtas, da fala. Caixa alta automática",
+    "tamanho": "opcional: corpo MÁXIMO da linha de destaque em px (padrão 250; diminui para a frase inteira caber na zona segura)",
+    "entrelinha": "opcional: distância entre linhas em corpos (padrão 0,92)",
+    "topo": "opcional: y da linha de destaque (padrão e mínimo 230, a zona segura)",
+    "transparencia": "0 a 1: opacidade das linhas em ink (padrão 0,8)",
+    "escurece": "0 a 0,5: quanto a parede escurece por trás do texto (a pessoa não escurece)",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: anda (px por segundo de cada linha), sai (0 = corte seco; > 0 = fade em s); as chaves estão no objeto RITMO do efeito.html. Modo papel-de-parede: imprime (s da impressão inteira), faixa (s de cada faixa), cai (s da queda seca), sai",
+    "tamanho_textura": "opcional: corpo das linhas de textura (padrão o menor entre tamanho e 230)",
+    "transparencia_textura": "0 a 1: opacidade da textura (padrão 0,38); a linha de destaque é cheia",
+    "largura_letra": "opcional: largura média da letra em corpos para caber a frase em 800 px (padrão 0,56)",
+    "modo": "opcional: papel-de-parede (ESPEC §32; usa padrao, grandes e os tempos imprime, g1, g2, sai). Sem modo: as frases andando",
+    "padrao": "modo papel-de-parede: a palavra que se repete na parede, em line",
+    "grandes": "modo papel-de-parede: as 2 palavras grandes (a 1ª em ink, a 2ª em destaque, na fonte de título)",
+    "tamanho_padrao": "modo papel-de-parede: corpo da palavra do padrão em px (padrão 104)"
+  }
+}

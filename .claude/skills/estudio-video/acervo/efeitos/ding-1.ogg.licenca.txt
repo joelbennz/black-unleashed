@@ -1,0 +1,15 @@
+arquivo: ding-1.ogg
+papel: ding
+duracao_s: 0.29
+autor: Kenney (www.kenney.nl)
+pagina: https://kenney.nl/assets/interface-sounds
+download: https://kenney.nl/media/pages/assets/interface-sounds/fa43c1dd4d-1677589452/kenney_interface-sounds.zip
+pacote: Interface Sounds 1.0
+texto_da_licenca_na_fonte: License: (Creative Commons Zero, CC0) This content is free to use in personal, educational and commercial projects.
+licenca: CC0 1.0 Universal (domínio público). https://creativecommons.org/publicdomain/zero/1.0/
+licenca_original: kenney-interface-sounds-License.txt
+nota: Confirmação (check, selo, item concluído).
+nome_original: confirmation_001.ogg
+sha256: 063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a
+baixado_em: 2027-10-22
+alteracoes: nenhuma (bytes idênticos ao arquivo do pacote original; só o nome mudou)

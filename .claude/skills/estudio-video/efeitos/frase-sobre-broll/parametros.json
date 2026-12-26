@@ -1,0 +1,23 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "frase-sobre-broll",
+  "duracao": 5.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true, "cheia": true },
+  "T": { "entra": 0.2, "palavra": 0.8, "sai": 4.2 },
+  "midia": { "fundo": { "src": "$BROLL_RUA", "copia": true } },
+  "kicker": "Daqui a um mês",
+  "frase": "a sua loja vendendo todo dia",
+  "chave": "vendendo",
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra = a íris abre (a palavra que leva ao b-roll) · palavra = a 1ª palavra da frase (as letras começam nela) · sai = a íris fecha (opcional; padrão: perto do fim)",
+    "midia.fundo": "o b-roll real em imagem ({ src, copia: true }). Ou midia.fundo_video = o b-roll em vídeo (com ffmpeg o montador corta o trecho; { src, copia: true } usa como veio). Sem um dos dois a peça não monta",
+    "kicker": "opcional: a linha pequena do alto (sai em caixa alta, fonte de rótulo)",
+    "frase": "a frase grande, igual à fala (grafia e acento como foi dito)",
+    "chave": "a palavra da frase que fica na cor de destaque (uma só)",
+    "tamanho": "opcional: corpo da frase em px (padrão 104); encolhe sozinho para caber em 800 px e acima de y 1410",
+    "y": "opcional: topo da frase em px (padrão 520) · y_kicker: topo do kicker (padrão 330)",
+    "rosto": "não usado (cena cheia), fica pelo padrão do montador",
+    "ritmo": "opcional: abre, kick, letra, passo (s entre letras), fecha (s)"
+  }
+}

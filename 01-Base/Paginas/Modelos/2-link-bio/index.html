@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#151515">
+    <title data-campo="titulo_pagina">Seu Nome ✦ Seus links</title>
+    <meta name="description" content="Uma frase curta sobre o que você faz e onde a pessoa encontra cada coisa." data-campo="descricao_pagina">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Link na bio 02 (preta e simples, capa com painel de cantos arredondados, foto de perfil encaixada e botões brancos)
+   Página de links enxuta: foto de capa no topo, painel escuro em card de cantos arredondados que sobe sobre a capa, com a foto de perfil
+   encaixada num "calombo" redondo, nome, profissão, redes sociais em ícones e uma lista de botões
+   brancos arredondados (pílula). Rodapé com uma linha. Sem carrossel, sem JavaScript.
+   Os textos são descritivos: cada um diz o que deve ser escrito no lugar dele.
+
+   Animações:   só estados de toque (hover, foco, clique) nos botões e nas redes. Paradas com movimento reduzido.
+   Tokens:      cores (--cor-principal = cor_principal, --cor-escura = cor_escura, --cor-clara = cor_clara e
+                derivadas por color-mix), fontes, escala de texto (--fs-*), espaçamento (--esp-*), larguras,
+                raios (--raio-*), sombras, movimento (--dur-*, --ease)
+   Fontes:      Sora (400 e 600), do Google Fonts, com letras 3% mais juntas (--ls-texto)
+   Componentes: .botao-link (pílula da lista de links), .rede (ícone de rede social)
+   Seções:      .pagina (coluna central), .topo (capa, painel, avatar, nome, profissão, redes), .links, .rodape
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores que o aluno troca */
+    --cor-principal: #9DB59A;   /* data-campo="cor_principal": verde-sálvia do anel da foto, profissão e foco */
+    --cor-escura: #151515;      /* data-campo="cor_escura": fundo da página e texto dos botões */
+    --cor-clara: #FFFFFF;       /* data-campo="cor_clara": nome, ícones e fundo dos botões */
+
+    /* Derivadas (seguem as três de cima) */
+    --cor-fundo-externo: color-mix(in srgb, var(--cor-escura) 70%, #000);               /* em volta da coluna, no computador */
+    --cor-painel: var(--cor-escura);                                                    /* painel (card) sob a capa */
+    --cor-botao: var(--cor-clara);                                                      /* fundo dos botões de link */
+    --cor-botao-hover: color-mix(in srgb, var(--cor-clara) 86%, var(--cor-principal));
+    --cor-texto-botao: var(--cor-escura);
+    --cor-texto: var(--cor-clara);
+    --cor-texto-suave: color-mix(in srgb, var(--cor-clara) 55%, var(--cor-escura));
+
+    /* Fontes */
+    --fonte-texto: "Sora", system-ui, sans-serif;
+    --peso-normal: 400;
+    --peso-forte: 600;
+
+    /* Tamanhos de texto (a coluna tem no máximo 480 px, então quase tudo é fixo) */
+    --fs-nome: 1.875rem;          /* 30  nome */
+    --fs-botao: 1rem;             /* 16  texto dos botões */
+    --fs-profissao: 0.8125rem;    /* 13  profissão em caixa alta */
+    --fs-mini: 0.6875rem;         /* 11  rodapé */
+    --lh-titulo: 1.1;
+    --lh-corpo: 1.5;
+    --ls-texto: -0.03em;          /* letras 3% mais juntas em todo o texto */
+    --ls-caixa-alta: 0.12em;      /* exceto caixa alta, que pede respiro */
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+    --gutter: 1.5rem;             /* 24  margem lateral da coluna */
+
+    /* Larguras */
+    --coluna: 30rem;              /* 480  largura da coluna */
+    --capa-altura: 13rem;         /* 208  altura visível da foto de capa */
+    --painel-sobe: 2rem;          /* 32   quanto o painel sobe por cima da capa */
+    --avatar: 7.5rem;             /* 120  foto de perfil */
+    --avatar-moldura: 0.75rem;    /* 12   "calombo" do painel em volta da foto */
+    --toque: 3rem;                /* 48   área mínima de toque das redes */
+    --botao-altura: 3.75rem;      /* 60   altura dos botões de link */
+
+    /* Raios */
+    --raio-coluna: 2rem;          /* 32  coluna no computador */
+    --raio-painel: 2rem;          /* 32  cantos de cima do painel sobre a capa */
+    --raio-pilula: 999px;         /* botões arredondados */
+
+    /* Sombras */
+    --sombra-botao: 0 8px 24px rgb(0 0 0 / 0.35);
+    --sombra-coluna: 0 30px 80px rgb(0 0 0 / 0.5);
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+    margin: 0;
+    background: var(--cor-painel);
+    color: var(--cor-texto);
+    font: var(--peso-normal) 1rem / var(--lh-corpo) var(--fonte-texto);
+    letter-spacing: var(--ls-texto);
+    -webkit-font-smoothing: antialiased;
+}
+h1, p { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 3px; }
+svg { flex-shrink: 0; }
+
+/* ==================== 3. COMPONENTES ==================== */
+/* --- Botão de link (pílula) --- */
+.botao-link {
+    display: flex; align-items: center; justify-content: center;
+    min-height: var(--botao-altura);
+    padding: var(--esp-3) var(--esp-6);
+    border-radius: var(--raio-pilula);
+    background: var(--cor-botao);
+    box-shadow: var(--sombra-botao);
+    color: var(--cor-texto-botao);
+    font: var(--peso-forte) var(--fs-botao) / 1.25 var(--fonte-texto);
+    text-align: center; overflow-wrap: break-word;
+    transition: transform var(--dur-rapida) var(--ease), background var(--dur) var(--ease);
+}
+.botao-link:hover { background: var(--cor-botao-hover); transform: translateY(-2px); }
+.botao-link:active { transform: scale(0.98); }
+
+/* --- Rede social (ícone solto, sem fundo) --- */
+.rede {
+    display: inline-grid; place-items: center;
+    width: var(--toque); height: var(--toque);
+    border-radius: 50%;
+    color: var(--cor-texto);
+    transition: transform var(--dur-rapida) var(--ease), color var(--dur) var(--ease);
+}
+.rede svg { width: 1.75rem; height: 1.75rem; }
+.rede:hover { color: var(--cor-principal); transform: translateY(-2px); }
+
+/* ==================== 4. SEÇÕES ==================== */
+/* --- Coluna central (no computador vira um "cartão" sobre o fundo externo) --- */
+.pagina { position: relative; max-width: var(--coluna); min-height: 100vh; margin-inline: auto; background: var(--cor-painel); overflow: clip; }
+@media (min-width: 768px) {
+    body { background: var(--cor-fundo-externo); padding-block: var(--esp-7); }
+    .pagina { min-height: 0; border-radius: var(--raio-coluna); box-shadow: var(--sombra-coluna); }
+}
+
+/* --- Topo: capa, painel (card de cantos arredondados) e foto de perfil --- */
+.topo { text-align: center; }
+.topo__capa img { width: 100%; height: var(--capa-altura); object-fit: cover; }
+.topo__painel {
+    position: relative;
+    margin-top: calc(var(--painel-sobe) * -1);                /* sobe por cima da capa */
+    padding: 0 var(--gutter);
+    background: var(--cor-painel);
+    border-radius: var(--raio-painel) var(--raio-painel) 0 0; /* card com os cantos de cima arredondados */
+}
+.topo__avatar-moldura {                                         /* "calombo" redondo que encaixa a foto na borda do painel */
+    display: inline-block;
+    margin-top: calc((var(--avatar) / 2 + var(--avatar-moldura)) * -1);   /* metade da foto fica sobre a capa */
+    padding: var(--avatar-moldura);
+    border-radius: 50%;
+    background: var(--cor-painel);
+}
+.topo__avatar {
+    width: var(--avatar); height: var(--avatar);
+    border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--cor-principal);
+}
+.topo__nome { margin-top: var(--esp-3); font-size: var(--fs-nome); font-weight: var(--peso-forte); line-height: var(--lh-titulo); }
+.topo__profissao {
+    margin-top: var(--esp-2);
+    font-size: var(--fs-profissao); font-weight: var(--peso-forte);
+    letter-spacing: var(--ls-caixa-alta); text-transform: uppercase;
+    color: var(--cor-principal);
+}
+.topo__redes { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--esp-2); margin: var(--esp-5) 0 0; padding: 0; list-style: none; }
+
+/* --- Lista de links --- */
+.links { display: flex; flex-direction: column; gap: var(--esp-4); margin: 0; padding: var(--esp-6) var(--gutter) 0; list-style: none; background: var(--cor-painel); }
+
+/* --- Rodapé --- */
+.rodape { padding: var(--esp-7) var(--gutter) var(--esp-6); background: var(--cor-painel); text-align: center; }
+.rodape p {
+    font-size: var(--fs-mini); font-weight: var(--peso-forte);
+    letter-spacing: var(--ls-caixa-alta); text-transform: uppercase;
+    color: var(--cor-texto-suave);
+}
+
+/* ==================== 5. UTILITÁRIOS ==================== */
+/* Telas bem estreitas: botões um pouco mais baixos e com menos respiro lateral */
+@media (max-width: 399px) {
+    :root { --gutter: 1.25rem; --botao-altura: 3.5rem; --capa-altura: 11.5rem; }
+    .botao-link { padding-inline: var(--esp-5); }
+}
+</style>
+</head>
+
+<body>
+<main class="pagina">
+
+    <!-- ================= SEÇÃO 1 · TOPO ================= -->
+    <header class="topo">
+        <!-- ORIENTAÇÃO DE TROCA · Foto de capa do topo (escritório ao entardecer, gerada no Magnific; imagem ilustrativa).
+             Arquivo: img/capa.webp (960 × 640, proporção 3:2; aparece cortada numa faixa de 208 px de altura).
+             Use uma foto de ambiente ou textura que combine com o perfil (folhas, estúdio, paisagem, materiais de trabalho).
+             A parte de baixo fica escondida pelo painel e pela foto de perfil: deixe o ponto de interesse na metade de cima
+             e nas laterais, nunca no centro inferior. Tons escuros ou médios combinam melhor com o painel escuro.
+             Para personalizar, siga gerar-imagens.md desta pasta. Pode usar foto pronta ou gerar/adaptar com IA, se desejar;
+             para pessoa real, usar referência e autorização, preservando identidade. Confirme apenas o que ainda faltar.
+             Preserve a proporção e o data-campo; confira o resultado na página em 360 e 480 px. -->
+        <div class="topo__capa">
+            <img src="img/capa.webp" width="960" height="640" alt="" fetchpriority="high" data-campo="capa_imagem">
+        </div>
+
+        <div class="topo__painel">
+            <!-- ORIENTAÇÃO DE TROCA · Foto de perfil (modelo ilustrativo Rafael, do catálogo Magnific).
+                 Arquivo: img/avatar.webp (240 × 240, quadrada; aparece recortada em círculo com anel verde).
+                 Rosto centralizado, com respiro acima da cabeça e fundo simples. Siga gerar-imagens.md desta pasta;
+                 para pessoa real, usar referência e autorização, preservando identidade. -->
+            <span class="topo__avatar-moldura">
+                <img class="topo__avatar" src="img/avatar.webp" width="240" height="240" alt="Retrato ilustrativo do modelo Rafael" data-campo="avatar_imagem">
+            </span>
+
+            <h1 class="topo__nome" data-campo="nome">Seu Nome</h1>
+            <p class="topo__profissao" data-campo="profissao">Sua profissão</p>
+
+            <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+                 Os quatro ícones abaixo são TikTok, YouTube, X e Instagram, com link "#".
+                 Antes de entregar, AVISE a pessoa e PERGUNTE:
+                   1. Quais redes ela usa (pode tirar, trocar ou acrescentar ícones)?
+                   2. Qual o link de cada uma?
+                 Não invente link nem @. Para trocar a rede, troque o <svg> e o aria-label do <a>; para e-mail use "mailto:".
+                 Ao tirar ou acrescentar um ícone, renumere os data-campo (rede_link_1, rede_link_2…) e atualize "campos" no modelo.json. -->
+            <ul class="topo__redes">
+                <li><a class="rede" href="#" data-campo="rede_link_1" aria-label="TikTok">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.3 1.9 3.8 4.2 4v3.1a8 8 0 0 1-4.1-1.3v6.3A6 6 0 1 1 10.6 9v3.2a2.9 2.9 0 1 0 2.9 2.9V3z"/></svg>
+                </a></li>
+                <li><a class="rede" href="#" data-campo="rede_link_2" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8zM10 15V9l5.2 3z"/></svg>
+                </a></li>
+                <li><a class="rede" href="#" data-campo="rede_link_3" aria-label="X (antigo Twitter)">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.9 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.3 4.7H5.5z"/></svg>
+                </a></li>
+                <li><a class="rede" href="#" data-campo="rede_link_4" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                </a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ================= SEÇÃO 2 · LINKS ================= -->
+    <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+         Esta lista tem 4 botões, com link "#". Antes de entregar, PERGUNTE à pessoa quais links ela quer
+         (texto de cada botão e endereço). Não invente link.
+         • Para ACRESCENTAR um botão: copie um <li> inteiro, cole no fim da lista e numere o próximo número livre
+           nos dois data-campo (botao_link_5 e botao_texto_5).
+         • Para TIRAR um botão: apague o <li> inteiro e renumere os seguintes para não deixar buracos (1, 2, 3…).
+         • Nos dois casos, atualize a lista "campos" do modelo.json com os mesmos nomes, na mesma ordem.
+         Links para fora da página (loja, WhatsApp, agenda) podem ganhar target="_blank" rel="noopener".
+         A lista funciona bem com 3 a 8 botões; textos curtos (até umas 30 letras) cabem numa linha no celular. -->
+    <ul class="links">
+        <li><a class="botao-link" href="#" data-campo="botao_link_1"><span data-campo="botao_texto_1">Seu link principal</span></a></li>
+        <li><a class="botao-link" href="#" data-campo="botao_link_2"><span data-campo="botao_texto_2">Segundo link (ex.: portfólio)</span></a></li>
+        <li><a class="botao-link" href="#" data-campo="botao_link_3"><span data-campo="botao_texto_3">Terceiro link (ex.: loja)</span></a></li>
+        <li><a class="botao-link" href="#" data-campo="botao_link_4"><span data-campo="botao_texto_4">Fale comigo</span></a></li>
+    </ul>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="rodape">
+        <p data-campo="rodape_texto">© 2027 Seu Nome</p>
+    </footer>
+</main>
+</body>
+
+</html>

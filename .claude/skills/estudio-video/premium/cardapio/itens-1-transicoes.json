@@ -1,0 +1,3571 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Transições",
+ "ordem_categorias": [
+  "Punch (tranco)",
+  "Papel de jornal",
+  "Cortina (wipe)",
+  "Flash de luz",
+  "Papel queimando",
+  "Contagem de filme"
+ ],
+ "fonte": "05-Midia/Banco-Premium/catalogo/efeitos.json",
+ "ticket": "OPR-76",
+ "itens": [
+  {
+   "codigo": "video:transicao:luz-10",
+   "nome": "Rastro ou flash de luz (luz 10)",
+   "categoria": "Flash de luz",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/luz-10.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "na transição, com clima de energia ou sonho; ou num flash de revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/luz/luz-10.mp4",
+   "id_catalogo": "pr-luz-luz-10",
+   "codigo_banco": "banco:premium:transicao:luz-10",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/luz-10.wav",
+   "palavras_chave": [
+    "luz",
+    "flash",
+    "energia",
+    "brilho",
+    "revelação"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:luz-14",
+   "nome": "Rastro ou flash de luz (luz 14)",
+   "categoria": "Flash de luz",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/luz-14.wav; o corte cai aos 0.033 s do clip",
+   "quando_usar": "na transição, com clima de energia ou sonho; ou num flash de revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/luz/luz-14.mp4",
+   "id_catalogo": "pr-luz-luz-14",
+   "codigo_banco": "banco:premium:transicao:luz-14",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/luz-14.wav",
+   "palavras_chave": [
+    "luz",
+    "flash",
+    "energia",
+    "brilho",
+    "revelação"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:luz-17",
+   "nome": "Rastro ou flash de luz (luz 17)",
+   "categoria": "Flash de luz",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/luz-17.wav; o corte cai aos 0.167 s do clip",
+   "quando_usar": "na transição, com clima de energia ou sonho; ou num flash de revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/luz/luz-17.mp4",
+   "id_catalogo": "pr-luz-luz-17",
+   "codigo_banco": "banco:premium:transicao:luz-17",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/luz-17.wav",
+   "palavras_chave": [
+    "luz",
+    "flash",
+    "energia",
+    "brilho",
+    "revelação"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:luz-18",
+   "nome": "Rastro ou flash de luz (luz 18)",
+   "categoria": "Flash de luz",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/luz-18.wav; o corte cai aos 0.033 s do clip",
+   "quando_usar": "na transição, com clima de energia ou sonho; ou num flash de revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/luz/luz-18.mp4",
+   "id_catalogo": "pr-luz-luz-18",
+   "codigo_banco": "banco:premium:transicao:luz-18",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/luz-18.wav",
+   "palavras_chave": [
+    "luz",
+    "flash",
+    "energia",
+    "brilho",
+    "revelação"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:luz-19",
+   "nome": "Rastro ou flash de luz (luz 19)",
+   "categoria": "Flash de luz",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/luz-19.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "na transição, com clima de energia ou sonho; ou num flash de revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/luz/luz-19.mp4",
+   "id_catalogo": "pr-luz-luz-19",
+   "codigo_banco": "banco:premium:transicao:luz-19",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/luz-19.wav",
+   "palavras_chave": [
+    "luz",
+    "flash",
+    "energia",
+    "brilho",
+    "revelação"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:luz-23",
+   "nome": "Rastro ou flash de luz (luz 23)",
+   "categoria": "Flash de luz",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/luz-23.wav; o corte cai aos 0.433 s do clip",
+   "quando_usar": "na transição, com clima de energia ou sonho; ou num flash de revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/luz/luz-23.mp4",
+   "id_catalogo": "pr-luz-luz-23",
+   "codigo_banco": "banco:premium:transicao:luz-23",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/luz-23.wav",
+   "palavras_chave": [
+    "luz",
+    "flash",
+    "energia",
+    "brilho",
+    "revelação"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:luz-25",
+   "nome": "Rastro ou flash de luz (luz 25)",
+   "categoria": "Flash de luz",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/luz-25.wav; o corte cai aos 0.133 s do clip",
+   "quando_usar": "na transição, com clima de energia ou sonho; ou num flash de revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/luz/luz-25.mp4",
+   "id_catalogo": "pr-luz-luz-25",
+   "codigo_banco": "banco:premium:transicao:luz-25",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/luz-25.wav",
+   "palavras_chave": [
+    "luz",
+    "flash",
+    "energia",
+    "brilho",
+    "revelação"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:luz-26",
+   "nome": "Rastro ou flash de luz (luz 26)",
+   "categoria": "Flash de luz",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/luz-26.wav; o corte cai aos 0.167 s do clip",
+   "quando_usar": "na transição, com clima de energia ou sonho; ou num flash de revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/luz/luz-26.mp4",
+   "id_catalogo": "pr-luz-luz-26",
+   "codigo_banco": "banco:premium:transicao:luz-26",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/luz-26.wav",
+   "palavras_chave": [
+    "luz",
+    "flash",
+    "energia",
+    "brilho",
+    "revelação"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:luz-27",
+   "nome": "Rastro ou flash de luz (luz 27)",
+   "categoria": "Flash de luz",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/luz-27.wav; o corte cai aos 0.267 s do clip",
+   "quando_usar": "na transição, com clima de energia ou sonho; ou num flash de revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/luz/luz-27.mp4",
+   "id_catalogo": "pr-luz-luz-27",
+   "codigo_banco": "banco:premium:transicao:luz-27",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/luz-27.wav",
+   "palavras_chave": [
+    "luz",
+    "flash",
+    "energia",
+    "brilho",
+    "revelação"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:luz-28",
+   "nome": "Rastro ou flash de luz (luz 28)",
+   "categoria": "Flash de luz",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/luz-28.wav; o corte cai aos 0.267 s do clip",
+   "quando_usar": "na transição, com clima de energia ou sonho; ou num flash de revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/luz/luz-28.mp4",
+   "id_catalogo": "pr-luz-luz-28",
+   "codigo_banco": "banco:premium:transicao:luz-28",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/luz-28.wav",
+   "palavras_chave": [
+    "luz",
+    "flash",
+    "energia",
+    "brilho",
+    "revelação"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:luz-09",
+   "nome": "Rastro ou flash de luz (luz 09)",
+   "categoria": "Flash de luz",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/luz-09.wav; o corte cai aos 0.267 s do clip",
+   "quando_usar": "na transição, com clima de energia ou sonho; ou num flash de revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/luz/luz-09.mp4",
+   "id_catalogo": "pr-luz-luz-09",
+   "codigo_banco": "banco:premium:transicao:luz-09",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/luz-09.wav",
+   "palavras_chave": [
+    "luz",
+    "flash",
+    "energia",
+    "brilho",
+    "revelação"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-01",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 01)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-01.wav; o corte cai aos 0.133 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-01.mp4",
+   "id_catalogo": "pr-wipe-wipe-01",
+   "codigo_banco": "banco:premium:transicao:wipe-01",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-01.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-10",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 10)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-10.wav; o corte cai aos 0.133 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-10.mp4",
+   "id_catalogo": "pr-wipe-wipe-10",
+   "codigo_banco": "banco:premium:transicao:wipe-10",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-10.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-11",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 11)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-11.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-11.mp4",
+   "id_catalogo": "pr-wipe-wipe-11",
+   "codigo_banco": "banco:premium:transicao:wipe-11",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-11.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-12",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 12)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-12.wav; o corte cai aos 0.133 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-12.mp4",
+   "id_catalogo": "pr-wipe-wipe-12",
+   "codigo_banco": "banco:premium:transicao:wipe-12",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-12.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-13",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 13)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-13.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-13.mp4",
+   "id_catalogo": "pr-wipe-wipe-13",
+   "codigo_banco": "banco:premium:transicao:wipe-13",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-13.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-14",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 14)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-14.wav; o corte cai aos 0.033 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-14.mp4",
+   "id_catalogo": "pr-wipe-wipe-14",
+   "codigo_banco": "banco:premium:transicao:wipe-14",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-14.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-15",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 15)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-15.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-15.mp4",
+   "id_catalogo": "pr-wipe-wipe-15",
+   "codigo_banco": "banco:premium:transicao:wipe-15",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-15.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-18",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 18)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-18.wav; o corte cai aos 0.133 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-18.mp4",
+   "id_catalogo": "pr-wipe-wipe-18",
+   "codigo_banco": "banco:premium:transicao:wipe-18",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-18.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-19",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 19)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-19.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-19.mp4",
+   "id_catalogo": "pr-wipe-wipe-19",
+   "codigo_banco": "banco:premium:transicao:wipe-19",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-19.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-02",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 02)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-02.wav; o corte cai aos 0.167 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-02.mp4",
+   "id_catalogo": "pr-wipe-wipe-02",
+   "codigo_banco": "banco:premium:transicao:wipe-02",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-02.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.53,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-20",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 20)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-20.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-20.mp4",
+   "id_catalogo": "pr-wipe-wipe-20",
+   "codigo_banco": "banco:premium:transicao:wipe-20",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-20.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-22",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 22)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-22.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-22.mp4",
+   "id_catalogo": "pr-wipe-wipe-22",
+   "codigo_banco": "banco:premium:transicao:wipe-22",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-22.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-23",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 23)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-23.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-23.mp4",
+   "id_catalogo": "pr-wipe-wipe-23",
+   "codigo_banco": "banco:premium:transicao:wipe-23",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-23.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-24",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 24)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-24.wav; o corte cai aos 0.033 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-24.mp4",
+   "id_catalogo": "pr-wipe-wipe-24",
+   "codigo_banco": "banco:premium:transicao:wipe-24",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-24.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-25",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 25)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-25.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-25.mp4",
+   "id_catalogo": "pr-wipe-wipe-25",
+   "codigo_banco": "banco:premium:transicao:wipe-25",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-25.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-03",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 03)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-03.wav; o corte cai aos 0.033 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-03.mp4",
+   "id_catalogo": "pr-wipe-wipe-03",
+   "codigo_banco": "banco:premium:transicao:wipe-03",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-03.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-31",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 31)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-31.wav; o corte cai aos 0.433 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-31.mp4",
+   "id_catalogo": "pr-wipe-wipe-31",
+   "codigo_banco": "banco:premium:transicao:wipe-31",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-31.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-33",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 33)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-33.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-33.mp4",
+   "id_catalogo": "pr-wipe-wipe-33",
+   "codigo_banco": "banco:premium:transicao:wipe-33",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-33.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-34",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 34)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-34.wav; o corte cai aos 0.133 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-34.mp4",
+   "id_catalogo": "pr-wipe-wipe-34",
+   "codigo_banco": "banco:premium:transicao:wipe-34",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-34.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-35",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 35)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-35.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-35.mp4",
+   "id_catalogo": "pr-wipe-wipe-35",
+   "codigo_banco": "banco:premium:transicao:wipe-35",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-35.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-36",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 36)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-36.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-36.mp4",
+   "id_catalogo": "pr-wipe-wipe-36",
+   "codigo_banco": "banco:premium:transicao:wipe-36",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-36.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-37",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 37)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-37.wav; o corte cai aos 0.433 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-37.mp4",
+   "id_catalogo": "pr-wipe-wipe-37",
+   "codigo_banco": "banco:premium:transicao:wipe-37",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-37.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-04",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 04)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-04.wav; o corte cai aos 0.133 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-04.mp4",
+   "id_catalogo": "pr-wipe-wipe-04",
+   "codigo_banco": "banco:premium:transicao:wipe-04",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-04.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-05",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 05)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-05.wav; o corte cai aos 0.133 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-05.mp4",
+   "id_catalogo": "pr-wipe-wipe-05",
+   "codigo_banco": "banco:premium:transicao:wipe-05",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-05.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-06",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 06)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-06.wav; o corte cai aos 0.467 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-06.mp4",
+   "id_catalogo": "pr-wipe-wipe-06",
+   "codigo_banco": "banco:premium:transicao:wipe-06",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-06.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-07",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 07)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-07.wav; o corte cai aos 0.267 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-07.mp4",
+   "id_catalogo": "pr-wipe-wipe-07",
+   "codigo_banco": "banco:premium:transicao:wipe-07",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-07.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-08",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 08)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-08.wav; o corte cai aos 0.167 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-08.mp4",
+   "id_catalogo": "pr-wipe-wipe-08",
+   "codigo_banco": "banco:premium:transicao:wipe-08",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-08.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:wipe-09",
+   "nome": "Chicote de câmera real (passagem borrada) (wipe 09)",
+   "categoria": "Cortina (wipe)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/wipe-09.wav; o corte cai aos 0.033 s do clip",
+   "quando_usar": "na transição única, centrada no corte; troca de assunto ou de lugar",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/wipe/wipe-09.mp4",
+   "id_catalogo": "pr-wipe-wipe-09",
+   "codigo_banco": "banco:premium:transicao:wipe-09",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/wipe-09.wav",
+   "palavras_chave": [
+    "troca",
+    "muda",
+    "corte",
+    "transição",
+    "passagem"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-queimando-17",
+   "nome": "Papel queimando que abre buraco (papel queimando 17)",
+   "categoria": "Papel queimando",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/papel-queimando-17.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "revelação dramática, 'queimar' a ideia velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-queimando/papel-queimando-17.webm",
+   "id_catalogo": "pr-papel-queimando-papel-queimando-17",
+   "codigo_banco": "banco:premium:transicao:papel-queimando-17",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-queimando-17.wav",
+   "palavras_chave": [
+    "queima",
+    "fogo",
+    "revelação",
+    "destrói",
+    "drama"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-queimando-19",
+   "nome": "Papel queimando que abre buraco (papel queimando 19)",
+   "categoria": "Papel queimando",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/papel-queimando-19.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "revelação dramática, 'queimar' a ideia velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-queimando/papel-queimando-19.webm",
+   "id_catalogo": "pr-papel-queimando-papel-queimando-19",
+   "codigo_banco": "banco:premium:transicao:papel-queimando-19",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-queimando-19.wav",
+   "palavras_chave": [
+    "queima",
+    "fogo",
+    "revelação",
+    "destrói",
+    "drama"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-queimando-21",
+   "nome": "Papel queimando que abre buraco (papel queimando 21)",
+   "categoria": "Papel queimando",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/papel-queimando-21.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "revelação dramática, 'queimar' a ideia velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-queimando/papel-queimando-21.webm",
+   "id_catalogo": "pr-papel-queimando-papel-queimando-21",
+   "codigo_banco": "banco:premium:transicao:papel-queimando-21",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-queimando-21.wav",
+   "palavras_chave": [
+    "queima",
+    "fogo",
+    "revelação",
+    "destrói",
+    "drama"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-queimando-22",
+   "nome": "Papel queimando que abre buraco (papel queimando 22)",
+   "categoria": "Papel queimando",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/papel-queimando-22.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "revelação dramática, 'queimar' a ideia velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-queimando/papel-queimando-22.webm",
+   "id_catalogo": "pr-papel-queimando-papel-queimando-22",
+   "codigo_banco": "banco:premium:transicao:papel-queimando-22",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-queimando-22.wav",
+   "palavras_chave": [
+    "queima",
+    "fogo",
+    "revelação",
+    "destrói",
+    "drama"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-queimando-03",
+   "nome": "Papel queimando que abre buraco (papel queimando 03)",
+   "categoria": "Papel queimando",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/papel-queimando-03.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "revelação dramática, 'queimar' a ideia velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-queimando/papel-queimando-03.webm",
+   "id_catalogo": "pr-papel-queimando-papel-queimando-03",
+   "codigo_banco": "banco:premium:transicao:papel-queimando-03",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-queimando-03.wav",
+   "palavras_chave": [
+    "queima",
+    "fogo",
+    "revelação",
+    "destrói",
+    "drama"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-queimando-04",
+   "nome": "Papel queimando que abre buraco (papel queimando 04)",
+   "categoria": "Papel queimando",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/papel-queimando-04.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "revelação dramática, 'queimar' a ideia velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-queimando/papel-queimando-04.webm",
+   "id_catalogo": "pr-papel-queimando-papel-queimando-04",
+   "codigo_banco": "banco:premium:transicao:papel-queimando-04",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-queimando-04.wav",
+   "palavras_chave": [
+    "queima",
+    "fogo",
+    "revelação",
+    "destrói",
+    "drama"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-01",
+   "nome": "Jornal rasgando ou amassando (papel jornal 01)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.0 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-01.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-01",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-01",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-10",
+   "nome": "Jornal rasgando ou amassando (papel jornal 10)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.767 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-10.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-10",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-10",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-11",
+   "nome": "Jornal rasgando ou amassando (papel jornal 11)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.7 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-11.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-11",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-11",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-12",
+   "nome": "Jornal rasgando ou amassando (papel jornal 12)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.967 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-12.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-12",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-12",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-13",
+   "nome": "Jornal rasgando ou amassando (papel jornal 13)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.033 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-13.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-13",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-13",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-14",
+   "nome": "Jornal rasgando ou amassando (papel jornal 14)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 1.267 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-14.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-14",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-14",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.67,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-15",
+   "nome": "Jornal rasgando ou amassando (papel jornal 15)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 2.267 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-15.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-15",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-15",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-16",
+   "nome": "Jornal rasgando ou amassando (papel jornal 16)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 1.267 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-16.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-16",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-16",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-17",
+   "nome": "Jornal rasgando ou amassando (papel jornal 17)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 1.267 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-17.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-17",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-17",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-02",
+   "nome": "Jornal rasgando ou amassando (papel jornal 02)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.167 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-02.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-02",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-02",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.87,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-03",
+   "nome": "Jornal rasgando ou amassando (papel jornal 03)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.5 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-03.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-03",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-03",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-04",
+   "nome": "Jornal rasgando ou amassando (papel jornal 04)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 1.033 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-04.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-04",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-04",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-05",
+   "nome": "Jornal rasgando ou amassando (papel jornal 05)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.533 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-05.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-05",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-05",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-06",
+   "nome": "Jornal rasgando ou amassando (papel jornal 06)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.933 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-06.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-06",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-06",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-07",
+   "nome": "Jornal rasgando ou amassando (papel jornal 07)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.767 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-07.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-07",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-07",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-08",
+   "nome": "Jornal rasgando ou amassando (papel jornal 08)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.033 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-08.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-08",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-08",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-09",
+   "nome": "Jornal rasgando ou amassando (papel jornal 09)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.433 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-jornal-09.webm",
+   "id_catalogo": "pr-papel-jornal-papel-jornal-09",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-09",
+   "mistura": "normal",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-01",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 01)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/punch-01.wav; o corte cai aos 0.333 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-01.mp4",
+   "id_catalogo": "pr-punch-punch-01",
+   "codigo_banco": "banco:premium:transicao:punch-01",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-01.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-10",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 10)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-10.wav; o corte cai aos 0.167 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-10.webm",
+   "id_catalogo": "pr-punch-punch-10",
+   "codigo_banco": "banco:premium:transicao:punch-10",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-10.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-11",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 11)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-11.wav; o corte cai aos 0.167 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-11.webm",
+   "id_catalogo": "pr-punch-punch-11",
+   "codigo_banco": "banco:premium:transicao:punch-11",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-11.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-12",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 12)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-12.wav; o corte cai aos 0.133 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-12.webm",
+   "id_catalogo": "pr-punch-punch-12",
+   "codigo_banco": "banco:premium:transicao:punch-12",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-12.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-13",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 13)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-13.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-13.webm",
+   "id_catalogo": "pr-punch-punch-13",
+   "codigo_banco": "banco:premium:transicao:punch-13",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-13.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-14",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 14)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-14.wav; o corte cai aos 0.267 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-14.webm",
+   "id_catalogo": "pr-punch-punch-14",
+   "codigo_banco": "banco:premium:transicao:punch-14",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-14.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-15",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 15)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-15.wav; o corte cai aos 0.3 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-15.webm",
+   "id_catalogo": "pr-punch-punch-15",
+   "codigo_banco": "banco:premium:transicao:punch-15",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-15.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-16",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 16)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-16.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-16.webm",
+   "id_catalogo": "pr-punch-punch-16",
+   "codigo_banco": "banco:premium:transicao:punch-16",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-16.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-17",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 17)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-17.wav; o corte cai aos 0.267 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-17.webm",
+   "id_catalogo": "pr-punch-punch-17",
+   "codigo_banco": "banco:premium:transicao:punch-17",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-17.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-18",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 18)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; som casado: 05-Midia/Banco-Premium/sons/casado/punch-18.wav; o corte cai aos 0.033 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-18.mp4",
+   "id_catalogo": "pr-punch-punch-18",
+   "codigo_banco": "banco:premium:transicao:punch-18",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-18.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-19",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 19)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.467 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-19.webm",
+   "id_catalogo": "pr-punch-punch-19",
+   "codigo_banco": "banco:premium:transicao:punch-19",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-02",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 02)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-02.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-02.webm",
+   "id_catalogo": "pr-punch-punch-02",
+   "codigo_banco": "banco:premium:transicao:punch-02",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-02.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-20",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 20)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.833 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-20.webm",
+   "id_catalogo": "pr-punch-punch-20",
+   "codigo_banco": "banco:premium:transicao:punch-20",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-21",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 21)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.3 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-21.webm",
+   "id_catalogo": "pr-punch-punch-21",
+   "codigo_banco": "banco:premium:transicao:punch-21",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-22",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 22)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.533 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-22.webm",
+   "id_catalogo": "pr-punch-punch-22",
+   "codigo_banco": "banco:premium:transicao:punch-22",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-23",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 23)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.533 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-23.webm",
+   "id_catalogo": "pr-punch-punch-23",
+   "codigo_banco": "banco:premium:transicao:punch-23",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-24",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 24)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.8 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-24.webm",
+   "id_catalogo": "pr-punch-punch-24",
+   "codigo_banco": "banco:premium:transicao:punch-24",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-25",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 25)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.667 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-25.webm",
+   "id_catalogo": "pr-punch-punch-25",
+   "codigo_banco": "banco:premium:transicao:punch-25",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-26",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 26)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 0.8 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-26.webm",
+   "id_catalogo": "pr-punch-punch-26",
+   "codigo_banco": "banco:premium:transicao:punch-26",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-27",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 27)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 1.033 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-27.webm",
+   "id_catalogo": "pr-punch-punch-27",
+   "codigo_banco": "banco:premium:transicao:punch-27",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-28",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 28)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/punch-28.wav; o corte cai aos 0.167 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-28.mp4",
+   "id_catalogo": "pr-punch-punch-28",
+   "codigo_banco": "banco:premium:transicao:punch-28",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-28.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-03",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 03)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-03.wav; o corte cai aos 0.133 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-03.webm",
+   "id_catalogo": "pr-punch-punch-03",
+   "codigo_banco": "banco:premium:transicao:punch-03",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-03.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-04",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 04)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-04.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-04.webm",
+   "id_catalogo": "pr-punch-punch-04",
+   "codigo_banco": "banco:premium:transicao:punch-04",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-04.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-06",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 06)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-06.wav; o corte cai aos 0.167 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-06.webm",
+   "id_catalogo": "pr-punch-punch-06",
+   "codigo_banco": "banco:premium:transicao:punch-06",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-06.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-07",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 07)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-07.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-07.webm",
+   "id_catalogo": "pr-punch-punch-07",
+   "codigo_banco": "banco:premium:transicao:punch-07",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-07.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-08",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 08)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-08.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-08.webm",
+   "id_catalogo": "pr-punch-punch-08",
+   "codigo_banco": "banco:premium:transicao:punch-08",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-08.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-09",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch 09)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; som casado: 05-Midia/Banco-Premium/sons/casado/punch-09.wav; o corte cai aos 0.0 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-09.webm",
+   "id_catalogo": "pr-punch-punch-09",
+   "codigo_banco": "banco:premium:transicao:punch-09",
+   "mistura": "normal",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/punch-09.wav",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-01",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 01)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); o corte cai aos 0.267 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-01.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-01",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-01",
+   "mistura": "screen",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-02",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 02)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); o corte cai aos 0.167 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-02.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-02",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-02",
+   "mistura": "screen",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-03",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 03)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); o corte cai aos 0.667 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-03.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-03",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-03",
+   "mistura": "screen",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-04",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 04)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); o corte cai aos 0.533 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-04.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-04",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-04",
+   "mistura": "screen",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-05",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 05)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); o corte cai aos 0.367 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-05.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-05",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-05",
+   "mistura": "screen",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-06",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 06)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; o corte cai aos 0.333 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-06.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-06",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-06",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-07",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 07)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); o corte cai aos 0.2 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-07.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-07",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-07",
+   "mistura": "screen",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-08",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 08)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; o corte cai aos 0.0 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-08.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-08",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-08",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-09",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 09)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; o corte cai aos 0.367 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-09.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-09",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-09",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-10",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 10)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); o corte cai aos 0.467 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-10.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-10",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-10",
+   "mistura": "screen",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-11",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 11)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); o corte cai aos 0.3 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-11.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-11",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-11",
+   "mistura": "screen",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-12",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 12)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); o corte cai aos 0.633 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-12.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-12",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-12",
+   "mistura": "screen",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-13",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 13)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; o corte cai aos 0.033 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-13.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-13",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-13",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-14",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 14)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); o corte cai aos 0.0 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-14.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-14",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-14",
+   "mistura": "screen",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-15",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 15)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); o corte cai aos 0.667 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-15.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-15",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-15",
+   "mistura": "screen",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-16",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 16)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura tela (o preto some); o corte cai aos 0.3 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-16.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-16",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-16",
+   "mistura": "screen",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-colorida-17",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch colorida 17)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; o corte cai aos 1.033 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-colorida-17.mp4",
+   "id_catalogo": "pr-punch-punch-colorida-17",
+   "codigo_banco": "banco:premium:transicao:punch-colorida-17",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:leader-01",
+   "nome": "Contagem de filme (leader 3, 2, 1) (leader 01)",
+   "categoria": "Contagem de filme",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/leader-01.wav; o corte cai aos 0.3 s do clip",
+   "quando_usar": "abertura, 'vai começar', antes da revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/leader/leader-01.mp4",
+   "id_catalogo": "pr-leader-leader-01",
+   "codigo_banco": "banco:premium:transicao:leader-01",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/leader-01.wav",
+   "palavras_chave": [
+    "contagem",
+    "começa",
+    "3 2 1",
+    "abertura",
+    "filme"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:leader-02",
+   "nome": "Contagem de filme (leader 3, 2, 1) (leader 02)",
+   "categoria": "Contagem de filme",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/leader-02.wav; o corte cai aos 0.3 s do clip",
+   "quando_usar": "abertura, 'vai começar', antes da revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/leader/leader-02.mp4",
+   "id_catalogo": "pr-leader-leader-02",
+   "codigo_banco": "banco:premium:transicao:leader-02",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/leader-02.wav",
+   "palavras_chave": [
+    "contagem",
+    "começa",
+    "3 2 1",
+    "abertura",
+    "filme"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:leader-03",
+   "nome": "Contagem de filme (leader 3, 2, 1) (leader 03)",
+   "categoria": "Contagem de filme",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/leader-03.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "abertura, 'vai começar', antes da revelação",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/leader/leader-03.mp4",
+   "id_catalogo": "pr-leader-leader-03",
+   "codigo_banco": "banco:premium:transicao:leader-03",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/leader-03.wav",
+   "palavras_chave": [
+    "contagem",
+    "começa",
+    "3 2 1",
+    "abertura",
+    "filme"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:punch-super-8",
+   "nome": "Punch de filme (buraco que abre ou queima colorida) (punch super 8)",
+   "categoria": "Punch (tranco)",
+   "o_que_faz": "mistura normal; com transparência; o corte cai aos 4.467 s do clip",
+   "quando_usar": "na transição com personalidade, vídeo jovem e de atitude",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/punch/punch-super-8.webm",
+   "id_catalogo": "pr-punch-punch-super-8",
+   "codigo_banco": "banco:premium:transicao:punch-super-8",
+   "mistura": "normal",
+   "palavras_chave": [
+    "punch",
+    "corte",
+    "atitude",
+    "entrada",
+    "abre"
+   ],
+   "aviso": "",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 3.0,
+    "alfa": true
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-01",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 01)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-01.wav; o corte cai aos 0.833 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-01.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-01",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-01",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-01.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-02",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 02)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-02.wav; o corte cai aos 0.067 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-02.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-02",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-02",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-02.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-03",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 03)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-03.wav; o corte cai aos 0.5 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-03.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-03",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-03",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-03.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-04",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 04)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-04.wav; o corte cai aos 0.8 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-04.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-04",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-04",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-04.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-05",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 05)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-05.wav; o corte cai aos 0.367 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-05.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-05",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-05",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-05.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-06",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 06)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-06.wav; o corte cai aos 0.9 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-06.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-06",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-06",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-06.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-07",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 07)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-07.wav; o corte cai aos 0.867 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-07.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-07",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-07",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-07.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-08",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 08)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-08.wav; o corte cai aos 0.167 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-08.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-08",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-08",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-08.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-09",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 09)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-09.wav; o corte cai aos 0.1 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-09.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-09",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-09",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-09.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-10",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 10)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-10.wav; o corte cai aos 0.467 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-10.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-10",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-10",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-10.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-11",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 11)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-11.wav; o corte cai aos 0.133 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-11.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-11",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-11",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-11.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-12",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 12)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-12.wav; o corte cai aos 0.133 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-12.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-12",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-12",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-12.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-13",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 13)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-13.wav; o corte cai aos 0.167 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-13.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-13",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-13",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-13.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  },
+  {
+   "codigo": "video:transicao:papel-jornal-papel-rasgando-vertical-14",
+   "nome": "Jornal rasgando ou amassando (papel rasgando vertical 14)",
+   "categoria": "Papel de jornal",
+   "o_que_faz": "mistura tela (o preto some); som casado: 05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-14.wav; o corte cai aos 1.833 s do clip",
+   "quando_usar": "notícia, manchete, 'saiu no jornal', rasgar a crença velha",
+   "estado": "pronto (Banco-Premium v1)",
+   "nivel": "aluno",
+   "subaba": "Transições",
+   "onde": "05-Midia/Banco-Premium/transicoes/papel-jornal/papel-rasgando-vertical-14.mp4",
+   "id_catalogo": "pr-papel-jornal-papel-rasgando-vertical-14",
+   "codigo_banco": "banco:premium:transicao:papel-jornal-papel-rasgando-vertical-14",
+   "mistura": "screen",
+   "som_casado": "05-Midia/Banco-Premium/sons/casado/papel-rasgando-vertical-14.wav",
+   "palavras_chave": [
+    "jornal",
+    "notícia",
+    "manchete",
+    "rasga",
+    "papel"
+   ],
+   "aviso": "Fica por cima do vídeo em mistura tela: nunca como fundo opaco.",
+   "previa": {
+    "tipo": "video",
+    "externo": true,
+    "dur_s": 2.5,
+    "alfa": false
+   }
+  }
+ ]
+}

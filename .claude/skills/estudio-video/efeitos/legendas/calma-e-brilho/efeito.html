@@ -1,0 +1,51 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L12 calma-e-brilho. Sobreposição 1080 x 1920 com alfa. Minúsculas pequenas e calmas (apoio da marca); no grupo com a palavra que o plano marca, a linha vira grande em serifa itálica (Instrument Serif, OFL) com brilhinhos de quatro pontas em volta (desenho nosso, SVG, na cor de destaque) que acendem e piscam devagar. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-cb .lg3-grupo { white-space: nowrap; font-family: var(--f-apoio), sans-serif; font-weight: 500; line-height: 1.2; color: var(--ink);
+      text-shadow: 0 2px 4px rgba(var(--bg-rgb), .85), 0 0 14px rgba(var(--bg-rgb), .5); }
+    .lg-cb .lg-cb-grande { position: relative; display: inline-block; font-family: var(--fe-serifa), serif; font-style: italic; font-weight: 400;
+      line-height: 1; color: var(--ink); text-shadow: 0 4px 24px rgba(var(--bg-rgb), .7); }
+    .lg-cb .lg-cb-grande .lg3-k { color: var(--destaque); }
+    .lg-cb .lg-cb-b { position: absolute; opacity: 0; filter: drop-shadow(0 0 6px rgba(var(--destaque-rgb), .8)); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const TAM = P.tamanho || 38, GRANDE = P.tamanho_grande || 104;
+    // brilhos em volta da linha grande: lugar fixo (fração da caixa da linha) e tamanho fixo, nada de acaso
+    const BR = [[-0.06, -0.25, 38], [1.02, -0.18, 28], [0.92, 0.95, 22], [-0.03, 0.9, 18]];
+    LEG(tl, {
+      classe: "lg-cb", soChaveMarcada: true,
+      ritmo: { max_palavras: 6, max_car: 30, pausa: 0.35 },
+      lugar: (caixa, geo) => { caixa.style.top = (P.y != null ? P.y : geo.abaixo(GRANDE * 1.2, P.folga == null ? 60 : P.folga)) + "px"; },
+      monta: (el, g) => {
+        // de vez em quando (no grupo com a palavra marcada) a linha vira grande em itálico, com brilhinhos
+        const pai = g.chave ? FX.cria("span", "lg-cb-grande", null, el) : el;
+        g.palavras.forEach((w, i) => { w.span = FX.cria("span", "lg3-p" + (w.chave ? " lg3-k" : ""), FX.esc(g.chave ? w.limpa : w.limpa.toLowerCase()), pai); if (i < g.palavras.length - 1) pai.appendChild(document.createTextNode(" ")); });
+        if (g.chave) {
+          LEG_CABE(pai, 760, GRANDE, 56);
+          g.brilhos = BR.map(([fx, fy, px]) => { const b = FX.cria("span", "lg-cb-b", LEG_BRILHO(px, M.cores.destaque), pai); Object.assign(b.style, { left: `calc(${fx * 100}% - ${px / 2}px)`, top: `calc(${fy * 100}% - ${px / 2}px)` }); return b; });
+        } else LEG_CABE(el, 800, TAM, 26);
+      },
+      entra: (tl, el, g, t0) => {
+        tl.fromTo(el, { opacity: 0, y: g.chave ? 10 : 0 }, { opacity: 1, y: 0, duration: g.chave ? 0.3 : 0.18, ease: "power2.out", immediateRender: false }, t0);
+        (g.brilhos || []).forEach((b, i) => {
+          const tb = t0 + 0.12 + i * 0.09;
+          tl.fromTo(b, { opacity: 0, scale: 0.2, rotation: -40 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.28, ease: "back.out(2)", immediateRender: false }, tb);
+          // pisca devagar enquanto a linha está na tela
+          for (let t = tb + 0.6, k = 0; t < g.fim - 0.3; t += 0.45, k++) tl.to(b, { scale: k % 2 ? 1 : 0.7, opacity: k % 2 ? 1 : 0.65, duration: 0.4, ease: "sine.inOut" }, t);
+        });
+      },
+      sai: (tl, el, g) => tl.to(el, { opacity: 0, duration: 0.15, ease: "power1.in" }, Math.max(g.ini + 0.1, g.fim - 0.15)),
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

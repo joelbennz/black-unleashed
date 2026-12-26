@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script src="_v.js"></script><script>
+const BGD='#07040f',PK='#ff2e88',CY_='#00f0ff',YL='#ffe14d';
+const HZ=1140,SR=350; // horizonte e raio do sol
+function render(t){
+ const ft=M.frameT(t),fl=0.93+0.07*M.hash(Math.floor(ft*30),1,3);
+ g.fillStyle=BGD;g.fillRect(0,0,W,H);
+ const sky=g.createLinearGradient(0,0,0,HZ);sky.addColorStop(0,'#1a0838');sky.addColorStop(1,'#3a0d5a');g.fillStyle=sky;g.fillRect(0,0,W,HZ);
+ // sol listrado nascendo no horizonte
+ const rise=E.outCubic(M.seg(t,0,2.6)),cyS=HZ+SR*(1-rise)+SR*0.05;
+ g.save();g.beginPath();g.rect(0,0,W,HZ);g.clip();
+ const sg=g.createLinearGradient(0,cyS-SR,0,cyS+SR);sg.addColorStop(0,YL);sg.addColorStop(1,PK);g.fillStyle=sg;g.beginPath();g.arc(CX,cyS,SR,0,6.283);g.fill();
+ g.fillStyle='#2a0a48';for(let i=0;i<7;i++){const y=cyS-30-(i*i*6+i*30);g.fillRect(CX-SR-4,y,SR*2+8,6+i*3.2)}
+ g.restore();
+ // chão em grade em perspectiva
+ g.fillStyle='#0d0720';g.fillRect(0,HZ,W,H-HZ);g.strokeStyle=PK;g.lineWidth=3;
+ for(let i=-16;i<=16;i++){g.beginPath();g.moveTo(CX+i*40,HZ);g.lineTo(CX+i*380,H);g.stroke()}
+ const sp=0.9+M.seg(t,5,7)*1.4;for(let k=0;k<10;k++){const p=((k+t*sp)%10)/10,y=HZ+(H-HZ)*p*p;g.globalAlpha=0.25+p*0.75;g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke()}g.globalAlpha=1;
+ // título com aberração de cor
+ const gp=M.seg(t,2.2,3.4),off=8+M.pulse(t,4.4,0.25)*18+M.pulse(t,6.2,0.2)*14;
+ const out=1-M.seg(t,6.3,6.9);
+ if(gp>0&&out>0){g.save();g.globalAlpha=gp*out;
+  const tp=fitPx('NOVA',250,900,F,CW-60);
+  for(const [s,y] of [['NOVA',TOP+110],['ERA',TOP+110+tp*0.95]]){txt(s,CX-off,y,tp,CY_,900);txt(s,CX+off,y,tp,PK,900);txt(s,CX,y,tp,'#fff',900)}
+  txt('LANÇAMENTO // 12.03.2027',CX,TOP+110+tp*1.65,fitPx('LANÇAMENTO // 12.03.2027',40,700,MO,CW),YL,700,MO);g.restore()}
+ // fechamento: logotipo
+ if(t>=6.3){const k=M.seg(t,6.4,7.2);g.save();g.globalAlpha=k;g.translate(CX,HZ+190);g.scale(0.9+0.1*k,0.9+0.1*k);
+  rr(-250,-90,500,180,12,null,YL,6);txt('[ PRODUTO ]',-off*0.4,0,fitPx('[ PRODUTO ]',70,900,F,440),CY_,900);txt('[ PRODUTO ]',off*0.4,0,fitPx('[ PRODUTO ]',70,900,F,440),PK,900);txt('[ PRODUTO ]',0,0,fitPx('[ PRODUTO ]',70,900,F,440),'#fff',900);g.restore()}
+ // CRT: scanlines, rolagem, vinheta, tremido de brilho, granulação
+ g.fillStyle='rgba(0,0,0,.28)';for(let y=0;y<H;y+=6)g.fillRect(0,y,W,2.5);
+ const ry=((t*0.35)%1)*H;g.fillStyle='rgba(255,255,255,.06)';g.fillRect(0,ry,W,70);
+ const rg=g.createRadialGradient(W/2,H/2,H*0.3,W/2,H/2,H*0.85);rg.addColorStop(0,'rgba(0,0,0,0)');rg.addColorStop(1,'rgba(0,0,0,.75)');g.fillStyle=rg;g.fillRect(0,0,W,H);
+ g.fillStyle='rgba(255,255,255,'+(1-fl)*0.6+')';g.fillRect(0,0,W,H);
+ const rn=M.rng(Math.floor(ft*15));for(let i=0;i<140;i++){g.fillStyle='rgba(255,255,255,'+rn()*0.18+')';g.fillRect(rn()*W,rn()*H,3,3)}
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

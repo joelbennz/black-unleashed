@@ -1,0 +1,28 @@
+{
+ "titulo_do_post": "amostra folha-limpa",
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "Como montar sua semana em 15 minutos",
+   "destaque": "15 minutos",
+   "apoio": "Um método simples, em 3 passos."
+  },
+  {
+   "tipo": "lista",
+   "titulo": "Os 3 passos",
+   "destaque": "passos",
+   "itens": [
+    "Liste tudo o que precisa sair",
+    "Escolha só 3 prioridades",
+    "Bloqueie o horário de cada uma"
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Salva e testa na segunda",
+   "destaque": "segunda",
+   "chamada": "Salva o post",
+   "apoio": "Depois me conta como foi."
+  }
+ ]
+}

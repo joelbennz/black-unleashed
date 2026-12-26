@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title data-campo="titulo_pagina">Parabéns pela sua compra · Nome do Produto</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#121519">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23358fe0'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Página de obrigado de compra 01
+   Página para depois da compra: barra fixa no topo com a logo e "Compra concluída 100%" (barra listrada
+   que enche e corre), selo de confirmação que se desenha, "Parabéns!" grande, dois passos numerados
+   (salvar o WhatsApp do suporte e acessar a área de membros, com botões de copiar), faixa clara com
+   atalhos para Gmail, Outlook, Yahoo e iCloud, aviso de pagamento por boleto/Pix/PayPal e rodapé.
+
+   Tokens:      cores (fundo grafite azulado, azul = cor_principal, faixa clara), fontes, escala de texto,
+                espaçamento, raios, sombras, movimento
+   Fonte:       Outfit (títulos, números e texto) · Google Fonts
+   Componentes: .marca (nome do produto/empresa em texto, no topo e no rodapé), .progresso (barra listrada com porcentagem), .selo (círculo + check que se desenha),
+                .botao / .botao--fantasma, .copiar (valor + botão de copiar), .atalho (caixa de e-mail),
+                .aviso (nota com ícone)
+   Seções:      .topo (barra fixa), .hero (selo + título e subtítulo, metade a metade no computador), .passos, .email (faixa clara), .pagamento, .rodape
+   Animações:   barra enchendo + contador (.progresso), listras correndo, selo desenhando, confete na tela depois do carregamento (canvas-confetti)
+                no selo, entrada de elementos ([data-entrada]), "Copiado" nos botões de copiar
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores · o aluno troca cor_principal e cor_sucesso */
+    --cor-principal: #358fe0;                 /* data-campo="cor_principal": números, botões, selo, foco */
+    --cor-sucesso: #22a559;                   /* data-campo="cor_sucesso": barra "Compra concluída" */
+    --cor-principal-forte: color-mix(in oklch, var(--cor-principal) 80%, black);
+    --cor-principal-suave: color-mix(in oklch, var(--cor-principal) 18%, transparent);
+    --cor-sobre-principal: oklch(0.99 0.005 250);
+
+    --cor-fundo: oklch(0.17 0.012 250);       /* grafite azulado da página */
+    --cor-fundo-2: oklch(0.205 0.016 250);    /* barra do topo, superfícies */
+    --cor-fundo-3: oklch(0.25 0.02 250);      /* trilho da barra, hover */
+    --cor-texto: oklch(0.97 0.004 250);
+    --cor-texto-suave: oklch(0.80 0.014 250);
+    --cor-texto-apagado: oklch(0.64 0.016 250);
+    --cor-linha: oklch(0.34 0.02 250 / 0.7);  /* linhas finas */
+    --cor-pontos: oklch(0.62 0.01 30 / 0.16); /* textura de pontinhos */
+
+    /* Faixa clara (atalhos de e-mail) */
+    --cor-claro: oklch(0.965 0.006 250);
+    --cor-claro-2: oklch(0.995 0.002 250);
+    --cor-claro-linha: oklch(0.88 0.012 250);
+    --cor-claro-texto: oklch(0.22 0.02 250);
+    --cor-claro-suave: oklch(0.45 0.02 250);
+
+    /* Fontes */
+    --fonte-titulo: "Outfit", Arial, sans-serif;
+    --fonte-texto: "Outfit", Arial, sans-serif;
+
+    /* Tamanhos de texto (celular → computador) */
+    --fs-mega:    clamp(2.75rem, 2rem + 3.5vw, 4.5rem);      /* 44 → 72   "Parabéns!" */
+    --fs-numero:  clamp(2.75rem, 2rem + 3.5vw, 4.5rem);      /* 44 → 72   números dos passos */
+    --fs-h2:      clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);    /* 24 → 36   títulos de seção */
+    --fs-h3:      clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);    /* 20 → 24   títulos dos passos */
+    --fs-lead:    clamp(1.125rem, 1rem + 0.5vw, 1.375rem);   /* 18 → 22   boas-vindas */
+    --fs-corpo:   clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);   /* 16 → 17   texto */
+    --fs-pequeno: 0.875rem;                                  /* 14        rótulos, rodapé */
+    --fs-mini:    0.75rem;                                   /* 12        rótulo da barra */
+
+    --lh-titulo: 0.95;
+    --lh-sub: 1.2;
+    --lh-corpo: 1.6;
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+    --esp-8: 4rem;     /* 64 */
+    --esp-9: 6rem;     /* 96 */
+    --esp-secao: clamp(4rem, 2.5rem + 6vw, 7.5rem);   /* 64 → 120 entre seções */
+
+    --gutter: clamp(1rem, 0.4rem + 3vw, 3rem);        /* 16 → 48 */
+    --largura: 68rem;                                 /* 1088 */
+    --largura-texto: 40rem;                           /* 640 */
+
+    /* Raios */
+    --raio-p: 0.5rem;   /* 8  */
+    --raio:   0.875rem; /* 14 */
+    --raio-pilula: 999px;
+
+    /* Sombras */
+    --sombra-topo: 0 10px 30px -12px oklch(0 0 0 / 0.6);
+    --sombra-atalho: 0 1px 0 oklch(1 0 0 / 0.8) inset, 0 1px 2px oklch(0.3 0.02 250 / 0.08);
+    --sombra-atalho-hover: 0 18px 30px -18px oklch(0.3 0.08 250 / 0.45);
+
+    /* Botão */
+    --botao-altura: 3.25rem;  /* 52 */
+
+    /* Movimento */
+    --dur-rapida: 160ms;
+    --dur: 320ms;
+    --dur-entrada: 900ms;
+    --dur-barra: 1300ms;      /* barra do topo enchendo */
+    --dur-listras: 1.1s;      /* uma volta das listras */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);       /* ease-out-quint */
+    --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);  /* ease-out-expo */
+    --deslocamento: 1.5rem;
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    background:
+        radial-gradient(60rem 40rem at 85% -10%, color-mix(in oklch, var(--cor-principal) 14%, transparent), transparent 70%),
+        var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    -webkit-font-smoothing: antialiased;
+}
+body::before {               /* textura de pontinhos (decorativa, da referência) */
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: radial-gradient(circle at 1px 1px, var(--cor-pontos) 0.6px, transparent 1px);
+    background-size: 4px 4px;
+}
+h1, h2, h3, p, ol { margin: 0; }
+ol { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+strong { font-weight: 700; color: var(--cor-texto); }
+:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 3px; border-radius: var(--raio-p); }
+.container { width: 100%; max-width: calc(var(--largura) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.rotulo {                     /* rótulo pequeno em caixa alta (acima de títulos) */
+    font-size: var(--fs-pequeno); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--cor-principal);
+}
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Marca em texto (topo e rodapé): linha pequena + nome em destaque --- */
+.marca { display: inline-grid; line-height: 0.95; text-transform: uppercase; font-family: var(--fonte-titulo); }
+.marca__linha { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.32em; color: var(--cor-texto-suave); }
+.marca__nome { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem); font-weight: 800; letter-spacing: -0.01em; color: var(--cor-principal); }
+
+/* --- Barra de progresso listrada (usada no topo) ---
+   A porcentagem fica em style="--progresso: 100" (0 a 100); o número do texto acompanha sozinho. */
+.progresso {
+    position: relative; overflow: hidden;
+    height: 1.75rem;                                   /* 28 */
+    border-radius: var(--raio-p);
+    background: var(--cor-fundo-3);
+    box-shadow: inset 0 0 0 1px var(--cor-linha);
+    font-size: var(--fs-mini); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.progresso__barra {
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    background-color: var(--cor-sucesso);
+    background-image: repeating-linear-gradient(-45deg,
+        transparent 0 12px, color-mix(in oklch, var(--cor-sucesso) 82%, white) 12px 24px);
+    background-size: 34px 34px;                        /* 24 × √2: listra contínua ao correr */
+    transform-origin: left;
+    transform: scaleX(calc(var(--progresso, 100) / 100));
+    animation: progresso-encher var(--dur-barra) var(--ease) 200ms both,
+               progresso-listras var(--dur-listras) linear infinite;
+}
+@media (max-width: 400px) { .progresso { letter-spacing: 0.04em; } }   /* cabe numa linha em 360 px */
+@keyframes progresso-encher { from { transform: scaleX(0); } }
+@keyframes progresso-listras { to { background-position: 34px 0; } }
+.progresso__texto {
+    position: relative; height: 100%;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3);
+    padding-inline: var(--esp-3);
+    white-space: nowrap;
+    color: var(--cor-sobre-principal);
+    text-shadow: 0 1px 2px oklch(0.2 0.05 250 / 0.5);
+}
+.progresso__valor { font-variant-numeric: tabular-nums; }
+
+/* --- Selo de confirmação (círculo + check que se desenham) --- */
+.selo { position: relative; width: clamp(4rem, 3rem + 3vw, 5.5rem); aspect-ratio: 1; color: var(--cor-principal); }
+.selo svg { width: 100%; height: 100%; overflow: visible; }
+.selo__circulo { fill: var(--cor-principal-suave); stroke: currentColor; stroke-width: 2.5; stroke-dasharray: 157; stroke-dashoffset: 157; }
+.selo__check { fill: none; stroke: var(--cor-texto); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; }
+.selo.desenhou .selo__circulo { stroke-dashoffset: 0; transition: stroke-dashoffset 700ms var(--ease); }
+.selo.desenhou .selo__check { stroke-dashoffset: 0; transition: stroke-dashoffset 450ms var(--ease) 500ms; }
+
+/* --- Botões (passos) --- */
+.botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+    min-height: var(--botao-altura);
+    padding: var(--esp-3) var(--esp-5);
+    border: 1px solid transparent; border-radius: var(--raio-pilula);
+    background: var(--cor-principal); color: var(--cor-sobre-principal);
+    font: 700 var(--fs-corpo)/1.2 var(--fonte-texto);
+    text-decoration: none; cursor: pointer;
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform var(--dur-rapida) var(--ease);
+    -webkit-tap-highlight-color: transparent;
+}
+.botao:hover { background: var(--cor-principal-forte); }
+.botao:active { transform: scale(0.97); }
+.botao:focus-visible { border-radius: var(--raio-pilula); outline-offset: 4px; }
+.botao svg { flex: none; width: 1.125rem; height: 1.125rem; transition: transform var(--dur) var(--ease); }
+.botao:hover svg.seta { transform: translateX(3px); }
+.botao--fantasma { background: transparent; color: var(--cor-texto); border-color: var(--cor-linha); }
+.botao--fantasma:hover { background: var(--cor-fundo-3); border-color: var(--cor-texto-apagado); }
+
+/* --- Copiar: valor em destaque + botão de copiar (número do suporte, link de acesso) --- */
+.copiar {
+    display: inline-flex; align-items: stretch; max-width: 100%;
+    border: 1px solid var(--cor-linha); border-radius: var(--raio-pilula);
+    background: var(--cor-fundo-2);
+}
+.copiar__valor {
+    display: flex; align-items: center; min-width: 0;
+    padding: var(--esp-2) var(--esp-4) var(--esp-2) var(--esp-5);
+    font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.copiar__botao {
+    flex: none; position: relative;
+    display: inline-flex; align-items: center; gap: var(--esp-2);
+    min-height: var(--botao-altura);
+    padding-inline: var(--esp-4) var(--esp-5);
+    border: 0; border-left: 1px solid var(--cor-linha);
+    border-radius: 0 var(--raio-pilula) var(--raio-pilula) 0;
+    background: transparent; color: var(--cor-texto-suave);
+    font: 500 var(--fs-pequeno)/1 var(--fonte-texto);
+    cursor: pointer;
+    transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.copiar__botao:hover { color: var(--cor-texto); background: var(--cor-fundo-3); }
+.copiar__botao:focus-visible { border-radius: 0 var(--raio-pilula) var(--raio-pilula) 0; outline-offset: -2px; }
+.copiar__botao svg { width: 1rem; height: 1rem; }
+.copiar__botao .icone-ok { display: none; }
+.copiar__botao.copiado { color: var(--cor-principal); }
+.copiar__botao.copiado .icone-copiar { display: none; }
+.copiar__botao.copiado .icone-ok { display: block; animation: ok-entrar var(--dur) var(--ease); }
+@keyframes ok-entrar { from { transform: scale(0.4); opacity: 0; } }
+
+/* --- Atalho de e-mail (faixa clara): ícone + nome, abre a caixa de entrada --- */
+.atalho {
+    display: grid; justify-items: center; align-content: center; gap: var(--esp-3);
+    min-height: 8.5rem;
+    padding: var(--esp-5) var(--esp-3);
+    border: 1px solid var(--cor-claro-linha); border-radius: var(--raio);
+    background: var(--cor-claro-2); color: var(--cor-claro-texto);
+    box-shadow: var(--sombra-atalho);
+    font-weight: 500; text-decoration: none;
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.atalho svg { width: 2.5rem; height: 2.5rem; transition: transform var(--dur) var(--ease); }
+.atalho__seta { font-size: var(--fs-pequeno); color: var(--cor-claro-suave); opacity: 0; transform: translateY(-4px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.atalho:hover { transform: translateY(-4px); border-color: var(--cor-principal); box-shadow: var(--sombra-atalho-hover); }
+.atalho:hover svg { transform: scale(1.08); }
+.atalho:hover .atalho__seta, .atalho:focus-visible .atalho__seta { opacity: 1; transform: none; }
+.atalho:active { transform: translateY(-1px); }
+.atalho:focus-visible { border-radius: var(--raio); }
+
+/* --- Aviso: ícone + texto (pagamento) --- */
+.aviso { display: grid; grid-template-columns: auto 1fr; gap: var(--esp-4); align-items: start; max-width: 46rem; }
+.aviso__icone {
+    display: grid; place-items: center;
+    width: 2.75rem; aspect-ratio: 1; border-radius: 50%;
+    background: var(--cor-principal-suave); color: var(--cor-principal);
+}
+.aviso__icone svg { width: 1.375rem; height: 1.375rem; }
+.aviso p { color: var(--cor-texto-suave); }
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Topo fixo: logo + barra "Compra concluída" --- */
+.topo {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in oklch, var(--cor-fundo-2) 88%, transparent);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cor-linha);
+    transition: box-shadow var(--dur) var(--ease);
+}
+.topo.rolou { box-shadow: var(--sombra-topo); }
+.topo .container { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--esp-4) var(--esp-6); padding-block: var(--esp-3); }
+.topo__logo { text-decoration: none; }
+.topo__logo:focus-visible { outline-offset: 6px; }
+.topo__logo img { height: clamp(2.25rem, 1.9rem + 1.2vw, 3rem); width: auto; }   /* se trocar a marca em texto por uma logo */
+
+/* --- Hero: selo + "Parabéns!" + boas-vindas --- */
+.hero { padding-block: var(--esp-secao) var(--esp-8); }
+.hero .container { display: grid; gap: var(--esp-5); justify-items: start; }
+.hero__titulo {
+    font-family: var(--fonte-titulo); font-size: var(--fs-mega); font-weight: 800;
+    line-height: var(--lh-titulo); letter-spacing: -0.035em;
+}
+.hero__titulo .destaque { color: var(--cor-principal); }
+.hero__texto { max-width: 34ch; font-size: var(--fs-lead); line-height: 1.45; color: var(--cor-texto-suave); text-wrap: pretty; }
+.hero__guia { color: var(--cor-texto-apagado); }
+.hero__principal { display: grid; gap: var(--esp-5); justify-items: start; }   /* selo + título juntos */
+.hero__lado { display: grid; gap: var(--esp-4); }
+
+/* --- Passos: lista numerada com ações --- */
+.passos { padding-bottom: var(--esp-secao); }
+.passos__lista { display: grid; counter-reset: passo; }
+.passo {
+    display: grid; grid-template-columns: 1fr; gap: var(--esp-4);
+    padding-block: var(--esp-6) var(--esp-7);
+    border-top: 1px solid var(--cor-linha);
+}
+.passo:last-child { border-bottom: 1px solid var(--cor-linha); }
+.passo__numero {
+    font-family: var(--fonte-titulo); font-size: var(--fs-numero); font-weight: 700;
+    line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+    color: var(--cor-principal);
+}
+.passo__corpo { display: grid; gap: var(--esp-3); max-width: var(--largura-texto); }
+.passo__titulo { font-family: var(--fonte-titulo); font-size: var(--fs-h3); font-weight: 700; line-height: var(--lh-sub); letter-spacing: -0.01em; }
+.passo__texto { color: var(--cor-texto-suave); }
+.passo__acoes { display: flex; flex-wrap: wrap; gap: var(--esp-3); margin-top: var(--esp-3); }
+
+/* --- E-mail: faixa clara com os atalhos --- */
+.email { background: var(--cor-claro); color: var(--cor-claro-texto); padding-block: var(--esp-secao); }
+.email .container { display: grid; gap: var(--esp-7); }
+.email__topo { display: grid; gap: var(--esp-3); max-width: var(--largura-texto); }
+.email__titulo { font-family: var(--fonte-titulo); font-size: var(--fs-h2); font-weight: 700; line-height: var(--lh-sub); letter-spacing: -0.02em; text-wrap: balance; }
+.email__texto { color: var(--cor-claro-suave); }
+.email__texto strong, .email__senha strong { color: var(--cor-claro-texto); }
+.email .rotulo { color: var(--cor-principal-forte); }
+.email__grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-3); }
+.email__senha { font-size: var(--fs-pequeno); color: var(--cor-claro-suave); }
+
+/* --- Pagamento: aviso de boleto, Pix e PayPal --- */
+.pagamento { padding-block: var(--esp-8); }
+
+/* --- Rodapé --- */
+.rodape { margin-top: auto; padding-block: var(--esp-6); border-top: 1px solid var(--cor-linha); }
+.rodape .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-4); }
+.rodape img { height: 2.25rem; width: auto; opacity: 0.85; }   /* se trocar a marca em texto por uma logo */
+.rodape .marca__nome { font-size: 1.125rem; color: var(--cor-texto-suave); }
+.rodape p { font-size: var(--fs-pequeno); color: var(--cor-texto-apagado); }
+
+/* --- Telas maiores --- */
+@media (min-width: 768px) {
+    .topo .container { grid-template-columns: auto minmax(0, 1fr); }
+    .passo { grid-template-columns: 9rem 1fr; gap: var(--esp-6); }
+    .email__grade { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--esp-4); }
+}
+@media (min-width: 1024px) {
+    /* selo + título | subtítulo, cada lado com 50% */
+    .hero .container { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--esp-7); align-items: center; }
+    .hero__principal { display: flex; align-items: center; gap: var(--esp-5); }
+    .passos .container { display: grid; grid-template-columns: 1fr; }
+}
+
+/* --- Animações · entrada de elementos --- */
+.js [data-entrada] {
+    opacity: 0; transform: translateY(var(--deslocamento));
+    transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease);
+    transition-delay: var(--atraso, 0ms);
+}
+.js [data-entrada].entrou { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important;
+                             animation-delay: 0ms !important; transition-delay: 0ms !important; }
+    .progresso__barra { animation: none !important; }   /* barra já cheia, listras paradas */
+}
+
+/* ==================== 5. UTILITÁRIOS ==================== */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+    <!-- ================= TOPO FIXO · LOGO + COMPRA CONCLUÍDA ================= -->
+    <header class="topo">
+        <div class="container">
+            <!-- Nome do produto em texto. Para usar a sua logo, troque o <span class="marca"> por
+                 <img src="img/sua-logo.svg" width="..." height="..." alt="Nome do produto"> -->
+            <a class="topo__logo" href="#inicio" aria-label="Início">
+                <span class="marca" data-campo="logo">
+                    <span class="marca__linha" data-campo="logo_linha">Nome do</span>
+                    <span class="marca__nome" data-campo="logo_nome">Produto</span>
+                </span>
+            </a>
+            <!-- Porcentagem em style="--progresso: 100" (de 0 a 100); o texto "100%" acompanha sozinho. -->
+            <div class="progresso" style="--progresso: 100" data-campo="progresso_valor"
+                 role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-labelledby="progresso-rotulo">
+                <span class="progresso__barra"></span>
+                <span class="progresso__texto">
+                    <span id="progresso-rotulo" data-campo="progresso_texto">Compra concluída</span>
+                    <span class="progresso__valor" data-progresso-valor>100%</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main id="inicio">
+
+        <!-- ================= SEÇÃO 1 · HERO ================= -->
+        <section class="hero" aria-labelledby="titulo">
+            <div class="container">
+                <div class="hero__principal">
+                <div class="selo" data-selo aria-hidden="true">
+                    <svg viewBox="0 0 54 54">
+                        <circle class="selo__circulo" cx="27" cy="27" r="25"/>
+                        <path class="selo__check" d="M16 28 l7.5 7.5 L38.5 20"/>
+                    </svg>
+                </div>
+                <h1 class="hero__titulo" id="titulo" data-entrada style="--atraso: 120ms">
+                    <span data-campo="titulo">Parabéns</span><span class="destaque" data-campo="titulo_pontuacao">!</span>
+                </h1>
+                </div>
+                <div class="hero__lado">
+                <p class="hero__texto" data-entrada style="--atraso: 220ms" data-campo="boas_vindas">É com grande satisfação que te desejamos boas-vindas ao <strong>Nome do Produto</strong>. Sua compra foi confirmada.</p>
+                <p class="hero__guia" data-entrada style="--atraso: 300ms" data-campo="guia">Para começar com o pé direito, faça os dois passos abaixo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 2 · PASSOS ================= -->
+        <section class="passos" aria-label="Próximos passos">
+            <div class="container">
+                <ol class="passos__lista">
+
+                    <!-- Passo 1 · WhatsApp do suporte -->
+                    <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+                         O número do suporte e o link do WhatsApp são de exemplo. PERGUNTE à pessoa o número real.
+                         Troque o texto em data-campo="suporte_numero" e o href em data-campo="suporte_link"
+                         (formato https://wa.me/55DDDNUMERO, só números). Não invente número. -->
+                    <li class="passo" data-entrada>
+                        <span class="passo__numero" aria-hidden="true">01</span>
+                        <div class="passo__corpo">
+                            <h2 class="passo__titulo" data-campo="passo1_titulo">Salve o número do suporte</h2>
+                            <p class="passo__texto" data-campo="passo1_texto">Adicione este número aos seus contatos. É o suporte administrativo no WhatsApp, para qualquer dúvida sobre acesso, pagamento ou nota fiscal.</p>
+                            <div class="passo__acoes">
+                                <div class="copiar">
+                                    <span class="copiar__valor" data-campo="suporte_numero" data-copiar-valor>(00) 00000-0000</span>
+                                    <button class="copiar__botao" type="button" data-copiar aria-label="Copiar número do suporte">
+                                        <svg class="icone-copiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+                                        <svg class="icone-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                                        <span data-copiar-texto>Copiar</span>
+                                    </button>
+                                </div>
+                                <a class="botao botao--fantasma" href="https://wa.me/5500000000000" target="_blank" rel="noopener" data-campo="suporte_link">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></svg>
+                                    <span data-campo="suporte_botao">Chamar no WhatsApp</span>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Passo 2 · Área de membros -->
+                    <!-- ⚠ PARA AGENTES DE IA: o link da área de membros é de exemplo. PERGUNTE o link real e troque
+                         o href em data-campo="acesso_link" e o texto em data-campo="acesso_endereco". Não invente link. -->
+                    <li class="passo" data-entrada>
+                        <span class="passo__numero" aria-hidden="true">02</span>
+                        <div class="passo__corpo">
+                            <h2 class="passo__titulo" data-campo="passo2_titulo">Acesse as aulas</h2>
+                            <p class="passo__texto" data-campo="passo2_texto">Seus dados de acesso chegam por e-mail em alguns minutos. Com eles em mãos, entre na área de membros por este link:</p>
+                            <div class="passo__acoes">
+                                <a class="botao" href="https://area.suamarca.com.br/" target="_blank" rel="noopener" data-campo="acesso_link">
+                                    <span data-campo="acesso_botao">Acessar área de membros</span>
+                                    <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                </a>
+                                <div class="copiar">
+                                    <span class="copiar__valor" data-campo="acesso_endereco" data-copiar-valor>area.suamarca.com.br</span>
+                                    <button class="copiar__botao" type="button" data-copiar aria-label="Copiar link da área de membros">
+                                        <svg class="icone-copiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+                                        <svg class="icone-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                                        <span data-copiar-texto>Copiar</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 3 · E-MAIL (FAIXA CLARA) ================= -->
+        <section class="email" aria-labelledby="email-titulo">
+            <div class="container">
+                <div class="email__topo" data-entrada>
+                    <p class="rotulo" data-campo="email_rotulo">Atenção</p>
+                    <h2 class="email__titulo" id="email-titulo" data-campo="email_titulo">Não achou o e-mail de acesso?</h2>
+                    <p class="email__texto" data-campo="email_texto">Confira a caixa de <strong>spam / lixo eletrônico</strong> e a aba <strong>Promoções</strong>. Abra sua caixa de entrada direto por aqui:</p>
+                </div>
+
+                <div class="email__grade">
+                    <a class="atalho" href="https://mail.google.com/" target="_blank" rel="noopener" data-entrada style="--atraso: 0ms">
+                        <svg viewBox="0 -31.5 256 256" aria-hidden="true"><path d="M58.18 192.05V93.14L27.5 65.08 0 49.5v125.1c0 9.65 7.83 17.45 17.45 17.45h40.73Z" fill="#4285F4"/><path d="M197.82 192.05h40.73c9.65 0 17.45-7.83 17.45-17.46V49.5l-31.16 17.84-27.02 25.8v98.91Z" fill="#34A853"/><path fill="#EA4335" d="m58.18 93.14-4.17-38.65 4.17-36.99L128 69.87l69.82-52.37 4.67 34.99-4.67 40.65L128 145.5z"/><path d="M197.82 17.5v75.64L256 49.5V26.23c0-21.58-24.64-33.89-41.89-20.94l-16.29 12.21Z" fill="#FBBC04"/><path d="m0 49.5 26.76 20.07 31.42 23.57V17.5L41.89 5.29C24.61-7.66 0 4.65 0 26.23V49.5Z" fill="#C5221F"/></svg>
+                        <span>Gmail</span>
+                        <span class="atalho__seta" aria-hidden="true">Abrir ↗</span>
+                    </a>
+                    <a class="atalho" href="https://outlook.live.com/mail/" target="_blank" rel="noopener" data-entrada style="--atraso: 70ms">
+                        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19.484 7.937v5.477l1.916 1.205a.489.489 0 0 0 .21 0l8.238-5.554a1.174 1.174 0 0 0-.959-1.128Z" fill="#0072c6"/><path d="m19.484 15.457 1.747 1.2a.522.522 0 0 0 .543 0c-.3.181 8.073-5.378 8.073-5.378v10.066a1.408 1.408 0 0 1-1.49 1.555h-8.874v-7.443Z" fill="#0072c6"/><path d="M10.44 12.932a1.609 1.609 0 0 0-1.42.838 4.131 4.131 0 0 0-.526 2.218A4.05 4.05 0 0 0 9.02 18.2a1.6 1.6 0 0 0 2.771.022 4.014 4.014 0 0 0 .515-2.2 4.369 4.369 0 0 0-.5-2.281 1.536 1.536 0 0 0-1.366-.809Z" fill="#0072c6"/><path d="M2.153 5.155v21.427L18.453 30V2Zm10.908 14.336a3.231 3.231 0 0 1-2.7 1.361 3.19 3.19 0 0 1-2.64-1.318A5.459 5.459 0 0 1 6.706 16.1a5.868 5.868 0 0 1 1.036-3.616A3.267 3.267 0 0 1 10.486 11.1a3.116 3.116 0 0 1 2.61 1.321 5.639 5.639 0 0 1 1 3.484 5.763 5.763 0 0 1-1.035 3.586Z" fill="#0072c6"/></svg>
+                        <span>Outlook</span>
+                        <span class="atalho__seta" aria-hidden="true">Abrir ↗</span>
+                    </a>
+                    <a class="atalho" href="https://mail.yahoo.com/" target="_blank" rel="noopener" data-entrada style="--atraso: 140ms">
+                        <svg viewBox="0 0 291.319 291.319" aria-hidden="true"><path fill="#720E9E" d="M145.659 0c80.45 0 145.66 65.219 145.66 145.66 0 80.45-65.21 145.659-145.66 145.659S0 226.109 0 145.66C0 65.219 65.21 0 145.659 0z"/><path fill="#FFF" d="m212.353 114.98.155-.027 4.825-5.371-.237-.018.51-.801h-67.595l2.604 9.249h18.444l-31.044 28.722c-6.336-9.24-21.184-30.479-31.544-46.411h19.254v-6.555l.264-1.884-.264-.036v-.765H54.631v9.24H77.49c8.876 7.328 47.358 54.049 48.76 58.51.564 4.179 1.366 28.841-.291 30.698-1.994 2.868-22.814 1.32-26.483 1.593l-.137 9.058c6.7.2 26.801-.009 33.584-.009 13.364 0 36.77-.346 40.065-.082l.41-8.576-26.901-.401c-.564-3.887-1.183-28.422-.619-31.098 2.54-7.765 43.816-39.902 48.059-41.112l3.997-.901h12.472c-1.902 0 .046-3.022.046-3.022zm-10.087 64.099 11.689.892 13.628-49.979c-2.276-.082-22.95-1.93-25.636-2.431l.319 51.518zm-2.021 8.012.064 12.208 5.917.492 6.391.446 1.875-11.944-6.737-.31c-.001 0-7.512-.892-7.512-.892z"/></svg>
+                        <span>Yahoo</span>
+                        <span class="atalho__seta" aria-hidden="true">Abrir ↗</span>
+                    </a>
+                    <a class="atalho" href="https://www.icloud.com/mail" target="_blank" rel="noopener" data-entrada style="--atraso: 210ms">
+                        <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="icloud-grad" x1="14.242" x2="30.172" y1="8.358" y2="38.695" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2aa4f4"/><stop offset="1" stop-color="#007ad9"/></linearGradient></defs><path fill="url(#icloud-grad)" d="M48 26c0 6.63-5.37 12-12 12H9.5C4.25 38 0 33.75 0 28.5c0-4.54 3.18-8.34 7.45-9.28C9.15 12.21 15.46 7 23 7c5.51 0 10.36 2.78 13.24 7.01C42.76 14.13 48 19.45 48 26z"/><path fill="#fff" d="M29.393 26H26v-8a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v8h-3.393c-.54 0-.81.653-.428 1.034l4.964 4.964a1.212 1.212 0 0 0 1.714 0l4.964-4.964c.382-.381.112-1.034-.428-1.034z"/></svg>
+                        <span>iCloud</span>
+                        <span class="atalho__seta" aria-hidden="true">Abrir ↗</span>
+                    </a>
+                </div>
+
+                <p class="email__senha" data-entrada data-campo="email_senha">Quer redefinir sua senha? Abra o link de acesso e clique em <strong>Esqueceu a senha?</strong></p>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 4 · PAGAMENTO ================= -->
+        <section class="pagamento" aria-label="Aviso sobre o pagamento">
+            <div class="container">
+                <div class="aviso" data-entrada>
+                    <span class="aviso__icone" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </span>
+                    <p data-campo="pagamento_texto">Pagou com <strong>boleto, Pix ou PayPal</strong>? A confirmação pode levar até 3 dias úteis. Assim que o pagamento for aprovado, você recebe um e-mail com os dados de acesso.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="rodape">
+        <div class="container">
+            <!-- Nome da empresa em texto. Para usar a sua logo, troque o <span class="marca"> por
+                 <img src="img/sua-logo.svg" width="..." height="..." alt="Nome da empresa" loading="lazy"> -->
+            <span class="marca" data-campo="logo_rodape"><span class="marca__nome">Sua Marca</span></span>
+            <p data-campo="rodape_texto">Sua Marca • Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <p class="so-leitor" aria-live="polite" data-aviso-copia></p>
+
+<!-- canvas-confetti 1.9.3 · https://github.com/catdad/canvas-confetti
+     ISC License · Copyright (c) 2020, Kiril Vatev
+     Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby
+     granted, provided that the above copyright notice and this permission notice appear in all copies.
+     THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING
+     ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL,
+     DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+     WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE
+     USE OR PERFORMANCE OF THIS SOFTWARE.
+     Embutida aqui para a página continuar sendo um arquivo só, sem script de terceiros. -->
+<script>!function(t,e){!function t(e,a,n,r){var o=!!(e.Worker&&e.Blob&&e.Promise&&e.OffscreenCanvas&&e.OffscreenCanvasRenderingContext2D&&e.HTMLCanvasElement&&e.HTMLCanvasElement.prototype.transferControlToOffscreen&&e.URL&&e.URL.createObjectURL),i="function"==typeof Path2D&&"function"==typeof DOMMatrix,l=function(){if(!e.OffscreenCanvas)return!1;var t=new OffscreenCanvas(1,1),a=t.getContext("2d");a.fillRect(0,0,1,1);var n=t.transferToImageBitmap();try{a.createPattern(n,"no-repeat")}catch(t){return!1}return!0}();function s(){}function c(t){var n=a.exports.Promise,r=void 0!==n?n:e.Promise;return"function"==typeof r?new r(t):(t(s,s),null)}var h,f,u,d,m,g,p,b,M,v,y,w=(h=l,f=new Map,{transform:function(t){if(h)return t;if(f.has(t))return f.get(t);var e=new OffscreenCanvas(t.width,t.height);return e.getContext("2d").drawImage(t,0,0),f.set(t,e),e},clear:function(){f.clear()}}),x=(m=Math.floor(1e3/60),g={},p=0,"function"==typeof requestAnimationFrame&&"function"==typeof cancelAnimationFrame?(u=function(t){var e=Math.random();return g[e]=requestAnimationFrame((function a(n){p===n||p+m-1<n?(p=n,delete g[e],t()):g[e]=requestAnimationFrame(a)})),e},d=function(t){g[t]&&cancelAnimationFrame(g[t])}):(u=function(t){return setTimeout(t,m)},d=function(t){return clearTimeout(t)}),{frame:u,cancel:d}),C=(v={},function(){if(b)return b;if(!n&&o){var e=["var CONFETTI, SIZE = {}, module = {};","("+t.toString()+")(this, module, true, SIZE);","onmessage = function(msg) {","  if (msg.data.options) {","    CONFETTI(msg.data.options).then(function () {","      if (msg.data.callback) {","        postMessage({ callback: msg.data.callback });","      }","    });","  } else if (msg.data.reset) {","    CONFETTI && CONFETTI.reset();","  } else if (msg.data.resize) {","    SIZE.width = msg.data.resize.width;","    SIZE.height = msg.data.resize.height;","  } else if (msg.data.canvas) {","    SIZE.width = msg.data.canvas.width;","    SIZE.height = msg.data.canvas.height;","    CONFETTI = module.exports.create(msg.data.canvas);","  }","}"].join("\n");try{b=new Worker(URL.createObjectURL(new Blob([e])))}catch(t){return void 0!==typeof console&&"function"==typeof console.warn&&console.warn("🎊 Could not load worker",t),null}!function(t){function e(e,a){t.postMessage({options:e||{},callback:a})}t.init=function(e){var a=e.transferControlToOffscreen();t.postMessage({canvas:a},[a])},t.fire=function(a,n,r){if(M)return e(a,null),M;var o=Math.random().toString(36).slice(2);return M=c((function(n){function i(e){e.data.callback===o&&(delete v[o],t.removeEventListener("message",i),M=null,w.clear(),r(),n())}t.addEventListener("message",i),e(a,o),v[o]=i.bind(null,{data:{callback:o}})}))},t.reset=function(){for(var e in t.postMessage({reset:!0}),v)v[e](),delete v[e]}}(b)}return b}),I={particleCount:50,angle:90,spread:45,startVelocity:45,decay:.9,gravity:1,drift:0,ticks:200,x:.5,y:.5,shapes:["square","circle"],zIndex:100,colors:["#26ccff","#a25afd","#ff5e7e","#88ff5a","#fcff42","#ffa62d","#ff36ff"],disableForReducedMotion:!1,scalar:1};function T(t,e,a){return function(t,e){return e?e(t):t}(t&&null!=t[e]?t[e]:I[e],a)}function E(t){return t<0?0:Math.floor(t)}function P(t){return parseInt(t,16)}function S(t){return t.map(O)}function O(t){var e=String(t).replace(/[^0-9a-f]/gi,"");return e.length<6&&(e=e[0]+e[0]+e[1]+e[1]+e[2]+e[2]),{r:P(e.substring(0,2)),g:P(e.substring(2,4)),b:P(e.substring(4,6))}}function k(t){t.width=document.documentElement.clientWidth,t.height=document.documentElement.clientHeight}function B(t){var e=t.getBoundingClientRect();t.width=e.width,t.height=e.height}function F(t,e){e.x+=Math.cos(e.angle2D)*e.velocity+e.drift,e.y+=Math.sin(e.angle2D)*e.velocity+e.gravity,e.velocity*=e.decay,e.flat?(e.wobble=0,e.wobbleX=e.x+10*e.scalar,e.wobbleY=e.y+10*e.scalar,e.tiltSin=0,e.tiltCos=0,e.random=1):(e.wobble+=e.wobbleSpeed,e.wobbleX=e.x+10*e.scalar*Math.cos(e.wobble),e.wobbleY=e.y+10*e.scalar*Math.sin(e.wobble),e.tiltAngle+=.1,e.tiltSin=Math.sin(e.tiltAngle),e.tiltCos=Math.cos(e.tiltAngle),e.random=Math.random()+2);var a=e.tick++/e.totalTicks,n=e.x+e.random*e.tiltCos,r=e.y+e.random*e.tiltSin,o=e.wobbleX+e.random*e.tiltCos,l=e.wobbleY+e.random*e.tiltSin;if(t.fillStyle="rgba("+e.color.r+", "+e.color.g+", "+e.color.b+", "+(1-a)+")",t.beginPath(),i&&"path"===e.shape.type&&"string"==typeof e.shape.path&&Array.isArray(e.shape.matrix))t.fill(function(t,e,a,n,r,o,i){var l=new Path2D(t),s=new Path2D;s.addPath(l,new DOMMatrix(e));var c=new Path2D;return c.addPath(s,new DOMMatrix([Math.cos(i)*r,Math.sin(i)*r,-Math.sin(i)*o,Math.cos(i)*o,a,n])),c}(e.shape.path,e.shape.matrix,e.x,e.y,.1*Math.abs(o-n),.1*Math.abs(l-r),Math.PI/10*e.wobble));else if("bitmap"===e.shape.type){var s=Math.PI/10*e.wobble,c=.1*Math.abs(o-n),h=.1*Math.abs(l-r),f=e.shape.bitmap.width*e.scalar,u=e.shape.bitmap.height*e.scalar,d=new DOMMatrix([Math.cos(s)*c,Math.sin(s)*c,-Math.sin(s)*h,Math.cos(s)*h,e.x,e.y]);d.multiplySelf(new DOMMatrix(e.shape.matrix));var m=t.createPattern(w.transform(e.shape.bitmap),"no-repeat");m.setTransform(d),t.globalAlpha=1-a,t.fillStyle=m,t.fillRect(e.x-f/2,e.y-u/2,f,u),t.globalAlpha=1}else if("circle"===e.shape)t.ellipse?t.ellipse(e.x,e.y,Math.abs(o-n)*e.ovalScalar,Math.abs(l-r)*e.ovalScalar,Math.PI/10*e.wobble,0,2*Math.PI):function(t,e,a,n,r,o,i,l,s){t.save(),t.translate(e,a),t.rotate(o),t.scale(n,r),t.arc(0,0,1,i,l,s),t.restore()}(t,e.x,e.y,Math.abs(o-n)*e.ovalScalar,Math.abs(l-r)*e.ovalScalar,Math.PI/10*e.wobble,0,2*Math.PI);else if("star"===e.shape)for(var g=Math.PI/2*3,p=4*e.scalar,b=8*e.scalar,M=e.x,v=e.y,y=5,x=Math.PI/y;y--;)M=e.x+Math.cos(g)*b,v=e.y+Math.sin(g)*b,t.lineTo(M,v),g+=x,M=e.x+Math.cos(g)*p,v=e.y+Math.sin(g)*p,t.lineTo(M,v),g+=x;else t.moveTo(Math.floor(e.x),Math.floor(e.y)),t.lineTo(Math.floor(e.wobbleX),Math.floor(r)),t.lineTo(Math.floor(o),Math.floor(l)),t.lineTo(Math.floor(n),Math.floor(e.wobbleY));return t.closePath(),t.fill(),e.tick<e.totalTicks}function A(t,a){var i,l=!t,s=!!T(a||{},"resize"),h=!1,f=T(a,"disableForReducedMotion",Boolean),u=o&&!!T(a||{},"useWorker")?C():null,d=l?k:B,m=!(!t||!u)&&!!t.__confetti_initialized,g="function"==typeof matchMedia&&matchMedia("(prefers-reduced-motion)").matches;function p(e,a,o){for(var l,s,h,f,u,m=T(e,"particleCount",E),g=T(e,"angle",Number),p=T(e,"spread",Number),b=T(e,"startVelocity",Number),M=T(e,"decay",Number),v=T(e,"gravity",Number),y=T(e,"drift",Number),C=T(e,"colors",S),I=T(e,"ticks",Number),P=T(e,"shapes"),O=T(e,"scalar"),k=!!T(e,"flat"),B=function(t){var e=T(t,"origin",Object);return e.x=T(e,"x",Number),e.y=T(e,"y",Number),e}(e),A=m,R=[],N=t.width*B.x,z=t.height*B.y;A--;)R.push((l={x:N,y:z,angle:g,spread:p,startVelocity:b,color:C[A%C.length],shape:P[(f=0,u=P.length,Math.floor(Math.random()*(u-f))+f)],ticks:I,decay:M,gravity:v,drift:y,scalar:O,flat:k},s=void 0,h=void 0,s=l.angle*(Math.PI/180),h=l.spread*(Math.PI/180),{x:l.x,y:l.y,wobble:10*Math.random(),wobbleSpeed:Math.min(.11,.1*Math.random()+.05),velocity:.5*l.startVelocity+Math.random()*l.startVelocity,angle2D:-s+(.5*h-Math.random()*h),tiltAngle:(.5*Math.random()+.25)*Math.PI,color:l.color,shape:l.shape,tick:0,totalTicks:l.ticks,decay:l.decay,drift:l.drift,random:Math.random()+2,tiltSin:0,tiltCos:0,wobbleX:0,wobbleY:0,gravity:3*l.gravity,ovalScalar:.6,scalar:l.scalar,flat:l.flat}));return i?i.addFettis(R):(i=function(t,e,a,o,i){var l,s,h=e.slice(),f=t.getContext("2d"),u=c((function(e){function c(){l=s=null,f.clearRect(0,0,o.width,o.height),w.clear(),i(),e()}l=x.frame((function e(){!n||o.width===r.width&&o.height===r.height||(o.width=t.width=r.width,o.height=t.height=r.height),o.width||o.height||(a(t),o.width=t.width,o.height=t.height),f.clearRect(0,0,o.width,o.height),(h=h.filter((function(t){return F(f,t)}))).length?l=x.frame(e):c()})),s=c}));return{addFettis:function(t){return h=h.concat(t),u},canvas:t,promise:u,reset:function(){l&&x.cancel(l),s&&s()}}}(t,R,d,a,o),i.promise)}function b(a){var n=f||T(a,"disableForReducedMotion",Boolean),r=T(a,"zIndex",Number);if(n&&g)return c((function(t){t()}));l&&i?t=i.canvas:l&&!t&&(t=function(t){var e=document.createElement("canvas");return e.style.position="fixed",e.style.top="0px",e.style.left="0px",e.style.pointerEvents="none",e.style.zIndex=t,e}(r),document.body.appendChild(t)),s&&!m&&d(t);var o={width:t.width,height:t.height};function b(){if(u){var e={getBoundingClientRect:function(){if(!l)return t.getBoundingClientRect()}};return d(e),void u.postMessage({resize:{width:e.width,height:e.height}})}o.width=o.height=null}function M(){i=null,s&&(h=!1,e.removeEventListener("resize",b)),l&&t&&(document.body.contains(t)&&document.body.removeChild(t),t=null,m=!1)}return u&&!m&&u.init(t),m=!0,u&&(t.__confetti_initialized=!0),s&&!h&&(h=!0,e.addEventListener("resize",b,!1)),u?u.fire(a,o,M):p(a,o,M)}return b.reset=function(){u&&u.reset(),i&&i.reset()},b}function R(){return y||(y=A(null,{useWorker:!0,resize:!0})),y}a.exports=function(){return R().apply(this,arguments)},a.exports.reset=function(){R().reset()},a.exports.create=A,a.exports.shapeFromPath=function(t){if(!i)throw new Error("path confetti are not supported in this browser");var e,a;"string"==typeof t?e=t:(e=t.path,a=t.matrix);var n=new Path2D(e),r=document.createElement("canvas").getContext("2d");if(!a){for(var o,l,s=1e3,c=s,h=s,f=0,u=0,d=0;d<s;d+=2)for(var m=0;m<s;m+=2)r.isPointInPath(n,d,m,"nonzero")&&(c=Math.min(c,d),h=Math.min(h,m),f=Math.max(f,d),u=Math.max(u,m));o=f-c,l=u-h;var g=Math.min(10/o,10/l);a=[g,0,0,g,-Math.round(o/2+c)*g,-Math.round(l/2+h)*g]}return{type:"path",path:e,matrix:a}},a.exports.shapeFromText=function(t){var e,a=1,n="#000000",r='"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", "EmojiOne Color", "Android Emoji", "Twemoji Mozilla", "system emoji", sans-serif';"string"==typeof t?e=t:(e=t.text,a="scalar"in t?t.scalar:a,r="fontFamily"in t?t.fontFamily:r,n="color"in t?t.color:n);var o=10*a,i=o+"px "+r,l=new OffscreenCanvas(o,o),s=l.getContext("2d");s.font=i;var c=s.measureText(e),h=Math.ceil(c.actualBoundingBoxRight+c.actualBoundingBoxLeft),f=Math.ceil(c.actualBoundingBoxAscent+c.actualBoundingBoxDescent),u=c.actualBoundingBoxLeft+2,d=c.actualBoundingBoxAscent+2;h+=4,f+=4,(s=(l=new OffscreenCanvas(h,f)).getContext("2d")).font=i,s.fillStyle=n,s.fillText(e,u,d);var m=1/a;return{type:"bitmap",bitmap:l.transferToImageBitmap(),matrix:[m,0,0,m,-h*m/2,-f*m/2]}}}(function(){return void 0!==t?t:"undefined"!=typeof self?self:this||{}}(),e,!1),t.confetti=e.exports}(window,{});</script>
+<script>
+/* ==================== Barra de progresso ==================== */
+/* Lê --progresso (0 a 100) e conta o número de 0 até ele, junto com a barra enchendo. */
+(() => {
+    const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.progresso').forEach((barra) => {
+        const alvo = Math.max(0, Math.min(100, parseFloat(getComputedStyle(barra).getPropertyValue('--progresso')) || 0));
+        barra.setAttribute('aria-valuenow', String(alvo));
+        const texto = barra.querySelector('[data-progresso-valor]');
+        if (!texto) return;
+        if (reduzir) { texto.textContent = `${alvo}%`; return; }
+        const inicio = performance.now() + 200, dur = 1300;
+        const passo = (t) => {
+            const p = Math.min(1, Math.max(0, (t - inicio) / dur));
+            const e = 1 - Math.pow(1 - p, 5);                 /* ease-out-quint, igual à barra */
+            texto.textContent = `${Math.round(alvo * e)}%`;
+            if (p < 1) requestAnimationFrame(passo);
+        };
+        texto.textContent = '0%';
+        requestAnimationFrame(passo);
+    });
+})();
+
+/* ==================== Selo ==================== */
+/* Desenha o selo (círculo + check) logo depois da barra do topo. */
+(() => {
+    const selo = document.querySelector('[data-selo]');
+    if (!selo) return;
+    const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(() => selo.classList.add('desenhou'), reduzir ? 0 : 900);
+})();
+
+/* ==================== Confete (canvas-confetti) ==================== */
+/* Depois que a página carrega e o check termina de se desenhar: um estouro saindo do selo e
+   dois jatos curtos dos cantos de baixo. Uma vez só. As cores vêm de --cor-principal e --cor-sucesso.
+   Quem pede menos movimento no aparelho não vê confete (disableForReducedMotion). */
+(() => {
+    if (typeof confetti !== 'function') return;
+    const css = getComputedStyle(document.documentElement);
+    const cor = (nome, reserva) => (css.getPropertyValue(nome).trim() || reserva);
+    const cores = [cor('--cor-principal', '#358fe0'), cor('--cor-sucesso', '#22a559'), '#f4f6fb', '#ffd166'];
+    const base = { colors: cores, disableForReducedMotion: true, zIndex: 30, scalar: 0.9 };
+
+    const disparar = () => {
+        const selo = document.querySelector('[data-selo]');
+        const r = selo ? selo.getBoundingClientRect() : null;
+        const origem = r && r.bottom > 0
+            ? { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height / 2) / innerHeight }
+            : { x: 0.5, y: 0.35 };
+        confetti({ ...base, particleCount: 70, spread: 75, startVelocity: 38, origin: origem });
+        setTimeout(() => {
+            confetti({ ...base, particleCount: 35, angle: 60,  spread: 55, origin: { x: 0, y: 0.9 } });
+            confetti({ ...base, particleCount: 35, angle: 120, spread: 55, origin: { x: 1, y: 0.9 } });
+        }, 250);
+    };
+    const quandoCarregar = () => setTimeout(disparar, 1500);   /* espera o check do selo (~1,4 s) */
+    if (document.readyState === 'complete') quandoCarregar();
+    else addEventListener('load', quandoCarregar, { once: true });
+})();
+
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada] entra uma vez ao chegar na tela. Atraso: style="--atraso: 150ms". */
+(() => {
+    const alvos = document.querySelectorAll('[data-entrada]');
+    if (!('IntersectionObserver' in window)) { alvos.forEach((el) => el.classList.add('entrou')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+/* ==================== Topo com sombra ao rolar ==================== */
+(() => {
+    const topo = document.querySelector('.topo');
+    if (!topo) return;
+    const marcar = () => topo.classList.toggle('rolou', scrollY > 8);
+    addEventListener('scroll', marcar, { passive: true });
+    marcar();
+})();
+
+/* ==================== Botões de copiar ==================== */
+/* Copia o texto de [data-copiar-valor] do mesmo bloco .copiar e mostra "Copiado" por 2 s. */
+(() => {
+    const aviso = document.querySelector('[data-aviso-copia]');
+    const copiarTexto = async (texto) => {
+        try { await navigator.clipboard.writeText(texto); return true; }
+        catch {
+            const campo = document.createElement('textarea');
+            campo.value = texto; campo.setAttribute('readonly', ''); campo.style.position = 'fixed'; campo.style.opacity = '0';
+            document.body.appendChild(campo); campo.select();
+            let ok = false; try { ok = document.execCommand('copy'); } catch {}
+            campo.remove(); return ok;
+        }
+    };
+    document.querySelectorAll('[data-copiar]').forEach((botao) => {
+        const rotulo = botao.querySelector('[data-copiar-texto]');
+        const original = rotulo.textContent;
+        let timer;
+        botao.addEventListener('click', async () => {
+            const valor = botao.closest('.copiar').querySelector('[data-copiar-valor]').textContent.trim();
+            const ok = await copiarTexto(valor);
+            rotulo.textContent = ok ? 'Copiado' : 'Não deu';
+            botao.classList.toggle('copiado', ok);
+            if (aviso) aviso.textContent = ok ? `${valor} copiado.` : 'Não foi possível copiar. Selecione e copie manualmente.';
+            clearTimeout(timer);
+            timer = setTimeout(() => { rotulo.textContent = original; botao.classList.remove('copiado'); }, 2000);
+        });
+    });
+})();
+</script>
+</body>
+</html>

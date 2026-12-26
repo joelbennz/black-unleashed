@@ -1,0 +1,110 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- metodo-no-cartao (O método se desenhando). Sobreposição 1080 x 1920 com alfa, sem recorte: o vídeo dá lugar a um
+     cartão de tela cheia no fundo da marca (a voz continua). De cima para baixo, os passos do método se escrevem um a
+     um, cada um subindo um pouco na sua palavra; o nome de cada passo alterna entre itálico de serifa e peso forte, e
+     uma linha fina se desenha do passo de cima até o de baixo antes de o próximo aparecer. No fim, o nome do método
+     aparece embaixo e o cartão dá lugar ao vídeo de novo. Primeiro e último quadro transparentes. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .mc-cartao { opacity: 0; background: radial-gradient(120% 80% at 50% 30%, var(--bg2), var(--bg)); }
+    .mc-passo { position: absolute; left: 140px; width: 800px; text-align: center; opacity: 0; }
+    .mc-ind { font: var(--w-rotulo) 30px/1 var(--f-rotulo), monospace; letter-spacing: .18em; color: var(--dim); margin-bottom: 18px; }
+    .mc-nome { line-height: 1.02; color: var(--ink); white-space: nowrap; }
+    .mc-serifa { font-family: var(--f-serifa), serif; font-weight: var(--w-serifa); font-style: italic; letter-spacing: -0.01em; }
+    .mc-forte { font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo); }
+    .mc-svg .mc-fio { fill: none; stroke: var(--line2); stroke-width: 4; stroke-linecap: round; }
+    .mc-svg .mc-no { fill: var(--line2); }
+    .mc-metodo { position: absolute; left: 140px; width: 800px; text-align: center; opacity: 0; }
+    .mc-metodo .mc-rot { font: var(--w-rotulo) 24px/1 var(--f-rotulo), monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+    .mc-metodo .mc-tit { font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo);
+      color: var(--destaque); line-height: 1; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-cartao" class="fx-cheio mc-cartao">
+        <svg id="__ID__-svg" class="fx-svg mc-svg" viewBox="0 0 1080 1920"></svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ abre: 0.28, passo: 0.34, linha: 0.36, fecha: 0.3, folga: 0.1 }, P.ritmo);
+    const Z = FX.ZONA;
+    const cartao = FX.$("#" + ID + "-cartao"), svg = FX.$("#" + ID + "-svg");
+    const passos = (P.passos || []).slice(0, 5);
+    if (passos.length < 3) console.warn(`metodo-no-cartao: ${passos.length} passos (o ESPEC pede 3 a 5)`);
+    const temNome = !!(P.nome_metodo && String(P.nome_metodo).trim());
+
+    // ---------- desenho: passos de cima para baixo, centrados, com espaço para a linha entre eles ----------
+    const n = passos.length;
+    const topo = Z.y0 + 60, base = temNome ? Z.y1 - 230 : Z.y1 - 60;
+    const passoAlt = Math.min(250, (base - topo) / Math.max(1, n));
+    const tamNome = Math.min(140, passoAlt * 0.56);
+    const condensada = /condensed|narrow|anton/i.test(M.fontes.titulo.familia);
+    const els = passos.map((p, i) => {
+      const forte = i % 2 === 1;                         // alterna: serifa itálica · peso forte · serifa ...
+      const txt = String(p.texto);
+      // Cabe na largura: a estimativa é larga de propósito (a fonte ainda não carregou quando o script roda).
+      const k = forte ? (condensada ? 0.5 : 0.62) : 0.5;
+      const px = Math.min(tamNome, 800 / Math.max(1, [...txt].length * k));
+      const el = FX.cria("div", "mc-passo",
+        `<div class="mc-ind">${String(i + 1).padStart(2, "0")}</div><div class="mc-nome ${forte ? "mc-forte" : "mc-serifa"}" style="font-size:${Math.round(px)}px">${FX.esc(txt)}</div>`, cartao);
+      el.id = `${ID}-s${i}`;
+      const y = topo + i * passoAlt;
+      el.style.top = y + "px";
+      return { el, y, alt: 26 + 18 + px * 1.02 };
+    });
+    // Linhas: do fim de um passo ao começo do próximo, com um nó em cada ponta.
+    const fios = els.slice(0, -1).map((a, i) => {
+      const b = els[i + 1];
+      const y1 = a.y + a.alt + 22, y2 = b.y - 18;
+      svg.insertAdjacentHTML("beforeend",
+        `<path class="mc-fio" id="${ID}-f${i}" d="M540,${y1} L540,${y2}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>` +
+        `<circle class="mc-no" id="${ID}-n${i}" cx="540" cy="${y2}" r="8" opacity="0"/>`);
+      return { fio: FX.$(`#${ID}-f${i}`), no: FX.$(`#${ID}-n${i}`) };
+    });
+    let metodo = null;
+    if (temNome) {
+      metodo = FX.cria("div", "mc-metodo", `<div class="mc-rot">${FX.esc(P.rotulo_metodo || "o método")}</div><div class="mc-tit" style="font-size:${Math.round(Math.min(110, 800 / Math.max(1, [...String(P.nome_metodo)].length * (condensada ? 0.5 : 0.62))))}px">${FX.esc(P.nome_metodo)}</div>`, cartao);
+      metodo.style.top = Z.y1 - 190 + "px";
+    }
+
+    // ---------- tempos ----------
+    const tEntra = FX.nP("entra");
+    const tSai = Math.min("sai" in T ? FX.nP("sai") : DUR, DUR - RITMO.fecha - RITMO.folga);
+    if (tSai - tEntra > (P.limite_s || 7)) console.warn(`metodo-no-cartao: a pessoa some por ${(tSai - tEntra).toFixed(1)} s (mais que alguns segundos cansa: corte passos)`);
+    FX.CENA.dataset.semPessoa = (tSai + RITMO.fecha - tEntra).toFixed(2);
+    // Corte para o cartão com fade curto.
+    FX.ft(tl, cartao, { opacity: 0 }, { opacity: 1, duration: RITMO.abre, ease: "power1.out" }, tEntra);
+    let tAnt = tEntra + RITMO.abre * 0.6;
+    passos.forEach((p, i) => {
+      let t0 = FX.nP(p.palavra);
+      if (t0 < tAnt) { console.warn(`metodo-no-cartao: passo ${i + 1} dito antes do anterior assentar`); t0 = tAnt; }
+      if (i > 0) {
+        // A linha se desenha do passo de cima para o de baixo antes de o próximo aparecer.
+        const f = fios[i - 1];
+        const dl = Math.min(RITMO.linha, Math.max(0.12, t0 - tAnt));
+        tl.fromTo(f.fio, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: dl, ease: "power1.inOut", immediateRender: false }, t0 - dl);
+        tl.set(f.no, { opacity: 1 }, t0 - 0.02);
+      }
+      FX.ft(tl, els[i].el, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: RITMO.passo, ease: "power3.out" }, t0);
+      tAnt = t0 + RITMO.passo * 0.7;
+      const prox = i + 1 < n ? FX.nP(passos[i + 1].palavra) : tSai;
+      if (i + 1 === n && tSai - t0 < 0.5 + 0.3 * String(p.texto).split(/\s+/).length) console.warn(`metodo-no-cartao: último passo sem tempo de leitura (${(tSai - t0).toFixed(2)} s)`);
+      else if (prox - t0 < 0.35) console.warn(`metodo-no-cartao: passo ${i + 1} e ${i + 2} quase juntos`);
+    });
+    if (metodo) {
+      const tn = "nome" in T ? Math.max(FX.nP("nome"), tAnt) : tAnt + 0.2;
+      FX.ft(tl, metodo, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: RITMO.passo, ease: "power3.out" }, tn);
+      if (tSai - tn < 0.5 + 0.3 * String(P.nome_metodo).split(/\s+/).length) console.warn(`metodo-no-cartao: nome do método sem tempo de leitura (${(tSai - tn).toFixed(2)} s)`);
+    }
+    // O cartão dá lugar ao vídeo de novo.
+    tl.to(cartao, { opacity: 0, duration: RITMO.fecha, ease: "power1.in" }, tSai);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

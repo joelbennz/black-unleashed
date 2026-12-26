@@ -1,0 +1,27 @@
+<!--
+  Efeito 19 · Contador regressivo (Texto tratado por partes)
+  Conta o tempo que falta e se corrige a cada segundo. A regra de ouro é calcular sempre a partir da data final, nunca subtraindo de um em um.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.countdown(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="countdown">
+        <div class="vm-text-zone"><div class="vm-clock">
+          <div><b data-u="h">00</b><span>horas</span></div>
+          <div><b data-u="m">00</b><span>min</span></div>
+          <div><b data-u="s">00</b><span>seg</span></div>
+        </div></div>
+      </div>
+
+<script>
+/* 19 */ FX.countdown = function (box) {
+    var end = new Date(); end.setHours(23, 59, 59, 999);
+    var h = box.querySelector('[data-u="h"]'), m = box.querySelector('[data-u="m"]'), s = box.querySelector('[data-u="s"]');
+    function tick() {
+      var t = Math.floor(Math.max(0, end - Date.now()) / 1000);
+      h.textContent = pad2(Math.floor(t / 3600));
+      m.textContent = pad2(Math.floor(t / 60) % 60);
+      s.textContent = pad2(t % 60);
+    }
+    tick(); setInterval(tick, 1000);
+  };
+// ligar: document.querySelectorAll('[data-fx="countdown"]').forEach(function (el) { FX.countdown(el, { replay: function () {} }); });
+</script>

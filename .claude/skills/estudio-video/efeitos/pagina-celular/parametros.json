@@ -1,0 +1,53 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "pagina-celular",
+  "duracao": 7.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "entra": 0.2,
+    "d1": 1.0,
+    "d2": 2.4,
+    "d3": 3.8,
+    "d4": 5.1,
+    "sai": 6.3
+  },
+  "midia": {
+    "pagina": {
+      "src": "$PAGINA"
+    }
+  },
+  "dobras": [
+    {
+      "palavra": "d1",
+      "rotulo": "a promessa no topo"
+    },
+    {
+      "palavra": "d2",
+      "rotulo": "a prova logo depois"
+    },
+    {
+      "palavra": "d3",
+      "rotulo": "o que vem no pacote"
+    },
+    {
+      "palavra": "d4",
+      "rotulo": "o preço e o botão"
+    }
+  ],
+  "lado": "auto",
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra · uma chave por dobra · sai (opcional)",
+    "midia.pagina": "imagem LONGA da página real (print de página inteira, png ou jpg), que rola por CSS. Ou midia.pagina_video = a gravação real da página rolando ({ src, copia: true } usa o arquivo como veio). Sem uma das duas, a peça não monta",
+    "dobras": "palavra (chave de T: a página para nessa dobra nessa palavra), y (opcional: 0 = topo da página, 1 = fim; padrão: dobras espalhadas por igual), rotulo (opcional: etiqueta na parte de baixo da tela, igual à fala). Com vídeo, a dobra só dá o pulso de luz e a etiqueta",
+    "lado": "esq · dir · abaixo · topo · auto (padrão: o maior lugar livre fora do rosto)",
+    "area": "USO NORMAL: [x0, y0, x1, y1] do layout dividido (a pessoa desce e a peça fica na área de cima). Sem area, a peça se encaixa sozinha fora do rosto",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: sobe, acende, rola, pulso, sai (s)",
+    "escala_min": "opcional: a menor escala aceita (padrão 0,72). Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo, acima da legenda), nunca sobre a cabeça; as peças de altura flexível encurtam para caber"
+  }
+}

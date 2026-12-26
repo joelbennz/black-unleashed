@@ -1,0 +1,35 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "grade-time",
+  "duracao": 6.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "entra": 0.2, "nasce": 1.2, "pulso": 2.8, "sai": 5.2 },
+  "lider": { "icone": "estrela", "rotulo": "a gerente" },
+  "time": [
+    { "icone": "megafone", "rotulo": "anúncios" },
+    { "icone": "video", "rotulo": "vídeos" },
+    { "icone": "pagina", "rotulo": "loja" },
+    { "icone": "mensagem", "rotulo": "atendimento" },
+    { "icone": "grafico", "rotulo": "números" },
+    { "icone": "calendario", "rotulo": "agenda" },
+    { "icone": "imagem", "rotulo": "fotos" },
+    { "icone": "livro", "rotulo": "receitas" }
+  ],
+  "colunas": 4,
+  "palavra_nasce": "nasce",
+  "pulso": true,
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra (o líder cai) · a chave de palavra_nasce (a grade nasce) · pulso (opcional: quando a onda de brilho passa; sem ela, logo depois da grade) · sai (opcional)",
+    "lider": "opcional: { icone, rotulo }. Sem líder, só a grade",
+    "time": "os membros: icone (nome da biblioteca ou .svg da marca), rotulo (curto, 1 a 2 palavras), cor (opcional: chave de cor ou de assunto da marca)",
+    "colunas": "células por linha (padrão 4; a última linha incompleta fica centralizada)",
+    "palavra_nasce": "a chave de T em que o time nasce (padrão 'nasce')",
+    "pulso": "true = uma onda de brilho percorre a grade em sequência, na diagonal",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] com layout dividido (uso normal)",
+    "escala_min": "opcional: padrão 0,72. Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo)",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: cai, assenta, fio, nasce, passo, pulso, passo_pulso, sai (s)"
+  }
+}

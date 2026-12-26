@@ -1,0 +1,8 @@
+{"formato": "criativo-longo", "descricao": "Criativo de ~40 a 80 s (lancamento Cofre-Semente: 45 s a 1 min 12 s, gancho + meio + CTA de duracao variavel), sem conversa: gancho + ate 6 destaques (um por ~10 s de fala) + CTA se a fala tiver chamada. Com blocos (papel gancho/meio/cta no corte.json): gancho no bloco de gancho, destaques so no meio, CTA procurado no bloco de CTA inteiro.",
+ "pecas_max": 8, "destaques_max": 6,
+ "gancho": {"dura": 2.2, "max_palavras": 6},
+ "destaque": {"dura": 1.6, "max_palavras": 3, "max_chars": 22, "inicio_min_s": 5.0, "fim_folga_s": 2.5},
+ "cta": {"dura": 2.4, "max_palavras": 5, "so_nos_ultimos_pct": 20},
+ "entre_pecas_s": 5.0,
+ "som": {"trilha": "holizna-dream-pop", "abaixo_db": 22, "efeitos": true},
+ "legenda": {"estilo": "forte"}, "camera_viva": true, "automatico": true}

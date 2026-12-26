@@ -1,0 +1,84 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "painel-de-numeros",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "encolhe": 0.4,
+    "n1": 0.9,
+    "n2": 2.0,
+    "n3": 3.1,
+    "volta": 5.1
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    }
+  },
+  "_exemplo": "números de ensaio, só para a folha. Na cena real, só números verdadeiros do cliente; sem número, o efeito não entra.",
+  "cartoes": [
+    {
+      "titulo": "CPL",
+      "rotulo": "custo por lead, era R$ 9,80",
+      "valor": 4.2,
+      "casas": 2,
+      "prefixo": "R$ ",
+      "barra": 0.43,
+      "palavra": "n1"
+    },
+    {
+      "titulo": "ROAS",
+      "rotulo": "retorno de cada real no anúncio",
+      "valor": 3.8,
+      "casas": 1,
+      "sufixo": "x",
+      "barra": 0.76,
+      "palavra": "n2"
+    },
+    {
+      "titulo": "VENDAS",
+      "rotulo": "no mês, contra 61 antes",
+      "valor": 128,
+      "maximo": 128,
+      "palavra": "n3"
+    }
+  ],
+  "barra_degrade": false,
+  "trilha_rosto": "$TRILHA",
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §23, Riscos (espaço, movimento, texto) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["medio"],
+      "olhar": ["close", "aberto"]
+    },
+    "camera": {
+      "entra": ["parada", "balanca", "anda"]
+    },
+    "parede": null,
+    "recorte": false,
+    "material": ["1 a 3 números reais do cliente, cada um com título, rótulo e unidade (nada arredondado para cima)"],
+    "motivos": {
+      "rosto": "sem rosto: a janela da pessoa segue a cabeça e não tem o que seguir",
+      "enquadramento:close": "close fechado: a janela precisa ser alta e cabem menos cartões (o efeito corta e avisa quantos)",
+      "enquadramento:aberto": "plano aberto: a pessoa não é ampliada (fica mole); a janela fica menor, confira se ela ainda aparece",
+      "enquadramento:colado": "rosto colado na tela: a janela não mostra a pessoa inteira e quase não sobra lugar para cartão"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena. encolhe (a janela desce) e volta (a janela volta à tela cheia) são obrigatórias; uma chave por cartão, na palavra que diz o número dele",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "cartoes": "1 a 3, na ordem da fala. titulo curto (CPL, ROAS, VENDAS); rotulo = uma linha que diz o que o número é ou de quanto veio; valor = o número exato que a pessoa diz; casas = casas decimais (padrão: as do valor); prefixo / sufixo = unidade (R$ , %, x, ' vendas'); barra = 0 a 1 (até onde a barra corre) ou maximo = o valor que enche a barra; palavra = chave em T. Só número verdadeiro do cliente: o contador nunca passa do valor e nunca arredonda para cima",
+    "barra_degrade": "true = barra no degradê de destaque da marca; false = na cor de destaque",
+    "trilha_rosto": "saída de _base/trilha.py (o corte.mp4 entre o de e o ate da cena): a janela segue a cabeça. Sem trilha, a janela fica parada no rosto típico da cena",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca): o tamanho do rosto decide o tamanho da janela e quantos cartões cabem",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: tempos dos movimentos (s) que a folha pedir para mudar; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-campo="titulo_pagina">Nome do Programa · Página de vendas</title>
+
+    <!-- ================= CONFIGURAÇÃO DA PÁGINA =================
+         Troque aqui o link do checkout: todos os botões de compra ([data-checkout]) usam este endereço.
+         ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+         Antes de entregar, AVISE a pessoa e PERGUNTE qual é o link do checkout (Hotmart, Kiwify, Eduzz, Stripe…).
+         Não invente link. Com a resposta, troque o valor de `checkout` abaixo. -->
+    <script data-campo="checkout_link">
+        document.documentElement.classList.add('js');
+        window.CONFIG_PAGINA = {
+            checkout: '#oferta', // campo checkout_link: link do checkout (todos os botões de compra usam este endereço)
+        };
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Página de vendas com VSL 03 (preto, carmim e off-white, programa para casais)
+   Página de vendas longa com VSL vertical no topo: faixas pretas alternam com faixas off-white,
+   ligadas por ondas com seta. Títulos em serifa com trechos em carmim (no off-white e no preto)
+   (no escuro). Botão carmim com brilho que pulsa, pílula de parcelas com fogo embaixo de cada botão.
+
+   Tokens:      cores (--cor-principal = cor_principal, --cor-destaque = cor_destaque, --cor-cta = cor_cta
+                e derivadas por color-mix), fundos (preto, preto carmim, off-white), textos, fontes,
+                escala de texto (--fs-*), espaçamento (--esp-*, --secao-y, --gutter), larguras,
+                raios (--raio-*), sombras, movimento (--dur-*, --ease)
+   Fontes:      Marcellus (títulos, preços, logo e números dos selos: 400) e Libre Franklin
+                (texto e botões: 400 a 800), do Google Fonts
+   Componentes: .botao (carmim, com brilho passando e pulso), .pilula-preco (parcelas com fogo),
+                .bloco-compra (botão + pílula), .titulo-secao, .texto-secao, .destaque (carmim), .realce
+                (degradê carmim), .realce-suave, .etiqueta (--vinho, --clara), .divisor (onda com seta)
+                e .divisor-seta (morro com flecha), .palavra-fundo (palavra cursiva gigante ao fundo),
+                .marca (logo de exemplo em texto; --empilhada, --pequena), .card-padrao, .card-escuro,
+                .lista-marcada (--x, --check), .selo-tempo (selo de cera em CSS), .depoimento, .card-etapa,
+                .preco-etiqueta (valor + código de barras), .faixa-rolante, .card-bonus, .lista-levar,
+                .preco-grande, .faq
+   Seções:      .hero, .padroes, .falta-valor, .depoimentos, .quem-sou, .comparacao,
+                .descobrir, .para-quem, .etapas, .faixa-bonus, .bonus, .oferta, .garantia, .faq-secao, .rodape
+   Animações:   entrada ao rolar ([data-entrada], [data-entrada-grupo]), linha do tempo que se desenha
+                com a rolagem ([data-linha-tempo]), faixa "Bônus" rolando ([data-rolante]), brilho e pulso no botão,
+                rastro de corações no cursor (só com mouse), perguntas que abrem uma de cada vez (details). CSS e JS puro. Sem JS a página aparece
+                inteira; com movimento reduzido tudo fica parado.
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores que o aluno troca */
+    --cor-principal: #8B0D1A;        /* data-campo="cor_principal": carmim dos destaques no off-white, linhas, etiquetas, selos, brilhos de fundo */
+    --cor-destaque: #C21A2C;         /* data-campo="cor_destaque": carmim aceso dos destaques sobre o preto, setas dos divisores */
+    --cor-cta: #8B0D1A;              /* data-campo="cor_cta": carmim dos botões de compra */
+    --cor-sobre-cta: #F5F2ED;        /* texto em cima do botão */
+
+    /* Derivadas (seguem as cores acima) */
+    --cor-principal-viva: color-mix(in srgb, var(--cor-principal) 85%, #FF2A6A);   /* centro dos brilhos vinho */
+    --cor-principal-funda: color-mix(in srgb, var(--cor-principal) 45%, #0B0B0B);  /* brilho vinho bem escuro */
+    --cor-cta-clara: color-mix(in srgb, var(--cor-cta) 75%, #FF4B5C);
+    --cor-cta-borda: color-mix(in srgb, var(--cor-cta) 55%, #F5F2ED);
+    --cor-cta-brilho: color-mix(in srgb, var(--cor-cta) 55%, transparent);
+    --cor-destaque-claro: color-mix(in srgb, var(--cor-destaque) 75%, #FF6B78);
+    --cor-destaque-escuro: var(--cor-principal);
+    --cor-principal-suave: color-mix(in srgb, var(--cor-principal) 18%, transparent);
+
+    /* Fundos */
+    --cor-fundo-escuro: #0B0B0B;     /* preto: base das faixas escuras e dos cards */
+    --cor-fundo-vinho: #120B0C;      /* preto com toque carmim das faixas escuras */
+    --cor-fundo-card: #1C0D10;       /* cards das etapas */
+    --cor-fundo-quem: #0B0B0B;
+    --cor-creme: #F5F2ED;            /* off-white das faixas claras */
+    --cor-creme-escuro: #EAE4DB;     /* topo dos degradês claros */
+    --cor-branco: #FFFFFF;
+
+    /* Textos */
+    --cor-titulo: #0B0B0B;           /* títulos no creme */
+    --cor-texto: #3A3636;            /* texto no creme */
+    --cor-texto-suave: #6E6866;
+    --cor-texto-claro: #F5F2ED;      /* títulos e texto forte no escuro */
+    --cor-texto-claro-medio: #CFC9C1;
+    --cor-texto-claro-suave: #9A938C;
+    --cor-pilula-texto: #F5F2ED;     /* texto da pílula de parcelas no escuro */
+    --cor-linha-clara: color-mix(in srgb, var(--cor-fundo-escuro) 4%, var(--cor-creme));  /* linhas e divisores no off-white: quase o próprio off-white */
+    --cor-linha-escura: color-mix(in srgb, var(--cor-principal) 55%, transparent);        /* linhas e divisores no preto */
+    --cor-linha-interna: color-mix(in srgb, var(--cor-principal) 30%, transparent);       /* separadores dentro de cards escuros */
+    --cor-borda-card-escuro: color-mix(in srgb, var(--cor-principal) 40%, transparent);
+    --cor-nao: #AF1616;              /* "Opção 1" e X */
+    --cor-sim: #105700;              /* "Opção 2" */
+
+    /* Fontes */
+    --fonte-titulo: "Marcellus", Georgia, serif;     /* títulos, preços, logo e números dos selos */
+    --fonte-texto: "Libre Franklin", system-ui, sans-serif;
+
+    /* Tamanhos de texto */
+    --fs-hero: clamp(1.875rem, 1.3rem + 2.6vw, 3.25rem);     /* 30 → 52   headline do topo */
+    --fs-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);            /* 24 → 32   título de seção */
+    --fs-h2-grande: clamp(2rem, 1.6rem + 1.6vw, 3rem);       /* 32 → 48   "Quem sou eu" */
+    --fs-h2-medio: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);     /* 28 → 40   garantia, perguntas, "não vai pagar" */
+    --fs-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.6rem);       /* 20 → 25.6 título de card */
+    --fs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);    /* 18 → 20.8 subtítulo */
+    --fs-corpo: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);        /* 16 → 17.6 texto corrido */
+    --fs-texto-card: 1rem;                                   /* 16        texto de card */
+    --fs-pequeno: 0.9rem;                                    /* 14.4      textos de etapa, notas */
+    --fs-mini: 0.8125rem;                                    /* 13        etiquetas pequenas */
+    --fs-botao: clamp(0.9375rem, 0.9rem + 0.2vw, 1.1rem);    /* 15 → 17.6 botões */
+    --fs-preco: clamp(4rem, 3rem + 3vw, 6rem);               /* 64 → 96   preço */
+
+    --lh-titulo: 1.2;
+    --lh-corpo: 1.45;
+    --ls-titulo: -0.02em;
+    --peso-normal: 400;
+    --peso-forte: 600;
+    --peso-negrito: 700;
+    --peso-botao: 800;
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  --esp-2: 0.5rem;  --esp-3: 0.75rem;  --esp-4: 1rem;  --esp-5: 1.5rem;
+    --esp-6: 2rem;     --esp-7: 3rem;    --esp-8: 4rem;     --esp-9: 5rem;  --esp-10: 7.5rem;
+
+    --secao-y: clamp(4rem, 2.8rem + 3vw, 6rem);              /* 64 → 96: respiro de cada seção */
+    --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);             /* 16 → 48 */
+    --container: 80rem;                                      /* 1280 */
+    --container-medio: 53.5rem;                              /* 856: bônus */
+    --container-oferta: 45.625rem;                           /* 730: caixa da oferta */
+    --container-estreito: 40rem;                             /* 640: CTA, textos centrais */
+    --vsl-largura: min(76vw, 22.5rem);                       /* 360: largura da VSL vertical */
+
+    /* Raios */
+    --raio-pequeno: 0.375rem;   /* 6: etiquetas de preço */
+    --raio: 1rem;               /* 16: cards */
+    --raio-card: 1.0625rem;     /* 17: cards claros */
+    --raio-grande: 1.375rem;    /* 22: caixas escuras */
+    --raio-painel: 2.5rem;      /* 40: base do topo, faixas com canto */
+    --raio-redondo: 999px;
+
+    /* Sombras */
+    --sombra-card-claro: 10px 4px 13px rgb(197 197 197 / .5), -5px -4px 20px #FFFFFF;
+    --sombra-caixa: 0 18px 49px 22px rgb(0 0 0 / .55);
+    --sombra-painel: 0 21px 48px rgb(0 0 0 / .5);
+    --sombra-vsl: 0 37px 56px -13px rgb(0 0 0 / .73);
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-lenta: 450ms;
+    --dur-entrada: 800ms;
+    --dur-brilho: 2.5s;
+    --dur-pulso: 1.4s;
+    --dur-faixa: 30s;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 2.5rem;
+    --desfoque: 8px;
+
+    --botao-altura: 3.5rem;
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background: var(--cor-fundo-escuro);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    -webkit-font-smoothing: antialiased;
+}
+/* Granulado (noise) fixo por cima da página inteira */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    opacity: var(--granulado-opacidade, .12); /* ruído cinza opaco: 0,06 sutil · 0,12 visível · 0,18 forte */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: var(--granulado-tamanho, 140px); /* maior = grão mais grosso (160px é o tamanho original) */
+}
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+strong, b { font-weight: var(--peso-negrito); }
+h1, h2, h3 { font-weight: var(--peso-normal); line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); text-wrap: balance; }
+p { text-wrap: pretty; }
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.container--medio { max-width: calc(var(--container-medio) + var(--gutter) * 2); }
+.container--estreito { max-width: calc(var(--container-estreito) + var(--gutter) * 2); }
+.secao { position: relative; padding-block: var(--secao-y); }
+.centro { text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Títulos e textos de seção (todas as seções) --- */
+.titulo-secao { font-family: var(--fonte-titulo); font-size: var(--fs-h2); color: var(--cor-titulo); }
+.titulo-secao--claro { color: var(--cor-texto-claro); }
+.texto-secao { font-size: var(--fs-corpo); color: var(--cor-texto); }
+.texto-secao + .texto-secao { margin-top: var(--esp-4); }
+.texto-secao--claro { color: var(--cor-texto-claro-suave); }
+.destaque { color: var(--cor-principal); font-weight: var(--peso-negrito); }
+/* Degradê carmim no texto (destaques sobre o preto) */
+.realce {
+    background: linear-gradient(90deg, var(--cor-destaque-claro) 0%, var(--cor-destaque) 55%, var(--cor-destaque-claro) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: var(--peso-negrito);
+}
+/* Carmim fechado (destaques sobre o off-white) */
+.realce-suave {
+    background: linear-gradient(90deg, var(--cor-principal) 0%, color-mix(in srgb, var(--cor-principal) 70%, #000) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: var(--peso-negrito);
+}
+
+/* --- Botão de compra (topo, depois de cada bloco e na oferta) --- */
+.botao {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 39rem;
+    min-height: var(--botao-altura);
+    padding: var(--esp-4) var(--esp-5);
+    overflow: hidden;
+    border: 1px solid var(--cor-cta-borda);
+    border-radius: var(--raio-pequeno);
+    background: linear-gradient(90deg, var(--cor-cta-clara) 0%, var(--cor-cta) 100%);
+    box-shadow: 0 0 22px var(--cor-cta-brilho), inset 0 0 0 3px color-mix(in srgb, var(--cor-cta) 60%, #000);
+    color: var(--cor-sobre-cta);
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-botao);
+    font-weight: var(--peso-botao);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    animation: pulso var(--dur-pulso) var(--ease) infinite;
+    transition: transform var(--dur-rapida) var(--ease), filter var(--dur-rapida) var(--ease);
+}
+.botao::after { /* brilho passando */
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -100%;
+    z-index: -1;
+    width: 200%;
+    background: linear-gradient(130deg, transparent 30%, rgb(255 255 255 / .28) 50%, transparent 70%);
+    animation: brilho var(--dur-brilho) linear infinite;
+}
+.botao:hover { filter: brightness(1.06); animation: none; }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 4px; }
+@keyframes brilho { from { left: -200%; } to { left: 200%; } }
+@keyframes pulso {
+    0%   { box-shadow: 0 0 0 0 var(--cor-cta), inset 0 0 0 3px color-mix(in srgb, var(--cor-cta) 60%, #000); }
+    70%  { box-shadow: 0 0 20px 14px transparent, inset 0 0 0 3px color-mix(in srgb, var(--cor-cta) 60%, #000); }
+    100% { box-shadow: 0 0 0 0 transparent, inset 0 0 0 3px color-mix(in srgb, var(--cor-cta) 60%, #000); }
+}
+
+/* --- Pílula de parcelas com fogo (embaixo dos botões) --- */
+.pilula-preco {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    padding: var(--esp-1) var(--esp-4) var(--esp-1) var(--esp-2);
+    border: 1px dashed var(--cor-linha-escura);
+    border-radius: var(--raio-redondo);
+    background: var(--cor-principal-suave);
+    color: var(--cor-pilula-texto);
+    font-size: var(--fs-pequeno);
+    letter-spacing: -0.2px;
+}
+.pilula-preco img { width: 1.5rem; height: auto; }
+.pilula-preco strong { font-size: 1.3em; }
+.pilula-preco--clara { border-color: var(--cor-linha-clara); background: var(--cor-branco); color: var(--cor-texto); }
+.pilula-preco--clara strong { color: var(--cor-principal); }
+
+/* --- Bloco de compra: botão + pílula (depois de cada seção) --- */
+.bloco-compra { display: flex; flex-direction: column; align-items: center; gap: var(--esp-4); margin-top: var(--esp-7); text-align: center; }
+.bloco-compra--esquerda { align-items: flex-start; text-align: left; }
+.bloco-compra__nota { font-size: var(--fs-mini); font-weight: var(--peso-forte); letter-spacing: .12em; }
+.bloco-compra__nota--clara { color: var(--cor-texto-claro); }
+.bloco-compra__nota--escura { color: var(--cor-principal); }
+
+/* --- Etiqueta (Depoimentos, ETAPA, BÔNUS, "Você vai levar") --- */
+.etiqueta {
+    display: inline-block;
+    padding: var(--esp-1) var(--esp-3);
+    border-radius: var(--raio-redondo);
+    font-size: var(--fs-pequeno);
+    font-weight: var(--peso-forte);
+    letter-spacing: 1.2px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+.etiqueta--clara { background: var(--cor-branco); color: var(--cor-texto-suave); }
+.etiqueta--vinho { background: var(--cor-principal); color: var(--cor-texto-claro); }
+.etiqueta--creme { background: var(--cor-principal-suave); color: var(--cor-principal); letter-spacing: 0; text-transform: none; }
+
+/* --- Divisor em onda com seta (entre faixas) --- */
+.divisor {
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    z-index: 2;
+    width: clamp(15rem, 30vw, 23.25rem);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+.divisor svg { display: block; width: 100%; height: auto; }
+.divisor--escuro { color: var(--cor-fundo-escuro); }
+.divisor--vinho { color: var(--cor-fundo-vinho); }
+.divisor--creme { color: var(--cor-creme); }
+.divisor--creme-escuro { color: var(--cor-creme-escuro); }
+/* Morro com flecha (entrada de uma faixa de canto arredondado) */
+.divisor-seta {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 50%;
+    z-index: 2;
+    width: clamp(9rem, 14vw, 12.5rem);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+.divisor-seta svg { display: block; width: 100%; height: auto; }
+
+/* --- Palavra cursiva gigante ao fundo (Padrões, Depoimentos, Pra quem é, Garantia) --- */
+.palavra-fundo {
+    position: absolute;
+    top: var(--esp-6);
+    left: 50%;
+    z-index: 0;
+    width: min(100%, 75rem);
+    transform: translateX(-50%);
+    opacity: .5;
+    pointer-events: none;
+}
+.palavra-fundo--escura { opacity: .05; }
+.palavra-fundo + * { position: relative; z-index: 1; }
+
+/* --- Card claro com miniatura (Você se reconhece) --- */
+.card-padrao {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--esp-4);
+    padding: var(--esp-4);
+    overflow: hidden;
+    border: 1px solid var(--cor-linha-clara);
+    border-radius: var(--raio-card);
+    background: var(--cor-creme);
+    box-shadow: var(--sombra-card-claro);
+}
+.card-padrao::after { /* reflexo de vidro */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 55%, rgb(255 255 255 / .35) 100%);
+    pointer-events: none;
+}
+.card-padrao img { flex: none; width: 4.5rem; height: 4.5rem; border-radius: var(--raio-pequeno); object-fit: cover; }
+.card-padrao p { font-size: var(--fs-corpo); font-weight: var(--peso-forte); line-height: 1.4; }
+
+/* --- Caixa escura (comparação, para quem, oferta, garantia) --- */
+.card-escuro {
+    position: relative;
+    border: 1px solid var(--cor-borda-card-escuro);
+    border-radius: var(--raio-grande);
+    background: var(--cor-fundo-escuro);
+    box-shadow: 0 61px 69px -28px rgb(0 0 0 / .68);
+}
+.card-escuro--brilho { border: 0; background: radial-gradient(at 50% 0%, var(--cor-principal-funda) 0%, var(--cor-fundo-escuro) 65%); box-shadow: var(--sombra-caixa); }
+
+/* --- Lista com X ou check (comparação, "você vai levar") --- */
+.lista-marcada li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: var(--esp-3);
+    padding-block: var(--esp-3);
+    border-bottom: 1px solid var(--cor-linha-interna);
+    font-size: var(--fs-texto-card);
+    line-height: 1.45;
+}
+.lista-marcada li:last-child { border-bottom: 0; }
+.lista-marcada svg { width: 1.25rem; height: 1.25rem; margin-top: .1rem; }
+.lista-marcada--x li { color: var(--cor-texto-claro-suave); }
+.lista-marcada--x svg { color: var(--cor-texto-claro-suave); }
+.lista-marcada--check li { color: var(--cor-texto-claro); }
+.lista-marcada--check svg { color: var(--cor-cta); }
+
+/* --- Logo de exemplo em texto (hero, comparação, oferta, rodapé) --- */
+.marca { display: flex; flex-direction: column; align-items: center; gap: .15rem; margin: 0; line-height: 1; text-align: center; }
+.marca__chapeu { display: flex; align-items: center; gap: var(--esp-2); color: var(--cor-texto-claro-medio); font-family: var(--fonte-texto); font-size: .75rem; letter-spacing: .02em; }
+.marca__chapeu::before, .marca__chapeu::after { content: ""; width: 2.5rem; height: 1px; background: var(--cor-destaque); }
+.marca__nome {
+    background: linear-gradient(90deg, var(--cor-creme), var(--cor-creme-escuro) 60%, var(--cor-creme));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem);
+    letter-spacing: -0.02em;
+}
+.marca--empilhada .marca__nome { max-width: 5ch; font-size: clamp(2.6rem, 2rem + 2.4vw, 3.6rem); line-height: .95; }
+.marca--pequena .marca__chapeu { font-size: .625rem; }
+.marca--pequena .marca__chapeu::before, .marca--pequena .marca__chapeu::after { width: 1rem; }
+.marca--pequena .marca__nome { font-size: 1.6rem; }
+
+/* --- Selo de cera numerado em CSS (linha do tempo) --- */
+.selo-tempo {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 47% 53% 50% 50% / 52% 46% 54% 48%;
+    background: radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--cor-principal) 55%, #E0526A) 0%, var(--cor-principal) 50%, color-mix(in srgb, var(--cor-principal) 55%, #000) 100%);
+    box-shadow: inset 0 0 0 .4rem rgb(0 0 0 / .14), inset 0 0 0 .5rem rgb(255 255 255 / .08), inset -3px -4px 8px rgb(0 0 0 / .35), 0 6px 12px rgb(0 0 0 / .22);
+    color: var(--cor-creme);
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: var(--peso-negrito);
+    letter-spacing: -0.04em;
+    text-shadow: 0 1px 0 rgb(0 0 0 / .35);
+}
+.selo-tempo::after { /* pingo de cera */
+    content: "";
+    position: absolute;
+    bottom: -.4rem;
+    left: 56%;
+    width: .8rem;
+    height: .95rem;
+    border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+    background: color-mix(in srgb, var(--cor-principal) 75%, #000);
+}
+
+/* --- Depoimento em card (seção 5) --- */
+.depoimento { display: flex; flex-direction: column; gap: var(--esp-3); height: 100%; padding: var(--esp-5); border: 1px solid var(--cor-linha-clara); border-radius: var(--raio-card); background: var(--cor-branco); box-shadow: 0 10px 24px rgb(11 11 11 / .06); }
+.depoimento__titulo { color: #2B2B2B; font-family: var(--fonte-texto); font-size: 1.05rem; font-weight: var(--peso-forte); letter-spacing: 0; }
+.depoimento__texto { flex: 1; color: #7A7570; font-size: var(--fs-pequeno); line-height: 1.6; }
+.depoimento__autor { display: flex; align-items: center; gap: var(--esp-3); }
+.depoimento__inicial { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--cor-principal); color: var(--cor-branco); font-weight: var(--peso-negrito); }
+.depoimento__autor strong { display: block; color: #2B2B2B; font-size: .95rem; }
+.depoimento__autor small { display: block; color: #9A948E; font-size: .8rem; }
+
+/* --- Etiqueta de valor com código de barras (etapas e bônus) --- */
+.preco-etiqueta { display: flex; align-items: center; gap: var(--esp-3); color: var(--cor-texto-claro); font-size: var(--fs-texto-card); }
+.preco-etiqueta__valor {
+    padding: .1rem var(--esp-2);
+    border-radius: var(--raio-pequeno);
+    background: var(--cor-creme);
+    color: var(--cor-fundo-escuro);
+    font-family: var(--fonte-titulo);
+    font-weight: var(--peso-negrito);
+    white-space: nowrap;
+}
+.preco-etiqueta__barras { width: 6rem; height: 1.6rem; object-fit: fill; opacity: .25; }
+
+/* --- Card de etapa (seção 10) --- */
+.card-etapa {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--raio);
+    background: var(--cor-fundo-card);
+    color: var(--cor-texto-claro-suave);
+    text-align: center;
+}
+.card-etapa__capa { position: relative; aspect-ratio: 2 / 3; max-height: 30rem; overflow: hidden; }
+.card-etapa__capa img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 0; }
+.card-etapa__capa::after { /* funde a capa no fundo do card */
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(transparent, var(--cor-fundo-card));
+}
+.card-etapa__corpo { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; align-items: center; gap: var(--esp-3); margin-top: -4.5rem; padding: 0 var(--esp-5) var(--esp-6); }
+.card-etapa__titulo { font-size: var(--fs-h3); font-weight: var(--peso-forte); color: var(--cor-texto-claro); }
+.card-etapa__corpo p { font-size: var(--fs-pequeno); line-height: 1.4; }
+.card-etapa .preco-etiqueta { justify-content: center; align-self: stretch; margin-top: auto; padding-top: var(--esp-4); border-top: 1px solid var(--cor-linha-interna); }
+.card-etapa .preco-etiqueta__barras { display: none; }
+.card-etapa .preco-etiqueta__valor { text-decoration: line-through; text-decoration-color: var(--cor-destaque); text-decoration-thickness: 2px; }
+.card-etapa .etiqueta { color: var(--cor-texto-suave); }
+
+/* --- Faixa rolante (BÔNUS • NOME DO PROGRAMA) --- */
+.faixa-rolante {
+    position: relative;
+    overflow: hidden;
+    border-block: 2px solid var(--cor-principal);
+    background: linear-gradient(var(--cor-fundo-escuro), var(--cor-fundo-vinho));
+    padding-block: var(--esp-4);
+}
+.faixa-rolante__trilho { display: flex; width: max-content; animation: rolar var(--dur-faixa) linear infinite; }
+.faixa-rolante__grupo { display: flex; flex: none; gap: var(--esp-6); padding-right: var(--esp-6); }
+.faixa-rolante span { color: var(--cor-creme); font-family: var(--fonte-titulo); font-size: var(--fs-corpo); font-weight: var(--peso-negrito); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+@keyframes rolar { to { transform: translateX(-50%); } }
+
+/* --- Card de bônus (seção 12) --- */
+.card-bonus {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--cor-linha-interna);
+    border-radius: var(--raio-grande);
+    background: radial-gradient(at 0% 50%, #160C0D 0%, var(--cor-fundo-escuro) 100%);
+    box-shadow: 0 0 58px rgb(0 0 0 / .18);
+}
+.card-bonus__capa {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 14rem;
+    padding-top: var(--esp-5);
+    overflow: hidden;
+    border-radius: calc(var(--raio-grande) - 2px);
+    background: linear-gradient(var(--cor-creme-escuro) 0%, var(--cor-creme) 59%);
+}
+.card-bonus__capa img { width: 82%; max-width: 14rem; }
+.card-bonus__corpo { display: flex; flex-direction: column; gap: var(--esp-4); padding: var(--esp-6) var(--esp-5); color: var(--cor-texto-claro-suave); }
+.card-bonus__titulo { padding-bottom: var(--esp-3); border-bottom: 1px solid var(--cor-linha-interna); color: var(--cor-texto-claro); font-size: var(--fs-h3); font-weight: var(--peso-forte); line-height: 1.3; }
+.card-bonus__corpo p { font-size: var(--fs-texto-card); line-height: 1.4; }
+.card-bonus__corpo p strong { color: var(--cor-texto-claro-medio); }
+.card-bonus .preco-etiqueta { margin-top: var(--esp-2); padding-top: var(--esp-4); border-top: 1px solid var(--cor-linha-interna); }
+.card-bonus .preco-etiqueta__valor { font-size: 1.125rem; }
+.card-bonus .etiqueta { align-self: flex-start; }
+
+/* --- Lista "você vai levar" com preço em chip (oferta) --- */
+.lista-levar li { display: grid; grid-template-columns: 1.25rem 1fr; gap: var(--esp-3); padding-block: var(--esp-2); color: var(--cor-texto-claro-suave); font-size: var(--fs-pequeno); line-height: 1.5; }
+.lista-levar svg { width: 1.25rem; height: 1.25rem; color: var(--cor-cta); }
+.lista-levar strong { color: var(--cor-texto-claro); font-weight: var(--peso-forte); }
+.lista-levar .chip { display: inline-block; padding: 0 .35rem; border-radius: 4px; background: rgb(255 255 255 / .08); color: var(--cor-texto-claro-suave); font-weight: var(--peso-forte); }
+
+/* --- Preço grande (oferta e "não vai pagar") --- */
+.preco-grande { display: flex; align-items: baseline; justify-content: center; gap: var(--esp-2); color: var(--cor-texto-claro); font-family: var(--fonte-titulo); line-height: 1; }
+.preco-grande small { font-family: var(--fonte-texto); font-size: 1.5rem; font-weight: var(--peso-negrito); }
+.preco-grande span { font-size: var(--fs-preco); letter-spacing: -1.5px; }
+.preco-parcelas { margin-top: var(--esp-3); color: var(--cor-texto-claro); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4rem); text-align: center; }
+
+
+/* --- Perguntas frequentes (seção 15) --- */
+.faq { display: grid; gap: var(--esp-3); }
+.faq details { border-radius: 2px; background: #FFFFFFCC; box-shadow: 0 1px 0 rgb(0 0 0 / .03); }
+.faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-4);
+    min-height: 3.5rem;
+    padding: var(--esp-4) var(--esp-5);
+    color: #1B1B1B;
+    font-weight: var(--peso-negrito);
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: .75rem; height: .75rem; border: 2px solid var(--cor-principal); border-radius: 2px; transition: transform var(--dur) var(--ease), background var(--dur) var(--ease); }
+.faq details[open] summary { color: var(--cor-principal); }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--cor-principal); }
+.faq summary:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 2px; }
+.faq__resposta { padding: var(--esp-4) var(--esp-5) var(--esp-5); background: rgb(246 246 245 / .6); color: #5A5452; font-size: var(--fs-texto-card); line-height: 1.5; }
+.faq__resposta p + p { margin-top: var(--esp-3); }
+
+
+
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Seção 1 · Hero (VSL) --- */
+.hero { position: relative; background: linear-gradient(0deg, var(--cor-fundo-escuro) 0%, var(--cor-fundo-vinho) 60%); text-align: center; }
+.hero__painel {
+    position: relative;
+    isolation: isolate;
+    padding: var(--esp-6) 0 calc(var(--vsl-largura) * 16 / 9 * .42);
+    border-bottom: 2px solid var(--cor-linha-escura);
+    border-radius: 0 0 var(--raio-painel) var(--raio-painel);
+    background: radial-gradient(120% 90% at 50% 0%, #2A0A0F 0%, var(--cor-fundo-vinho) 55%, var(--cor-fundo-escuro) 100%);
+    box-shadow: var(--sombra-painel);
+}
+.hero__fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+}
+.hero__fundo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero__fundo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, transparent 54%, var(--cor-fundo-escuro) 100%),
+        radial-gradient(ellipse at 50% 36%, rgb(11 11 11 / .80) 45%, rgb(11 11 11 / .30) 79%, transparent 100%);
+}
+@media (width < 768px) {
+    .hero__fundo::after {
+        background: linear-gradient(180deg, rgb(11 11 11 / .55) 0 62%, rgb(11 11 11 / .22) 82%, var(--cor-fundo-escuro) 100%);
+    }
+}
+.hero__logo { margin: 0 auto var(--esp-7); }
+.hero__titulo { max-width: 46rem; margin-inline: auto; color: var(--cor-branco); font-family: var(--fonte-titulo); font-size: var(--fs-hero); line-height: 1.15; letter-spacing: var(--ls-titulo); }
+.hero__titulo .realce {
+    background-image: linear-gradient(90deg, var(--cor-destaque-claro) 0%, color-mix(in srgb, var(--cor-destaque) 84%, var(--cor-branco)) 55%, var(--cor-destaque-claro) 100%);
+}
+.hero__subtitulo { max-width: 42rem; margin: var(--esp-5) auto 0; color: var(--cor-texto-claro-medio); font-size: var(--fs-corpo); }
+.hero__subtitulo em { font-style: italic; }
+.hero__subtitulo strong { color: var(--cor-texto-claro); }
+.hero__midia { position: relative; z-index: 2; width: calc(var(--vsl-largura) + 1.25rem); margin: calc(var(--vsl-largura) * 16 / 9 * -.42) auto 0; padding: .625rem; border-radius: var(--raio-grande); background: rgb(19 8 8 / .6); box-shadow: var(--sombra-vsl); }
+.vsl { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: calc(var(--raio-grande) - .5rem); background: var(--cor-fundo-escuro); }
+.vsl img, .vsl iframe, .vsl video { width: 100%; height: 100%; border: 0; object-fit: cover; }
+.vsl__play {
+    position: absolute;
+    top: 59%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    border: 3px solid rgb(255 255 255 / .85);
+    border-radius: 50%;
+    background: rgb(0 0 0 / .15);
+    color: var(--cor-branco);
+    transform: translate(-50%, -50%);
+}
+.vsl__play svg { width: 1.75rem; height: 1.75rem; margin-left: .25rem; }
+.hero__compra { position: relative; max-width: var(--container-estreito); margin: var(--esp-7) auto 0; padding: var(--esp-2) 0 var(--esp-7); border-bottom: 2px solid var(--cor-linha-escura); }
+.hero__compra .bloco-compra { margin-top: 0; }
+.hero__notas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-2) var(--esp-7); color: var(--cor-pilula-texto); font-size: var(--fs-pequeno); }
+.hero__fim { height: var(--secao-y); }
+
+
+/* --- Seção 3 · Você se reconhece (padrões) --- */
+.padroes { background: var(--cor-creme); overflow: clip; }
+.padroes__moldura { padding-top: var(--esp-8); border-top: 2px solid var(--cor-linha-clara); }
+.padroes .titulo-secao { text-align: center; }
+.padroes__grade { display: grid; gap: var(--esp-5); max-width: 40rem; margin: var(--esp-7) auto 0; }
+/* Celular: cada card trava a cerca de 1/4 da tela e o seguinte desliza por cima (pilha de cards) */
+@media (width < 768px) {
+    .padroes { --pilha-topo: clamp(8rem, 26svh, 12rem); --pilha-passo: .5rem; }
+    .padroes__grade { padding-bottom: var(--esp-6); }
+    .padroes__grade > li { position: sticky; top: calc(var(--pilha-topo) + var(--pilha-i, 0) * var(--pilha-passo)); box-shadow: 0 -6px 18px rgb(11 11 11 / .08), var(--sombra-card-claro); }
+    .padroes__grade > li:nth-child(2) { --pilha-i: 1; }
+    .padroes__grade > li:nth-child(3) { --pilha-i: 2; }
+    .padroes__grade > li:nth-child(4) { --pilha-i: 3; }
+    .padroes__grade > li:nth-child(5) { --pilha-i: 4; }
+    .padroes__grade > li:nth-child(6) { --pilha-i: 5; }
+    .padroes__grade > li:nth-child(7) { --pilha-i: 6; }
+}
+
+/* --- Seção 4 · Isso não é falta de valor --- */
+.falta-valor { background: linear-gradient(0deg, var(--cor-creme) 0%, var(--cor-creme-escuro) 100%); }
+.falta-valor__grade { display: grid; gap: var(--esp-7); align-items: center; }
+.falta-valor__imagem {
+    justify-self: center;
+    width: min(100%, 32rem);
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 6px double var(--cor-principal);
+    border-radius: 50% 50% var(--raio) var(--raio) / 40% 40% var(--raio) var(--raio);
+    background-color: var(--cor-creme);
+}
+.falta-valor .texto-secao:first-of-type { margin-top: var(--esp-6); }
+
+/* --- Seção 5 · Depoimentos --- */
+.depoimentos { padding-bottom: calc(var(--secao-y) + var(--esp-6)); background: var(--cor-creme); overflow: clip; }
+.depoimentos__moldura { padding-top: var(--esp-8); border-top: 2px solid var(--cor-linha-clara); }
+.depoimentos__topo { display: grid; gap: var(--esp-5); }
+.depoimentos .etiqueta { margin-bottom: var(--esp-3); }
+.depoimentos__grade { display: grid; gap: var(--esp-4); margin-top: var(--esp-7); }
+
+/* --- Seção 6 · Quem sou eu --- */
+.quem-sou {
+    isolation: isolate;
+    padding-top: clamp(26rem, 125vw, 40rem);
+    padding-bottom: max(7rem, var(--secao-y));
+    background: var(--cor-fundo-quem);
+}
+.quem-sou__fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+.quem-sou__fundo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+}
+.quem-sou__fundo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 34%, rgb(11 11 11 / .42) 51%, var(--cor-fundo-quem) 94%);
+}
+.quem-sou__titulo { font-family: var(--fonte-titulo); font-size: var(--fs-h2-grande); color: var(--cor-texto-claro); letter-spacing: -1.4px; }
+.quem-sou__texto { max-width: 33rem; margin-top: var(--esp-6); }
+.quem-sou__texto p { color: var(--cor-texto-claro-medio); }
+
+/* --- Seção 7 · Comparação --- */
+.comparacao { padding-block: 0; /* sem respiro embaixo: a linha do tempo (dentro desta seção) emenda direto na seção 9 */ border-top: 2px solid var(--cor-linha-escura); border-radius: 2rem 2rem 0 0; background: radial-gradient(circle at 50% 60%, var(--cor-principal) 0%, var(--cor-fundo-vinho) 80%); }
+.comparacao__caixa { position: relative; z-index: 1; display: grid; gap: var(--esp-7); margin-top: calc(var(--secao-y) * -1.6); /* vaza para cima, sobre a foto da seção anterior */ padding: var(--esp-7) var(--esp-5); }
+.comparacao__coluna h3 { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--esp-3); min-height: 4.5rem; margin-bottom: var(--esp-5); font-family: var(--fonte-titulo); font-size: var(--fs-h3); font-weight: var(--peso-negrito); line-height: 1; text-align: center; }
+.comparacao__coluna--mercado h3 { color: #919191; }
+.comparacao__coluna--programa h3 { color: var(--cor-texto-claro); }
+.comparacao__coluna--mercado { padding-bottom: var(--esp-7); border-bottom: 1px solid var(--cor-linha-interna); }
+
+/* --- Seção 8 · O que você vai descobrir (linha do tempo) --- */
+.descobrir { margin-top: var(--esp-9); border-top: 1px solid var(--cor-linha-clara); border-radius: 1.875rem 1.875rem 0 0; background: linear-gradient(0deg, var(--cor-creme) 80%, var(--cor-creme-escuro) 100%); }
+.descobrir__topo { max-width: 40rem; margin-inline: auto; text-align: center; }
+.descobrir__topo .texto-secao { margin-top: var(--esp-5); font-size: var(--fs-lead); }
+.linha-tempo { position: relative; max-width: 60rem; margin: var(--esp-8) auto 0; padding-left: 5.5rem; }
+.linha-tempo::before, .linha-tempo::after { /* trilho e linha que se desenha */
+    content: "";
+    position: absolute;
+    top: 2.25rem;
+    bottom: 0;
+    left: 2.2rem;
+    width: 2px;
+    background: color-mix(in srgb, var(--cor-principal) 12%, transparent);
+}
+.linha-tempo::after { background: var(--cor-principal); transform: scaleY(var(--p, 1)); transform-origin: top; }
+.linha-tempo__item { position: relative; padding-bottom: var(--esp-8); color: var(--cor-texto-suave); font-size: var(--fs-corpo); line-height: 1.5; }
+.linha-tempo__item:last-child { padding-bottom: var(--esp-2); }
+.linha-tempo__item strong { color: #5A5652; }
+.linha-tempo__selo { position: absolute; top: -.5rem; left: -5.5rem; z-index: 1; }
+
+/* --- Seção 9 · Para quem é --- */
+.para-quem { border-top: 2px solid var(--cor-linha-escura); background: linear-gradient(var(--cor-fundo-vinho), var(--cor-fundo-escuro)); overflow-x: clip; }
+.para-quem__topo { display: grid; gap: var(--esp-5); }
+.para-quem__topo .titulo-secao em { font-style: italic; }
+.para-quem__lead { color: #E4E2E0; font-size: var(--fs-lead); }
+.para-quem__caixa { display: grid; gap: var(--esp-6); margin-top: var(--esp-7); padding: var(--esp-5); }
+.para-quem__foto { overflow: hidden; border-radius: var(--raio); box-shadow: 0 20px 40px rgb(0 0 0 / .45); }
+.para-quem__foto img { width: 100%; }
+.para-quem__lista h3 { margin-bottom: var(--esp-5); font-family: var(--fonte-titulo); font-size: var(--fs-h3); color: var(--cor-texto-claro); }
+.para-quem__lista li { padding: var(--esp-4) var(--esp-5); border-radius: var(--raio-pequeno); background: var(--cor-principal-suave); color: var(--cor-texto-claro-suave); font-size: var(--fs-texto-card); line-height: 1.5; }
+.para-quem__lista li + li { margin-top: var(--esp-3); }
+.para-quem__fecho { max-width: 38rem; margin: var(--esp-8) auto 0; color: var(--cor-texto-claro); font-family: var(--fonte-titulo); font-size: var(--fs-h3); text-align: center; }
+
+/* --- Seção 10 · Etapas --- */
+.etapas { background: linear-gradient(var(--cor-creme-escuro) 0%, var(--cor-creme) 51%); }
+.etapas__topo { max-width: 40rem; margin-inline: auto; text-align: center; }
+.etapas__topo .texto-secao { margin-top: var(--esp-5); }
+.etapas__grade { display: grid; gap: var(--esp-5); margin-top: var(--esp-8); }
+
+/* --- Seção 11 · Faixa "Bônus" (componente .faixa-rolante) --- */
+
+/* --- Seção 12 · Bônus --- */
+.bonus { padding-top: 0; background: var(--cor-fundo-vinho); }
+.bonus__topo { padding-block: var(--secao-y) var(--esp-8); background: var(--cor-fundo-escuro); box-shadow: 0 29px 54px rgb(0 0 0 / .5); }
+.bonus__lista { display: grid; gap: var(--esp-6); margin-top: var(--esp-8); }
+
+/* --- Seção 13 · Oferta --- */
+.oferta { border-top: 2px solid var(--cor-linha-escura); background: radial-gradient(at 50% 0%, var(--cor-principal) 0%, var(--cor-fundo-escuro) 40%); overflow: clip; }
+.oferta { isolation: isolate; }
+/* Fundo da oferta: a mesma imagem do hero, mais transparente e clareando por "screen" sobre o brilho carmim */
+.oferta__fundo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 75%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 75%, transparent 100%);
+}
+.oferta__fundo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; opacity: var(--oferta-fundo-opacidade, .6); mix-blend-mode: screen; }
+.oferta__logo { margin-inline: auto; }
+.oferta__mockup { position: relative; z-index: 1; width: min(100%, 37.5rem); margin: var(--esp-5) auto calc(var(--esp-8) * -1); }
+.oferta__caixa { max-width: var(--container-oferta); margin-inline: auto; padding: var(--esp-8) var(--esp-5) var(--esp-6); }
+.oferta__caixa > .etiqueta { display: table; margin: 0 auto var(--esp-5); border: 1px solid var(--cor-texto-claro-suave); background: transparent; color: var(--cor-texto-claro); font-size: var(--fs-texto-card); letter-spacing: 0; text-transform: none; }
+.oferta__total { margin-top: var(--esp-6); padding-top: var(--esp-6); border-top: 1px solid var(--cor-linha-interna); text-align: center; }
+.oferta__total h3 { color: var(--cor-texto-claro); font-size: var(--fs-h3); font-weight: var(--peso-forte); }
+.oferta__riscado { color: #C7C7C7; font-family: var(--fonte-titulo); font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); font-weight: var(--peso-negrito); text-decoration: line-through; text-decoration-color: var(--cor-destaque); text-decoration-thickness: 3px; }
+.oferta__hoje { margin-top: var(--esp-6); color: var(--cor-texto-claro); font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem); font-weight: var(--peso-forte); }
+.oferta .preco-grande { margin-top: var(--esp-4); }
+.oferta .preco-grande span { background: linear-gradient(90deg, var(--cor-creme), var(--cor-creme-escuro)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+
+/* --- Seção 14 · Garantia --- */
+.garantia { border-top: 2px solid var(--cor-linha-escura); background: radial-gradient(at 50% 100%, var(--cor-principal) 0%, var(--cor-fundo-escuro) 61%); overflow: clip; text-align: center; }
+.garantia { --selo-largura: clamp(9rem, 14vw, 12.5rem); }
+.garantia__selo { position: relative; width: var(--selo-largura); margin-inline: auto; }
+.garantia__caixa .garantia__selo { margin-top: calc(var(--selo-largura) * -.7 - var(--esp-8)); margin-bottom: var(--esp-5); } /* vaza para cima da caixa */
+.garantia__caixa { max-width: 66.875rem; margin: calc(var(--selo-largura) * .7) auto 0; padding: var(--esp-8) var(--esp-5) var(--esp-7); border: 1px solid var(--cor-linha-escura); }
+.garantia__caixa-titulo { max-width: 32rem; margin-inline: auto; color: var(--cor-texto-claro); font-family: var(--fonte-titulo); font-size: var(--fs-h3); }
+.garantia__caixa-texto { max-width: 36rem; margin: var(--esp-5) auto 0; color: var(--cor-texto-claro-suave); font-size: var(--fs-corpo); }
+.garantia__caixa-texto p + p { margin-top: var(--esp-4); }
+.garantia__caixa-texto strong { color: var(--cor-branco); }
+.garantia__risco { margin-top: var(--esp-7); padding-top: var(--esp-7); border-top: 1px solid var(--cor-linha-interna); color: var(--cor-texto-claro); }
+.garantia__risco strong { display: block; font-size: var(--fs-h3); }
+.garantia__risco span { display: block; margin-top: var(--esp-4); font-size: var(--fs-lead); }
+
+/* --- Seção 15 · Perguntas frequentes --- */
+.faq-secao { background: linear-gradient(var(--cor-creme-escuro) 0%, var(--cor-creme) 40%); }
+.faq-secao__grade { display: grid; gap: var(--esp-6); }
+.faq-secao__chapeu { color: #252525; font-family: var(--fonte-titulo); font-size: 1rem; letter-spacing: 3.8px; }
+.faq-secao__chapeu b { color: var(--cor-principal); }
+.faq-secao h2 { margin-top: var(--esp-2); font-family: var(--fonte-titulo); font-size: var(--fs-h2-medio); color: var(--cor-titulo); }
+
+
+
+/* --- Rodapé --- */
+.rodape { padding-block: var(--esp-8) var(--esp-6); background: var(--cor-fundo-vinho); color: var(--cor-texto-claro-suave); font-size: var(--fs-mini); text-align: center; }
+.rodape__logo { margin-inline: auto; }
+.rodape__logo .marca__nome { font-size: 1.5rem; }
+.rodape__aviso { max-width: 40rem; margin: var(--esp-6) auto 0; padding-top: var(--esp-6); border-top: 1px solid var(--cor-linha-interna); }
+.rodape__base { display: grid; gap: var(--esp-4); margin-top: var(--esp-6); padding-top: var(--esp-5); border-top: 1px solid var(--cor-linha-interna); }
+.rodape__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-2) var(--esp-5); }
+.rodape__links a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.rodape__links a:hover { color: var(--cor-texto-claro); }
+
+/* ==================== Telas médias (768+) ==================== */
+@media (min-width: 768px) {
+    .padroes__grade { grid-template-columns: 1fr 1fr; max-width: 52rem; }
+    .depoimentos__topo { grid-template-columns: 1fr 1fr; align-items: end; }
+    .depoimentos__grade { grid-template-columns: repeat(2, 1fr); gap: var(--esp-5); }
+    .comparacao__caixa { grid-template-columns: 1fr 1fr; gap: 0; padding: var(--esp-9) var(--esp-7); }
+    .comparacao__coluna--mercado { padding: 0 var(--esp-7) 0 0; border-bottom: 0; border-right: 1px solid var(--cor-linha-interna); }
+    .comparacao__coluna--programa { padding-left: var(--esp-7); }
+    .para-quem__topo { grid-template-columns: 1fr 1fr; align-items: end; }
+    .para-quem__caixa { grid-template-columns: 1fr 1.15fr; align-items: center; padding: var(--esp-6); }
+    .etapas__grade { grid-template-columns: 1fr 1fr; }
+    .card-bonus { grid-template-columns: 15.625rem 1fr; }
+    .card-bonus__capa { min-height: 23rem; }
+    .card-bonus__corpo { padding: var(--esp-6) var(--esp-7) var(--esp-6) var(--esp-6); }
+    .oferta__caixa { padding-inline: var(--esp-7); }
+    .faq-secao__grade { grid-template-columns: 1fr 1.15fr; gap: var(--esp-8); align-items: start; }
+    .rodape__base { grid-template-columns: auto 1fr; align-items: center; text-align: left; }
+    .rodape__links { justify-content: flex-end; }
+}
+
+/* ==================== Telas grandes (1024+) ==================== */
+@media (min-width: 1024px) {
+    .quem-sou {
+        display: grid;
+        align-content: center;
+        min-height: clamp(44rem, 45vw, 58rem);
+        padding-block: var(--secao-y);
+    }
+    .quem-sou__fundo img { object-position: 88% center; }
+    .quem-sou__fundo::after {
+        background:
+            linear-gradient(180deg, transparent 72%, var(--cor-fundo-quem)),
+            linear-gradient(90deg, rgb(11 11 11 / .78), rgb(11 11 11 / .52) 38%, transparent 66%);
+    }
+    .quem-sou__conteudo { width: min(44%, 33rem); }
+    .depoimentos__grade { grid-template-columns: repeat(3, 1fr); }
+    .hero__logo { margin-bottom: var(--esp-8); }
+    .falta-valor__grade { grid-template-columns: 50% minmax(0, 1fr); }
+    .falta-valor__imagem { width: 100%; }
+    .etapas__grade { grid-template-columns: repeat(3, 1fr); }
+    /* Linha do tempo no centro, itens alternando lados */
+    .linha-tempo { padding-left: 0; }
+    .linha-tempo::before, .linha-tempo::after { left: 50%; transform-origin: top; margin-left: -1px; }
+    .linha-tempo__item { width: 50%; min-height: 13.5rem; padding-bottom: 0; }
+    .linha-tempo__item:nth-child(odd) { padding-right: var(--esp-8); text-align: right; }
+    .linha-tempo__item:nth-child(even) { margin-left: 50%; padding-left: var(--esp-8); }
+    .linha-tempo__item p { max-width: 20rem; }
+    .linha-tempo__item:nth-child(odd) p { margin-left: auto; }
+    .linha-tempo__selo { top: -1.75rem; left: auto; right: -2.25rem; }
+    .linha-tempo__item:nth-child(even) .linha-tempo__selo { right: auto; left: -2.25rem; }
+    .linha-tempo__item:last-child { min-height: 9rem; }
+}
+
+/* ==================== 5. UTILITÁRIOS E ANIMAÇÕES ==================== */
+/* Entrada ao rolar: o elemento sobe desfocado e assenta. Sem JS (sem .js) tudo aparece. */
+[data-entrada], [data-entrada-grupo] > * { --dx: 0px; --dy: var(--deslocamento); }
+:is([data-entrada="esquerda"], [data-entrada-grupo="esquerda"] > *) { --dx: calc(var(--deslocamento) * -1); --dy: 0px; }
+:is([data-entrada="direita"], [data-entrada-grupo="direita"] > *) { --dx: var(--deslocamento); --dy: 0px; }
+:is([data-entrada="nenhuma"], [data-entrada-grupo="nenhuma"] > *) { --dx: 0px; --dy: 0px; }
+.js :is([data-entrada], [data-entrada-grupo] > *) {
+    opacity: 0;
+    filter: blur(var(--desfoque));
+    transform: translate(var(--dx), var(--dy));
+    transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+    transition-delay: var(--atraso, 0ms);
+}
+.js :is([data-entrada], [data-entrada-grupo] > *).entrou { opacity: 1; filter: none; transform: none; }
+
+/* Rastro de corações no cursor ([data-coracoes]): só com mouse; no toque e com movimento reduzido, nada aparece */
+:root { --dur-coracao: 1100ms; --coracao-subida: 3.5rem; }
+.coracoes { position: fixed; inset: 0; z-index: 60; overflow: hidden; pointer-events: none; }
+.coracao {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--t, 14px);
+    height: var(--t, 14px);
+    color: var(--c, var(--cor-destaque));
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cor-destaque) 60%, transparent));
+    animation: coracao-sobe var(--dur-coracao) var(--ease) forwards;
+}
+.coracao svg { display: block; width: 100%; height: 100%; }
+@keyframes coracao-sobe {
+    from { opacity: .95; transform: translate(var(--x), var(--y)) translate(-50%, -50%) scale(.4) rotate(0deg); }
+    to   { opacity: 0;   transform: translate(calc(var(--x) + var(--dx)), calc(var(--y) - var(--coracao-subida))) translate(-50%, -50%) scale(1) rotate(var(--r)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+    .js :is([data-entrada], [data-entrada-grupo] > *) { opacity: 1; filter: none; transform: none; }
+    .botao::after { display: none; }
+}
+
+</style>
+</head>
+
+<body>
+    <!-- Ícones usados na página -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="ic-coracao" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 4.6 2.7h1.2c1-1.6 2.5-2.7 4.6-2.7 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></symbol>
+        <symbol id="ic-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></symbol>
+        <symbol id="ic-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 4l16 16M20 4L4 20"/></symbol>
+        <symbol id="ic-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12.5l5 5L20 6.5"/></symbol>
+        <!-- Onda com seta (divisor entre faixas): a cor vem de currentColor -->
+        <symbol id="onda" viewBox="0 0 372 44"><path fill="currentColor" d="M181.998 43.6394C101.616 43.6394 101.616 0 0 0H371.579C268.447 0 251.764 43.6394 181.998 43.6394Z"/><path d="M173.668 15.7374L185.789 27.9016L197.91 15.7374" fill="none" style="stroke: var(--cor-destaque)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <!-- Morro com flecha (entrada das faixas de canto arredondado): a cor do morro vem de currentColor -->
+        <symbol id="morro" viewBox="0 0 201 63"><defs><linearGradient id="flecha" x1="100" y1="0" x2="100" y2="63" gradientUnits="userSpaceOnUse"><stop style="stop-color: var(--cor-destaque); stop-opacity: 0"/><stop offset=".54" style="stop-color: var(--cor-destaque)"/></linearGradient></defs><path fill="currentColor" d="M4 63C44.5 63 60.9 35.5 101 35.5S144.8 63 194.5 63H4Z"/><path fill="url(#flecha)" d="M101.142 0c.552 0 1 .448 1 1v52.4c0 .892 1.079 1.338 1.708.706l7.451-7.486a1 1 0 0 1 1.417 0l1.226 1.233a1 1 0 0 1 0 1.41l-12.957 13.024a1 1 0 0 1-1.418 0L86.611 49.264a1 1 0 0 1 0-1.41l1.226-1.233a1 1 0 0 1 1.418 0l7.45 7.485c.629.632 1.708.187 1.708-.705L98.413 1c0-.552.447-1 1-1h1.729Z"/></symbol>
+    </svg>
+
+    <!-- ================= SEÇÃO 1 · HERO (VSL) ================= -->
+    <header class="hero">
+        <div class="hero__painel">
+            <!-- ORIENTAÇÃO DE TROCA · Fundo decorativo do hero.
+                 Desktop e tablet: img/hero-fundo.webp (2240 × 1250). Celular: img/hero-fundo-celular.webp (848 × 1264).
+                 Siga gerar-imagens.md. Preserve as proporções, a área escura atrás da copy e os data-campo. -->
+            <picture class="hero__fundo">
+                <source media="(width < 768px)" srcset="img/hero-fundo-celular.webp" width="848" height="1264" data-campo="hero_imagem_celular">
+                <img src="img/hero-fundo.webp" width="2240" height="1250" alt="" data-campo="hero_imagem">
+            </picture>
+            <div class="container">
+                <!-- ORIENTAÇÃO DE TROCA · Logo de exemplo em texto (.marca). Troque os três textos pela marca do usuário
+                     ou substitua o bloco por um <img> do logo (fundo transparente, tons off-white, cerca de 692 × 152).
+                     Também aparece no rodapé; troque nos dois lugares. Siga gerar-imagens.md desta pasta; preserve o data-campo. -->
+                <p class="marca hero__logo" data-campo="logo" data-entrada="nenhuma"><span class="marca__chapeu">Logo da</span><span class="marca__nome">Sua Marca</span></p>
+                <h1 class="hero__titulo" data-campo="hero_titulo" data-entrada>Como casais que se amam <span class="realce">voltam a se olhar como no começo</span>, em poucas semanas</h1>
+                <p class="hero__subtitulo" data-campo="hero_subtitulo" data-entrada style="--atraso: 120ms"><em>Neste vídeo curto</em>, você vai conhecer o método em seis etapas que já ajudou centenas de casais a trocar a rotina por conversa, carinho e cumplicidade. <strong>Assista até o fim.</strong></p>
+            </div>
+        </div>
+
+        <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+             A VSL tem só uma thumb PROVISÓRIA (formato vertical 9:16). Antes de entregar, AVISE a pessoa e PERGUNTE:
+               1. Qual vídeo será usado? (YouTube, Vimeo, Panda, Vturb ou arquivo .mp4)
+               2. Vertical ou horizontal?
+             Não invente link. Com a resposta: substitua a <img> e o .vsl__play pelo player dentro de .vsl, ocupando a moldura inteira.
+               - YouTube: <iframe src="https://www.youtube.com/embed/ID_DO_VIDEO" title="Vídeo da oferta" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+               - Vimeo:   <iframe src="https://player.vimeo.com/video/ID_DO_VIDEO" title="Vídeo da oferta" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+               - Arquivo: <video src="video.mp4" poster="img/vsl-thumb.webp" controls playsinline preload="metadata"></video>
+             Vídeo horizontal: troque aspect-ratio de .vsl para 16 / 9 e --vsl-largura para min(92vw, 52rem).
+             ORIENTAÇÃO DE TROCA · Capa ilustrativa da VSL (img/vsl-thumb.webp, 720 × 1280, 9:16) com personagem fictícia.
+             Use um frame do próprio vídeo ou uma foto da pessoa; para gerar ou adaptar com IA, siga gerar-imagens.md desta pasta
+             (pessoa real só com referência e autorização). Preserve a proporção e o data-campo. -->
+        <div class="hero__midia" data-entrada style="--atraso: 200ms">
+            <div class="vsl" data-campo="video_url">
+                <img src="img/vsl-thumb.webp" width="720" height="1280" alt="Retrato ilustrativo de uma mulher olhando para a câmera" fetchpriority="high" data-campo="video_thumb">
+                <span class="vsl__play" aria-hidden="true"><svg><use href="#ic-play"></use></svg></span>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="hero__compra">
+                <div class="bloco-compra" data-entrada>
+                    <a class="botao" href="#oferta" data-checkout><span data-campo="botao_texto">Sim! Quero reacender minha relação</span></a>
+                    <p class="hero__notas" data-campo="hero_notas"><span>Acesso imediato</span><span>Garantia incondicional de 30 dias</span></p>
+                    <p class="pilula-preco"><img src="img/fogo.webp" width="50" height="53" alt=""><span data-campo="parcelas_texto">12x de R$ <strong>29,70</strong> ou R$ 297 à vista</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="hero__fim"></div>
+    </header>
+
+    <main>
+        <!-- ================= SEÇÃO 3 · VOCÊ SE RECONHECE (PADRÕES) ================= -->
+        <section class="secao padroes">
+            <div class="divisor divisor--escuro" aria-hidden="true"><svg viewBox="0 0 372 44"><use href="#onda"></use></svg></div>
+            <div class="container">
+                <div class="padroes__moldura">
+                    <img class="palavra-fundo" src="img/fundo-palavra-padroes.svg" width="911" height="241" alt="" loading="lazy">
+                    <div>
+                        <h2 class="titulo-secao" data-campo="padroes_titulo" data-entrada>Você <span class="destaque">se reconhece</span> em algum desses?</h2>
+                        <!-- ORIENTAÇÃO DE TROCA · Miniaturas dos cards (img/padrao-1.webp a padrao-7.webp, 204 × 204, quadradas).
+                             Para personalizar, siga gerar-imagens.md desta pasta; troque todas no mesmo estilo e preserve os data-campo. -->
+                        <ul class="padroes__grade" data-entrada-grupo data-passo="80">
+                            <li class="card-padrao"><img src="img/padrao-1.webp" width="204" height="204" alt="" loading="lazy" data-campo="padrao_imagem_1"><p data-campo="padrao_1">Conversas que giram só em torno de contas, filhos e tarefas, <span class="destaque">e quase nunca sobre vocês dois.</span></p></li>
+                            <li class="card-padrao"><img src="img/padrao-2.webp" width="204" height="204" alt="" loading="lazy" data-campo="padrao_imagem_2"><p data-campo="padrao_2">Mensagens que antes tinham carinho <span class="destaque">e hoje são só recados.</span></p></li>
+                            <li class="card-padrao"><img src="img/padrao-3.webp" width="204" height="204" alt="" loading="lazy" data-campo="padrao_imagem_3"><p data-campo="padrao_3">Sensação de que vocês dividem a casa, as contas e a agenda, e quase nenhum tempo a dois.</p></li>
+                            <li class="card-padrao"><img src="img/padrao-4.webp" width="204" height="204" alt="" loading="lazy" data-campo="padrao_imagem_4"><p data-campo="padrao_4">Ter tentado jantar especial, viagem e conversa séria e voltar para a mesma rotina em poucos dias.</p></li>
+                            <li class="card-padrao"><img src="img/padrao-5.webp" width="204" height="204" alt="" loading="lazy" data-campo="padrao_imagem_5"><p data-campo="padrao_5">Noites em que cada um fica no próprio celular, <span class="destaque">lado a lado e longe ao mesmo tempo.</span></p></li>
+                            <li class="card-padrao"><img src="img/padrao-6.webp" width="204" height="204" alt="" loading="lazy" data-campo="padrao_imagem_6"><p data-campo="padrao_6">Cansaço de esperar que o outro tome a iniciativa quando <span class="destaque">ninguém sabe por onde recomeçar.</span></p></li>
+                            <li class="card-padrao"><img src="img/padrao-7.webp" width="204" height="204" alt="" loading="lazy" data-campo="padrao_imagem_7"><p data-campo="padrao_7"><span class="destaque">Medo silencioso</span> de que a chama tenha acabado e não volte mais.</p></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 4 · ISSO NÃO É FALTA DE AMOR ================= -->
+        <section class="secao falta-valor">
+            <div class="divisor divisor--creme" aria-hidden="true"><svg viewBox="0 0 372 44"><use href="#onda"></use></svg></div>
+            <div class="container falta-valor__grade">
+                <!-- ORIENTAÇÃO DE TROCA · Abraço do casal (img/casal-abraco.webp, 1280 × 1600).
+                     Siga gerar-imagens.md e preserve o data-campo e a proporção 4:5.
+                     Mantenha os rostos no centro, abaixo da área arredondada. -->
+                <img class="falta-valor__imagem" src="img/casal-abraco.webp" width="1280" height="1600" alt="Homem abraça a mulher por trás e beija seu pescoço enquanto ela fecha os olhos" loading="lazy" data-campo="falta_valor_imagem" data-entrada="esquerda">
+                <div data-entrada>
+                    <h2 class="titulo-secao" data-campo="falta_valor_titulo">Pequenos hábitos, <span class="destaque">repetidos todos os dias</span>, devolvem à relação <span class="destaque">o calor do começo</span></h2>
+                    <p class="texto-secao" data-campo="falta_valor_texto_1">O método do Nome do Programa começa pelo que acontece entre vocês no dia a dia: como se cumprimentam, como conversam, como passam a noite. São ajustes simples, que levam poucos minutos e mudam o clima da casa.</p>
+                    <p class="texto-secao" data-campo="falta_valor_texto_2">Mais de [número] casais já passaram pelo programa. Os relatos mais comuns nas primeiras semanas: mais conversa, mais carinho e vontade de passar tempo juntos.</p>
+                    <div class="bloco-compra bloco-compra--esquerda">
+                        <a class="botao" href="#oferta" data-checkout><span data-campo="botao_texto">Sim! Quero reacender minha relação</span></a>
+                        <p class="pilula-preco pilula-preco--clara"><img src="img/fogo.webp" width="50" height="53" alt="" loading="lazy"><span data-campo="parcelas_texto">12x de R$ <strong>29,70</strong> ou R$ 297 à vista</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 5 · DEPOIMENTOS ================= -->
+        <section class="secao depoimentos">
+            <div class="container">
+                <div class="depoimentos__moldura">
+                    <img class="palavra-fundo" src="img/fundo-palavra-depoimentos.svg" width="1495" height="280" alt="" loading="lazy">
+                    <div class="depoimentos__topo">
+                        <div data-entrada>
+                            <span class="etiqueta etiqueta--creme" data-campo="depoimentos_tag">Depoimentos</span>
+                            <h2 class="titulo-secao" data-campo="depoimentos_titulo">O que dizem os casais que <span class="destaque">já fizeram o programa</span></h2>
+                        </div>
+                        <p class="texto-secao" data-campo="depoimentos_texto" data-entrada style="--atraso: 120ms">Histórias de alunos que aplicaram as seis etapas, contadas com as palavras deles. Leia e veja como a rotina de cada casal mudou depois das primeiras semanas.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- ⚠ PARA AGENTES DE IA: os depoimentos abaixo são TEXTOS DE EXEMPLO. Antes de publicar, PEÇA à pessoa depoimentos reais
+                 de alunos (com autorização) e troque título, texto, nome e detalhe de cada card. Não invente depoimento.
+                 Para mais cards, copie um <li> inteiro da grade; para usar print, troque o <article> por um <img>. -->
+            <div class="container">
+                <ul class="depoimentos__grade" data-entrada-grupo data-passo="90">
+                    <li><article class="depoimento" data-campo="depoimento_1"><h3 class="depoimento__titulo">Voltamos a conversar de verdade</h3><p class="depoimento__texto">"Texto de exemplo: conte aqui, nas palavras do aluno, como estava a relação antes e o que mudou depois das primeiras semanas."</p><footer class="depoimento__autor"><span class="depoimento__inicial" aria-hidden="true">A</span><span><strong>Nome do Aluno</strong><small>Aluno desde 2025</small></span></footer></article></li>
+                    <li><article class="depoimento" data-campo="depoimento_2"><h3 class="depoimento__titulo">O clima mudou em casa</h3><p class="depoimento__texto">"Texto de exemplo: um resultado concreto que o aluno percebeu no dia a dia, com um detalhe que torne a história crível."</p><footer class="depoimento__autor"><span class="depoimento__inicial" aria-hidden="true">B</span><span><strong>Nome da Aluna</strong><small>Aluna desde 2025</small></span></footer></article></li>
+                    <li><article class="depoimento" data-campo="depoimento_3"><h3 class="depoimento__titulo">Saímos do piloto automático</h3><p class="depoimento__texto">"Texto de exemplo: o que fez a pessoa decidir entrar, a dúvida que tinha e o que encontrou quando começou o processo."</p><footer class="depoimento__autor"><span class="depoimento__inicial" aria-hidden="true">C</span><span><strong>Nome do Aluno</strong><small>Aluno desde 2024</small></span></footer></article></li>
+                    <li><article class="depoimento" data-campo="depoimento_4"><h3 class="depoimento__titulo">Valeu cada minuto</h3><p class="depoimento__texto">"Texto de exemplo: a parte do programa de que a pessoa mais gostou e por que recomendaria para outro casal."</p><footer class="depoimento__autor"><span class="depoimento__inicial" aria-hidden="true">D</span><span><strong>Nome da Aluna</strong><small>Aluna desde 2024</small></span></footer></article></li>
+                    <li><article class="depoimento" data-campo="depoimento_5"><h3 class="depoimento__titulo">Mais leveza entre nós</h3><p class="depoimento__texto">"Texto de exemplo: como as conversas difíceis ficaram mais leves e o que isso mudou na rotina do casal."</p><footer class="depoimento__autor"><span class="depoimento__inicial" aria-hidden="true">E</span><span><strong>Nome do Aluno</strong><small>Aluno desde 2025</small></span></footer></article></li>
+                    <li><article class="depoimento" data-campo="depoimento_6"><h3 class="depoimento__titulo">Recomendo para todo casal</h3><p class="depoimento__texto">"Texto de exemplo: o momento em que a pessoa percebeu que a relação tinha mudado de verdade."</p><footer class="depoimento__autor"><span class="depoimento__inicial" aria-hidden="true">F</span><span><strong>Nome da Aluna</strong><small>Aluna desde 2025</small></span></footer></article></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 6 · QUEM SOU EU ================= -->
+        <section class="secao quem-sou">
+            <div class="divisor divisor--creme" aria-hidden="true"><svg viewBox="0 0 372 44"><use href="#onda"></use></svg></div>
+            <!-- ORIENTAÇÃO DE TROCA · Fundo da seção com a personagem da VSL.
+                 Desktop: img/quem-sou-fundo.webp (2304 × 900). Celular e tablet: img/quem-sou-fundo-celular.webp (1080 × 1620).
+                 Siga gerar-imagens.md. Preserve a área escura para a copy, as proporções e os data-campo.
+                 Para representar a especialista real, use foto própria ou referência autorizada. -->
+            <picture class="quem-sou__fundo" aria-hidden="true">
+                <source media="(width < 1024px)" srcset="img/quem-sou-fundo-celular.webp" width="1080" height="1620" data-campo="quem_imagem_celular">
+                <img src="img/quem-sou-fundo.webp" width="2304" height="900" alt="" loading="lazy" data-campo="quem_imagem">
+            </picture>
+            <div class="container">
+                <div class="quem-sou__conteudo" data-entrada>
+                    <h2 class="quem-sou__titulo" data-campo="quem_titulo">Quem sou eu</h2>
+                    <div class="quem-sou__texto">
+                        <p class="texto-secao texto-secao--claro" data-campo="quem_texto_1">Nome da Especialista é [profissão ou formação] e há [número] anos ajuda casais a recuperar a proximidade do começo da relação. [Inclua aqui uma conquista concreta: casais atendidos, livro publicado, participação na imprensa.]</p>
+                        <p class="texto-secao texto-secao--claro" data-campo="quem_texto_2">O Nome do Programa reúne o que funcionou com esses casais em um método de seis etapas, com exercícios práticos para fazer em casa, no ritmo de vocês.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 7 · COMPARAÇÃO (MERCADO × PROGRAMA) ================= -->
+        <section class="secao comparacao">
+            <div class="container">
+                <div class="card-escuro comparacao__caixa" data-entrada>
+                    <div class="comparacao__coluna comparacao__coluna--mercado">
+                        <h3 data-campo="comparacao_titulo_1">O que o mercado oferece</h3>
+                        <ul class="lista-marcada lista-marcada--x" data-campo="comparacao_lista_1"><li><svg aria-hidden="true"><use href="#ic-x"></use></svg>Dicas soltas para o fim de semana</li><li><svg aria-hidden="true"><use href="#ic-x"></use></svg>Listas de presentes e surpresas prontas</li><li><svg aria-hidden="true"><use href="#ic-x"></use></svg>Conselhos genéricos, como "conversem mais"</li><li><svg aria-hidden="true"><use href="#ic-x"></use></svg>Efeito que dura poucos dias</li><li><svg aria-hidden="true"><use href="#ic-x"></use></svg>Nenhum acompanhamento depois da dica</li></ul>
+                    </div>
+                    <div class="comparacao__coluna comparacao__coluna--programa">
+                        <!-- ORIENTAÇÃO DE TROCA · Logo empilhado de exemplo em texto (.marca--empilhada). Também aparece na oferta.
+                             Troque os textos pela marca do usuário ou substitua por um <img> do logo (transparente, cerca de 186 × 120). -->
+                        <h3><span data-campo="comparacao_titulo_2">O que o</span> <span class="marca marca--empilhada marca--pequena" data-campo="logo_empilhado"><span class="marca__chapeu">Logo da</span><span class="marca__nome">Sua Marca</span></span> <span data-campo="comparacao_titulo_3">faz</span></h3>
+                        <ul class="lista-marcada lista-marcada--check" data-campo="comparacao_lista_2"><li><svg aria-hidden="true"><use href="#ic-check"></use></svg>Um diagnóstico de como vocês se tratam hoje.</li><li><svg aria-hidden="true"><use href="#ic-check"></use></svg>Exercícios diários de poucos minutos.</li><li><svg aria-hidden="true"><use href="#ic-check"></use></svg>Roteiros prontos para as conversas que vocês adiam.</li><li><svg aria-hidden="true"><use href="#ic-check"></use></svg>Ideias de encontros para qualquer orçamento.</li><li><svg aria-hidden="true"><use href="#ic-check"></use></svg>Um plano para manter os resultados nas fases corridas.</li></ul>
+                    </div>
+                </div>
+                <div class="bloco-compra" data-entrada>
+                    <a class="botao" href="#oferta" data-checkout><span data-campo="botao_texto">Sim! Quero reacender minha relação</span></a>
+                    <p class="pilula-preco"><img src="img/fogo.webp" width="50" height="53" alt="" loading="lazy"><span data-campo="parcelas_texto">12x de R$ <strong>29,70</strong> ou R$ 297 à vista</span></p>
+                </div>
+            </div>
+
+            <!-- ================= SEÇÃO 8 · O QUE VOCÊ VAI DESCOBRIR (LINHA DO TEMPO) ================= -->
+            <div class="secao descobrir">
+                <div class="divisor-seta" style="color: var(--cor-creme-escuro)" aria-hidden="true"><svg viewBox="0 0 201 63"><use href="#morro"></use></svg></div>
+                <div class="container">
+                    <div class="descobrir__topo" data-entrada>
+                        <h2 class="titulo-secao" data-campo="descobrir_titulo">Veja o que você vai aprender dentro do <span class="realce-suave">Nome do Programa</span></h2>
+                        <p class="texto-secao" data-campo="descobrir_texto">Além do que você viu no vídeo, estas são algumas das lições que esperam por você:</p>
+                    </div>
+                    <!-- Selos de cera em CSS (.selo-tempo): o número é texto. Para mais um item, copie um <li> inteiro e troque o número. -->
+                    <ol class="linha-tempo" data-linha-tempo>
+                        <li class="linha-tempo__item" data-entrada="esquerda"><span class="linha-tempo__selo selo-tempo" data-campo="descobrir_selo_1">01</span><p data-campo="descobrir_item_1">Os <strong>três hábitos que mais esfriam uma relação</strong> e como identificar cada um deles na sua rotina já na primeira semana.</p></li>
+                        <li class="linha-tempo__item" data-entrada="direita"><span class="linha-tempo__selo selo-tempo" data-campo="descobrir_selo_2">02</span><p data-campo="descobrir_item_2">Um mapa simples para descobrir <strong>em quais momentos do dia vocês se afastam</strong> e como transformar esses momentos em oportunidades de aproximação.</p></li>
+                        <li class="linha-tempo__item" data-entrada="esquerda"><span class="linha-tempo__selo selo-tempo" data-campo="descobrir_selo_3">03</span><p data-campo="descobrir_item_3">O exercício de <strong>cinco minutos por dia</strong> que traz de volta a atenção e o carinho das pequenas coisas.</p></li>
+                        <li class="linha-tempo__item" data-entrada="direita"><span class="linha-tempo__selo selo-tempo" data-campo="descobrir_selo_4">04</span><p data-campo="descobrir_item_4">Como puxar <strong>conversas delicadas</strong> sobre expectativas e desejos com leveza e respeito.</p></li>
+                        <li class="linha-tempo__item" data-entrada="esquerda"><span class="linha-tempo__selo selo-tempo" data-campo="descobrir_selo_5">05</span><p data-campo="descobrir_item_5">Ideias práticas para <strong>trazer de volta o flerte e a cumplicidade</strong>, em casa ou fora, gastando pouco.</p></li>
+                    </ol>
+                    <div class="bloco-compra" data-entrada>
+                        <a class="botao" href="#oferta" data-checkout><span data-campo="botao_texto">Sim! Quero reacender minha relação</span></a>
+                        <p class="pilula-preco pilula-preco--clara"><img src="img/fogo.webp" width="50" height="53" alt="" loading="lazy"><span data-campo="parcelas_texto">12x de R$ <strong>29,70</strong> ou R$ 297 à vista</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 9 · PARA QUEM É ================= -->
+        <section class="secao para-quem">
+            <div class="divisor-seta" style="color: var(--cor-fundo-vinho)" aria-hidden="true"><svg viewBox="0 0 201 63"><use href="#morro"></use></svg></div>
+            <div class="container">
+                <img class="palavra-fundo palavra-fundo--escura" src="img/fundo-palavra-pra-quem-e.svg" width="1311" height="298" alt="" loading="lazy">
+                <div class="para-quem__topo">
+                    <div data-entrada>
+                        <h2 class="titulo-secao titulo-secao--claro" data-campo="para_quem_titulo">Este programa foi feito <em class="realce">para casais que querem mais</em></h2>
+                        <p class="para-quem__lead" style="margin-top: var(--esp-5)" data-campo="para_quem_lead">Casais que se gostam, querem continuar juntos e sentem falta da proximidade do começo.</p>
+                    </div>
+                    <p class="texto-secao texto-secao--claro" data-campo="para_quem_texto" data-entrada style="--atraso: 120ms">Se vocês já tentaram jantares especiais, viagens e conversas sérias e o efeito passou em poucos dias, o método em seis etapas foi pensado para o seu caso.</p>
+                </div>
+                <div class="card-escuro para-quem__caixa" data-entrada>
+                    <!-- ORIENTAÇÃO DE TROCA · Retrato do casal (img/para-quem.webp, 660 × 660).
+                         Para personalizar, siga gerar-imagens.md e preserve a proporção e o data-campo. -->
+                    <figure class="para-quem__foto"><img src="img/para-quem.webp" width="660" height="660" alt="Casal troca olhares durante um café a dois" loading="lazy" data-campo="para_quem_imagem"></figure>
+                    <div class="para-quem__lista">
+                        <h3 data-campo="para_quem_lista_titulo">Para quem foi construído</h3>
+                        <ul data-campo="para_quem_lista" data-entrada-grupo data-passo="90"><li>Para quem sente que a relação entrou no piloto automático e quer sair dele.</li><li>Para quem quer reacender a conexão respeitando o jeito de cada um.</li><li>Para quem quer um passo a passo claro, com exercícios curtos para o dia a dia.</li><li>Para quem está disposto a dar o primeiro passo, mesmo antes do outro.</li></ul>
+                    </div>
+                </div>
+                <p class="para-quem__fecho" data-campo="para_quem_fecho" data-entrada>Se você se reconheceu em <span class="realce">pelo menos um desses pontos</span>, a seguir está exatamente o que você recebe.</p>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 10 · ETAPAS (TUDO QUE VOCÊ RECEBE) ================= -->
+        <section class="secao etapas">
+            <div class="divisor divisor--vinho" aria-hidden="true"><svg viewBox="0 0 372 44"><use href="#onda"></use></svg></div>
+            <div class="container">
+                <div class="etapas__topo" data-entrada>
+                    <h2 class="titulo-secao" data-campo="etapas_titulo">Veja <span class="realce-suave">tudo que você recebe</span> ao garantir seu acesso hoje</h2>
+                    <p class="texto-secao" data-campo="etapas_texto">O programa é dividido em seis etapas. Cada uma traz aulas curtas e exercícios práticos para fazer a dois.</p>
+                </div>
+                <!-- ORIENTAÇÃO DE TROCA · Capas das seis etapas (img/etapa-1.webp a etapa-6.webp, 480 × 720).
+                     Personalize a série com fotos próprias ou geradas e preserve a proporção e os data-campo.
+                     Siga gerar-imagens.md. Para representar uma pessoa real, use referência e autorização. -->
+                <div class="etapas__grade" data-entrada-grupo data-passo="90">
+                    <article class="card-etapa">
+                        <div class="card-etapa__capa"><img src="img/etapa-1.webp" width="480" height="720" alt="" loading="lazy" data-campo="etapa_capa_1"></div>
+                        <div class="card-etapa__corpo">
+                            <span class="etiqueta etiqueta--clara" data-campo="etapa_tag_1">Etapa 01</span>
+                            <h3 class="card-etapa__titulo" data-campo="etapa_titulo_1">Diagnóstico da Rotina a Dois</h3>
+                            <p data-campo="etapa_texto_1">Um questionário guiado mostra como vocês se tratam hoje e em quais momentos a relação entrou no piloto automático.</p>
+                            <p data-campo="etapa_texto_1b">Em uma noite, vocês terão clareza sobre o que mudar primeiro.</p>
+                            <p class="preco-etiqueta">Valor <span class="preco-etiqueta__valor" data-campo="etapa_valor_1">R$ 297,00</span><img class="preco-etiqueta__barras" src="img/codigo-de-barras.webp" width="339" height="72" alt="" loading="lazy"></p>
+                        </div>
+                    </article>
+                    <article class="card-etapa">
+                        <div class="card-etapa__capa"><img src="img/etapa-2.webp" width="480" height="720" alt="" loading="lazy" data-campo="etapa_capa_2"></div>
+                        <div class="card-etapa__corpo">
+                            <span class="etiqueta etiqueta--clara" data-campo="etapa_tag_2">Etapa 02</span>
+                            <h3 class="card-etapa__titulo" data-campo="etapa_titulo_2">Ritual de Reconexão</h3>
+                            <p data-campo="etapa_texto_2">Exercícios diários de poucos minutos para recuperar a atenção e o carinho nas pequenas coisas.</p>
+                            <p data-campo="etapa_texto_2b">Os alunos costumam notar a diferença no clima da casa ainda na primeira semana.</p>
+                            <p class="preco-etiqueta">Valor <span class="preco-etiqueta__valor" data-campo="etapa_valor_2">R$ 397,00</span><img class="preco-etiqueta__barras" src="img/codigo-de-barras.webp" width="339" height="72" alt="" loading="lazy"></p>
+                        </div>
+                    </article>
+                    <article class="card-etapa">
+                        <div class="card-etapa__capa"><img src="img/etapa-3.webp" width="480" height="720" alt="" loading="lazy" data-campo="etapa_capa_3"></div>
+                        <div class="card-etapa__corpo">
+                            <span class="etiqueta etiqueta--clara" data-campo="etapa_tag_3">Etapa 03</span>
+                            <h3 class="card-etapa__titulo" data-campo="etapa_titulo_3">Linguagem da Cumplicidade</h3>
+                            <p data-campo="etapa_texto_3">Frases e roteiros para conversar sobre o que cada um quer, sente e precisa, com leveza e respeito.</p>
+                            <p data-campo="etapa_texto_3b">Você aprende a pedir com clareza e a ouvir com atenção.</p>
+                            <p class="preco-etiqueta">Valor <span class="preco-etiqueta__valor" data-campo="etapa_valor_3">R$ 347,00</span><img class="preco-etiqueta__barras" src="img/codigo-de-barras.webp" width="339" height="72" alt="" loading="lazy"></p>
+                        </div>
+                    </article>
+                    <article class="card-etapa">
+                        <div class="card-etapa__capa"><img src="img/etapa-4.webp" width="480" height="720" alt="" loading="lazy" data-campo="etapa_capa_4"></div>
+                        <div class="card-etapa__corpo">
+                            <span class="etiqueta etiqueta--clara" data-campo="etapa_tag_4">Etapa 04</span>
+                            <h3 class="card-etapa__titulo" data-campo="etapa_titulo_4">Mapa dos Hábitos que Esfriam</h3>
+                            <p data-campo="etapa_texto_4">Uma lista com os hábitos que mais afastam os casais, com exemplos do dia a dia.</p>
+                            <p data-campo="etapa_texto_4b">Para cada hábito, uma troca simples que aproxima.</p>
+                            <p class="preco-etiqueta">Valor <span class="preco-etiqueta__valor" data-campo="etapa_valor_4">R$ 347,00</span><img class="preco-etiqueta__barras" src="img/codigo-de-barras.webp" width="339" height="72" alt="" loading="lazy"></p>
+                        </div>
+                    </article>
+                    <article class="card-etapa">
+                        <div class="card-etapa__capa"><img src="img/etapa-5.webp" width="480" height="720" alt="" loading="lazy" data-campo="etapa_capa_5"></div>
+                        <div class="card-etapa__corpo">
+                            <span class="etiqueta etiqueta--clara" data-campo="etapa_tag_5">Etapa 05</span>
+                            <h3 class="card-etapa__titulo" data-campo="etapa_titulo_5">Encontros que Surpreendem</h3>
+                            <p data-campo="etapa_texto_5">Mais de [número] ideias de momentos a dois, em casa ou fora, para todos os orçamentos, que trazem de volta a novidade e o flerte.</p>
+                            <p class="preco-etiqueta">Valor <span class="preco-etiqueta__valor" data-campo="etapa_valor_5">R$ 497,00</span><img class="preco-etiqueta__barras" src="img/codigo-de-barras.webp" width="339" height="72" alt="" loading="lazy"></p>
+                        </div>
+                    </article>
+                    <article class="card-etapa">
+                        <div class="card-etapa__capa"><img src="img/etapa-6.webp" width="480" height="720" alt="" loading="lazy" data-campo="etapa_capa_6"></div>
+                        <div class="card-etapa__corpo">
+                            <span class="etiqueta etiqueta--clara" data-campo="etapa_tag_6">Etapa 06</span>
+                            <h3 class="card-etapa__titulo" data-campo="etapa_titulo_6">Blindagem Anti-Rotina</h3>
+                            <p data-campo="etapa_texto_6">Um plano para manter a proximidade nas fases corridas: semanas puxadas, cansaço, filhos e trabalho.</p>
+                            <p data-campo="etapa_texto_6b">Assim o progresso continua mesmo quando a agenda aperta.</p>
+                            <p class="preco-etiqueta">Valor <span class="preco-etiqueta__valor" data-campo="etapa_valor_6">R$ 297,00</span><img class="preco-etiqueta__barras" src="img/codigo-de-barras.webp" width="339" height="72" alt="" loading="lazy"></p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 11 · FAIXA "BÔNUS" ROLANDO ================= -->
+        <div class="faixa-rolante" aria-hidden="true">
+            <div class="faixa-rolante__trilho" data-rolante>
+                <div class="faixa-rolante__grupo" data-campo="faixa_texto">
+                    <span>• Bônus</span><span>• Nome do Programa</span><span>• Bônus</span><span>• Nome do Programa</span><span>• Bônus</span><span>• Nome do Programa</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SEÇÃO 12 · BÔNUS ================= -->
+        <section class="secao bonus">
+            <div class="bonus__topo">
+                <div class="container container--estreito centro" data-entrada>
+                    <h2 class="titulo-secao titulo-secao--claro" data-campo="bonus_titulo">Para quem garantir o acesso hoje, <span class="realce">dois bônus exclusivos:</span></h2>
+                </div>
+            </div>
+            <div class="container container--medio">
+                <!-- ORIENTAÇÃO DE TROCA · Capas dos dois bônus (img/bonus-1.webp e bonus-2.webp, 340 × 565).
+                     Ao inserir os materiais finais, siga gerar-imagens.md e preserve a transparência, a proporção e os data-campo. -->
+                <div class="bonus__lista">
+                    <article class="card-bonus" data-entrada>
+                        <div class="card-bonus__capa"><img src="img/bonus-1.webp" width="340" height="565" alt="" loading="lazy" data-campo="bonus_capa_1"></div>
+                        <div class="card-bonus__corpo">
+                            <span class="etiqueta etiqueta--vinho" data-campo="bonus_tag_1">Bônus 01</span>
+                            <h3 class="card-bonus__titulo" data-campo="bonus_nome_1">Desafio de 7 Dias a Dois</h3>
+                            <p data-campo="bonus_texto_1">Plano de 7 dias com uma ação simples por dia para quebrar a rotina e aproximar vocês já na primeira semana.</p>
+                            <p data-campo="bonus_texto_1b">Ideal para sentir os primeiros resultados enquanto segue o programa completo.</p>
+                            <p class="preco-etiqueta"><span class="preco-etiqueta__valor" data-campo="bonus_valor_1">R$ 197,00</span><img class="preco-etiqueta__barras" src="img/codigo-de-barras.webp" width="339" height="72" alt="" loading="lazy"></p>
+                        </div>
+                    </article>
+                    <article class="card-bonus" data-entrada>
+                        <div class="card-bonus__capa"><img src="img/bonus-2.webp" width="340" height="565" alt="" loading="lazy" data-campo="bonus_capa_2"></div>
+                        <div class="card-bonus__corpo">
+                            <span class="etiqueta etiqueta--vinho" data-campo="bonus_tag_2">Bônus 02</span>
+                            <h3 class="card-bonus__titulo" data-campo="bonus_nome_2">Guia de Encontros Criativos</h3>
+                            <p data-campo="bonus_texto_2">Checklist com dezenas de ideias de programas a dois, em casa e fora, para todos os orçamentos e fases da relação.</p>
+                            <p data-campo="bonus_texto_2b">Para sair do jantar e do filme de sempre.</p>
+                            <p class="preco-etiqueta"><span class="preco-etiqueta__valor" data-campo="bonus_valor_2">R$ 147,00</span><img class="preco-etiqueta__barras" src="img/codigo-de-barras.webp" width="339" height="72" alt="" loading="lazy"></p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 13 · OFERTA ================= -->
+        <section class="secao oferta" id="oferta">
+            <!-- Fundo decorativo: a mesma imagem do hero (img/hero-fundo.webp e img/hero-fundo-celular.webp). Trocou no hero, troca aqui também.
+                 Transparência no token --oferta-fundo-opacidade (padrão .6). -->
+            <picture class="oferta__fundo" aria-hidden="true">
+                <source media="(width < 768px)" srcset="img/hero-fundo-celular.webp" width="848" height="1264">
+                <img src="img/hero-fundo.webp" width="2240" height="1250" alt="" loading="lazy">
+            </picture>
+            <div class="container">
+                <p class="marca marca--empilhada oferta__logo" data-campo="logo_empilhado" data-entrada><span class="marca__chapeu">Logo da</span><span class="marca__nome">Sua Marca</span></p>
+                <!-- ORIENTAÇÃO DE TROCA · Mockup ilustrativo da oferta (img/mockup-entregaveis.webp, 1200 × 720).
+                     Para mostrar as telas do produto, siga gerar-imagens.md e preserve a transparência, a proporção e o data-campo. -->
+                <img class="oferta__mockup" src="img/mockup-entregaveis.webp" width="1200" height="720" alt="Mockup ilustrativo do programa em um notebook e dois celulares" loading="lazy" data-campo="oferta_imagem" data-entrada>
+                <div class="card-escuro card-escuro--brilho oferta__caixa" data-entrada>
+                    <span class="etiqueta" data-campo="oferta_tag">Você vai levar</span>
+                    <ul class="lista-levar" data-campo="oferta_itens">
+                        <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span><strong>Etapa 1:</strong> Diagnóstico da Rotina a Dois <span class="chip">R$297</span></span></li>
+                        <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span><strong>Etapa 2:</strong> Ritual de Reconexão <span class="chip">R$397</span></span></li>
+                        <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span><strong>Etapa 3:</strong> Linguagem da Cumplicidade <span class="chip">R$347</span></span></li>
+                        <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span><strong>Etapa 4:</strong> Mapa dos Hábitos que Esfriam <span class="chip">R$347</span></span></li>
+                        <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span><strong>Etapa 5:</strong> Encontros que Surpreendem <span class="chip">R$497</span></span></li>
+                        <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span><strong>Etapa 6:</strong> Blindagem Anti-Rotina <span class="chip">R$297</span></span></li>
+                        <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span><strong>Bônus 1:</strong> Desafio de 7 Dias a Dois <span class="chip">R$197</span></span></li>
+                        <li><svg aria-hidden="true"><use href="#ic-check"></use></svg><span><strong>Bônus 2:</strong> Guia de Encontros Criativos <span class="chip">R$147</span></span></li>
+                    </ul>
+                    <div class="oferta__total">
+                        <h3 data-campo="oferta_total_rotulo">Valor total</h3>
+                        <p class="oferta__riscado" data-campo="oferta_total">R$ 2.526</p>
+                        <p class="oferta__hoje" data-campo="oferta_hoje">Seu investimento hoje:</p>
+                        <p class="preco-grande"><small>R$</small><span data-campo="preco">297</span></p>
+                        <p class="preco-parcelas" data-campo="preco_parcelas">ou 12x de R$ 29,70 no cartão</p>
+                        <div class="bloco-compra">
+                            <a class="botao" href="#oferta" data-checkout><span data-campo="botao_texto">Sim! Quero reacender minha relação</span></a>
+                            <p class="bloco-compra__nota bloco-compra__nota--clara" data-campo="oferta_selos">30 DIAS DE GARANTIA<br>COMPRA 100% SEGURA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 14 · GARANTIA ================= -->
+        <section class="secao garantia">
+            <div class="container">
+                <div class="card-escuro card-escuro--brilho garantia__caixa" data-entrada>
+                    <!-- ORIENTAÇÃO DE TROCA · Selo de 30 dias (img/selo-garantia.webp, 400 × 500).
+                         Para adaptar ao prazo da oferta, siga gerar-imagens.md e preserve a transparência, a proporção e o data-campo. -->
+                    <img class="garantia__selo" src="img/selo-garantia.webp" width="400" height="500" alt="Selo de garantia de 30 dias" loading="lazy" data-campo="garantia_selo">
+                    <p class="garantia__caixa-titulo" data-campo="garantia_caixa_titulo">Teste o método por 30 dias com total tranquilidade.</p>
+                    <div class="garantia__caixa-texto" data-campo="garantia_texto"><p>Se nesse período você decidir que o programa não atende o seu casal, envie uma mensagem para o suporte <strong>e devolvemos 100% do seu investimento.</strong></p><p>Sem perguntas e sem burocracia.</p><p>Basta um e-mail dentro do prazo.</p></div>
+                    <p class="garantia__risco" data-campo="garantia_risco"><strong>Todo o risco fica com a gente.</strong><span>Você só precisa dar o primeiro passo.</span></p>
+                    <div class="bloco-compra">
+                        <a class="botao" href="#oferta" data-checkout><span data-campo="botao_texto">Sim! Quero reacender minha relação</span></a>
+                        <p class="bloco-compra__nota bloco-compra__nota--clara" data-campo="parcelas_resumo">12x de R$29,70 · ou R$297 à vista</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SEÇÃO 15 · PERGUNTAS FREQUENTES ================= -->
+        <section class="secao faq-secao">
+            <div class="container faq-secao__grade">
+                <div data-entrada>
+                    <p class="faq-secao__chapeu" data-campo="faq_tag"><b>F.A.Q</b></p>
+                    <h2 data-campo="faq_titulo">Perguntas Frequentes</h2>
+                </div>
+                <div class="faq" data-entrada-grupo data-passo="70">
+                    <details name="faq" open>
+                        <summary data-campo="faq_pergunta_1">Já tentamos dicas, livros e até terapia. O que o programa tem de diferente?</summary>
+                        <div class="faq__resposta" data-campo="faq_resposta_1"><p>O programa é um passo a passo prático. Você recebe exercícios curtos para o dia a dia, em uma ordem pensada para gerar resultado rápido e duradouro.</p><p><strong>Muitos alunos chegam depois de tentar outros caminhos e relatam mudanças já nas primeiras semanas.</strong></p></div>
+                    </details>
+                    <details name="faq">
+                        <summary data-campo="faq_pergunta_2">Quanto tempo leva para ver alguma mudança?</summary>
+                        <div class="faq__resposta" data-campo="faq_resposta_2"><p>Quem aplica o Desafio de 7 Dias a Dois costuma perceber um clima diferente ainda na primeira semana.</p><p>As seis etapas podem ser concluídas em cerca de [número] semanas, no ritmo de vocês.</p></div>
+                    </details>
+                    <details name="faq">
+                        <summary data-campo="faq_pergunta_3">E se a outra pessoa não quiser participar?</summary>
+                        <div class="faq__resposta" data-campo="faq_resposta_3"><p>Você pode começar sozinho. Grande parte dos exercícios depende de quem dá o primeiro passo, e a mudança no clima da casa costuma despertar o interesse do outro naturalmente.</p></div>
+                    </details>
+                    <details name="faq">
+                        <summary data-campo="faq_pergunta_4">Funciona se estamos passando por uma fase difícil?</summary>
+                        <div class="faq__resposta" data-campo="faq_resposta_4"><p>Sim. O Desafio de 7 Dias a Dois foi criado para reaproximar casais em momentos de distância, e você pode começar mesmo sem ter tudo resolvido.</p><p>Em casos de conflito grave, recomendamos também o acompanhamento de um profissional.</p></div>
+                    </details>
+                    <details name="faq">
+                        <summary data-campo="faq_pergunta_5">Como funciona o acesso? É difícil?</summary>
+                        <div class="faq__resposta" data-campo="faq_resposta_5"><p>O acesso é simples: você recebe tudo por e-mail em até dois minutos depois da confirmação do pagamento.</p><p>Funciona no celular, no computador e no tablet, sem instalar nada.</p></div>
+                    </details>
+                    <details name="faq">
+                        <summary data-campo="faq_pergunta_6">Posso parcelar?</summary>
+                        <div class="faq__resposta" data-campo="faq_resposta_6"><p>Sim, o investimento pode ser parcelado em até 12 vezes de R$ 29,70 no cartão de crédito, ou pago à vista por R$ 297 no Pix.</p></div>
+                    </details>
+                    <details name="faq">
+                        <summary data-campo="faq_pergunta_7">E se eu pedir reembolso, perco o acesso aos bônus?</summary>
+                        <div class="faq__resposta" data-campo="faq_resposta_7"><p>Se você pedir reembolso dentro de 30 dias, devolvemos 100% do valor e o acesso, incluindo os bônus, é encerrado.</p><p>Oferecemos essa garantia porque confiamos no método.</p></div>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="rodape">
+        <div class="container">
+            <p class="marca rodape__logo" data-campo="logo"><span class="marca__chapeu">Logo da</span><span class="marca__nome">Sua Marca</span></p>
+            <p class="rodape__aviso" data-campo="rodape_aviso">Os resultados variam de pessoa para pessoa. O Nome do Programa reúne estratégias de relacionamento desenvolvidas ao longo de anos de prática e depende da aplicação consistente dos exercícios. O programa não substitui acompanhamento psicológico ou terapia de casal.</p>
+            <div class="rodape__base">
+                <p data-campo="rodape_texto">Copyright © 2027 · Nome do Programa · Todos os direitos reservados.</p>
+                <nav class="rodape__links" aria-label="Links do rodapé">
+                    <a href="#" data-campo="link_termos">Termos de Uso</a>
+                    <a href="#" data-campo="link_privacidade">Política de Privacidade</a>
+                    <a href="#" data-campo="link_reembolso">Política de Reembolso</a>
+                    <a href="#" data-campo="link_contato">Contato e Suporte</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+<script>
+/* ==================== Rastro de corações no cursor ==================== */
+/* Solta um coração a cada ~16 px de movimento do mouse; ele sobe, gira de leve e some.
+   Só em telas com mouse (pointer: fine) e sem movimento reduzido. Cores: --cor-destaque e --cor-principal. */
+(() => {
+    if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const camada = document.createElement('div');
+    camada.className = 'coracoes';
+    camada.setAttribute('aria-hidden', 'true');
+    camada.dataset.coracoes = '';
+    document.body.append(camada);
+    const cores = ['var(--cor-destaque)', 'var(--cor-principal)', 'var(--cor-destaque-claro)'];
+    let ultX = -99, ultY = -99, vivos = 0;
+    addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        if (Math.hypot(e.clientX - ultX, e.clientY - ultY) < 16 || vivos > 40) return;
+        ultX = e.clientX; ultY = e.clientY;
+        const c = document.createElement('span');
+        c.className = 'coracao';
+        const t = 10 + Math.random() * 10;
+        c.style.cssText = `--x:${e.clientX}px;--y:${e.clientY}px;--t:${t}px;--dx:${(Math.random() - .5) * 40}px;--r:${(Math.random() - .5) * 50}deg;--c:${cores[Math.floor(Math.random() * cores.length)]}`;
+        c.innerHTML = '<svg><use href="#ic-coracao"></use></svg>';
+        camada.append(c);
+        vivos++;
+        c.addEventListener('animationend', () => { c.remove(); vivos--; }, { once: true });
+    }, { passive: true });
+})();
+
+/* ==================== Link do checkout ==================== */
+/* Todos os [data-checkout] recebem o endereço de CONFIG_PAGINA.checkout (no <head>). */
+(() => {
+    const link = (window.CONFIG_PAGINA || {}).checkout;
+    if (!link) return;
+    document.querySelectorAll('[data-checkout]').forEach((a) => { a.href = link; });
+})();
+
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada="lado"] entra uma vez ao chegar na tela (baixo, esquerda, direita ou nenhuma).
+   [data-entrada-grupo]: os filhos entram em escada (data-passo em ms). */
+(() => {
+    document.querySelectorAll('[data-entrada-grupo]').forEach((g) => {
+        const passo = +(g.dataset.passo || 100);
+        [...g.children].forEach((f, i) => f.style.setProperty('--atraso', `${i * passo}ms`));
+    });
+    const alvos = document.querySelectorAll('[data-entrada], [data-entrada-grupo] > *');
+    if (!('IntersectionObserver' in window)) { alvos.forEach((el) => el.classList.add('entrou')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+/* ==================== Linha do tempo que se desenha ==================== */
+/* [data-linha-tempo]: --p vai de 0 a 1 conforme a lista passa pelo meio da tela (a linha vinho cresce de cima para baixo). */
+(() => {
+    const linha = document.querySelector('[data-linha-tempo]');
+    if (!linha || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let pendente = false;
+    const atualizar = () => {
+        pendente = false;
+        const r = linha.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
+        linha.style.setProperty('--p', p.toFixed(3));
+    };
+    const pedir = () => { if (!pendente) { pendente = true; requestAnimationFrame(atualizar); } };
+    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('resize', pedir);
+    atualizar();
+})();
+
+/* ==================== Faixa "Bônus" rolando ==================== */
+/* [data-rolante]: duplica o grupo de textos para a faixa andar sem emenda (a animação é CSS). */
+(() => {
+    document.querySelectorAll('[data-rolante]').forEach((t) => {
+        const grupo = t.firstElementChild;
+        if (!grupo) return;
+        const copia = grupo.cloneNode(true);
+        copia.removeAttribute('data-campo');
+        t.append(copia);
+    });
+})();
+
+</script>
+</body>
+
+</html>

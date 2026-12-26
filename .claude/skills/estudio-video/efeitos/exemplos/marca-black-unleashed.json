@@ -1,0 +1,68 @@
+{
+  "nome": "BLACK UNLEASHED",
+  "fonte_da_marca": "Brand-Book da BLACK UNLEASHED (v0.4, §5 paleta, §6 tipografia: Bricolage + Manrope + JetBrains Mono, §7 logo) + Pagina/DESIGN.md",
+  "cores": {
+    "bg": "#0E0A08",
+    "bg2": "#140E0B",
+    "panel": "#1C1410",
+    "panel2": "#241914",
+    "line": "#2E211A",
+    "line2": "#4A3226",
+    "ink": "#F5EDE4",
+    "ink2": "#DCCFC2",
+    "dim": "#B3A394",
+    "destaque": "#FF4D1F",
+    "numero": "#FFB224",
+    "paper": "#F5EDE4",
+    "paper_ink": "#1A120D",
+    "assuntos": {
+      "coral": "#FF8A5B",
+      "sand": "#F2C48C",
+      "teal": "#4FD8C4",
+      "mint": "#3DDC97"
+    },
+    "degrade_destaque": [
+      "#FFD06A",
+      "#FFB224",
+      "#FF4D1F"
+    ],
+    "faint": "#A39486",
+    "destaque_no_claro": "#C2320A"
+  },
+  "fontes": {
+    "titulo": {
+      "familia": "Bricolage Grotesque",
+      "peso": 800,
+      "espacamento_em": -0.035,
+      "entrelinha": 1.02,
+      "licenca": "OFL"
+    },
+    "apoio": {
+      "familia": "Manrope",
+      "peso": 800,
+      "licenca": "OFL"
+    },
+    "rotulo": {
+      "familia": "JetBrains Mono",
+      "peso": 500,
+      "licenca": "OFL"
+    }
+  },
+  "forma": {
+    "raio": 22,
+    "fio": 1.5,
+    "brilho": "glow da cor destaque (ou da cor do assunto), suave, sem halo branco"
+  },
+  "icones": {
+    "familia": "Phosphor duotone",
+    "licenca": "MIT"
+  },
+  "contraste_proibido": [
+    "ink sobre destaque",
+    "branco sobre destaque em texto menor que 24 px",
+    "line2 em texto",
+    "destaque sobre paper em texto (use destaque_no_claro)",
+    "numero (amber) sobre paper"
+  ],
+  "nota_fontes": "Brand-Book §6: nada de quarta fonte. A marca não tem serifa nem manuscrita: nas legendas do DNA Editorial, a serifa cai para Bricolage (título) e a manuscrita não entra (a 'assinatura' vira Bricolage 800 na cor destaque). Decisão final do Diretor de Criação."
+}

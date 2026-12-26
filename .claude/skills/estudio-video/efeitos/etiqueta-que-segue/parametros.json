@@ -1,0 +1,61 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "etiqueta-que-segue",
+  "duracao": 5.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "entra": 0.5,
+    "sai": 4.3
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    }
+  },
+  "texto": "Ana · gestora de tráfego",
+  "onde": "bone",
+  "lado": "auto",
+  "fundo": "destaque",
+  "rastro": "$RASTRO",
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §33, Riscos (rastreio, espaço) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["medio", "close"],
+      "olhar": ["aberto"]
+    },
+    "camera": {
+      "entra": ["parada", "balanca"],
+      "olhar": ["anda"]
+    },
+    "parede": null,
+    "recorte": false,
+    "material": ["o texto da etiqueta (nome, cargo ou piada curta), da fala ou da copy aprovada"],
+    "motivos": {
+      "rosto": "sem rosto: a etiqueta não tem o que seguir",
+      "enquadramento:aberto": "plano aberto: o rosto fica pequeno e a etiqueta, com ele; só entra com texto curto",
+      "enquadramento:colado": "rosto ocupando a tela: não há onde colar a etiqueta",
+      "camera:anda": "câmera andando ou zoom: o rosto muda de tamanho e a etiqueta cresce e encolhe sem parar",
+      "rastreio": "mão na cabeça, capuz, cabelo cobrindo o pescoço, segunda pessoa ou cabeça virando muito: a etiqueta pula; não entra"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: entra (o pop, obrigatória) e sai (opcional; sem ela, a etiqueta sai pouco antes do fim)",
+    "midia.bruto": "src = corte.mp4 do vídeo (só para a folha e o ensaio; o efeito não desenha o bruto). de = segundo do início da cena no corte",
+    "texto": "a etiqueta, até 40 letras: nome, cargo ou uma piada curta. Só o que é verdade naquele vídeo",
+    "onde": "bone (sobre a cabeça; aceita também 'boné') · peito (abaixo do queixo, pela largura do rosto) · ao-lado (ao lado do rosto, no lado de `lado`)",
+    "lado": "só no ao-lado: esq · dir · auto (padrão: o lado com mais parede)",
+    "fundo": "destaque (padrão: texto em bg sobre a cor de destaque) · panel (painel da marca com fio)",
+    "tamanho": "opcional: corpo da letra em px na largura típica do rosto (padrão: 11% da largura do rosto, entre 30 e 54)",
+    "rastro": "saída de `$PY _base/rastreio.py <corte.mp4> --de <início da cena> --dur <duracao>`: o rosto quadro a quadro, suavizado (cx, cy, w, h, inclinação). Obrigatório",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: pop (s), sai (s), folga (s); as chaves estão no objeto RITMO do efeito.html"
+  }
+}

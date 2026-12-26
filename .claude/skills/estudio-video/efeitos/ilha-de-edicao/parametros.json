@@ -1,0 +1,107 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "ilha-de-edicao",
+  "duracao": 7.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "entra": 0.2,
+    "quadros": 0.9,
+    "f1": 1.4,
+    "f2": 2.5,
+    "c1": 3.2,
+    "c2": 3.8,
+    "f3": 4.6,
+    "sai": 6.3
+  },
+  "midia": {
+    "q1": {
+      "src": "$QUADRO1"
+    },
+    "q2": {
+      "src": "$QUADRO2"
+    },
+    "q3": {
+      "src": "$QUADRO3"
+    },
+    "q4": {
+      "src": "$QUADRO4"
+    },
+    "q5": {
+      "src": "$QUADRO5"
+    },
+    "q6": {
+      "src": "$QUADRO6"
+    }
+  },
+  "quadros": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6"
+  ],
+  "passo": 0.5,
+  "timecode_inicio": "00:00.0",
+  "onda": true,
+  "rotulo_transcricao": "o que é falado",
+  "transcricao": [
+    {
+      "texto": "Você grava uma vez só.",
+      "tempo": "00:00.4",
+      "palavra": "f1"
+    },
+    {
+      "texto": "O resto sai daqui pronto.",
+      "tempo": "00:02.1",
+      "palavra": "f2"
+    },
+    {
+      "texto": "Com legenda e corte no ritmo.",
+      "tempo": "00:04.0",
+      "palavra": "f3"
+    }
+  ],
+  "caixas": [
+    {
+      "rotulo": "texto na tela",
+      "caixa": [
+        0.08,
+        0.1,
+        0.84,
+        0.2
+      ],
+      "palavra": "c1"
+    },
+    {
+      "rotulo": "rosto",
+      "caixa": [
+        0.25,
+        0.36,
+        0.5,
+        0.3
+      ],
+      "palavra": "c2"
+    }
+  ],
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra · quadros (quando os quadros começam a passar e a agulha a correr) · uma chave por linha da transcrição e por caixa · sai (opcional)",
+    "midia.qN": "os quadros do vídeo de que se fala: imagens (png/jpg) ou { src: <bruto>, t: <segundo> } para o montador tirar o quadro do bruto (precisa de ffmpeg)",
+    "quadros": "a lista dos nomes de mídia, na ordem em que passam no player e na tira (4 a 8)",
+    "passo": "segundos de cada quadro no player (padrão 0,5)",
+    "timecode_inicio": "o tempo do 1º quadro no vídeo de origem, mm:ss.d (o canto anda passo a passo)",
+    "onda": "true mostra a onda do som pulsando; false tira",
+    "transcricao": "as linhas, iguais à fala: texto, tempo (opcional: o tempo daquela fala, mm:ss.d), palavra (chave de T)",
+    "caixas": "rotulo (o que a caixa marca), caixa [x, y, w, h] em fração do player (0 a 1; opcional), palavra (chave de T)",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "USO NORMAL: [x0, y0, x1, y1] do layout dividido (a pessoa desce e a peça fica na área de cima). Sem area, a peça se encaixa sozinha fora do rosto",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: luz, abre, passo, linha, caixa, sai (s)",
+    "escala_min": "opcional: a menor escala aceita (padrão 0,72). Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo, acima da legenda), nunca sobre a cabeça; as peças de altura flexível encurtam para caber"
+  }
+}

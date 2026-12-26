@@ -1,0 +1,27 @@
+{
+ "titulo_do_post": "amostra rosto-primeiro",
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "O erro que trava o seu resultado",
+   "destaque": "trava",
+   "apoio": "Quase todo mundo comete no começo.",
+   "foto": "@cliente"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "Você faz muito e mede pouco",
+   "destaque": "mede pouco",
+   "apoio": "Sem número anotado não dá para saber o que funcionou.",
+   "foto": "@cliente"
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Quer o modelo que eu uso?",
+   "destaque": "modelo",
+   "chamada": "Comenta EU QUERO",
+   "apoio": "E salva para não perder.",
+   "foto": "@cliente"
+  }
+ ]
+}

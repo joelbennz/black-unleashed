@@ -1,0 +1,63 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- corpo-janela (O corpo vira janela). Cena cheia 1080 x 1920 com o bruto e o recorte dentro: primeiro e último quadro
+     são o bruto intocado. Na palavra "entra" o corpo da pessoa vira uma janela: dentro do contorno dela passa o b-roll
+     (ou a imagem) do cliente, aberto de dentro para fora a partir do peito, com uma linha fina de destaque no contorno;
+     a sala continua em volta. Na palavra "inverte" (corte seco) a pessoa volta sólida e o b-roll vira a sala atrás dela.
+     Na palavra "volta" (corte seco) tudo volta ao bruto. A janela vem pronta do montador: o b-roll só dentro do recorte
+     (midia.janela com "mascara": "recorte"). -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .cj-janela { opacity: 0; filter: drop-shadow(2px 0 0 var(--destaque)) drop-shadow(-2px 0 0 var(--destaque))
+      drop-shadow(0 2px 0 var(--destaque)) drop-shadow(0 -2px 0 var(--destaque)); }
+    .cj-oculto { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <video id="__ID__-fundo" class="clip fx-cheio cj-oculto" src="{{midia.fundo}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      <img id="__ID__-fundo-img" class="fx-cheio cj-oculto" src="{{midia.fundo_img}}" alt="">
+      <video id="__ID__-rec" class="clip fx-cheio cj-oculto" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      <div id="__ID__-janela" class="fx-cheio cj-janela">
+        <video id="__ID__-jvid" class="clip fx-cheio" src="{{midia.janela}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ abre: 0.6, linha: 0.25 }, P.ritmo);
+    const R = FX.R;
+    if (!(P.midia || {}).janela) throw new Error("corpo-janela: sem midia.janela (o b-roll do cliente com mascara = recorte): sem material do cliente, não entra");
+    const fundo = FX.$(`#${ID}-fundo`) || FX.$(`#${ID}-fundo-img`);
+    if (!fundo) console.warn("corpo-janela: sem midia.fundo nem fundo_img: na inversão a sala não troca");
+    const rec = FX.$(`#${ID}-rec`), janela = FX.$(`#${ID}-janela`);
+
+    // ---------- de onde a janela abre: o peito (abaixo do queixo, no meio do corpo) ----------
+    const px = R.cx, py = Math.min(1800, R.queixo + 0.9 * R.h);
+    const raioFim = Math.ceil(Math.hypot(Math.max(px, 1080 - px), Math.max(py, 1920 - py)));
+    const tE = FX.nP("entra"), tI = FX.nP("inverte"), tV = FX.nP("volta");
+    if (!(tE < tI && tI < tV)) throw new Error("corpo-janela: a ordem das palavras tem de ser entra < inverte < volta");
+
+    // 1. Janela: abre de dentro para fora do contorno (um círculo que cresce a partir do peito, preso ao recorte)
+    tl.set(janela, { opacity: 1 }, tE);
+    tl.fromTo(janela, { clipPath: `circle(0px at ${px}px ${py}px)` },
+      { clipPath: `circle(${raioFim}px at ${px}px ${py}px)`, duration: RITMO.abre, ease: "power2.in", immediateRender: false }, tE);
+    // 2. Inversão: corte seco. A pessoa volta sólida (recorte) e o b-roll vira a sala atrás dela.
+    tl.set(janela, { opacity: 0 }, tI);
+    if (fundo) tl.set(fundo, { opacity: 1 }, tI);
+    tl.set(rec, { opacity: 1 }, tI);
+    // 3. Volta: corte seco para o bruto.
+    if (fundo) tl.set(fundo, { opacity: 0 }, tV);
+    tl.set(rec, { opacity: 0 }, tV);
+    tl.set(janela, { clipPath: "none" }, tV);
+    const ler = (a, b, nome) => { if (b - a < 0.8) console.warn(`corpo-janela: a fase ${nome} dura ${(b - a).toFixed(2)} s (curta para ver)`); };
+    ler(tE + RITMO.abre, tI, "janela");
+    ler(tI, tV, "inversão");
+    FX.CENA.dataset.janela = `abre do peito ${Math.round(px)},${Math.round(py)}; fundo ${fundo ? fundo.tagName.toLowerCase() : "nenhum"}`;
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,35 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "documento-campos",
+  "duracao": 7.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "entra": 0.2, "c1": 1.0, "c2": 1.7, "c3": 2.4, "c4": 3.1, "selo": 4.2, "sai": 6.1 },
+  "cabecalho": "Documento nº 1",
+  "cabecalho_dir": "Plano do curso",
+  "titulo_doc": "Plano de lançamento",
+  "subtitulo": "a base do curso de pão",
+  "campos": [
+    { "rotulo": "promessa", "valor": "Seu primeiro pão de fermentação natural em 4 fins de semana", "palavra": "c1" },
+    { "rotulo": "público", "valor": "quem faz pão em casa e quer vender no bairro", "palavra": "c2" },
+    { "rotulo": "oferta", "valor": "12 aulas curtas + planilha de fermentação", "palavra": "c3" },
+    { "rotulo": "garantia", "valor": "7 dias", "palavra": "c4" }
+  ],
+  "assinatura": "revisado",
+  "selo": { "texto": "Aprovado", "palavra": "selo" },
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "entra (a folha chega) · uma chave por campo · selo · sai (opcional). Tempos relativos ao início da peça",
+    "cabecalho": "opcional: linha pequena em cima, à esquerda (caixa alta)",
+    "cabecalho_dir": "opcional: linha pequena em cima, à direita",
+    "titulo_doc": "o nome do documento, igual à fala (fonte de título)",
+    "subtitulo": "opcional: uma linha embaixo do título",
+    "campos": "até 8: rotulo (caixa alta, pequeno), valor (o texto escrito no campo, até ~70 caracteres), palavra (chave de T)",
+    "assinatura": "opcional: texto pequeno sobre a linha de assinatura, à esquerda do selo",
+    "selo": "opcional: texto (\\n quebra a linha; curto, até ~14 caracteres) e palavra. Fica no rodapé reservado, nunca sobre texto. Cor: destaque_no_claro da marca, ou a tinta do papel",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto",
+    "area": "opcional: [x0, y0, x1, y1] do layout dividido (uso normal)",
+    "escala_min": "opcional: padrão 0,72 (abaixo disso a peça vai sobre o tronco)",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: voa, escreve, contorno, enche, sai (s)"
+  }
+}

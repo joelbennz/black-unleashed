@@ -1,0 +1,87 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "tela-atras",
+  "duracao": 6.5,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "entra": 0.6,
+    "destaca": 1.9,
+    "sai": 5.2
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    },
+    "tela": {
+      "src": "$P/material/print-ou-pagina.png"
+    }
+  },
+  "escala": 0.55,
+  "rola": true,
+  "destaque": [
+    40,
+    180,
+    1040,
+    500
+  ],
+  "tampas": [],
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §16, Riscos (espaço, texto) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": [
+        "medio",
+        "close",
+        "aberto"
+      ],
+      "olhar": [
+        "colado"
+      ]
+    },
+    "camera": {
+      "entra": [
+        "parada",
+        "balanca"
+      ],
+      "olhar": [
+        "anda"
+      ]
+    },
+    "recorte": true,
+    "material": [
+      "a imagem ou o vídeo do fundo (print, página, notícia), real e fornecido",
+      "o trecho a destacar, se houver (uma caixa)"
+    ],
+    "motivos": {
+      "rosto": "sem rosto: a escala da pessoa e a altura da legenda saem da caixa do rosto",
+      "enquadramento:colado": "rosto ocupando a tela: encolhida, a pessoa vira só um rosto cortado embaixo",
+      "camera:anda": "câmera andando: a pessoa encolhida balança muito contra o fundo parado",
+      "recorte:tremido": "a borda da pessoa fica sobre o print: é o ponto a olhar no zoom da folha"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: entra (o fundo vira o assunto e a pessoa desce), sai (ela volta e o fundo normal volta). destaca é opcional (o fio contorna o trecho); sem ele, o fio entra logo depois da pessoa assentar",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0). MediaPipe; não use o recorte_janela.py (RVM). Do peito para cima basta",
+    "midia.tela": "a imagem do fundo (print, página, notícia), real e fornecida. Largura vira 1080; mais alta que 1920 rola. Para vídeo, use midia.tela_video (src, de) no lugar",
+    "escala": "0,3 a 0,85: o tamanho da pessoa encolhida (padrão 0,55). A legenda da cena sobe para acima da cabeça: o y está em data-legenda-ate da cena",
+    "rola": "true (padrão): página mais alta que o quadro rola devagar até sai (com destaque, só depois de o trecho ser lido: ritmo.segura) · false: parada no topo",
+    "rola_px": "opcional: quanto rola, em px do quadro (padrão: até o fim da página)",
+    "destaque": "opcional: [x0, y0, x1, y1] em px da imagem original: o trecho que o fio contorna",
+    "tampas": "lista de [x0, y0, x1, y1] em px da imagem original: o que tampar (nome, foto, telefone de terceiro). Print de terceiro com dado pessoal: tampe sempre",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: fundo, desce, fio, segura, volta, some (s); as chaves estão no objeto RITMO do efeito.html",
+    "borda": "opcional: 0 a 40, % da largura da pessoa que se apaga em degradê de cada lado quando ela encolhe (padrão 24). Esconde o corte reto do quadro original"
+  }
+}

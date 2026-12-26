@@ -1,0 +1,14 @@
+{
+  "nome": "densidade-editorial",
+  "dna": "editorial",
+  "descricao": "Régua do DNA Editorial do editor-reels (revista, calma, premium: poucos efeitos, fortes). O nota.py, o protocolo.py e o plano_cenas.py usam este arquivo quando o DNA do vídeo é editorial; sem DNA gravado vale o preset-densidade.json (Impacto).",
+  "regras": {
+    "vao_max_sem_novidade_s": 8.5,
+    "alvo_novidade_a_cada_s": [
+      5.0,
+      8.0
+    ],
+    "tipos_de_peca_min": 2,
+    "texto_atras_da_pessoa_min": 0
+  }
+}

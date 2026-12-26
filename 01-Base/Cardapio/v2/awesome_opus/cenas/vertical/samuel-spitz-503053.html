@@ -1,0 +1,239 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,u=x=>x*S;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const mk=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;return c};
+const A=mk(),B=mk(),ga=A.getContext("2d"),gb=B.getContext("2d");
+const F="'Helvetica Neue',Arial,sans-serif";
+const NAME="SAMUEL SPITZ", DUR=8;
+const BG="#0a0b0e", AC=[255,90,31], ACS="#ff5a1f", ACL="#ffb089", N1="#ece9e3", N2="#8d8d94";
+const cuts=[0,1.6,3.1,4.5,5.9,8];
+const SF=M.safe, CX=(SF.left+W-SF.right)/2, LBL=SF.top+u(10);
+const label=(c,txt,col)=>{c.fillStyle=col;c.font="500 "+u(36)+"px ui-monospace,Menlo,monospace";c.textAlign="left";c.textBaseline="alphabetic";c.fillText(txt,SF.left,LBL+u(36))};
+const lerp=M.lerp, cl=M.clamp;
+
+/* ---- alvos de partículas (texto amostrado) ---- */
+function targets(lines,fs,wpx,hpx,n,seed,lh){
+  const c=document.createElement("canvas");c.width=wpx;c.height=hpx;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.font="900 "+fs+"px "+F;x.textAlign="center";x.textBaseline="middle";
+  lines.forEach((w,i)=>x.fillText(w,wpx/2,hpx/2+(i-(lines.length-1)/2)*lh));
+  const d=x.getImageData(0,0,wpx,hpx).data,pts=[];
+  for(let y=0;y<hpx;y+=3)for(let xx=0;xx<wpx;xx+=3)if(d[(y*wpx+xx)*4+3]>128)pts.push([xx-wpx/2,y-hpx/2]);
+  const r=M.rng(seed),out=[];for(let i=0;i<n;i++)out.push(pts[Math.floor(r()*pts.length)]);return out;
+}
+const NP=4200;
+const T1=targets(["FOR","MA"],520,1300,1100,NP,3,520), T2=targets(["SAMUEL","SPITZ"],250,1300,700,NP,5,270);
+const R=M.rng(11),PS=[];for(let i=0;i<NP;i++){const a=R()*6.283,rad=300+R()*900;PS.push({a,rad,z:(R()-.5)*900,d:R()*.45,s:.6+R()*1.6,j:R()*6.28})}
+
+/* ---- ambiente do metal: função de reflexão ---- */
+function env(rx,ry,rz,yaw){
+  const az=Math.atan2(rx,rz)+yaw, el=ry;
+  let v=.05+.10*Math.max(0,-el)+.04;
+  // softboxes
+  const b1=Math.exp(-Math.pow(((az+Math.PI*3)%(6.283))-1.2,2)*5)*Math.exp(-Math.pow(el-.5,2)*9);
+  const b2=Math.exp(-Math.pow(((az+Math.PI*3)%(6.283))-4.1,2)*3)*Math.exp(-Math.pow(el-.1,2)*30);
+  const hor=Math.exp(-el*el*60)*.35;
+  const base=v+b1*1.3+b2*.9+hor;
+  const warm=Math.max(0,-el)*.9*(.6+.4*Math.sin(az*2));
+  return [base+warm*1.0, base*.97+warm*.35, base*.95+warm*.1];
+}
+const SR=240, sImg=document.createElement("canvas");sImg.width=SR;sImg.height=SR;const sg=sImg.getContext("2d"),sd=sg.createImageData(SR,SR);
+function sphere(ctx,cx,cy,rad,t,alpha){
+  const yaw=t*1.6; let k=0;
+  for(let j=0;j<SR;j++)for(let i=0;i<SR;i++,k+=4){
+    const x=(i+.5)/SR*2-1,y=(j+.5)/SR*2-1,r2=x*x+y*y;
+    if(r2>1){sd.data[k+3]=0;continue}
+    const z=Math.sqrt(1-r2);
+    // normal levemente deformada (superfície "ondulada" cromada)
+    const w=.10*Math.sin(x*5+t*2)*Math.sin(y*5-t*1.5);
+    let nx=x+w,ny=y-w*.6,nz=z;const nl=Math.hypot(nx,ny,nz);nx/=nl;ny/=nl;nz/=nl;
+    const dz=nz; // vista (0,0,-1) -> r = v - 2(v.n)n
+    const rx=2*dz*nx, ry=-2*dz*ny, rz=-1+2*dz*nz;
+    const c=env(rx,ry,rz,yaw), fr=Math.pow(1-nz,2.5)*.6;
+    sd.data[k]=cl((c[0]+fr*.2)*255,0,255);sd.data[k+1]=cl((c[1]+fr*.2)*255,0,255);sd.data[k+2]=cl((c[2]+fr*.2)*255,0,255);
+    sd.data[k+3]=255;
+  }
+  sg.putImageData(sd,0,0);
+  ctx.save();ctx.globalAlpha=alpha;
+  ctx.imageSmoothingQuality="high";
+  // reflexo no chão
+  ctx.save();ctx.translate(cx,cy+rad*2.05);ctx.scale(1,-1);ctx.globalAlpha=alpha*.22;ctx.drawImage(sImg,-rad,-rad,rad*2,rad*2);ctx.restore();
+  const gr=ctx.createLinearGradient(0,cy+rad,0,cy+rad*2.2);gr.addColorStop(0,"rgba(10,11,14,0.2)");gr.addColorStop(1,BG);ctx.fillStyle=gr;ctx.fillRect(cx-rad*2,cy+rad,rad*4,rad*1.3);
+  ctx.drawImage(sImg,cx-rad,cy-rad,rad*2,rad*2);
+  ctx.restore();
+}
+function ring(ctx,cx,cy,rad,t,alpha){ // anel orbital 3D
+  const tilt=.35+.25*Math.sin(t*.8),rot=t*.9;
+  for(let pass=0;pass<2;pass++){
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(-.35);
+    ctx.beginPath();
+    const a0=pass?0:Math.PI,a1=pass?Math.PI:2*Math.PI;
+    for(let a=a0;a<=a1+.01;a+=.03){const x=Math.cos(a+rot)*rad*1.75,y=Math.sin(a+rot)*rad*1.75;const yy=y*tilt;a===a0?ctx.moveTo(x,yy):ctx.lineTo(x,yy)}
+    ctx.lineWidth=u(pass?5:3);ctx.strokeStyle=pass?ACS:"rgba(255,176,137,.5)";ctx.globalAlpha=alpha;ctx.stroke();ctx.restore();
+  }
+}
+
+/* ---- cena 1: objeto 3D reflexivo ---- */
+function sc1(c,t){
+  c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const cam=t, z=lerp(1.25,.92,E.outCubic(cl(cam/1.6))), pan=Math.sin(t*1.2)*u(30);
+  // fundo: grade de piso em perspectiva
+  c.save();c.translate(CX+pan,H*.43);c.scale(z,z);
+  c.strokeStyle="rgba(140,140,150,.18)";c.lineWidth=u(1.5);
+  for(let i=-14;i<=14;i++){c.beginPath();c.moveTo(i*u(40),0);c.lineTo(i*u(200),H);c.stroke()}
+  for(let k=0;k<9;k++){const f=M.loop(k/9+t*.25,1),y=Math.pow(f,2.2)*H*.6;c.beginPath();c.moveTo(-W,y);c.lineTo(W,y);c.stroke()}
+  // halo
+  const hg=c.createRadialGradient(0,-u(20),0,0,-u(20),u(700));hg.addColorStop(0,"rgba(255,90,31,.28)");hg.addColorStop(1,"rgba(255,90,31,0)");c.fillStyle=hg;c.fillRect(-W,-H,W*2,H*2);
+  const rise=E.outExpo(cl(t/.8));
+  ring(c,0,-u(30),u(250),t,1);
+  sphere(c,0,-u(30)+(1-rise)*u(100),u(250),t,rise);
+  c.restore();
+  label(c,"01 — MATERIAL",N2);
+}
+
+/* ---- cena 2: partículas formam palavra ---- */
+function particles(c,t,P,T,form,camAng,sc,alpha,cx,cy,tint){
+  c.save();c.translate(cx,cy);c.scale(sc,sc);
+  const ca=Math.cos(camAng),sa=Math.sin(camAng);
+  for(let i=0;i<NP;i++){
+    const p=PS[i],tg=T[i],q=E.inOutCubic(cl((form-p.d)/(1-.45)));
+    const sw=p.a+t*.8*(1-q);
+    const sx=Math.cos(sw)*p.rad*(1-q*.0),sy=Math.sin(sw)*p.rad*.6;
+    let x=lerp(sx,tg[0]*1.0,q)+Math.sin(t*3+p.j)*(1-q)*8+Math.sin(t*5+p.j)*q*1.5;
+    let y=lerp(sy,tg[1]*1.0,q)+Math.cos(t*2.5+p.j)*(1-q)*8+Math.cos(t*4+p.j)*q*1.5;
+    let z=lerp(p.z,0,q);
+    const X=x*ca+z*sa, Z=-x*sa+z*ca+900, f=900/Z;
+    const px=X*f,py=y*f;
+    const hot=q>.98?0:1-q; const a=alpha*(.35+.65*cl(f*.7));
+    c.fillStyle=(i%5==0||hot>.4)?"rgba(255,"+(120+hot*60|0)+",70,"+a+")":(tint?"rgba(236,233,227,"+a+")":"rgba(236,233,227,"+a+")");
+    const s=u(p.s*(1.9+.8*f));c.fillRect(px-s/2,py-s/2,s,s);
+  }
+  c.restore();
+}
+function sc2(c,t){
+  c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const form=E.inOutCubic(cl((t-.1)/1.0)),ang=lerp(.7,0,E.outCubic(cl(t/1.5)));
+  const sc=S*lerp(.68,.8,cl(t/1.5));
+  particles(c,t,PS,T1,form,ang,sc,1,CX,H*.45,false);
+  label(c,"02 — PARTÍCULAS",N2);
+}
+
+/* ---- cena 3: shader de ondas líquidas ---- */
+const WW=240,WH=426,wc=document.createElement("canvas");wc.width=WW;wc.height=WH;const wg=wc.getContext("2d"),wd=wg.createImageData(WW,WH);
+function waves(c,t,alpha,y0,hh){
+  const zoom=1+.06*Math.sin(t*.6);
+  function h(x,y){
+    x=x*zoom;
+    const wx=x+.35*Math.sin(y*2.1+t*1.1)+.2*Math.sin(y*4.3-t*.8), wy=y+.3*Math.sin(x*1.7-t*.9);
+    return Math.sin(wx*3.2+t*1.3)*.5+Math.sin(wy*4.1-t*1.1+wx)*.35+Math.sin((wx+wy)*6-t*1.7)*.15;
+  }
+  let k=0;
+  for(let j=0;j<WH;j++)for(let i=0;i<WW;i++,k+=4){
+    const x=i/WW*1.8-.9+t*.3,y=j/WH*3.2-1.6, e=.02;
+    const v=h(x,y),dx=(h(x+e,y)-v)/e,dy=(h(x,y+e)-v)/e;
+    let nx=-dx*.35,ny=-dy*.35,nz=1,nl=Math.hypot(nx,ny,nz);nx/=nl;ny/=nl;nz/=nl;
+    const l=cl(nx*-.4+ny*-.6+nz*.7,0,1), sp=Math.pow(cl(nx*.5-ny*.6+nz*.62,0,1),40);
+    const depth=.5+.5*v;
+    const r=AC[0]*(.15+l*.9*depth)+sp*255, gg=AC[1]*(.15+l*.9*depth)+sp*230, b=AC[2]*(.15+l*.9*depth)+sp*200+18*l;
+    wd.data[k]=cl(r+8,0,255);wd.data[k+1]=cl(gg+8,0,255);wd.data[k+2]=cl(b+10,0,255);wd.data[k+3]=255;
+  }
+  wg.putImageData(wd,0,0);
+  c.save();c.globalAlpha=alpha;c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(wc,0,y0,W,hh);c.restore();
+}
+function sc3(c,t){
+  c.fillStyle=BG;c.fillRect(0,0,W,H);
+  c.save();c.translate(W/2,H/2);c.rotate(Math.sin(t*.5)*.03);const z=lerp(1.08,1.22,cl(t/1.5));c.scale(z,z);c.translate(-W/2,-H/2);
+  waves(c,t,1,-H*.1,H*1.2);
+  c.restore();
+  const vg=c.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.9);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(5,5,8,.75)");c.fillStyle=vg;c.fillRect(0,0,W,H);
+  label(c,"03 — FLUIDO",N1);
+}
+
+/* ---- cena 4: tipografia cinética ---- */
+function sc4(c,t){
+  c.fillStyle="#ece9e3";c.fillRect(0,0,W,H);
+  const words=[["CRIAR",0,0],["MOVER",.32,1],["LUZ",.64,0],["CÓDIGO",.96,1]];
+  c.save();c.translate(CX,H*.45);const z=lerp(1,1.12,cl(t/1.4));c.scale(z,z);c.rotate(Math.sin(t*1.4)*.025);
+  // fita laranja
+  const bar=E.outExpo(cl(t/.5));c.fillStyle=ACS;c.fillRect(-W,-u(230),W*2*bar,u(460));
+  let cur=0;words.forEach((w,i)=>{if(t>=w[1])cur=i});
+  const fsz=w=>Math.min(u(300),u(880)/(w.length*.74));
+  const [w,t0,out]=words[cur],lt=t-t0,k=E.outBack(cl(lt/.28),1.4);
+  c.font="900 "+fsz(w)+"px "+F;c.textAlign="center";c.textBaseline="middle";
+  const slide=(1-E.outExpo(cl(lt/.3)))*u(500)*(cur%2?1:-1);
+  c.save();c.translate(slide,0);c.scale(k,k);c.rotate((1-k)*.2);
+  c.lineWidth=u(5);c.strokeStyle="#0a0b0e";
+  if(out){c.strokeText(w,0,0)}else{c.fillStyle="#0a0b0e";c.fillText(w,0,0)}
+  c.restore();
+  // palavras anteriores como eco
+  for(let i=0;i<cur;i++){c.save();c.globalAlpha=.14;c.font="900 "+fsz(words[i][0])+"px "+F;c.fillStyle="#0a0b0e";c.fillText(words[i][0],(i-cur)*u(30),(cur-i)*u(330)*(i%2?1:-1));c.restore()}
+  c.restore();
+  label(c,"04 — TIPOGRAFIA","#0a0b0e");
+}
+
+/* ---- cena 5: fecho (junta tudo) ---- */
+function sc5(c,t){
+  c.fillStyle=BG;c.fillRect(0,0,W,H);
+  const z=lerp(1.0,1.08,cl(t/2.1)),pan=Math.sin(t*.9)*u(14);
+  c.save();c.translate(CX+pan,H*.45);c.scale(z,z);c.translate(-CX,-H*.45);
+  // ondas embaixo (cena 3)
+  const wa=E.outCubic(cl(t/.6));
+  waves(c,t+3,.85*wa,H*.66+(1-wa)*H*.3,H*.5);
+  const fg=c.createLinearGradient(0,H*.655,0,H*.82);fg.addColorStop(0,BG);fg.addColorStop(1,"rgba(10,11,14,0)");c.fillStyle=fg;c.fillRect(0,H*.6,W,H*.3);
+  // esfera cromada (cena 1) acima do nome
+  const sr=u(135)*E.outBack(cl(t/.7));
+  ring(c,CX,H*.25,sr,t,1);
+  sphere(c,CX,H*.25,Math.max(1,sr),t,1);
+  // nome por partículas (cena 2)
+  const form=E.inOutCubic(cl((t-.1)/1.0));
+  particles(c,t,PS,T2,form,lerp(.5,0,E.outCubic(cl(t/1.3))),S*.74,1,CX,H*.45,false);
+  c.restore();
+  // linha cinética (cena 4)
+  const lw=E.outExpo(cl((t-1)/.7));
+  c.fillStyle=ACS;c.fillRect(CX-u(380)*lw,H*.62,u(760)*lw,u(8));
+  const sub="DESIGN · MOTION · CÓDIGO",n=Math.floor(cl((t-1.1)/.8)*sub.length);
+  c.font="700 "+u(42)+"px "+F;c.textAlign="center";c.textBaseline="alphabetic";c.fillStyle=N1;c.fillText(sub.slice(0,n).split("").join(String.fromCharCode(8202)),CX,H*.62+u(80));
+}
+
+/* ---- transição: dobra do espaço (sanfona em perspectiva) ---- */
+function fold(c,from,to,p){ // p 0..1
+  c.fillStyle="#000";c.fillRect(0,0,W,H);
+  const N=6,sw=W/N,e=E.inOutCubic(p);
+  // entrante por baixo
+  c.drawImage(to,0,0);
+  // saída dobrando: tiras viram, cada uma gira em torno da aresta
+  let x=0;
+  for(let i=0;i<N;i++){
+    const delay=i/N*.4,q=E.inOutCubic(cl((p-delay)/.6));
+    const ang=q*Math.PI*.5, sx=Math.cos(ang), persp=1+Math.sin(ang)*(i%2?-1:1)*.18;
+    const wdt=sw*sx; if(sx<.02)continue;
+    c.save();
+    // aresta esquerda ancorada em x acumulado, alternando sentido (zig-zag)
+    c.beginPath();c.moveTo(x,0);c.lineTo(x+wdt,(1-persp)*H*.5*(i%2?1:-1));c.lineTo(x+wdt,H-(1-persp)*H*.5*(i%2?1:-1));c.lineTo(x,H);c.closePath();c.clip();
+    c.translate(x,0);c.transform(sx,(1-persp)*(i%2?1:-1)*.5,0,1,0,0);
+    c.drawImage(from,-i*sw,0);
+    c.fillStyle="rgba(0,0,0,"+(q*.55*(i%2?1:.4))+")";c.fillRect(-i*sw,0,W,H);
+    c.restore();
+    x+=wdt;
+  }
+  // vinco laranja de luz
+  const m=Math.sin(p*Math.PI);c.fillStyle="rgba(255,90,31,"+(m*.25)+")";c.fillRect(0,0,W,H);
+}
+
+const draws=[sc1,sc2,sc3,sc4,sc5];
+const TR=.5;
+function render(t){
+  // índice da cena e janela de transição centrada na fronteira
+  let i=0;while(i<4&&t>=cuts[i+1]+TR/2)i++;
+  const nb=cuts[i+1];
+  if(i<4&&t>=nb-TR/2){
+    const p=(t-(nb-TR/2))/TR;
+    draws[i](ga,t-cuts[i]);draws[i+1](gb,Math.max(0,t-cuts[i+1]));
+    fold(g,A,B,p);
+  } else {
+    draws[i](g,Math.max(0,t-cuts[i]));
+  }
+  // grão leve + vinheta global
+  const vg=g.createRadialGradient(W/2,H/2,H*.5,W/2,H/2,H*.95);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.35)");g.fillStyle=vg;g.fillRect(0,0,W,H);
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

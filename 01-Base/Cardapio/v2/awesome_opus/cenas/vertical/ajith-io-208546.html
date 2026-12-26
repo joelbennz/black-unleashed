@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0a0714;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+// Showreel 9:16 - 5 cenas diferentes, transicoes variadas. Tudo em coordenadas reais; conteudo dentro de M.safe.
+const {W,H,S}=M,E=M.ease,u=x=>x*S,sg=M.seg,lerp=M.lerp;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const SF=M.safe,L=SF.left,R=W-SF.right,TP=SF.top,BT=H-SF.bottom,AW=R-L,AH=BT-TP,cx=(L+R)/2,cy=(TP+BT)/2;
+const F="'Helvetica Neue',Arial,sans-serif",MO="ui-monospace,Menlo,monospace";
+function fitpx(s,px,w=900,fam=F,mx=AW){g.font=w+" "+u(px)+"px "+fam;const m=g.measureText(s).width;return Math.min(u(px),u(px)*mx/m)}
+function txt(s,x,y,px,col,w=700,fam=F,al="center",mx=AW){g.font=w+" "+fitpx(s,px,w,fam,mx)+"px "+fam;g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y)}
+const DUR=8,BG0='#0a0714',C1='#ff3d9a',C2='#22e6ff',C3='#ffd23f',C4='#8a5cff';
+const ST=[0,1.6,3.2,4.6,6.2,8];
+function bgS(i,lt){g.fillStyle=BG0;g.fillRect(0,0,W,H);const cols=[C4,C1,C2,C3,C1][i];const r=g.createRadialGradient(cx,cy,0,cx,cy,H*0.6);r.addColorStop(0,M.rgba(cols,0.20+0.04*Math.sin(lt*3)));r.addColorStop(1,M.rgba(cols,0));g.fillStyle=r;g.fillRect(0,0,W,H)}
+function tag(s,lt){g.globalAlpha=sg(lt,0.05,0.35);txt(s,cx,TP+34,28,'rgba(255,255,255,.7)',500,MO);g.globalAlpha=1}
+// ---------- cena 1: formas que se transformam
+const poly=(n,a)=>{const s=Math.PI/n,m=((a%(2*s))+2*s)%(2*s);return Math.cos(s)/Math.cos(m-s)};
+const shapeR=(k,a)=>k===0?1:poly(k,a);
+function morph(R0,lt,rot,col,lw,fillA){
+ const seq=[0,4,3,6,0],stage=Math.min(3.999,Math.max(0,lt/0.38)),i=Math.floor(stage),f=E.inOutCubic(stage-i);
+ g.beginPath();for(let k=0;k<=120;k++){const a=k/120*Math.PI*2,r=lerp(shapeR(seq[i],a-rot),shapeR(seq[i+1],a-rot),f),x=cx+Math.cos(a)*r*R0,y=cy+Math.sin(a)*r*R0;k?g.lineTo(x,y):g.moveTo(x,y)}
+ g.closePath();g.fillStyle=M.rgba(col,fillA);g.fill();g.strokeStyle=col;g.lineWidth=u(lw);g.lineJoin='round';g.stroke();
+}
+function sceneA(lt){
+ bgS(0,lt);g.save();g.globalCompositeOperation='lighter';
+ const cols=[C1,C2,C3,C4];
+ for(let j=0;j<4;j++){morph(u(400-j*85),Math.max(0,lt-j*0.07),lt*(j%2?-1:1)*(0.6+0.2*j),cols[j],5,0.10)}
+ g.restore();tag('01 · formas que se transformam',lt);
+ const s=1+0.06*Math.sin(lt*8);g.fillStyle='#fff';g.beginPath();g.arc(cx,cy,u(14)*s,0,7);g.fill();
+}
+// ---------- cena 2: tipografia animada
+function sceneB(lt){
+ bgS(1,lt);tag('02 · tipografia em movimento',lt);
+ const W3=[['MOVIMENTO',170,'#fff',0],['COM',130,C1,1],['INTENÇÃO',170,C3,0]];
+ W3.forEach((w,i)=>{const k=E.outBack(sg(lt,0.05+i*0.16,0.55+i*0.16)),a=Math.min(1,k*3),y=cy+(i-1)*u(250)+(1-k)*u(160);
+  g.save();g.globalAlpha=Math.max(0,a);
+  if(w[3]){g.font="900 "+fitpx(w[0],w[1])+"px "+F;g.textAlign='center';g.textBaseline='middle';g.lineWidth=u(5);g.strokeStyle=w[2];g.lineJoin='round';g.strokeText(w[0],cx,y)}
+  else txt(w[0],cx,y,w[1],w[2],900);
+  g.restore()});
+ const ln=E.outExpo(sg(lt,0.7,1.2));g.fillStyle=C2;g.fillRect(cx-u(220)*ln,cy+u(400),u(440)*ln,u(8));
+}
+// ---------- cena 3: linhas que se desenham + particulas
+const RP=M.rng(11),PART=[...Array(60)].map(()=>({x:RP(),y:RP(),v:0.2+RP()*0.5,r:3+RP()*5,c:RP()}));
+function sceneC(lt){
+ bgS(2,lt);tag('03 · linhas que se desenham',lt);
+ const cols=[C2,C1,C3,C4,C2,C1];
+ g.lineCap='round';g.lineJoin='round';
+ for(let j=0;j<6;j++){const p=E.inOutCubic(sg(lt,j*0.07,0.95+j*0.07)),x0=L+(j+0.5)*AW/6;g.strokeStyle=cols[j];g.lineWidth=u(7);g.beginPath();
+  const n=Math.floor(60*p);for(let k=0;k<=n;k++){const y=TP+80+k/60*(AH-160),x=x0+Math.sin(y*0.007+j*1.2+lt*2)*u(46);k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
+ const a1=E.inOutCubic(sg(lt,0.3,1.2));g.strokeStyle='#fff';g.lineWidth=u(4);g.beginPath();g.arc(cx,cy,u(260),-Math.PI/2,-Math.PI/2+Math.PI*2*a1);g.stroke();
+ g.strokeStyle=M.rgba('#ffffff',0.5);g.lineWidth=u(3);g.beginPath();g.arc(cx,cy,u(180),Math.PI/2,Math.PI/2-Math.PI*2*a1,true);g.stroke();
+ PART.forEach(p=>{const y=((p.y-lt*p.v*0.4)%1+1)%1,x=L+p.x*AW,yy=TP+y*AH,a=sg(lt,0.2,0.6)*(0.4+0.5*Math.sin(lt*5+p.c*9));g.globalAlpha=Math.max(0,a);g.fillStyle=p.c<0.5?C3:'#fff';g.beginPath();g.arc(x,yy,u(p.r),0,7);g.fill()});g.globalAlpha=1;
+}
+// ---------- cena 4: numeros que sobem
+function sceneD(lt){
+ bgS(3,lt);tag('04 · números que sobem',lt);
+ const p=E.outCubic(sg(lt,0.1,1.2)),ry=cy-u(40),RR=u(340);
+ g.lineWidth=u(26);g.lineCap='round';g.strokeStyle='rgba(255,255,255,.10)';g.beginPath();g.arc(cx,ry,RR,0,7);g.stroke();
+ const gr=g.createLinearGradient(cx-RR,ry,cx+RR,ry);gr.addColorStop(0,C2);gr.addColorStop(1,C3);g.strokeStyle=gr;g.beginPath();g.arc(cx,ry,RR,-Math.PI/2,-Math.PI/2+Math.PI*2*p);g.stroke();
+ for(let i=0;i<60;i++){const a=i/60*Math.PI*2-Math.PI/2,on=i/60<p;g.strokeStyle=on?'#fff':'rgba(255,255,255,.15)';g.lineWidth=u(3);g.beginPath();g.moveTo(cx+Math.cos(a)*(RR+u(34)),ry+Math.sin(a)*(RR+u(34)));g.lineTo(cx+Math.cos(a)*(RR+u(48)),ry+Math.sin(a)*(RR+u(48)));g.stroke()}
+ const v=Math.round(127*E.outCubic(sg(M.frameT(lt),0.1,1.2))),sc=1+0.05*M.pulse(lt,1.25,0.2);
+ g.save();g.translate(cx,ry);g.scale(sc,sc);txt('+'+v+'%',0,0,210,'#fff',900,F,'center',u(430));g.restore();
+ g.globalAlpha=sg(lt,0.6,1.0);txt('de crescimento',cx,ry+RR+u(120),44,C3,600);g.globalAlpha=1;
+}
+// ---------- cena 5: logo + fecho
+function hex(r,rot){const a=[];for(let i=0;i<6;i++){const q=rot+i/6*Math.PI*2;a.push([Math.cos(q)*r,Math.sin(q)*r])}return a}
+function sceneE(lt){
+ bgS(4,lt);const ly=cy-u(150);
+ for(let i=0;i<28;i++){const a=i/28*Math.PI*2,d=E.outExpo(sg(lt,0.1,1.1))*u(300+(i%3)*50),al=1-sg(lt,0.2,1.2);g.globalAlpha=Math.max(0,al);g.fillStyle=[C1,C2,C3][i%3];g.beginPath();g.arc(cx+Math.cos(a)*d,ly+Math.sin(a)*d,u(5),0,7);g.fill()}g.globalAlpha=1;
+ const cols=[C1,C2,C3];
+ for(let j=0;j<3;j++){const p=E.inOutCubic(sg(lt,j*0.12,0.8+j*0.12)),pts=hex(u(170-j*22),j*0.35),side=u(170-j*22);
+  g.save();g.translate(cx,ly);g.rotate(lt*0.25*(j%2?-1:1));g.setLineDash([side*6,side*6]);g.lineDashOffset=side*6*(1-p);
+  g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.strokeStyle=cols[j];g.lineWidth=u(10);g.lineJoin='round';g.stroke();g.restore()}
+ const dot=E.outBack(sg(lt,0.7,1.1));g.fillStyle='#fff';g.beginPath();g.arc(cx,ly,u(36)*dot,0,7);g.fill();
+ const a=sg(lt,0.6,1.0);g.save();g.globalAlpha=a;txt('SUA MARCA',cx,cy+u(150)+(1-a)*u(30),124,'#fff',900);g.restore();
+ const b=sg(lt,1.0,1.4)*(1-sg(lt,1.7,1.8)*0);g.globalAlpha=b;txt('Movimento que vende.',cx,cy+u(290),56,C2,600);g.globalAlpha=1;
+}
+const SCENES=[sceneA,sceneB,sceneC,sceneD,sceneE];
+function clipFor(i,p){
+ g.beginPath();
+ if(i===1){g.rect(0,H*(1-p),W,H*p+1)}                       // cortina de baixo p/ cima
+ else if(i===2){g.arc(cx,cy,Math.hypot(W,H)/2*p,0,7)}       // iris
+ else if(i===3){for(let b=0;b<6;b++){const q=Math.min(1,Math.max(0,p*1.5-b*0.1));g.rect(0,H/6*b,W*q,H/6+1)}} // barras
+ else{g.rect(W*(1-p),0,W*p+1,H)}                            // cortina da direita
+ g.clip();
+}
+function render(t){
+ g.fillStyle=BG0;g.fillRect(0,0,W,H);
+ for(let i=0;i<5;i++){const a=ST[i],b=ST[i+1];if(t<a||t>=b+0.4)continue;
+  g.save();if(i>0){const p=E.inOutCubic(sg(t,a,a+0.4));if(p<1)clipFor(i,p)}
+  SCENES[i](t-a);g.restore();
+  if(i>0){const f=M.pulse(t,a+0.2,0.15);if(f>0){g.fillStyle='rgba(255,255,255,'+0.25*f+')';g.fillRect(0,0,W,H)}}}
+ const fi=1-sg(t,0,0.25);if(fi>0){g.fillStyle='rgba(10,7,20,'+fi+')';g.fillRect(0,0,W,H)}
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

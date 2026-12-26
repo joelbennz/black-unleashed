@@ -1,0 +1,21 @@
+<!--
+  Efeito 05 · Máscara que revela (Rolagem como controle)
+  Um furo redondo cresce no meio da cena e descobre a camada de baixo. Serve para antes e depois, ou para trocar de assunto sem trocar de página.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.mask(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage vm-stage--scroll" data-fx="mask">
+        <div class="vm-mask"><div class="vm-mask-pin">
+          <div class="vm-mask-layer vm-mask-a">antes</div>
+          <div class="vm-mask-layer vm-mask-b">depois</div>
+        </div></div>
+      </div>
+
+<script>
+/* 05 */ FX.mask = function (box) {
+    var b = box.querySelector(".vm-mask-b");
+    onScroll(box, function () { b.style.clipPath = "circle(" + (prog(box) * 85).toFixed(1) + "% at 50% 50%)"; });
+  };
+
+  /* 06 — faixas que se montam */
+// ligar: document.querySelectorAll('[data-fx="mask"]').forEach(function (el) { FX.mask(el, { replay: function () {} }); });
+</script>

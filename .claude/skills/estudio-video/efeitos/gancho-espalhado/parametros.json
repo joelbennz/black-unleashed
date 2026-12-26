@@ -1,0 +1,45 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "gancho-espalhado",
+  "duracao": 4.0,
+  "saida": { "w": 1080, "h": 1920, "alfa": true },
+  "T": { "p1": 0.2, "p2": 0.65, "p3": 1.1, "p4": 1.6, "p5": 2.15, "sai": 3.5 },
+  "_exemplo": "frase de ensaio, só para a folha ('Você treina todo dia e não vê resultado'). Na cena real, as palavras fortes da abertura dita.",
+  "palavras": [
+    { "texto": "treina", "palavra": "p1" },
+    { "texto": "todo", "palavra": "p2" },
+    { "texto": "dia", "palavra": "p3" },
+    { "texto": "não vê", "palavra": "p4" },
+    { "texto": "resultado", "palavra": "p5", "maior": true }
+  ],
+  "caixa_alta": true,
+  "maior_cor": "destaque",
+  "escurece": false,
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §10, Riscos (espaço, tempo) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": { "entra": ["medio", "aberto"], "olhar": ["close"] },
+    "camera": { "entra": ["parada", "balanca", "anda"] },
+    "parede": null,
+    "recorte": false,
+    "texto_fora_do_rosto": "OLHAR",
+    "material": ["a frase de abertura dita, com 3 a 6 palavras fortes marcadas (as de ligação ficam fora) e no máximo 1 maior"],
+    "motivos": {
+      "rosto": "sem rosto: as palavras se espalham fora da caixa do rosto",
+      "enquadramento:close": "close: sobra pouco espaço fora do rosto e as palavras ficam pequenas; confira na folha",
+      "enquadramento:colado": "rosto ocupando a tela: não sobra lugar livre para espalhar, não entra",
+      "texto_fora_do_rosto": "pouca faixa livre acima da cabeça e abaixo do queixo: as palavras vão para os lados, menores"
+    }
+  },
+  "_como_preencher": {
+    "T": "uma chave por palavra (o tempo em que ela é dita, relativo ao início da cena) · sai (opcional) = some tudo junto; padrão: fim da cena. Palavras a menos de ~0,2 s uma da outra: tire uma",
+    "palavras": "3 a 6, na ordem da fala: texto (como foi dito; pode juntar 2 palavras, 'não vê') + palavra (chave de T). maior: true em no máximo 1 (vai na largura toda, em destaque)",
+    "caixa_alta": "true (padrão) = palavras em caixa alta; false = como foram escritas",
+    "maior_cor": "destaque (padrão) ou degrade (degradê de destaque da marca)",
+    "escurece": "true = escurecimento suave do quadro atrás das palavras (para quadro poluído); padrão false",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca): nada sobre olhos e boca",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: entra, recua, sai, folga (s), desfoque (px por degrau), escuro (quanto escurece por degrau)"
+  }
+}

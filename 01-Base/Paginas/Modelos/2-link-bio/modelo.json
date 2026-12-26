@@ -1,0 +1,30 @@
+{
+  "nome": "Link na bio 02",
+  "tipo": "bio",
+  "descricao": "Página de links na bio simples e escura, em preto (#151515), branco (#FFFFFF) e verde-sálvia (#9DB59A), com Sora em todo o texto e letras 3% mais juntas. Textos descritivos: cada texto diz o que deve ser escrito no lugar. Coluna central de até 480 px que, no computador, vira um cartão arredondado sobre um fundo ainda mais escuro. Topo com foto de capa numa faixa, painel preto em card de cantos arredondados que sobe sobre ela e foto de perfil redonda com anel verde encaixada na borda do painel; nome, profissão em caixa alta verde e quatro redes sociais em ícones soltos (TikTok, YouTube, X e Instagram). Lista com quatro botões de link brancos arredondados em pílula, com texto preto e leve elevação ao passar o mouse; o HTML orienta como acrescentar ou tirar botões e redes. Rodapé com uma linha. Sem JavaScript. Capa com escritório ao entardecer e avatar com o modelo ilustrativo Rafael, gerados no Magnific, com orientação de troca no HTML e o gerar-imagens.md na pasta.",
+  "campos": [
+    "titulo_pagina",
+    "descricao_pagina",
+    "cor_principal",
+    "cor_escura",
+    "cor_clara",
+    "capa_imagem",
+    "avatar_imagem",
+    "nome",
+    "profissao",
+    "rede_link_1",
+    "rede_link_2",
+    "rede_link_3",
+    "rede_link_4",
+    "botao_link_1",
+    "botao_texto_1",
+    "botao_link_2",
+    "botao_texto_2",
+    "botao_link_3",
+    "botao_texto_3",
+    "botao_link_4",
+    "botao_texto_4",
+    "rodape_texto"
+  ],
+  "autor": "BLACK UNLEASHED"
+}

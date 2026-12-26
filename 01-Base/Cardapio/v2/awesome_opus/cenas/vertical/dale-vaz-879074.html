@@ -1,0 +1,116 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+// Plataforma de trading 9:16, 8 s, zoom continuo entre escalas.
+// Correcoes da revisao: (1) o painel nasce grande e aceso, (2) o mergulho na janela NUNCA passa da area segura
+// (a janela alvo e escalada para caber exatamente em M.safe; as vizinhas somem antes de sair), (3) o texto do celular e grande.
+const {W,H,S}=M,E=M.ease,u=x=>x*S,sg=M.seg,lerp=M.lerp,PI=Math.PI;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const SF=M.safe,L=SF.left,R=W-SF.right,TP=SF.top,BT=H-SF.bottom,AW=R-L,AH=BT-TP,cx=(L+R)/2,cy=(TP+BT)/2;
+const F="'Helvetica Neue',Arial,sans-serif",MO="ui-monospace,Menlo,monospace";
+const DUR=8,BLU='#2d8cff',BLU2='#9bc4ff',GRN='#3ddc84',RED='#ff5c6c',PAN='#0b1424';
+const RGN=(a,b)=>Math.max(a,Math.min(b,a)); // (reservado)
+// ---- mundo: grade 2x2 de janelas 420x580 (largura total 864 = area segura; altura total 1184 < 1248)
+const WW=420,WH=580,GAP=24;
+const WINS=[{n:'Gráfico de preços',x:-WW-GAP/2,y:-WH-GAP/2},{n:'Posições',x:GAP/2,y:-WH-GAP/2},{n:'Livro de ofertas',x:-WW-GAP/2,y:GAP/2},{n:'Favoritos',x:GAP/2,y:GAP/2}];
+const Z=AW/WW; // zoom que faz a janela alvo ocupar toda a largura segura (altura 580*2.057 = 1193 < 1248)
+function rr(x,y,w,h,r,f,s,lw){g.beginPath();g.roundRect(x,y,w,h,r);if(f){g.fillStyle=f;g.fill()}if(s){g.strokeStyle=s;g.lineWidth=lw||2;g.stroke()}}
+function tx(s,x,y,px,col,w=700,al='left',fam=F){g.font=w+" "+px+"px "+fam;g.textAlign=al;g.textBaseline='middle';g.fillStyle=col;g.fillText(s,x,y)}
+// ---------- conteudo das janelas (coordenadas locais 0..420 x 0..580; texto >= 26 px na escala 1)
+const RC=M.rng(8),CANDLES=[...Array(14)].map((_,i)=>({o:RC(),c:RC(),h:RC()*0.4,l:RC()*0.4}));
+function winFrame(w,al){
+ g.globalAlpha=al;g.shadowColor=BLU;g.shadowBlur=22;rr(0,0,WW,WH,22,PAN,BLU,3);g.shadowBlur=0;
+ rr(0,0,WW,66,[22,22,0,0],'rgba(45,140,255,.16)');g.fillStyle=GRN;g.beginPath();g.arc(30,33,7,0,7);g.fill();
+ tx(w.n,50,34,30,BLU2,700);
+}
+function winChart(t){
+ tx('68.420',28,118,54,'#fff',800);tx('+2,4%',WW-28,118,32,GRN,700,'right');
+ // velas
+ const x0=28,x1=WW-28,y0=170,y1=470,n=14;
+ g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=2;for(let k=0;k<5;k++){g.beginPath();g.moveTo(x0,y0+k*(y1-y0)/4);g.lineTo(x1,y0+k*(y1-y0)/4);g.stroke()}
+ let prev=0.5;const pts=[];
+ for(let i=0;i<n;i++){const c=CANDLES[i],live=i===n-1?0.18*Math.sin(t*4):0,base=0.28+0.5*(i/n)+(c.c-0.5)*0.22+live;const o=prev,cl=base;prev=cl;
+  const x=x0+(i+0.5)*(x1-x0)/n,yo=y1-(y1-y0)*o,yc=y1-(y1-y0)*cl,up=cl>=o,col=up?GRN:RED;
+  g.strokeStyle=col;g.lineWidth=3;g.beginPath();g.moveTo(x,Math.min(yo,yc)-10-c.h*30);g.lineTo(x,Math.max(yo,yc)+10+c.l*30);g.stroke();
+  g.fillStyle=col;g.fillRect(x-9,Math.min(yo,yc),18,Math.max(6,Math.abs(yc-yo)));pts.push([x,yc])}
+ g.strokeStyle=BLU2;g.lineWidth=3;g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
+ ['1H','4H','1D','1S'].forEach((s,i)=>{const on=i===1;rr(28+i*92,500,84,48,12,on?BLU:'rgba(255,255,255,.07)');tx(s,28+i*92+42,524,28,'#fff',700,'center')});
+}
+function winPos(t){
+ tx('ATIVO',28,100,26,'#7f93b5',600);tx('QTD',250,100,26,'#7f93b5',600,'right');tx('L/P',WW-28,100,26,'#7f93b5',600,'right');
+ const rows=[['ALFA','120','+3,1%'],['BETA','80','-1,2%'],['GAMA','45','+5,8%'],['DELTA','200','+0,7%'],['ÔMEGA','60','-2,4%'],['SIGMA','95','+1,9%']];
+ rows.forEach((r,i)=>{const y=156+i*68,neg=r[2][0]==='-';if(i%2==0)rr(14,y-30,WW-28,60,12,'rgba(255,255,255,.04)');
+  tx(r[0],28,y,32,'#fff',700);tx(r[1],250,y,30,BLU2,600,'right');tx(r[2],WW-28,y,30,neg?RED:GRN,700,'right')});
+}
+function winBook(t){
+ const asks=[68450,68440,68430,68420,68410],bids=[68400,68390,68380,68370,68360];
+ asks.forEach((p,i)=>{const y=100+i*42,b=60+((i*53+t*70)%140);g.fillStyle='rgba(255,92,108,.22)';g.fillRect(WW-14-b,y-18,b,36);tx(p.toLocaleString('pt-BR'),28,y,28,RED,700);});
+ rr(14,296,WW-28,56,12,'rgba(45,140,255,.18)');tx('68.405',WW/2,324,38,'#fff',800,'center');
+ bids.forEach((p,i)=>{const y=388+i*42,b=60+((i*41+t*55+30)%140);g.fillStyle='rgba(61,220,132,.22)';g.fillRect(WW-14-b,y-18,b,36);tx(p.toLocaleString('pt-BR'),28,y,28,GRN,700)});
+}
+function winFav(t){
+ const it=[['ALFA','+3,1%',1],['BETA','-1,2%',0],['GAMA','+5,8%',1],['DELTA','+0,7%',1],['ÔMEGA','-2,4%',0]];
+ it.forEach((r,i)=>{const y=118+i*92;g.fillStyle='#ffd23f';g.font='700 34px '+F;g.textAlign='left';g.textBaseline='middle';g.fillText('★',24,y);
+  tx(r[0],70,y-12,32,'#fff',700);tx(r[1],70,y+22,26,r[2]?GRN:RED,700);
+  g.strokeStyle=r[2]?GRN:RED;g.lineWidth=3;g.beginPath();for(let k=0;k<12;k++){const x=250+k*13,yy=y+(r[2]?1:-1)*(k*2.2-12)+Math.sin(k*0.9+i+t*3)*7;k?g.lineTo(x,yy):g.moveTo(x,yy)}g.stroke()});
+}
+const DRAW=[winChart,winPos,winBook,winFav];
+// ---------- camera
+// dp: 0..1 = quanto estamos "dentro" da janela alvo. A: grafico (2.0-2.7 entra, 3.1-3.6 sai); B: livro (3.6-4.2 entra, 4.5 sai junto do recuo)
+function dive(t,a,b,c,d){return E.inOutCubic(sg(t,a,b))*(1-E.inOutCubic(sg(t,c,d)))}
+function render(t){
+ g.fillStyle='#000';g.fillRect(0,0,W,H);
+ const bg=g.createRadialGradient(cx,cy,0,cx,cy,H*0.55);bg.addColorStop(0,'rgba(20,70,160,.22)');bg.addColorStop(0.6,'rgba(10,40,70,.10)');bg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const dA=dive(t,2.0,2.7,3.1,3.6),dB=dive(t,3.6,4.2,4.4,5.0),out=E.inOutCubic(sg(t,4.5,5.5));
+ // fase 1: ponto de luz
+ const pt=0.5+0.5*Math.sin(t*5);const pr=u(26)+u(8)*pt;
+ const pf=1-sg(t,0.9,1.7);
+ // fase 3: planeta de janelas afastando ate virar um ponto
+ let k=1,fx=0,fy=0;
+ const kd=Math.exp(Math.log(Z)*Math.max(dA,dB));
+ k=kd*Math.exp(Math.log(0.025)*out);
+ fx=(dA*(WINS[0].x+WW/2)+dB*(WINS[2].x+WW/2))/Math.max(1e-6,dA+dB)*Math.min(1,dA+dB);fy=(dA*(WINS[0].y+WH/2)+dB*(WINS[2].y+WH/2))/Math.max(1e-6,dA+dB)*Math.min(1,dA+dB);
+ const dz=Math.max(dA,dB),winsOn=t<5.6;
+ if(t<0.9+0.0||pf>0){const a=pf*(0.9);const gr=g.createRadialGradient(cx,cy,0,cx,cy,u(150));gr.addColorStop(0,'rgba(255,255,255,'+a+')');gr.addColorStop(0.2,'rgba(120,190,255,'+0.6*a+')');gr.addColorStop(1,'rgba(45,140,255,0)');g.fillStyle=gr;g.fillRect(cx-u(160),cy-u(160),u(320),u(320));g.fillStyle='rgba(255,255,255,'+a+')';g.beginPath();g.arc(cx,cy,pr*0.4,0,7);g.fill()}
+ if(winsOn&&t>0.7){
+  WINS.forEach((w,i)=>{
+   const pop=E.outCubic(sg(t,0.8+i*0.12,1.55+i*0.12));if(pop<=0)return;
+   const tgt=(i===0?dA:i===2?dB:0);
+   const other=Math.max(dA,dB)-tgt;const neigh=i===0||i===2?1-E.inOutCubic(sg(Math.max(dA,dB)-tgt*0,0,1)):1;
+   // vizinhas somem rapido nos primeiros 45% do mergulho; a alvo fica sempre visivel
+   const isTarget=(i===0&&dA>0.001)||(i===2&&dB>0.001);
+   const fade=isTarget?1:1-sg(dz,0,0.45);
+   const al=Math.min(1,pop*2.5)*fade*(1-sg(out,0.7,1));
+   if(al<=0.002)return;
+   const wcx=w.x+WW/2,wcy=w.y+WH/2;
+   g.save();g.translate(cx,cy);g.scale(k,k);g.translate(-fx,-fy);
+   const sc=0.25+0.75*pop;g.translate(wcx*pop,wcy*pop);g.scale(sc,sc);g.translate(-WW/2,-WH/2);
+   winFrame(w,al);g.globalAlpha=al;g.save();g.beginPath();g.roundRect(0,66,WW,WH-66,[0,0,22,22]);g.clip();DRAW[i](t);g.restore();
+   g.restore();g.globalAlpha=1});
+ }
+ // ponto no espaco (tela distante)
+ const far=sg(t,4.9,5.4)*(1-sg(t,5.6,6.1));
+ if(far>0){const gr=g.createRadialGradient(cx,cy,0,cx,cy,u(90));gr.addColorStop(0,'rgba(255,255,255,'+far+')');gr.addColorStop(0.25,'rgba(61,220,132,'+0.7*far+')');gr.addColorStop(1,'rgba(45,140,255,0)');g.fillStyle=gr;g.fillRect(cx-u(100),cy-u(100),u(200),u(200))}
+ // celular na horizontal, aproximando
+ const ph=sg(t,5.4,6.6);
+ if(ph>0)phone(t,E.outCubic(ph));
+ // frase final
+ const f1=E.outExpo(sg(t,6.5,7.2));
+ if(f1>0){g.save();g.globalAlpha=f1;tx('Todo o mercado',cx,cy+u(250)+(1-f1)*u(30),74,'#fff',800,'center');tx('na palma da mão.',cx,cy+u(340)+(1-f1)*u(30),74,GRN,800,'center');
+  g.globalAlpha=f1*sg(t,6.9,7.4);tx('SUA PLATAFORMA',cx,cy+u(450),34,BLU2,600,'center',MO);g.restore()}
+}
+function phone(t,p){
+ const w=AW*0.98,h=w*0.58,sc=0.08+0.92*p;
+ g.save();g.translate(cx,cy-u(170));g.scale(sc,sc);g.globalAlpha=Math.min(1,p*3);
+ g.shadowColor=GRN;g.shadowBlur=30;rr(-w/2,-h/2,w,h,48,'#05090f',GRN,5);g.shadowBlur=0;
+ const ix=-w/2+22,iy=-h/2+22,iw=w-44,ih=h-44;rr(ix,iy,iw,ih,30,PAN);
+ // lado esquerdo: grafico
+ tx('68.420',ix+26,iy+56,66,'#fff',800);tx('+2,4%',ix+26,iy+122,42,GRN,700);
+ const gx0=ix+26,gx1=ix+iw*0.50,gy0=iy+ih-40,gy1=iy+180;g.strokeStyle=GRN;g.lineWidth=6;g.lineJoin='round';g.beginPath();
+ for(let k=0;k<=24;k++){const x=gx0+(gx1-gx0)*k/24,y=gy0-(gy0-gy1)*(0.12+0.78*k/24)-Math.sin(k*0.7+t*5)*16-Math.sin(k*1.9)*8;k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+ // lado direito: lista (texto grande)
+ const lx=ix+iw*0.56,rows=[['ALFA','+3,1%',1],['BETA','-1,2%',0],['GAMA','+5,8%',1],['DELTA','+0,7%',1]];
+ g.fillStyle='rgba(255,255,255,.08)';g.fillRect(lx-16,iy+22,2,ih-44);
+ rows.forEach((r,i)=>{const y=iy+62+i*(ih-110)/3.1;tx(r[0],lx,y,44,'#fff',700);tx(r[1],ix+iw-24,y,44,r[2]?GRN:RED,700,'right')});
+ g.restore();
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

@@ -1,0 +1,109 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- gancho-espalhado (Palavras do gancho em profundidade). Sobreposição 1080 x 1920 com alfa, sem recorte. Cada palavra
+     forte da frase de abertura cai sozinha num ponto diferente da zona livre, cada uma num tamanho, entrando de um
+     pouco maior para o tamanho, seca. Quando a próxima chega, as anteriores desfocam e escurecem aos poucos, como se
+     recuassem no espaço. Na última, o conjunto fica como um cartaz e some de uma vez, rápido. Nada sobre olhos e boca. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ge-sombra { opacity: 0; background: radial-gradient(90% 70% at 50% 50%, rgba(var(--bg-rgb), .2), rgba(var(--bg-rgb), .55)); }
+    .ge-pal { position: absolute; white-space: nowrap; opacity: 0; transform-origin: 50% 50%;
+      font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo); line-height: 1;
+      color: var(--ink); text-shadow: 0 6px 30px rgba(var(--bg-rgb), .55); }
+    .ge-pal.ge-maior { color: var(--destaque); }
+    .ge-pal.ge-maior.ge-deg { background: var(--deg); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
+      filter: drop-shadow(0 6px 24px rgba(var(--bg-rgb), .5)); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-sombra" class="fx-cheio ge-sombra"></div>
+      <div id="__ID__-tudo" class="fx-cheio"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ entra: 0.16, recua: 0.45, sai: 0.14, folga: 0.1, desfoque: 5, escuro: 0.22 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+    const tudo = FX.$("#" + ID + "-tudo");
+    const pals = (P.palavras || []).slice(0, 6);
+    if (pals.length < 3) console.warn(`gancho-espalhado: ${pals.length} palavras (o ESPEC pede 3 a 6)`);
+    const maiores = pals.filter((p) => p.maior).length;
+    if (maiores > 1) console.warn("gancho-espalhado: mais de 1 palavra maior; vale só a primeira");
+    const iMaior = pals.findIndex((p) => p.maior);
+    const caixaAlta = P.caixa_alta !== false;
+
+    // ---------- lugares livres (zona segura, fora de olhos e boca) ----------
+    const z = R.zona, f = 30;
+    const regioes = {
+      cima: [Z.x0, Z.y0, Z.x1, Math.min(z[1], R.topo) - f],
+      baixo: [Z.x0, Math.max(z[3], R.queixo) + f, Z.x1, Z.y1],
+      esq: [Z.x0, Z.y0, z[0] - f, Z.y1],
+      dir: [z[2] + f, Z.y0, Z.x1, Z.y1],
+    };
+    // Largura estimada (a fonte ainda não carregou quando o script roda): folga para o lado de sobra.
+    const condensada = /condensed|narrow|anton/i.test(M.fontes.titulo.familia);
+    const larg = (txt, px) => [...txt].length * px * (condensada ? 0.5 : caixaAlta ? 0.68 : 0.58);
+    const acaso = FX.acaso(pals.map((p) => p.texto).join("").length * 31 + 7);
+    const ocupadas = [];
+    const sobrepoe = (b) => ocupadas.reduce((a, o) => a + Math.max(0, Math.min(b[2], o[2]) - Math.max(b[0], o[0])) * Math.max(0, Math.min(b[3], o[3]) - Math.max(b[1], o[1])), 0);
+    // Ordem das regiões: alterna cima e baixo (onde há mais espaço), com os lados quando cabem.
+    const ordem = ["cima", "baixo", "dir", "esq"].filter((k) => {
+      const r = regioes[k];
+      return r[2] - r[0] >= 220 && r[3] - r[1] >= 90;
+    });
+    if (!ordem.length) console.warn("gancho-espalhado: não sobra espaço livre fora do rosto (close colado)");
+    const POS = pals.map((p, i) => {
+      const txt = caixaAlta ? String(p.texto).toUpperCase() : String(p.texto);
+      const maior = i === iMaior;
+      // Tamanho: a maior ocupa a largura toda; as outras variam (mais curta, maior).
+      let px = maior ? 230 : Math.round(110 + 70 * acaso() + (txt.length <= 5 ? 30 : 0));
+      let melhor = null;
+      for (let tentativa = 0; tentativa < 60; tentativa++) {
+        const k = ordem.length ? ordem[(i + Math.floor(tentativa / 20)) % ordem.length] : "baixo";
+        const r = regioes[k];
+        const caberPx = Math.min(px, (r[2] - r[0]) / Math.max(1, larg(txt, 1)), (r[3] - r[1]) * 0.95);
+        const w = larg(txt, caberPx), h = caberPx;
+        const x = r[0] + acaso() * Math.max(0, r[2] - r[0] - w), y = r[1] + acaso() * Math.max(0, r[3] - r[1] - h);
+        const b = [x, y, x + w, y + h];
+        const nota = sobrepoe(b) / (w * h) - caberPx / 400 + (FX.tocaRosto(b) ? 10 : 0);
+        if (!melhor || nota < melhor.nota) melhor = { x, y, w, h, px: caberPx, nota, regiao: k };
+      }
+      ocupadas.push([melhor.x, melhor.y, melhor.x + melhor.w, melhor.y + melhor.h]);
+      return { txt, maior, ...melhor };
+    });
+    FX.CENA.dataset.regioes = POS.map((p) => p.regiao).join(",");
+
+    // ---------- tempos ----------
+    const tempos = pals.map((p) => FX.nP(p.palavra));
+    const tUlt = tempos[tempos.length - 1] || 0;
+    const tSai = Math.min("sai" in T ? FX.nP("sai") : DUR, DUR - RITMO.sai - RITMO.folga);
+    if (tSai - tUlt < 0.6) console.warn(`gancho-espalhado: o cartaz completo fica só ${(tSai - tUlt).toFixed(2)} s (frase rápida demais: use menos palavras)`);
+    for (let i = 1; i < tempos.length; i++) if (tempos[i] - tempos[i - 1] < 0.18) console.warn(`gancho-espalhado: palavras ${i} e ${i + 1} quase juntas (${(tempos[i] - tempos[i - 1]).toFixed(2)} s): tire uma`);
+
+    if (P.escurece) FX.ft(tl, FX.$("#" + ID + "-sombra"), { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.out" }, Math.max(0, tempos[0] - 0.1));
+    const els = POS.map((p, i) => {
+      const el = FX.cria("div", "ge-pal" + (p.maior ? " ge-maior" + (P.maior_cor === "degrade" ? " ge-deg" : "") : ""), FX.esc(p.txt), tudo);
+      el.id = `${ID}-p${i}`;
+      Object.assign(el.style, { left: p.x + "px", top: p.y + "px", fontSize: Math.round(p.px) + "px", filter: "blur(0px) brightness(1)" });
+      // Entra de um pouco maior para o tamanho, seca.
+      FX.ft(tl, el, { opacity: 0, scale: 1.28 }, { opacity: 1, scale: 1, duration: RITMO.entra, ease: "power4.out" }, tempos[i]);
+      return el;
+    });
+    // Recuo contínuo: a cada palavra nova, todas as anteriores desfocam e escurecem um degrau a mais.
+    for (let j = 1; j < els.length; j++) {
+      for (let i = 0; i < j; i++) {
+        const n = j - i;
+        tl.to(els[i], { filter: `blur(${RITMO.desfoque * n}px) brightness(${Math.max(0.35, 1 - RITMO.escuro * n)})`, scale: Math.max(0.82, 1 - 0.04 * n),
+          duration: RITMO.recua, ease: "sine.inOut" }, tempos[j]);
+      }
+    }
+    // Saída rápida de todas juntas.
+    tl.to(els, { opacity: 0, scale: "+=0.05", duration: RITMO.sai, ease: "power2.in" }, tSai);
+    if (P.escurece) tl.to(FX.$("#" + ID + "-sombra"), { opacity: 0, duration: RITMO.sai + 0.06, ease: "power2.in" }, tSai);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- HyperFrames · animado (Reels 9:16). Todas as telas presas às palavras de audio/words.json (voz apertada). -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+html,body{margin:0;background:#0c0c0c;overflow:hidden}
+#stage{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:#0c0c0c}
+#root{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.layer{position:absolute;inset:0;transform-origin:50% 45%}
+.abs{position:absolute}
+.tb{position:absolute;left:0;width:1080px;text-align:center;transform:translateY(-50%);font-family:'Montserrat',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-0.03em;color:#F5F1EA;font-kerning:normal}
+.ln{display:block;white-space:nowrap}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .05em .1em;margin:-.12em -.02em -.1em}
+.wi{display:inline-block;will-change:transform}
+.g{background:linear-gradient(90deg,#FFC351 0%,#FF4B29 45%,#FF0296 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mt{color:#8C8580}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:500;letter-spacing:.04em;color:#8C8580;white-space:pre}
+.card{position:absolute;border-radius:28px;background:#171514;border:2px solid #2a2624;overflow:hidden}
+svg{position:absolute;left:0;top:0;overflow:visible}
+</style>
+<script src="motion.js"></script>
+<script src="audio/env.js"></script>
+</head><body><div id="stage"></div>
+<script src="sistema.js"></script>
+<script src="telas.js"></script>
+<script src="final.js"></script>
+</body></html>

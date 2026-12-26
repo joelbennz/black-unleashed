@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "black-unleashed/efeitos/marca.schema.json",
+  "title": "Tokens de marca que todo efeito e toda legenda leem",
+  "type": "object",
+  "required": [
+    "nome",
+    "cores",
+    "fontes"
+  ],
+  "properties": {
+    "nome": {
+      "type": "string"
+    },
+    "fonte_da_marca": {
+      "type": "string",
+      "description": "de onde saiu: caminho do Brand-Book e do DESIGN.md"
+    },
+    "cores": {
+      "type": "object",
+      "required": [
+        "bg",
+        "panel",
+        "line",
+        "ink",
+        "destaque"
+      ],
+      "properties": {
+        "bg": {
+          "type": "string"
+        },
+        "bg2": {
+          "type": "string"
+        },
+        "panel": {
+          "type": "string"
+        },
+        "panel2": {
+          "type": "string"
+        },
+        "line": {
+          "type": "string"
+        },
+        "line2": {
+          "type": "string"
+        },
+        "ink": {
+          "type": "string"
+        },
+        "ink2": {
+          "type": "string"
+        },
+        "dim": {
+          "type": "string"
+        },
+        "destaque": {
+          "type": "string",
+          "description": "a cor principal (botão, palavra-chave, luz)"
+        },
+        "numero": {
+          "type": "string",
+          "description": "cor de número e preço"
+        },
+        "paper": {
+          "type": "string"
+        },
+        "paper_ink": {
+          "type": "string"
+        },
+        "assuntos": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "cor por assunto ou por agente"
+        },
+        "degrade_destaque": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2
+        },
+        "faint": {
+          "type": "string",
+          "description": "texto discreto mais fraco (rodapé)"
+        },
+        "destaque_no_claro": {
+          "type": "string",
+          "description": "a cor de destaque em texto pequeno sobre paper (no BLACK UNLEASHED, fire-ink)"
+        }
+      }
+    },
+    "fontes": {
+      "type": "object",
+      "required": [
+        "titulo",
+        "apoio"
+      ],
+      "properties": {
+        "titulo": {
+          "$ref": "#/$defs/fonte"
+        },
+        "apoio": {
+          "$ref": "#/$defs/fonte"
+        },
+        "rotulo": {
+          "$ref": "#/$defs/fonte"
+        },
+        "serifa": {
+          "$ref": "#/$defs/fonte"
+        },
+        "manuscrita": {
+          "$ref": "#/$defs/fonte"
+        }
+      }
+    },
+    "forma": {
+      "type": "object",
+      "properties": {
+        "raio": {
+          "type": "number",
+          "description": "raio de canto em px a 1080 de largura"
+        },
+        "fio": {
+          "type": "number",
+          "description": "espessura de borda em px"
+        },
+        "brilho": {
+          "type": "string",
+          "description": "como o brilho de ícone e linha é feito, ex. 'glow da cor destaque, 0 0 24px'"
+        }
+      }
+    },
+    "icones": {
+      "type": "object",
+      "properties": {
+        "familia": {
+          "type": "string",
+          "description": "ex. Phosphor duotone"
+        },
+        "licenca": {
+          "type": "string"
+        },
+        "pasta": {
+          "type": "string"
+        }
+      }
+    },
+    "contraste_proibido": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "pares que o Brand-Book reprova, ex. 'ink sobre destaque'"
+    }
+  },
+  "$defs": {
+    "fonte": {
+      "type": "object",
+      "required": [
+        "familia"
+      ],
+      "properties": {
+        "familia": {
+          "type": "string"
+        },
+        "peso": {
+          "type": "number"
+        },
+        "espacamento_em": {
+          "type": "number"
+        },
+        "entrelinha": {
+          "type": "number"
+        },
+        "arquivo": {
+          "type": "string",
+          "description": "caminho local (nada de rede no render)"
+        },
+        "licenca": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

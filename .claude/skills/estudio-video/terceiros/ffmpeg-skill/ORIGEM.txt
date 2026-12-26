@@ -1,0 +1,4 @@
+Origem: https://github.com/kajisho5/ffmpeg-skill (commit 88e2f42), MIT (LICENSE ao lado).
+Vendorizado (25/10/2027): só scripts/check.py, export.py, fit.py e o que eles importam (_common/, _platforms.py, _contract.py). Sem alteração.
+SkillSpector --no-llm: 100/DO_NOT_INSTALL pelo score, mas os 4 HIGH são falso positivo (env para ASR local, texto 'no warning', 'sudo' numa dica de instalação); sem rede no código.
+Uso: reference/entrega-plataforma.md.

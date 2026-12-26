@@ -1,0 +1,35 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "zoom-through",
+  "duracao": 3.4,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "corte": 1.6
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 3.4
+    }
+  },
+  "ponto_a": "peito",
+  "ponto_b": "peito",
+  "brilho": true,
+  "escala": 3.4,
+  "ida": 0.3,
+  "volta": 0.34,
+  "semente": 11,
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T.corte": "o tempo do corte seco dentro da cena (na pausa entre palavras). com imagem dos dois lados do corte e fala depois para o pouso respirar",
+    "midia.bruto": "corte.mp4; de = início da cena no corte, de modo que o corte do vídeo caia em T.corte",
+    "ponto_a / ponto_b": "ponto do mergulho no plano A e de saída no plano B: peito · barriga · ombro_esq · ombro_dir ou [x, y]. Roupa escura e lisa; nunca pele, mão ou estampa",
+    "brilho": "true = um brilho fino da cor de destaque no centro do mergulho (e uns riscos nela)",
+    "escala / ida / volta": "quanto entra, tempo da ida e da saída (s): ajuste medindo na folha",
+    "ritmo": "opcional: tempos dos movimentos (s) que a folha pedir para mudar; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

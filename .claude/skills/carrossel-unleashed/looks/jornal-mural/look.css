@@ -1,0 +1,61 @@
+/* BLACK UNLEASHED · carrossel-unleashed · look K5 jornal-mural · código original */
+.look-jornal-mural{--m:72px;--tinta:var(--paper-ink);--acento:var(--destaque-claro);--quad:54px}
+.look-jornal-mural .slide{color:var(--tinta);font-family:"Inter",sans-serif;background-color:var(--paper);
+  background-image:linear-gradient(color-mix(in srgb,var(--tinta) 9%,transparent) 1.5px,transparent 1.5px),
+    linear-gradient(90deg,color-mix(in srgb,var(--tinta) 9%,transparent) 1.5px,transparent 1.5px);
+  background-size:var(--quad) var(--quad);background-position:-1px -1px}
+
+/* cabeçalho de jornal: fio duplo, @ e a edição */
+.k5-cabeca{position:absolute;left:var(--m);right:var(--m);top:56px;padding-bottom:14px;display:flex;justify-content:space-between;align-items:flex-end;
+  border-bottom:6px double var(--tinta);font:700 24px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.k5-rotulo{display:inline-block;background:var(--tinta);color:var(--paper);padding:6px 14px;font:800 26px "Inter",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+
+.k5-titulo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:150px;line-height:.93;letter-spacing:-.045em;
+  font-variation-settings:"wdth" 100,"opsz" 96;text-transform:none}
+.k5-titulo .k5-l1{color:var(--tinta)}
+.k5-titulo .k5-l2{color:var(--acento)}
+.k5-titulo .dq{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.08em}
+
+.k5-z-titulo{left:var(--m);right:var(--m);top:160px;height:560px;justify-content:flex-start}
+.k5-z-cartao{left:110px;right:110px;top:760px;height:430px;justify-content:center;align-items:flex-start;overflow:visible}
+.k5-z-cartao .fig-cartao-print{position:relative;width:auto;max-width:100%}
+.k5-cartao-txt{font:500 38px/1.36 "Inter",sans-serif;color:#f2f2f2}
+.look-jornal-mural .fig-cartao-print{--fig-print:color-mix(in srgb,var(--bg) 92%,#000)}
+
+.k5-rodape{position:absolute;left:var(--m);right:var(--m);bottom:52px;display:flex;justify-content:space-between;align-items:center;
+  font:600 24px "JetBrains Mono",monospace;letter-spacing:.06em;border-top:2px solid var(--tinta);padding-top:14px}
+
+/* capa: título enorme */
+.tipo-capa .k5-titulo{font-size:178px}
+.tipo-capa .k5-z-titulo{height:620px}
+.tipo-capa .k5-z-cartao{top:820px;height:360px}
+
+/* lista: cartões escuros empilhados, cada um com um giro */
+.k5-z-itens{left:var(--m);right:var(--m);top:560px;height:640px;justify-content:center;gap:26px;overflow:visible}
+.tipo-lista .k5-z-titulo{height:380px}
+.tipo-lista .k5-titulo{font-size:120px}
+.k5-item{background:color-mix(in srgb,var(--bg) 92%,#000);color:#f4f4f4;padding:26px 32px;border-radius:16px;display:flex;gap:24px;align-items:baseline;
+  box-shadow:0 22px 40px -18px rgba(0,0,0,.5)}
+.k5-item:nth-child(odd){transform:rotate(-1.2deg);margin-right:60px}
+.k5-item:nth-child(even){transform:rotate(1deg);margin-left:60px}
+.k5-item-n{font:800 46px "Bricolage Grotesque",sans-serif;color:var(--destaque)}
+.k5-item .item-txt{font:600 40px/1.22 "Inter",sans-serif}
+
+/* número */
+.k5-numero{font:800 360px/.82 "Bricolage Grotesque",sans-serif;letter-spacing:-.06em;color:var(--acento);white-space:nowrap}
+.k5-z-numero{left:var(--m);right:var(--m);top:170px;height:360px;justify-content:flex-end}
+.tipo-numero .k5-z-titulo{top:560px;height:300px}
+.tipo-numero .k5-titulo{font-size:92px}
+.tipo-numero .k5-z-cartao{top:890px;height:300px}
+
+/* frase: o cartão é a frase, como um print de post */
+.tipo-frase .k5-z-cartao{top:200px;height:1000px;left:90px;right:90px}
+.k5-frase{font:800 92px/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;color:#fafafa}
+.k5-frase .dq{color:var(--destaque);font-style:normal}
+
+/* cta */
+.k5-chamada{background:var(--acento);color:var(--paper);font:800 64px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;padding:22px 38px;
+  transform:rotate(-2deg);display:inline-block;max-width:100%}
+.k5-z-cta{left:var(--m);right:var(--m);top:760px;height:420px;justify-content:center;gap:30px;overflow:visible}
+.k5-apoio{font:600 40px/1.3 "Inter",sans-serif;color:var(--tinta)}
+.look-jornal-mural .fig-fita{z-index:30;background:color-mix(in srgb,var(--destaque) 62%,transparent)!important;mix-blend-mode:multiply}

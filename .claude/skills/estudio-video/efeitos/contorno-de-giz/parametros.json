@@ -1,0 +1,72 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "contorno-de-giz",
+  "duracao": 5.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "contorna": 0.4,
+    "r1": 1.9,
+    "r2": 2.8,
+    "r3": 3.2,
+    "some": 4.6
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    }
+  },
+  "incluir_json": {
+    "giz": "$P/pecas/contorno/<id>/giz.json"
+  },
+  "rabiscos": [
+    { "palavra": "r1", "rabisco": "seta" },
+    { "palavra": "r2", "rabisco": "lampada" },
+    { "palavra": "r3", "rabisco": "cifrao" }
+  ],
+  "cor": { "contorno": "ink", "rabiscos": "destaque" },
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §37, Riscos (espaço, recorte) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto", "medio"],
+      "olhar": ["close"]
+    },
+    "camera": {
+      "entra": ["parada", "balanca"],
+      "olhar": ["anda"]
+    },
+    "parede": {
+      "lados": ["acima", "esq", "dir"],
+      "minimo": 1,
+      "sem": "FORA"
+    },
+    "recorte": true,
+    "material": ["as palavras que ganham rabisco, tiradas da fala (e o rabisco de cada uma)"],
+    "motivos": {
+      "rosto": "sem rosto: o espaço livre é medido pela própria pessoa no recorte",
+      "enquadramento:close": "close: sobra pouco espaço livre; os rabiscos caem fora ou ficam pequenos",
+      "enquadramento:colado": "rosto ocupando a tela: não há espaço para o rabisco",
+      "camera:anda": "câmera andando: o contorno acompanha, mas o recorte treme e o giz pula entre quadros",
+      "parede": "nenhum espaço livre ao lado nem acima: os rabiscos caem fora, fica só o contorno",
+      "recorte:tremido": "contorno que pula entre quadros: não entra (o pré-render avisa 'pula')"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: contorna (o giz começa a desenhar em volta da pessoa), uma chave por rabisco (a palavra que o dispara; o nome é livre, o mesmo de rabiscos[].palavra) e some (o giz some, contorno e rabiscos). contorna e some obrigatórias",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte",
+    "incluir_json.giz": "o contorno pré-renderizado: `$PY _base/giz_prerender.py $P/pecas/recorte/<id>/pessoa.webm --saida $P/pecas/contorno/<id>/giz.json --dur <duracao>`. O recorte vem de `$PY scripts/recorte_cena.py $P --cena <id>`. O montador cola o conteúdo em P.giz. O pré-render é determinístico (semente fixa): refazer dá o mesmo arquivo",
+    "rabiscos": "lista { palavra: chave de T, rabisco: seta · seta-curva · estrela · coracao · lampada · cifrao · circulo · raio · check · x · espiral · sublinhado · exclamacao · interrogacao, lado?: dir | esq (padrão: alterna), cor?: ink · destaque, espelha?: true }. O rabisco só vale se a palavra dita pede aquilo (cifrão para dinheiro, lâmpada para ideia)",
+    "cor": "contorno e rabiscos: nome de cor da marca (ink · destaque · ...)",
+    "tamanhos": "opcional: lados do quadro do rabisco, do maior ao menor, em px (padrão 340, 280, 230, 180)",
+    "rabisco_minimo": "opcional: menor lado aceito em px (padrão 150); abaixo disso o rabisco cai fora com aviso",
+    "rosto": "o trecho da cena no rosto.json",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: desenha, rabisco, fervura, some, larg_contorno, larg_rabisco; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

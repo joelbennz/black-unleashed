@@ -1,0 +1,145 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- neon-na-parede (A frase em neon na parede). Cena cheia 1080 x 1920 com o bruto e o recorte dentro: primeiro e
+     último quadro são o bruto intocado. A frase aparece como tubo de neon na parede ao lado, acima ou no canto da
+     pessoa: na palavra "acende" pisca irregular, falha e acende de vez; aceso, a sala escurece um pouco e a luz do
+     neon tinge a parede em volta. A pessoa (recorte) fica na frente: nem o tubo nem o brilho passam por cima dela.
+     Na palavra "apaga" morre rápido, com um último piscar. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .nn-escuro { background: var(--bg); opacity: 0; }
+    .nn-tinge { opacity: 0; mix-blend-mode: screen; }
+    .nn-placa { position: absolute; text-align: center; white-space: nowrap; }
+    .nn-linha { display: block; }
+    .nn-tubo, .nn-luz { position: absolute; left: 0; top: 0; width: 100%; }
+    .nn-tubo { opacity: 0; color: transparent; -webkit-text-stroke: 2px rgba(var(--ink-rgb), .38); }
+    .nn-luz { opacity: 0; }
+    .nn-letra { font-family: var(--f-apoio), sans-serif; letter-spacing: 0.02em; line-height: 1.12; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-escuro" class="fx-cheio nn-escuro"></div>
+      <div id="__ID__-tinge" class="fx-cheio nn-tinge"></div>
+      <div id="__ID__-placa" class="nn-placa">
+        <div id="__ID__-tubo" class="nn-tubo nn-letra"></div>
+        <div id="__ID__-luz" class="nn-luz nn-letra"></div>
+      </div>
+      <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    // pisca = [aceso, apagado, aceso, apagado, ...] em segundos, a partir da palavra "acende" (irregular de propósito).
+    const RITMO = Object.assign({ pisca: [0.05, 0.09, 0.04, 0.2, 0.08, 0.06], firma: 0.18, escurece: 0.3, morre: [0.05, 0.07, 0.04], some: 0.22 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+    const destaque = M.cores.destaque;
+
+    // ---------- texto em 1 ou 2 linhas (até 4 palavras) ----------
+    const palavras = String(P.frase || "").trim().split(/\s+/).filter(Boolean);
+    if (!palavras.length) throw new Error("neon-na-parede: sem frase");
+    if (palavras.length > 4) console.warn(`neon-na-parede: a frase tem ${palavras.length} palavras (o ESPEC pede até 4)`);
+    const umaLinha = [palavras.join(" ")];
+    let duas = umaLinha;
+    if (palavras.length > 1) {
+      let melhor = null;
+      for (let i = 1; i < palavras.length; i++) {
+        const a = palavras.slice(0, i).join(" "), b = palavras.slice(i).join(" ");
+        if (!melhor || Math.max(a.length, b.length) < melhor[0]) melhor = [Math.max(a.length, b.length), [a, b]];
+      }
+      duas = melhor[1];
+    }
+    const LETRA = 0.56, LH = 1.12;                                    // largura média da letra e entrelinha, em corpos
+    const corpoPara = (linhas, w, h) => Math.floor(Math.min(P.tamanho || 150, w / (Math.max(...linhas.map((l) => l.length)) * LETRA), h / (linhas.length * LH)));
+
+    // ---------- onde o neon mora: ao lado, acima ou no canto, fora da pessoa (o maior corpo vence) ----------
+    // A pessoa é estimada pela caixa do rosto (cabeça e ombros); a parede é o que sobra dentro da zona segura.
+    const folga = 40;
+    const ombros = R.queixo + 0.35 * R.h;
+    const lugares = {
+      acima: [Z.x0, Z.y0, Z.x1, R.topo - folga],
+      esq: [Z.x0, Z.y0, R.zona[0] - folga, ombros],
+      dir: [R.zona[2] + folga, Z.y0, Z.x1, ombros],
+      // canto: o alto da tela ao lado do alto da cabeça, fora da caixa do rosto (o cabelo pode passar na frente)
+      canto_esq: [Z.x0, Z.y0, R.x - folga, R.y + 0.2 * R.h],
+      canto_dir: [R.x + R.w + folga, Z.y0, Z.x1, R.y + 0.2 * R.h],
+    };
+    const opcoes = [];
+    Object.entries(lugares).forEach(([k, r]) => {
+      const w = r[2] - r[0], h = r[3] - r[1];
+      if (w < 120 || h < 60) return;
+      [umaLinha, duas].forEach((linhas) => opcoes.push({ k, r, linhas, corpo: corpoPara(linhas, w, h) }));
+    });
+    let escolha = null;
+    if (P.lugar && P.lugar !== "auto") escolha = opcoes.filter((o) => o.k === P.lugar).sort((a, b) => b.corpo - a.corpo)[0];
+    if (P.area) {
+      const r = P.area;
+      escolha = [umaLinha, duas].map((linhas) => ({ k: "area", r, linhas, corpo: corpoPara(linhas, r[2] - r[0], r[3] - r[1]) })).sort((a, b) => b.corpo - a.corpo)[0];
+    }
+    if (!escolha) escolha = opcoes.sort((a, b) => b.corpo - a.corpo)[0];
+    if (!escolha) throw new Error("neon-na-parede: sem parede livre ao lado nem acima da pessoa: o efeito não entra");
+    const MIN = P.corpo_minimo || 64;
+    if (escolha.corpo < MIN) console.warn(`neon-na-parede: pouca parede livre (corpo ${escolha.corpo} px em ${escolha.k}): o efeito não deveria entrar`);
+    const { r, linhas, corpo } = escolha;
+    const largTexto = Math.min(r[2] - r[0], Math.max(...linhas.map((l) => l.length)) * LETRA * corpo * 1.08);
+    const altTexto = linhas.length * LH * corpo;
+    // no canto e ao lado, o neon encosta na parede do lado de fora (longe da pessoa); acima, fica centrado na cabeça
+    const encosta = { esq: "esq", canto_esq: "esq", dir: "dir", canto_dir: "dir" }[escolha.k];
+    let x0 = encosta === "esq" ? r[0] : encosta === "dir" ? r[2] - largTexto : FX.prende(R.cx - largTexto / 2, r[0], r[2] - largTexto);
+    const y0 = Math.round(r[1] + Math.max(0, (r[3] - r[1] - altTexto) / 2));
+    const placa = FX.$(`#${ID}-placa`);
+    Object.assign(placa.style, { left: Math.round(x0) + "px", top: y0 + "px", width: Math.round(largTexto) + "px", height: Math.ceil(altTexto) + "px" });
+    const html = linhas.map((l) => `<span class="nn-linha">${FX.esc(l)}</span>`).join("");
+    const tubo = FX.$(`#${ID}-tubo`), luz = FX.$(`#${ID}-luz`);
+    [tubo, luz].forEach((el) => { el.innerHTML = html; Object.assign(el.style, { fontSize: corpo + "px", fontWeight: P.peso || 400 }); });
+    // tubo aceso: miolo claro + o vidro na cor de destaque + halo em camadas (luz, não tinta chapada)
+    const miolo = FX.mistura(destaque, M.cores.ink, 0.55);
+    Object.assign(luz.style, {
+      color: miolo, webkitTextStroke: `${Math.max(1.5, corpo * 0.018).toFixed(1)}px ${destaque}`,
+      textShadow: [`0 0 ${Math.round(corpo * 0.04)}px ${FX.rgba(destaque, 1)}`, `0 0 ${Math.round(corpo * 0.12)}px ${FX.rgba(destaque, 0.9)}`,
+        `0 0 ${Math.round(corpo * 0.3)}px ${FX.rgba(destaque, 0.7)}`, `0 0 ${Math.round(corpo * 0.7)}px ${FX.rgba(destaque, 0.45)}`].join(", "),
+    });
+    // a luz do neon na parede: uma mancha larga em volta da placa, na cor de destaque, por baixo da pessoa
+    const cxp = x0 + largTexto / 2, cyp = y0 + altTexto / 2;
+    FX.$(`#${ID}-tinge`).style.background = `radial-gradient(${Math.round(largTexto * 0.95)}px ${Math.round(altTexto * 1.6 + corpo)}px at ${Math.round(cxp)}px ${Math.round(cyp)}px, ${FX.rgba(destaque, 0.42)}, ${FX.rgba(destaque, 0.12)} 55%, ${FX.rgba(destaque, 0)} 100%)`;
+    FX.CENA.dataset.neon = `${escolha.k}, ${linhas.length} linha(s), ${corpo} px`;
+
+    // ---------- tempos presos à palavra ----------
+    const tA = FX.nP("acende"), tP = FX.nP("apaga");
+    const rec = FX.$(`#${ID}-rec`), escuro = FX.$(`#${ID}-escuro`), tinge = FX.$(`#${ID}-tinge`);
+    tl.set(rec, { opacity: 0 }, 0);
+    tl.set(rec, { opacity: 1 }, tA);
+    tl.fromTo(tubo, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "power1.out" }, tA);       // o vidro apagado aparece
+    // pisca irregular: aceso / apagado, depois firma
+    let t = tA;
+    RITMO.pisca.forEach((d, i) => {
+      const aceso = i % 2 === 0;
+      tl.set(luz, { opacity: aceso ? 0.85 : 0 }, t);
+      tl.set(tinge, { opacity: aceso ? 0.35 : 0 }, t);
+      t += d;
+    });
+    const tFirme = t;
+    tl.fromTo(luz, { opacity: 0 }, { opacity: 1, duration: RITMO.firma, ease: "power2.out", immediateRender: false }, tFirme);
+    tl.fromTo(tinge, { opacity: 0 }, { opacity: 1, duration: RITMO.firma, ease: "power2.out", immediateRender: false }, tFirme);
+    tl.fromTo(escuro, { opacity: 0 }, { opacity: P.escurece != null ? P.escurece : 0.32, duration: RITMO.escurece, ease: "power2.out" }, tFirme);
+    // apaga: morre rápido com um último piscar
+    let u = tP;
+    RITMO.morre.forEach((d, i) => {
+      tl.set(luz, { opacity: i % 2 === 0 ? 0 : 0.7 }, u);
+      tl.set(tinge, { opacity: i % 2 === 0 ? 0 : 0.3 }, u);
+      u += d;
+    });
+    tl.set([luz, tinge], { opacity: 0 }, u);
+    tl.to(escuro, { opacity: 0, duration: RITMO.some, ease: "power2.inOut" }, tP);
+    tl.to(tubo, { opacity: 0, duration: RITMO.some, ease: "power1.in" }, u);
+    tl.set(rec, { opacity: 0 }, u + RITMO.some);
+    const leitura = 0.5 + 0.3 * palavras.length;
+    if (tP - tFirme < leitura) console.warn(`neon-na-parede: aceso por ${(tP - tFirme).toFixed(2)} s (leitura pede ${leitura.toFixed(2)} s)`);
+    if (u + RITMO.some > DUR) console.warn("neon-na-parede: o neon não apaga antes do fim da cena");
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

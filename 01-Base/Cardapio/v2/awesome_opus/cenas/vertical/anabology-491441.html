@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,sg=M.seg,u=x=>x*S;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const SF=M.safe,L=SF.left,R=W-SF.right,TP=SF.top,BT=H-SF.bottom,AW=R-L,AH=BT-TP,CX=(L+R)/2,CY=(TP+BT)/2; // área segura 9:16
+const F="'Helvetica Neue',Arial,sans-serif",SE="Georgia,serif",MO="ui-monospace,Menlo,monospace",IM="Impact,'Arial Narrow Bold',sans-serif";
+const DUR=8;
+// texto que encolhe para caber em mx (padrão: largura segura)
+const txt=(s,x,y,px,col,w=700,fam=F,al="center",mx=AW)=>{let p=u(px);g.font=w+" "+p+"px "+fam;const m=g.measureText(s).width;if(m>mx){p*=mx/m;g.font=w+" "+p+"px "+fam}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y);return p};
+const rr=(x,y,w,h,r,fill,st,lw)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)));if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||1;g.stroke()}};
+const circ=(x,y,r,fill,st,lw)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,7);if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||1;g.stroke()}};
+const win=(t,a,b,f=0.25)=>t<a||t>b?0:Math.min(sg(t,a,a+f),1-sg(t,b-f,b));
+const LY=['#38336a','#6a3f78','#a24f72','#d4727a','#ec9e83','#f2c9a0'];
+const words=[[0.2,2.8,'cada dia',1],[2.8,5.2,'mais rápido',2],[5.2,8.1,'singularidade',3]];
+function render(t){
+ const tr=M.step(t,12),jx=(i,k)=>(M.hash(i,tr,k)-0.5)*u(5);
+ const chorus=E.inOutCubic(sg(t,5.0,5.8));
+ g.fillStyle='#f4ead8';g.fillRect(0,0,W,H);
+ // camadas de papel recortado (ondas) que sobem no refrão
+ for(let i=5;i>=0;i--){
+  const base=H*0.98-i*u(200)-chorus*u(150)*(1+i*0.15)-E.outCubic(sg(t,0,1.2))*0, sp=0.6+i*0.25;
+  g.save();g.translate(jx(i,1),jx(i,2));
+  g.beginPath();g.moveTo(0,H+20);
+  for(let x=0;x<=W+10;x+=10)g.lineTo(x,base+Math.sin(x*0.009*(1+i*0.3)+t*sp+i*2)*u(26+i*8)+Math.sin(x*0.03+t*sp*1.7)*u(6));
+  g.lineTo(W,H+20);g.closePath();
+  g.shadowColor='rgba(40,20,40,.35)';g.shadowBlur=u(24);g.shadowOffsetY=u(-8);g.fillStyle=LY[i];g.fill();g.restore();
+ }
+ g.shadowColor='transparent';
+ // curva exponencial (acelera)
+ const p=sg(t,0.3,7.4);
+ g.strokeStyle='#fff8ea';g.lineWidth=u(14);g.lineCap='round';g.lineJoin='round';g.beginPath();
+ for(let k=0;k<=60;k++){const q=k/60*p,x=L+u(20)+q*(AW-u(40)),y=BT-u(40)-Math.pow(q,3.2)*u(760);k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+ const qx=L+u(20)+p*(AW-u(40)),qy=BT-u(40)-Math.pow(p,3.2)*u(760);circ(qx,qy,u(26),'#fff');
+ // papéis voando (mais no refrão)
+ const nP=10+Math.floor(chorus*12);
+ for(let i=0;i<nP;i++){const r1=M.hash(i,1,3),r2=M.hash(i,2,3),tt=M.loop(t*0.2*(0.6+r1)+r2,1);
+  g.save();g.translate(L+u(30)+(AW-u(60))*tt+jx(i,3),TP+u(380)+u(380)*r1+Math.sin(t*2+i)*u(24));g.rotate(t*(r2-0.5)*3+i);
+  g.fillStyle=['#fff8ea','#f2c9a0'][i%2];g.globalAlpha=0.92;g.fillRect(-u(18),-u(25),u(36),u(50));g.restore()}
+ g.globalAlpha=1;
+ // cartão de papel com a palavra-chave do verso
+ words.forEach(([a,b,s,v])=>{const k=win(t,a,b,0.35);if(k<=0)return;const inn=E.outCubic(sg(t,a,a+0.5));
+  g.save();g.globalAlpha=k;g.translate(CX+jx(v,5),TP+u(150)+(1-inn)*u(-60)+jx(v,6));g.rotate((v%2?-1:1)*0.02+jx(v,7)*0.002);
+  g.shadowColor='rgba(40,20,40,.35)';g.shadowBlur=u(26);g.shadowOffsetY=u(10);rr(-AW/2+u(14),-u(110),AW-u(28),u(220),u(18),'#fff8ea');g.shadowColor='transparent';
+  txt(s,0,u(-20),130,'#3a2547',800,SE,'center',AW-u(80));
+  txt('♪ verso '+v+' de 3',0,u(78),34,'#8a6a7a',600,MO);
+  g.restore()});
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

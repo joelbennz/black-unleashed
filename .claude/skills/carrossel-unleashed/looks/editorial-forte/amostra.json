@@ -1,0 +1,23 @@
+{
+ "titulo_do_post": "amostra editorial-forte",
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "o seu cliente não lê, ele escaneia",
+   "destaque": "escaneia",
+   "foto": "@cliente"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "clareza vende mais que criatividade",
+   "destaque": "clareza",
+   "apoio": "Diga o que é, para quem é e o que muda."
+  },
+  {
+   "tipo": "cta",
+   "titulo": "salva para usar na próxima peça",
+   "destaque": "salva",
+   "chamada": "segue o perfil"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"/><title>Lista · você já tem tudo</title></head>
+<body>
+<template id="tm-lista2-template">
+<style>
+@font-face{font-family:Montserrat;src:url("assets/fonts/Montserrat.ttf") format("truetype");font-weight:100 900;font-display:block}
+@font-face{font-family:"JetBrains Mono";src:url("assets/fonts/JetBrainsMono.ttf") format("truetype");font-weight:100 800;font-display:block}
+#tm-lista2-root{position:absolute;inset:0;overflow:hidden;font-family:Montserrat;color:#fff}
+#tm-lista2-root .grad{background:linear-gradient(100deg,#FFC351,#FF4B29 45%,#FF0296);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+#tm-lista2-root .bgdark{position:absolute;inset:0;background:#0c0c0c;opacity:0}
+#tm-lista2-root .bgdark i{position:absolute;inset:0;background:radial-gradient(60% 35% at 15% 8%,rgba(255,75,41,.22),rgba(12,12,12,0) 70%),radial-gradient(60% 35% at 90% 95%,rgba(53,98,221,.25),rgba(12,12,12,0) 70%)}
+#tm-lista2-root .big{position:absolute;left:140px;width:800px;text-align:center;font-weight:900;line-height:1.02;letter-spacing:-1px;
+  text-shadow:0 8px 30px rgba(0,0,0,.55);opacity:0}
+#tm-lista2-root .chip{position:absolute;font-family:"JetBrains Mono";font-weight:700;opacity:0}
+
+.tm-lista2-item{position:absolute;left:160px;width:760px;height:150px;border-radius:26px;background:rgba(24,24,24,.94);
+  box-shadow:0 0 0 2px rgba(255,255,255,.07),0 16px 40px rgba(0,0,0,.45);opacity:0}
+.tm-lista2-n{position:absolute;left:26px;top:31px;width:88px;height:88px;border-radius:22px;font-family:"JetBrains Mono";font-weight:800;font-size:44px;
+  line-height:88px;text-align:center;color:#fff;background:linear-gradient(135deg,#FFC351,#FF4B29,#FF0296,#3562DD)}
+.tm-lista2-t{position:absolute;left:140px;right:24px;top:0;bottom:0;display:flex;align-items:center;font-weight:800;font-size:44px;line-height:1.1}
+
+#tm-lista2-all{top:790px;font-size:70px}
+
+</style>
+<div id="tm-lista2-root" data-composition-id="tm-lista2" data-width="1080" data-height="1920" data-duration="5.2">
+  <div class="bgdark"><i></i></div>
+  <div id="tm-lista2-i0" class="tm-lista2-item" style="top:250px"><div class="tm-lista2-n">✓</div><div class="tm-lista2-t"><div>Como você vende</div></div></div>
+  <div id="tm-lista2-i1" class="tm-lista2-item" style="top:426px"><div class="tm-lista2-n">✓</div><div class="tm-lista2-t"><div>A sua estratégia</div></div></div>
+  <div id="tm-lista2-i2" class="tm-lista2-item" style="top:602px"><div class="tm-lista2-n">✓</div><div class="tm-lista2-t"><div>Como você gostaria</div></div></div>
+  <div id="tm-lista2-all" class="big">VOCÊ JÁ TEM <span class="grad">TUDO</span></div>
+</div>
+<script>
+(function () {
+  const ID = "tm-lista2";
+  const C = Object.assign({ words: [], duration: 5.2 }, (window.__scenes || {})[ID] || {});
+  const DUR = C.duration;
+  const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  // Scene time of a spoken word (first match at or after `after`), falling back to the measured cut time.
+  const at = (txt, standard, after = 0) => { const a = norm(txt), w = (C.words || []).find((x) => x.t >= after - 1e-3 && norm(x.text).startsWith(a)); return w ? w.t : standard; };
+  const $ = (s) => document.querySelector(s);
+  const tl = gsap.timeline({ paused: true });
+  const CL = C.frame ? Math.max(0, C.frame.closedAt || 0) : 0;
+  const BG = document.querySelector("#tm-lista2-root .bgdark");
+  if (BG) {
+    if (C.frame && C.frame.box) {
+      const [fx, fy, fw, fh] = C.frame.box, r = 40;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='1920'><rect width='1080' height='1920' fill='white'/><rect x='${fx + 2}' y='${fy + 2}' width='${fw - 4}' height='${fh - 4}' rx='${r}' fill='black'/></svg>`;
+      const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+      Object.assign(BG.style, { webkitMaskImage: url, maskImage: url, maskMode: "luminance", webkitMaskSize: "1080px 1920px", maskSize: "1080px 1920px" });
+    }
+    tl.to(BG, { opacity: 1, duration: Math.max(0.2, CL * 0.8), ease: "power1.inOut" }, 0);
+  }
+  tl.fromTo("#tm-lista2-i0", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, Math.max(CL + 0.05 + 0 * 0.25, at('explicar', 0.45) - 0.12));
+  tl.fromTo("#tm-lista2-i1", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, Math.max(CL + 0.05 + 1 * 0.25, at('estrategia', 2.1) - 0.12));
+  tl.fromTo("#tm-lista2-i2", { opacity: 0, y: 40, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, Math.max(CL + 0.05 + 2 * 0.25, at('gostaria', 3.06) - 0.12));
+  tl.fromTo("#tm-lista2-all", { opacity: 0, y: 30, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, Math.min(DUR - 0.7, at("ja", 3.71, 3.3) - 0.1));
+
+  tl.to("#tm-lista2-root", { opacity: 0, duration: 0.2, ease: "power1.in" }, DUR - 0.2);
+  const imgs = [...document.querySelectorAll("#tm-lista2-root img")];
+  if (imgs.length) ((window.__hf = window.__hf || {}).buildReady = window.__hf.buildReady || {})[ID] = Promise.all(imgs.map((im) => im.decode().catch(() => console.error(`[${ID}] could not open image ${im.src}`))));
+  window.__timelines["tm-lista2"] = tl;
+})();
+</script>
+</template>
+</body></html>

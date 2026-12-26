@@ -1,0 +1,57 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- pilha-de-palavras (As coisas que você citou caem com peso). Sobreposição 1080 x 1920 com alfa, sem recorte.
+     Cada coisa citada cai do alto como um bloco sólido com a palavra escrita, bate de raspão na cabeça, quicando pouco,
+     e assenta numa linha (a dos ombros) com peso; na palavra do sopro todos saem soprados para o lado.
+     A física (gravidade, colisão de caixas, atrito; a cabeça como obstáculo vindo do rastro do rosto) é nossa e roda
+     em Python ANTES do render, com semente fixa (_base/pilha_fisica.py): P.simulacao traz as posições quadro a quadro.
+     Aqui o HyperFrames só lê a lista. Mesma entrada = mesmo resultado em qualquer rodada. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .pp-bloco { position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; opacity: 0;
+      white-space: nowrap; line-height: 1; border-radius: var(--raio); transform-origin: 50% 50%;
+      font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo);
+      box-shadow: 0 12px 26px rgba(var(--bg-rgb), .55), inset 0 -7px 0 rgba(var(--bg-rgb), .28); }
+    .pp-bloco.pp-a { background: var(--panel); color: var(--ink); border: var(--fio) solid var(--line2); }
+    .pp-bloco.pp-b { background: var(--destaque); color: var(--bg); border: var(--fio) solid rgba(var(--bg-rgb), .25); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    // A física tem os próprios números em _base/pilha_fisica.py (gravidade, atrito, quique); aqui só o fecho.
+    const RITMO = Object.assign({ fecha: 0.2 }, P.ritmo);
+    const S = P.simulacao;
+    if (!S || !S.blocos || !S.blocos.length) throw new Error("pilha-de-palavras: sem P.simulacao (o montador roda _base/pilha_fisica.py; rode-o antes se montar à mão)");
+    const FPS = S.fps || 30;
+    const rel = S.relatorio || {};
+    if (rel.toca_olhos_boca) console.warn(`pilha-de-palavras: ${rel.toca_olhos_boca} bloco(s) assentam sobre olhos ou boca`);
+    if (rel.fora_da_zona) console.warn(`pilha-de-palavras: ${rel.fora_da_zona} bloco(s) assentam fora da zona segura`);
+    if (rel.assentou === false) console.warn("pilha-de-palavras: algum bloco não assentou na linha antes do sopro (confira a folha)");
+    if (rel.saiu_do_quadro === false) console.warn("pilha-de-palavras: nem todos os blocos saem do quadro antes do fim (o fecho esmaece o resto)");
+    const fim = DUR - 1 / FPS;
+    S.blocos.forEach((b, k) => {
+      const el = FX.cria("div", "pp-bloco " + (b.cor ? "pp-b" : "pp-a"), FX.esc(b.texto));
+      el.id = `${ID}-b${k}`;
+      Object.assign(el.style, { width: b.w + "px", height: b.h + "px", marginLeft: (-b.w / 2) + "px", marginTop: (-b.h / 2) + "px", fontSize: S.fs + "px" });
+      const n = b.q.length;
+      tl.set(el, { opacity: 1, x: b.q[0][0], y: b.q[0][1], rotation: b.q[0][2] }, b.i0 / FPS);
+      let u = null;
+      b.q.forEach((p, j) => {
+        if (u && p[0] === u[0] && p[1] === u[1] && p[2] === u[2]) return;       // parado: não repete
+        tl.set(el, { x: p[0], y: p[1], rotation: p[2] }, (b.i0 + j) / FPS);
+        u = p;
+      });
+      const tUlt = (b.i0 + n) / FPS;                                           // um quadro depois do último ponto
+      if (tUlt < DUR - 0.001) tl.set(el, { opacity: 0 }, tUlt);                // saiu do quadro: some
+      else tl.to(el, { opacity: 0, duration: RITMO.fecha, ease: "power2.in" }, Math.max(0, DUR - RITMO.fecha - 1 / FPS));   // ainda na tela: esmaece
+    });
+    FX.CENA.dataset.pilha = `${S.blocos.length} blocos, corpo ${S.fs}px, linha em y ${S.chao}`;
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

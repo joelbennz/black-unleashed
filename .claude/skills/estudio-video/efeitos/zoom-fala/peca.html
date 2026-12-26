@@ -1,0 +1,42 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- zoom-fala (punch-in). Cena cheia 1080 x 1920 com o bruto dentro. Por trecho, a imagem da pessoa aproxima
+     (z 1,04 a 1,2) centrada no rosto, num corte seco no início da palavra (ou num empurrão curto, se pedido).
+     Primeiro e último quadro = bruto em z 1 (ou no z do primeiro/último trecho, se ele encosta na borda). -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .zf-palco { position: absolute; inset: 0; overflow: hidden; background: var(--bg); }
+    .zf-palco video { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 540px 850px; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920">
+    <div id="__ID__-cena" class="fx-cena">
+      <div class="zf-palco">
+        <video id="__ID__-bruto" class="clip" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ empurrao: 0.18 }, P.ritmo || {});
+    const v = document.getElementById("__ID__-bruto");
+    // Centro do zoom: o rosto (P.centro = [x, y] em px do quadro), para a cara não sair do quadro ao aproximar.
+    const [cx, cy] = P.centro || [540, 850];
+    v.style.transformOrigin = `${cx}px ${cy}px`;
+    const limita = (z) => Math.min(Math.max(z, 1), P.z_max || 1.2);
+    // Trechos: [{de: chave de T, ate: chave de T, z, modo: "seco" | "empurrao"}]; entre trechos, z 1.
+    tl.set(v, { scale: 1 }, 0);
+    (P.trechos || []).forEach((tr) => {
+      const a = typeof tr.de === "number" ? tr.de : T[tr.de];
+      const b = typeof tr.ate === "number" ? tr.ate : (tr.ate in T ? T[tr.ate] : DUR);
+      const z = limita(tr.z || 1.08);
+      const ta = Math.max(0, a - 2 / 30);
+      if (tr.modo === "empurrao") tl.fromTo(v, { scale: 1 }, { scale: z, duration: RITMO.empurrao, ease: "power2.out", immediateRender: false }, ta);
+      else tl.set(v, { scale: z }, ta);
+      if (b < DUR) tl.set(v, { scale: 1 }, b);
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

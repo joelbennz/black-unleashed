@@ -1,0 +1,28 @@
+/* BLACK UNLEASHED · carrossel-unleashed · código original
+   Base comum a todos os looks: página 1080x1350, caixas que medem o texto, grão, peças de canto. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--bg)}
+body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;font-kerning:normal;
+  font-feature-settings:"kern","liga";hyphens:manual;overflow-wrap:normal;word-break:normal}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;isolation:isolate}
+
+/* caixa que mede: o texto de dentro encolhe até o mínimo; se não couber, o motor avisa */
+[data-zona]{position:absolute;overflow:visible;display:flex;flex-direction:column}
+[data-fit]{display:block;max-width:100%}
+.titulo,.apoio,.item-txt{text-wrap:balance}
+.apoio,.item-txt{text-wrap:pretty}
+
+/* foto do cliente de ponta a ponta */
+.foto-cheia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.camada{position:absolute;inset:0;pointer-events:none}
+
+/* grão leve, gerado (ruído fractal em SVG, nada de imagem de terceiro) */
+.grao::after{content:"";position:absolute;inset:-50%;pointer-events:none;z-index:50;opacity:var(--grao,.10);
+  mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.4 -.2'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  background-size:300px 300px}
+
+/* pedaços de texto */
+em.dq,strong.dq{font-style:inherit;font-weight:inherit}
+.nobr{white-space:nowrap}
+b,strong{font-weight:inherit}

@@ -1,0 +1,83 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "riscados-na-parede",
+  "duracao": 7.5,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "b1": 0.4,
+    "r1": 1.2,
+    "b2": 1.5,
+    "r2": 2.3,
+    "b3": 2.6,
+    "r3": 3.4,
+    "recibos": 4.2,
+    "sai": 6.9
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "recorte": {
+      "src": "$P/pecas/recorte/<id>/pessoa.webm",
+      "de": 0
+    }
+  },
+  "nomes": ["agência", "editor", "copywriter"],
+  "recibos": [
+    { "nome": "agência", "valor": 4000 },
+    { "nome": "editor", "valor": 2500 },
+    { "nome": "copywriter", "valor": 3000 }
+  ],
+  "total": 9500,
+  "moeda": "R$",
+  "lugar": "auto",
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §17, Riscos (espaço, texto) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": ["aberto", "medio"],
+      "olhar": ["close"]
+    },
+    "camera": {
+      "entra": ["parada"],
+      "olhar": ["balanca"]
+    },
+    "parede": {
+      "lados": ["esq", "dir"],
+      "minimo": 1,
+      "sem": "FORA"
+    },
+    "recorte": true,
+    "material": ["os nomes (2 a 5) do que o produto substitui, ditos na fala", "valores dos recibos e o total, só da copy aprovada (opcional)"],
+    "motivos": {
+      "rosto": "sem rosto: a parede livre se mede pela caixa do rosto",
+      "enquadramento:close": "close: pouca parede ao lado; os blocos ficam estreitos ou vão para cima da cabeça",
+      "enquadramento:colado": "rosto ocupando a tela: sem parede ao lado, não entra",
+      "camera:balanca": "câmera na mão: os blocos não acompanham a parede; só entra se balançar pouco",
+      "camera:anda": "câmera andando: os blocos soltam da parede, não entra",
+      "parede": "sem parede livre ao lado da pessoa: não entra",
+      "recorte:tremido": "a borda da pessoa passa na frente dos blocos que caem: é o ponto a olhar no zoom da folha"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: bN = o nome N é dito (o bloco bate), rN = a palavra seguinte (o risco atravessa e o bloco cai). Um par por nome. recibos (opcional) = os recibos empilham e o total conta. sai = o que sobrou some",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "midia.recorte": "src = $P/pecas/recorte/<id>/pessoa.webm, gravado por `$PY scripts/recorte_cena.py $P --cena <id>` (já começa no início da cena: de = 0). MediaPipe; não use o recorte_janela.py (RVM)",
+    "nomes": "2 a 5 nomes curtos, como ditos na fala",
+    "recibos": "opcional: [{nome, valor}] só da copy aprovada (preço inventado é proibido). Sem recibos (ou sem T.recibos), o efeito termina nos riscos",
+    "total": "opcional: o total da copy; sem ele, soma os recibos. O contador nunca passa do valor",
+    "moeda": "texto antes do valor (padrão R$)",
+    "casas": "opcional: casas decimais dos valores (padrão 0)",
+    "rotulo_total": "opcional: o rótulo do total (padrão 'total')",
+    "lugar": "auto (padrão: o lado com mais parede) · esq · dir · acima. Ou area = [x0, y0, x1, y1] para mandar no lugar",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: bate, treme, risca, espera, cai, recibo, conta, some (s); as chaves estão no objeto RITMO do efeito.html"
+  }
+}

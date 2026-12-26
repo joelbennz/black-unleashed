@@ -1,0 +1,39 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "preco-cta",
+  "duracao": 5.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": true
+  },
+  "T": {
+    "rotulo": 0.2,
+    "preco": 0.8,
+    "botao": 2.8,
+    "sai": 4.5
+  },
+  "rotulo": "O valor de hoje",
+  "parcelas": "12x",
+  "moeda": "R$",
+  "valor": "29,70",
+  "a_vista": "",
+  "botao": "QUERO COMEÇAR AGORA",
+  "lugar": "abaixo",
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "rotulo · preco (os dígitos começam a rolar) · a_vista (só se houver à vista) · botao (a seta e o botão) · sai (opcional; sem ela, sai pouco antes do fim)",
+    "rotulo": "o texto pequeno acima do preço, igual à fala ou à copy aprovada (sai em caixa alta)",
+    "parcelas": "o número de parcelas como é dito (ex. 12x). O preço em destaque é SÓ o parcelado",
+    "de": "opcional: false tira o 'de' entre as parcelas e a moeda",
+    "moeda": "padrão R$",
+    "valor": "o valor da parcela como texto, com vírgula (ex. 29,70). Cada dígito rola até o seu número",
+    "a_vista": "opcional, VAZIO por padrão: só entra se a cena pedir (a regra é preço só parcelado em destaque). Quando entra, é a linha pequena inteira (ex. 'ou R$ 297 à vista') e pede a chave a_vista em T",
+    "botao": "o texto do botão, igual ao da página",
+    "lugar": "opcional: abaixo · topo · esq · dir · auto (padrão abaixo: o preço fica abaixo do queixo)",
+    "area": "USO NORMAL: [x0, y0, x1, y1] do layout dividido (a pessoa desce e a peça fica na área de cima). Sem area, a peça se encaixa sozinha fora do rosto",
+    "rosto": "o trecho do rosto.json da cena",
+    "ritmo": "opcional: rotulo, rola, passo, vista, abre, sai, pulso (s)",
+    "escala_min": "opcional: a menor escala aceita (padrão 0,72). Sem lugar livre nessa escala, a peça vai sobre o tronco (abaixo do queixo, acima da legenda), nunca sobre a cabeça; as peças de altura flexível encurtam para caber"
+  }
+}

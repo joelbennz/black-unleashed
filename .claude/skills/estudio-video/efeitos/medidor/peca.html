@@ -1,0 +1,81 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- medidor (Barra de uso / barras comparativas). Sobreposição 1080 x 1920 com alfa. O trilho é desenhado como uma
+     linha que cresce da esquerda; só então o trilho ganha corpo e o líquido enche até o valor, com o número contando.
+     modo "barra": uma barra grande (0 -> N %). modo "comparativo": uma barra por linha, cada uma na sua palavra.
+     Na saída, o líquido escoa de volta e o painel recolhe numa linha, num gesto só. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .md { position: absolute; opacity: 0; }
+    .md-in { position: absolute; inset: 0; padding: 34px 40px; background: rgba(var(--panel-rgb), .94); border: var(--fio) solid var(--line2);
+      border-radius: var(--raio); box-shadow: 0 30px 70px rgba(var(--bg-rgb), .6); transform-origin: 50% 50%; }
+    .md-tit { font: var(--w-rotulo) 26px/1 var(--f-rotulo), monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+    .md-ln { margin-top: 22px; opacity: 0; }
+    .md-r { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+    .md-r b { font: var(--w-apoio) 36px/1.15 var(--f-apoio), sans-serif; color: var(--ink); min-width: 0; }
+    .md-r span { flex: none; font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); font-size: 52px; line-height: 1;
+      color: var(--numero); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .md-tr { position: relative; margin-top: 14px; height: 30px; }
+    .md-fio { position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--destaque);
+      transform-origin: 0 50%; transform: scaleX(0); }
+    .md-corpo { position: absolute; inset: 0; border-radius: 999px; background: rgba(var(--ink-rgb), .12); overflow: hidden; transform: scaleY(.1); opacity: 0; }
+    .md-liq { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 999px; background: var(--deg); transform-origin: 0 50%; transform: scaleX(0); }
+    .md.grande .md-r { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .md.grande .md-r span { font-size: 150px; letter-spacing: var(--ls-titulo); }
+    .md.grande .md-tr { height: 46px; margin-top: 20px; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-md" class="md"><div class="md-in"></div></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ painel: 0.25, fio: 0.32, corpo: 0.16, enche: 0.9, entre: 0.12, sai: 0.4 }, P.ritmo);
+    const LARG = 800;
+    const box = FX.$("#" + ID + "-md"), dentro = box.querySelector(".md-in");
+    const barras = P.barras || [];
+    if (!barras.length) throw new Error("medidor: falta barras[] (rotulo, valor, palavra)");
+    const grande = (P.modo || "barra") === "barra";
+    if (grande) box.classList.add("grande");
+    const un = P.unidade == null ? "%" : P.unidade;
+    const maximo = P.maximo || (un === "%" ? 100 : Math.max(...barras.map((b) => b.valor)));
+    // Casas decimais do jeito que o valor foi dito (24 -> 24; 2,5 -> 2,5).
+    const casas = (v) => (String(v).split(".")[1] || "").length;
+    const fmt = (v, c) => FX.reais(v, c) + (un === "%" ? "%" : un ? " " + un : "");
+    const lista = grande ? barras.slice(0, 1) : barras;
+    dentro.innerHTML = (P.titulo ? `<div class="md-tit">${FX.esc(P.titulo)}</div>` : "") + lista.map((b) =>
+      `<div class="md-ln"><div class="md-r"><b>${FX.esc(b.rotulo || "")}</b><span>${fmt(0, casas(b.valor))}</span></div>
+       <div class="md-tr"><i class="md-fio"></i><div class="md-corpo"><i class="md-liq"></i></div></div></div>`).join("");
+    const altLn = grande ? 46 + 6 + 150 + 20 + 46 : 22 + 42 + 14 + 30;
+    const alt = 68 + (P.titulo ? 36 : 0) + lista.length * altLn - (grande ? 0 : 22) + 22;
+    FX.poe(box, LARG, alt, P.lugar);
+
+    const tE = FX.nP("entra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    tl.set(box, { opacity: 1 }, tE);
+    FX.ft(tl, dentro, { opacity: 0, scaleY: 0.04 }, { opacity: 1, scaleY: 1, duration: RITMO.painel, ease: "power3.out" }, tE);
+    box.querySelectorAll(".md-ln").forEach((el, i) => {
+      const b = lista[i];
+      // A linha começa na sua palavra (no modo barra, logo depois do painel), nunca antes do painel aberto.
+      const t0 = Math.max(tE + RITMO.painel * 0.8, b.palavra != null ? FX.nP(b.palavra) : tE + RITMO.painel + i * RITMO.entre);
+      FX.ft(tl, el, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out" }, t0);
+      FX.ft(tl, el.querySelector(".md-fio"), { scaleX: 0 }, { scaleX: 1, duration: RITMO.fio, ease: "power2.inOut" }, t0 + 0.05);
+      const t1 = t0 + 0.05 + RITMO.fio;
+      FX.ft(tl, el.querySelector(".md-corpo"), { opacity: 0, scaleY: 0.1 }, { opacity: 1, scaleY: 1, duration: RITMO.corpo, ease: "back.out(2)" }, t1);
+      tl.set(el.querySelector(".md-fio"), { opacity: 0 }, t1 + RITMO.corpo);
+      const frac = Math.max(0, Math.min(1, b.valor / maximo));
+      FX.ft(tl, el.querySelector(".md-liq"), { scaleX: 0 }, { scaleX: frac, duration: RITMO.enche, ease: "power2.out" }, t1 + RITMO.corpo * 0.6);
+      const num = el.querySelector(".md-r span"), o = { v: 0 }, c = casas(b.valor);
+      FX.ft(tl, o, { v: 0 }, { v: b.valor, duration: RITMO.enche, ease: "power2.out", onUpdate: () => { num.textContent = fmt(o.v, c); } }, t1 + RITMO.corpo * 0.6);
+    });
+    // Saída: o líquido escoa e o painel recolhe numa linha (conteúdo e caixa juntos).
+    tl.to(box.querySelectorAll(".md-liq"), { scaleX: 0, duration: RITMO.sai * 0.5, ease: "power2.in" }, tS);
+    tl.to(dentro, { scaleY: 0.03, opacity: 0, duration: RITMO.sai * 0.6, ease: "power3.in" }, tS + RITMO.sai * 0.4);
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai + 0.03);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

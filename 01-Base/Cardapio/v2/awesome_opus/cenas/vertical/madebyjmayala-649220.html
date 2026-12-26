@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+const {W,H,S}=M,E=M.ease,sg=M.seg,u=x=>x*S;
+const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const SF=M.safe,L=SF.left,R=W-SF.right,TP=SF.top,BT=H-SF.bottom,AW=R-L,AH=BT-TP,CX=(L+R)/2,CY=(TP+BT)/2; // área segura 9:16
+const F="'Helvetica Neue',Arial,sans-serif",SE="Georgia,serif",MO="ui-monospace,Menlo,monospace",IM="Impact,'Arial Narrow Bold',sans-serif";
+const DUR=8;
+// texto que encolhe para caber em mx (padrão: largura segura)
+const txt=(s,x,y,px,col,w=700,fam=F,al="center",mx=AW)=>{let p=u(px);g.font=w+" "+p+"px "+fam;const m=g.measureText(s).width;if(m>mx){p*=mx/m;g.font=w+" "+p+"px "+fam}g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(s,x,y);return p};
+const rr=(x,y,w,h,r,fill,st,lw)=>{g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.max(0,Math.min(r,w/2,h/2)));if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||1;g.stroke()}};
+const circ=(x,y,r,fill,st,lw)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,7);if(fill){g.fillStyle=fill;g.fill()}if(st){g.strokeStyle=st;g.lineWidth=lw||1;g.stroke()}};
+const win=(t,a,b,f=0.25)=>t<a||t>b?0:Math.min(sg(t,a,a+f),1-sg(t,b-f,b));
+const oe=(t,a,b)=>E.outExpo(sg(t,a,b)),ob=(t,a,b)=>E.outBack(sg(t,a,b));
+const fade=(t,a,b)=>sg(t,a,b)*(1-sg(t,DUR-0.5,DUR));
+const NB=40,CYB=830;
+function render(t){
+ g.fillStyle='#050b14';g.fillRect(0,0,W,H);
+ const gl=g.createRadialGradient(CX,CYB,50,CX,CYB,900);gl.addColorStop(0,'rgba(40,120,150,.22)');gl.addColorStop(1,'rgba(5,11,20,0)');g.fillStyle=gl;g.fillRect(0,0,W,H);
+ // espectro de barras
+ const bw=AW/NB;
+ for(let i=0;i<NB;i++){const x=L+bw*(i+0.5),p=oe(t,0.1+i*0.03,1.3+i*0.03),ph=i*0.35;
+  const h=(380+300*Math.sin(t*2+ph)*Math.cos(t*0.7+i*0.1))*p*0.78;
+  g.fillStyle='hsl('+(170+(i/NB)*160)+',85%,62%)';rr(x-bw*0.34,CYB-h/2,bw*0.68,h,bw*0.34,g.fillStyle)}
+ // duas senoides que se cruzam
+ const q=sg(t,2.6,3.6);
+ for(let k=0;k<2;k++){g.beginPath();for(let i=0;i<=200;i++){const a=i/200*Math.PI*4+t*2+k*Math.PI;const x=L+i/200*AW,y=CYB+Math.sin(a)*230*q;i?g.lineTo(x,y):g.moveTo(x,y)}
+  g.strokeStyle=k?'#ff6bd6':'#6bffe0';g.lineWidth=u(12);g.lineJoin='round';g.globalAlpha=q;g.stroke();g.globalAlpha=1}
+ // partículas em órbita
+ for(let i=0;i<34;i++){const a=i*0.9+t*0.6;circ(CX+Math.cos(a)*(120+i*8.5),CYB+Math.sin(a*1.3)*(90+i*10),u(6),'rgba(255,255,255,0.75)')}
+ // título
+ g.save();g.globalAlpha=fade(t,0.3,1.0);txt('HELIX',CX,TP+u(70),130,'#6bffe0',900);txt('ciência do genoma',CX,TP+u(170),44,'#ffffff',500,MO);g.restore();
+ // etiqueta arredondada com o recurso principal
+ const tp=ob(t,3.8,4.6);g.save();g.translate(CX,1330);g.scale(tp,tp);g.globalAlpha=1-sg(t,7.6,8)*0;
+ rr(-AW/2,-110,AW,220,110,'rgba(5,11,20,0.92)','#6bffe0',u(6));
+ txt('ESPECTRO',0,-46,84,'#fff',900,F,'center',AW-160);txt('DOS SEUS GENES',0,52,64,'#6bffe0',800,F,'center',AW-160);g.restore();
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

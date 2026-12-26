@@ -1,0 +1,30 @@
+<!--
+  Efeito 24 · Carregar ao chegar no fim (Listas e layout)
+  Um marcador invisível no fim da lista avisa quando fica visível, e aí novos itens entram. Substitui o botão de próxima página.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.infinite(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage vm-stage--scroll" data-fx="infinite">
+        <div class="vm-inf" style="padding:16px"></div>
+        <div class="vm-inf-sentinel" style="padding:12px 16px 22px;font-family:var(--mono);font-size:10px;color:var(--ink-45)">carregando mais…</div>
+      </div>
+
+<script>
+/* 24 */ FX.infinite = function (box, api) {
+    var list = box.querySelector(".vm-inf"), sent = box.querySelector(".vm-inf-sentinel");
+    var n = 0, max = 18;
+    function add(q) {
+      for (var i = 0; i < q && n < max; i++) {
+        n++;
+        var d = document.createElement("div");
+        d.className = "vm-inf-item"; d.textContent = "Item " + pad2(n);
+        list.appendChild(d);
+      }
+      sent.textContent = n >= max ? "fim da lista" : "carregando mais…";
+    }
+    add(5);
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) add(3); },
+      { root: box, threshold: 0.9 }).observe(sent);
+    api.replay(function () { list.innerHTML = ""; n = 0; box.scrollTop = 0; add(5); }, "recomeçar");
+  };
+// ligar: document.querySelectorAll('[data-fx="infinite"]').forEach(function (el) { FX.infinite(el, { replay: function () {} }); });
+</script>

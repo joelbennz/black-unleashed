@@ -1,0 +1,349 @@
+{
+ "versao": 1,
+ "skill": "estudio-video",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Efeitos Studio",
+ "ordem_categorias": [
+  "Você e o fundo",
+  "Palavra na parede",
+  "Prova e números",
+  "Cartões e listas",
+  "Câmera e corte",
+  "Luz e clima",
+  "Topo da página",
+  "Captura de contato",
+  "Chamada para ação",
+  "Preço e oferta",
+  "Depoimentos",
+  "Benefícios",
+  "Comparativo",
+  "Perguntas",
+  "Rodapé",
+  "Contadores",
+  "Selos e faixas",
+  "Menu",
+  "Fundos animados",
+  "Textos animados",
+  "Ícones"
+ ],
+ "ticket": "OPR-110",
+ "_leia": "Códigos de pedido de terceiros já trocados pela nossa peça (mesmo código). Gerado por cardapio/substituicao/placar.py trocar. Não edite à mão.",
+ "itens": [
+  {
+   "codigo": "video:efeito:comment-bubble",
+   "nome": "Balão de comentário",
+   "categoria": "Cartões e listas",
+   "nivel": "aluno",
+   "o_que_faz": "a palavra do comentário se digita, é postada e a sua resposta com o link chega",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/comenta-palavra/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "comenta-palavra"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/comment-bubble",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:depth-scatter",
+   "nome": "Palavras em profundidade",
+   "categoria": "Palavra na parede",
+   "nivel": "aluno",
+   "o_que_faz": "as primeiras palavras entram uma a uma em tamanhos e alturas diferentes; a anterior desfoca",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/gancho-espalhado/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "gancho-espalhado"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/depth-scatter",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:stat-stack",
+   "nome": "Número gigante",
+   "categoria": "Prova e números",
+   "nivel": "aluno",
+   "o_que_faz": "o número falado entra enorme no peito e uma linha pequena embaixo troca nas palavras seguintes",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/numero-gigante/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "numero-gigante"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/stat-stack",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:odometer",
+   "nome": "Contador de quilometragem",
+   "categoria": "Prova e números",
+   "nivel": "aluno",
+   "o_que_faz": "o número sobe dígito a dígito como hodômetro",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/numero-gigante/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "numero-gigante"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/odometer",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:dot-counter",
+   "nome": "Contador de pontos",
+   "categoria": "Prova e números",
+   "nivel": "aluno",
+   "o_que_faz": "uma fila de pontos aparece quando você diz quantos itens vêm; os cheios mostram o andamento",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/contador-de-itens/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "contador-de-itens"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/dot-counter",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:chip-row",
+   "nome": "Fila de pílulas",
+   "categoria": "Cartões e listas",
+   "nivel": "aluno",
+   "o_que_faz": "a cada item da lista entra uma pílula contornada embaixo da legenda",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/contador-de-itens/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "contador-de-itens"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/chip-row",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:serif-flow",
+   "nome": "Fluxo serifado",
+   "categoria": "Cartões e listas",
+   "nivel": "aluno",
+   "o_que_faz": "corta para um cartão escuro e o seu processo monta em passos, com linhas finas ligando",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/metodo-no-cartao/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "metodo-no-cartao"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/serif-flow",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:type-wall",
+   "nome": "Parede de palavras",
+   "categoria": "Palavra na parede",
+   "nivel": "aluno",
+   "o_que_faz": "palavras gigantes passam atrás de você e trocam na palavra falada",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/texto-atras/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "texto-atras"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/type-wall",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:blackout",
+   "nome": "Apagão",
+   "categoria": "Luz e clima",
+   "nivel": "aluno",
+   "o_que_faz": "a sala apaga na sua frase, você fica aceso, a palavra forte bate atrás da cabeça e a luz volta",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/apagao/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "apagao"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/blackout",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:spotlight",
+   "nome": "Holofote",
+   "categoria": "Luz e clima",
+   "nivel": "aluno",
+   "o_que_faz": "a sala escurece e desfoca, você fica aceso, as palavras-chave entram grandes e a luz volta",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/apagao/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "apagao"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/spotlight",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:green-screen",
+   "nome": "Tela verde",
+   "categoria": "Você e o fundo",
+   "nivel": "aluno",
+   "o_que_faz": "você é recortado e vai para baixo; a tela inteira vira aquilo de que você fala",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/tela-atras/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "tela-atras"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/green-screen",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:knockout-tiles",
+   "nome": "Placas derrubadas",
+   "categoria": "Prova e números",
+   "nivel": "aluno",
+   "o_que_faz": "placas com nomes batem na parede, são riscadas e derrubadas; recibos podem empilhar com total",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/riscados-na-parede/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "riscados-na-parede"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/knockout-tiles",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:chart-grow",
+   "nome": "Gráfico que cresce",
+   "categoria": "Prova e números",
+   "nivel": "aluno",
+   "o_que_faz": "um gráfico de linha se desenha na parede e dá um salto na sua palavra",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/grafico-sobe/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "grafico-sobe"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/chart-grow",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:cover-story",
+   "nome": "Capa de revista",
+   "categoria": "Palavra na parede",
+   "nivel": "aluno",
+   "o_que_faz": "a cena vira capa de revista: título serifado atrás da cabeça, moldura fina e uma linha em itálico",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/capa-de-revista/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "capa-de-revista"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/cover-story",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  },
+  {
+   "codigo": "video:efeito:headline-wall",
+   "nome": "Parede de manchetes",
+   "categoria": "Você e o fundo",
+   "nivel": "aluno",
+   "o_que_faz": "a parede atrás de você enche de manchetes e posts com a palavra-chave marcada",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "testada (código próprio, OPR-117)",
+   "onde": ".claude/skills/estudio-video/efeitos/manchetes-na-parede/",
+   "subaba": "Efeitos Studio",
+   "previa": {
+    "tipo": "peca-html",
+    "peca": "manchetes-na-parede"
+   },
+   "substitui": {
+    "grupo": "Studio · efeitos",
+    "onde_antes": ".claude/skills/estudio-video/studio/effects/headline-wall",
+    "revisor": "OPR-117",
+    "em": "2027-11-08"
+   }
+  }
+ ]
+}

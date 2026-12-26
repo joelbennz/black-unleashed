@@ -1,0 +1,122 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- capa-de-revista (A cena vira capa). Cena cheia 1080 x 1920 com o bruto e o recorte dentro: primeiro e último
+     quadro são o bruto intocado. Na palavra "entra" o quadro vira capa de revista: o nome da revista (da marca do
+     cliente ou genérico, nunca de revista real) desce e assenta em serifa enorme no topo, atrás da cabeça da pessoa
+     (o recorte fica na frente); um filete fino se desenha em volta da página; etiquetas pequenas aparecem nos
+     cantos; uma chamada em itálico entra embaixo, com uma palavra na cor de destaque. Na palavra "sai" tudo sai
+     junto e volta o bruto. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .cr-topo { opacity: 0; }
+    .cr-nome { position: absolute; left: 0; width: 1080px; text-align: center; white-space: nowrap; opacity: 0;
+      font-family: var(--f-serifa), serif; font-weight: var(--w-serifa); color: var(--ink); line-height: .86;
+      letter-spacing: -0.02em; text-transform: uppercase; }
+    .cr-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .cr-svg rect { fill: none; stroke: var(--ink2); }
+    .cr-etq { position: absolute; opacity: 0; white-space: nowrap; color: var(--ink2);
+      font-family: var(--f-rotulo), monospace; font-weight: var(--w-rotulo); letter-spacing: .14em; text-transform: uppercase;
+      border-top: var(--fio) solid var(--ink2); padding-top: 10px; }
+    .cr-cham { position: absolute; opacity: 0; font-family: var(--f-serifa), serif; font-weight: var(--w-serifa);
+      font-style: italic; color: var(--ink); line-height: 1.02; letter-spacing: -0.01em;
+      text-shadow: 0 2px 18px rgba(var(--bg-rgb), .55); }
+    .cr-cham em { font-style: italic; color: var(--destaque); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-topo" class="fx-cheio cr-topo"></div>
+      <div id="__ID__-nome" class="cr-nome"></div>
+      <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      <div id="__ID__-frente" class="fx-cheio"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    // desce = s do nome descendo e assentando; filete = s do desenho; etiquetas = s entre uma e outra;
+    // chamada = s depois de "entra" (se não houver T.chamada); some = s da saída.
+    const RITMO = Object.assign({ desce: 0.6, filete: 0.8, etiquetas: 0.14, chamada: 0.7, some: 0.3 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+    const tE = FX.nP("entra"), tS = FX.nP("sai");
+    if (tS <= tE) throw new Error("capa-de-revista: 'sai' tem de vir depois de 'entra'");
+
+    // ---------- o nome da revista (nunca de revista real) ----------
+    const nome = String(P.revista || "").trim();
+    if (!nome) throw new Error("capa-de-revista: sem nome da revista (da marca do cliente ou genérico)");
+    const LETRA = P.largura_letra || 0.62;                                   // largura média da letra em caixa alta, em corpos
+    const corpo = Math.floor(Math.min(P.tamanho || 330, (1080 - 2 * 70) / (nome.length * LETRA)));
+    const elNome = FX.$(`#${ID}-nome`);
+    elNome.textContent = nome;
+    const yNome = P.topo != null ? P.topo : Z.y0 - 40;
+    Object.assign(elNome.style, { top: yNome + "px", fontSize: corpo + "px" });
+    const baseNome = yNome + corpo * 0.86;
+    // a cabeça tampa a base do nome (é o "atrás da cabeça"); se tampa demais, o nome não se lê
+    const tampado = Math.max(0, baseNome - R.topo) / (corpo * 0.86);
+    if (tampado > 0.55) console.warn(`capa-de-revista: a cabeça tampa ${Math.round(tampado * 100)}% da altura do nome (cabeça encostada no topo): não entra`);
+    FX.$(`#${ID}-topo`).style.background = `linear-gradient(${FX.rgba(M.cores.bg, 0.55)} 0, ${FX.rgba(M.cores.bg, 0.15)} ${Math.round(baseNome + 80)}px, ${FX.rgba(M.cores.bg, 0)} ${Math.round(baseNome + 260)}px), linear-gradient(0deg, ${FX.rgba(M.cores.bg, 0.6)} 0, ${FX.rgba(M.cores.bg, 0)} 620px)`;
+
+    // ---------- filete em volta da página ----------
+    const frente = FX.$(`#${ID}-frente`);
+    const m = P.margem_filete || 44, fio = Math.max(1.5, M.forma.fio || 1.5);
+    const per = 2 * (1080 - 2 * m + 1920 - 2 * m);
+    frente.innerHTML = `<svg class="cr-svg" viewBox="0 0 1080 1920"><rect x="${m}" y="${m}" width="${1080 - 2 * m}" height="${1920 - 2 * m}" stroke-width="${fio}" stroke-dasharray="${per}" stroke-dashoffset="${per}"/></svg>`;
+    const filete = frente.querySelector("rect");
+
+    // ---------- etiquetas nos cantos (texto da copy), fora de olhos e boca ----------
+    const etqs = (P.etiquetas || []).map((s) => String(s || "").trim()).filter(Boolean).slice(0, 3);
+    if (etqs.length < 2) console.warn("capa-de-revista: o ESPEC pede 2 a 3 etiquetas");
+    const fE = P.etiqueta_px || 26;
+    const yAlto = Math.max(Z.y0, baseNome + 34);
+    const cantos = [["esq", yAlto], ["dir", yAlto], ["esq", yAlto + 160], ["dir", yAlto + 160]];
+    let c = 0;
+    const els = etqs.map((txt) => {
+      const w = Math.min(320, FX.largEtiqueta(txt, false, fE) - 40);
+      let pos = null;
+      while (c < cantos.length && !pos) {
+        const [lado, y] = cantos[c++];
+        const x = lado === "esq" ? Z.x0 : Z.x1 - w;
+        if (!FX.tocaRosto([x, y, x + w, y + fE * 2.6])) pos = { x, y, lado };
+      }
+      if (!pos) { console.warn(`capa-de-revista: sem canto livre para "${txt}"`); return null; }
+      const el = FX.cria("div", "cr-etq", FX.esc(txt), frente);
+      Object.assign(el.style, { left: pos.x + "px", top: pos.y + "px", width: w + "px", fontSize: fE + "px", textAlign: pos.lado === "dir" ? "right" : "left", whiteSpace: "normal", lineHeight: 1.25 });
+      return el;
+    }).filter(Boolean);
+
+    // ---------- chamada em itálico embaixo, uma palavra em destaque ----------
+    let cham = null;
+    if (P.chamada) {
+      const alvo = String(P.chamada_destaque || "").trim().toLowerCase();
+      const html = String(P.chamada).split(/\s+/).map((w) => (alvo && w.toLowerCase().replace(/[.,!?;:]/g, "") === alvo ? `<em>${FX.esc(w)}</em>` : FX.esc(w))).join(" ");
+      cham = FX.cria("div", "cr-cham", html, frente);
+      const fC = P.chamada_px || 88;
+      const wC = Z.x1 - Z.x0;
+      Object.assign(cham.style, { left: Z.x0 + "px", width: wC + "px", fontSize: fC + "px" });
+      // embaixo da zona segura, acima da faixa da legenda (a chamada cresce para cima)
+      cham.style.bottom = 1920 - FX.BAIXO + "px";
+      if (P.chamada.length > 46) console.warn("capa-de-revista: chamada longa: mais de 2 linhas tampa o peito");
+    }
+
+    // ---------- tempos presos à palavra ----------
+    const rec = FX.$(`#${ID}-rec`), topo = FX.$(`#${ID}-topo`);
+    tl.set(rec, { opacity: 0 }, 0);
+    tl.set(rec, { opacity: 1 }, tE);
+    tl.fromTo(topo, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: false }, tE);
+    tl.fromTo(elNome, { opacity: 0, y: -90 }, { opacity: 1, y: 0, duration: RITMO.desce, ease: "power3.out", immediateRender: false }, tE);
+    tl.to(filete, { attr: { "stroke-dashoffset": 0 }, duration: RITMO.filete, ease: "power2.inOut" }, tE + 0.15);
+    els.forEach((el, i) => tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: false }, tE + 0.45 + i * RITMO.etiquetas));
+    const tC = "chamada" in T ? FX.nP("chamada") : tE + RITMO.chamada;
+    if (cham) tl.fromTo(cham, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, tC);
+    if (cham && tS - tC < 0.6 + 0.25 * String(P.chamada).split(/\s+/).length) console.warn("capa-de-revista: a chamada fica pouco tempo para ler");
+    // sai tudo junto
+    tl.to([topo, elNome, frente], { opacity: 0, duration: RITMO.some, ease: "power2.in" }, tS);
+    tl.set(rec, { opacity: 0 }, tS + RITMO.some);
+    if (tS + RITMO.some > DUR) console.warn("capa-de-revista: a capa não sai antes do fim da cena");
+    FX.CENA.dataset.capa = `nome ${corpo} px, cabeça tampa ${Math.round(tampado * 100)}%`;
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

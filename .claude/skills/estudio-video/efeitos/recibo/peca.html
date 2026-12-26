@@ -1,0 +1,101 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- recibo (Recibo que imprime). Sobreposição 1080 x 1920 com alfa. Uma fenda aparece e o papel sai dela de cima para
+     baixo; cada linha é impressa na sua palavra (o papel cresce e o valor conta até o número); o total fecha com fio
+     pontilhado e o carimbo bate inclinado no rodapé, abaixo do total (nunca sobre número ou rótulo). Na saída, o papel é puxado de volta para a fenda. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .rc { position: absolute; opacity: 0; }
+    .rc-fenda { position: absolute; left: -20px; right: -20px; top: 0; height: 26px; border-radius: 13px; background: var(--panel2);
+      border: var(--fio) solid var(--line2); box-shadow: 0 10px 30px rgba(var(--bg-rgb), .6); z-index: 2; opacity: 0; }
+    .rc-boca { position: absolute; left: 0; right: 0; top: 13px; bottom: -40px; overflow: hidden; }
+    .rc-papel { position: relative; background: var(--paper); color: var(--paper-ink); padding: 40px 46px 52px;
+      box-shadow: 0 30px 70px rgba(var(--bg-rgb), .55);
+      -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - 14px) no-repeat, radial-gradient(circle at 10px 100%, transparent 9px, #000 10px) bottom / 20px 15px repeat-x;
+      mask: linear-gradient(#000, #000) top / 100% calc(100% - 14px) no-repeat, radial-gradient(circle at 10px 100%, transparent 9px, #000 10px) bottom / 20px 15px repeat-x; }
+    .rc-tit { font: var(--w-rotulo) 28px/1.1 var(--f-rotulo), monospace; letter-spacing: .22em; text-transform: uppercase; opacity: .7; }
+    .rc-cols { display: flex; margin-top: 22px; padding-top: 18px; border-top: 2px dotted rgba(var(--paper-ink-rgb), .3);
+      font: var(--w-rotulo) 20px/1 var(--f-rotulo), monospace; letter-spacing: .16em; text-transform: uppercase; opacity: .55; }
+    .rc-cols span:first-child { flex: 1; }
+    .rc-ln { height: 0; overflow: hidden; opacity: 0; }
+    .rc-in { display: flex; align-items: flex-start; gap: 20px; padding-top: 24px; }
+    .rc-l { flex: 1; min-width: 0; }
+    .rc-l b { display: block; font: var(--w-apoio) 36px/1.15 var(--f-apoio), sans-serif; }
+    .rc-l small { display: block; margin-top: 6px; font: var(--w-rotulo) 24px/1.1 var(--f-rotulo), monospace; opacity: .6; }
+    .rc-v { flex: none; font: 700 40px/1.1 var(--f-rotulo), monospace; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .rc-tot { display: flex; align-items: center; gap: 20px; margin-top: 26px; padding-top: 24px; border-top: 2px dotted rgba(var(--paper-ink-rgb), .35);
+      height: 0; overflow: hidden; opacity: 0; box-sizing: content-box; }
+    .rc-tot span { flex: 1; font: 700 40px/1 var(--f-rotulo), monospace; text-transform: uppercase; letter-spacing: .06em; }
+    .rc-tot b { font: 700 58px/1 var(--f-rotulo), monospace; color: var(--acento); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rc-papel.com-carimbo { padding-bottom: 196px; }   /* rodapé só do carimbo: ele nunca cobre número nem rótulo */
+    .rc-papel.carimbo-no-total .rc-car { left: 236px; bottom: 30px; padding: 10px 16px; border-width: 5px; font-size: 25px; }
+    .rc-car { position: absolute; left: 58px; bottom: 50px; padding: 16px 24px; border: 6px solid var(--acento); border-radius: calc(var(--raio) * .8 + 6px);
+      font: 800 34px/1.05 var(--f-apoio), sans-serif; color: var(--acento); text-transform: uppercase; text-align: center; transform: rotate(-12deg);
+      opacity: 0; mix-blend-mode: multiply; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-rc" class="rc"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ fenda: 0.2, sai_papel: 0.45, linha: 0.28, conta: 0.6, carimbo: 0.2, sai: 0.3 }, P.ritmo);
+    const C = M.cores, LARG = 800;
+    const box = FX.$("#" + ID + "-rc");
+    // Cor de destaque no papel claro: a da marca para texto no claro; sem ela, a tinta do papel (nunca destaque sobre paper).
+    box.style.setProperty("--acento", C.destaque_no_claro || C.paper_ink);
+    const moeda = P.moeda == null ? "R$" : P.moeda;
+    const fmt = (v) => (typeof v === "number" ? `${moeda} ${FX.reais(v)}`.trim() : String(v));
+    const linhas = P.linhas || [];
+    const ALT_LN = (l) => 24 + 42 + (l.detalhe ? 32 : 0);
+    box.innerHTML = `<div class="rc-fenda"></div><div class="rc-boca"><div class="rc-papel">
+      <div class="rc-tit">${FX.esc(P.titulo || "")}</div>
+      ${P.colunas ? `<div class="rc-cols"><span>${FX.esc(P.colunas[0])}</span><span>${FX.esc(P.colunas[1] || "")}</span></div>` : ""}
+      ${linhas.map((l) => `<div class="rc-ln"><div class="rc-in"><div class="rc-l"><b>${FX.esc(l.rotulo)}</b>${l.detalhe ? `<small>${FX.esc(l.detalhe)}</small>` : ""}</div><div class="rc-v">${FX.esc(fmt(typeof l.valor === "number" ? 0 : l.valor))}</div></div></div>`).join("")}
+      ${P.total ? `<div class="rc-tot"><span>${FX.esc(P.total.rotulo)}</span><b>${FX.esc(fmt(typeof P.total.valor === "number" ? 0 : P.total.valor))}</b></div>` : ""}
+      ${P.carimbo ? `<div class="rc-car">${FX.esc(P.carimbo.texto).replace(/\n/g, "<br>")}</div>` : ""}
+    </div></div>`;
+    // Carimbo: no rodapé abaixo do total; se o rodapé faz o recibo cair abaixo da escala mínima, vai menor para o vão
+    // vazio à esquerda do valor total. Nos dois casos, nunca sobre número ou rótulo.
+    const altBase = 13 + 40 + 34 + (P.colunas ? 62 : 0) + linhas.reduce((s, l) => s + ALT_LN(l), 0) + (P.total ? 26 + 24 + 64 : 0);
+    const rodape = P.carimbo && (P.carimbo.lugar === "rodape" || (P.carimbo.lugar !== "total" && (altBase + 196 <= FX.altLivre(LARG) || !P.total)));
+    const alt = altBase + (rodape ? 196 : 52);
+    if (P.carimbo) box.querySelector(".rc-papel").classList.add(rodape ? "com-carimbo" : "carimbo-no-total");
+    FX.poe(box, LARG, alt, P.lugar);
+
+    const tE = FX.nP("entra");
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai_papel - 0.1), DUR - RITMO.sai_papel - 2 / 30);
+    const papel = box.querySelector(".rc-papel"), fenda = box.querySelector(".rc-fenda");
+    tl.set(box, { opacity: 1 }, tE);
+    FX.ft(tl, fenda, { opacity: 0, scaleX: 0.3 }, { opacity: 1, scaleX: 1, duration: RITMO.fenda, ease: "power3.out" }, tE);
+    FX.ft(tl, papel, { yPercent: -100 }, { yPercent: 0, duration: 0.4, ease: "power2.out" }, tE + RITMO.fenda * 0.7);
+    // Conta de 0 até o valor (só quando o valor é número).
+    const conta = (el, v, t0) => {
+      if (typeof v !== "number") return;
+      const o = { v: 0 };
+      FX.ft(tl, o, { v: 0 }, { v, duration: RITMO.conta, ease: "power2.out", onUpdate: () => { el.textContent = fmt(o.v); } }, t0);
+    };
+    box.querySelectorAll(".rc-ln").forEach((el, i) => {
+      const l = linhas[i], t0 = FX.nP(l.palavra);
+      FX.ft(tl, el, { opacity: 0, height: 0 }, { opacity: 1, height: ALT_LN(l), duration: RITMO.linha, ease: "power2.out" }, t0);
+      conta(el.querySelector(".rc-v"), l.valor, t0 + 0.1);
+    });
+    const tot = box.querySelector(".rc-tot");
+    if (tot) {
+      const t0 = FX.nP(P.total.palavra);
+      FX.ft(tl, tot, { opacity: 0, height: 0 }, { opacity: 1, height: 64, duration: RITMO.linha, ease: "power2.out" }, t0);
+      conta(tot.querySelector("b"), P.total.valor, t0 + 0.1);
+    }
+    const car = box.querySelector(".rc-car");
+    if (car) FX.ft(tl, car, { opacity: 0, scale: 2.4, rotation: -4 }, { opacity: 0.92, scale: 1, rotation: -12, duration: RITMO.carimbo, ease: "power4.in" }, FX.nP(P.carimbo.palavra));
+    // Saída: o papel volta para a fenda, a fenda some.
+    tl.to(papel, { yPercent: -100, duration: RITMO.sai_papel, ease: "power3.in" }, tS);
+    tl.to(fenda, { opacity: 0, scaleX: 0.3, duration: 0.15 }, tS + RITMO.sai_papel - 0.12);
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai_papel + 0.03);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

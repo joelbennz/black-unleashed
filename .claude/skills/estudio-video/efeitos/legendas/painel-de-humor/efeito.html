@@ -1,0 +1,53 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L14 painel-de-humor. Sobreposição 1080 x 1920 com alfa. Uma linha grossa e arredondada (apoio da marca, peso 800, cantos do traço arredondados) com uma linha fina em serifa itálica (Instrument Serif, OFL) embaixo, e pequenos brilhos de quatro pontas (SVG nosso) em volta. As palavras ainda não ditas ficam apagadas e acendem no tempo delas. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-ph .lg-ph-grossa { white-space: nowrap; font-family: var(--f-apoio), sans-serif; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em;
+      color: var(--ink); text-transform: lowercase; text-shadow: 0 3px 6px rgba(var(--bg-rgb), .8), 0 0 22px rgba(var(--bg-rgb), .5);
+      -webkit-text-stroke: 0.04em var(--ink); paint-order: stroke fill; stroke-linejoin: round; }
+    .lg-ph .lg-ph-fina { margin-top: 4px; white-space: nowrap; font-family: var(--fe-serifa), serif; font-style: italic; font-weight: 400; line-height: 1.1;
+      color: var(--ink2); text-shadow: 0 2px 4px rgba(var(--bg-rgb), .85); }
+    .lg-ph .lg3-k { color: var(--destaque); -webkit-text-stroke-color: var(--destaque); }
+    .lg-ph .lg-ph-b { position: absolute; opacity: 0; }
+    .lg-ph .lg-ph-caixa { position: relative; display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const TAM = P.tamanho || 74, FINA = P.tamanho_fina || 40;
+    const BR = [[-0.05, 0.05, 26], [1.03, 0.15, 20], [0.97, 0.88, 16]];
+    LEG(tl, {
+      classe: "lg-ph",
+      ritmo: { max_palavras: 6, max_car: 30 },
+      lugar: (caixa, geo) => { caixa.style.top = (P.y != null ? P.y : geo.abaixo(TAM * 1.05 + 4 + FINA * 1.1, P.folga == null ? 50 : P.folga)) + "px"; },
+      monta: (el, g) => {
+        // a 1ª metade do grupo na linha grossa e arredondada; o resto numa linha fina em itálico embaixo
+        const corte = Math.max(1, Math.ceil(g.palavras.length / 2));
+        const cx = FX.cria("div", "lg-ph-caixa", null, el);
+        const grossa = FX.cria("div", "lg-ph-grossa", null, cx), fina = FX.cria("div", "lg-ph-fina", null, cx);
+        g.palavras.forEach((w, i) => {
+          const pai = i < corte ? grossa : fina;
+          w.span = FX.cria("span", "lg3-p" + (w.chave ? " lg3-k" : ""), FX.esc(w.limpa), pai);
+          if (i !== corte - 1 && i < g.palavras.length - 1) pai.appendChild(document.createTextNode(" "));
+        });
+        LEG_CABE(grossa, 800, TAM, 44);
+        LEG_CABE(fina, 760, FINA, 26);
+        g.brilhos = BR.map(([fx, fy, px], i) => { const b = FX.cria("span", "lg-ph-b", LEG_BRILHO(px, i === 1 ? M.cores.ink : M.cores.destaque), cx); Object.assign(b.style, { left: `calc(${fx * 100}% - ${px / 2}px)`, top: `calc(${fy * 100}% - ${px / 2}px)` }); return b; });
+      },
+      entra: (tl, el, g, t0) => {
+        tl.fromTo(el, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(1.8)", immediateRender: false }, t0);
+        g.brilhos.forEach((b, i) => tl.fromTo(b, { opacity: 0, scale: 0.3 }, { opacity: 0.95, scale: 1, duration: 0.24, ease: "back.out(2)", immediateRender: false }, t0 + 0.1 + i * 0.08));
+      },
+      palavra: (tl, s, w, g, t) => { if (w !== g.palavras[0]) tl.fromTo(s, { opacity: 0.25 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t); },
+      sai: (tl, el, g) => tl.to(el, { opacity: 0, duration: 0.12, ease: "power1.in" }, Math.max(g.ini + 0.1, g.fim - 0.12)),
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fractal/cardapio/itens.schema.json",
+  "title": "cardapio/itens.json de uma skill visual (OPR-68)",
+  "description": "Cada skill visual tem <skill>/cardapio/itens.json. O gerador (.claude/skills/cardapio/cardapio.py) junta todos num Cardapio.html. Os agentes acham a peça pelo codigo (CONTRATO.md).",
+  "type": "object",
+  "required": [
+    "versao",
+    "skill",
+    "aba",
+    "itens"
+  ],
+  "properties": {
+    "versao": {
+      "const": 1
+    },
+    "skill": {
+      "type": "string",
+      "description": "nome da pasta da skill em .claude/skills/"
+    },
+    "aba": {
+      "enum": [
+        "video",
+        "pagina",
+        "movimento"
+      ]
+    },
+    "titulo_aba": {
+      "type": "string"
+    },
+    "ordem_categorias": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fonte": {
+      "type": "string",
+      "description": "de onde os itens saíram (catálogo, índice)"
+    },
+    "ticket": {
+      "type": "string"
+    },
+    "itens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "codigo",
+          "nome",
+          "categoria",
+          "quando_usar",
+          "onde",
+          "previa"
+        ],
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "pattern": "^(video|pagina|movimento|banco):[a-z0-9-]+(:[a-z0-9-]+)*$",
+            "description": "único em todo o cofre. video:<peca> · pagina:<secao>:<ficha> · movimento:<id>. Começa sempre pela aba. OPR-75: video:peca:<slug> (Peças Unleashed; o antigo video:<slug> vira apelido no busca) · video:efeito:<key> (Studio) · video:legenda:<key> (Studio). OPR-76: video:transicao|overlay|moldura|textura:<slug> (Banco-Premium). OPR-79: video:movimento:<slug>. OPR-85: pagina:movimento:<slug> (aba Movimentos, biblioteca de animações do pagina-foda)."
+          },
+          "nome": {
+            "type": "string",
+            "description": "nome simples, como o aluno fala"
+          },
+          "categoria": {
+            "type": "string"
+          },
+          "o_que_faz": {
+            "type": "string"
+          },
+          "quando_usar": {
+            "type": "string"
+          },
+          "estado": {
+            "type": "string",
+            "description": "ex.: parametrizada, testada, referencia"
+          },
+          "onde": {
+            "type": "string",
+            "description": "caminho a partir da raiz do cofre (pasta ou arquivo da peça)"
+          },
+          "aviso": {
+            "type": "string",
+            "description": "o que o aluno precisa saber antes de pedir (ex.: geração paga)"
+          },
+          "previa": {
+            "type": "object",
+            "required": [
+              "tipo"
+            ],
+            "properties": {
+              "tipo": {
+                "enum": [
+                  "peca-html",
+                  "imagem",
+                  "video",
+                  "nenhuma"
+                ],
+                "description": "peca-html = a própria peça HyperFrames rodando (estudio-video) · imagem/video = arquivo pronto (screenshot ou clip curto)"
+              },
+              "peca": {
+                "type": "string",
+                "description": "peca-html: a pasta em estudio-video/efeitos/"
+              },
+              "alfa": {
+                "type": "boolean",
+                "description": "peca-html: sobreposição transparente (a prévia põe um fundo)"
+              },
+              "arquivo": {
+                "type": "string",
+                "description": "imagem/video: caminho a partir da raiz do cofre"
+              },
+              "formato": {
+                "enum": [
+                  "deitado",
+                  "em-pe",
+                  "quadrado",
+                  "retrato"
+                ],
+                "description": "OPR-72: formato da prévia. deitado = 16:10 (páginas); sem campo = 9:16 (vídeo). OPR-78: quadrado = 1:1 (ícones, objetos), retrato = 3:4 (carrossel)"
+              },
+              "vivo": {
+                "type": "string",
+                "description": "OPR-84: HTML vivo leve (abre em file://, sem servidor), caminho a partir da raiz do cofre; a prévia grande ganha o botão 'Ver ao vivo'"
+              }
+            }
+          },
+          "subaba": {
+            "type": "string",
+            "description": "OPR-75: subaba do item (sobrepõe a do arquivo)"
+          },
+          "nivel": {
+            "enum": [
+              "aluno",
+              "mestre"
+            ],
+            "description": "etiqueta ALUNO x MESTRE no cartão"
+          },
+          "apelidos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "OPR-84: outros códigos que o busca resolve para este item (ficha duplicada em outra pasta)"
+          },
+          "estrela": {
+            "type": "boolean",
+            "description": "OPR-84: ⭐ faixa top (aba Página); filtro Estrela no cardápio"
+          },
+          "ver_tambem": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "OPR-85: códigos do item parecido em outra aba (Vídeo/Página). É referência, não cópia: o valida confere que existem e a prévia grande mostra o link."
+          }
+        }
+      }
+    },
+    "ordem": {
+      "type": "number",
+      "description": "OPR-82: vez do arquivo na aba e nas subabas (padrão 50; menor vem antes; empate = caminho do arquivo)"
+    },
+    "subaba": {
+      "type": "string",
+      "description": "OPR-75: subaba dentro da aba (ex.: Efeitos Studio, Legendas, Peças Unleashed); vale para todos os itens do arquivo"
+    }
+  }
+}

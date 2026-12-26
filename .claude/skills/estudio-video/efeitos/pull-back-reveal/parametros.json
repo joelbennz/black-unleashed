@@ -1,0 +1,65 @@
+{
+  "_origem": "biblioteca de efeitos · código original",
+  "efeito": "pull-back-reveal",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "recuo": 0.5,
+    "p1": 1.4,
+    "p2": 2.2,
+    "p3": 3.0,
+    "num": 3.8,
+    "volta": 5.0
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    }
+  },
+  "titulo": "edição · vídeo 01",
+  "lado_lista": "esq",
+  "passos": [
+    {
+      "texto": "Cortei os silêncios",
+      "palavra": "p1"
+    },
+    {
+      "texto": "Legenda na marca",
+      "palavra": "p2"
+    },
+    {
+      "texto": "Som em cada corte",
+      "palavra": "p3"
+    }
+  ],
+  "contador": {
+    "ate": 27,
+    "rotulo": "CORTES",
+    "palavra": "num"
+  },
+  "cortes": [
+    1.2,
+    0.8,
+    2.1,
+    0.6,
+    1.4,
+    0.9,
+    1.7
+  ],
+  "rosto": "$ROSTO",
+  "_como_preencher": {
+    "T": "recuo e volta obrigatórias; uma chave por passo; a do contador. um plano contínuo, sem corte, entre recuo e volta, com fala para ler cada passo",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte (o montador recorta o trecho)",
+    "titulo": "texto simples da janela (sem logo de produto real)",
+    "lado_lista": "esq (padrão) ou dir: quando o rosto está no quarto esquerdo do quadro na altura do meio",
+    "passos": "texto curto (quebra em 2 linhas) e a palavra que o marca",
+    "contador": "só se o número é dito: ate, rotulo, palavra (chega no número nela), sufixo opcional. Sem contador: tire a chave",
+    "cortes": "duração (s) de cada corte real do vídeo, em ordem (corte.json), para os blocos da linha do tempo",
+    "ritmo": "opcional: { recuo: s } (padrão 0,66), a duração do recuo e da volta"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "_origem": "BLACK UNLEASHED · biblioteca de efeitos · código original",
+  "efeito": "codigo-na-tela",
+  "duracao": 6.0,
+  "saida": {
+    "w": 1080,
+    "h": 1920,
+    "alfa": false
+  },
+  "T": {
+    "entra": 0.6,
+    "l1": 2.0,
+    "l2": 3.2,
+    "sai": 5.0
+  },
+  "midia": {
+    "bruto": {
+      "src": "$BRUTO",
+      "de": 0
+    },
+    "codigo": {
+      "src": "$P/pecas/codigo/<id>/codigo.mp4",
+      "de": 0
+    }
+  },
+  "linhas": [
+    "gerar_copy --tema oferta",
+    "ok: 3 versões prontas"
+  ],
+  "titulo": "terminal",
+  "lugar": "auto",
+  "fontes_estilo": {
+    "mono": "JetBrains Mono"
+  },
+  "rosto": "$ROSTO",
+  "precisa": {
+    "_de_onde": "ESPEC §34, Riscos (tempo, movimento) e 'Do bruto'. Lido pelo checa-bruto.",
+    "rosto": true,
+    "enquadramento": {
+      "entra": [
+        "aberto",
+        "medio",
+        "close"
+      ],
+      "olhar": [
+        "colado"
+      ]
+    },
+    "camera": {
+      "entra": [
+        "parada",
+        "balanca"
+      ],
+      "olhar": []
+    },
+    "parede": null,
+    "recorte": true,
+    "material": [
+      "as duas linhas do terminal (até 34 caracteres cada), da fala ou da copy aprovada",
+      "a cena com pelo menos 4 s entre a palavra de entrar e a de sair (leitura do terminal)"
+    ],
+    "motivos": {
+      "rosto": "sem rosto: o terminal se põe acima ou abaixo do corpo pela caixa do rosto",
+      "enquadramento:colado": "rosto ocupando a tela: a figura clara vira uma mancha de letras; o terminal não tem onde ficar",
+      "camera:anda": "câmera andando ou zoom dentro da cena: o código troca de letra o tempo todo e a figura trepida: não entra",
+      "recorte": "sem recorte, a imagem inteira vira código e a pessoa some: só para locução",
+      "tempo": "cena curta demais para ler o terminal: não entra"
+    }
+  },
+  "_como_preencher": {
+    "T": "tempos das palavras, relativos ao início da cena: entra (a onda de código começa a descer), l1 e l2 (começam a digitar a linha 1 e a 2), sai (a imagem começa a voltar). As quatro obrigatórias",
+    "midia.bruto": "src = corte.mp4 do vídeo; de = segundo do início da cena no corte",
+    "midia.codigo": "o mp4 pré-renderizado: `$PY efeitos/_base/prerender.py codigo-na-tela --bruto <corte.mp4> --recorte <pessoa.webm> --de <início> --dur <duracao> --marca $P/marca.json --saida $P/pecas/codigo/<id>/codigo.mp4`. Já começa no início da cena (de = 0). Muda a marca, refaz o pré-render",
+    "linhas": "as duas linhas do terminal (a 1ª depois de `$`, a 2ª depois de `>`): da fala ou da copy aprovada, até 34 caracteres",
+    "titulo": "opcional: o nome na barra do terminal",
+    "lugar": "auto (acima da cabeça; se não couber, embaixo) · alto · baixo",
+    "fontes_estilo": "não mexa: pede a JetBrains Mono (OFL) para o terminal",
+    "rosto": "o trecho da cena no rosto.json (caixa, zona, olhos_boca, queixo, topo_cabeca)",
+    "precisa": "o que o efeito pede do bruto (lido pelo checa-bruto). Não mexa por cena",
+    "ritmo": "opcional: onda (s da passada), tecla (s por caractere), pop, some; as chaves estão no objeto RITMO do efeito.html"
+  }
+}

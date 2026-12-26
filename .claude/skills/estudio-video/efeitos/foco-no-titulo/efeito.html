@@ -1,0 +1,140 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- foco-no-titulo (O foco passa da pessoa para o título). Cena cheia 1080 x 1920 com o bruto dentro: primeiro e
+     último quadro são o bruto intocado. O título aparece como manchas de luz desfocadas (bolhas de lente); na palavra
+     "foco" o foco puxa num movimento só: o título fica nítido enquanto a pessoa e a sala desfocam juntas. Na palavra
+     "volta" o foco volta para a pessoa e o título se desmancha em luz de novo, até sumir. Sem recorte. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ft-quadro { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 45%; }
+    .ft-quadro video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    .ft-escuro { background: var(--bg); opacity: 0; }
+    .ft-luzes { opacity: 1; }
+    .ft-luz { position: absolute; border-radius: 50%; opacity: 0; mix-blend-mode: screen; }
+    .ft-titulo { position: absolute; left: 140px; width: 800px; text-align: center; opacity: 0;
+      font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo);
+      line-height: var(--lh-titulo); }
+    .ft-linha { display: block; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-quadro" class="ft-quadro">
+        <video id="__ID__-bruto" class="clip" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      </div>
+      <div id="__ID__-escuro" class="fx-cheio ft-escuro"></div>
+      <div id="__ID__-luzes" class="fx-cheio ft-luzes"></div>
+      <div id="__ID__-titulo" class="ft-titulo"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ acende: 0.45, puxa: 0.7, solta: 0.6, some: 0.5, desfoque_titulo: 30 }, P.ritmo);
+    const Z = FX.ZONA, R = FX.R;
+    const cor = M.cores[P.cor === "destaque" ? "destaque" : "ink"] || M.cores.ink;
+
+    // ---------- onde o título mora: acima da cabeça ou abaixo do queixo, o que for maior (ou P.lugar / P.area) ----------
+    const lugares = {
+      acima: [Z.y0, Math.min(Z.y1, R.topo - 36)],
+      abaixo: [Math.max(Z.y0, R.queixo + 36), Z.y1],
+    };
+    const tam = (k) => lugares[k][1] - lugares[k][0];
+    let faixa;
+    if (P.area) faixa = [P.area[1], P.area[3]];
+    else if (P.lugar && lugares[P.lugar]) faixa = lugares[P.lugar];
+    else faixa = tam("acima") >= tam("abaixo") ? lugares.acima : lugares.abaixo;
+    const altFaixa = Math.max(0, faixa[1] - faixa[0]);
+
+    // ---------- texto em 1 ou 2 linhas equilibradas; corpo pelo espaço (largura 800, altura da faixa) ----------
+    const palavras = String(P.titulo || "").trim().split(/\s+/).filter(Boolean);
+    if (palavras.length > 5) console.warn(`foco-no-titulo: o título tem ${palavras.length} palavras (o ESPEC pede até 5)`);
+    let linhas = [palavras.join(" ")];
+    if (palavras.length > 1 && palavras.join(" ").length > 12) {
+      let melhor = null;
+      for (let i = 1; i < palavras.length; i++) {
+        const a = palavras.slice(0, i).join(" "), b = palavras.slice(i).join(" ");
+        const pior = Math.max(a.length, b.length);
+        if (!melhor || pior < melhor[0]) melhor = [pior, [a, b]];
+      }
+      linhas = melhor[1];
+    }
+    const maior = Math.max(...linhas.map((l) => l.length));
+    const LH = (M.fontes.titulo && M.fontes.titulo.entrelinha) || 1.0;
+    const condensada = /condensed|narrow|compress|anton|bebas|oswald/i.test(M.fontes.titulo.familia);
+    const largLetra = condensada ? 0.46 : 0.58;                      // largura média de uma letra, em corpos
+    let corpo = Math.min(P.tamanho || 168, 800 / (maior * largLetra), altFaixa / (linhas.length * LH));
+    corpo = Math.floor(corpo);
+    if (corpo < 72) console.warn(`foco-no-titulo: pouco espaço fora do rosto (corpo ${corpo} px numa faixa de ${altFaixa} px): o efeito não deveria entrar`);
+    const altTexto = linhas.length * corpo * LH;
+    const yTexto = Math.round(faixa[0] + Math.max(0, (altFaixa - altTexto) / 2));
+    const titulo = FX.$("#" + ID + "-titulo");
+    titulo.innerHTML = linhas.map((l) => `<span class="ft-linha">${FX.esc(l)}</span>`).join("");
+    Object.assign(titulo.style, { top: yTexto + "px", fontSize: corpo + "px", color: cor });
+    FX.CENA.dataset.titulo = `${linhas.length} linha(s), ${corpo} px, faixa ${faixa[0]}-${faixa[1]}`;
+
+    // ---------- manchas de luz: discos de lente espalhados sobre as letras (acaso com semente: igual em toda rodada) ----------
+    const sorte = FX.acaso(P.semente || 7 + palavras.join("").length);
+    const luzes = FX.$("#" + ID + "-luzes");
+    const discos = [];
+    const [r, g, b] = FX.rgb(cor);
+    linhas.forEach((l, li) => {
+      const larg = Math.min(800, l.length * corpo * largLetra);
+      const x0 = 540 - larg / 2, yc = yTexto + (li + 0.5) * corpo * LH;
+      const n = Math.min(14, Math.max(4, Math.round(l.replace(/\s/g, "").length * 1.1)));
+      for (let i = 0; i < n; i++) {
+        const raio = Math.round(corpo * (0.22 + 0.3 * sorte()));
+        const cx = x0 + (i + 0.5) / n * larg + (sorte() - 0.5) * corpo * 0.35;
+        const cy = yc + (sorte() - 0.5) * corpo * 0.55;
+        const d = FX.cria("div", "ft-luz", "", luzes);
+        Object.assign(d.style, {
+          left: cx - raio + "px", top: cy - raio + "px", width: 2 * raio + "px", height: 2 * raio + "px",
+          background: `radial-gradient(circle, rgba(${r},${g},${b},.30) 0%, rgba(${r},${g},${b},.42) 58%, rgba(${r},${g},${b},.85) 68%, rgba(${r},${g},${b},0) 74%)`,
+          filter: `blur(${Math.round(raio * 0.12)}px)`,
+        });
+        discos.push({ d, cx, cy, deriva: (sorte() - 0.5) * 30, sobe: 10 + sorte() * 24 });
+      }
+    });
+    if (discos.length > 40) discos.splice(40).forEach((o) => o.d.remove());
+
+    // ---------- tempos presos à palavra ----------
+    const tF = FX.nP("foco"), tV = FX.nP("volta");
+    const tA = FX.tOu(P.T_aparece || "aparece", Math.max(0, tF - 0.9));
+    const desf = P.desfoque != null ? P.desfoque : 16;           // desfoque da pessoa e da sala no foco (px)
+    const esc = P.escurece != null ? P.escurece : 0.28;          // quanto a cena puxa para o bg da marca
+    const brilho = FX.brilho(cor, 0.9);
+    const borrado = (px) => `blur(${px}px) ${brilho}`;
+    const curva = "power2.inOut";
+    const quadro = FX.$("#" + ID + "-quadro"), escuro = FX.$("#" + ID + "-escuro");
+
+    // 1. Aparece: só as manchas de luz e o título ainda sem foco.
+    tl.fromTo(titulo, { opacity: 0, filter: borrado(RITMO.desfoque_titulo) }, { opacity: 0.5, duration: RITMO.acende, ease: "power1.out" }, tA);
+    discos.forEach((o, i) => {
+      tl.fromTo(o.d, { opacity: 0, scale: 0.6 }, { opacity: 0.95, scale: 1, duration: RITMO.acende, ease: "power2.out" }, tA + (i % 6) * 0.03);
+      tl.fromTo(o.d, { x: 0, y: 0 }, { x: o.deriva * 0.4, y: -o.sobe * 0.4, duration: Math.max(0.1, tF - tA), ease: "sine.inOut" }, tA);
+    });
+
+    // 2. Foco: uma troca só, contínua. A pessoa e a sala desfocam enquanto o título ganha nitidez.
+    tl.fromTo(quadro, { filter: "blur(0px)", scale: 1 }, { filter: `blur(${desf}px)`, scale: 1.04, duration: RITMO.puxa, ease: curva }, tF);
+    tl.fromTo(escuro, { opacity: 0 }, { opacity: esc, duration: RITMO.puxa, ease: curva }, tF);
+    tl.fromTo(titulo, { filter: borrado(RITMO.desfoque_titulo) }, { filter: borrado(0), opacity: 1, duration: RITMO.puxa, ease: curva, immediateRender: false }, tF);
+    discos.forEach((o) => tl.to(o.d, { opacity: 0, scale: 0.3, duration: RITMO.puxa, ease: curva }, tF));
+
+    // 3. Volta: o foco devolve para a pessoa; o título se desmancha em luz e as luzes somem subindo.
+    tl.to(quadro, { filter: "blur(0px)", scale: 1, duration: RITMO.solta, ease: curva }, tV);
+    tl.to(escuro, { opacity: 0, duration: RITMO.solta, ease: curva }, tV);
+    tl.to(titulo, { filter: borrado(RITMO.desfoque_titulo), opacity: 0.45, duration: RITMO.solta, ease: curva }, tV);
+    tl.to(titulo, { opacity: 0, duration: RITMO.some, ease: "power1.in" }, tV + RITMO.solta);
+    discos.forEach((o, i) => {
+      tl.to(o.d, { opacity: 0.9, scale: 1.1, x: o.deriva, y: -o.sobe, duration: RITMO.solta, ease: curva }, tV + (i % 6) * 0.02);
+      tl.to(o.d, { opacity: 0, y: -o.sobe * 2, duration: RITMO.some, ease: "power1.in" }, tV + RITMO.solta);
+    });
+    const tNitido = tV - (tF + RITMO.puxa);
+    const leitura = 0.5 + 0.3 * palavras.length;
+    if (tNitido < leitura) console.warn(`foco-no-titulo: título nítido por ${tNitido.toFixed(2)} s (leitura pede ${leitura.toFixed(2)} s)`);
+    if (tV + RITMO.solta + RITMO.some > DUR) console.warn("foco-no-titulo: a volta não termina antes do fim da cena");
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

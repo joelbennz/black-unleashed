@@ -1,0 +1,97 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- before-after (Antes e depois com cortina). Cena cheia 1080 x 1920 com o bruto dentro: começa no bruto cru.
+     Na palavra de preparo, uma linha com alça espia da borda direita, recua e espera ao lado da cabeça; na palavra
+     da virada, varre a tela e deixa para trás a versão editada dos mesmos quadros (cor tratada, legenda da marca,
+     aproximação lenta e, se quiser, uma palavra atrás da cabeça). As etiquetas viajam presas à linha.
+     O último quadro é o "depois" inteiro: a montagem segue na versão editada. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .ba-depois { clip-path: inset(0px 0px 0px 1080px); }
+    .ba-zoom { position: absolute; inset: 0; }
+    .ba-atras { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo);
+      letter-spacing: var(--ls-titulo); line-height: .9; color: var(--ink); }
+    .ba-leg { position: absolute; left: 140px; width: 800px; text-align: center; font: 800 58px/1.15 var(--f-apoio), sans-serif; color: var(--ink);
+      text-shadow: 0 4px 24px rgba(var(--bg-rgb), .7); }
+    .ba-leg b { color: var(--destaque); font-weight: 800; }
+    .ba-linha { position: absolute; left: 0; top: 0; width: 6px; height: 1920px; margin-left: -3px; background: var(--destaque); }
+    .ba-alca { position: absolute; left: 0; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: var(--destaque);
+      display: flex; align-items: center; justify-content: center; }
+    .ba-alca svg { width: 44px; height: 44px; }
+    .ba-guia { position: absolute; left: 0; top: 0; width: 1px; height: 1920px; }
+    .ba-guia .fx-chip { height: 64px; padding: 0 20px; font-size: 26px; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-antes" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-depois" class="fx-cheio ba-depois">
+        <div id="__ID__-zoom" class="ba-zoom">
+          <video id="__ID__-dv" class="clip fx-cheio" src="{{midia.depois}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+          <div id="__ID__-atras" class="ba-atras"></div>
+          <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+        </div>
+        <div id="__ID__-leg" class="ba-leg"></div>
+      </div>
+      <div id="__ID__-guia" class="ba-guia">
+        <div id="__ID__-linha" class="ba-linha"></div>
+        <div id="__ID__-alca" class="ba-alca"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div id="__ID__-ea" class="fx-chip"></div>
+        <div id="__ID__-ed" class="fx-chip"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    const RITMO = Object.assign({ espia: 0.32, mola: 0.45, varre: 0.62 }, P.ritmo);
+    const C = M.cores, R = FX.R;
+    const md = P.midia || {};
+    if (!md.recorte) FX.$("#" + ID + "-rec").remove();
+    const guia = FX.$("#" + ID + "-guia"), depois = FX.$("#" + ID + "-depois");
+    const yA = FX.prende(R.queixo + 220, FX.ZONA.y0 + 100, FX.ZONA.y1 - 200);     // altura da alça, abaixo do rosto
+    FX.$("#" + ID + "-alca").style.top = yA + "px";
+    FX.$("#" + ID + "-alca svg path").setAttribute("stroke", C.paper_ink);
+    guia.style.filter = FX.brilho(C.destaque, 0.8);
+    const ea = FX.$("#" + ID + "-ea"), ed = FX.$("#" + ID + "-ed");
+    ea.textContent = (P.etiquetas || {}).antes || "ANTES";
+    ed.textContent = (P.etiquetas || {}).depois || "DEPOIS";
+    Object.assign(ea.style, { top: yA + 70 + "px", right: "22px" });
+    Object.assign(ed.style, { top: yA + 70 + "px", left: "22px" });
+
+    // O "depois": legenda da marca e palavra atrás da cabeça (com o recorte por cima).
+    if (P.legenda_depois) {
+      const leg = FX.$("#" + ID + "-leg");
+      leg.innerHTML = FX.esc(P.legenda_depois).replace(/\*(.+?)\*/g, "<b>$1</b>");
+      leg.style.top = FX.prende(R.queixo + 70, FX.ZONA.y0, FX.ZONA.y1 - 140) + "px";
+    }
+    if (P.palavra_atras && md.recorte) {
+      const a = FX.$("#" + ID + "-atras");
+      a.textContent = P.palavra_atras;
+      const fs = Math.round(Math.min(300, 1000 / (P.palavra_atras.length * 0.62)));
+      Object.assign(a.style, { fontSize: fs + "px", top: Math.max(FX.ZONA.y0, R.topo - fs * 0.15) + "px" });
+    }
+
+    // Posição da linha = borda esquerda do "depois" (tudo à direita da linha já é a versão editada).
+    const linha = { x: 1100 };
+    const poe = () => {
+      gsap.set(guia, { x: linha.x });
+      depois.style.clipPath = `inset(0px 0px 0px ${Math.max(0, linha.x)}px)`;
+    };
+    poe();
+    const tP = FX.nP("preparo"), tVi = FX.nP("virada");
+    const xEspera = FX.prende(R.zona[2] + 70, 600, 1000);
+    // Espiada curta: entra um pouco além do ponto de espera, volta com mola e fica ao lado da cabeça.
+    tl.fromTo(linha, { x: 1100 }, { x: xEspera - 60, duration: RITMO.espia, ease: "power3.out", onUpdate: poe }, tP);
+    tl.to(linha, { x: xEspera, duration: RITMO.mola, ease: "back.out(2.5)", onUpdate: poe }, tP + RITMO.espia);
+    // Varredura (um gesto só): acelera no meio e assenta no fim, e sai pela borda esquerda.
+    tl.to(linha, { x: -60, duration: RITMO.varre, ease: "power3.inOut", onUpdate: poe }, tVi);
+    tl.to([ea, ed], { opacity: 0, duration: 0.15 }, tVi + RITMO.varre * 0.8);
+    // Aproximação lenta e contínua do "depois", centrada no rosto.
+    tl.fromTo(`#${ID}-zoom`, { scale: 1, transformOrigin: `${R.cx}px ${R.cy}px` }, { scale: P.aproxima || 1.06, duration: Math.max(0.5, DUR - tP), ease: "none" }, tP);
+    if (P.palavra_atras && md.recorte) tl.fromTo(`#${ID}-atras`, { opacity: 0, y: 30 }, { opacity: 0.95, y: 0, duration: 0.35, ease: "power3.out" }, tVi + 0.3);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

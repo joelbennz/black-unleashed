@@ -1,0 +1,64 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L15 palavra-flutuante. Sobreposição 1080 x 1920 com alfa. Uma palavra por vez, com brilho suave, ACIMA da
+     cabeça, embaixo de um título em letra de mão (Caveat, OFL) que fica o vídeo todo. O título vem da copy aprovada
+     (P.titulo). Precisa de espaço acima da cabeça (topo da cabeça - topo da zona segura >= P.espaco_min); sem ele,
+     cai para L3 (minuscula-gigante), sem título. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-pf-titulo { position: absolute; left: 140px; width: 800px; text-align: center; white-space: nowrap; opacity: 0;
+      font-family: var(--fe-mao), cursive; font-weight: 700; line-height: 1; color: var(--destaque);
+      text-shadow: 0 3px 14px rgba(var(--bg-rgb), .6); }
+    .lg-pf .lg3-grupo { white-space: nowrap; font-family: var(--f-titulo), sans-serif; font-weight: 700; line-height: 1; color: var(--ink);
+      text-shadow: 0 0 calc(var(--brilho-px) * 1px) rgba(var(--ink-rgb), .55), 0 0 calc(var(--brilho-px) * 2px) rgba(var(--destaque-rgb), .35), 0 3px 8px rgba(var(--bg-rgb), .6); }
+    .lg-pf .lg3-k { color: var(--destaque); }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const TAM = P.tamanho || 96, TIT = P.tamanho_titulo || 62;
+    const topo = (P.rosto && P.rosto.topo_cabeca != null) ? P.rosto.topo_cabeca : FX.R.topo;
+    const espaco = topo - FX.ZONA.y0;
+    const precisa = P.espaco_min || Math.round(TIT * 1.1 + 16 + TAM * 1.05 + 30);
+    if (espaco < precisa) {
+      // queda para L3: não há espaço acima da cabeça
+      FX.CENA.dataset.queda = "minuscula-gigante";
+      FX.cria("style", null, LEG_MINUSCULA_GIGANTE_CSS);
+      LEG(tl, LEG_MINUSCULA_GIGANTE({}));
+    } else {
+      FX.CENA.style.setProperty("--brilho-px", String(Math.round(FX.brilhoPx * 0.6)));
+      // o bloco (título + palavra) fica colado acima da cabeça, com 30 px de folga
+      const base = topo - 30;                                  // fundo da palavra
+      const yPal = Math.round(base - TAM * 1.05);
+      if (P.titulo) {
+        const tit = FX.cria("div", "lg-pf-titulo", FX.esc(P.titulo));
+        tit.style.top = Math.max(FX.ZONA.y0, Math.round(yPal - 16 - TIT * 1.1)) + "px";
+        LEG_CABE(tit, 800, TIT, 36);
+        tl.fromTo(tit, { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 2 / 30);
+        tl.to(tit, { opacity: 0, duration: 0.2, ease: "power1.in" }, DUR - 0.25);
+      }
+      LEG(tl, {
+        classe: "lg-pf",
+        ritmo: { max_palavras: 1, max_car: 40, sobra: 0.15 },
+        lugar: (caixa) => { caixa.style.top = yPal + "px"; },
+        monta: (el, g) => {
+          g.palavras.forEach((w) => { w.span = FX.cria("span", "lg3-p" + (w.chave ? " lg3-k" : ""), FX.esc(w.limpa.toLowerCase()), el); });
+          LEG_CABE(el, 800, TAM, 48);
+        },
+        // cada palavra aparece suave e sobe um pouquinho (flutua) até sair
+        entra: (tl, el, g, t0) => {
+          tl.fromTo(el, { opacity: 0, y: 8, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.12, ease: "power2.out", immediateRender: false }, t0);
+          tl.to(el, { y: -6, duration: Math.max(0.1, g.fim - t0 - 0.12), ease: "sine.out" }, t0 + 0.12);
+        },
+        sai: (tl, el, g) => tl.to(el, { opacity: 0, duration: 0.06, ease: "none" }, Math.max(g.ini + 0.05, g.fim - 0.06)),
+      });
+    }
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

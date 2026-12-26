@@ -1,0 +1,83 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- selo-garantia (Selo de garantia girando). Sobreposição 1080 x 1920 com alfa. Na palavra, o selo entra dando uma
+     volta inteira enquanto cresce; o número aparece no meio com a unidade embaixo; o texto em volta do anel gira devagar
+     até o fim da peça (a conta de voltas é feita pela duração, sem repetição infinita). O texto ao lado entra na sua
+     palavra, sempre fora do selo (abaixo ou ao lado, nunca por cima). Na saída, o selo sai girando e encolhendo junto
+     com o texto. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .sg { position: absolute; opacity: 0; display: flex; align-items: center; justify-content: center; }
+    .sg.abaixo { flex-direction: column; gap: 34px; }
+    .sg.lado { flex-direction: row; gap: 40px; }
+    .sg-selo { position: relative; flex: none; width: 380px; height: 380px; border-radius: 50%; opacity: 0;
+      background: conic-gradient(from 20deg, var(--destaque), var(--numero), var(--destaque), var(--numero), var(--destaque));
+      box-shadow: 0 0 70px rgba(var(--destaque-rgb), .45), 0 24px 60px rgba(var(--bg-rgb), .6); }
+    .sg-miolo { position: absolute; left: 44px; top: 44px; width: 292px; height: 292px; border-radius: 50%; background: var(--panel);
+      border: var(--fio) solid var(--line2); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .sg-num { font-family: var(--f-titulo), sans-serif; font-weight: var(--w-titulo); letter-spacing: var(--ls-titulo); font-size: 170px;
+      line-height: .85; color: var(--ink); white-space: nowrap; opacity: 0; }
+    .sg-un { margin-top: 10px; font: var(--w-rotulo) 30px/1 var(--f-rotulo), monospace; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--destaque); padding-left: .3em; opacity: 0; }
+    .sg-anel { position: absolute; left: 0; top: 0; width: 380px; height: 380px; overflow: visible; }
+    .sg-anel text { font-family: var(--f-rotulo), monospace; font-weight: 800; font-size: 23px; letter-spacing: .14em; text-transform: uppercase; fill: var(--bg); }
+    .sg-lado { max-width: 800px; padding: 18px 28px; border-radius: var(--raio); background: rgba(var(--bg-rgb), .86); border: var(--fio) solid var(--line);
+      font: var(--w-apoio) 44px/1.15 var(--f-apoio), sans-serif; color: var(--ink); text-align: center; opacity: 0; }
+    .sg.lado .sg-lado { max-width: 380px; text-align: left; font-size: 40px; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <div id="__ID__-sg" class="sg"></div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    const RITMO = Object.assign({ entra: 0.8, numero: 0.3, lado: 0.3, sai: 0.4 }, P.ritmo);
+    const LARG = 800, GIRO = P.giro || 14;
+    const box = FX.$("#" + ID + "-sg");
+    const disp = P.disposicao === "lado" ? "lado" : "abaixo";
+    box.classList.add(disp);
+    // Texto em volta do anel: repetido com " · " até dar a volta (o SVG estica o espaçamento para fechar o círculo).
+    const R0 = 166, VOLTA = 2 * Math.PI * R0;
+    const unidade = String(P.texto_volta || "").trim();
+    const reps = unidade ? Math.max(1, Math.floor(VOLTA / ((unidade.length + 3) * 19))) : 0;
+    const anel = unidade ? Array(reps).fill(unidade).join(" · ") + " · " : "";
+    box.innerHTML = `<div class="sg-selo">
+        <svg class="sg-anel" viewBox="0 0 380 380"><defs><path id="${ID}-arco" d="M190,${190 - R0} a${R0},${R0} 0 1,1 -0.01,0"/></defs>
+          ${anel ? `<text><textPath href="#${ID}-arco" textLength="${Math.round(VOLTA - 6)}" lengthAdjust="spacing">${FX.esc(anel)}</textPath></text>` : ""}</svg>
+        <div class="sg-miolo"><div class="sg-num">${FX.esc(P.numero)}</div>${P.unidade ? `<div class="sg-un">${FX.esc(P.unidade)}</div>` : ""}</div>
+      </div>${P.texto_lado ? `<div class="sg-lado">${FX.esc(P.texto_lado)}</div>` : ""}`;
+    // O número nunca passa do miolo: encolhe até caber (medido de novo quando a fonte carrega).
+    const num = box.querySelector(".sg-num");
+    const cabe = () => { num.style.fontSize = "170px"; if (num.scrollWidth > 250) num.style.fontSize = Math.floor((170 * 250) / num.scrollWidth) + "px"; };
+    cabe();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(cabe);
+    box.style.width = LARG + "px";
+    const alt = Math.ceil(Math.max(380, box.scrollHeight) * 1.03);
+    FX.poe(box, LARG, alt, P.lugar);
+
+    const selo = box.querySelector(".sg-selo"), svg = box.querySelector(".sg-anel"), un = box.querySelector(".sg-un"), lado = box.querySelector(".sg-lado");
+    const tE = FX.nP(P.palavra);
+    const tS = Math.min(FX.tOu("sai", DUR - RITMO.sai - 0.1), DUR - RITMO.sai - 2 / 30);
+    tl.set(box, { opacity: 1 }, tE);
+    // Entrada marcante: uma volta inteira crescendo.
+    FX.ft(tl, selo, { opacity: 0, scale: 0.2, rotation: -360 }, { opacity: 1, scale: 1, rotation: 0, duration: RITMO.entra, ease: "back.out(1.3)" }, tE);
+    FX.ft(tl, num, { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: RITMO.numero, ease: "power3.out" }, tE + RITMO.entra * 0.55);
+    if (un) FX.ft(tl, un, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25 }, tE + RITMO.entra * 0.7);
+    // O anel gira devagar até o fim (GIRO = segundos por volta).
+    gsap.set(svg, { transformOrigin: "50% 50%" });
+    FX.ft(tl, svg, { rotation: 0 }, { rotation: (360 * (DUR - tE)) / GIRO, duration: DUR - tE, ease: "none" }, tE);
+    if (lado) {
+      const tL = "lado" in T ? FX.nP("lado") : tE + RITMO.entra * 0.8;
+      FX.ft(tl, lado, { opacity: 0, y: disp === "abaixo" ? 24 : 0, x: disp === "lado" ? 30 : 0 }, { opacity: 1, y: 0, x: 0, duration: RITMO.lado, ease: "power3.out" }, tL);
+    }
+    // Saída: o selo sai girando e encolhendo, o texto junto.
+    tl.to(selo, { opacity: 0, scale: 0.3, rotation: 200, duration: RITMO.sai, ease: "power3.in" }, tS);
+    if (lado) tl.to(lado, { opacity: 0, duration: RITMO.sai * 0.8, ease: "power2.in" }, tS);
+    tl.set(box, { opacity: 0 }, tS + RITMO.sai + 0.02);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

@@ -1,0 +1,801 @@
+{
+ "dur": 45.4,
+ "maiusculas": [
+  "Claude"
+ ],
+ "trocas": {
+  "cloud": "Claude"
+ },
+ "fontes": {
+  "titulo": "Bricolage",
+  "corpo": "Manrope"
+ },
+ "cores": {
+  "principal": "#34F07E",
+  "apoio": "#FF4D1F",
+  "claro": "#FFFFFF",
+  "escuro": "#0B0D12"
+ },
+ "cenas": [
+  {
+   "ini": 0,
+   "fim": 3.0,
+   "tema": "escuro",
+   "poses": [
+    {
+     "t": 0,
+     "pose": "instalando"
+    },
+    {
+     "t": 1.9,
+     "pose": "apontando-serio"
+    }
+   ],
+   "titulo": [
+    {
+     "t": 0.0,
+     "texto": "você instala",
+     "tam": 52,
+     "peq": true
+    },
+    {
+     "t": 0.74,
+     "texto": "uma única",
+     "tam": 104
+    },
+    {
+     "t": 1.32,
+     "texto": "tecnologia",
+     "tam": 104,
+     "destaque": true
+    },
+    {
+     "t": 1.9,
+     "texto": "no seu Claude",
+     "tam": 52,
+     "peq": true
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "janela",
+     "t": 0.05,
+     "x": 90,
+     "y": 720,
+     "titulo": "Claude",
+     "linhas": [
+      2.0,
+      2.1,
+      2.2,
+      2.3
+     ],
+     "acende": 1.9
+    },
+    {
+     "tipo": "selo",
+     "t": 0.3,
+     "x": 300,
+     "y": 940,
+     "cai": 560,
+     "pulso": 1.32
+    },
+    {
+     "tipo": "etiqueta",
+     "t": 1.34,
+     "x": 330,
+     "y": 650,
+     "texto": "só 1",
+     "gira": 6,
+     "w": 200
+    },
+    {
+     "tipo": "estouro",
+     "t": 1.32,
+     "x": 300,
+     "y": 940,
+     "r": 150
+    }
+   ]
+  },
+  {
+   "ini": 3.0,
+   "fim": 6.7,
+   "tema": "vivo",
+   "poses": [
+    {
+     "t": 3.0,
+     "pose": "surpreso"
+    },
+    {
+     "t": 4.42,
+     "pose": "apresentando"
+    }
+   ],
+   "titulo": [
+    {
+     "t": 3.12,
+     "texto": "uma agência",
+     "tam": 104
+    },
+    {
+     "t": 3.74,
+     "texto": "inteira",
+     "tam": 104,
+     "destaque": true
+    },
+    {
+     "t": 5.18,
+     "texto": "nasce no seu computador",
+     "tam": 50,
+     "peq": true
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "notebook",
+     "t": 3.06,
+     "x": 80,
+     "y": 760
+    },
+    {
+     "tipo": "pessoas",
+     "t": 3.3,
+     "x": 140,
+     "y": 1010,
+     "n": 14,
+     "cols": 5,
+     "contador": true
+    },
+    {
+     "tipo": "icone",
+     "t": 4.3,
+     "x": 60,
+     "y": 560,
+     "icone": "pagina",
+     "tam": 110
+    },
+    {
+     "tipo": "icone",
+     "t": 4.52,
+     "x": 250,
+     "y": 560,
+     "icone": "video",
+     "tam": 110
+    },
+    {
+     "tipo": "icone",
+     "t": 4.74,
+     "x": 440,
+     "y": 560,
+     "icone": "anuncio",
+     "tam": 110
+    }
+   ],
+   "x": 285,
+   "vira": true,
+   "dx": 455,
+   "escala": 0.86
+  },
+  {
+   "ini": 6.7,
+   "fim": 12.0,
+   "tema": "claro",
+   "poses": [
+    {
+     "t": 6.7,
+     "pose": "microfone"
+    },
+    {
+     "t": 8.92,
+     "pose": "apresentando"
+    },
+    {
+     "t": 10.22,
+     "pose": "moeda"
+    }
+   ],
+   "titulo": [
+    {
+     "t": 7.24,
+     "texto": "você só fala",
+     "tam": 104,
+     "destaque": true
+    },
+    {
+     "t": 9.06,
+     "texto": "e as peças ficam prontas",
+     "tam": 50,
+     "peq": true
+    },
+    {
+     "t": 10.22,
+     "texto": "por centavos",
+     "tam": 88,
+     "destaque": true,
+     "cor": "apoio"
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "balao",
+     "t": 7.78,
+     "x": 414,
+     "y": 730
+    },
+    {
+     "tipo": "cartao",
+     "t": 9.06,
+     "x": 86,
+     "y": 890,
+     "icone": "pagina",
+     "rotulo": "página",
+     "check": 9.28
+    },
+    {
+     "tipo": "cartao",
+     "t": 9.4,
+     "x": 86,
+     "y": 1014,
+     "icone": "video",
+     "rotulo": "vídeo",
+     "check": 9.62
+    },
+    {
+     "tipo": "cartao",
+     "t": 9.72,
+     "x": 86,
+     "y": 1138,
+     "icone": "anuncio",
+     "rotulo": "anúncio",
+     "check": 9.94
+    },
+    {
+     "tipo": "moedas",
+     "t": 10.46,
+     "x": 505,
+     "y": 1206,
+     "n": 3
+    },
+    {
+     "tipo": "estouro",
+     "t": 10.46,
+     "x": 550,
+     "y": 1190,
+     "r": 90,
+     "cor": "apoio"
+    }
+   ]
+  },
+  {
+   "ini": 12.0,
+   "fim": 18.2,
+   "tema": "vivo",
+   "poses": [
+    {
+     "t": 12.0,
+     "pose": "controle"
+    },
+    {
+     "t": 14.0,
+     "pose": "apontando"
+    },
+    {
+     "t": 15.36,
+     "pose": "bracos"
+    }
+   ],
+   "titulo": [
+    {
+     "t": 12.06,
+     "texto": "nos próximos minutos",
+     "tam": 50,
+     "peq": true
+    },
+    {
+     "t": 14.0,
+     "texto": "aqui na tela",
+     "tam": 104,
+     "destaque": true
+    },
+    {
+     "t": 15.36,
+     "texto": "do começo ao fim",
+     "tam": 52,
+     "peq": true
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "tela",
+     "t": 12.3,
+     "x": 80,
+     "y": 770,
+     "play": 13.14,
+     "acende": 14.4
+    },
+    {
+     "tipo": "barra",
+     "t": 15.3,
+     "x": 80,
+     "y": 1196,
+     "de": 15.36,
+     "ate": 16.6,
+     "rotulos": [
+      "começo",
+      "fim"
+     ],
+     "trotulos": [
+      15.48,
+      16.3
+     ]
+    },
+    {
+     "tipo": "estouro",
+     "t": 13.14,
+     "x": 325,
+     "y": 930,
+     "r": 170
+    }
+   ]
+  },
+  {
+   "ini": 18.2,
+   "fim": 24.3,
+   "tema": "claro",
+   "poses": [
+    {
+     "t": 18.2,
+     "pose": "dinheiro"
+    },
+    {
+     "t": 19.58,
+     "pose": "relogio"
+    },
+    {
+     "t": 21.8,
+     "pose": "cansado"
+    },
+    {
+     "t": 23.06,
+     "pose": "bocejando"
+    }
+   ],
+   "titulo": [
+    {
+     "t": 18.34,
+     "texto": "se você já vende um produto",
+     "tam": 50,
+     "peq": true
+    },
+    {
+     "t": 19.94,
+     "texto": "e o negócio vive",
+     "tam": 80
+    },
+    {
+     "t": 20.58,
+     "texto": "esperando",
+     "tam": 104,
+     "destaque": true
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "icone",
+     "t": 18.4,
+     "x": 110,
+     "y": 800,
+     "icone": "dinheiro",
+     "tam": 190,
+     "ate": 21.0
+    },
+    {
+     "tipo": "icone",
+     "t": 19.62,
+     "x": 340,
+     "y": 900,
+     "icone": "relogio",
+     "tam": 170,
+     "ate": 21.0
+    },
+    {
+     "tipo": "cartao",
+     "t": 21.1,
+     "x": 86,
+     "y": 850,
+     "icone": "pessoa",
+     "rotulo": "agência",
+     "espera": 21.3,
+     "w": 410
+    },
+    {
+     "tipo": "cartao",
+     "t": 21.8,
+     "x": 86,
+     "y": 974,
+     "icone": "pessoa",
+     "rotulo": "freelancer",
+     "espera": 22.0,
+     "tam": 36,
+     "w": 410
+    },
+    {
+     "tipo": "cartao",
+     "t": 22.42,
+     "x": 86,
+     "y": 1098,
+     "icone": "pessoa",
+     "rotulo": "prestador",
+     "espera": 22.62,
+     "tam": 36,
+     "w": 410
+    }
+   ]
+  },
+  {
+   "ini": 24.3,
+   "fim": 30.7,
+   "tema": "escuro",
+   "poses": [
+    {
+     "t": 24.3,
+     "pose": "ombros"
+    },
+    {
+     "t": 27.64,
+     "pose": "enrolado"
+    },
+    {
+     "t": 29.7,
+     "pose": "bolsos-vazios"
+    }
+   ],
+   "titulo": [
+    {
+     "t": 24.44,
+     "texto": "ou ainda nem começou",
+     "tam": 50,
+     "peq": true
+    },
+    {
+     "t": 27.9,
+     "texto": "achava tudo",
+     "tam": 80
+    },
+    {
+     "t": 28.48,
+     "texto": "complicado",
+     "tam": 104,
+     "destaque": true
+    },
+    {
+     "t": 29.7,
+     "texto": "e caro demais",
+     "tam": 80,
+     "destaque": true,
+     "cor": "apoio"
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "porta",
+     "t": 24.6,
+     "x": 380,
+     "y": 800,
+     "ate": 27.6
+    },
+    {
+     "tipo": "icone",
+     "t": 25.52,
+     "x": 230,
+     "y": 880,
+     "icone": "produto",
+     "tam": 190,
+     "ate": 27.6
+    },
+    {
+     "tipo": "diagrama",
+     "t": 27.64,
+     "x": 90,
+     "y": 790,
+     "n": 7,
+     "passo": 0.2
+    },
+    {
+     "tipo": "etiqueta",
+     "t": 29.72,
+     "x": 96,
+     "y": 760,
+     "texto": "R$"
+    },
+    {
+     "tipo": "etiqueta",
+     "t": 29.92,
+     "x": 330,
+     "y": 900,
+     "texto": "R$$",
+     "gira": 7
+    },
+    {
+     "tipo": "etiqueta",
+     "t": 30.1,
+     "x": 150,
+     "y": 1110,
+     "texto": "R$$$",
+     "gira": -3,
+     "w": 230
+    }
+   ],
+   "x": 285,
+   "vira": true,
+   "dx": 455,
+   "escala": 0.86
+  },
+  {
+   "ini": 30.7,
+   "fim": 32.7,
+   "tema": "vivo",
+   "poses": [
+    {
+     "t": 30.7,
+     "pose": "chamando"
+    },
+    {
+     "t": 31.54,
+     "pose": "dedo-cima"
+    }
+   ],
+   "titulo": [
+    {
+     "t": 30.88,
+     "texto": "fica comigo",
+     "tam": 104
+    },
+    {
+     "t": 31.54,
+     "texto": "até o final",
+     "tam": 104,
+     "destaque": true
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "anel",
+     "t": 30.9,
+     "x": 300,
+     "y": 1010,
+     "de": 30.95,
+     "ate": 32.3,
+     "r": 130
+    },
+    {
+     "tipo": "botao",
+     "t": 31.54,
+     "x": 90,
+     "y": 720,
+     "w": 430,
+     "texto": "até o final",
+     "clique": 32.1
+    }
+   ]
+  },
+  {
+   "ini": 32.7,
+   "fim": 41.1,
+   "tema": "claro",
+   "poses": [
+    {
+     "t": 32.7,
+     "pose": "apontando"
+    },
+    {
+     "t": 34.48,
+     "pose": "celular"
+    },
+    {
+     "t": 35.96,
+     "pose": "notebook"
+    },
+    {
+     "t": 36.7,
+     "pose": "falando"
+    },
+    {
+     "t": 38.82,
+     "pose": "claquete"
+    },
+    {
+     "t": 39.46,
+     "pose": "comemorando"
+    }
+   ],
+   "titulo": [
+    {
+     "t": 32.82,
+     "texto": "o que te trouxe até aqui",
+     "tam": 50,
+     "peq": true
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "cartao",
+     "t": 32.94,
+     "x": 86,
+     "y": 700,
+     "h": 84,
+     "tam": 34,
+     "icone": "video",
+     "rotulo": "o vídeo",
+     "check": 33.3
+    },
+    {
+     "tipo": "cartao",
+     "t": 34.48,
+     "x": 86,
+     "y": 794,
+     "h": 84,
+     "tam": 34,
+     "icone": "pagina",
+     "rotulo": "a página",
+     "check": 35.2
+    },
+    {
+     "tipo": "cartao",
+     "t": 35.96,
+     "x": 86,
+     "y": 888,
+     "h": 84,
+     "tam": 34,
+     "icone": "roteiro",
+     "rotulo": "o roteiro",
+     "check": 36.3
+    },
+    {
+     "tipo": "cartao",
+     "t": 36.7,
+     "x": 86,
+     "y": 982,
+     "h": 84,
+     "tam": 34,
+     "icone": "palavra",
+     "rotulo": "cada palavra",
+     "check": 37.5
+    },
+    {
+     "tipo": "cartao",
+     "t": 38.82,
+     "x": 86,
+     "y": 1076,
+     "h": 84,
+     "tam": 34,
+     "icone": "edicao",
+     "rotulo": "a edição",
+     "check": 39.2
+    },
+    {
+     "tipo": "cartao",
+     "t": 39.46,
+     "x": 86,
+     "y": 1170,
+     "h": 84,
+     "tam": 34,
+     "icone": "efeitos",
+     "rotulo": "os efeitos",
+     "check": 39.9
+    }
+   ]
+  },
+  {
+   "ini": 41.1,
+   "fim": 44.5,
+   "tema": "escuro",
+   "poses": [
+    {
+     "t": 41.1,
+     "pose": "trofeu"
+    },
+    {
+     "t": 43.2,
+     "pose": "apontando-serio"
+    }
+   ],
+   "titulo": [
+    {
+     "t": 41.26,
+     "texto": "tudo isso foi feito",
+     "tam": 80
+    },
+    {
+     "t": 42.62,
+     "texto": "com essa",
+     "tam": 104
+    },
+    {
+     "t": 43.3,
+     "texto": "tecnologia",
+     "tam": 104,
+     "destaque": true
+    }
+   ],
+   "objetos": [
+    {
+     "tipo": "barras",
+     "t": 41.3,
+     "x": 60,
+     "y": 1270,
+     "n": 7,
+     "w": 52,
+     "h": 330
+    },
+    {
+     "tipo": "selo",
+     "t": 41.3,
+     "x": 310,
+     "y": 1000,
+     "tam": 260,
+     "pulso": 43.3
+    },
+    {
+     "tipo": "icone",
+     "t": 41.7,
+     "x": 70,
+     "y": 760,
+     "icone": "video",
+     "tam": 110
+    },
+    {
+     "tipo": "icone",
+     "t": 41.900000000000006,
+     "x": 470,
+     "y": 780,
+     "icone": "pagina",
+     "tam": 110
+    },
+    {
+     "tipo": "icone",
+     "t": 42.1,
+     "x": 90,
+     "y": 1130,
+     "icone": "anuncio",
+     "tam": 110
+    },
+    {
+     "tipo": "estouro",
+     "t": 43.3,
+     "x": 310,
+     "y": 1000,
+     "r": 190
+    }
+   ]
+  },
+  {
+   "ini": 44.5,
+   "fim": 45.4,
+   "tema": "vivo",
+   "poses": [
+    {
+     "t": 44.5,
+     "pose": "vamos"
+    }
+   ],
+   "titulo": [
+    {
+     "t": 44.7,
+     "texto": "então",
+     "tam": 104
+    },
+    {
+     "t": 44.88,
+     "texto": "vamos lá",
+     "tam": 104,
+     "destaque": true
+    }
+   ],
+   "objetos": [],
+   "x": 650,
+   "escala": 1.0
+  }
+ ],
+ "contorno": 6
+}

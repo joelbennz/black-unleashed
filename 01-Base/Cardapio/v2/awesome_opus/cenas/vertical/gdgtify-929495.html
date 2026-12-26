@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#07241a;overflow:hidden}canvas{display:block}</style><script src="../_kit/motion.js"></script></head><body><script>
+/* Filme tipografico VERTICAL 9:16: tema "esperar e agir". Coordenadas em 1080x1920. Centro util x=497. */
+const {W,H,S}=M,E=M.ease;const cv=M.el("canvas",{width:W,height:H},document.body),g=cv.getContext("2d");
+const BG='#07241a',CR='#f1e7cf',GO='#c9a24b',DUR=8;
+const GR="'Arial Black','Helvetica Neue',Arial,sans-serif",SE="Georgia,'Times New Roman',serif",CAP=0.72;
+const CX=497,L0=65,R0=929,YB0=1300;
+const R=(t,a,b,e)=>M.range(t,a,b,e||E.outCubic);
+const lerp=M.lerp;
+function wid(ch,size){g.font="900 "+size+"px "+GR;return g.measureText(ch).width}
+function layout(word,size,sp){const w=[...word].map(c=>wid(c,size));const tot=w.reduce((a,b)=>a+b,0)+sp*(word.length-1);let x=-tot/2,o=[];w.forEach((ww,i)=>{o.push(x+ww/2);x+=ww+sp});return {xs:o,tot}}
+// plataforma: duas fileiras. A: ESPERAR AGIR (y=YB0) · B: TEMPO VAO (y=YB0+112)
+const ROWS=[['ESPERAR','AGIR'],['TEMPO','VÃO']];
+let PL=null;
+function platform(){let ps=92;const gap=0.34;
+ const fit=r=>{const T=r.reduce((a,w)=>a+layout(w,ps,6*ps/100).tot,0)+gap*ps*(r.length-1);return T};
+ const T=Math.max(fit(ROWS[0]),fit(ROWS[1]));ps=Math.min(92,ps*860/T);
+ const res=[];ROWS.forEach((r,ri)=>{const ls=r.map(w=>layout(w,ps,6*ps/100));const TT=ls.reduce((a,l)=>a+l.tot,0)+gap*ps*(r.length-1);let x=CX-TT/2;
+  ls.forEach(l=>{res.push({xs:l.xs.map(v=>x+l.tot/2+v),y:YB0+112*ri});x+=l.tot+gap*ps})});
+ return {ps,w:res}}
+function drawLetter(ch,x,yb,size,sy,a,col){if(a<=0.003)return;g.save();g.globalAlpha=a;g.translate(x,yb);g.scale(1,sy);g.font="900 "+size+"px "+GR;g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=col;g.fillText(ch,0,0);g.restore()}
+function sentence(runs,size,cx,yb,a){if(a<=0.003)return;g.save();g.globalAlpha=a;g.textBaseline='alphabetic';g.textAlign='left';
+ g.font="italic "+size+"px "+SE;let tot=0;runs.forEach(r=>tot+=g.measureText(r[0]).width);if(tot>860){size*=860/tot;g.font="italic "+size+"px "+SE}
+ tot=0;const ws=runs.map(r=>{const w=g.measureText(r[0]).width;tot+=w;return w});let x=cx-tot/2;runs.forEach((r,i)=>{g.fillStyle=r[1];g.fillText(r[0],x,yb);x+=ws[i]});g.restore()}
+const SENT=[
+ [[['Esperar',GO],[' não é parar.',CR]],0.6,1.8],
+ [[['Agir',GO],[' pesa menos com pausa.',CR]],1.9,3.1],
+ [[['O ',CR],['tempo',GO],[' ergue o chão.',CR]],3.2,4.3],
+ [[['Entre dois gestos,',CR]],4.5,5.5,[['um ',CR],['vão',GO],['.',CR]]],
+ [[['Quem espera age.',CR]],6.0,7.4]];
+function render(t){
+ if(!PL)PL=platform();
+ g.setTransform(1,0,0,1,0,0);g.fillStyle=BG;g.fillRect(0,0,W,H);
+ g.scale(S,S);
+ const vg=g.createRadialGradient(540,800,250,540,960,1300);vg.addColorStop(0,'rgba(30,80,58,0.35)');vg.addColorStop(1,'rgba(0,0,0,0.35)');g.fillStyle=vg;g.fillRect(0,0,1080,1920);
+ // leve respiracao de camera (zoom) sobre o conjunto
+ const zm=1+0.025*M.seg(t,0,7.3)*(1-M.seg(t,7.3,7.9));g.translate(CX,960);g.scale(zm,zm);g.translate(-CX,-960);
+ const ga=1-M.seg(t,7.3,7.9);
+ const r3=R(t,3.0,3.8),r5=R(t,5.5,6.2,E.inOutCubic);
+ const yb=YB0+12-170*r3*(1-r5);
+ const gw=150*R(t,4.4,5.2)*(1-R(t,5.5,6.1,E.inOutCubic));
+ const pT=i=>R(t,5.5+0.1*i,6.3+0.1*i);
+ const FL=1470;
+ // janela do vao (proxima cena)
+ if(gw>1){g.save();g.beginPath();g.rect(CX-gw,yb,gw*2,FL-yb);g.clip();g.fillStyle='#1f5a43';g.fillRect(CX-gw,yb,gw*2,FL-yb);
+  const sp=R(t,4.6,5.4);g.translate(CX,FL-60-70*sp);g.fillStyle=GO;g.globalAlpha=0.35;
+  for(let k=0;k<12;k++){const a=k/12*6.2832+t*0.4;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a-0.07)*260,Math.sin(a-0.07)*260);g.lineTo(Math.cos(a+0.07)*260,Math.sin(a+0.07)*260);g.fill()}
+  g.globalAlpha=1;g.beginPath();g.arc(0,0,58,0,7);g.fill();g.restore();
+  g.fillStyle=GO;g.fillRect(CX-gw-2,yb,3,FL-yb);g.fillRect(CX+gw-1,yb,3,FL-yb)}
+ // linha de base dourada (com vao)
+ g.fillStyle=GO;g.fillRect(L0,yb-3,CX-gw-L0,6);g.fillRect(CX+gw,yb-3,R0-CX-gw,6);
+ // ESPERAR (viga no alto)
+ {const e=R(t,0.2,0.9,E.outExpo),p=pT(0);const sz=lerp(140,PL.ps,p);const l=layout('ESPERAR',sz,lerp(8,6*PL.ps/100,p));
+  const cx=CX+(1-e)*-900,by=lerp(430,PL.w[0].y,p);
+  l.xs.forEach((v,i)=>drawLetter('ESPERAR'[i],lerp(cx+v,PL.w[0].xs[i],p),by,sz,1,ga,CR));
+  g.save();g.globalAlpha=ga*(1-p);g.fillStyle=GO;g.fillRect(CX-420+(1-e)*-900,462,840,7);
+  g.fillRect(CX-420+(1-e)*-900,476,840,2);g.restore();}
+ // AGIR pendurada por cabos
+ {const d=R(t,1.7,2.5,E.outBack),p=pT(1),L=190*d;const ang=0.06*Math.sin((t-1.7)*3.2)*Math.exp(-(t-1.7)*0.35)*(1-p);
+  const sz=lerp(130,PL.ps,p);
+  if(t>1.7){g.save();g.translate(CX,480);g.rotate(ang);
+   const topY=L,cy=topY+CAP*130;
+   g.globalAlpha=ga*(1-p);g.strokeStyle=GO;g.lineWidth=2.6;g.beginPath();g.moveTo(-170,0);g.lineTo(-170,topY);g.moveTo(170,0);g.lineTo(170,topY);g.stroke();
+   g.fillStyle=GO;g.beginPath();g.arc(-170,0,6,0,7);g.arc(170,0,6,0,7);g.fill();
+   g.restore();
+   const c=Math.cos(ang),s=Math.sin(ang);
+   const ll=layout('AGIR',sz,lerp(12,6*PL.ps/100,p));
+   ll.xs.forEach((v,i)=>{const lx=v*(1-p),ly=cy;const X=CX+c*lx-s*ly,Y=480+s*lx+c*ly;
+    drawLetter('AGIR'[i],lerp(X,PL.w[1].xs[i],p),lerp(Y,PL.w[1].y,p),sz,1,ga,CR)})}}
+ // TEMPO: pilares que levantam a linha de base
+ {const p=pT(2),a0=M.seg(t,2.9,3.1);const sz0=110,floor=1470,ph=(floor-yb)/(CAP*sz0);const xs=[100,205,305,690,790];
+  'TEMPO'.split('').forEach((ch,i)=>{const x0=xs[i];
+   const sz=lerp(sz0,PL.ps,p);const by=lerp(floor,PL.w[2].y,p);const sy=lerp(Math.max(0.01,ph),1,p);
+   drawLetter(ch,lerp(x0,PL.w[2].xs[i],p),by,sz,sy,a0*ga,CR);
+   if(p<0.5&&a0>0){g.save();g.globalAlpha=a0*ga*(1-p*2);g.fillStyle=GO;g.fillRect(x0-38,yb-3,76,8);g.restore()}})}
+ // VAO: letras se afastam conforme o vao abre
+ {const p=pT(3),a0=M.seg(t,4.35,4.6);const sz=lerp(100,PL.ps,p),sp=lerp(20+gw*0.9,6*PL.ps/100,p);const l=layout('VÃO',sz,sp);
+  [...'VÃO'].forEach((ch,i)=>drawLetter(ch,lerp(CX+l.xs[i],PL.w[3].xs[i],p),lerp(1060,PL.w[3].y,p),sz,1,a0*ga,CR))}
+ // frases
+ SENT.forEach((s,i)=>{const [runs,a,b,l2]=s;const inn=R(t,a,a+0.35),out=1-M.seg(t,b-0.3,b);
+  if(i<4){const y=900;sentence(runs,62,CX,lerp(y+22,y,inn)-(l2?34:0),inn*out*ga);if(l2)sentence(l2,62,CX,lerp(y+22,y,inn)+34,inn*out*ga)}
+  else{sentence(runs,92,CX,1190,M.seg(t,a,a+0.3)*ga);
+   g.save();g.globalAlpha=M.seg(t,a,a+0.4)*ga;g.fillStyle=GO;g.fillRect(CX-430*R(t,a-0.1,a+0.5),1212,860*R(t,a-0.1,a+0.5),5);g.restore()}});
+}
+M.boot(render,{dur:DUR});
+</script></body></html>

@@ -1,0 +1,355 @@
+<!doctype html>
+<!-- BLACK UNLEASHED · cardápio visual · bancos de mídia · código original (OPR-83). Gerado por .claude/skills/cardapio/bancos.py: não edite, rode o gerador. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITULO%% · Cardápio</title>
+<style>
+  :root {
+    --bg: %%bg%%; --bg2: %%bg2%%; --panel: %%panel%%; --panel2: %%panel2%%; --line: %%line%%; --line2: %%line2%%;
+    --ink: %%ink%%; --ink2: %%ink2%%; --dim: %%dim%%; --destaque: %%destaque%%; --sobre-destaque: %%sobre_destaque%%;
+    --numero: %%numero%%; --raio: %%raio%%px;
+    --f-titulo: "%%f_titulo%%", system-ui, sans-serif; --w-titulo: %%w_titulo%%;
+    --f-apoio: "%%f_apoio%%", system-ui, sans-serif; --f-rotulo: "%%f_rotulo%%", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color: var(--ink); font: 15px/1.45 var(--f-apoio); }
+  body { min-height: 100vh; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+  .topo { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line); padding: 16px 28px 0; }
+  .trilha { font: 500 12px var(--f-rotulo); color: var(--dim); display: flex; gap: 8px; flex-wrap: wrap; }
+  .trilha a { text-decoration: none; } .trilha a:hover { color: var(--ink); }
+  .linha1 { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+  h1 { font: var(--w-titulo) 28px/1.05 var(--f-titulo); letter-spacing: -.02em; }
+  h1 em { font-style: normal; color: var(--destaque); }
+  .sub { color: var(--dim); font-size: 13px; }
+  .nav { display: flex; gap: 4px; margin-top: 12px; overflow-x: auto; scrollbar-width: thin; }
+  .nav a { padding: 8px 12px 10px; border-bottom: 3px solid transparent; color: var(--dim); font-weight: 700; text-decoration: none; white-space: nowrap; font-size: 14px; }
+  .nav a[aria-current="page"] { color: var(--ink); border-color: var(--destaque); }
+  .nav a small { font: 500 11px var(--f-rotulo); margin-left: 4px; }
+  .nav .sep { align-self: center; color: var(--line2); padding: 0 4px; font: 700 11px var(--f-rotulo); white-space: nowrap; }
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 0; }
+  .busca { flex: 0 1 260px; background: var(--panel); border: 1px solid var(--line2); border-radius: 999px; padding: 8px 14px; color: var(--ink); font: inherit; }
+  .chip { padding: 5px 11px; border: 1px solid var(--line2); border-radius: 999px; font-size: 13px; color: var(--ink2); }
+  .chip[aria-pressed="true"] { background: var(--destaque); border-color: var(--destaque); color: var(--sobre-destaque); font-weight: 700; }
+  .corpo { display: grid; grid-template-columns: 1fr 340px; align-items: start; }
+  main { padding: 20px 28px 60px; min-width: 0; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--min, 190px), 1fr)); gap: 16px; }
+  .vazio { grid-column: 1 / -1; padding: 60px 20px; text-align: center; color: var(--dim); border: 1px dashed var(--line2); border-radius: var(--raio); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--raio); overflow: hidden; display: flex; flex-direction: column; }
+  .card.escolhido { border-color: var(--destaque); box-shadow: 0 0 0 1px var(--destaque); }
+  .tela { position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; background: radial-gradient(120% 80% at 50% 30%, var(--panel2), var(--bg) 70%); }
+  .tela.quad { aspect-ratio: 1; background: repeating-conic-gradient(color-mix(in srgb, var(--panel2) 80%, #fff 6%) 0 25%, var(--panel) 0 50%) 0 0 / 18px 18px; }
+  .tela.quad img { object-fit: contain; padding: 10%; }
+  .tela img, .tela video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tela video { opacity: 0; transition: opacity .2s; } .tela video.on { opacity: 1; }
+  .tela .antes { opacity: 0; transition: opacity .15s; }
+  .tela.lut:hover .antes, .tela.lut.segura .antes { opacity: 1; }
+  .tela .rot { position: absolute; left: 8px; bottom: 8px; z-index: 2; font: 600 11px var(--f-rotulo); background: color-mix(in srgb, var(--bg) 75%, transparent);
+    padding: 3px 7px; border-radius: 5px; color: var(--ink2); }
+  .som { position: relative; height: 112px; background: var(--panel2); display: flex; align-items: center; gap: 12px; padding: 0 14px; }
+  .som .onda { flex: 1; height: 56px; background: var(--dim); -webkit-mask: var(--w) center / 100% 100% no-repeat; mask: var(--w) center / 100% 100% no-repeat; opacity: .75; }
+  .som.tocando .onda { background: linear-gradient(90deg, var(--destaque) var(--pct, 0%), var(--dim) var(--pct, 0%)); opacity: 1; }
+  .som .play { width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--destaque); color: var(--sobre-destaque); font-size: 16px; font-weight: 800; }
+  .som .dur { position: absolute; right: 10px; top: 8px; font: 500 11px var(--f-rotulo); color: var(--dim); }
+  .fonte { height: 150px; background: var(--panel2); padding: 16px; display: flex; flex-direction: column; justify-content: center; gap: 6px; overflow: hidden; }
+  .fonte .aa { font-size: 44px; line-height: 1; } .fonte .fr { font-size: 18px; line-height: 1.15; color: var(--ink2); }
+  .info { padding: 11px 13px 13px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+  .nome { font: 700 14px/1.25 var(--f-apoio); overflow-wrap: anywhere; }
+  .cod { font: 500 11px var(--f-rotulo); color: var(--dim); overflow-wrap: anywhere; }
+  .quando { font-size: 12.5px; color: var(--ink2); }
+  .aviso { font-size: 11.5px; color: var(--numero); }
+  .quero { margin-top: auto; padding: 8px 10px; border-radius: calc(var(--raio) * .6); background: var(--destaque); color: var(--sobre-destaque); font-weight: 800; font-size: 14px; }
+  .card.escolhido .quero { background: transparent; color: var(--destaque); border: 1px solid var(--destaque); }
+  .paginas { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 26px; }
+  .paginas button { min-width: 36px; padding: 6px 10px; border: 1px solid var(--line2); border-radius: 8px; color: var(--ink2); font: 600 13px var(--f-rotulo); }
+  .paginas button[aria-current="true"] { background: var(--destaque); color: var(--sobre-destaque); border-color: var(--destaque); }
+  .conta { color: var(--dim); font-size: 13px; margin-bottom: 14px; }
+  /* índice */
+  .banco { margin-bottom: 34px; }
+  .banco h2 { font: var(--w-titulo) 22px/1 var(--f-titulo); margin-bottom: 4px; }
+  .banco p { color: var(--dim); font-size: 13px; margin-bottom: 14px; max-width: 760px; }
+  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .cat { display: block; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--raio); overflow: hidden; }
+  .cat:hover { border-color: var(--destaque); }
+  .mosaico { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; aspect-ratio: 4 / 3; background: var(--panel2); }
+  .mosaico img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
+  .mosaico.quad img, .mosaico.audio img { object-fit: contain; padding: 8%; }
+  .mosaico.audio img { filter: opacity(.6); }
+  .cat .t { padding: 10px 12px 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .cat .t b { font-size: 15px; } .cat .t span { font: 600 12px var(--f-rotulo); color: var(--dim); }
+  table.sep { border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  table.sep td, table.sep th { border-bottom: 1px solid var(--line); padding: 7px 14px 7px 0; text-align: left; }
+  table.sep td:last-child { font: 600 13px var(--f-rotulo); text-align: right; }
+  /* pedido */
+  aside { position: sticky; top: 120px; height: calc(100vh - 120px); border-left: 1px solid var(--line); background: var(--bg2); display: flex; flex-direction: column; }
+  aside h2 { font: var(--w-titulo) 19px/1 var(--f-titulo); padding: 18px 18px 4px; }
+  aside .sub { padding: 0 18px 10px; }
+  .pedido { flex: 1; overflow: auto; padding: 0 12px; display: flex; flex-direction: column; gap: 8px; }
+  .ped { background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--raio) * .7); padding: 9px 11px; }
+  .ped .lin { display: flex; gap: 8px; align-items: center; }
+  .ped .n { font: 700 13px var(--f-rotulo); color: var(--destaque); min-width: 22px; }
+  .ped .t { flex: 1; min-width: 0; } .ped .t b { display: block; font-size: 13px; } .ped .t span { font: 500 10.5px var(--f-rotulo); color: var(--dim); overflow-wrap: anywhere; }
+  .ped .acoes button { width: 24px; height: 24px; border-radius: 6px; color: var(--dim); }
+  .ped .acoes button:hover { background: var(--panel2); color: var(--ink); }
+  .ped textarea { width: 100%; margin-top: 7px; min-height: 40px; resize: vertical; background: var(--bg); color: var(--ink); border: 1px solid var(--line2); border-radius: 8px; padding: 6px 8px; font: 13px/1.35 var(--f-apoio); }
+  .pedvazio { color: var(--dim); font-size: 13px; padding: 20px 6px; text-align: center; }
+  .rodape { padding: 12px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+  .copiar { padding: 11px; border-radius: calc(var(--raio) * .6); background: var(--destaque); color: var(--sobre-destaque); font-weight: 800; }
+  .copiar:disabled { opacity: .4; cursor: default; }
+  .rodape a { font-size: 12px; color: var(--dim); text-align: center; }
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px); opacity: 0; transition: .25s;
+    background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-weight: 700; z-index: 30; pointer-events: none; }
+  .toast.on { opacity: 1; transform: translateX(-50%); }
+  @media (max-width: 900px) { .corpo { grid-template-columns: 1fr; } aside { position: static; height: auto; border-left: 0; border-top: 1px solid var(--line); } }
+  @media (prefers-reduced-motion: reduce) { .toast, .tela video { transition: none; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="trilha"><a href="../Cardapio.html">← Cardápio</a><span>/</span><a href="index.html">Bancos de mídia</a><span id="trilha"></span></div>
+  <div class="linha1"><h1 id="h1"></h1><span class="sub" id="sub"></span></div>
+  <nav class="nav" id="nav" aria-label="Categorias dos bancos"></nav>
+  <div class="filtros" id="filtros" hidden><input class="busca" id="busca" type="search" placeholder="Buscar…" aria-label="Buscar"><span id="chips" style="display:contents"></span></div>
+</header>
+<div class="corpo">
+  <main id="main" aria-live="polite"></main>
+  <aside aria-label="Seu pedido">
+    <h2>Seu pedido</h2>
+    <p class="sub">O mesmo pedido do Cardápio: o que entra aqui aparece lá.</p>
+    <div class="pedido" id="pedido"></div>
+    <div class="rodape"><button class="copiar" id="copiar">Copiar pedido</button><a href="../Cardapio.html">Abrir o pedido no Cardápio</a></div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+<audio id="player" preload="none"></audio>
+<script type="application/json" id="dados">%%DADOS%%</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById("dados").textContent);
+  const $ = (s) => document.querySelector(s);
+  const el = (tag, attrs = {}, ...filhos) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === "class") e.className = v; else if (k === "style") e.style.cssText = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else if (v !== undefined && v !== null && v !== false) e.setAttribute(k, v === true ? "" : v);
+    }
+    for (const f of filhos.flat()) if (f !== null && f !== undefined && f !== false) e.append(f.nodeType ? f : document.createTextNode(f));
+    return e;
+  };
+  const P = "_previas/";
+  const POR_PAGINA = 96;
+
+  // ---------- navegação ----------
+  const nav = $("#nav");
+  D.nav.forEach((b, i) => {
+    nav.append(el("span", { class: "sep" }, (i ? "· " : "") + b.banco.replace("Banco-", "").toUpperCase()));
+    b.cats.forEach((c) => nav.append(el("a", { href: c.href, "aria-current": c.href === D.aqui ? "page" : false }, c.titulo, el("small", {}, String(c.n)))));
+  });
+
+  // ---------- pedido (o mesmo do Cardapio.html: localStorage cardapio-pedido-v1) ----------
+  const CH = "cardapio-pedido-v1";
+  const ITENS = {}; (D.itens || []).forEach((it) => (ITENS[it.c] = it));
+  let pedido = [];
+  const le = () => { try { pedido = JSON.parse(localStorage.getItem(CH) || "[]"); } catch (e) { pedido = []; } };
+  const salva = () => { try { localStorage.setItem(CH, JSON.stringify(pedido)); } catch (e) {} };
+  le();
+  window.addEventListener("storage", (e) => { if (e.key === CH) { le(); desenhaPedido(); marca(); } });
+  const nomeDe = (p) => (ITENS[p.codigo] && ITENS[p.codigo].n) || p.nome || p.codigo;
+  function alterna(cod) {
+    const i = pedido.findIndex((p) => p.codigo === cod);
+    if (i >= 0) pedido.splice(i, 1); else pedido.push({ codigo: cod, obs: "", nome: ITENS[cod].n });
+    salva(); desenhaPedido(); marca();
+    if (i < 0) aviso("Entrou no pedido: " + ITENS[cod].n);
+  }
+  function move(i, d) { const j = i + d; if (j < 0 || j >= pedido.length) return; [pedido[i], pedido[j]] = [pedido[j], pedido[i]]; salva(); desenhaPedido(); }
+  function desenhaPedido() {
+    const box = $("#pedido"); box.textContent = "";
+    $("#copiar").disabled = !pedido.length;
+    if (!pedido.length) { box.append(el("p", { class: "pedvazio" }, "Clique em “Quero esse”. Os itens aparecem aqui, na ordem.")); return; }
+    pedido.forEach((p, i) => {
+      const ta = el("textarea", { placeholder: "O que você quer com ele? (momento, cena…)", "aria-label": "Observação de " + nomeDe(p) });
+      ta.value = p.obs || "";
+      ta.addEventListener("input", () => { p.obs = ta.value; salva(); });
+      box.append(el("div", { class: "ped" },
+        el("div", { class: "lin" }, el("span", { class: "n" }, String(i + 1).padStart(2, "0")),
+          el("div", { class: "t" }, el("b", {}, nomeDe(p)), el("span", {}, p.codigo)),
+          el("div", { class: "acoes" },
+            el("button", { title: "Subir", "aria-label": "Subir", onclick: () => move(i, -1) }, "↑"),
+            el("button", { title: "Descer", "aria-label": "Descer", onclick: () => move(i, 1) }, "↓"),
+            el("button", { title: "Tirar", "aria-label": "Tirar do pedido", onclick: () => { pedido.splice(i, 1); salva(); desenhaPedido(); marca(); } }, "✕"))),
+        ta));
+    });
+  }
+  function textoPedido() {
+    const linhas = [`Pedido do cardápio · ${D.marca} · ${new Date().toLocaleDateString("pt-BR")}`,
+      "Ache cada peça pelo código: python3 .claude/skills/cardapio/cardapio.py busca <código>", ""];
+    pedido.forEach((p, i) => {
+      linhas.push(`${i + 1}. ${p.codigo} · ${nomeDe(p)}`);
+      if ((p.obs || "").trim()) linhas.push("   Obs.: " + p.obs.trim().replace(/\n+/g, " / "));
+    });
+    return linhas.join("\n");
+  }
+  $("#copiar").addEventListener("click", async () => {
+    const t = textoPedido();
+    try { await navigator.clipboard.writeText(t); aviso("Pedido copiado"); }
+    catch (e) { const ta = el("textarea", {}); ta.value = t; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); aviso("Pedido copiado"); }
+  });
+  let tt; function aviso(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2000); }
+  function marca() {
+    document.querySelectorAll(".card[data-c]").forEach((c) => {
+      const tem = pedido.some((p) => p.codigo === c.dataset.c);
+      c.classList.toggle("escolhido", tem);
+      const b = c.querySelector(".quero"); if (b) b.textContent = tem ? "✓ No pedido" : "Quero esse";
+    });
+  }
+  desenhaPedido();
+
+  // ---------- índice ----------
+  if (D.modo === "indice") {
+    $("#h1").innerHTML = "Bancos de mídia <em>·</em> " + D.marca.replace(/</g, "&lt;");
+    const total = D.bancos.reduce((s, b) => s + b.cats.reduce((x, c) => x + c.n, 0), 0);
+    $("#sub").textContent = `${total} itens com prévia · gerado em ${D.gerado} · funciona sem internet`;
+    const textos = {
+      premium: "Sound design, transições, overlays, LUTs, molduras e texturas. É a primeira fonte do estudio-video. Vai ao aluno (OPR-108).",
+      estudio: "Ícones 3D, sons, trilhas, fontes e objetos com recibo de licença (CC0, OFL, MIT). É o banco que vai para o aluno.",
+      proprio: "A obra crua: só o que não é cópia do Banco-Estudio nem do 3dicons. O resto foi separado (tabela abaixo).",
+    };
+    const m = $("#main");
+    D.bancos.forEach((b) => {
+      m.append(el("section", { class: "banco" }, el("h2", {}, b.titulo), el("p", {}, textos[b.banco] || ""),
+        el("div", { class: "cats" }, b.cats.map((c) => el("a", { class: "cat", href: c.href },
+          el("div", { class: "mosaico " + (c.tipo === "audio" ? "audio" : c.capas.some((x) => x.endsWith(".png")) ? "quad" : "") },
+            c.capas.map((x) => el("img", { src: P + x, alt: "", loading: "lazy", decoding: "async" }))),
+          el("div", { class: "t" }, el("b", {}, c.titulo), el("span", {}, c.n + " itens")))))));
+    });
+    if (D.separacao && Object.keys(D.separacao).length) {
+      const nomes = { "proprio": "Próprios (estão no cardápio)", "duplicado-banco-estudio": "Iguais a um arquivo do Banco-Estudio (mesmo sha256)",
+        "duplicado-banco-premium": "Iguais a um arquivo do Banco-Premium", "original-3dicons": "Originais do 3dicons (o Banco-Estudio/3d já tem a versão 1024)",
+        "cru-de-objeto-estudio": "Crus de um objeto do Banco-Estudio (antes do recorte)", "teste-ou-folha": "Testes e folhas de análise (não são peças)",
+        "duplicado-interno": "Repetidos dentro do próprio Banco-Proprio" };
+      m.append(el("section", { class: "banco" }, el("h2", {}, "Banco-Proprio · o que foi separado"),
+        el("p", {}, "Cada arquivo de mídia comparado pelo sha256 com os manifestos do Banco-Estudio e do Banco-Premium. A lista arquivo por arquivo, com o gêmeo de cada um, está em proprio-separacao.csv."),
+        el("table", { class: "sep" }, Object.entries(D.separacao).sort((a, b) => b[1] - a[1]).map(([k, v]) => el("tr", {}, el("td", {}, nomes[k] || k), el("td", {}, String(v))))),
+        el("p", { style: "margin-top:10px" }, el("a", { href: "proprio-separacao.csv" }, "Abrir proprio-separacao.csv"))));
+    }
+    return;
+  }
+
+  // ---------- página de categoria ----------
+  $("#trilha").textContent = " / " + D.banco;
+  $("#h1").innerHTML = D.banco.replace(/</g, "&lt;") + " <em>·</em> " + D.cat.replace(/</g, "&lt;");
+  $("#sub").textContent = `${D.itens.length} itens · gerado em ${D.gerado} · sem internet`;
+  $("#filtros").hidden = false;
+  const tipo = D.itens[0].t;
+  const quad = D.itens[0].p && D.itens[0].p.endsWith(".png") && tipo === "imagem";
+  if (tipo === "audio") document.documentElement.style.setProperty("--min", "250px");
+  if (quad) document.documentElement.style.setProperty("--min", "160px");
+  let grupo = "", termo = "", pagina = 0;
+  const normal = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  function chips() {
+    const box = $("#chips"); box.textContent = "";
+    if (D.grupos.length < 2) return;
+    [["", "Todos"], ...D.grupos.map((g) => [g, g])].forEach(([v, t]) =>
+      box.append(el("button", { class: "chip", "aria-pressed": String(grupo === v), onclick: () => { grupo = v; pagina = 0; chips(); grade(); } }, t)));
+  }
+  $("#busca").addEventListener("input", (e) => { termo = e.target.value; pagina = 0; grade(); });
+
+  // Lazy de verdade: o src só entra quando o cartão chega a 400 px da tela; o vídeo sai da memória quando se afasta.
+  const vigia = new IntersectionObserver((es) => es.forEach((e) => {
+    const t = e.target;
+    if (e.isIntersecting) {
+      t.querySelectorAll("img[data-src]").forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
+      const v = t.querySelector("video");
+      if (v) {
+        if (!v.getAttribute("src")) v.src = v.dataset.src;
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+      }
+      if (t.classList.contains("som") && !t.style.getPropertyValue("--w")) t.style.setProperty("--w", `url("${t.dataset.w}")`);
+    } else {
+      const v = t.querySelector("video");
+      if (v && v.getAttribute("src")) { v.pause(); v.removeAttribute("src"); v.load(); v.classList.remove("on"); }
+    }
+  }), { rootMargin: "400px 0px" });
+
+  const player = $("#player");
+  let tocando = null;
+  player.addEventListener("timeupdate", () => { if (tocando && player.duration) tocando.style.setProperty("--pct", (player.currentTime / player.duration * 100) + "%"); });
+  player.addEventListener("ended", () => para());
+  function para() { if (tocando) { tocando.classList.remove("tocando"); tocando.querySelector(".play").textContent = "▶"; tocando = null; } player.pause(); }
+  function toca(box, src) {
+    if (tocando === box) { para(); return; }
+    para(); tocando = box; box.classList.add("tocando"); box.querySelector(".play").textContent = "❚❚";
+    player.src = src; player.currentTime = 0; const p = player.play(); if (p && p.catch) p.catch(() => {});
+  }
+
+  let estilos = null;
+  function previa(it) {
+    if (it.t === "audio") {
+      const box = el("div", { class: "som", "data-w": P + it.w },
+        el("button", { class: "play", "aria-label": "Ouvir " + it.n, onclick: () => toca(box, P + it.p) }, "▶"),
+        el("div", { class: "onda" }), it.d ? el("span", { class: "dur" }, it.d + " s") : null);
+      return box;
+    }
+    if (it.t === "fonte") {
+      const fam = "f_" + it.c.split(":").pop().replace(/[^a-z0-9]/g, "_");
+      if (!estilos) { estilos = el("style", {}); document.head.append(estilos); }
+      estilos.textContent += `@font-face{font-family:"${fam}";src:url("${P + it.p}");font-display:swap}`;
+      return el("div", { class: "fonte", style: `font-family:"${fam}",system-ui` }, el("div", { class: "aa" }, "Aa Gg 123"),
+        el("div", { class: "fr" }, "Seu cliente compra o resultado, não a ferramenta."));
+    }
+    const tela = el("div", { class: "tela" + (quad ? " quad" : "") + (it.t === "lut" ? " lut" : "") });
+    if (it.t === "video") {
+      tela.append(el("img", { "data-src": P + it.po, alt: "" }));
+      const v = el("video", { muted: true, loop: true, playsinline: true, preload: "none", "data-src": P + it.p, "aria-label": "Prévia de " + it.n });
+      v.muted = true;
+      v.addEventListener("playing", () => v.classList.add("on"));
+      tela.append(v);
+    } else {
+      tela.append(el("img", { "data-src": P + it.p, alt: it.n }));
+      if (it.t === "lut") {
+        tela.append(el("img", { class: "antes", "data-src": P + it.antes, alt: "Quadro sem a LUT" }), el("span", { class: "rot" }, "segure: antes"));
+        tela.addEventListener("pointerdown", () => tela.classList.add("segura"));
+        ["pointerup", "pointerleave"].forEach((ev) => tela.addEventListener(ev, () => tela.classList.remove("segura")));
+      }
+    }
+    return tela;
+  }
+  function grade() {
+    const m = $("#main");
+    m.querySelectorAll(".tela, .som").forEach((t) => { vigia.unobserve(t); const v = t.querySelector("video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); } });
+    para(); m.textContent = "";
+    const q = normal(termo);
+    const lista = D.itens.filter((it) => (!grupo || it.g === grupo) && (!q || normal([it.n, it.c, it.q, it.g, it.k].join(" ")).includes(q)));
+    const np = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+    pagina = Math.min(pagina, np - 1);
+    const fatia = lista.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA);
+    m.append(el("p", { class: "conta" }, lista.length === D.itens.length ? `${lista.length} itens` : `${lista.length} de ${D.itens.length} itens`,
+      np > 1 ? ` · página ${pagina + 1} de ${np}` : ""));
+    const g = el("div", { class: "grade" });
+    if (!fatia.length) g.append(el("div", { class: "vazio" }, "Nada com esse filtro."));
+    fatia.forEach((it) => {
+      const pv = previa(it);
+      g.append(el("article", { class: "card", "data-c": it.c }, pv,
+        el("div", { class: "info" }, el("div", { class: "nome" }, it.n), el("div", { class: "cod" }, it.c),
+          it.q ? el("div", { class: "quando" }, it.q) : null, it.a ? el("div", { class: "aviso" }, it.a) : null,
+          el("button", { class: "quero", onclick: () => alterna(it.c) }, "Quero esse"))));
+      if (pv.classList.contains("tela") || pv.classList.contains("som")) vigia.observe(pv);
+    });
+    m.append(g);
+    if (np > 1) {
+      const pg = el("div", { class: "paginas" });
+      for (let i = 0; i < np; i++) pg.append(el("button", { "aria-current": String(i === pagina), onclick: () => { pagina = i; grade(); window.scrollTo(0, 0); } }, String(i + 1)));
+      m.append(pg);
+    }
+    marca();
+  }
+  chips(); grade();
+})();
+</script>
+</body>
+</html>

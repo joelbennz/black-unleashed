@@ -1,0 +1,124 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- tela-atras (O assunto vira o fundo). Cena cheia 1080 x 1920 com o bruto e o recorte dentro: primeiro e último
+     quadro são o bruto intocado. Na palavra "entra" o quadro inteiro atrás da pessoa vira o que ela mostra (um print,
+     uma página, uma notícia, um vídeo: real, fornecido) e a pessoa (recorte) desce e encolhe para a parte de baixo,
+     com uma sombra suave por baixo. Se o fundo é uma página alta, ele rola devagar. Na palavra "destaca" (opcional)
+     um fio na cor de destaque contorna o trecho que importa. Na palavra "sai" a pessoa volta ao tamanho e o fundo
+     normal volta. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .tt-tela { position: absolute; inset: 0; overflow: hidden; opacity: 0; background: var(--bg); }
+    .tt-rolo { position: absolute; left: 0; top: 0; width: 1080px; }
+    .tt-rolo img, .tt-rolo video { display: block; width: 1080px; height: 100%; object-fit: cover; }
+    .tt-tampa { position: absolute; background: var(--panel); border-radius: calc(var(--raio) * .5); }
+    .tt-fio { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+    .tt-fio rect { fill: rgba(var(--destaque-rgb), .1); stroke: var(--destaque); stroke-linejoin: round; }
+    .tt-pessoa { position: absolute; inset: 0; transform-origin: 50% 100%; --tt-borda: 0%;
+      /* OPR-151: o recorte vai até a borda do quadro original; encolhida, essa borda vira um corte reto no ombro.
+         A máscara apaga os lados (e um pouco do pé) em degradê, na medida em que a pessoa encolhe. */
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--tt-borda), #000 calc(100% - var(--tt-borda)), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 var(--tt-borda), #000 calc(100% - var(--tt-borda)), transparent 100%); }
+    .tt-sombra { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena">
+      <video id="__ID__-bruto" class="clip fx-cheio" src="{{midia.bruto}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+      <div id="__ID__-tela" class="tt-tela">
+        <div id="__ID__-rolo" class="tt-rolo">
+          <img id="__ID__-img" src="{{midia.tela}}" alt="" />
+          <video id="__ID__-vid" class="clip" src="{{midia.tela_video}}" data-start="0" data-duration="__DUR__" muted playsinline></video>
+        </div>
+      </div>
+      <div id="__ID__-sombra" class="tt-sombra"></div>
+      <div id="__ID__-pessoa" class="tt-pessoa">
+        <video id="__ID__-rec" class="clip fx-cheio" src="{{midia.recorte}}" data-start="0" data-duration="__DUR__" muted playsinline data-layout-allow-occlusion></video>
+      </div>
+    </div>
+  </div>
+  <script>
+    /*@DADOS*/
+    const tl = gsap.timeline({ paused: true });
+    // Ritmo próprio (não vem do original): ponto de partida medido na folha; a cena ajusta com P.ritmo.
+    // fundo = s do fundo aparecendo; desce = s da pessoa descendo (assenta suave); fio = s do contorno; segura = s do
+    // destaque parado antes de a página rolar; volta = s.
+    const RITMO = Object.assign({ fundo: 0.14, desce: 0.6, fio: 0.45, segura: 1.2, volta: 0.45, some: 0.16 }, P.ritmo);
+    const R = FX.R;
+    const tE = FX.nP("entra"), tS = FX.nP("sai");
+    if (tS <= tE) throw new Error("tela-atras: 'sai' tem de vir depois de 'entra'");
+    const img = FX.$(`#${ID}-img`), vid = FX.$(`#${ID}-vid`);
+    const ehVideo = !!vid && !img;
+    if (!img && !vid) throw new Error("tela-atras: sem midia.tela (imagem) nem midia.tela_video (vídeo): o fundo é real e fornecido");
+
+    // ---------- o fundo: cobre o quadro; página mais alta que o quadro rola devagar ----------
+    const rolo = FX.$(`#${ID}-rolo`);
+    const tam = (P.midia_tam || {}).tela;                                     // largura e altura da imagem preparada
+    const escImg = tam ? 1080 / tam[0] : 1;
+    const altImg = tam ? Math.round(tam[1] * escImg) : 1920;
+    const altRolo = Math.max(1920, ehVideo ? 1920 : altImg);
+    rolo.style.height = altRolo + "px";
+    const rola = P.rola !== false && altRolo > 1920 + 40;
+    const sobra = altRolo - 1920;
+    const desce = rola ? Math.min(sobra, P.rola_px || sobra) : 0;
+    // tampas (dado pessoal de terceiro) e o fio de destaque, em px da imagem original
+    const px = (b) => b.map((v) => v * escImg);
+    (P.tampas || []).forEach((b) => {
+      const [x0, y0, x1, y1] = px(b);
+      const el = FX.cria("div", "tt-tampa", null, rolo);
+      Object.assign(el.style, { left: x0 + "px", top: y0 + "px", width: x1 - x0 + "px", height: y1 - y0 + "px" });
+    });
+    let fio = null;
+    if (P.destaque) {
+      const [x0, y0, x1, y1] = px(P.destaque);
+      const f = Math.max(3, (M.forma.fio || 1.5) * 2.2), m = 10;
+      const svg = FX.cria("div", "tt-fio", `<svg width="${x1 - x0 + 2 * m}" height="${y1 - y0 + 2 * m}" style="overflow:visible;filter:${FX.brilho(M.cores.destaque, 0.6)}"><rect x="${m}" y="${m}" width="${x1 - x0}" height="${y1 - y0}" rx="${Math.min(14, M.forma.raio || 8)}" stroke-width="${f}"/></svg>`, rolo);
+      Object.assign(svg.style, { left: x0 - m + "px", top: y0 - m + "px" });
+      fio = svg.querySelector("rect");
+      const per = 2 * (x1 - x0 + y1 - y0);
+      fio.setAttribute("stroke-dasharray", per);
+      fio.setAttribute("stroke-dashoffset", per);
+    }
+
+    // ---------- a pessoa: desce e encolhe para a parte de baixo ----------
+    const esc = FX.prende(P.escala || 0.55, 0.3, 0.85);
+    const topoCabeca = 1920 - (1920 - R.topo) * esc;                          // onde o alto da cabeça fica, encolhida
+    const pessoa = FX.$(`#${ID}-pessoa`), sombra = FX.$(`#${ID}-sombra`);
+    const larg = Math.round(R.w * esc * 3.2);
+    sombra.style.background = `radial-gradient(${larg}px ${Math.round(larg * 0.42)}px at ${Math.round(540 + (R.cx - 540) * esc)}px 1920px, ${FX.rgba(M.cores.bg, 0.7)}, ${FX.rgba(M.cores.bg, 0)} 70%)`;
+    pessoa.style.filter = `drop-shadow(0 18px 34px ${FX.rgba(M.cores.bg, 0.55)})`;
+    FX.CENA.dataset.tela = `escala ${esc}, cabeça em y ${Math.round(topoCabeca)}, ${rola ? `rola ${desce} px` : "parado"}${ehVideo ? ", vídeo" : ""}`;
+    // A legenda da cena sobe para acima da cabeça encolhida (a pessoa ocupa o lugar dela): o Editor usa este y.
+    FX.CENA.dataset.legendaAte = Math.round(topoCabeca - 40);
+
+    // ---------- tempos presos à palavra ----------
+    const rec = FX.$(`#${ID}-rec`), tela = FX.$(`#${ID}-tela`);
+    tl.set(rec, { opacity: 0 }, 0);
+    tl.set(rec, { opacity: 1 }, tE);
+    // o fundo troca com a pessoa ainda inteira na frente (não há fantasma do bruto), depois ela desce
+    tl.fromTo(tela, { opacity: 0 }, { opacity: 1, duration: RITMO.fundo, ease: "power1.out", immediateRender: false }, tE);
+    // a borda apagada acompanha o encolher: 0 % com a pessoa inteira (igual ao bruto), P.borda (padrão 24 %) encolhida
+    const borda = FX.prende(P.borda != null ? P.borda : 24, 0, 40);
+    tl.fromTo(pessoa, { scale: 1, "--tt-borda": "0%" }, { scale: esc, "--tt-borda": borda + "%", duration: RITMO.desce, ease: "power3.out", immediateRender: false }, tE + RITMO.fundo * 0.6);
+    tl.fromTo(sombra, { opacity: 0 }, { opacity: 1, duration: RITMO.desce, ease: "power2.out", immediateRender: false }, tE + RITMO.fundo * 0.6);
+    // com destaque, a página só rola depois do trecho ficar à vista e ser lido (RITMO.segura s depois do fio)
+    let tRola = tE;
+    if (fio) {
+      const tD = FX.tOu("destaca", null) != null ? FX.nP("destaca") : tE + RITMO.fundo + RITMO.desce;
+      if (tD >= tS) throw new Error("tela-atras: 'destaca' tem de vir antes de 'sai'");
+      tl.to(fio, { attr: { "stroke-dashoffset": 0 }, duration: RITMO.fio, ease: "power2.inOut" }, tD);
+      if (tS - tD < 1.0) console.warn(`tela-atras: o destaque fica só ${(tS - tD).toFixed(2)} s`);
+      tRola = tD + RITMO.fio + RITMO.segura;
+    }
+    if (rola && tS - tRola > 0.5) tl.fromTo(rolo, { y: 0 }, { y: -desce, duration: tS - tRola, ease: "sine.inOut", immediateRender: false }, tRola);
+    // saída: a pessoa volta ao tamanho, depois o fundo some (de novo com ela inteira na frente)
+    tl.to(pessoa, { scale: 1, "--tt-borda": "0%", duration: RITMO.volta, ease: "power3.inOut" }, tS);
+    tl.to(sombra, { opacity: 0, duration: RITMO.volta, ease: "power2.in" }, tS);
+    tl.to(tela, { opacity: 0, duration: RITMO.some, ease: "power1.in" }, tS + RITMO.volta);
+    tl.set(rec, { opacity: 0 }, tS + RITMO.volta + RITMO.some);
+    if (tS + RITMO.volta + RITMO.some > DUR) console.warn("tela-atras: a pessoa não volta antes do fim da cena");
+    if (tS - tE < 1.6) console.warn(`tela-atras: o fundo fica só ${(tS - tE).toFixed(2)} s (pouco para ler o print)`);
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

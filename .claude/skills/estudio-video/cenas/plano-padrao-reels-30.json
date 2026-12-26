@@ -1,0 +1,8 @@
+{"formato": "reels-30", "descricao": "Reels de ~20 a 40 s, sem conversa: gancho + ate 2 destaques (um por ~10 s de fala) + CTA se a fala tiver chamada.",
+ "pecas_max": 4, "destaques_max": 2,
+ "gancho": {"dura": 2.2, "max_palavras": 6},
+ "destaque": {"dura": 1.6, "max_palavras": 3, "max_chars": 22, "inicio_min_s": 5.0, "fim_folga_s": 2.0},
+ "cta": {"dura": 2.0, "max_palavras": 4, "so_nos_ultimos_pct": 30},
+ "entre_pecas_s": 5.0,
+ "som": {"trilha": "holizna-dream-pop", "abaixo_db": 22, "efeitos": true},
+ "legenda": {"estilo": "forte"}, "camera_viva": true, "automatico": true}

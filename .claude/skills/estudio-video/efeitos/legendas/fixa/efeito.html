@@ -1,0 +1,41 @@
+<!-- BLACK UNLEASHED · biblioteca de efeitos · código original -->
+<!-- legenda L1 fixa. Sobreposição 1080 x 1920 com alfa. Uma linha de sans grossa e limpa, sempre no mesmo ponto do
+     quadro: o ponto vem da caixa do rosto do vídeo inteiro (logo abaixo do queixo mais baixo) e não muda entre frases.
+     Palavra-chave na cor de destaque. Cada grupo troca seco, sem pular de lugar. -->
+<template>
+  <style>
+    /*@BASE_CSS*/
+    /*@TOKENS*/
+    .lg-fixa .lg3-grupo { white-space: nowrap; font-family: var(--f-apoio), sans-serif; font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.01em; color: var(--ink);
+      text-shadow: 0 2px 4px rgba(var(--bg-rgb), .85), 0 0 22px rgba(var(--bg-rgb), .55); }
+    .lg-fixa .lg3-k { color: var(--destaque); }
+    .lg-fixa .lg3-k.lg-deg { background: var(--deg); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  </style>
+  <div id="root" data-composition-id="__ID__" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="__ID__-cena" class="fx-cena"></div>
+  </div>
+  <script>
+    /*@DADOS*/
+    /*@MOTOR_LEGENDA*/
+    const tl = gsap.timeline({ paused: true });
+    const TAM = P.tamanho || 62;
+    LEG(tl, {
+      classe: "lg-fixa",
+      ritmo: { max_palavras: 5, max_car: 26 },
+      // o ponto fixo: abaixo do queixo mais baixo do vídeo (P.rosto é o resumo do vídeo inteiro) ou P.y
+      lugar: (caixa, geo) => { caixa.style.top = (P.y != null ? P.y : geo.abaixo(TAM * 1.2, P.folga == null ? 56 : P.folga)) + "px"; },
+      monta: (el, g) => {
+        g.palavras.forEach((w, i) => {
+          w.span = FX.cria("span", "lg3-p" + (w.chave ? " lg3-k" + (P.cor_chave === "degrade" ? " lg-deg" : "") : ""),
+            FX.esc(P.minusculas ? w.limpa.toLowerCase() : w.limpa), el);
+          if (i < g.palavras.length - 1) el.appendChild(document.createTextNode(" "));
+        });
+        LEG_CABE(el, 800, TAM, Math.round(TAM * 0.7));
+      },
+      entra: (tl, el, g, t0) => tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none", immediateRender: false }, t0),
+    });
+    tl.set({}, {}, DUR);
+    window.__timelines["__ID__"] = tl;
+  </script>
+</template>

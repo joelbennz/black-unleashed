@@ -1,0 +1,22 @@
+{
+  "nome": "Upsell VSL simples",
+  "tipo": "upsell",
+  "descricao": "Página de upsell escura de uma tela, no formato VSL: degradê animado no topo, título com destaque em degradê lilás → azul, thumb de vídeo vertical com play pulsando e, embaixo, só o botão de compra (também em degradê, com pulso). O botão pode aparecer depois de alguns segundos.",
+  "campos": [
+    "titulo_pagina",
+    "titulo_linha",
+    "titulo_destaque",
+    "subtitulo",
+    "video_selo",
+    "video_thumb",
+    "cta_atraso",
+    "botao_texto",
+    "botao_link",
+    "rodape_texto",
+    "logo",
+    "cor_principal",
+    "cor_degrade_1",
+    "cor_degrade_2"
+  ],
+  "autor": "BLACK UNLEASHED"
+}

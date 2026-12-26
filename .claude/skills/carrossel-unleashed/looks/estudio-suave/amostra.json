@@ -1,0 +1,26 @@
+{
+ "titulo_do_post": "amostra estudio-suave",
+ "slides": [
+  {
+   "tipo": "capa",
+   "titulo": "Cinco minutos que mudam o seu dia",
+   "destaque": "mudam",
+   "apoio": "Uma pausa simples, sem sair de casa.",
+   "foto": "@cliente"
+  },
+  {
+   "tipo": "conteudo",
+   "titulo": "Respire antes de começar",
+   "destaque": "Respire",
+   "apoio": "Três respirações longas já mudam a postura.",
+   "foto": "@cliente"
+  },
+  {
+   "tipo": "cta",
+   "titulo": "Vamos juntas na próxima aula?",
+   "destaque": "juntas",
+   "chamada": "Agende pelo link da bio",
+   "foto": "@cliente"
+  }
+ ]
+}

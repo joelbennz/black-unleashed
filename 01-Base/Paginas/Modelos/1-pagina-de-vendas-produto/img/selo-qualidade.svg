@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="97" viewBox="0 0 130 97">
+    <defs>
+        <path id="arco-topo" d="M29 48.5a36 36 0 0 1 72 0"/>
+        <path id="arco-base" d="M27 48.5a38 38 0 0 0 76 0"/>
+    </defs>
+    <circle cx="65" cy="48.5" r="47" fill="#c9a24a"/>
+    <circle cx="65" cy="48.5" r="43" fill="#14213d"/>
+    <circle cx="65" cy="48.5" r="26" fill="none" stroke="#c9a24a" stroke-width="1.5"/>
+    <text font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="#fff">
+        <textPath href="#arco-topo" startOffset="50%" text-anchor="middle">QUALIDADE</textPath>
+    </text>
+    <text font-family="Inter, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.6" fill="#fff">
+        <textPath href="#arco-base" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">GARANTIDA</textPath>
+    </text>
+    <path d="M53 49l8 8 16-17" fill="none" stroke="#c9a24a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

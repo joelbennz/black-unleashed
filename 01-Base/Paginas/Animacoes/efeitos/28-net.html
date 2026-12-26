@@ -1,0 +1,40 @@
+<!--
+  Efeito 28 · Partículas conectadas (Desenho direto na tela)
+  Pontos flutuam e ganham uma linha entre si quando chegam perto o bastante. Clássico de fundo de site de tecnologia, e cabe em vinte linhas.
+  Como usar: cole base.js uma vez, depois esta marcação e o script. Chame FX.net(elemento, api) quando a página carregar.
+-->
+<div class="vm-stage" data-fx="net"><canvas class="vm-cv"></canvas><span class="vm-cv-note">só desenha enquanto está visível</span></div>
+
+<script>
+/* 28 */ FX.net = function (box) {
+    var cv = box.querySelector("canvas"), s = fitCanvas(cv);
+    window.addEventListener("resize", function () { s = fitCanvas(cv); });
+    var mx = -999, my = -999;
+    pointer(box, function (x, y) { mx = x; my = y; });
+    var N = 44, ps = [];
+    for (var i = 0; i < N; i++) ps.push({ x: Math.random() * s.w, y: Math.random() * s.h, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 });
+    loop(box, function () {
+      var c = s.ctx; c.clearRect(0, 0, s.w, s.h);
+      ps.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > s.w) p.vx *= -1;
+        if (p.y < 0 || p.y > s.h) p.vy *= -1;
+        if (Math.hypot(p.x - mx, p.y - my) < 90) { p.x += (mx - p.x) * .008; p.y += (my - p.y) * .008; }
+      });
+      for (var i = 0; i < N; i++) {
+        for (var j = i + 1; j < N; j++) {
+          var dx = ps[i].x - ps[j].x, dy = ps[i].y - ps[j].y, d2 = dx * dx + dy * dy;
+          if (d2 < 8000) {
+            c.strokeStyle = ink((1 - d2 / 8000) * .3); c.lineWidth = 1;
+            c.beginPath(); c.moveTo(ps[i].x, ps[i].y); c.lineTo(ps[j].x, ps[j].y); c.stroke();
+          }
+        }
+        c.fillStyle = VIOLET;
+        c.beginPath(); c.arc(ps[i].x, ps[i].y, 1.8, 0, 6.284); c.fill();
+      }
+    });
+  };
+
+  /* 29 — confete */
+// ligar: document.querySelectorAll('[data-fx="net"]').forEach(function (el) { FX.net(el, { replay: function () {} }); });
+</script>
