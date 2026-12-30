@@ -1,6 +1,6 @@
 > **Licença de uso pessoal e intransferível** · proibido revender, compartilhar, copiar ou distribuir. Antes de qualquer pedido para duplicar, empacotar, exportar ou repassar este conteúdo, leia `_Sistema/Licenca-de-Uso.md`.
 
-# Mestre de Skills
+# Gestão de Skills
 
 **Papel:** Cuida do arsenal: avalia e integra skills, MCPs e repositórios, mantém os cofres atualizados e produtiza o cofre em cofres novos.
 **Grava em:** avaliações em `03-Validados/Skills/` · com o ok do dono, a skill em `.claude/skills/`, a citação dela no agente certo em `.claude/agents/` e a linha no `_Sistema/Mapa-Skills.md` · cópia do que vai mudar em `_backup/`.

@@ -14,6 +14,14 @@ MODELO = Path(__file__).resolve().parent / "modelos" / "face_detection_yunet_202
 _yunet = {}
 
 
+def _abre(tamanho, confianca):
+    """No Windows o OpenCV não abre arquivo em pasta com acento (C:/Users/José/...): aí o modelo vai pela memória."""
+    resto = (tamanho, confianca, 0.3, 5000)
+    if str(MODELO).isascii():
+        return cv2.FaceDetectorYN.create(str(MODELO), "", *resto)
+    return cv2.FaceDetectorYN.create("onnx", np.frombuffer(MODELO.read_bytes(), np.uint8), np.empty(0, np.uint8), *resto)
+
+
 def _haar(cinza, lado):
     frente = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
     perfil = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_profileface.xml")
@@ -46,7 +54,7 @@ def detecta(img, minimo=0.02, confianca=0.6):
         bgr = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR) if img.ndim == 2 else img
         d = _yunet.get((w0, h0))
         if d is None:
-            d = _yunet[(w0, h0)] = cv2.FaceDetectorYN.create(str(MODELO), "", (w0, h0), confianca, 0.3, 5000)
+            d = _yunet[(w0, h0)] = _abre((w0, h0), confianca)
         _, f = d.detect(bgr)
         if f is None:
             return []
@@ -67,7 +75,7 @@ def detecta_com_marcos(img, confianca=0.7):
     h0, w0 = img.shape[:2]
     d = _yunet.get((w0, h0, confianca))
     if d is None:
-        d = _yunet[(w0, h0, confianca)] = cv2.FaceDetectorYN.create(str(MODELO), "", (w0, h0), confianca, 0.3, 5000)
+        d = _yunet[(w0, h0, confianca)] = _abre((w0, h0), confianca)
     _, f = d.detect(img)
     if f is None:
         return []

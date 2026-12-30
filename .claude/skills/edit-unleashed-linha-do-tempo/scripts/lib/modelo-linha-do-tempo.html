@@ -322,7 +322,7 @@ async function copiar(txt) {
   catch { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
 }
 let tt;
-function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), Math.max(2200, m.length * 50)); }
 const tip = $('tip');
 function mostraTip(e, i) {
   tip.innerHTML = '<b>' + esc(i.nome) + '</b><span>' + esc(cats[i.cat].nome) + '  ·  ' + fmtF(i.inicio) + ' → ' + fmtF(i.fim) + '</span>';
@@ -463,7 +463,7 @@ function inspetor(i) {
   const thumb = i.demo ? '<video src="' + esc(i.demo) + '" muted loop autoplay playsinline onerror="demoFalhou(this,\'' + esc(i.cat) + '\',\'' + esc(i.mini || '') + '\')"></video>' : i.mini ? '<img src="' + esc(i.mini) + '" alt="">' : ic(c.icone);
   const sug = ['mais curto', 'mais discreto', 'começa 2 s antes', 'troca por outro mais calmo'];
   const rotulo = i.pend === 'trocar' ? 'Troca pendente' : i.pend === 'adicionar' ? 'Adição pendente' : i.pend === 'remover' ? 'Remoção pendente' : '';
-  const url = 'https://blackunleashed.nexacosintelligence.com/?trocar=' + encodeURIComponent(i.cat) + '&de=' + encodeURIComponent((i.orig || i.nome) + ' (' + fmt(i.inicio) + '–' + fmt(i.fim) + ')');
+  const url = 'https://blackunleashed.nexacosintelligence.com/?trocar=' + encodeURIComponent(i.cat) + '&tipo=' + encodeURIComponent(i.tipo || '') + '&de=' + encodeURIComponent((i.orig || i.nome) + ' (' + fmt(i.inicio) + '–' + fmt(i.fim) + ')');
   $('insp').innerHTML =
     '<div class="insp-b"><div class="hd"><div class="thumb">' + thumb + '</div>' +
     '<div><h2 class="nome">' + esc(i.nome) + '</h2><div class="cat" style="--h:' + c.h + '"><i></i>' + esc(c.nome) + (i.tipoNome && i.tipoNome !== c.nome ? '  ·  ' + esc(i.tipoNome) : '') + '</div>' + (rotulo ? '<div class="ptag">' + rotulo + (i.orig ? ' · era ' + esc(i.orig) : '') + '</div>' : '') + '</div></div>' +
@@ -504,15 +504,20 @@ function lerDrop(e) {
   let j = dt.getData('application/x-edit-unleashed'); if (j) { try { const o = JSON.parse(j); return '[EM] ' + o.codigo + (o.nome ? ' · ' + o.nome : ''); } catch (x) {} }
   return dt.getData('text/plain');
 }
+// movimento é regra de edição, sem peça que o motor desenhe (aliases.json: no_motor_atual false): entra por pedido escrito, não por troca
+const ehMovimento = (txt) => /video:movimento:/.test(txt || '');
+const nomeTipo = (t) => (D.tipoNomes && D.tipoNomes[t]) || t;
 function receber(txt, alvo) {
   const c = lerCodigo(txt);
+  if (!c && ehMovimento(txt)) { toast('Movimento é um jeito de editar, não uma peça. Descreva o que você quer em “Pedir mudança”.'); return; }
   if (!c) { toast('Não reconheci um item do Edit Unleashed. Use o botão Copiar do card.'); return; }
   if (alvo != null) {
     const i = itens.find((x) => x.n === alvo);
     if (i.cat !== c.cat) { toast('Esse item é de ' + cats[c.cat].nome + '. Selecione um clipe de ' + cats[c.cat].nome + ' ou cole numa faixa vazia.'); return; }
     if (i.pend === 'adicionar') { const f = fila.find((x) => 'a' + x.id === i.n); f.cod = c.cod; f.novoNome = c.nome; f.tipo = c.tipo; f.txt = 'ADICIONAR ' + c.cod + ' em ' + fmt(f.t); f.ui = c.nome + ' em ' + fmt(f.t); mudou(); return; }
-    fila = fila.filter((x) => !(x.n === i.n && (x.kind === 'trocar' || x.kind === 'remover')));
     const o = base.find((x) => x.n === i.n);
+    if (o.tipo !== c.tipo) { toast('Aqui só entra outro item do tipo ' + nomeTipo(o.tipo) + ', e esse é do tipo ' + nomeTipo(c.tipo) + '. Para usar os dois, cole numa faixa vazia.'); return; }   // o ciclo_ajuste.mjs recusa troca entre tipos
+    fila = fila.filter((x) => !(x.n === i.n && (x.kind === 'trocar' || x.kind === 'remover')));
     enfileira({kind: 'trocar', n: i.n, cod: c.cod, novoNome: c.nome, ui: o.nome + ' (' + tr(o) + ') → ' + c.nome, txt: 'TROCAR ' + o.nome + ' (' + tr(o) + ') → ' + c.cod});
     return;
   }

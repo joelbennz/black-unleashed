@@ -46,8 +46,8 @@ FK 7,5 corresponde, nos EUA, a meados do 7º/8º ano escolar. A faixa equivalent
 ## Como rodar
 
 ```
-python3 -I templates/flesch_ptbr.py "texto aqui"
-python3 -I templates/flesch_ptbr.py --arquivo pitch.txt
+python3 .claude/skills/teste-de-big-idea/templates/flesch_ptbr.py "texto aqui"
+python3 .claude/skills/teste-de-big-idea/templates/flesch_ptbr.py --arquivo pitch.txt
 ```
 
 Saída: frases, palavras, sílabas, palavras por frase, sílabas por palavra, índice, faixa, % de palavras com 4+ sílabas (com a lista) e suspeitas de voz passiva.

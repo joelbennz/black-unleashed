@@ -8,15 +8,15 @@
 |---|---|
 | Escolher a peça do falado pela frase de gatilho (`quando_usar`) | `cenas/catalogo-pecas.json` |
 | Campos de cada tipo de cena do `plano.json` | `formatos/falado.md`, seção Plano |
-| Peças extras (HUD, palavra gigante, chat IA, cartões 3D, carimbo, preço, objeto) e `efeito` premium | `cenas/pecas-hud.js` + `reference/pecas-extras.md` |
+| Peças extras (HUD, palavra gigante, chat IA, cartões 3D, carimbo, preço, objeto) e `efeito` do banco | `cenas/pecas-hud.js` + `reference/pecas-extras.md` |
 | Peças de vitrine | `cenas/pecas-vitrine.js` |
 | Estilo padrão (cores, fontes, zona segura, legenda) | `cenas/estilo-padrao.json` + `reference/estilo.md` |
 | Densidade de direção (números da régua) | `cenas/preset-densidade.json` + `reference/densidade.md` |
 | Planos padrão do lote | `cenas/plano-padrao-reels-15.json`, `-reels-30.json`, `-criativo-longo.json` |
 | Biblioteca de direção (primitivas `D.*`) | `scripts/direcao.py` · direção automática do lote: `scripts/direcao_auto.py` |
 | Ícones de traço, 3D, objetos 3D, b-roll, trilhas e efeitos da skill | `acervo/catalogo.json` (créditos em `acervo/CREDITOS.md`) |
-| Sons, trilhas, ícones 3D e objetos do banco | `<banco>/catalogo/sons.json`, `trilhas.json`, `3d.json`, `objetos.json` (`reference/maquina-bancos.md`) |
-| Sons, transições, overlays, texturas, molduras e LUTs premium | `<premium>/catalogo/sons.json`, `efeitos.json`, `luts.json` |
+| Sons, trilhas, ícones 3D, objetos e LUTs do banco | `<banco>/catalogo/sons.json`, `trilhas.json`, `3d.json`, `objetos.json`, `luts.json` (`reference/maquina-bancos.md`) |
+| Sons, transições, overlays, texturas e molduras | `<banco>/catalogo/sons.json`, `efeitos.json` |
 
 ## Animado (Motion Studio)
 

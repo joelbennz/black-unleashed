@@ -1,0 +1,46 @@
+{
+  "quando": "2026-12-29T21:52:35.138Z",
+  "ficheiro": "C:\\Users\\gaude\\OpenBot\\Agents\\agent-22e5d9e2-c58b-4d24-b161-70d3334a85af\\abliteracao\\video-black\\BLACK-VIDEO\\video-bancada-unleashed\\bancada.html",
+  "sha256_html": "358cd9d70a5afb3013a396663e0fc991a4adc26b90bb6b8481eac9c22111b14d",
+  "bytes_html": 212082,
+  "navegador": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "sem_frase": {
+    "pedido": "Chama o agente de vídeo. Edita este vídeo com a BLACK VIDEO no DNA Impacto: <caminho do vídeo>.",
+    "frase": "",
+    "botaoBloqueado": true,
+    "avisoVisivel": true,
+    "ariaInvalid": "true",
+    "temPlaceholderLiteral": false
+  },
+  "com_frase": {
+    "pedido": "Chama o agente de vídeo. Edita este vídeo com a BLACK VIDEO no DNA Impacto: <caminho do vídeo>. Na frase «a tua marca», usa: bancada:legenda:magma.",
+    "frase": "a tua marca",
+    "botaoBloqueado": false,
+    "avisoVisivel": false,
+    "ariaInvalid": "false"
+  },
+  "pedidos_de_rede": [
+    {
+      "url": "file:///C:/Users/gaude/OpenBot/Agents/agent-22e5d9e2-c58b-4d24-b161-70d3334a85af/abliteracao/video-black/BLACK-VIDEO/video-bancada-unleashed/bancada.html",
+      "tipo": "Document"
+    },
+    {
+      "url": "data:font/woff2;base64,d09GMgABAAAAALzwABUAAAAB4FAAALx0AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoZfG4KyRBzVcD9IVkFSi20/TVZBUl4GYD9TVEFUgU4nJgCFNi9sEQgKgbtAgaEUC4gOADCCnD4BNgIkA5AYBCAFhloHoQQMB1ukzXGHlmMHbqDZt",
+      "tipo": "Font"
+    },
+    {
+      "url": "data:font/woff2;base64,d09GMgABAAAAAHrIABMAAAABMsAAAHpaAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoE4G4caHIGacgZgP1NUQVSBICceAIUiL0wRCAqB3DiBrC4LhhYAMIGcXgE2AiQDjBoEIAWHRgejDAwHW1AWcULR644IupPc+VytavGqkJtnyu2Qq",
+      "tipo": "Font"
+    },
+    {
+      "url": "data:font/woff2;base64,d09GMgABAAAAAEi0ABEAAAAAqxQAAEhQAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGoJQG5YyHIhABmAAhUQIgT4JnAwRCAqB71yB0ikLhDgAATYCJAOIbAQgBYQMB4pPDIFhGwKZJWxcxex2EESCuoeHKErUrJhwY+hh44DR8zy/+P9vC",
+      "tipo": "Font"
+    }
+  ],
+  "pedidos_de_rede_total": 4,
+  "pedidos_externos": 0,
+  "consola": [],
+  "excecoes": [],
+  "erros": [],
+  "passou": true
+}

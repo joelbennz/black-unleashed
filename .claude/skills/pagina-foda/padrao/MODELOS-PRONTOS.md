@@ -54,6 +54,7 @@ Copia o modelo para a pasta da página (vazia) e guarda o original em `_modelo-o
 - **Sem a resposta, não invente.** Link de checkout, de grupo, ação do formulário, data: o que faltar fica como marcador ou `#` e entra na lista do fim.
 - **Troque só o que está marcado.** Texto dentro do elemento; `href`, `src` e `action` no atributo; cor na linha do CSS que tem a marca. Estrutura, classes, animações e scripts do modelo ficam como estão. Mantenha os `data-campo`: a conferência e a próxima edição dependem deles.
 - **Imagens:** as da pessoa entram em `img/`, com o mesmo tamanho e proporção das que substituem (o `width` e o `height` do elemento dizem). Foto de pessoa que não existe não entra.
+- **Selo de garantia é desenho.** O prazo e a frase ("7 dias", "100% do dinheiro de volta") estão numa imagem ou num `<svg>` do `index.html` e não mudam quando você troca o texto da página, e nem todo selo tem `data-campo`. O `conferir` lista os que achar. Abra cada um, diga à pessoa o que está escrito nela e pergunte se a garantia da oferta é essa. Se não for, troque a imagem, ou o texto dentro do `<svg>`, junto com o texto da página; sem desenho novo, tire o selo, com o ok dela, e deixe a garantia escrita.
 - **Nada de fora que o modelo não tinha:** nenhum script, fonte, imagem ou vídeo de outro endereço. Pixel e medição só pela etapa 5, com o ok da pessoa.
 - **Formulário:** o modelo não envia para lugar nenhum até o `action` ser trocado. Pergunte para onde os dados vão (a ferramenta de e-mail ou o CRM da pessoa) e avise que, sem isso, o formulário não captura.
 
@@ -65,6 +66,7 @@ python3 "<F>" conferir "<pasta da página>"
 
 - **Ainda com o exemplo:** troque pelo conteúdo da pessoa ou por um marcador `[...]`. Só link e ação de formulário podem ficar com o `#` do modelo. Tudo o que ficou com marcador ou `#` vai para a lista do fim.
 - **Sumiram:** só pode ser seção tirada de propósito.
+- **Selo desenhado:** abra cada item da lista e compare o prazo e a promessa com a garantia que a pessoa informou. Diferente, ou garantia não informada: entra na lista do fim.
 - **Para onde a página manda:** confira cada link, a ação do formulário e o redirecionamento contra o que a pessoa passou.
 - **PAROU (saída 1):** a página passou a carregar algo de um endereço que o modelo não tinha. **Não apague sozinho.** Se foi a pessoa que pediu (o vídeo dela em outro player, uma imagem hospedada, a medição da etapa 5), confirme com ela, registre na entrega e siga. Se ninguém pediu, tire e rode de novo.
 

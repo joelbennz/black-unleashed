@@ -62,6 +62,44 @@ Para: landing page, página de captura, página de vendas montada e publicada.
 | **Pronto quando** | A copy aprovada entrou **palavra por palavra** (o que falta está como `[...]`) · a direção visual foi escolhida pela pessoa · conferida no celular (sem rolagem para o lado em 320, 375 e 390 px) e no computador · botão principal e promessa aparecem sem rolar · todo botão e link tem destino (ou `[LINK]` na lista de pendências) · console sem erro · os filtros de qualidade da skill rodaram e o que pegaram foi corrigido · a entrega mostra prints, pendências e o que ficou por decisão de marca · nada publicado e nenhuma imagem paga gerada sem ok |
 | **Erros conhecidos** | Reescrever ou "melhorar" a copy aprovada · inventar a direção visual sem perguntar a referência que a pessoa ama · confiar no print em vez de medir · gerar imagem paga sem ok (o Magnific gasta crédito mesmo em plano ilimitado) · publicar sem pedido · a skill grava um `CLAUDE.md` de entrega da página: ele fica junto do código (`<midia>/_Sistema/codigo/<projeto>/CLAUDE.md`), nunca por cima do `CLAUDE.md` do projeto · ela depende de outras skills e conectores (design-unleashed, ux-unleashed, shadcn, Chrome DevTools): se faltar algum, avise e siga com a reserva que a skill indica · mais em `_Sistema/Erros-Corrigidos.md`, seção pagina-foda |
 
+### rcx-blender-studio · imagem, vídeo e motion em 3D no Blender 5
+
+Para: produto, frasco, embalagem ou comida em 3D; produto girando; vista explodida; logotipo ou letras em 3D; troca de material (ouro, vidro, mármore); cenário real; comercial de produto sem gravação; e os seis motions 3D (letras que caem, celular com cartões, gráfico que cresce, mascote em desenho, fundo em laço, selo por cima de vídeo). Precisa do Blender 5 gratuito (versão testada: 5.3); o `check` da skill confere e guarda o caminho.
+
+| | |
+|---|---|
+| **Lê antes** | `_Sistema/config.md` (`midia_dir`) · `Marca/Identidade.md` do negócio (cores, letra, logotipo) · `.claude/skills/rcx-blender-studio/references/install.md` na primeira vez · `references/black-unleashed.md` antes do primeiro comando · `references/fixes.md` ao olhar a primeira prancha · `references/motion.md` se for motion ou código `video:motion-3d:*` |
+| **Lê se ajudar** | `references/film.md` (juntar cenas com voz e trilha) · `examples/` (escolha o exemplo mais próximo) |
+| **Grava em** | Cena, render, pranchas e `filme.json` em `<midia>/<p>/4-Entregas/<tipo>/<AAAA-MM-DD-assunto>/trabalho/`; imagem/vídeo final em `final/` com nome do assunto; a peça `.md` em `4-Entregas/<tipo>/` pelo molde `Peca.md` |
+| **Cuidado** | Não gasta créditos: usa o computador da pessoa. Diga o tempo estimado (`estimate`) antes de renderizar; um render por vez; olhe a prancha e rode `ready` antes do `final`. Número e prova são os da pessoa; não use os exemplos inventados. |
+| **Pronto quando** | Prancha olhada, `ready` passado, `final` conferido no tempo e sequência, peça no projeto com `midia:`, e o que ficou em aberto dito em uma linha. |
+| **Erros conhecidos** | Prometer pessoa realista em 3D (não faz bem) · começar pelo Cycles em vez de acertar forma no Eevee · entregar com texto de exemplo · esquecer `--fps 30` no motion que vai entrar na `editor-reels` · dizer que o vídeo está pronto sem olhar a prévia em sequência. |
+
+### rcx-3d-builds · objeto físico para fabricar
+
+Para: expositor, embalagem, caixa, suporte, brinde, luminária, protótipo ou peça para impressora 3D, do pedido ao arquivo de fabricação. Faz até 3 perguntas por vez, escreve o pedido para o Claude 3D Builds, lê o relato, cobra testes com número, revisão de segurança e montagem conferida.
+
+| | |
+|---|---|
+| **Lê antes** | `references/prompts.md` antes de escrever o pedido · `Marca/Identidade.md` e `Catalogo.md` do negócio · `references/reading-results.md` quando a pessoa trouxer o primeiro relato · `references/from-object-to-ad.md` quando o objeto for virar anúncio, página ou vídeo |
+| **Grava em** | Ficha em `3-Estrategia/Ficha-do-Produto.md` e versões em `Roteiro-de-Versoes.md` do projeto `P.PD-<produto>`; arquivos (3MF, STL, STEP) na pasta de mídia; peça de venda no projeto de oferta |
+| **Cuidado** | Medida do produto ou do lugar nunca se inventa. Objeto de risco só até o projeto: não oriente fabricar, usar nem vender sem profissional habilitado. Parede do material rígida (ASA/PETG) só se aguentar o calor e a carga reais. |
+| **Pronto quando** | O que passou (com número), o que falhou e foi corrigido e o que ficou aberto estão na ficha; nada é apresentado como testado sem estar escrito no relato. |
+| **Erros conhecidos** | Dizer "aguenta" antes do teste na mão · aceitar troca de material da gráfica sem conta nova · esquecer as peças de prova e a revisão de segurança com as peças finais. |
+
+### video-unleashed · BLACK VIDEO (suíte oficial de vídeo)
+
+Para: editar, cortar, legendar, animar, ler ou desmontar vídeo com o motor próprio `bv.py` e a BANCADA BLACK. É a suíte oficial quando a pessoa pede edição de vídeo; as skills antigas (`editor-reels`, `editor-cortes`, `editor-animacao`, `editor-software`, `estudio-video`, `gerar-video`, `video-to-text`, `decompor-criativo`) ficam como legado de compatibilidade e o `edit-unleashed-linha-do-tempo` continua ativo para a linha do tempo.
+
+| | |
+|---|---|
+| **Lê antes** | `_Sistema/config.md` (`midia_dir`) · `Marca/Identidade.md` e `marca.json` do projeto · `video-unleashed/SKILL.md` e o manual da skill chamada |
+| **Lê se ajudar** | `video-unleashed/manual/01-quatro-jeitos-de-pedir.md` · `video-reels-unleashed/SKILL.md` (DNAs Impacto/Editorial) · `video-bancada-unleashed/bancada.json` (22 peças) |
+| **Grava em** | Bruto intacto em `bruto/`; transcrição, plano, recortes e `relatorio.json` em `trabalho/`; final em `final/`; peça `.md` no projeto com `midia:` |
+| **Cuidado** | Um vídeo usa UM DNA até o fim: Impacto e Editorial nunca se misturam; Limpo não leva música nem efeito sem pedido. Cena paga só com foto aprovada, teto e recibo. Corte de negação proibido. O `bv.py doctor` confere a bancada (22 peças). |
+| **Pronto quando** | `relatorio.json` com `passou: true`, verificações humanas passadas, final em `final/`, bruto intacto, peça com `midia:`, gasto dentro do teto. |
+| **Erros conhecidos** | Editar no automático sem pedido · mostrar só no fim · palavra solta ou gráfico sem número dito · cor/letra fora da marca · prometer no relatório o que o motor não fez. |
+
 ### video-to-text · transcrever um vídeo
 
 Para: transcrever e resumir vídeo, aula, reunião, anúncio ou link (YouTube, Instagram, TikTok, Drive).
@@ -89,6 +127,7 @@ Para: o Espião estudar o que um criativo validado faz na tela (sistemas, tempo,
 | **Erros conhecidos** | Tratar a força da troca como corte (zoom e texto que entra também trocam pixel) · ler só as páginas das trocas e perder a palavra-gigante e o chip, que não trocam pixel o bastante · afirmar som ou trilha (não aparece na grade; marque hipótese) · refazer por cima (o script para; use `<criativo>-v2`) · copiar o ritmo medido para o ANALISE (é o mínimo; em animado, o real vem da leitura) · confiar no nome de ferramenta da fala ("Cloud" por "Claude": `--corrige`) |
 
 ### estudio-video · editar vídeo
+> ** (30/12): atualização 10.20.1 integrada.** O BLACK UNLEASHED tem 3D no computador (`rcx-blender-studio`, `rcx-3d-builds`) e o Edit Unleashed ganhou os seis efeitos `video:motion-3d:*`, feitos no Blender; a biblioteca de páginas passou de 33 para 40 modelos e a `pagina-foda` usa o kit de seções.
 > ** (26/10): o editor dirige, o Designer de Página faz as peças de marca.** `editor-reels` v2 e `editor-animacao` v2 (e o roteador v3.1): assistir o bruto → `marca.json` do brand book (`Marca/Identidade.md`) → plano de cenas (`saida/plano-de-cenas.md` + `.json`) → ticket filho para a Página → folha de quadros em `$P/pecas/folha/` → crítica com a régua da página (no máximo 2 voltas) → render (Mac Antigo pela Ponte) → direção com as peças reais → parada 2 → portão. Contrato: `estudio-video/reference/direcao-de-arte.md`. Biblioteca própria de efeitos (sala limpa, substitui o `studio/`): `estudio-video/efeitos/` (ESPEC pronto; código com a Página). **Erro conhecido:** peça de marca feita no motor com a cor do catálogo; pedido vago à Página; peça em tempo fixo em vez de `const T`; mais de 2 voltas; abrir o `studio/` para escrever efeito.
 > ** (26/10): o Editor de Vídeo virou 1 agente com 4 skills, nunca misturadas no mesmo vídeo.** A `estudio-video` é o roteador e o motor comum (scripts, portão, export; o resto desta seção continua valendo como motor). Escolha primeiro: `editor-reels` (pessoa falando + motion, anúncio; DNA Editorial ou Impacto, amostra de 10 s nos dois, DNA salvo em `_Sistema/config.md` como `dna_video`) · `editor-animacao` (100% animado, filme animado, vinheta) · `editor-software` (gravação de tela; não segue o cursor sozinho) · `editor-cortes` (cortes de live, aula, podcast; VSL longa; limpo). **Erro conhecido:** misturar peça, som, fonte ou transição dos dois DNAs; usar módulo Studio no cofre vendido (é pago e interno).
 > ** (08/11): Banco-Estudio v1.3 com +233 sons CC0 e 20 grupos novos** (fogo, ambiente, papel, natureza, pessoas, hud, retrô, cauda, tonal, emoção e outros). Todo grupo de som do Premium tem pelo menos 3 opções nossas, cada uma com recibo. **+19 famílias OFL** em `estudio-video/fontes/`, cada uma com `OFL.txt` e `ORIGEM.txt` (google/fonts, commit `86aced9`).

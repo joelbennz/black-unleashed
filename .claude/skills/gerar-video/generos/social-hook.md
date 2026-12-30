@@ -3,7 +3,7 @@ name: turbo-social-hook
 description: Generate scroll-stopping 2-second hook video prompts for TikTok, Instagram Reels, and YouTube Shorts for AI video generation (Higgsfield, Magnific, or other platforms). Use whenever the user wants viral-optimized openings, TikTok hooks, Reels hooks, Shorts hooks, scroll-stopping intros, attention-grabbing first frames, or hook-focused short-form content. Triggers on: viral hook, TikTok hook, Reels hook, Shorts hook, scroll-stopping, 2-second hook, attention grab, opening hook, social media hook, retention hook, pattern interrupt, or any request for hook-focused or scroll-stopping content. Distinct from category skills — this one is ABOUT making the first 2 seconds work, applicable across any content type. Reads TURBOSKILL_Foundation.md for the 2-Second Hook framework, visual-quality vocabulary, prompt principles, common mistakes, and master template. Then reads the active Platform Connector (Higgsfield or Magnific) for model specs and output workflow.
 ---
 
-# TURBO — Social Media Hooks for AI video generation (Higgsfield, Magnific, or other platforms)
+# TURBO — Redes Sociais Hooks for AI video generation (Higgsfield, Magnific, or other platforms)
 
 > **Inherits from `TURBOSKILL_Foundation.md`.** Read that file first for the shared foundation — especially §2, which defines the universal hook framework. This file is the **deep specialist on the first 2 seconds**, applicable across any content category. When the user's primary need is "stop the scroll", use this skill; when they have a clear category (food, fashion, real estate, etc.), use the category skill *and* layer this skill's hook taxonomy on top.
 

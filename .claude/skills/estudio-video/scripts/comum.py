@@ -43,7 +43,7 @@ def banco():
         b = _real(m.group(1).strip())
     if not (b / "catalogo" / "sons.json").exists():
         sys.exit(f"✖ o banco de mídia em {b} está vazio ou incompleto (falta catalogo/sons.json). "
-                 f"Confira a linha banco_midia do _Sistema/config.md ou rode a instalação de novo.")
+                 f"Confira a linha banco_midia do _Sistema/config.md ou peça ao Claude: \"baixa o banco de mídia\".")
     return b
 
 
@@ -70,7 +70,7 @@ def banco_premium():
 
 def catalogo(nome):
     """Itens de um catálogo (sons, trilhas, 3d, objetos, efeitos, luts), com o caminho absoluto em "caminho".
-    O Banco-Premium vem PRIMEIRO (quem procura por nome acha o premium antes), depois o Banco-Estudio; "banco" diz de qual."""
+    O Banco-Premium (só em instalação antiga) vem primeiro, depois o Banco-Estudio; "banco" diz de qual."""
     itens = []
     for rotulo, b in (("premium", banco_premium()), ("estudio", banco())):
         arq = b / "catalogo" / f"{nome}.json" if b else None
@@ -109,9 +109,18 @@ def info_video(caminho):
     d = json.loads(r.stdout)
     v = next(s for s in d["streams"] if s["codec_type"] == "video")
     num, den = v["r_frame_rate"].split("/")
+    # o iPhone grava vários blocos (DOVI, matriz de exibição com a rotação, ambiente de visualização sem ela):
+    # vale o primeiro que traz a rotação; antes o último bloco zerava o valor e o vídeo em pé era lido deitado (#3103)
     rot = 0
-    for sd in v.get("side_data_list", []):
-        rot = int(sd.get("rotation", 0) or 0)
+    for sd in v.get("side_data_list", []) or []:
+        if "rotation" in sd:
+            rot = int(round(float(sd["rotation"] or 0)))
+            break
+    else:
+        try:
+            rot = int((v.get("tags") or {}).get("rotate", 0) or 0)
+        except ValueError:
+            rot = 0
     return {"dur": float(d["format"]["duration"]), "w": int(v["width"]), "h": int(v["height"]),
             "fps": float(num) / float(den), "rot": rot}
 

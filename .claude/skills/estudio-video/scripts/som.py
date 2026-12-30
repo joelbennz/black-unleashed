@@ -25,10 +25,10 @@ Chamado pelo montar.py quando o plano tem "som". Grava:
 Trilha só quando o plano pede: sem "trilha" (ou com "trilha": null, false ou "nenhuma") o áudio sai só com a voz e os efeitos.
 Plano: "som": {"trilha": "holizna-opinions", "inicio": 24, "abaixo_db": 22, "efeitos": true,
                "sons": {"pop": "woven-pop-hand", ...}}   ("inicio" e "sons" são opcionais)
-Bancos: o Banco-Premium (linha banco_premium do config, opcional) é consultado primeiro. Um cue com "som" toca aquele arquivo.
+Um cue com "som" toca aquele arquivo do banco.
 
 Rodízio: cada tipo de cue tem uma fila de 5 a 10 sons escolhidos pelas medidas (scripts/rodizio_sons.py grava
-base/rodizio-sons.json; fila "premium" com o Banco-Premium, "estudio" sem ele). A ordem da fila sai da semente
+base/rodizio-sons.json). A ordem da fila sai da semente
 ("som": {"semente": 7}; sem ela, o nome da pasta do projeto): mesma semente = mesmo vídeo. Nenhum som toca duas vezes no
 mesmo vídeo: o tipo pega o primeiro da fila que ainda não tocou, depois a fila vizinha (VIZINHOS); um som pedido pelo nome
 que já tocou é trocado por outro do mesmo grupo. Itens da mesma sequência ("seq") são uma peça só e dividem o som.
@@ -43,6 +43,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from comum import SKILL, arquivo_do_corte, catalogo, grava_json, le_json  # noqa: E402
+from pecas_trocadas import COMO_TRAZER, nome_atual  # noqa: E402
 import regra_som as R  # noqa: E402  (pop não acompanha toda peça)
 
 SR = 48000
@@ -85,20 +86,14 @@ SONS_PADRAO = {"pop": "woven-pop-hand", "tick": "woven-tick-sound", "click": "cl
                "whoosh": ["woven-fast-whoosh", "fs-683101-quick-woosh", "fs-389590-swing-woosh", "fs-427823-whoosh-1"], "impacto": "woven-bass-impact", "notes": "sucesso-metal", "pulse": "kenney-blip-1",
                "troca": "woven-swish-whoosh-large", "transicao": "woven-deep-whoosh", "sucesso": "sucesso-metal",
                "brilho": "kenney-brilho-1", "contagem": "contagem-bip"}
-# com o Banco-Premium no cofre, estes tipos usam o som premium (escolhidos pelas medidas: curtos e com o ponto forte
-# cedo); os outros tipos e o que o plano pedir em "som": {"sons": {...}} continuam valendo
-SONS_PREMIUM = {"whoosh": ["whoosh-swipe-13", "whoosh-fino", "cinematicwhooshes-pro-10", "whoosh-swipe-07"],
-                "troca": ["whoosh-swipe-06", "whoosh-fino-02"], "impacto": ["cinematichits-pro-07", "impact-bass", "cinematic-impacto-05"],
-                "transicao": ["transicao-profunda-07", "transicao-profunda-09"], "subida": ["riser-reverso", "riser-curto-distorcido"], "click": ["futurista-click-05", "ui-interface-02"]}
 # nomes antigos (acervo da skill) → nome no banco
 ANTIGOS = {"lofi-opinions": "holizna-opinions", "lofi-families": "holizna-families", "hiphop-coins": "holizna-coins",
            "tensao-tension-in-the-air": "holizna-tension-in-the-air", "alegre-happy-dance": "holizna-happy-dance",
            "corporativa-earth": "holizna-earth", "corporativa-bouncing": "holizna-bouncing",
            "swish-1": "oga-swish-1", "swish-2": "oga-swish-2", "success-1": "kenney-success-1", "brilho-1": "kenney-brilho-1"}
 
-# som do Banco-Premium pedido pelo nome (direcao_auto, direções de vitrine) quando o Premium NÃO está (produto vendido,
-# modo básico/intermediário, ESTUDIO_SEM_PREMIUM=1): o equivalente CC0 do Banco-Estudio, escolhido pelo papel do som
-# (curadoria pelo uso real do criativo do escritório). Nome que não está aqui cai no tipo do cue.
+# som que saiu do banco, pedido pelo nome num projeto antigo: vale primeiro a troca do base/pecas-trocadas.json (nome_atual);
+# esta tabela é a reserva de quem ainda está com o pacote de mídia anterior. Nome que não está em nenhuma cai no tipo do cue.
 EQUIVALENTE_ESTUDIO = {
     "cinematic-impacto-05": "woven-bass-impact", "cinematichits-pro-07": "woven-bass-impact", "impact-bass": "kenney-impacto-1",
     "whoosh-fino": "woven-fast-whoosh", "whoosh-fino-02": "fs-683101-quick-woosh", "whoosh-fino-03": "woven-fast-whoosh",
@@ -131,10 +126,9 @@ def le_rodizio():
 class Escolha:
     """Qual som toca em cada cue: rodízio por semente, sem repetir no vídeo."""
 
-    def __init__(self, idx, premium, plano_sons, semente):
+    def __init__(self, idx, plano_sons, semente):
         self.idx, self.plano, self.semente = idx, plano_sons, semente
         self.rod = le_rodizio()
-        self.banco = "premium" if premium else "estudio"
         self.filas, self.tocou, self.por_seq, self.vez = {}, {}, {}, {}
         self.grupo = {Path(i["arquivo"]).stem: i.get("grupo") for i in idx.values()}
 
@@ -142,14 +136,13 @@ class Escolha:
         if ty not in self.filas:
             f = []
             if self.rod:
-                toda = self.rod.get(self.banco, {}).get(ty, [])
-                f = [x["som"] for x in toda if x["som"] in self.idx]
-                # Premium só em parte (banco essencial): a fila do Banco-Estudio completa. Som tirado pela regra da casa
-                # (ui-interface-*, regra_som.filtra_banco) não conta como falta: com o Premium inteiro a fila não muda.
-                if self.banco == "premium" and any(x["som"] not in self.idx and not R.FORA_DO_PADRAO.match(x["som"]) for x in toda):
-                    f += [x["som"] for x in self.rod.get("estudio", {}).get(ty, []) if x["som"] in self.idx and x["som"] not in f]
+                toda = self.rod.get("estudio", {}).get(ty, [])
+                fixos = [x for x in toda if not x.get("reserva")]
+                f = [x["som"] for x in fixos if x["som"] in self.idx]
+                falta = len(fixos) - len(f)                      # banco anterior: faltam os sons novos, e a reserva CC0 completa
+                f += [x["som"] for x in toda if x.get("reserva") and x["som"] in self.idx][:falta]
             if not f:                                            # sem rodízio gravado: a tabela antiga
-                v = (SONS_PREMIUM.get(ty) if self.banco == "premium" else None) or SONS_PADRAO.get(ty) or []
+                v = SONS_PADRAO.get(ty) or []
                 f = [n for n in ([v] if isinstance(v, str) else v) if ANTIGOS.get(n, n) in self.idx]
             rng = np.random.default_rng([self.semente, zlib.crc32(ty.encode())])
             self.filas[ty] = [f[k] for k in rng.permutation(len(f))]
@@ -170,8 +163,10 @@ class Escolha:
         nome, como = None, ""
         pedido = c.get("som")
         if pedido:
+            if ANTIGOS.get(pedido, pedido) not in self.idx:
+                pedido = nome_atual(pedido, self.idx)            # som que saiu do banco: o que entrou no lugar
             if ANTIGOS.get(pedido, pedido) not in self.idx and EQUIVALENTE_ESTUDIO.get(pedido) in self.idx:
-                pedido = EQUIVALENTE_ESTUDIO[pedido]             # sem o Banco-Premium: o equivalente do Banco-Estudio
+                pedido = EQUIVALENTE_ESTUDIO[pedido]             # pacote de mídia anterior: o equivalente que ele tem
             if ANTIGOS.get(pedido, pedido) in self.idx:
                 if pedido not in self.tocou:
                     nome, como = pedido, "pedido pela cena"
@@ -181,7 +176,7 @@ class Escolha:
                     nome, como = (nome, f"pedido {pedido} já tocou: rodízio de {t2}") if nome else (pedido, "pedido pela cena (repetido)")
         if not nome and ty in self.plano:                        # o plano fixou o som do tipo
             v = self.plano[ty]
-            lista = [v] if isinstance(v, str) else list(v)
+            lista = [n if ANTIGOS.get(n, n) in self.idx else nome_atual(n, self.idx) for n in ([v] if isinstance(v, str) else v)]
             k = self.vez.get(ty, 0)
             nome = self.livre(lista[k:] + lista[:k])
             self.vez[ty] = k + 1
@@ -212,9 +207,9 @@ def indice_do_banco():
 
 
 def do_banco(idx, nome):
-    nome = ANTIGOS.get(nome, nome)
+    nome = nome_atual(ANTIGOS.get(nome, nome), idx)
     if nome not in idx:
-        sys.exit(f"✖ \"{nome}\" não está no banco de mídia (veja catalogo/sons.json e trilhas.json)")
+        sys.exit(f"✖ \"{nome}\" não está no banco de mídia (veja catalogo/sons.json e trilhas.json). {COMO_TRAZER}")
     return idx[nome]
 
 
@@ -346,14 +341,13 @@ def mixar(proj, dados, s):
     s = {"trilha": None, "abaixo_db": ALVO_TRILHA, "efeitos": True, **s}
     sem_trilha = s["trilha"] in SEM_TRILHA          # sem "trilha" no plano, ou null/false/"nenhuma": o áudio é a voz (e os efeitos)
     idx = R.filtra_banco(indice_do_banco(), s)              # ui-interface-* fora do padrão
-    premium = any(i.get("banco") == "premium" for i in idx.values())
     sons = {k: v for k, v in s.get("sons", {}).items() if isinstance(v, (str, list))} if isinstance(s.get("sons"), dict) else {}
     if "troca_de_tela" in s:                       # campos antigos do plano
         sons["troca"] = s["troca_de_tela"]
     if "transicao_longa" in s:
         sons["transicao"] = s["transicao_longa"]
     semente = int(s.get("semente", zlib.crc32(proj.name.encode()) % 2 ** 31))
-    esc = Escolha(idx, premium, sons, semente)
+    esc = Escolha(idx, sons, semente)
     dur = dados["dur"]
     n = int(round(dur * SR))
     voz = le(arquivo_do_corte(proj))[:n]
@@ -369,6 +363,8 @@ def mixar(proj, dados, s):
     else:
         trilha = do_banco(idx, s["trilha"])
         inicio = s.get("inicio", trilha.get("enche_aos_s") or 0.0)
+        if Path(trilha["arquivo"]).stem != ANTIGOS.get(s["trilha"], s["trilha"]) and not (trilha.get("enche_aos_s") or 0.001) <= inicio < (trilha.get("duracao_s") or 1e9) - 2:
+            inicio = trilha.get("enche_aos_s") or 0.0            # o plano pediu uma trilha que saiu: um ponto antes de a nova encher, ou além do fim dela, não serve
         mus = trilha_no_tamanho(trilha["caminho"], inicio, n).astype(np.float64)
         env = duck(voz, n)
         ent, sai = int(1.0 * SR), int(1.2 * SR)
@@ -450,7 +446,7 @@ def mixar(proj, dados, s):
                                     "passadas": medidas, "duck_max_db": DUCK_MAX,
                                     "maior_desvio_ms": round(max(desvios, default=0), 2), "semente": semente,
                                     "rodizio": "base/rodizio-sons.json" if esc.rod else "tabela antiga (SONS_PADRAO)",
-                                    "fila": esc.banco, "sons_distintos": len(vezes), "repetidos": repetidos,
+                                    "sons_distintos": len(vezes), "repetidos": repetidos,
                                     "pico_mix_dbfs": round(20 * np.log10(pico + 1e-9), 2), "eventos": log,
                                     "caidos": [{"t": c["t"], "tipo": c["type"], "motivo": c["caiu"]} for c in caidos]})
     sobre_trilha = (f"trilha {Path(trilha['arquivo']).stem} desde {inicio:.1f} s, {v_lufs - trilha_lufs:.1f} dB abaixo da voz (com o abaixamento)"

@@ -72,10 +72,10 @@ As chaves ficam guardadas no seu computador, num arquivo de configuração do Te
 
 ## 4. Conferir se deu certo
 
-Peça ao Claude: *"rode o check_setup da skill video-to-text"*, ou rode você mesmo, dentro da pasta da skill:
+Peça ao Claude: *"rode o check_setup da skill video-to-text"*, ou rode você mesmo, na pasta do BLACK UNLEASHED:
 
 ```bash
-python3 scripts/check_setup.py
+python3 .claude/skills/video-to-text/scripts/check_setup.py
 ```
 
 Na seção **CHAVES**, a chave que você colou deve aparecer com ✅ e `definida`. O começo e o fim aparecem mascarados (por exemplo `gsk_ab…xyz9`), e isso é normal.

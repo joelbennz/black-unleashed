@@ -3458,6 +3458,23 @@
    }
   },
   {
+   "codigo": "pagina:precos:pilha-de-valor",
+   "nome": "Preço: pilha de valor",
+   "categoria": "Preço e oferta",
+   "nivel": "aluno",
+   "o_que_faz": "No kit: padrão P5 (pilha de valor), lista de itens que somam o valor e revelam o preço final.",
+   "quando_usar": "veja o LEIA-ME.md da peça (quando usar, onde falha)",
+   "estado": "pronta (padrão próprio do kit)",
+   "onde": ".claude/skills/pagina-foda/kit/precos/P5-pilha-de-valor",
+   "subaba": "Peças Unleashed",
+   "padrao": "P5",
+   "previa": {
+    "tipo": "video",
+    "formato": "deitado",
+    "arquivo": ".claude/skills/pagina-foda/kit/precos/P5-pilha-de-valor/previa.webm"
+   }
+  },
+  {
    "codigo": "pagina:depoimentos:testimonials-columns-1",
    "nome": "Depoimentos: colunas rolando",
    "categoria": "Depoimentos",

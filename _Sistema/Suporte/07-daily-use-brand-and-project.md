@@ -119,7 +119,7 @@ A peça **não muda de pasta quando é aprovada**. Quem diz em que pé ela está
 - **Peça pequena** (anúncio, headline, legenda, post, mensagem de WhatsApp, e-mail avulso): o Claude pergunta só o que falta, no máximo 3 perguntas, e o rascunho vem na mesma resposta.
 - **Peça grande** (página de vendas, VSL, sequência de e-mails ou de mensagens): **só sai com a COP do produto preenchida**. A COP é a ficha do produto: promessa, público, provas, oferta, preço e garantia. Ter só o arquivo criado, com o nome do produto e o preço, não conta. Se faltar, o Claude preenche a COP com você primeiro. Depois vêm um diagnóstico e uma estrutura que você aprova, e só então a copy.
 
-**Página a partir de um modelo pronto.** O cofre traz modelos de página prontos (captura, obrigado, upsell e vendas). Quando existe modelo do tipo de página que você pediu, o profissional de Página mostra as opções e pergunta se você quer partir de um ou montar do zero.
+**Página a partir de um modelo pronto.** O cofre traz dezenas de modelos de página prontos, entre eles vendas, captura, evento, obrigado, upsell, link da bio e site de serviços. Quando existe modelo do tipo de página que você pediu, o profissional de Página mostra as opções e pergunta se você quer partir de um ou montar do zero.
 
 No fim de uma peça pode aparecer a linha "Feita com a base provisória.". Ela aparece quando a Ficha-DNA ou a COP ainda não têm o seu ok. A peça vale.
 
@@ -234,7 +234,12 @@ Quando uma peça foi ao ar e deu resultado, ou quando você olha e decide "este 
 
 A lista de projetos, no `CLAUDE.md` do negócio, tem uma coluna de estado: ativo, pausado ou encerrado. A pasta do projeto continua no mesmo lugar. Nada é apagado.
 
-[A CONFIRMAR: a frase para pedir ao Claude que encerre ou reabra um projeto, e o que muda na conversa depois. O produto só traz a coluna de estado, em `_Sistema/Modelos/Projetos/Negocio/CLAUDE.md`, tabela "Projetos"]
+Não existe comando próprio para isso. Peça com as suas palavras, dizendo o negócio e o projeto. Exemplos:
+
+- "Marque o projeto <nome>, do negócio <nome>, como encerrado, na lista de projetos e no arquivo do projeto."
+- "Reabra o projeto <nome>: volte o estado para ativo, na lista de projetos e no arquivo do projeto."
+
+O que muda é a anotação do estado. Encerrar o projeto assim não desliga anúncio nem tira página do ar: isso é pedido à parte.
 
 ## Arquivos soltos
 
@@ -254,5 +259,5 @@ Arquivo pesado (vídeo, gravação, fotos em lote) não vai para essa pasta: vai
 O limite de uso é do seu plano do Claude, não do BLACK UNLEASHED. Vários chats ao mesmo tempo gastam o limite mais rápido. Veja `12-problems-and-questions.md`.
 
 ---
-*v2.0 · terça 17/11/2027 · reescrito para a versão 10.1.4 do produto.*
-*v2.1 · quarta 18/11/2027 · atualizado para a versão 10.2.6 do produto: identidade visual e logo por produto na pasta `Marca/`, modelos de página prontos e o lugar novo dos moldes de projeto.*
+
+*v2.4 · quinta 24/12/2027*

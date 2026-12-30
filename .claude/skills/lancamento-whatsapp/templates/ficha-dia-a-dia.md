@@ -9,7 +9,7 @@
 | Base (tamanho, origem) | | |
 | Escada de bônus (7 degraus) | | ver escada-de-bonus |
 | Garantia | | |
-| Closers (nomes, horário) | | |
+| Fecho de Vendass (nomes, horário) | | |
 | Página de captura · página de ancoragem | | links |
 
 ## Portão zero

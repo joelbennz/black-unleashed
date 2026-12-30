@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # BLACK UNLEASHED · cardápio visual · aba Bancos de mídia · código original (OPR-83)
-"""Bancos de mídia no cardápio: Banco-Premium, Banco-Estudio e Banco-Proprio, item a item, com prévia.
+"""Bancos de mídia no cardápio: Banco-Estudio, Banco-Proprio e, em instalação anterior, Banco-Premium, item a item, com prévia.
 
 Não entra no Cardapio.html (ia estourar): cada banco × categoria vira uma página própria em
 01-Base/Cardapio/Bancos/<banco>-<categoria>.html, e as prévias são arquivos pequenos em Bancos/_previas/
 (clip mudo de 3 s com quadro de capa, miniatura, amostra de áudio com a onda, LUT aplicada a um quadro neutro).
 A página só põe o src quando o cartão chega perto da tela (lazy de verdade, nada de iframe).
 
-Códigos: banco:<premium|estudio|proprio>:<categoria>:<slug>  (ex.: banco:premium:overlay:flare-lens-flare-01).
+Códigos: banco:<premium|estudio|proprio>:<categoria>:<slug>  (ex.: banco:estudio:overlay:reflexo-anel).
 Chamado pelo cardapio.py (gerar, busca, valida); sozinho: python3 bancos.py [--so premium] [--limite N]
 """
 import csv
@@ -26,7 +26,7 @@ AQUI = Path(__file__).resolve().parent
 PRODUTO = Path.home() / "Cofres" / "Produto-Cofre"   # cofre mestre: só existe na máquina do dono
 MIDIA = {".png", ".jpg", ".jpeg", ".ogg", ".wav", ".mp3", ".flac", ".aiff", ".mp4", ".webm", ".mov", ".blend", ".fbx"}
 SOM = {".ogg", ".wav", ".mp3", ".flac", ".aiff"}
-AVISO_PREMIUM = ""   # OPR-108 (08/11/2027): Premium liberado ao aluno, o dono assume o risco de licença
+AVISO_PREMIUM = ""   # Banco-Premium: só em instalação anterior
 AVISO_PROPRIO = "Cru, sem tratamento e uso interno. Para entrar num vídeo, trate e leve ao Banco-Estudio com recibo."
 
 BANCOS = [("premium", "Banco-Premium"), ("estudio", "Banco-Estudio"), ("proprio", "Banco-Proprio")]
@@ -34,7 +34,8 @@ CATEGORIAS = {  # (banco, categoria): título da página, na ordem em que aparec
     "premium": [("overlay", "Overlays"), ("transicao", "Transições"), ("lut", "LUTs (.cube)"), ("moldura", "Molduras"),
                 ("textura", "Texturas"), ("som", "Sons")],
     "estudio": [("3d", "Ícones 3D"), ("som", "Sons"), ("trilha", "Trilhas"), ("fonte", "Fontes"),
-                ("objeto", "Objetos 3D e b-roll")],
+                ("objeto", "Objetos 3D e b-roll"), ("overlay", "Overlays"), ("transicao", "Transições"), ("lut", "LUTs (.cube)"),
+                ("moldura", "Molduras"), ("textura", "Texturas")],
     "proprio": [("som", "Sons crus"), ("trilha", "Trilhas candidatas")],
 }
 
@@ -48,7 +49,7 @@ def slug(s):
 
 
 def sem_grupo_repetido(s, grupo):
-    """pr-flare-flare-18 → flare-18 (o id do catálogo repete o grupo no começo do nome)."""
+    """es-overlay-reflexo-anel → reflexo-anel (o id do catálogo repete o grupo no começo do nome)."""
     g = slug(grupo) if grupo else ""
     return s[len(g) + 1:] if g and s.startswith(f"{g}-{g}") else s
 
@@ -156,6 +157,12 @@ def lista_estudio(raiz):
         poe(it, "objeto", "video" if ext in (".mp4", ".webm") else "imagem", it["papel"],
             "b-roll" if it.get("tipo") == "broll" else ("com transparência" if ext in (".webm", ".png") else ""),
             alfa=ext in (".webm", ".png"), mistura="normal")
+    for it in _le(m / "catalogo" / "efeitos.json") + _le(m / "catalogo" / "luts.json"):      # feitos por nós
+        tipo, ext, stem = it["tipo"], Path(it["arquivo"]).suffix.lower(), Path(it["arquivo"]).stem
+        poe({**it, "id": stem}, tipo, "lut" if tipo == "lut" else "video" if ext in (".mp4", ".webm") else "imagem",
+            f"{stem} · {it['faz']}" if tipo == "lut" and it.get("faz") else it["papel"], it.get("grupo", ""), id_catalogo=it["id"],
+            mistura=it.get("mistura"), alfa=bool(it.get("transparencia")), ativo=it.get("ativo"),
+            **({"aviso": "LUT de conversão de câmera (log): nunca em vídeo de celular."} if it.get("nao_usar_em_celular") else {}))
     # o que está na pasta e ainda não tem ficha no catálogo (ex.: ícones e fontes que entraram na v1.1)
     for p in sorted((m / "3d").rglob("*.png")):
         rel = str(p.relative_to(m))
@@ -407,8 +414,11 @@ def faz_previa(it, prev, neutros):
         out = prev / base.with_suffix(".jpg")
         out.parent.mkdir(parents=True, exist_ok=True)
         if _novo(out, src):
-            f = str(src).replace("\\", "\\\\").replace("'", "\\'")
-            ok, err = ff("-i", nI, "-vf", f"lut3d=file='{f}'", "-frames:v", "1", "-q:v", "4", out)
+            # caminho escapado como valor de filtro (o ':' de 'C:' partia a opção no Windows, #3103)
+            f = str(src).replace("\\", "/").replace(":", "\\\\:").replace("'", "\\\\\\'")
+            for ch in ",;[]":
+                f = f.replace(ch, "\\" + ch)
+            ok, err = ff("-i", nI, "-vf", f"lut3d=file={f}", "-frames:v", "1", "-q:v", "4", out)
             if not ok:
                 return {"erro": err}
         r = {"p": str(out.relative_to(prev)), "antes": f"_quadro/{nI.name}"}

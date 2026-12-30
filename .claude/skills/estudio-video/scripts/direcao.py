@@ -593,22 +593,27 @@ def em_tela(t):
 
 
 def clipe(arquivo, de, ate, nome="efeito", mistura=None, alfa=False, pos=None, tamanho=None):
-    """mistura="screen": clipe sobre fundo preto (transições e overlays do Banco-Premium com `mistura: screen`); o preto vira transparente.
+    """mistura="screen": clipe sobre fundo preto (transições e overlays do banco com `mistura: screen`); o preto vira transparente.
     alfa=True: peça com transparência da Página ($P/pecas/render/<cena>.mov ProRes 4444 ou .webm VP9 com alfa) entra
     por cima SEM esticar: tamanho próprio (ou `tamanho=(w, h)`, h=-1 mantém a proporção), na posição `pos=(x, y)` (canto de
     cima à esquerda, no quadro 1080x1920; sem pos, centrada). Sem alfa, como antes: tela cheia, esticada para 1080x1920."""
-    ESTADO["clipes"].append({"arquivo": str(arquivo), "de": de, "ate": ate, "mistura": mistura, "alfa": bool(alfa),
+    from pecas_trocadas import arquivo_atual
+    ESTADO["clipes"].append({"arquivo": arquivo_atual(arquivo), "de": de, "ate": ate, "mistura": mistura, "alfa": bool(alfa),
                              "pos": list(pos) if pos else None, "tamanho": list(tamanho) if tamanho else None})
     evento(de, ate, "efeito_clipe", nome)
 
 
 def efeito(nome, de, nivel="medio", forcar=False):
-    """Efeito do Banco-Premium (catalogo/efeitos.json, pelo nome do arquivo sem extensão) com o som CASADO: o som que
+    """Efeito do banco (catalogo/efeitos.json, pelo nome do arquivo sem extensão) com o som CASADO: o som que
     veio com ele começa junto do clipe; sem som casado, um do mesmo mundo pelo rodízio (fogo com fogo, papel com papel, luz com
-    brilho, punch e trash com glitch). Devolve o item, ou None se o efeito não está (produto sem Premium): aí a direção segue sem ele."""
+    brilho, punch e trash com glitch). Devolve o item, ou None se o efeito não está no banco instalado: aí a direção segue sem ele."""
     from comum import catalogo
     from rodizio_sons import EFEITO_TIPO
-    e = next((i for i in catalogo("efeitos") if Path(i["arquivo"]).stem == nome), None)
+    from pecas_trocadas import nome_atual
+    efs = {}
+    for i in catalogo("efeitos"):
+        efs.setdefault(Path(i["arquivo"]).stem, i)
+    e = efs.get(nome_atual(nome, efs))
     if not e:
         return None
     dur = float(e.get("duracao_s") or 0.5)

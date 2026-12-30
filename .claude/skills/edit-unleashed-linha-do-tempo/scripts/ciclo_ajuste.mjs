@@ -22,6 +22,7 @@ import {join, dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {buscar as buscarLocal} from './lib/catalogo_local.mjs';
 import {podeBaixar} from './lib/baixar_peca.mjs';
+import {ehFita} from './lib/tipos.mjs';
 
 const PYTHON = process.platform === 'win32' ? 'python' : 'python3'; // Windows nao tem python3 (OPR-272)
 const AQUI = dirname(fileURLToPath(import.meta.url));
@@ -240,6 +241,8 @@ function interpretar(p, it, DUR) {
   return ops;
 }
 
+const fitaDoCodigo = (codigo) => ehFita((CATALOGO.find((x) => x.codigo === codigo) || {}).onde);
+
 // ---------- aplica uma operacao (devolve descricao, ou lança erro) ----------
 function aplicar(it, o, DUR) {
   const antes = `${mmss(it.inicio)}–${mmss(it.inicio + it.duracao)}`;
@@ -270,8 +273,13 @@ function aplicar(it, o, DUR) {
       const TIPO_OK = {peca: ['peca'], efeito: ['efeito'], overlay: ['overlay'], transicao: ['transicao'], lut: ['lut'], textura: ['textura'], moldura: ['moldura'], trilha: ['trilha'], som: ['som'], legenda: ['legenda']};
       if (tipo !== it.tipo && !(TIPO_OK[it.tipo] || []).includes(tipo)) throw new Error(`troca entre tipos diferentes (${it.tipo} → ${tipo}) não é feita no ajuste de item`);
       const id = o.codigo.split(':').slice(2).join(':');
+      const era = fitaDoCodigo(it.code), vai = fitaDoCodigo(o.codigo);
       it.code = o.codigo; it.nome = id;
-      return `peça trocada por ${o.codigo}`;
+      if (era === vai) return `peça trocada por ${o.codigo}`;
+      // fita é uma peça na tela por alguns segundos; as outras texturas cobrem o vídeo todo
+      if (vai) { it.inicio = r2(Math.min(it.inicio, Math.max(0, DUR - MIN))); it.duracao = r2(Math.min(3, DUR - it.inicio)); it.intensidade = 1; }
+      else { it.inicio = 0; it.duracao = DUR; it.intensidade = 0.45; }
+      return `peça trocada por ${o.codigo}; agora ${vai ? `é uma fita, de ${mmss(it.inicio)} a ${mmss(it.inicio + it.duracao)}` : 'vale para o vídeo todo'}`;
     }
     case 'texto': it[o.campo] = o.valor; return `texto "${o.valor}"`;
     case 'intensidade': it.intensidade = r2(Math.min(1, Math.max(0.05, (it.intensidade ?? 1) + o.delta))); return `intensidade ${it.intensidade}`;
@@ -348,11 +356,12 @@ pedidos.forEach((q, n) => {
     const motivo = recusaDoMotor(q.codigo);
     if (motivo) return pend(q, 'RECUSADO: ' + motivo);
     if (q.ini > DUR - 0.3) return pend(q, `${mmss(q.ini)} está fora do vídeo (dura ${mmss(DUR)})`);
-    const todo = TODO_VIDEO.includes(tipo);
+    const fita = fitaDoCodigo(q.codigo);
+    const todo = TODO_VIDEO.includes(tipo) && !fita;
     const inicio = todo ? 0 : q.ini;
     const dur = todo ? DUR : r2(Math.min(q.fim != null ? q.fim - q.ini : (q.dur ?? DUR_PADRAO[tipo] ?? 3), DUR - inicio));
     if (dur < 0.3) return pend(q, 'o tempo pedido deixa o item com menos de 0,3 s');
-    ed.itens.push({tipo, code: q.codigo, nome: idDe(q.codigo), inicio, duracao: dur, intensidade: INT_PADRAO[tipo] ?? 1, texto: '', textoGrande: '', velocidade: 2.5, arquivo: ''});
+    ed.itens.push({tipo, code: q.codigo, nome: idDe(q.codigo), inicio, duracao: dur, intensidade: fita ? 1 : INT_PADRAO[tipo] ?? 1, texto: '', textoGrande: '', velocidade: 2.5, arquivo: ''});
     return ok(q, [`adicionado ${q.codigo} em ${faixa({inicio, duracao: dur})}${todo ? ' (vale para o vídeo todo)' : ''}`]);
   }
   if (ach.erro) return pend(q, ach.erro);

@@ -1,0 +1,56 @@
+{
+  "versao": "2.0.0",
+  "atualizado": "29/12/2026",
+  "nome": "BANCADA BLACK",
+  "produto": "BLACK VIDEO · BLACK UNLEASHED",
+  "marca": {
+    "nome": "BLACK UNLEASHED",
+    "fundo": "#070708",
+    "painel": "#101012",
+    "linha": "#222226",
+    "magma": "#FF2D3A",
+    "magma_hover": "#FF4D58",
+    "magma_texto": "#FF6B74",
+    "texto": "#F4F3EE",
+    "apagado": "#A2A29C",
+    "fonte_titulo": "Anton",
+    "fonte_legenda": "Inter",
+    "fonte_rotulo": "JetBrains Mono"
+  },
+  "dnas": {
+    "impacto": {"nome": "Impacto", "desc": "Para o dedo: tráfego frio, algo novo na tela a cada 2 a 3 segundos."},
+    "editorial": {"nome": "Editorial", "desc": "Premium: poucos efeitos, corte seco, serifada, som macio."},
+    "limpo": {"nome": "Limpo", "desc": "Aula, podcast e VSL: a fala manda, sem música nem efeitos sonoros."}
+  },
+  "regras": [
+    "O código manda no pedido: bancada:<tipo>:<slug>. Sem código, a peça não entra.",
+    "Um vídeo, um DNA. Impacto, Editorial e Limpo não se misturam: cada peça só entra no DNA onde foi aprovada.",
+    "Toda a peça responde a uma palavra dita. Sem palavra, sem peça.",
+    "Nada sobre os olhos nem a boca. Zona segura: x 140–940, y 230–1530.",
+    "Uma cor de alerta (magma), uma família de título e uma de legenda. O resto é silêncio."
+  ],
+  "itens": [
+    {"codigo": "bancada:efeito:faisca-inicial", "tipo": "efeito", "nome": "Faísca Inicial", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Abre o primeiro segundo com um clarão curto de luz magma por trás do título.", "quando": "Só no gancho, 1 vez por vídeo.", "exemplo": "agência, freelancer ou prestador de serviço", "preview": "faisca"},
+    {"codigo": "bancada:efeito:palavra-martelo", "tipo": "efeito", "nome": "Palavra-Martelo", "estilo": "impacto", "estilos": ["impacto"], "funcao": "A palavra-chave entra grande, com pancada e contracção, e assenta em 0,2 s.", "quando": "Na promessa, no nome do inimigo ou numa negação forte.", "exemplo": "agora", "preview": "martelo"},
+    {"codigo": "bancada:efeito:barra-de-forca", "tipo": "efeito", "nome": "Barra de Força", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Duas barras a crescer até ao número dito, com o valor real ao lado.", "quando": "Quando a fala tem um número ou comparação real.", "exemplo": "oitenta e sete por cento", "preview": "barras"},
+    {"codigo": "bancada:efeito:numero-em-chamas", "tipo": "efeito", "nome": "Número em Chamas", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Número gigante com contorno magma e um pulso de escala.", "quando": "Preço, prazo, quantidade ou resultado provado.", "exemplo": "mil e trezentos", "preview": "numero"},
+    {"codigo": "bancada:efeito:carimbo-prova", "tipo": "efeito", "nome": "Carimbo de Prova", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Selo inclinado a bater no ecrã com a palavra PROVA, REAL ou FEITO.", "quando": "Só quando há prova verdadeira na frase.", "exemplo": "está provado", "preview": "carimbo"},
+    {"codigo": "bancada:efeito:antes-depois", "tipo": "efeito", "nome": "Antes / Depois", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Ecrã dividido ao meio: esquerda apagada, direita acesa, com uma linha magma no centro.", "quando": "Na transformação ou na comparação de dois estados.", "exemplo": "antes era assim", "preview": "split"},
+    {"codigo": "bancada:efeito:janela-real", "tipo": "efeito", "nome": "Janela Real", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Janela de aplicação com o print real do produto, sombra e brilho da marca.", "quando": "Quando a fala mostra o que o produto faz.", "exemplo": "é isto que tens dentro do painel", "preview": "janela"},
+    {"codigo": "bancada:efeito:lista-rasga", "tipo": "efeito", "nome": "Lista Rasga", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Itens entram um a um, presos à palavra dita, com o último item em magma.", "quando": "Enumerações de 2 a 4 itens.", "exemplo": "são três passos", "preview": "lista"},
+    {"codigo": "bancada:legenda:magma", "tipo": "legenda", "nome": "Magma", "estilo": "impacto", "estilos": ["impacto"], "funcao": "1 a 2 palavras em maiúsculas, em letra de impacto, contorno preto e a palavra forte em magma.", "quando": "Padrão do DNA Impacto.", "exemplo": "para o dedo", "preview": "legenda-magma"},
+    {"codigo": "bancada:legenda:revista", "tipo": "legenda", "nome": "Revista", "estilo": "editorial", "estilos": ["editorial"], "funcao": "2 a 4 palavras em serifada itálica, caixa normal, a respirar em baixo.", "quando": "Padrão do DNA Editorial.", "exemplo": "o que fica quando sais", "preview": "legenda-revista"},
+    {"codigo": "bancada:legenda:limpa", "tipo": "legenda", "nome": "Limpa", "estilo": "limpo", "estilos": ["limpo"], "funcao": "Até 5 palavras por linha, letra firme sem serifa e sem destaque colorido.", "quando": "Aula, podcast, live e VSL limpa.", "exemplo": "é isto que a aula tem de mostrar", "preview": "legenda-limpa"},
+    {"codigo": "bancada:legenda:karaoke", "tipo": "legenda", "nome": "Karaoke", "estilo": "impacto", "estilos": ["impacto"], "funcao": "A palavra acende em magma no momento exato em que é dita.", "quando": "Frases longas com ritmo rápido.", "exemplo": "vender melhor", "preview": "legenda-karaoke"},
+    {"codigo": "bancada:legenda:manchete", "tipo": "legenda", "nome": "Manchete", "estilo": "editorial", "estilos": ["editorial"], "funcao": "Título em cima, em duas linhas curtas, com um fio magma por baixo.", "quando": "Abertura e viragens de ideia no Editorial.", "exemplo": "uma ideia que fica", "preview": "manchete"},
+    {"codigo": "bancada:transicao:corte-seco", "tipo": "transicao", "nome": "Corte Seco", "estilo": "editorial", "estilos": ["editorial", "limpo"], "funcao": "Troca imediata de plano, sem efeito e sem som.", "quando": "Editorial, Limpo e sempre que a fala já tem força.", "exemplo": "vamos ao que importa", "preview": "corte-seco"},
+    {"codigo": "bancada:transicao:chicote", "tipo": "transicao", "nome": "Chicote", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Saída rápida com direção e whoosh curto; o plano seguinte entra já em movimento.", "quando": "Mudança de assunto no Impacto.", "exemplo": "muda o assunto", "preview": "chicote"},
+    {"codigo": "bancada:transicao:flash-magma", "tipo": "transicao", "nome": "Flash Magma", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Dois fotogramas de luz magma entre planos, com impacto curto.", "quando": "Virada forte, no máximo 2 vezes por vídeo.", "exemplo": "mas há um problema", "preview": "flash"},
+    {"codigo": "bancada:transicao:punch-in", "tipo": "transicao", "nome": "Punch-In", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Aproximação súbita de 8% ao centro do rosto, em 0,15 s.", "quando": "Ênfase numa palavra ou numa revelação.", "exemplo": "olha para isto", "preview": "punch"},
+    {"codigo": "bancada:som:pulso", "tipo": "som", "nome": "Pulso", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Pop curto e seco para entradas de palavra.", "quando": "Uma vez por palavra-chave.", "exemplo": "preço", "preview": "som-pulso"},
+    {"codigo": "bancada:som:chicote", "tipo": "som", "nome": "Chicote", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Whoosh de 0,25 s para transições e entradas de lista.", "quando": "Com a transição Chicote.", "exemplo": "muda o assunto", "preview": "som-chicote"},
+    {"codigo": "bancada:som:martelo", "tipo": "som", "nome": "Martelo", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Impacto grave e curto para carimbos e números.", "quando": "Na promessa ou no número forte.", "exemplo": "está provado", "preview": "som-martelo"},
+    {"codigo": "bancada:som:moeda", "tipo": "som", "nome": "Moeda", "estilo": "impacto", "estilos": ["impacto"], "funcao": "Tinido metálico para dinheiro, preço e resultado.", "quando": "Só quando a fala fala de dinheiro.", "exemplo": "mil e trezentos euros", "preview": "som-moeda"},
+    {"codigo": "bancada:som:faisca", "tipo": "som", "nome": "Faísca", "estilo": "editorial", "estilos": ["editorial"], "funcao": "Brilho suave e curto para entradas de título e fios gráficos.", "quando": "Máximo 3 usos por vídeo.", "exemplo": "uma ideia que fica", "preview": "som-faisca"}
+  ]
+}

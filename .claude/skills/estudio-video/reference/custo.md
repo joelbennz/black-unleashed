@@ -33,7 +33,7 @@ E quatro caminhos com preço, para o usuário escolher:
 - **premium** (melhor modelo, mais tomadas);
 - **padrão** (o recomendado);
 - **econômico** (menos clipes, resolução menor);
-- **grátis** (só local: animado, filme animado, acervo do Banco-Premium/Banco-Estudio).
+- **grátis** (só local: animado, filme animado, acervo do Banco-Estudio).
 
 ## 3. Modo do teto
 

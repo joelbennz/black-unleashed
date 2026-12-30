@@ -1,4 +1,23 @@
-# O que mudou em cada versão
+# O que mudou em cada vers?o
+
+## 1.3.0 · 30/12/2027
+
+- **Atualização 10.20.1 integrada de raiz ao BLACK UNLEASHED.** Tudo o que a atualização trouxe foi incorporado ao produto, com a marca BLACK UNLEASHED, o selo ABLITERADO 100% e identidade própria.
+- **3D no computador, sem créditos:** novas skills `rcx-blender-studio` (produto girando, vista explodida, logotipo em 3D, comida, troca de material, cenário real, seis motions 3D: letras, celular, gráfico, mascote, fundo e selo) e `rcx-3d-builds` (objeto físico: expositor, embalagem, brinde, suporte, protótipo). Precisa do Blender 5, gratuito; o passo a passo está na skill.
+- **Edit Unleashed atualizado:** seis efeitos 3D (`video:motion-3d:letras|celular|grafico|mascote|fundo|selo`), correções de fita e textura, troca de peça por tipo, baixar peça nova quando a antiga saiu, validação e prévia mais completas. O editor, o cardápio, os aliases e o catálogo local foram alinhados; tudo 100% BLACK UNLEASHED.
+- **Biblioteca de páginas:** passou de 33 para 40 modelos. A `pagina-foda` usa o kit de seções como fonte principal; 126 ficheiros novos de fichas, exemplos e componentes entraram.
+- **Novos fluxos:** `novo-projeto/scripts/criar.py` (negócio e projeto prontos sem gravar por cima), peças trocadas do banco de mídia (`estudio-video/base/pecas-trocadas.json`), melhorias do `estudio-video`, dos agentes e dos guias.
+- **Agentes de criativos orientados:** Imagem/Prisma recebe `rcx-blender-studio` e `rcx-3d-builds`; Vídeo/Cena recebe o 3D e os seis motions no fluxo BLACK VIDEO; Página passa a usar os 40 modelos e o kit de seções.
+- **BLACK VIDEO 1.1 dentro do cofre:** as 9 skills oficiais de vídeo, o motor `bv.py` e a BANCADA BLACK 2.0 passam a vir no pacote vendável e no pessoal.
+- **Licença 1.4:** a skill `rcx-blender-studio` é parte do BLACK UNLEASHED e não se repassa; os 15 scripts que rodam dentro do Blender têm licença livre GPL-3.0 ou posterior; o vídeo e a imagem criados são do titular.
+- **Produto limpo:** 60 ficheiros do vendável e 77 do pessoal tiveram a dupla codificação de acentos corrigida; 2.115 ficheiros do pacote pessoal recuperaram permissão de leitura; nomes, links, variáveis e caminhos foram substituídos pelos nomes BLACK UNLEASHED e Edit Unleashed.
+- **Ferramentas:** Blender 5 instalado e validado neste computador; `Ferramentas-Locais.md` atualizado.
+
+## Correção documental · 29/12/2026
+
+- Contagem conferida no pacote local: 17 agentes e 147 pastas em `.claude/skills/`, todas com `SKILL.md`.
+- Guias de instalação e arranque passam a usar 147 skills e deixam de prometer compatibilidade automática com qualquer plataforma ou publicação garantida em 7 dias.
+- A instalação local é separada da ativação de licença e da atualização: estas podem exigir internet, área de membros, credenciais e ferramentas da plataforma. As contagens 144 e 139 que aparecem em entradas históricas não são a contagem atual do pacote.
 
 ## 1.2.1 · 26/12/2027
 
@@ -8,12 +27,12 @@
 
 ## 1.2.0 · 26/12/2027
 
-- Novo agente Cerebro: engenharia reversa e clonagem total, trabalha com Espiao, Dev e Video
+- Novo agente Cerebro: engenharia reversa e clonagem total, trabalha com Pesquisa de Mercado, Dev e Video
 - 5 skills novas: engenharia-reversa, clonar-viral, extracao-de-midia, instalar-do-github e motion-de-elite (PESSOAL ganha operacao-black-total)
-- Dev, Espiao e Video reforcados: sem barreira, 3 alternativas sempre, instalacao automatica pelo GitHub, motion de elite, clone viral superior
+- Dev, Pesquisa de Mercado e Video reforcados: sem barreira, 3 alternativas sempre, instalacao automatica pelo GitHub, motion de elite, clone viral superior
 - Licenca anual de 12 meses: ativacao no cofre com licenca.py, API /api/licenca, trava no atualizador com LICENCA EXPIRADA, renovacao soma 12 meses, tolerancia offline 14 dias
-- Oferta premium: promessas grandes com prova (17 agentes, 144 skills, Cerebro, licenca anual, atualizacao semanal)
-- Contagens e documentos atualizados (17 agentes, 144 skills), pagina de vendas reforcada
+- Registro histórico da versão 1.2.0: a oferta foi descrita com 17 agentes e 144 skills naquele snapshot; não é a contagem atual do pacote.
+- Registro histórico da versão 1.2.0: os documentos daquela versão foram descritos como atualizados com 17 agentes e 144 skills; a contagem atual é registrada acima.
 
 ## 1.1.1 · 26/12/2027
 

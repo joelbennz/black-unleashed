@@ -11,7 +11,7 @@
 | Corte | lista de trechos do agente (`trechos.json`); onda medida em 10 ms dentro de cada trecho; só fica onda com palavra; palavra medida na onda; juiz separado que ouve o corte de novo | voz apertada: pausa de 0,24 s ou mais vira 0,16 s |
 | Texto | legenda palavra por palavra, dividida pelo sentido, 300 px abaixo do queixo de cada trecho + títulos das cenas | sem legenda; o título gigante de cada tela faz o papel dela |
 | Cenas | presas às palavras, escritas em `plano.json` | presas às palavras, escritas em `telas.js` |
-| Som | trilha 22 dB abaixo da voz (LUFS, com abaixamento) + som só onde importa, uns 20 por vídeo, sem pop em toda peça (Banco-Premium primeiro, Banco-Estudio no que faltar), pico no quadro | `sound.py` do kit: trilha + um efeito por movimento (~2,5/s), 13,6 dB abaixo da voz |
+| Som | trilha 22 dB abaixo da voz (LUFS, com abaixamento) + som só onde importa, uns 20 por vídeo, sem pop em toda peça (do Banco-Estudio), pico no quadro | `sound.py` do kit: trilha + um efeito por movimento (~2,5/s), 13,6 dB abaixo da voz |
 | Conferência | `nota.py`: **portão tudo-ou-nada** (só PASSOU exporta; a nota de 0 a 100 fica como informação) + nota de direção | `animado/finalizar.py` (volume, duração, preto, sons/s, ritmo) |
 
 **Densidade de som:** falado = som só onde importa: troca de tela, título, impacto, CTA; teto de 8 a 22 sons, nenhum arquivo mais de 2x (regras em `reference/som.md`); animado = a do Motion Studio, ~2,5 sons por segundo, cada um no quadro exato do movimento (`M.cue`).

@@ -1,7 +1,7 @@
 BLACK UNLEASHED
 © 2027 Nexacos Intelligence. Todos os direitos reservados.
 
-Fonte oficial: https://blackunleashed.nexacosintelligence.com (area de membros; so para quem comprou).
+Fonte oficial: https://blackunleashed.nexacosintelligence.com (área de membros; só para quem comprou).
 Termos de uso: LICENSE, na raiz.
 
 COMPONENTES DE TERCEIROS INCLUÍDOS
@@ -53,6 +53,7 @@ Dentro da skill estudio-video (resumo em estudio-video/reference/licencas.md)
 - Efeitos sonoros do acervo (estudio-video/acervo/efeitos/): Kenney
   (www.kenney.nl), Almitory e artisticdude, CC0 1.0; recibo com autor e
   origem ao lado de cada arquivo.
+- Plugin Edit Labs AI (estudio-video/edit-labs-ai/): ver licenças na própria pasta.
 
 Dentro da skill pagina-foda
 - Biblioteca de animações (pagina-foda/padrao/animacoes/): Augusto Fonteboa,
@@ -70,15 +71,33 @@ Fontes (estudio-video/fontes/, com a licença em cada pasta)
 - Silkscreen: SIL Open Font License 1.1
   (edit-unleashed-linha-do-tempo/scripts/lib/legendas/OFL.txt).
 
+BLACK VIDEO
+- Skills video-unleashed, video-reels-unleashed, video-cortes-unleashed,
+  video-animacao-unleashed, video-tela-unleashed, video-cena-unleashed,
+  video-leitura-unleashed, video-desmonte-unleashed e video-bancada-unleashed:
+  obra própria da Nexacos Intelligence para o BLACK UNLEASHED. As fontes
+  embutidas na BANCADA BLACK seguem as licenças abertas indicadas na pasta.
+
+ARQUIVOS SOB A GPL (rcx-blender-studio)
+A skill rcx-blender-studio faz parte do BLACK UNLEASHED. Os scripts que rodam
+dentro do Blender, identificados no topo por "SPDX-License-Identifier:
+GPL-3.0-or-later", seguem a GNU General Public License, versão 3 ou posterior
+(rcx-blender-studio/LICENSE-GPL-3.0.txt). São eles, dentro da skill
+rcx-blender-studio:
+- scripts/studio.py, scripts/motion.py, scripts/_probe.py, scripts/_places.py
+- e todos os arquivos .py de examples/.
+O vídeo e a imagem que o titular cria são dele. Se entregar a cena a outra
+pessoa, vale a GPL para a cena; o vídeo e a imagem vão sem essa condição.
+O resto da skill e do BLACK UNLEASHED segue a licença proprietária.
+
 Outros
 - Catálogo de fichas do Edit Unleashed: usa a estrutura do repositório
   yihui-dev/awesome-opus5-5-videos, MIT (01-Base/Cardapio/v2/LICENSES/).
+- rcX 3D Builds usa o Claude 3D Builds, do claude.ai, como ferramenta externa;
+  a skill é obra própria da Nexacos Intelligence.
 
-NÃO INCLUÍDOS (o Titular baixa da fonte oficial, se aceitar a licença deles)
-- Hypit (CLI @hypit/hypit), usado pela skill decompor-criativo
-  (decompor-criativo/LICENCA.md).
-- lemo-opuscar: LemoLab, MIT (instalado à parte pelo script da skill
-  estudio-video; texto da licença em estudio-video/licencas/).
-- RobustVideoMatting: Peter Lin, GPL-3.0 (baixado só por quem pede o recorte
-  da pessoa).
-- GSAP, que vem dentro do pacote hyperframes.
+NÃO INCLUÍDOS (o titular baixa da fonte oficial, se aceitar a licença deles)
+- Blender: Blender Foundation, GPL (gratuito em blender.org).
+- ffmpeg, whisper.cpp e demais ferramentas do computador seguem as próprias licenças.
+- Hypit, lemo-opuscar, RobustVideoMatting e GSAP: instalados à parte quando a
+  skill que os usa é chamada.

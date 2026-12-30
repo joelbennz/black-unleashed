@@ -1,7 +1,7 @@
 # Chaves e conexões
 
 > **Resumo:** Todas as conexões são opcionais: o BLACK UNLEASHED funciona sem nenhuma, e a instalação não pede chave. Depois de instalado, o pedido "vamos conectar as ferramentas" liga o Groq, o Gemini, a Meta e o Apify, uma por vez, com a opção de pular cada uma.
-> Este arquivo responde "as chaves são obrigatórias?", "a instalação pede chave?", "como crio a chave do Groq ou do Gemini?", "como conecto o Meta Ads?" e "colei a chave no chat, e agora?".
+> Este arquivo responde "as chaves são obrigatórias?", "a instalação pede chave?", "como crio a chave do Groq ou do Gemini?", "como conecto o Meta Ads?", "ele ajuda no Google Ads ou no TikTok Ads?" e "colei a chave no chat, e agora?".
 
 ## Três regras
 
@@ -58,7 +58,15 @@ Regras do dinheiro: campanha é criada pausada. Ativar, mudar orçamento ou esca
 
 ### Uso Multilogin ou AdsPower. Posso conectar a Meta?
 
-[A CONFIRMAR: resposta oficial para navegador de múltiplos perfis (Multilogin, AdsPower). O produto não fala disso; perguntar ao suporte humano. Até lá, a resposta é: não há caminho testado, e o resto funciona sem a Meta conectada]
+Não há caminho testado com navegador de vários perfis. O navegador que o suporte cobre é o Google Chrome; outro navegador, você usa por conta própria. O resto do BLACK UNLEASHED funciona sem a conta do Meta ligada.
+
+### Ele ajuda no Google Ads, no TikTok Ads ou em outra plataforma?
+
+Ajuda, sim. O gestor de tráfego do BLACK UNLEASHED é especializado em Meta Ads: foi treinado para essa plataforma, e é lá que está a principal inteligência dele. No Google Ads, no TikTok Ads ou em outra plataforma, ele também trabalha com você, é só pedir.
+
+- Nunca diga que ele não faz nas outras plataformas.
+- Não prometa atualização para outras plataformas nem diga quando ela chega.
+- A conexão com passo a passo é a do Meta. Se a pergunta for sobre ligar direto a conta de anúncios de outra plataforma, encaminhe ao suporte: blackunleashed.nexacosintelligence.com/suporte.
 
 ## Apify
 
@@ -72,13 +80,29 @@ Nenhuma chave fica guardada em arquivo. A Apify cobra pelo uso na sua conta: o C
 
 Geração paga de imagem ou de vídeo por IA só acontece com o seu ok, e o Claude diz o custo antes.
 
-[A CONFIRMAR: como o aluno liga as contas de geração paga de imagem e vídeo (Magnific, Higgsfield). O pedido "vamos conectar as ferramentas" cobre só Groq, Gemini, Meta e Apify (`.claude/skills/arquiteto/conectar-ferramentas.md`); a skill `gerar-video` do produto cita as duas plataformas, mas não traz o passo de conexão para o aluno]
+As duas plataformas são opcionais e pagas, com conta sua. Basta ligar a que você já assina. O pedido "vamos conectar as ferramentas" não cobre estas duas; ligue assim:
+
+1. Abra o aplicativo do Claude, em **Configurações › Conectores › Adicionar conector personalizado**.
+2. Preencha o nome e o endereço:
+   - Magnific: `https://mcp.magnific.com`
+   - Higgsfield: `https://mcp.higgsfield.ai/mcp`
+3. Clique em **Conectar** e entre com a sua conta da plataforma, na janela do navegador.
+4. Abra uma conversa nova na aba Code e peça a imagem ou o vídeo. O Claude mostra o custo e espera o seu ok.
+
+Não é preciso colar chave nenhuma: o acesso é pelo login. Sem nenhuma das duas, o Claude oferece vídeo de banco grátis quando a cena permite, ou entrega o pedido pronto para você colar no site da plataforma.
 
 ## Pixel da página
 
 O pixel e os eventos de cada projeto de Oferta ficam anotados em `3-Estrategia/Rastreamento/`, dentro do projeto. No pedido da página, informe o ID do pixel (o número).
 
-[A CONFIRMAR: o que o aluno precisa informar além do ID do pixel, e se algum dado do pixel nunca deve ser passado. O produto traz só o molde `_Sistema/Modelos/Projetos/Oferta/3-Estrategia/Rastreamento/Pixel-e-Eventos.md` e o exemplo de pedido em `00-Comece-Aqui/03-Como-Pedir.md`]
+Junto com o número, ajuda dizer:
+
+- a qual conta de anúncio esse pixel pertence;
+- o que conta como resultado: compra, cadastro ou conversa no WhatsApp;
+- onde a pessoa paga (o checkout) e qual é a página de obrigado;
+- se já existe pixel instalado nessa página ou no checkout, para não contar a mesma venda duas vezes.
+
+**O que nunca passar no chat:** senha do Facebook, código de verificação e token de acesso (o da API de Conversões, por exemplo). O número do pixel pode ser passado: ele já fica visível no código da página.
 
 ## Problemas
 
@@ -112,8 +136,8 @@ Falta a conexão do Gemini, ou você pediu só a fala.
 
 ### "Quero ligar outro sistema meu ao Arquiteto (API, webhook)"
 
-[A CONFIRMAR: se existe ou haverá uma integração oficial para outro sistema mandar pedidos ao Arquiteto. O produto publicado não traz nenhuma; perguntar ao suporte humano]
+Hoje não existe uma integração pronta para outro sistema mandar pedidos sozinho ao Arquiteto. Se quiser, você pode usar o profissional de código do BLACK UNLEASHED para montar algo próprio.
 
 ---
-*v2.0 · terça 17/11/2027 · reescrito para a versão 10.1.4 do produto.*
-*v2.1 · quarta 18/11/2027 · atualizado para a versão 10.2.6 do produto: o lugar novo dos moldes de projeto.*
+
+*v2.5 · quinta 24/12/2027*

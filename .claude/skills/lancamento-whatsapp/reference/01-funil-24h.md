@@ -46,7 +46,7 @@ Identificar interessados que não compraram · contato individual · condição 
 | Antecipação | WhatsApp e e-mail a partir de D-7 · API oficial "é amanhã" e "é hoje" · ligação "é hoje" · SMS e SMS flash "oferta revelada" |
 | Dia D | WhatsApp ≥ 1 por hora (manhã 1/30 min · tarde 1/60 · noite 1/60 · últimas 2 h 1/30) · 3 e-mails (abertas → escassez + depoimentos → faltam 2 h) · API "inscrições abertas" · ligação, SMS e SMS flash "oferta liberada" |
 
-## Closer (DRV F14)
+## Fecho de Vendas (DRV F14)
 
 A venda migrou do grupo para o 1x1. O closer chama no privado quem demonstra interesse forte, antecipando a venda; a meta da fonte é abordar toda a lista no X1 antes das 24 h. Quem compra recebe boas-vindas e sai do grupo de oferta. A copywriter escreve a comunicação do time: `script-closer-x1`.
 

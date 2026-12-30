@@ -9,11 +9,11 @@
 
 - **Mac:** macOS 13 ou mais novo. Para ver a versão: menu da maçã > Sobre Este Mac.
 - **Windows:** Windows 10 ou 11.
-- **Linux:** o BLACK UNLEASHED foi feito para Mac e Windows, mas já há pessoas usando no Linux. Quem quiser pode instalar; se aparecer algum problema na instalação, fale com o suporte, que acompanha o caso.
+- **Linux:** o BLACK UNLEASHED foi desenvolvido para Mac e Windows. Já temos clientes usando no Linux, e fizemos ajustes para ele funcionar lá: quem quiser pode instalar. Se tiver alguma dificuldade no Linux, e só nesse caso, entre em contato com o suporte e peça para falar com o Reges.
 - **Celular e tablet:** não servem para instalar nem para trabalhar com a pasta.
 - **Internet** durante a instalação.
-- **Servidor ou computador alugado (VPS):** [A CONFIRMAR: se a instalação é atendida em servidor Windows ou em computador alugado; perguntar a quem cuida da instalação]
-- **Espaço livre no disco:** [A CONFIRMAR: espaço mínimo para a instalação; o produto informa quanto a instalação baixa, cerca de 1 GB ao todo, contando o preparo do editor de vídeo (uns 400 MB) e o banco de mídia essencial (uns 570 MB), e sabe-se que o download do banco só começa com uns 1,7 GB livres; falta o mínimo para a instalação inteira] O que já se sabe: o banco de mídia pede uns 1,7 GB livres para baixar, e o editor de vídeo ocupa uns 400 MB.
+- **Servidor ou computador alugado (VPS):** não é atendido. O BLACK UNLEASHED roda no aplicativo do Claude, no seu computador; em servidor alugado não há instalação atendida.
+- **Espaço livre no disco:** [A CONFIRMAR: espaço mínimo para a instalação inteira] O que já se sabe: o banco de mídia pede uns 1,5 GB livres para baixar, e o editor de vídeo ocupa uns 400 MB.
 
 ### 2. Conta do Claude com plano pago
 
@@ -43,16 +43,16 @@ No navegador do computador em que você vai instalar, entre nas duas contas e de
 
 ## Quanto tempo leva
 
-- Do pedido de instalação até a conferência final, o Claude baixa cerca de 1 GB ao todo. Conforme a internet, essa parte leva de 5 a 20 minutos.
+- Do pedido de instalação até a conferência final, o Claude baixa cerca de 1 GB ao todo. Conforme a internet, essa parte leva de 5 a 20 minutos; em internet lenta pode passar disso, e o Claude continua de onde parou.
 - No Mac, se aparecer a janela da Apple pedindo para instalar as "Ferramentas de Linha de Comando", ela leva de 5 a 15 minutos.
 - O download do BLACK UNLEASHED leva alguns minutos, conforme a internet.
 - O preparo do editor de vídeo faz parte da instalação: baixa uns 400 MB e leva de 3 a 8 minutos.
-- O banco de mídia essencial é baixado logo depois do editor: uns 570 MB.
+- O banco de mídia é baixado logo depois do editor: cerca de 560 MB.
 
 ## O que não vem no zip
 
 - **O produto inteiro.** O zip é pequeno e traz só o instalador. O BLACK UNLEASHED chega pelo GitHub durante a instalação, depois que a sua conta é conferida.
-- **O banco de mídia do editor de vídeo** (sons, trilhas e objetos). O banco essencial é baixado pela própria instalação, com a sua conta do GitHub. Os pacotes maiores, opcionais, ficam em Meus downloads, na área de membros. Veja `08-video-tools-media-bank-twin-folder.md`.
+- **O banco de mídia do editor de vídeo** (sons, trilhas, objetos, transições, sobreposições, molduras, texturas e ajustes de cor). O banco essencial é baixado pela própria instalação, com a sua conta do GitHub. Veja `08-video-tools-media-bank-twin-folder.md`.
 
 ## Pode deixar para depois
 
@@ -73,7 +73,7 @@ Imagem e vídeo gerados por IA paga gastam crédito por fora e só acontecem com
 - **Como fazer:** no Chrome, abrir a página oficial https://claude.com/claude-in-chrome e instalar a extensão por ela (não procurar pelo nome na loja: há extensões parecidas que não são da Anthropic). Entrar na extensão com a mesma conta do Claude. No aplicativo do Claude: Configurações › Recursos › Onde o Claude trabalha › **Navegador preferido: Chrome (Claude in Chrome)**.
 - **É obrigatório para instalar?** Não. A instalação não usa a extensão. O passo pode ser feito depois; só as tarefas que abrem sites com login dependem dele.
 - **O Google Chrome em si** fica instalado no computador: o guia pede, e algumas ferramentas do produto (ex.: o gerador de carrossel) usam o Chrome do computador mesmo sem a extensão.
-- **Outro navegador:** o produto é ensinado e conferido com o Google Chrome. Não há passo testado com outro navegador para esta extensão.
+- **Outro navegador:** o BLACK UNLEASHED é feito para funcionar com o Google Chrome, e é o navegador que o suporte cobre. Quem quiser pode usar outro por conta própria, sem cobertura do suporte.
 - **Navegador de perfis (Dolphin Anty, Multilogin, AdsPower e parecidos):** o BLACK UNLEASHED não usa esses navegadores e não há caminho testado com eles. O caminho é ter o Google Chrome comum instalado ao lado e ligar a extensão nele, só para o Claude; o navegador de perfis continua como está, para o resto do trabalho. A conexão com os anúncios da Meta não passa pela extensão: é o conector Meta Ads, dentro do aplicativo do Claude (`10-keys-and-connections.md`). Se a pessoa diz que a conta de anúncios só pode ser usada dentro do navegador de perfis, não há resposta testada: `Para humano` sim.
 
 ## No Windows: preciso ser administrador?
@@ -100,7 +100,5 @@ Não precisa abrir o terminal como administrador. Quando for preciso, o Windows 
 - O passo a passo das duas contas e do pedido de acesso também está na central de ajuda: https://blackunleashed.nexacosintelligence.com.
 
 ---
-*v2.0 · terça 17/11/2027 · reescrito para a versão 10.1.4 do produto.*
-*v2.1 · quarta 18/11/2027 · atualizado para a versão 10.2.6 do produto: o editor de vídeo e o banco de mídia essencial fazem parte da instalação; tempo e tamanho do download; central de ajuda.*
-*v2.2 · terça 01/12/2027 · aie · seção "Ligue o Claude ao Chrome" (para que serve, se é obrigatório, outro navegador e navegador de perfis), pedido do suporte (#2064).*
-*v2.3 · quarta 16/12/2027 · aie · Linux: quem quiser pode instalar e o suporte acompanha (decisão do Reges, 15/12/2027).*
+
+*v2.6 · quinta 24/12/2027*

@@ -1,6 +1,6 @@
 {
   "_leia": "Gerado por .release/publicar_modelos.py. Não edite: a atualização troca.",
-  "origem_commit": "eb66e4592251d7e8609a815b679e10c746e53cec",
+  "origem_commit": "8d6aa76df9ddc7276f64c82905a7968b5fa5f73f",
   "modelos": [
     {
       "codigo": "pagina:modelo:1-captura-evento",
@@ -315,6 +315,32 @@
       "bytes": 658559
     },
     {
+      "codigo": "pagina:modelo:3-captura-evento",
+      "pasta": "3-captura-evento",
+      "nome": "Captura de evento · 4 aulas em pergaminho",
+      "tipo": "captura",
+      "descricao": "Página de captura clara, em papel antigo com lacre de cera, para evento online e gratuito de 4 dias (exemplo: As Leis das Vendas): topo com marca, data, título e formulário em 4 passos (e-mail, nome, WhatsApp e perfil) ao lado de uma colagem da especialista; folhas com borda rasgada entre as seções; apresentação com desenho técnico; 4 cards de público em folhas de papel; as 4 aulas com capa, data e horário; chamada final em bloco marrom-escuro; especialista com foto de borda queimada e bio. Textos em Noto Serif, vermelho-cera nos destaques e botões, entradas desfocadas ao rolar.",
+      "campos": 56,
+      "capa": "3-captura-evento/capa.webp",
+      "capa_origem_sha256": "611da6a2b06bed42fffa05ba129514099879b335fd6422f43f09c4e11586f15d",
+      "capa_qualidade": "90",
+      "capa_ssim": 0.9829,
+      "bytes": 1319999
+    },
+    {
+      "codigo": "pagina:modelo:3-pagina-de-obrigado",
+      "pasta": "3-pagina-de-obrigado",
+      "nome": "Obrigado em 2 passos · grupo de WhatsApp",
+      "tipo": "obrigado",
+      "descricao": "Página de obrigado escura, par da captura de evento 4 (Lucro Sob Medida), em marrom quase preto com laranja queimado e granulado: barra com contador regressivo, marca do evento, título \"inscrição quase confirmada\", barra de progresso (90%) que enche ao abrir, passo 1 em card branco com botão verde para o grupo de WhatsApp, passo 2 em card escuro com botão vermelho para falar com o suporte, explicação de por que entrar no grupo e rodapé. Textos em Space Grotesk, marca em Anton, entradas desfocadas ao rolar.",
+      "campos": 27,
+      "capa": "3-pagina-de-obrigado/capa.webp",
+      "capa_origem_sha256": "4c8c4f248bcfb7e4ec98492c7027b827b3152fd03b15e4717cb993505b8f71af",
+      "capa_qualidade": "90",
+      "capa_ssim": 0.9727,
+      "bytes": 78437
+    },
+    {
       "codigo": "pagina:modelo:3-pagina-de-vendas",
       "pasta": "3-pagina-de-vendas",
       "nome": "Página de vendas sem VSL 03",
@@ -367,6 +393,19 @@
       "bytes": 3168912
     },
     {
+      "codigo": "pagina:modelo:4-captura-evento",
+      "pasta": "4-captura-evento",
+      "nome": "Captura de evento · 4 aulas na oficina",
+      "tipo": "captura",
+      "descricao": "Página de captura escura, em marrom quase preto com laranja queimado e granulado, para evento online e gratuito de 4 dias (exemplo: Lucro Sob Medida, para marceneiros): barra com contador regressivo, topo com marca do evento, título e formulário (e-mail e WhatsApp) sobre foto de fundo (versões celular e computador); bloco \"pra quem é\" que sobe em cima do topo, com card de nota; 4 cards de aula com capa, data e selo \"ao vivo\"; professor em faixa clara com canto cortado e contador; chamada final com botão pulsando. Textos em Space Grotesk, marca em Anton, entradas desfocadas ao rolar.",
+      "campos": 57,
+      "capa": "4-captura-evento/capa.webp",
+      "capa_origem_sha256": "89be3bf0652246eedc8214e3724f5c3b499986425acbeebd2f500196d667788e",
+      "capa_qualidade": "90",
+      "capa_ssim": 0.9666,
+      "bytes": 1272192
+    },
+    {
       "codigo": "pagina:modelo:4-pagina-de-vendas",
       "pasta": "4-pagina-de-vendas",
       "nome": "Página de vendas sem VSL 04",
@@ -406,6 +445,19 @@
       "bytes": 3644112
     },
     {
+      "codigo": "pagina:modelo:5-captura-meteorico",
+      "pasta": "5-captura-meteorico",
+      "nome": "Captura de evento · Grupo VIP com oferta",
+      "tipo": "captura",
+      "descricao": "Página de captura curta em preto, branco e cinza, para levar o lead ao grupo de WhatsApp onde uma oferta especial será liberada (exemplo: Combo do Fotógrafo, LUTs, Processos e Clientes): barra fixa com contador de dias e horas; topo com as marcas das 3 partes do combo em texto, título e formulário em 2 colunas (e-mail e WhatsApp com código do país) sobre retrato preto e branco (versões celular e computador); linha do tempo com 4 motivos para entrar no grupo, em cards alternados; chamada final com botão branco pulsando. Textos em Urbanist, destaques em Times New Roman itálico.",
+      "campos": 30,
+      "capa": "5-captura-meteorico/capa.webp",
+      "capa_origem_sha256": "8c0b0ee2b500a44a542380e578effcdf1494551ad12e56811c7b98c032695bd9",
+      "capa_qualidade": "90",
+      "capa_ssim": 0.9805,
+      "bytes": 346203
+    },
+    {
       "codigo": "pagina:modelo:5-pagina-de-vendas",
       "pasta": "5-pagina-de-vendas",
       "nome": "Página de vendas sem VSL 05",
@@ -430,6 +482,45 @@
       "capa_qualidade": "90",
       "capa_ssim": 0.9905,
       "bytes": 957135
+    },
+    {
+      "codigo": "pagina:modelo:5-site-servicos",
+      "pasta": "5-site-servicos",
+      "nome": "Site de prestação de serviço 05",
+      "tipo": "outro",
+      "descricao": "Site de uma página para escritório de contabilidade de pequenas empresas (serve para consultorias que atendem por WhatsApp), em índigo (#3A3489) e névoa lavanda (#F5F4FA), com DM Sans 300 e 600. Hero claro com a pessoa recortada à direita, notificações no estilo do WhatsApp entrando e saindo, marca-texto no subtítulo e balão \"digitando\" que chega no botão com a badge 1; faixa em movimento. Problema com título que acende palavra por palavra preso na rolagem e cinco stories em foto (barras, setas, pausa ao segurar, aceitam vídeo). Números com três gráficos animados, método sobre foto com três cards de cena (extrato com trecho ampliado, calendário que passa os meses, conversa com o contador), passos de \"Como funciona\" que trocam na rolagem com conversa em cada um, compromisso sobre foto, retrato do responsável com desfoque progressivo, seis cards do que o cliente leva, convite para a conversa gratuita e FAQ. Cabeçalho que vira barra escura ao rolar e cartão fixo no canto. Todos os botões abrem o WhatsApp configurado num lugar só. Tudo em CSS e JS puro, parado com movimento reduzido e visível sem JS.",
+      "campos": 147,
+      "capa": "5-site-servicos/capa.webp",
+      "capa_origem_sha256": "0d7da9426bfdea77c3ed563cd9f2bec9709179b6b20c76c2935e0af04235a61c",
+      "capa_qualidade": "90",
+      "capa_ssim": 0.9925,
+      "bytes": 2871734
+    },
+    {
+      "codigo": "pagina:modelo:6-pagina-de-vendas",
+      "pasta": "6-pagina-de-vendas",
+      "nome": "Página de vendas sem VSL 06",
+      "tipo": "vendas",
+      "descricao": "Página de vendas de comunidade de tráfego pago por assinatura (serve para qualquer comunidade ou clube com aulas, materiais e lives), no estilo editorial preto e creme, sem VSL: topo escuro com texto à esquerda e vitrine de 12 criativos de anúncio (rótulo Patrocinado, métrica e botão) em duas colunas que sobem sem parar, com botão de pausa; no celular viram duas faixas laterais; faixa com três números; depoimentos em vídeo num carrossel que passa sozinho, com botão de play no centro de cada cartão, linha do tempo, pausa, setas e janela que abre o YouTube só no clique; problema com uma roda animada do ciclo do tráfego e quatro colunas; cinco pilares; cinco trilhas de aulas com número grande; materiais prontos com total gigante; dois sistemas e nota de implementação; lives com biblioteca de gravações; para quem é e para quem não é; expert com números, foto ao lado da bio, lista e frase de manifesto; oferta com plano mensal único (cartão claro com selo e botão azul-escuro) ao lado de um bloco de argumento de preço; perguntas frequentes com Ler resposta e Recolher; chamada final e rodapé. Botões arredondados em degradê azul (Uiverse.io, Allyhere, MIT). Barra de leitura no topo e entrada suave ao rolar. Fontes Bricolage Grotesque (títulos) e Pontano Sans (texto); preto com detalhes em azul bem escuro nas seções claras. CSS e JS puro.",
+      "campos": 327,
+      "capa": "6-pagina-de-vendas/capa.webp",
+      "capa_origem_sha256": "1d58f9a6551a5d4b4dff78f593d13314be315d03fbe35e29b75910a0c4d4278a",
+      "capa_qualidade": "90",
+      "capa_ssim": 0.9867,
+      "bytes": 1745255
+    },
+    {
+      "codigo": "pagina:modelo:6-pagina-de-vendas-vsl",
+      "pasta": "6-pagina-de-vendas-vsl",
+      "nome": "Página de vendas com VSL 06",
+      "tipo": "vendas",
+      "descricao": "Página de vendas de curso técnico online, em preto, ciano e laranja, com VSL horizontal no topo e copy de exemplo no nicho de conserto de placas de ar-condicionado inverter. Barra vermelha de urgência com contagem por visitante; hero com capa do especialista falando e play pulsante, vídeo que carrega no clique (YouTube, Vimeo ou .mp4); dor com foto do problema; card de oportunidade; gráfico comparando ganhos; mockup dos entregáveis; benefícios com checks; esteira contínua de prints de depoimentos; carrossel automático com 12 capas de módulos; oferta com lista de inclusos, preços riscados e parcela em destaque; garantia de 7 dias com selo girando; professor com foto e legenda em vidro; dúvidas; WhatsApp no fim e botão flutuante a partir da oferta. O botão da oferta abre um formulário (nome, e-mail e telefone) antes do checkout, com webhook configurável. Links e tempo da oferta ficam num único bloco no topo do arquivo. Fontes Space Grotesk nos títulos e Geist no corpo. Animações em CSS e JS puro, sem bibliotecas.",
+      "campos": 90,
+      "capa": "6-pagina-de-vendas-vsl/capa.webp",
+      "capa_origem_sha256": "0eaff3d614c38bec103c99127a53f0b5e701cf6df78bb54eb226cc3435800dc2",
+      "capa_qualidade": "90",
+      "capa_ssim": 0.9785,
+      "bytes": 1565046
     }
   ]
 }

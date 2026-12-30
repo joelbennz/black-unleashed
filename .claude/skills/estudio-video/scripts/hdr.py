@@ -160,6 +160,16 @@ def arquivo_lut(tipo):
     return p
 
 
+def caminho_filtro(p):
+    """Caminho seguro como valor de opção de filtro do ffmpeg (lut3d=file=), também no Windows: o ':' de 'C:'
+    partia a opção (#3103). Mesma regra do escape_filter_path da ffmpeg-skill: barra normal, ':' e aspa com
+    dois níveis de escape (o grafo e o filtro leem o valor), ',;[]' com um."""
+    s = str(p).replace("\\", "/").replace(":", "\\\\:").replace("'", "\\\\\\'")
+    for ch in ",;[]":
+        s = s.replace(ch, "\\" + ch)
+    return s
+
+
 def filtro_sdr(video):
     """Trecho de -vf que leva o vídeo HDR a SDR BT.709 (yuv420p, tv). '' se o vídeo já é SDR.
     O arquivo da LUT fica em ~/.estudio-video (caminho sem espaço)."""
@@ -167,8 +177,8 @@ def filtro_sdr(video):
     if t == "sdr":
         return ""
     lut = arquivo_lut(t)
-    return (f"scale=in_color_matrix=bt2020nc:in_range=tv:flags=accurate_rnd+full_chroma_int,format=gbrp16le,"
-            f"lut3d=file={lut}:interp=tetrahedral,"
+    return (f"scale=in_color_matrix=bt2020:in_range=tv:flags=accurate_rnd+full_chroma_int,format=gbrp16le,"
+            f"lut3d=file={caminho_filtro(lut)}:interp=tetrahedral,"
             f"scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p,"
             f"setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv")
 

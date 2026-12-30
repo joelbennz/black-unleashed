@@ -16,11 +16,11 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { comandoNpx, ligarArquivo } from './lib/comando.mjs';
-import { TIPOS_HF, TIPOS_ARQUIVO } from './lib/tipos.mjs';
+import { TIPOS_HF, TIPOS_ARQUIVO, ehFita } from './lib/tipos.mjs';
 import { escalaT, escalaTrechos } from './lib/escala.mjs';
 import { aplicaTextoDoPedido } from './lib/texto_ensaio.mjs';
 import { caminhosPlaywright, sondaPlaywright } from './lib/motion_deps.mjs';
-import { buscar as buscarLocal, raizDoCofre } from './lib/catalogo_local.mjs';
+import { buscar as buscarLocal, raizDoCofre, versaoDeAntes } from './lib/catalogo_local.mjs';
 import { baixarFaltantes, podeBaixar } from './lib/baixar_peca.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -518,45 +518,78 @@ function carrossel(id, it, r) {
 }
 
 // ---------- 4. composição ffmpeg ----------
+function corDaBase(f) {
+  const r = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=color_space,color_range,pix_fmt', '-of', 'json', f], { encoding: 'utf8' });
+  let s = {}; try { s = JSON.parse(r.stdout).streams[0] || {}; } catch { }
+  const M = { smpte170m: 'smpte170m', bt470bg: 'bt470', fcc: 'fcc', smpte240m: 'smpte240m', bt2020nc: 'bt2020', bt2020c: 'bt2020' }[s.color_space] || 'bt709';
+  return { M, R: s.color_range === 'pc' || /^yuvj/.test(s.pix_fmt || '') ? 'pc' : 'tv', MB: M === 'bt2020' ? 'bt2020' : 'bt709' };
+}
+function duracaoDoSom(f) {
+  return +spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], { encoding: 'utf8' }).stdout || 0;
+}
 function compoe(pecas, res) {
   const inputs = []; // [argsAntesDoI..., arquivo]
   const addIn = (pre, f) => { inputs.push([...pre, '-i', f]); return inputs.length - 1; };
   addIn(['-ss', String(V0), '-t', String(D)], VIDEO_REAL); // 0
   const fc = [];
   let cur = '[v0]';
-  fc.push(`[0:v]fps=${FPS},scale=${LARGURA}:${ALTURA}:flags=lanczos,format=yuv420p,setsar=1[v0]`);
+  // A base entra como o arquivo diz que ela é (matriz e faixa; sem marca = bt709, faixa de vídeo). SDR fora de bt709/faixa de vídeo é convertido
+  // uma vez aqui, passando por 10 bits (direto em 8, os cinzas clareiam uns 4 pontos); daí em diante tudo está no mesmo padrão das peças. HDR (bt2020) não muda de matriz.
+  const { M, R, MB } = corDaBase(VIDEO_REAL), padrao = M === MB && R === 'tv';
+  fc.push(`[0:v]fps=${FPS},scale=${LARGURA}:${ALTURA}:flags=lanczos${padrao ? '' : `+accurate_rnd+full_chroma_int+full_chroma_inp:in_color_matrix=${M}:in_range=${R}:out_color_matrix=${MB}:out_range=tv,format=yuv444p10le`},format=yuv420p,setsar=1${padrao ? '' : `,setparams=range=tv${MB === 'bt709' ? ':colorspace=bt709' : ''}`}[v0]`);
   let n = 0;
   const nx = () => `[v${++n}]`;
+  const rgbDe = (m) => `scale=in_color_matrix=${m}:in_range=tv:flags=accurate_rnd,format=gbrp`, YUV = `scale=out_color_matrix=${MB}:out_range=tv:flags=accurate_rnd,format=yuv420p`;
   const win = (it) => `between(t\\,${it.inicio}\\,${(+it.inicio + +it.duracao).toFixed(3)})`;
-  const clipe = (idx, it, neutro, extra = '') => { // vídeo auxiliar, começando em it.inicio, preenchido com cor neutra fora dele
+  const clipe = (idx, it, neutro, antes = '', cor = '') => { // vídeo auxiliar, começando em it.inicio, preenchido com cor neutra fora dele
     const l = `[c${idx}]`;
-    fc.push(`[${idx}:v]fps=${FPS},scale=${LARGURA}:${ALTURA},format=yuv420p,trim=duration=${it.duracao},setpts=PTS-STARTPTS${extra},tpad=start_duration=${it.inicio}:start_mode=add:stop_duration=${D}:stop_mode=add:color=${neutro}${l}`);
+    fc.push(`[${idx}:v]${antes}fps=${FPS},scale=${LARGURA}:${ALTURA}${cor},format=yuv420p,trim=duration=${it.duracao},setpts=PTS-STARTPTS,tpad=start_duration=${it.inicio}:start_mode=add:stop_duration=${D}:stop_mode=add:color=${neutro}${l}`);
     return l;
   };
-  const ordem = ['broll', 'efeito', 'lut', 'textura', 'legenda', 'peca', 'motion', 'carrossel', 'icone-3d', 'icone-traco', 'objeto-3d', 'overlay', 'moldura', 'transicao'];
+  // a fita fica atrás do texto; com "frente": true, por cima de foto, slide, ícone e objeto
+  const camada = (it) => (tipoDe(it) !== 'textura' || !ehFita(arquivo(it.code)) ? tipoDe(it) : it.frente ? 'fita-frente' : 'fita');
+  const ordem = ['broll', 'efeito', 'lut', 'textura', 'fita', 'legenda', 'peca', 'motion', 'carrossel', 'icone-3d', 'icone-traco', 'objeto-3d', 'fita-frente', 'overlay', 'moldura', 'transicao'];
   const ord = [...itens].map((it, k) => ({ it, k })).filter(({ it }) => ordem.includes(tipoDe(it)))
-    .sort((a, b) => ordem.indexOf(tipoDe(a.it)) - ordem.indexOf(tipoDe(b.it)) || a.k - b.k);
+    .sort((a, b) => ordem.indexOf(camada(a.it)) - ordem.indexOf(camada(b.it)) || a.k - b.k);
   const audio = []; // { idx, it, kind }
+  // Transição toca uma vez só, do começo ao fim, no tempo que o projeto deu a ela: sem isto, a mais curta repetia e a mais longa sumia
+  // com a tela coberta (projeto feito com outra peça, de outra duração). Acima de 2,5x mais lenta, ela acaba antes do tempo do item.
+  const ritmo = (f, dur) => {
+    const m = /Duration: (\d+):(\d+):([\d.]+)/.exec(spawnSync('ffmpeg', ['-hide_banner', '-i', f], { encoding: 'utf8' }).stderr || '');
+    const d = m ? +m[1] * 3600 + +m[2] * 60 + +m[3] : 0, k = d ? dur / d : 1;
+    return !d || Math.abs(dur - d) < 1.5 / FPS ? 1 : Math.min(k, 2.5);
+  };
+  // A mistura de cor é feita em RGB (em YUV a cor de tudo muda: a "tela" deixa o vídeo magenta). Peças seguidas ficam no mesmo RGB:
+  // ir e voltar a cada peça borra a cor do vídeo inteiro, e a perda soma.
+  const mistura = (t, it) => cat(it.code).mistura || (t === 'textura' ? 'overlay' : 'screen');
+  let rgb = false;
+  const em = (quer) => { if (quer !== rgb) { const o = nx(); fc.push(`${cur}${quer ? rgbDe(MB) : YUV}${o}`); cur = o; rgb = quer; } };
   for (const { it, k } of ord) {
-    const t = tipoDe(it), rr = res[k], inten = Math.max(0, Math.min(1, it.intensidade ?? 1));
+    const t = camada(it).replace('-frente', ''), rr = res[k], inten = Math.max(0, Math.min(1, it.intensidade ?? 1));
+    em(t === 'lut' || (['textura', 'overlay', 'transicao'].includes(t) && mistura(t, it) !== 'normal'));
     if (t === 'lut') {
       const f = arquivo(it.code);
       const a = nx(), b = nx(), c = nx(), o = nx();
+      // no blend normal, a opacidade é a da PRIMEIRA entrada (o original); fora da janela do item também passa a primeira
       fc.push(`${cur}split${a}${b}`, `${b}lut3d=file='${f.replace(/\\/g, '/').replace(/:/g, '\\:').replace(/'/g, "\\'")}':interp=tetrahedral${c}`,
-        `${a}${c}blend=all_mode=normal:all_opacity=${inten}:enable='${win(it)}'${o}`);
+        `${a}${c}blend=all_mode=normal:all_opacity=${(1 - inten).toFixed(3)}:enable='${win(it)}'${o}`);
       cur = o;
     } else if (t === 'textura' || t === 'overlay' || t === 'transicao') {
-      const f = arquivo(it.code), m = cat(it.code).mistura || (t === 'textura' ? 'overlay' : 'screen');
-      const idx = addIn(/\.(png|jpe?g|webp)$/i.test(f) ? ['-loop', '1', '-t', String(D)] : ['-stream_loop', '-1'], f);
-      const mode = m === 'overlay' ? 'overlay' : 'screen';
-      const neutro = mode === 'overlay' ? 'gray' : 'black';
-      const l = clipe(idx, it, neutro);
+      const f = arquivo(it.code), m = mistura(t, it);
+      const img = /\.(png|jpe?g|webp)$/i.test(f), webm = /\.webm$/i.test(f), kr = t === 'transicao' ? ritmo(f, +it.duracao) : 1, lento = kr === 1 ? '' : `setpts=${kr.toFixed(5)}*(PTS-STARTPTS),`;
+      const idx = addIn(img ? ['-loop', '1', '-t', String(D)] : [...(t === 'transicao' ? [] : ['-stream_loop', '-1']), ...(webm ? ['-c:v', 'libvpx-vp9'] : [])], f);
       const o = nx();
-      fc.push(`${cur}${l}blend=all_mode=${mode}:all_opacity=${inten}:enable='${win(it)}':shortest=1${o}`);
+      if (m === 'normal') { // peça com transparência (webm) ou de tela cheia (mp4): vai por cima, sem mistura
+        fc.push(`[${idx}:v]${lento}fps=${FPS},scale=${LARGURA}:${ALTURA},format=yuva420p${inten < 1 ? `,colorchannelmixer=aa=${inten}` : ''},trim=duration=${it.duracao},setpts=PTS-STARTPTS+${it.inicio}/TB[p${idx}]`,
+          `${cur}[p${idx}]overlay=0:0:eof_action=pass:format=auto:enable='${win(it)}'${o}`);
+      } else {
+        const mode = m === 'overlay' ? 'overlay' : 'screen', l = clipe(idx, it, mode === 'overlay' ? 'gray' : 'black', lento, img ? ':out_color_matrix=bt709:out_range=tv' : ''), b = nx();
+        fc.push(`${l}${rgbDe('bt709')}${b}`, `${cur}${b}blend=all_mode=${mode}:all_opacity=${inten}:enable='${win(it)}':shortest=1${o}`);
+      }
       cur = o;
       if (t === 'transicao') { // som casado do catálogo, se existir
         const wa = cat(it.code).som_casado;   // caminho já resolvido pelo catálogo local (o campo o_que_faz não existe nele: #2083)
-        if (wa && fs.existsSync(wa)) audio.push({ file: wa, it, vol: inten, tag: 'casado' });
+        if (wa && fs.existsSync(wa)) audio.push({ file: wa, it, vol: inten, tag: 'casado', ritmo: kr });
       }
     } else if (t === 'moldura') {
       const f = arquivo(it.code);
@@ -570,10 +603,10 @@ function compoe(pecas, res) {
       fc.push(`[${idx}:v]fps=${FPS},scale=${LARGURA}:${ALTURA}:force_original_aspect_ratio=increase,crop=${LARGURA}:${ALTURA},format=yuv420p,trim=duration=${it.duracao},setpts=PTS-STARTPTS+${it.inicio}/TB[p${idx}]`,
         `${cur}[p${idx}]overlay=0:0:eof_action=pass:format=auto:enable='${win(it)}'${o}`);
       cur = o;
-    } else if (t === 'icone-3d' || t === 'icone-traco' || t === 'objeto-3d' || t === 'carrossel') {
+    } else if (t === 'icone-3d' || t === 'icone-traco' || t === 'objeto-3d' || t === 'carrossel' || t === 'fita') {
       // ícone/objeto do banco, no tempo do pedido; posição e tamanho: it.x, it.y (0 a 1, centro) e it.escala (fração da largura)
       const pp = (it.params || {});
-      const esc = +(it.escala ?? pp.escala ?? (t === 'carrossel' ? 0.86 : t === 'objeto-3d' ? 0.5 : 0.38)), px = +(it.x ?? pp.x ?? 0.5), py = +(it.y ?? pp.y ?? (t === 'carrossel' ? 0.5 : 0.42));
+      const esc = +(it.escala ?? pp.escala ?? (t === 'carrossel' || t === 'fita' ? 0.86 : t === 'objeto-3d' ? 0.5 : 0.38)), px = +(it.x ?? pp.x ?? 0.5), py = +(it.y ?? pp.y ?? (t === 'carrossel' ? 0.5 : t === 'fita' ? 0.72 : 0.42));
       const alfaV = Math.max(0, Math.min(1, it.intensidade ?? 1));
       const arqv = (t === 'icone-traco' || t === 'carrossel') ? pecas.find((x) => x.it === it).arq : arquivo(it.code);
       const img = /\.(png|jpe?g|webp)$/i.test(arqv), webm = /\.webm$/i.test(arqv);
@@ -594,19 +627,26 @@ function compoe(pecas, res) {
       cur = o;
     }
   }
+  em(false);
   // áudio
   const aud = [];
   fc.push(`[0:a]aresample=48000,asetpts=PTS-STARTPTS[a0]`); aud.push('[a0]');
   for (const it of itens.filter((i) => i.tipo === 'trilha' || i.tipo === 'som')) {
-    const f = arquivo(it.code), idx = addIn([], f);
-    const ms = Math.round(it.inicio * 1000), v = it.intensidade ?? 1;
-    const fade = it.tipo === 'trilha' ? `,afade=t=in:d=1.5,afade=t=out:st=${Math.max(it.duracao - 2, 0)}:d=2` : `,afade=t=out:st=${Math.max(it.duracao - 0.1, 0)}:d=0.1`;
-    fc.push(`[${idx}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:${it.duracao},asetpts=PTS-STARTPTS${fade},volume=${v},adelay=${ms}|${ms}[s${idx}]`);
+    const f = arquivo(it.code), lugar = it.tipo === 'som' && /[\\/]sons[\\/]ambiente[\\/]/.test(f);   // ambiente de lugar é feito para emendar: repete até o fim do item
+    const aj = cat(it.code).ajuste, volta = lugar && versaoDeAntes(f) ? Math.max(0, duracaoDoSom(f) - 1) : 0;   // a versão anterior deste som some no último segundo: cada volta entra por baixo da saída da anterior
+    const idx = addIn(lugar && !volta ? ['-stream_loop', '-1'] : [], f);
+    let som = `[${idx}:a]`;
+    for (let k = 1; volta > 0 && k * volta < it.duracao; k++) { const o = `[v${idx}x${k}]`; fc.push(`${som}[${addIn([], f)}:a]acrossfade=d=1:c1=nofade:c2=qsin${o}`); som = o; }
+    const ms = Math.round(it.inicio * 1000), v = +((it.intensidade ?? 1) * (aj ? 10 ** (aj.ganho_db / 20) : 1)).toFixed(4);
+    const de = aj ? +Math.min(aj.inicio_s, Math.max(0, aj.dura_s - it.duracao)).toFixed(3) : 0, pt = +Math.min(0.5, it.duracao / 4).toFixed(3);
+    const fade = it.tipo === 'trilha' ? `,afade=t=in:d=1.5,afade=t=out:st=${Math.max(it.duracao - 2, 0)}:d=2` : lugar ? `,afade=t=in:d=${pt},afade=t=out:st=${+(it.duracao - pt).toFixed(3)}:d=${pt}` : `,afade=t=out:st=${Math.max(it.duracao - 0.1, 0)}:d=0.1`;
+    fc.push(`${som}aresample=48000,aformat=channel_layouts=stereo,atrim=${de}:${+(de + +it.duracao).toFixed(3)},asetpts=PTS-STARTPTS${fade},volume=${v},adelay=${ms}|${ms}[s${idx}]`);
     aud.push(`[s${idx}]`);
   }
   for (const x of audio) {
     const idx = addIn([], x.file), ms = Math.round(x.it.inicio * 1000);
-    fc.push(`[${idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${x.vol},adelay=${ms}|${ms}[s${idx}]`);
+    const at = x.ritmo && x.ritmo !== 1 ? (1 / x.ritmo < 0.5 ? [Math.sqrt(1 / x.ritmo), Math.sqrt(1 / x.ritmo)] : [1 / x.ritmo]).map((v) => `atempo=${v.toFixed(5)},`).join('') : '';   // o som acompanha a transição
+    fc.push(`[${idx}:a]${at}aresample=48000,aformat=channel_layouts=stereo,volume=${x.vol},adelay=${ms}|${ms}[s${idx}]`);
     aud.push(`[s${idx}]`);
   }
   fc.push(`${aud.join('')}amix=inputs=${aud.length}:normalize=0:duration=first,alimiter=limit=0.97[aout]`);

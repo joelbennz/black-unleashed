@@ -96,6 +96,8 @@ trafego_moeda: BRL
 | AAAA-MM-DD HH:MM | modo | regra | entidade (nome · id) | ação | antes → depois | número que disparou (período) |
 ```
 
+O `id` é obrigatório: é por ele que a trava do modo Automático do Claude reconhece que a campanha é do funil deste Mandato. Ao aprovar o Mandato, registre aqui cada campanha, conjunto e anúncio que ele cobre, com o id. Sem o id anotado neste funil, mudar orçamento ou ligar volta a pedir o ok.
+
 **Resumo diário:** o resumo do dia da rotina (seção 8 do `SKILL.md`), no chat ou no ticket, e o relatório semanal em `5-Resultados/<funil>/` ganham o bloco `## Piloto`: ações automáticas do dia, anomalias, quanto do teto e do Envelope foi usado, o que ficou como pedido de ok e os pedidos de criativo abertos. No Orquestrador, vai também como comentário curto no ticket de rotina do Tráfego.
 
 ## 4. Rotina de leitura (enxuta)

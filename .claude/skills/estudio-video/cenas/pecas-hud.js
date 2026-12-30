@@ -10,13 +10,13 @@
      carimbo       ícone 3D + palavra carimbada que estilhaça (objeto do banco por cima, quadro a quadro)
      preco         etiqueta de preço com "???" em glitch (sem número: nada de número inventado)
      objeto        um objeto do banco (WebM com transparência) tocando quadro a quadro, onde o plano mandar
-     efeito        transição, overlay ou textura do Banco-Premium (catalogo/efeitos.json), com a mistura do catálogo,
+     efeito        transição, overlay ou textura do banco (catalogo/efeitos.json), com a mistura do catálogo,
                    o quadro de corte na palavra "em" e o som casado; transição de tela cheia já vem "sobre_o_rosto"
    Ícones e objetos vêm do Banco-Estudio pelo montar.py ("icone": nome no catálogo 3d, "objeto": nome em objetos). */
 (window.ESTUDIO_EXTRA = window.ESTUDIO_EXTRA || []).push((TIPOS, A) => {
   const { tx, pop, K, W, H, Z, E, st } = A;
   const P = window.PLANO;
-  const ROXO = '#FF4D58', ROSA = '#F4F3EE', CIANO = '#22D3EE';
+  const ROXO = '#8B5CF6', ROSA = '#F472B6', CIANO = '#22D3EE';
   const css = document.createElement('style');
   css.textContent = `
   .hud{position:absolute;font-family:${K.fonte_rotulo};font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff}
@@ -160,7 +160,7 @@
       if (q !== atual) { el.src = `${ob.pasta}/f${String(q + 1).padStart(4, '0')}.png`; atual = q; }
     };
   }
-  /* ---------- efeito: transição, overlay ou textura do Banco-Premium, quadro a quadro ----------
+  /* ---------- efeito: transição, overlay ou textura do banco, quadro a quadro ----------
      "efeito": nome no catalogo/efeitos.json (o montar troca pela sequência da janela ativa). O quadro de maior
      cobertura ("corte_s") cai em "em" (âncora ou segundo; sem ela, no início da cena). Tela cheia por padrão;
      "x", "y", "largura" para pôr numa caixa; "opacidade" (0 a 1); "mistura" troca o modo do catálogo; "dura"

@@ -28,7 +28,7 @@ sys.path.insert(0, str(COFRE / ".claude" / "skills" / "instalar-black-unleashed"
 sys.dont_write_bytecode = True
 import instalar  # noqa: E402  (o código do computador e a leitura do registro têm de ser os mesmos da instalação)
 
-TICKETS_URL = os.environ.get("AGENCY_UNLEASHED_TICKETS") or "https://spnciftcgogqufojcrxi.supabase.co/functions/v1/tickets"
+TICKETS_URL = os.environ.get("BLACK_UNLEASHED_TICKETS") or "https://spnciftcgogqufojcrxi.supabase.co/functions/v1/tickets"
 CATEGORIAS = ("instalacao", "acesso", "atualizacao", "editor-de-video", "uso", "financeiro")
 FORMULARIO = "blackunleashed.nexacosintelligence.com/suporte"
 PRAZO = "normalmente em até 24 horas, de segunda a sexta, em horário comercial"
@@ -54,7 +54,7 @@ def conferencia():
 
 def chamar(rota, corpo):
     """(código da resposta, dados) · ('indisponivel', {}) quando o nosso lado ou a internet falham."""
-    teste = os.environ.get("AGENCY_UNLEASHED_TICKETS_TESTE")   # só para teste: finge a resposta, sem rede
+    teste = os.environ.get("BLACK_UNLEASHED_TICKETS_TESTE")   # só para teste: finge a resposta, sem rede
     if teste:
         return "ok", json.loads(teste)
     try:

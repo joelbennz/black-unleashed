@@ -5,7 +5,7 @@ status: em-revisao
 versao: 2
 criado: 2027-10-26
 atualizado: 2027-10-26
-autor: Mestre de Skills
+autor: Gestão de Skills
 ---
 
 # ESPEC · o que cada efeito faz (sala limpa) · v2

@@ -80,7 +80,7 @@ const itens = edicao.itens.map((it, n) => {
 itens.unshift({n: 'v', cat: 'video', tipo: 'video', codigo: 'video:base', tipoNome: 'Vídeo', nome: opt('arquivo', 'Seu vídeo'), inicio: 0, fim: edicao.duracao,
   faz: 'O vídeo que você gravou, sem alterar. Tudo abaixo é aplicado por cima dele.', quando: '', aviso: '', ref: `vídeo · ${opt('arquivo', 'vídeo base')}`, mini: '', demo: ''});
 
-const dados = {titulo: opt('titulo', 'Sua edição'), arquivo: opt('arquivo', ''), duracao: edicao.duracao, previa: PREVIA, fps: 30, renderizando: a.includes('--renderizando'), versao: +opt('versao', 0) || null, mudancas: (() => { try { return JSON.parse(opt('mudancas', '[]')); } catch { return []; } })(), cats: CATS, itens, gerado: new Date().toISOString()};
+const dados = {titulo: opt('titulo', 'Sua edição'), arquivo: opt('arquivo', ''), duracao: edicao.duracao, previa: PREVIA, fps: 30, renderizando: a.includes('--renderizando'), versao: +opt('versao', 0) || null, mudancas: (() => { try { return JSON.parse(opt('mudancas', '[]')); } catch { return []; } })(), cats: CATS, tipoNomes: TIPO_NOME, itens, gerado: new Date().toISOString()};
 const tpl = readFileSync(new URL('./modelo-linha-do-tempo.html', import.meta.url), 'utf8');
 const saidaHtml = opt('saida', 'linha-do-tempo.html');
 // versao.js + versao.json (OPR-243 T1): a tela aberta confere o versao.js a cada 2 s e se atualiza sem F5.

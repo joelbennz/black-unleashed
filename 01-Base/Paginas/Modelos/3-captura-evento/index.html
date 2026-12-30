@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-campo="titulo_pagina">As Leis das Vendas · Evento online e gratuito</title>
+    <meta name="robots" content="noindex">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Captura de evento (4 aulas em pergaminho)
+   Página de captura clara, em papel antigo com lacre de cera, para evento online gratuito de 4 dias:
+   formulário em 4 passos no topo, apresentação, para quem é, as 4 aulas, chamada final, especialista e rodapé.
+
+   Tokens:      cores (vermelho-cera = cor_principal; creme do papel; marrom do texto e do bloco escuro),
+                fontes (Noto Serif em tudo, Herr Von Muellerhoff na parte manuscrita da marca), escala de texto,
+                espaçamento, raios, sombras, papel rasgado (--rasgo-*), movimento
+   Componentes: .botao, .marca-evento (lacre + nome), .marca-evento--clara, .info-evento, .info-evento--clara,
+                .passos (indicador 1 a 4), .campo, .formulario, .titulo-secao, .destaque, .papel-rasgado (fundo
+                com a borda de baixo rasgada), .card-publico, .card-aula, .etiqueta (dia | horário), .foto-rasgada
+   Seções:      .hero, .apresentacao, .publico, .programacao, .chamada, .especialista, .rodape
+   Animações:   entrada desfocada ao chegar na tela ([data-entrada], [data-entrada-grupo])
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores · o aluno troca cor_principal */
+    --cor-principal: #c4291e;                 /* data-campo="cor_principal": destaques, botões, ícones, data das aulas */
+    --cor-principal-escura: color-mix(in srgb, var(--cor-principal) 74%, #000);   /* borda do botão */
+    --cor-principal-clara: color-mix(in srgb, var(--cor-principal) 72%, #ffd9c4);  /* destaques sobre o bloco escuro */
+    --cor-sobre-principal: #fff;              /* texto em cima do vermelho */
+
+    --cor-papel: #f5ebcf;                     /* fundo da página, embaixo da textura */
+    --cor-papel-sombra: #d9bb85;              /* escurecido perto da borda rasgada */
+    --cor-papel-fibra: #fdf6e1;               /* fibra clara que aparece no rasgo */
+    --cor-rodape: #f0ecda;
+    --cor-escuro: #3b2d29;                    /* bloco da chamada final */
+    --cor-campo: #fff;
+
+    --cor-titulo: #0f0b0a;
+    --cor-texto: #49322d;
+    --cor-texto-claro: #fdf3d4;               /* textos no bloco escuro */
+    --cor-placeholder: #6d5a54;
+
+    --cor-borda: #99735869;                   /* divisórias, campos, etiqueta */
+    --cor-borda-suave: #9973583b;
+    --cor-queimado: rgb(38 16 4 / 0.9);      /* borda queimada da foto da especialista */
+
+    /* Fontes */
+    --fonte-titulo: "Noto Serif", Georgia, serif;
+    --fonte-texto: "Noto Serif", Georgia, serif;
+    --fonte-manuscrita: "Herr Von Muellerhoff", "Snell Roundhand", cursive;
+
+    /* Tamanhos de texto (celular → computador) */
+    --fs-h1:       clamp(2rem, 1.45rem + 2.4vw, 3.3rem);        /* 32 → 53   título do topo */
+    --fs-h2:       clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);   /* 26 → 36   título de seção */
+    --fs-h2-grande: clamp(1.75rem, 1.25rem + 2.2vw, 3rem);      /* 28 → 48   "você vai aprender" */
+    --fs-data:     clamp(1.75rem, 1.6rem + 0.5vw, 2rem);        /* 28 → 32   data da aula (08.03) */
+    --fs-lead:     clamp(1.125rem, 1rem + 0.6vw, 1.5rem);       /* 18 → 24   linha de apoio do topo */
+    --fs-card:     clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);   /* 18 → 20   títulos dos cards */
+    --fs-corpo:    clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);    /* 16 → 17   texto corrido */
+    --fs-botao:    clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem); /* 15 → 17   botões e campos */
+    --fs-pequeno:  0.875rem;                                    /* 14        etiquetas, info, rodapé */
+    --fs-marca:    1.75rem;                                     /* 28        nome na marca do evento */
+
+    --lh-titulo: 1.25;
+    --lh-lead: 1.4;
+    --lh-corpo: 1.6;
+    --ls-titulo: -0.025em;
+    --ls-etiqueta: 0.05em;
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+    --esp-8: 4rem;     /* 64 */
+
+    --secao-y: clamp(4rem, 2.8rem + 3vw, 5.5rem);    /* 64 → 88: em cima e embaixo de cada seção */
+    --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);   /* 16 → 40: margem lateral */
+    --container: 80rem;                              /* 1280 */
+    --coluna-form: 34rem;                            /* 544: coluna do formulário no topo */
+    --lacre-secao: 3.75rem;                          /* 60: lacre em cima do título de seção */
+    --lacre-capa: 12.5%;                             /* lacre no canto da capa da aula */
+    --lacre-foto: 6.5rem;                            /* 104: lacre na foto da especialista */
+
+    /* Papel rasgado */
+    --rasgo-altura: 3.5rem;                          /* 56: altura do recorte irregular */
+    --rasgo-largura: max(100%, 64rem);               /* no celular o rasgo não achata: mostra só um trecho */
+    --rasgo-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V36L1440 36L1434 37L1429 38L1423 43L1418 45L1412 44L1406 45L1401 46L1395 46L1389 47L1384 47L1378 46L1372 44L1367 47L1361 45L1356 45L1350 42L1344 39L1339 37L1333 37L1328 35L1322 33L1316 33L1311 30L1305 31L1299 30L1294 30L1288 33L1282 34L1277 33L1271 33L1266 33L1260 32L1254 30L1249 30L1243 28L1238 30L1232 31L1226 30L1221 32L1215 31L1209 32L1204 32L1198 30L1192 28L1187 29L1181 29L1176 28L1170 30L1164 28L1159 28L1153 27L1148 23L1142 20L1136 19L1131 18L1125 14L1119 11L1114 9L1108 10L1102 8L1097 9L1091 11L1086 8L1080 8L1074 9L1069 7L1063 6L1058 8L1052 10L1046 9L1041 11L1035 10L1029 9L1024 7L1018 8L1012 9L1007 10L1001 9L996 11L990 13L984 15L979 19L973 20L968 23L962 24L956 22L951 23L945 25L939 23L934 23L928 24L922 27L917 28L911 27L906 29L900 31L894 30L889 29L883 28L878 30L872 30L866 29L861 30L855 28L849 27L844 30L838 28L832 26L827 25L821 22L816 22L810 23L804 20L799 20L793 20L788 20L782 21L776 20L771 21L765 21L759 24L754 26L748 25L742 28L737 26L731 28L726 30L720 32L714 30L709 29L703 30L698 30L692 32L686 30L681 33L675 36L669 34L664 31L658 29L652 29L647 31L641 31L636 30L630 29L624 32L619 33L613 36L608 38L602 38L596 37L591 37L585 41L579 41L574 40L568 38L562 39L557 40L551 39L546 38L540 42L534 39L529 38L523 38L518 36L512 38L506 38L501 38L495 37L489 36L484 34L478 31L472 30L467 29L461 30L456 28L450 25L444 27L439 25L433 24L428 25L422 27L416 26L411 24L405 24L399 25L394 25L388 25L382 21L377 21L371 19L366 18L360 19L354 19L349 17L343 19L338 19L332 20L326 22L321 21L315 20L309 22L304 24L298 25L292 26L287 28L281 28L276 27L270 25L264 28L259 29L253 29L248 28L242 27L236 27L231 26L225 23L219 24L214 23L208 26L202 27L197 27L191 28L186 28L180 30L174 31L169 32L163 35L158 37L152 37L146 35L141 36L135 36L129 36L124 33L118 32L112 32L107 35L101 33L96 33L90 33L84 37L79 37L73 37L68 39L62 39L56 41L51 44L45 45L39 44L34 45L28 47L22 50L17 48L11 47L6 47L0 48Z'/%3E%3C/svg%3E");
+    --rasgo-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V15L1440 15L1434 13L1429 13L1423 14L1418 16L1412 18L1406 18L1401 19L1395 23L1389 24L1384 26L1378 26L1372 29L1367 29L1361 32L1356 32L1350 31L1344 31L1339 32L1333 33L1328 35L1322 35L1316 34L1311 31L1305 31L1299 31L1294 28L1288 26L1282 28L1277 28L1271 30L1266 28L1260 27L1254 26L1249 22L1243 23L1238 22L1232 21L1226 21L1221 22L1215 24L1209 23L1204 21L1198 20L1192 20L1187 19L1181 20L1176 19L1170 20L1164 22L1159 25L1153 25L1148 27L1142 28L1136 31L1131 32L1125 30L1119 30L1114 29L1108 32L1102 32L1097 34L1091 34L1086 33L1080 31L1074 30L1069 32L1063 30L1058 30L1052 30L1046 31L1041 32L1035 35L1029 36L1024 34L1018 37L1012 36L1007 39L1001 40L996 39L990 40L984 41L979 43L973 44L968 43L962 41L956 40L951 41L945 39L939 38L934 38L928 39L922 39L917 42L911 41L906 40L900 40L894 40L889 42L883 43L878 43L872 41L866 41L861 38L855 39L849 40L844 43L838 44L832 42L827 44L821 46L816 48L810 50L804 49L799 46L793 44L788 44L782 44L776 45L771 45L765 45L759 44L754 46L748 48L742 49L737 48L731 49L726 49L720 47L714 45L709 44L703 44L698 44L692 41L686 37L681 35L675 34L669 33L664 31L658 31L652 30L647 30L641 28L636 28L630 28L624 27L619 29L613 28L608 27L602 25L596 23L591 22L585 21L579 21L574 20L568 22L562 22L557 26L551 26L546 27L540 25L534 25L529 24L523 27L518 27L512 28L506 26L501 25L495 24L489 23L484 23L478 22L472 19L467 20L461 19L456 21L450 21L444 20L439 18L433 19L428 17L422 19L416 19L411 18L405 17L399 15L394 17L388 19L382 19L377 20L371 23L366 25L360 25L354 24L349 24L343 21L338 18L332 15L326 15L321 16L315 15L309 15L304 14L298 16L292 15L287 13L281 14L276 12L270 13L264 12L259 14L253 16L248 18L242 19L236 18L231 18L225 17L219 19L214 18L208 21L202 22L197 21L191 21L186 19L180 18L174 19L169 19L163 21L158 23L152 21L146 22L141 20L135 20L129 20L124 19L118 18L112 18L107 15L101 16L96 16L90 18L84 20L79 20L73 18L68 18L62 17L56 16L51 18L45 18L39 16L34 14L28 13L22 13L17 10L11 8L6 8L0 6Z'/%3E%3C/svg%3E");
+    --rasgo-fibra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V25L1440 25L1434 24L1429 25L1423 25L1418 26L1412 26L1406 25L1401 24L1395 25L1389 23L1384 22L1378 25L1372 25L1367 25L1361 22L1356 23L1350 22L1344 22L1339 21L1333 24L1328 23L1322 22L1316 21L1311 19L1305 20L1299 17L1294 14L1288 17L1282 15L1277 13L1271 15L1266 16L1260 15L1254 17L1249 18L1243 20L1238 22L1232 22L1226 21L1221 21L1215 21L1209 21L1204 23L1198 21L1192 22L1187 22L1181 22L1176 22L1170 20L1164 23L1159 27L1153 29L1148 29L1142 28L1136 28L1131 30L1125 32L1119 34L1114 34L1108 32L1102 37L1097 36L1091 38L1086 39L1080 39L1074 34L1069 35L1063 34L1058 30L1052 34L1046 31L1041 32L1035 32L1029 32L1024 34L1018 34L1012 32L1007 33L1001 31L996 31L990 31L984 30L979 32L973 31L968 33L962 35L956 37L951 40L945 41L939 40L934 40L928 40L922 44L917 44L911 43L906 42L900 43L894 44L889 44L883 43L878 43L872 41L866 43L861 43L855 44L849 44L844 44L838 46L832 46L827 46L821 46L816 49L810 52L804 48L799 49L793 50L788 51L782 49L776 46L771 45L765 45L759 45L754 47L748 46L742 43L737 45L731 48L726 46L720 46L714 45L709 42L703 43L698 42L692 38L686 37L681 36L675 32L669 34L664 32L658 35L652 34L647 36L641 34L636 33L630 30L624 31L619 29L613 27L608 25L602 24L596 25L591 23L585 20L579 19L574 22L568 19L562 20L557 19L551 20L546 17L540 19L534 14L529 16L523 17L518 17L512 17L506 19L501 20L495 17L489 17L484 17L478 18L472 17L467 14L461 11L456 11L450 11L444 9L439 8L433 11L428 13L422 10L416 11L411 10L405 10L399 8L394 10L388 9L382 12L377 13L371 14L366 16L360 19L354 20L349 17L343 22L338 20L332 20L326 21L321 21L315 22L309 19L304 19L298 19L292 19L287 17L281 18L276 15L270 15L264 13L259 12L253 13L248 15L242 14L236 16L231 16L225 18L219 18L214 20L208 18L202 21L197 21L191 24L186 26L180 26L174 26L169 27L163 31L158 30L152 31L146 31L141 28L135 29L129 27L124 27L118 26L112 28L107 28L101 30L96 31L90 32L84 32L79 32L73 34L68 32L62 34L56 39L51 39L45 42L39 40L34 41L28 37L22 37L17 37L11 38L6 37L0 41Z'/%3E%3C/svg%3E");
+    --recorte-foto: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 540' preserveAspectRatio='none'%3E%3Cpath d='M8 4L16 3L23 2L31 3L38 6L46 9L53 13L61 12L68 14L76 11L84 12L91 11L99 8L106 9L114 13L121 14L129 13L137 13L144 15L152 18L159 17L167 18L174 17L182 21L190 23L197 24L205 23L212 24L220 24L227 25L235 23L242 22L250 23L258 20L265 17L273 18L280 17L288 18L295 21L303 22L310 20L318 22L326 20L333 20L341 22L348 19L356 17L363 17L371 17L379 17L386 19L394 20L401 17L409 17L416 17L424 18L432 23L439 22L447 25L454 25L462 22L469 26L477 25L484 26L492 28L492 10L492 18L494 26L493 34L493 42L494 51L495 59L495 67L497 75L497 83L498 91L497 99L497 108L495 116L494 124L492 132L491 140L490 148L487 156L485 164L485 172L483 181L481 189L480 197L480 205L479 213L479 221L478 229L478 238L477 246L478 254L478 262L476 270L477 278L478 286L479 294L479 302L479 311L480 319L481 327L481 335L482 343L484 351L487 359L488 368L488 376L488 384L489 392L493 400L493 408L495 416L494 424L494 432L495 441L494 449L492 457L493 465L493 473L494 481L495 489L495 498L494 506L493 514L492 522L493 530L492 536L484 537L477 534L469 534L462 538L454 536L447 538L439 537L432 535L424 531L416 531L409 533L401 530L394 532L386 532L379 536L371 538L363 535L356 532L348 534L341 533L333 531L326 524L318 525L310 523L303 520L295 522L288 517L280 518L273 514L265 512L258 514L250 515L242 517L235 515L227 517L220 524L212 524L205 524L197 523L190 526L182 527L174 523L167 528L159 529L152 524L144 524L137 520L129 519L121 521L114 527L106 530L99 533L91 535L84 536L76 535L68 534L61 529L53 527L46 529L38 528L31 530L23 533L16 534L8 532L19 530L20 522L19 514L20 506L19 498L20 489L20 481L20 473L22 465L22 457L23 449L22 441L22 432L23 424L23 416L23 408L23 400L23 392L23 384L23 376L24 368L24 359L22 351L21 343L21 335L19 327L20 319L20 311L20 302L19 294L18 286L18 278L16 270L14 262L13 254L13 246L13 238L12 229L12 221L13 213L13 205L10 197L9 189L8 181L7 172L6 164L5 156L5 148L4 140L5 132L4 124L3 116L3 108L4 99L4 91L5 83L5 75L4 67L3 59L2 51L3 42L4 34L4 26L5 18L5 10Z'/%3E%3C/svg%3E");
+    --papel: url("img/textura-papel.webp") center top / max(100%, 64rem) auto repeat-y;
+
+    /* Raios */
+    --raio: 14px;             /* campos e botões */
+    --raio-capa: 5px;         /* capas das aulas */
+    --raio-bloco: 14px;       /* chamada final */
+
+    /* Sombras */
+    --sombra-rasgo: drop-shadow(0 10px 12px rgb(73 40 20 / 0.38));
+    --sombra-botao: 0 10px 24px -12px color-mix(in srgb, var(--cor-principal) 75%, transparent);
+    --sombra-foto: drop-shadow(0 18px 22px rgb(73 40 20 / 0.35));
+    --sombra-lacre: drop-shadow(0 4px 5px rgb(60 15 8 / 0.4));
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-entrada: 700ms;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 2.5rem;
+    --desfoque: 8px;
+
+    --botao-altura: 4rem;     /* 64 */
+    --campo-altura: 3.5rem;   /* 56 */
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; }
+body {
+    margin: 0;
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    color: var(--cor-texto);
+    background: var(--papel) var(--cor-papel);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+h1, h2, h3, p, ol, ul, fieldset { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+h1, h2, h3 { color: var(--cor-titulo); font-family: var(--fonte-titulo); font-weight: 700; line-height: var(--lh-titulo); text-wrap: balance; }
+[hidden] { display: none !important; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 3px; }
+
+.secao { position: relative; padding-block: var(--secao-y); }
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.destaque { color: var(--cor-principal); }
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Botão (usado no formulário, em "para quem é" e na chamada final) --- */
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--esp-2);
+    min-height: var(--botao-altura);
+    padding: var(--esp-3) clamp(1rem, 0.25rem + 3.2vw, 3rem);
+    border: 2px solid var(--cor-principal-escura);
+    border-radius: var(--raio);
+    background: var(--cor-principal);
+    box-shadow: var(--sombra-botao);
+    color: var(--cor-sobre-principal);
+    font: 700 var(--fs-botao)/1.25 var(--fonte-texto);
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform var(--dur-rapida) var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.botao:hover { background: var(--cor-campo); color: var(--cor-principal); }
+.botao:active { transform: scale(0.98); }
+.botao svg { width: 1.375rem; height: 1.375rem; flex: none; }
+.botao--largo { width: 100%; padding-inline: var(--esp-4); }
+
+/* --- Marca do evento: lacre + nome em texto (usada no topo e na chamada final) --- */
+.marca-evento { display: inline-flex; align-items: center; gap: var(--esp-3); color: var(--cor-titulo); }
+.marca-evento__lacre { width: 4.25rem; flex: none; filter: var(--sombra-lacre); }
+.marca-evento__nome {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-2);
+    padding-block: var(--esp-1);
+    border-block: 3px double var(--cor-borda);
+    font: 400 var(--fs-marca)/1 var(--fonte-titulo);
+    white-space: nowrap;
+}
+.marca-evento__nome em { font: 400 1.75em/0.8 var(--fonte-manuscrita); padding-right: 0.08em; }
+.marca-evento--clara { color: var(--cor-texto-claro); }
+
+/* --- Informações do evento (usadas no topo e na chamada final) --- */
+.info-evento {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--esp-1) var(--esp-5);
+    width: 100%;
+    padding-block: var(--esp-3);
+    border-block: 1px solid var(--cor-borda);
+    color: var(--cor-titulo);
+    font-size: var(--fs-pequeno);
+    text-transform: uppercase;
+}
+.info-evento li { display: inline-flex; align-items: center; gap: var(--esp-2); }
+.info-evento svg { width: 1.25rem; height: 1.25rem; flex: none; color: var(--cor-principal); }
+.info-evento strong { color: var(--cor-principal); }
+.info-evento--clara { color: var(--cor-texto-claro); }
+.info-evento--clara :is(strong, svg) { color: var(--cor-principal-clara); }
+
+/* --- Indicador dos passos do formulário (1 a 4) --- */
+.passos { display: none; align-items: center; gap: var(--esp-2); font-size: var(--fs-pequeno); font-weight: 700; }
+.js .passos { display: flex; }
+.passos li { display: contents; }
+.passos li:not(:first-child)::before { content: ""; flex: 1; height: 1px; background: var(--cor-borda); }
+.passos span { color: color-mix(in srgb, var(--cor-texto) 60%, transparent); transition: color var(--dur) var(--ease); }
+.passos .atual span { color: var(--cor-principal); }
+.passos .feito span { color: var(--cor-texto); }
+
+/* --- Campos (usados no formulário) --- */
+.campo {
+    width: 100%;
+    min-height: var(--campo-altura);
+    padding: var(--esp-3) var(--esp-4);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-campo);
+    color: var(--cor-titulo);
+    font: 600 max(1rem, var(--fs-botao))/1.4 var(--fonte-texto);
+    text-align: center;
+    text-align-last: center;
+    transition: border-color var(--dur) var(--ease);
+}
+.campo::placeholder { color: var(--cor-placeholder); opacity: 1; }
+.campo:focus { outline: 2px solid var(--cor-principal); outline-offset: 0; border-color: var(--cor-principal); }
+
+/* --- Formulário em 4 passos (usado no topo). Sem JavaScript, os 4 campos aparecem juntos com um botão só --- */
+.formulario { display: grid; gap: var(--esp-3); width: 100%; }
+.formulario__passo { display: grid; gap: var(--esp-3); min-width: 0; padding: 0; border: 0; }
+.formulario__passo[hidden] { display: none; }
+.formulario__rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.formulario__voltar {
+    justify-self: center;
+    min-height: 3rem;
+    padding: 0 var(--esp-4);
+    border: 0;
+    background: none;
+    color: var(--cor-texto);
+    font: 400 var(--fs-pequeno)/1 var(--fonte-texto);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.formulario__retorno { color: var(--cor-principal); font-weight: 700; text-align: center; }
+.formulario__retorno:empty { display: none; }
+
+/* --- Título de seção (usado em "para quem é" e "você vai aprender") --- */
+.titulo-secao { display: grid; justify-items: center; gap: var(--esp-4); text-align: center; }
+.titulo-secao__lacre { width: var(--lacre-secao); filter: var(--sombra-lacre); }
+.titulo-secao__texto { font-size: var(--fs-h2); letter-spacing: var(--ls-titulo); text-transform: uppercase; }
+
+/* --- Papel com a borda de baixo rasgada (fundo do topo e da apresentação) ---
+   Duas camadas: ::before é a fibra clara que sobra no rasgo, ::after é a folha com a textura. */
+.papel-rasgado { position: absolute; z-index: -1; inset: 0 0 calc(var(--rasgo-altura) * -0.5); filter: var(--sombra-rasgo); pointer-events: none; }
+.papel-rasgado::before, .papel-rasgado::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--rasgo-altura) + 1px) no-repeat, var(--rasgo) center bottom / var(--rasgo-largura) var(--rasgo-altura) no-repeat;
+    mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--rasgo-altura) + 1px) no-repeat, var(--rasgo) center bottom / var(--rasgo-largura) var(--rasgo-altura) no-repeat;
+}
+.papel-rasgado::before { --rasgo: var(--rasgo-fibra); background: var(--cor-papel-fibra); }
+.papel-rasgado::after {
+    --rasgo: var(--rasgo-a);
+    bottom: 5px;
+    background: linear-gradient(to top, color-mix(in srgb, var(--cor-papel-sombra) 75%, transparent), transparent 16rem), var(--papel) var(--cor-papel);
+}
+.papel-rasgado--b::after { --rasgo: var(--rasgo-b); }
+
+/* --- Card de público, em folha de papel (usado em "para quem é") --- */
+.card-publico {
+    display: grid;
+    align-content: start;
+    gap: var(--esp-3);
+    padding: var(--esp-7) var(--esp-6) var(--esp-7);
+    background: url("img/papel-card.webp") center / 100% 100% no-repeat;
+}
+.card-publico svg { width: 2.5rem; height: 2rem; color: var(--cor-principal); }
+.card-publico__titulo { color: var(--cor-principal); font-size: var(--fs-card); }
+
+/* --- Etiqueta "dia | horário", borda dupla (usada nas aulas) --- */
+.etiqueta {
+    padding: var(--esp-1) var(--esp-2);
+    border: 4px double var(--cor-borda);
+    background: linear-gradient(146deg, #99735812, #9973581c);
+    font-size: var(--fs-pequeno);
+    font-weight: 700;
+    letter-spacing: var(--ls-etiqueta);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* --- Card da aula (usado em "você vai aprender") --- */
+.card-aula { display: grid; align-content: start; gap: var(--esp-4); }
+.card-aula__capa { position: relative; overflow: hidden; border-radius: var(--raio-capa); }
+.card-aula__capa > img:first-child { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform var(--dur-entrada) var(--ease); }
+.card-aula:hover .card-aula__capa > img:first-child { transform: scale(1.04); }
+.card-aula__lacre { position: absolute; top: 4%; left: 2.5%; width: var(--lacre-capa); filter: var(--sombra-lacre); }
+.card-aula__topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-2); padding-bottom: var(--esp-4); border-bottom: 1px solid var(--cor-borda-suave); }
+.card-aula__data { display: inline-flex; align-items: center; gap: var(--esp-2); font-size: var(--fs-data); font-weight: 700; line-height: 1; }
+.card-aula__data svg { width: 1.5rem; height: 1.5rem; flex: none; color: var(--cor-principal); }
+.card-aula__titulo { font-size: var(--fs-corpo); text-transform: uppercase; }
+.card-aula__titulo .destaque { display: block; font-size: var(--fs-card); }
+
+/* --- Foto com borda rasgada e queimada + lacre (usada na especialista) --- */
+.foto-rasgada { position: relative; filter: var(--sombra-foto); }
+.foto-rasgada__recorte { position: relative; -webkit-mask: var(--recorte-foto) center / 100% 100% no-repeat; mask: var(--recorte-foto) center / 100% 100% no-repeat; }
+.foto-rasgada__recorte img { width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; object-position: center top; }
+.foto-rasgada__recorte::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 2.5rem 1.25rem var(--cor-queimado); }
+.foto-rasgada__lacre { position: absolute; left: 10%; bottom: -1.75rem; width: var(--lacre-foto); filter: var(--sombra-lacre); }
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Hero (texto e formulário + colagem da especialista) --- */
+.hero { isolation: isolate; z-index: 2; padding-top: var(--esp-6); padding-bottom: calc(var(--rasgo-altura) + var(--esp-4)); }
+.hero__grade { display: grid; justify-items: center; gap: var(--esp-6); }
+.hero__conteudo { display: grid; justify-items: center; gap: var(--esp-5); width: 100%; max-width: var(--coluna-form); text-align: center; }
+.hero__titulo { font-size: var(--fs-h1); letter-spacing: var(--ls-titulo); text-transform: uppercase; }
+.hero__subtitulo { margin-top: calc(var(--esp-3) * -1); font-size: var(--fs-lead); line-height: var(--lh-lead); text-transform: uppercase; }
+.hero__orientacao { color: var(--cor-principal); font-size: var(--fs-pequeno); text-wrap: balance; }
+.hero__imagem { width: min(100%, 26rem); mix-blend-mode: multiply; }   /* fundo branco da imagem some no papel */
+
+/* --- Apresentação --- */
+.apresentacao { isolation: isolate; z-index: 1; padding-bottom: calc(var(--rasgo-altura) + var(--esp-7)); }
+.apresentacao__grade { display: grid; justify-items: center; gap: var(--esp-6); text-align: center; }
+.apresentacao__texto { display: grid; gap: var(--esp-5); max-width: 36rem; }
+.apresentacao__titulo { font-size: var(--fs-h2); letter-spacing: var(--ls-titulo); }
+.apresentacao__desenho { width: min(100%, 32rem); mix-blend-mode: multiply; }
+
+/* --- Para quem é --- */
+.publico__grade { display: grid; gap: var(--esp-4); margin-block: var(--esp-6) var(--esp-7); }
+.publico__acao { display: grid; justify-items: center; }
+
+/* --- Você vai aprender --- */
+.programacao { padding-top: calc(var(--secao-y) * 0.5); }
+.programacao .titulo-secao { gap: 0; padding-bottom: var(--esp-6); border-bottom: 4px double var(--cor-borda-suave); }
+.programacao .titulo-secao__texto { font-size: var(--fs-h2-grande); }
+.programacao .titulo-secao__linha { display: block; font-size: var(--fs-h2); font-weight: 400; text-transform: none; }
+.programacao__grade { display: grid; gap: var(--esp-7); padding-block: var(--esp-6) var(--esp-7); border-bottom: 4px double var(--cor-borda-suave); }
+
+/* --- Chamada final (bloco escuro) --- */
+.chamada { padding-block: 0; }
+.chamada__bloco {
+    display: grid;
+    justify-items: center;
+    gap: var(--esp-5);
+    padding: var(--esp-7) var(--esp-4);
+    border-radius: var(--raio-bloco);
+    background: url("img/textura-escura.webp") center / cover no-repeat var(--cor-escuro);
+    color: var(--cor-texto-claro);
+    text-align: center;
+}
+.chamada .info-evento { max-width: 46rem; }
+.chamada__titulo { max-width: 26ch; color: var(--cor-texto-claro); font-size: var(--fs-h2); letter-spacing: var(--ls-titulo); }
+
+/* --- Especialista --- */
+.especialista__grade { display: grid; gap: var(--esp-8); align-items: center; }
+.especialista__foto { width: min(100%, 30rem); margin-inline: auto; }
+.especialista__texto { display: grid; gap: var(--esp-5); max-width: 40rem; }
+.especialista__chamada { color: var(--cor-titulo); font-weight: 700; text-transform: uppercase; }
+.especialista__nome { margin-top: calc(var(--esp-4) * -1); font-size: var(--fs-h2); font-weight: 600; text-transform: uppercase; }
+.especialista__bio { display: grid; gap: var(--esp-4); }
+
+/* --- Rodapé --- */
+.rodape { display: grid; justify-items: center; gap: var(--esp-3); padding: var(--esp-6) var(--gutter); background: var(--cor-rodape); font-size: var(--fs-pequeno); text-align: center; }
+.rodape__marca { color: var(--cor-texto); font-size: var(--fs-card); font-weight: 700; }
+
+/* --- Telas médias --- */
+@media (min-width: 640px) {
+    .publico__grade, .programacao__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .programacao__grade { column-gap: var(--esp-5); }
+}
+
+/* --- Computador --- */
+@media (min-width: 1024px) {
+    .hero { padding-top: var(--esp-7); padding-bottom: calc(var(--rasgo-altura) + var(--esp-6)); }
+    .hero__grade { grid-template-columns: minmax(0, var(--coluna-form)) minmax(0, 1fr); justify-content: space-between; align-items: center; gap: var(--esp-8); }
+    .hero__imagem { width: min(100%, 37rem); justify-self: end; }
+    .apresentacao__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--esp-8); text-align: left; }
+    .apresentacao__desenho { order: -1; }
+    .publico__grade, .programacao__grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .publico__grade { gap: var(--esp-5); }
+    .chamada__bloco { padding-block: var(--esp-8); }
+    .especialista__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+}
+
+/* ==================== 5. ANIMAÇÕES E MOVIMENTO REDUZIDO ==================== */
+[data-entrada], [data-entrada-grupo] > * { --dx: 0px; --dy: var(--deslocamento); }
+[data-entrada="nenhuma"] { --dy: 0px; }
+.js :is([data-entrada], [data-entrada-grupo] > *) {
+    opacity: 0;
+    filter: blur(var(--desfoque));
+    transform: translate(var(--dx), var(--dy));
+    transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+    transition-delay: var(--atraso, 0ms);
+}
+.js :is([data-entrada], [data-entrada-grupo] > *).entrou { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Ícones usados na página -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Zm5 4.2v7.6l6.2-3.8L10 8.2Z"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21Zm5.2 7.3-1.5-1.5-5.2 5.3-2.2-2.2-1.5 1.5 3.7 3.7 6.7-6.8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 40 32"><path fill="currentColor" d="M2 17.5 8.6 10l1.2.6 5.6 5.7L31.2 1.4l2-.6 5.6 6-.6 1.7-22 21.6-2.3.7L2.6 19.4 2 17.5Z"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.800 6.800 0 0 1-3.400-3c-.2-.4.200-.4.700-1.300.1-.2 0-.3 0-.500l-.800-1.800c-.2-.500-.400-.400-.600-.400h-.5c-.2 0-.500.1-.700.300-.900.900-1 2.100-.300 3.300a10 10 0 0 0 4.300 4c1.900.800 2.600.700 3.300.500.600-.100 1.500-.600 1.700-1.200.2-.600.2-1.100.1-1.200l-.4-.300Z"/></symbol>
+</svg>
+
+<main>
+
+<!-- ================= SEÇÃO 1 · HERO ================= -->
+<section class="secao hero" id="inscricao">
+    <div class="papel-rasgado" aria-hidden="true"></div>
+    <div class="container hero__grade">
+        <div class="hero__conteudo">
+            <!-- Marca do evento: lacre (img/lacre.webp) + nome em texto. Para usar uma logo pronta, troque o bloco por um <img>.
+                 Para fazer um lacre com o seu símbolo, use uma imagem com fundo transparente. O lacre aparece em outros pontos da página. -->
+            <div class="marca-evento">
+                <img class="marca-evento__lacre" src="img/lacre.webp" width="360" height="360" alt="">
+                <span class="marca-evento__nome" data-campo="marca_evento"><em>As leis</em> das Vendas</span>
+            </div>
+
+            <ul class="info-evento">
+                <li><svg aria-hidden="true"><use href="#i-play"/></svg><span data-campo="evento_data"><strong>De 08 a 11/03</strong>, 20h no YouTube</span></li>
+                <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-campo="evento_formato"><strong>100%</strong> online e gratuito</span></li>
+            </ul>
+
+            <h1 class="hero__titulo" data-campo="titulo">As <span class="destaque">Leis das Vendas</span></h1>
+            <p class="hero__subtitulo" data-campo="subtitulo">Conheça, aplique e venda mais</p>
+            <p class="hero__orientacao" data-campo="form_orientacao">Preencha abaixo para entrar no <strong>grupo do WhatsApp</strong> e receber as aulas e os materiais do evento</p>
+
+            <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+                 O formulário ainda NÃO envia para lugar nenhum (action="#": só mostra uma mensagem de exemplo).
+                 Antes de entregar, AVISE a pessoa e PERGUNTE:
+                   1. Para onde vão os leads? (ferramenta de e-mail/CRM, webhook do n8n/Make/Zapier, planilha…)
+                   2. Depois de enviar, o lead vai para uma página de obrigado ou direto para o link do grupo de WhatsApp?
+                   3. Os 4 passos ficam assim (e-mail, nome, WhatsApp e perfil) ou muda algum? Quais são as opções de perfil?
+                 Não invente link. Com a resposta: troque o action (e o method, se precisar) do <form data-campo="form_acao">,
+                 ajuste os name dos campos ao que a ferramenta espera e ponha o link de destino no atributo data-redirecionar do mesmo <form>.
+                 Para tirar um passo, apague o <fieldset> dele e um <li> de .passos.
+                 Os campos utm_* escondidos são preenchidos sozinhos a partir da URL (bloco "UTMs" no script). -->
+            <form class="formulario" id="form" action="#" method="post" data-campo="form_acao" data-redirecionar="">
+                <ol class="passos" aria-hidden="true">
+                    <li class="atual"><span>1</span></li><li><span>2</span></li><li><span>3</span></li><li><span>4</span></li>
+                </ol>
+
+                <fieldset class="formulario__passo">
+                    <label class="formulario__rotulo" for="campo-email">E-mail</label>
+                    <input class="campo" id="campo-email" type="email" name="email" placeholder="Digite seu e-mail" autocomplete="email" required>
+                </fieldset>
+                <fieldset class="formulario__passo">
+                    <label class="formulario__rotulo" for="campo-nome">Nome</label>
+                    <input class="campo" id="campo-nome" type="text" name="nome" placeholder="Digite seu nome" autocomplete="name" required>
+                </fieldset>
+                <fieldset class="formulario__passo">
+                    <label class="formulario__rotulo" for="campo-whatsapp">WhatsApp com DDD</label>
+                    <input class="campo" id="campo-whatsapp" type="tel" name="whatsapp" placeholder="WhatsApp: (xx) xxxxx-xxxx" autocomplete="tel-national" inputmode="tel" minlength="14" title="Digite o DDD e o número" required>
+                </fieldset>
+                <fieldset class="formulario__passo">
+                    <label class="formulario__rotulo" for="campo-perfil">Seu perfil</label>
+                    <select class="campo" id="campo-perfil" name="perfil" data-campo="form_perfis" required>
+                        <option value="">Toque e escolha seu perfil</option>
+                        <option value="vendedor">Trabalho com vendas</option>
+                        <option value="dono">Tenho um negócio</option>
+                        <option value="iniciante">Estou começando</option>
+                    </select>
+                </fieldset>
+
+                <input type="hidden" name="utm_source">
+                <input type="hidden" name="utm_medium">
+                <input type="hidden" name="utm_campaign">
+                <input type="hidden" name="utm_content">
+                <input type="hidden" name="utm_term">
+
+                <button class="botao botao--largo" type="button" data-avancar hidden data-campo="form_botao_inicio">Me inscrever gratuitamente</button>
+                <button class="botao botao--largo" type="submit" data-enviar><svg aria-hidden="true"><use href="#i-whats"/></svg><span data-campo="form_botao_texto">Me inscrever e entrar no grupo</span></button>
+                <button class="formulario__voltar" type="button" data-voltar hidden>Voltar</button>
+                <p class="formulario__retorno" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+
+        <!-- IMAGEM DO TOPO · img/hero-especialista.webp (1200 × 1500, fundo branco, que some no papel por mix-blend-mode: multiply).
+             Pessoa ilustrativa gerada com IA. Troque por foto própria ou gere outra com IA: siga o gerar-imagens.md desta pasta. -->
+        <img class="hero__imagem" src="img/hero-especialista.webp" width="1200" height="1500" fetchpriority="high" alt="Colagem de uma especialista em vendas de perfil, com balança, telefone, moedas e engrenagens saindo da cabeça" data-campo="hero_imagem">
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 2 · APRESENTAÇÃO ================= -->
+<section class="secao apresentacao">
+    <div class="papel-rasgado papel-rasgado--b" aria-hidden="true"></div>
+    <div class="container apresentacao__grade">
+        <div class="apresentacao__texto" data-entrada-grupo>
+            <h2 class="apresentacao__titulo" data-campo="apresentacao_titulo">Domine as Leis das Vendas e pare de <span class="destaque">depender da sorte no fim do mês.</span></h2>
+            <p data-campo="apresentacao_texto">Todo grande vendedor segue as mesmas quatro leis, mesmo sem saber o nome delas. Em quatro noites, você vai conhecer cada uma, ver como funciona numa conversa real e sair com um exercício para usar no dia seguinte. <strong>Traga um cliente em mente: você vai aplicar as leis nele durante as aulas.</strong></p>
+        </div>
+        <!-- DESENHO · img/desenho-tecnico.webp (1200 × 1124, traço preto em fundo branco, que some no papel).
+             Troque por um desenho ligado ao seu tema: imagem própria ou gerada com IA (gerar-imagens.md). -->
+        <img class="apresentacao__desenho" src="img/desenho-tecnico.webp" width="1200" height="1124" loading="lazy" alt="Desenho técnico antigo de uma balança desmontada e de uma caixa registradora" data-campo="apresentacao_imagem" data-entrada>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 3 · PARA QUEM É ================= -->
+<section class="secao publico">
+    <div class="container">
+        <div class="titulo-secao" data-entrada>
+            <img class="titulo-secao__lacre" src="img/lacre.webp" width="360" height="360" loading="lazy" alt="">
+            <h2 class="titulo-secao__texto" data-campo="publico_titulo"><span class="destaque">Pra quem é</span> esse evento</h2>
+        </div>
+
+        <ul class="publico__grade" data-entrada-grupo>
+            <li class="card-publico">
+                <svg aria-hidden="true"><use href="#i-check"/></svg>
+                <h3 class="card-publico__titulo" data-campo="publico1_titulo">Vendedores e representantes</h3>
+                <p data-campo="publico1_texto">que querem bater a meta com folga e receber uma comissão maior.</p>
+            </li>
+            <li class="card-publico">
+                <svg aria-hidden="true"><use href="#i-check"/></svg>
+                <h3 class="card-publico__titulo" data-campo="publico2_titulo">Donos de negócio</h3>
+                <p data-campo="publico2_texto">que buscam aumentar a clientela e o lucro sem baixar o preço.</p>
+            </li>
+            <li class="card-publico">
+                <svg aria-hidden="true"><use href="#i-check"/></svg>
+                <h3 class="card-publico__titulo" data-campo="publico3_titulo">Profissionais autônomos</h3>
+                <p data-campo="publico3_texto">que fazem um ótimo trabalho e querem apresentar o próprio valor com segurança.</p>
+            </li>
+            <li class="card-publico">
+                <svg aria-hidden="true"><use href="#i-check"/></svg>
+                <h3 class="card-publico__titulo" data-campo="publico4_titulo">Quem está começando</h3>
+                <p data-campo="publico4_texto">e quer aprender do jeito certo antes de criar vícios difíceis de largar.</p>
+            </li>
+        </ul>
+
+        <div class="publico__acao" data-entrada>
+            <a class="botao" href="#inscricao" data-campo="botao_link"><span data-campo="botao_texto">Quero participar gratuitamente</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 4 · VOCÊ VAI APRENDER ================= -->
+<section class="secao programacao">
+    <div class="container">
+        <div class="titulo-secao" data-entrada>
+            <h2 class="titulo-secao__texto" data-campo="programacao_titulo"><span class="titulo-secao__linha">No evento</span> <span class="destaque">Você vai aprender</span></h2>
+        </div>
+
+        <!-- CAPAS DAS AULAS · img/aula-1.webp a img/aula-4.webp (844 × 472, 16:9). Deixe livre o canto de cima à esquerda, onde fica o lacre.
+             Troque por imagens próprias ou geradas com IA (gerar-imagens.md). -->
+        <div class="programacao__grade" data-entrada-grupo>
+            <a class="card-aula" href="#inscricao" data-campo="botao_link">
+                <div class="card-aula__capa">
+                    <img src="img/aula-1.webp" width="844" height="472" loading="lazy" alt="Um telefone antigo que leva a outros dois" data-campo="aula1_imagem">
+                    <img class="card-aula__lacre" src="img/lacre.webp" width="360" height="360" loading="lazy" alt="">
+                </div>
+                <div class="card-aula__topo">
+                    <p class="card-aula__data"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-campo="aula1_data">08<span class="destaque">.</span>03</span></p>
+                    <p class="etiqueta" data-campo="aula1_dia">Segunda | <span class="destaque">20h</span></p>
+                </div>
+                <h3 class="card-aula__titulo" data-campo="aula1_titulo"><span class="destaque">✽ A 1ª e mais famosa lei</span> Um cliente chama outro cliente</h3>
+                <p data-campo="aula1_texto">Aprenda a pedir indicação na hora certa e com as palavras certas, para que cada venda abra a porta da próxima.</p>
+            </a>
+
+            <a class="card-aula" href="#inscricao" data-campo="botao_link">
+                <div class="card-aula__capa">
+                    <img src="img/aula-2.webp" width="844" height="472" loading="lazy" alt="Desenho antigo de um ouvido ligado a uma corneta acústica" data-campo="aula2_imagem">
+                    <img class="card-aula__lacre" src="img/lacre.webp" width="360" height="360" loading="lazy" alt="">
+                </div>
+                <div class="card-aula__topo">
+                    <p class="card-aula__data"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-campo="aula2_data">09<span class="destaque">.</span>03</span></p>
+                    <p class="etiqueta" data-campo="aula2_dia">Terça | <span class="destaque">20h</span></p>
+                </div>
+                <h3 class="card-aula__titulo" data-campo="aula2_titulo"><span class="destaque">✽ A 2ª lei</span> Quem escuta, vende</h3>
+                <p data-campo="aula2_texto">Conheça as perguntas que fazem o cliente contar o que precisa, quanto pode pagar e o que falta para ele decidir.</p>
+            </a>
+
+            <a class="card-aula" href="#inscricao" data-campo="botao_link">
+                <div class="card-aula__capa">
+                    <img src="img/aula-3.webp" width="844" height="472" loading="lazy" alt="Balança em que um pacote pesa mais do que as moedas" data-campo="aula3_imagem">
+                    <img class="card-aula__lacre" src="img/lacre.webp" width="360" height="360" loading="lazy" alt="">
+                </div>
+                <div class="card-aula__topo">
+                    <p class="card-aula__data"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-campo="aula3_data">10<span class="destaque">.</span>03</span></p>
+                    <p class="etiqueta" data-campo="aula3_dia">Quarta | <span class="destaque">20h</span></p>
+                </div>
+                <h3 class="card-aula__titulo" data-campo="aula3_titulo"><span class="destaque">✽ A 3ª lei</span> O valor vem antes do preço</h3>
+                <p data-campo="aula3_texto">Veja como apresentar sua oferta para que o cliente entenda o que ganha e responda “quando começa?” em vez de “está caro”.</p>
+            </a>
+
+            <a class="card-aula" href="#inscricao" data-campo="botao_link">
+                <div class="card-aula__capa">
+                    <img src="img/aula-4.webp" width="844" height="472" loading="lazy" alt="Baú com moedas ao lado de livros de clientes e maços de cartas" data-campo="aula4_imagem">
+                    <img class="card-aula__lacre" src="img/lacre.webp" width="360" height="360" loading="lazy" alt="">
+                </div>
+                <div class="card-aula__topo">
+                    <p class="card-aula__data"><svg aria-hidden="true"><use href="#i-play"/></svg><span data-campo="aula4_data">11<span class="destaque">.</span>03</span></p>
+                    <p class="etiqueta" data-campo="aula4_dia">Quinta | <span class="destaque">20h</span></p>
+                </div>
+                <h3 class="card-aula__titulo" data-campo="aula4_titulo"><span class="destaque">✽ A 4ª lei</span> O tesouro está na sua carteira</h3>
+                <p data-campo="aula4_texto">Descubra como voltar a vender para quem já comprou de você, com uma rotina simples de contato que cabe na sua semana.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 5 · CHAMADA FINAL ================= -->
+<section class="secao chamada">
+    <div class="container">
+        <div class="chamada__bloco" data-entrada>
+            <div class="marca-evento marca-evento--clara">
+                <img class="marca-evento__lacre" src="img/lacre.webp" width="360" height="360" loading="lazy" alt="">
+                <span class="marca-evento__nome" data-campo="marca_evento"><em>As leis</em> das Vendas</span>
+            </div>
+            <ul class="info-evento info-evento--clara">
+                <li><svg aria-hidden="true"><use href="#i-play"/></svg><span data-campo="evento_data"><strong>De 08 a 11/03</strong>, 20h no YouTube</span></li>
+                <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-campo="evento_formato"><strong>100%</strong> online e gratuito</span></li>
+            </ul>
+            <h2 class="chamada__titulo" data-campo="chamada_titulo">Inscreva-se agora e garanta seu acesso gratuito às aulas ao vivo.</h2>
+            <p data-campo="chamada_texto">Conheça as Leis. Aplique. Venda mais.</p>
+            <a class="botao" href="#inscricao" data-campo="botao_link"><span data-campo="botao_texto">Quero participar gratuitamente</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 6 · ESPECIALISTA ================= -->
+<section class="secao especialista">
+    <div class="container especialista__grade">
+        <!-- FOTO DA ESPECIALISTA · img/especialista.webp (768 × 960). Pessoa ilustrativa gerada com IA.
+             Troque por uma foto sua, da cintura para cima, com folga em cima da cabeça. O recorte rasgado e a borda queimada são do CSS.
+             Para adaptar a sua foto com IA, siga o gerar-imagens.md desta pasta. -->
+        <div class="especialista__foto" data-entrada>
+            <div class="foto-rasgada">
+                <div class="foto-rasgada__recorte">
+                    <img src="img/especialista.webp" width="768" height="960" loading="lazy" alt="Retrato da especialista do evento" data-campo="especialista_foto">
+                </div>
+                <img class="foto-rasgada__lacre" src="img/lacre.webp" width="360" height="360" loading="lazy" alt="">
+            </div>
+        </div>
+        <div class="especialista__texto" data-entrada>
+            <p class="especialista__chamada" data-campo="especialista_chamada">Sua <span class="destaque">especialista</span></p>
+            <h2 class="especialista__nome" data-campo="especialista_nome">Nome da Especialista</h2>
+            <div class="especialista__bio" data-campo="especialista_bio">
+                <p>Começou vendendo de porta em porta e transformou o que aprendeu em método. Trabalha com vendas há [número] anos.</p>
+                <p>Passou por [empresa], onde liderou uma equipe de [número] vendedores, e por [empresa], onde criou o treinamento comercial usado até hoje. Em [ano], abriu a própria escola.</p>
+                <p>De lá para cá, <strong>mais de [número] alunos</strong> aprenderam as mesmas quatro leis que ela vai ensinar neste evento.</p>
+                <p><strong>Hoje, fala de vendas para [número] seguidores</strong> e acompanha de perto <strong class="destaque">uma comunidade com [número] vendedores em todo o Brasil.</strong></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape">
+    <p data-campo="rodape_texto">Sua Marca • Todos os direitos reservados</p>
+    <p class="rodape__marca" data-campo="logo">Sua Marca</p>
+</footer>
+
+<script>
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada] entra uma vez ao chegar na tela. [data-entrada-grupo]: os filhos entram em escada (data-passo em ms). */
+(() => {
+    document.querySelectorAll('[data-entrada-grupo]').forEach((g) => {
+        const passo = +(g.dataset.passo || 100);
+        [...g.children].forEach((f, i) => f.style.setProperty('--atraso', `${i * passo}ms`));
+    });
+    const alvos = document.querySelectorAll('[data-entrada], [data-entrada-grupo] > *');
+    if (!('IntersectionObserver' in window)) return alvos.forEach((el) => el.classList.add('entrou'));
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+/* ==================== UTMs ==================== */
+/* Copia utm_source, utm_medium... da URL da página para os campos escondidos do formulário. */
+(() => {
+    const params = new URLSearchParams(location.search);
+    document.querySelectorAll('#form input[type="hidden"][name^="utm_"]').forEach((campo) => {
+        if (params.has(campo.name)) campo.value = params.get(campo.name);
+    });
+})();
+
+/* ==================== Máscara do WhatsApp ==================== */
+/* Formata enquanto digita: (11) 91234-5678. */
+(() => {
+    const campo = document.getElementById('campo-whatsapp');
+    if (!campo) return;
+    campo.addEventListener('input', () => {
+        const d = campo.value.replace(/\D/g, '').slice(0, 11);
+        let v = d;
+        if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+        if (d.length > 6) v = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+        campo.value = v;
+    });
+})();
+
+/* ==================== Formulário em passos e envio ==================== */
+/* Mostra um passo por vez e só avança com o campo válido (botão ou Enter). No último, aparece o botão de envio.
+   Enquanto o action for "#", não envia: mostra uma mensagem de exemplo.
+   Com action real, envia normalmente. Se data-redirecionar tiver um link, vai para ele depois de enviar (fetch). */
+(() => {
+    const form = document.getElementById('form');
+    if (!form) return;
+    const passos = [...form.querySelectorAll('.formulario__passo')];
+    const marcas = [...form.querySelectorAll('.passos li')];
+    const [avancar, enviar, voltar] = ['avancar', 'enviar', 'voltar'].map((n) => form.querySelector(`[data-${n}]`));
+    const retorno = form.querySelector('.formulario__retorno');
+    const textoInicio = avancar.textContent;
+    let atual = 0;
+
+    const mostrar = (n, focar = true) => {
+        atual = n;
+        const ultimo = n === passos.length - 1;
+        passos.forEach((p, i) => { p.hidden = i !== n; });
+        marcas.forEach((m, i) => { m.classList.toggle('atual', i === n); m.classList.toggle('feito', i < n); });
+        avancar.hidden = ultimo;
+        enviar.hidden = !ultimo;
+        voltar.hidden = n === 0;
+        avancar.textContent = n === 0 ? textoInicio : 'Próximo';
+        retorno.textContent = '';
+        if (focar) passos[n].querySelector('.campo').focus({ preventScroll: true });
+    };
+    const valido = () => passos[atual].querySelector('.campo').reportValidity();
+    const seguir = () => { if (valido()) mostrar(atual + 1); };
+
+    avancar.addEventListener('click', seguir);
+    voltar.addEventListener('click', () => mostrar(atual - 1));
+    form.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' && ev.target.matches('input') && atual < passos.length - 1) { ev.preventDefault(); seguir(); }
+    });
+    form.addEventListener('submit', async (ev) => {
+        const acao = form.getAttribute('action') || '#';
+        const destino = form.dataset.redirecionar;
+        if (acao === '#') {
+            ev.preventDefault();
+            retorno.textContent = 'Inscrição de exemplo: configure o envio do formulário.';
+            return;
+        }
+        if (!destino) return; // envio normal do navegador
+        ev.preventDefault();
+        try { await fetch(acao, { method: form.method || 'post', body: new FormData(form), mode: 'no-cors' }); } catch (e) {}
+        location.href = destino;
+    });
+    mostrar(0, false);
+})();
+</script>
+</body>
+</html>

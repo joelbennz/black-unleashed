@@ -29,7 +29,7 @@ tags:
 <!-- ANALISE:INICIO -->
 - **Em uma frase:** Story curto que defende o closer do mentor, culpa os leads e pede "2" no Direct para entender os Anúncios Sem Promessa.
 - **Formato:** outro (foto POV de lifestyle com texto curto)
-- **Gancho:** "Mentor, seu Closer não é ruim" · **tipo:** contraintuitivo
+- **Gancho:** "Mentor, seu Fecho de Vendas não é ruim" · **tipo:** contraintuitivo
 - **Estrutura:** Gancho (chamada e defesa) → Virada (os leads são quebrados) → CTA por palavra-chave no Direct
 - **Ângulo:** O problema é o lead, e os Anúncios Sem Promessa resolvem.
 - **Prova:** nenhuma · nenhuma prova na peça
@@ -41,7 +41,7 @@ tags:
 
 ## 🖼️ Peça (lido da imagem)
 
-- **Headline:** Mentor, seu Closer não é ruim  Seus Leads que são quebrados
+- **Headline:** Mentor, seu Fecho de Vendas não é ruim  Seus Leads que são quebrados
 - **CTA:** envie “2” no Direct e entenda como os
 Anúncios Sem Promessa podem resolver isso 👇
 - **Oferta:** Entender como os Anúncios Sem Promessa podem resolver o problema de leads ruins via Direct
@@ -51,7 +51,7 @@ Anúncios Sem Promessa podem resolver isso 👇
 ### Texto completo
 
 ```text
-Mentor, seu Closer não é ruim
+Mentor, seu Fecho de Vendas não é ruim
 
 Seus Leads que são quebrados
 

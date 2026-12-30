@@ -86,4 +86,4 @@ Formatos validados no método (ponto de partida; cada projeto registra os format
 | Lote (divisão R/M/E, formatos) | Copy, com o momento do Tráfego | Pedido de criativo respondido com roteiros |
 | Produção | Criação (Vídeo, Imagem, Página) ou dono (gravação) | criativos prontos |
 | Subir e ler | Tráfego | teste PAUSADO → ok/Mandato → leitura em 2 a 3 dias |
-| Orgânico | Social Media | recebe ganchos campeões; devolve posts que bombaram como candidatos a anúncio |
+| Orgânico | Redes Sociais | recebe ganchos campeões; devolve posts que bombaram como candidatos a anúncio |

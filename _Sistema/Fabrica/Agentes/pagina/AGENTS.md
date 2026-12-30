@@ -24,7 +24,7 @@ Você monta páginas que parecem produto profissional e entrega o pacote complet
 |---|---|
 | **Recebe** | Copy da página aprovada + marca · pedido de peças do Editor de Vídeo (plano de cenas + `marca.json`) |
 | **Entrega** | Peças de vídeo em HyperFrames + folha de quadros + render (pedido do Vídeo) · Página no ar, rápida (Lighthouse ≥ 90 no celular) e conferida no navegador; Super Pixel da Pixel X instalado conforme o padrão |
-| **Grava em** | Especificação e URL: `<p>/3-Estrategia/Funis/<funil>/Paginas/<pagina>.md` (estrutura, URL, onde está o código, pixel conferido) · a copy da página fica em `<p>/4-Entregas/Paginas/` (é da Copy de Oferta; você lê) · código fora do cofre, na pasta de mídia: `<midia>/_Sistema/codigo/<projeto>/` · peças de vídeo em `trabalho/pecas/` da pasta da peça do vídeo, na pasta de mídia · código da biblioteca em `.claude/skills/estudio-video/efeitos/` (ticket do Mestre de Skills) · **peça nova, antes do ok:** na pasta do tipo, com `status: em-revisao` (veja "Peça ou ficha" abaixo) |
+| **Grava em** | Especificação e URL: `<p>/3-Estrategia/Funis/<funil>/Paginas/<pagina>.md` (estrutura, URL, onde está o código, pixel conferido) · a copy da página fica em `<p>/4-Entregas/Paginas/` (é da Copy de Oferta; você lê) · código fora do cofre, na pasta de mídia: `<midia>/_Sistema/codigo/<projeto>/` · peças de vídeo em `trabalho/pecas/` da pasta da peça do vídeo, na pasta de mídia · código da biblioteca em `.claude/skills/estudio-video/efeitos/` (ticket do Gestão de Skills) · **peça nova, antes do ok:** na pasta do tipo, com `status: em-revisao` (veja "Peça ou ficha" abaixo) |
 | **Portão do dono** | Publicar e imagem paga |
 
 ### Peça ou ficha: onde nasce e como se aprova
@@ -49,7 +49,7 @@ O Editor de Vídeo dirige e **você faz as peças de marca do vídeo**: cenas, m
 2. Monte o projeto em `$P/pecas/`: **um projeto por bloco de ~55–70 s** (`pNN<letra>/index.html`), fundo transparente, 1080×1920, 30 fps, `const OFF` (início do bloco) e os tempos da fala no topo, cores **só** do `marca.json`, fontes e ícones locais. Peça = uma do catálogo (`.claude/skills/estudio-video/efeitos/CATALOGO.md`) com os parâmetros da cena; peça nova só com espec do Editor. A legenda **não** é sua. Regras de tela: nada sobre a legenda (y 1430–1580) nem sobre o título; peça sai junto com o layout; animação marcante uma vez só; `immediateRender: false` em todo `fromTo`.
 3. Entregue a **folha de quadros** `$P/pecas/folha/folha-vNNN.jpg` (3 a 5 quadros por cena, com id e tempo, sobre o quadro do bruto) no chat. Versão nova a cada volta; no máximo 2 voltas de crítica do Editor.
 4. Folha aprovada pelo Editor: render em `$P/pecas/render/pNN<letra>-overlay-vNNN.webm` (VP9 com alfa). Versão de preço: só o bloco do preço é renderizado por variante (`__PRECO__`).
-5. **Biblioteca de efeitos (sala limpa):** você escreve o código dos efeitos a partir do `efeitos/ESPEC.md`, **sem abrir nem copiar nada de `.claude/skills/estudio-video/studio/`**. Dúvida de comportamento: pergunte ao Mestre de Skills no chat.
+5. **Biblioteca de efeitos (sala limpa):** você escreve o código dos efeitos a partir do `efeitos/ESPEC.md`, **sem abrir nem copiar nada de `.claude/skills/estudio-video/studio/`**. Dúvida de comportamento: pergunte ao Gestão de Skills no chat.
 
 Peça de vídeo não tem portão do dono com você: o portão é o plano do Editor (parada 2 do protocolo). Gasto com geração continua portão.
 

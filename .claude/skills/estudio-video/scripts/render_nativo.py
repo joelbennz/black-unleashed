@@ -237,7 +237,8 @@ def monta(proj, dados, plano, rd, esc):
               f"crop={W}:{H}:x='clip(({cx})*(({z})-1),0,{W}*(({z})-1))':y='clip(({cy})*(({z})-1),0,{H}*(({z})-1))',setsar=1,format=yuv420p[v0]")   # o iw/ih do crop fica preso no 1º quadro (zoom 1): o limite é o tamanho do quadro com o zoom do instante
     ult = "v0"
     for c in clipes_pend:                                      # clipe pronto de efeito (ex.: vertigo do Studio) no lugar da imagem
-        arq = Path(c["arquivo"]).expanduser()
+        from pecas_trocadas import arquivo_atual
+        arq = Path(arquivo_atual(c["arquivo"])).expanduser()
         arq = arq if arq.is_absolute() else proj / arq
         i = entrada(["-i", str(arq)])
         fc.append(f"[{i}:v]setpts=PTS-STARTPTS+{c['de']:.3f}/TB,scale={W}:{H}:flags=bicubic,setsar=1,format=yuv420p[clp{i}]")
@@ -330,9 +331,10 @@ def monta(proj, dados, plano, rd, esc):
     cor = plano.get("cor") or {}
     if cor.get("lut"):
         luts = {Path(i["arquivo"]).stem: i for i in catalogo("luts")}
-        lt = luts.get(cor["lut"])
+        from pecas_trocadas import COMO_TRAZER, nome_atual
+        lt = luts.get(nome_atual(cor["lut"], luts))
         if not lt:
-            sys.exit(f"✖ LUT \"{cor['lut']}\" não está no catalogo/luts.json do Banco-Premium")
+            sys.exit(f"✖ LUT \"{cor['lut']}\" não está no catalogo/luts.json do banco de mídia. {COMO_TRAZER}")
         if lt.get("nao_usar_em_celular") and not cor.get("log"):
             sys.exit(f"✖ a LUT \"{cor['lut']}\" é conversão de log; em vídeo de celular estraga a cor (\"log\": true força)")
         import shutil
@@ -341,7 +343,7 @@ def monta(proj, dados, plano, rd, esc):
         if f >= 0.999:
             fc.append(f"[{ult}]lut3d=file=lut.cube:interp=tetrahedral[vlut]")
         else:
-            fc.append(f"[{ult}]split[a][b];[b]lut3d=file=lut.cube:interp=tetrahedral[l];[a][l]blend=all_mode=normal:all_opacity={f:.3f}[vlut]")
+            fc.append(f"[{ult}]split[a][b];[b]lut3d=file=lut.cube:interp=tetrahedral[l];[a][l]blend=all_mode=normal:all_opacity={1 - f:.3f}[vlut]")   # a opacidade é a da 1ª entrada, o original
         ult = "vlut"
     if esc != 1:
         fc.append(f"[{ult}]scale={int(W * esc)}:{int(H * esc)}:flags=bicubic[vesc]")

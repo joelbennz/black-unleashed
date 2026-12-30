@@ -32,7 +32,7 @@ No navegador deste computador, entre nas duas contas e deixe as duas abertas:
 
 - Já extraiu o zip? Não tem problema: o Claude acha a pasta. No Windows, o "Extrair tudo" cria uma pasta por fora com o nome do zip; a pasta certa é a `BLACK-UNLEASHED` de dentro, a que tem o arquivo `CLAUDE.md`. O Claude confere isso sozinho.
 - Se a pasta ficar no Google Drive, no iCloud, no OneDrive ou no Dropbox, deixe-a como "disponível offline". O editor de vídeo precisa dos arquivos no computador.
-- [A CONFIRMAR: se nome de usuário do computador ou caminho de pasta com acento ou espaço atrapalha a instalação; não há nada sobre isso no produto publicado nem nos guias de instalação]
+- [A CONFIRMAR: se nome de usuário do computador ou caminho de pasta com acento ou espaço atrapalha a instalação]
 
 ## Passo 3 · Abra o terminal
 
@@ -146,7 +146,7 @@ Daqui em diante quem conduz é o Claude. Ele acha a pasta que você baixou, diz 
 | Baixa o BLACK UNLEASHED do GitHub para a pasta | Esperar. Leva alguns minutos, conforme a internet |
 | Pergunta o seu nome e cria a pasta de mídia ao lado do cofre | Responder o nome, uma vez |
 | Prepara o editor de vídeo, sem perguntar: baixa uns 400 MB e leva de 3 a 8 minutos | Esperar. É a parte mais demorada, e a tela pode ficar um tempo sem novidade. Não feche o terminal |
-| Baixa o banco de mídia essencial, uns 570 MB, com a sua conta do GitHub | Esperar. A tela mostra quanto já baixou. Não feche o terminal. Se a internet cair, é só continuar: ele retoma de onde parou |
+| Baixa o banco de mídia, cerca de 560 MB, com a sua conta do GitHub | Esperar. A tela mostra quanto já baixou. Não feche o terminal. Se a internet cair, é só continuar: ele retoma de onde parou |
 | Mostra a **Conferência final** | Ler a lista e a última linha |
 
 Nessa etapa, a instalação registra este computador para a sua conta. Ela envia a conta do GitHub, um código embaralhado do computador, o sistema e a versão. Nada mais.
@@ -175,7 +175,7 @@ No Windows sem Python, o Claude pede para fechar e abrir o terminal logo no come
 - Cada item da lista aparece como `ok`, `falta`, `aviso` ou `info`:
   - `falta` precisa ser resolvido. A seta embaixo do item diz o que fazer.
   - `aviso` não impede o uso. O esperado é o editor de vídeo e o banco de mídia aparecerem como `ok`. Se um deles vier como aviso, veja `08-video-tools-media-bank-twin-folder.md`.
-  - `info` é só informação (por exemplo, o banco premium, que é opcional).
+  - `info` é só informação (por exemplo, "Banco de mídia de uma versão anterior").
 - Existe uma pasta de mídia ao lado do cofre: `BLACK-UNLEASHED-Midia`.
 - Depois da lista, o Claude informa em que pasta o BLACK UNLEASHED ficou.
 
@@ -197,7 +197,7 @@ Próximo passo: `06-first-day.md`.
 ## Onde ficou cada coisa
 
 - **O cofre** (a pasta `BLACK-UNLEASHED`, no lugar que o Claude informou no fim da instalação): o Arquiteto, os 14 profissionais, as skills e os seus projetos. Só texto.
-- **A pasta de mídia** (`BLACK-UNLEASHED-Midia`, ao lado do cofre): vídeos e arquivos pesados, e o banco de mídia essencial, em `Bancos/Banco-Estudio` e `Bancos/Banco-Premium`. Veja `08-video-tools-media-bank-twin-folder.md`.
+- **A pasta de mídia** (`BLACK-UNLEASHED-Midia`, ao lado do cofre): vídeos e arquivos pesados, e o banco de mídia essencial, em `Bancos/Banco-Estudio`. Veja `08-video-tools-media-bank-twin-folder.md`.
 - **Na pasta do seu usuário:** `.black-unleashed`, com o registro do seu acesso, a anotação de onde a pasta ficou (`pasta.txt`), o download das atualizações e a cópia do que cada atualização trocou.
 - **As ferramentas** que a instalação precisou instalar ficam onde cada uma mora. O Claude diz quais são antes de instalar.
 
@@ -239,7 +239,7 @@ Algumas etapas ficam um tempo sem mostrar nada. Espere antes de fechar:
 - **Mac, janela "Ferramentas de Linha de Comando":** de 5 a 15 minutos.
 - **Download do BLACK UNLEASHED:** alguns minutos, conforme a internet.
 - **Preparo do editor de vídeo:** baixa uns 400 MB e leva de 3 a 8 minutos.
-- **Download do banco de mídia essencial:** uns 570 MB. A tela mostra quanto já baixou.
+- **Download do banco de mídia:** cerca de 560 MB. A tela mostra quanto já baixou.
 
 ### "A conta ainda não tem acesso"
 
@@ -310,7 +310,7 @@ Os problemas de instalação do Windows têm arquivo próprio: `05-windows-probl
 
 No computador novo, faça a instalação inteira: o registro de instalação é de cada computador.
 
-Pode instalar no seu outro computador, com a mesma conta do GitHub: é só repetir a instalação nele. Se a instalação disser que não pode ser feita naquele computador, fale com o suporte e informe a sua conta do GitHub.
+Pode instalar em até dois computadores, com a mesma conta do GitHub: os dois usam o mesmo acesso e a mesma licença, não são duas licenças. No segundo computador, é só repetir a instalação. Se a instalação disser que não pode ser feita naquele computador, fale com o suporte e informe a sua conta do GitHub.
 Mais sobre isso em `13-purchase-access-license-and-orquestrador.md`.
 
 ## Reinstalar ou consertar
@@ -334,7 +334,5 @@ Nunca mande senha, chave nem código de verificação. Suporte: blackunleashed.n
 Não para o trabalho do dia a dia: ele acontece no aplicativo do Claude, aba Code. O terminal volta em casos pontuais, como colar uma chave quando o Claude pedir (`10-keys-and-connections.md`).
 
 ---
-*v2.0 · terça 17/11/2027 · reescrito para a versão 10.1.4 do produto.*
-*v2.1 · terça 17/11/2027 · textos de assinatura, reembolso, outro computador e equipe aprovados pelo Reges; saem as marcas de pendente.*
-*v2.2 · quarta 18/11/2027 · atualizado para a versão 10.2.6 do produto: instalação aberta de qualquer lugar (o zip só se baixa, pedido de instalação novo, retomada colando o mesmo pedido), editor de vídeo e banco de mídia essencial na instalação, comando do `claude` no Windows e central de ajuda.*
-*v2.3 · quarta 02/12/2027 · sessão de suporte · entrada nova: correção que saiu numa versão nova não alcança quem parou antes de baixar o produto; saída manual primeiro, e o caminho de renomear a pasta só sem `_Sistema/manifesto.json` (receita do aie, 14:43).*
+
+*v2.4 · quinta 24/12/2027*

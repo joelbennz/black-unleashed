@@ -25,7 +25,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-ORIGEM = os.environ.get("AGENCY_UNLEASHED_SUPORTE") or "https://github.com/joelbennz/black-unleashed.git"   # a variável é só para teste
+ORIGEM = os.environ.get("BLACK_UNLEASHED_SUPORTE") or "https://github.com/joelbennz/black-unleashed.git"   # a variável é só para teste
 COFRE = Path(__file__).resolve().parents[4]
 COPIA = COFRE / "_Sistema" / "Suporte"
 ESPERA = 60          # segundos; a pessoa está esperando uma resposta
@@ -37,7 +37,7 @@ ERRO_REVOGACAO = re.compile(r"CRYPT_E_NO_REVOCATION_CHECK|CRYPT_E_REVOCATION_OFF
 
 
 def casa_base():
-    return Path(os.environ.get("AGENCY_UNLEASHED_HOME") or Path.home() / ".black-unleashed")
+    return Path(os.environ.get("BLACK_UNLEASHED_HOME") or Path.home() / ".black-unleashed")
 
 
 def _achar(nome):

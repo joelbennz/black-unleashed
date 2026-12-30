@@ -395,31 +395,32 @@ def posiciona(c, rostos, zooms, num):
 def midia_do_banco(c, rd):
     """Troca, na cena, nomes do banco por arquivos na pasta do render: "icone"/"troca_icone" (catálogo 3d, nome do arquivo
     sem extensão) viram caminho do PNG; "objeto" (catálogo objetos) vira uma sequência de quadros PNG com transparência
-    ({"pasta", "n", "fps"}), porque o render anda quadro a quadro e não toca vídeo; "efeito" (Banco-Premium, catálogo
+    ({"pasta", "n", "fps"}), porque o render anda quadro a quadro e não toca vídeo; "efeito" (catálogo
     efeitos) vira a sequência da janela ativa + mistura, quadro do corte e som casado."""
     from comum import catalogo
+    from pecas_trocadas import COMO_TRAZER, nome_atual
     idx = {}
 
     def item(nome, cat):
         if cat not in idx:
             idx[cat] = {}
-            for i in catalogo(cat):                   # Banco-Premium primeiro: no nome repetido, fica o premium
+            for i in catalogo(cat):                   # Banco-Premium (instalação antiga) vem primeiro: no nome repetido, fica o dele
                 idx[cat].setdefault(Path(i["arquivo"]).stem, i)
-        return idx[cat].get(nome)
+        return idx[cat].get(nome_atual(nome, idx[cat]))    # peça que saiu do banco: vale a que entrou no lugar
 
     def achar(nome, cat):
         i = item(nome, cat)
         if not i:
-            sys.exit(f"✖ \"{nome}\" não está no catálogo {cat} do banco")
+            sys.exit(f"✖ \"{nome}\" não está no catálogo {cat} do banco. {COMO_TRAZER}")
         return Path(i["caminho"])
 
     def efeito(nome, c):
-        """Efeito do Banco-Premium (catalogo/efeitos.json): quadros PNG só da janela com conteúdo, mais o que a peça
+        """Efeito do banco (catalogo/efeitos.json): quadros PNG só da janela com conteúdo, mais o que a peça
         precisa para encaixar: "mistura" (tela, sobreposição...), "corte_s" (quadro que vai em cima do corte ou da
         palavra, contado do início da janela) e o som casado."""
         e = item(nome, "efeitos")
         if not e:
-            sys.exit(f"✖ \"{nome}\" não está no catálogo de efeitos (Banco-Premium: catalogo/efeitos.json)")
+            sys.exit(f"✖ \"{nome}\" não está no catálogo de efeitos do banco de mídia (catalogo/efeitos.json). {COMO_TRAZER}")
         src = Path(e["caminho"])
         at = e.get("ativo") or {"de_s": 0, "ate_s": e.get("duracao_s") or 0}
         de, ate = at["de_s"], at["ate_s"] or e.get("duracao_s") or 0
@@ -507,9 +508,11 @@ def prepara(proj, plano, rascunho=False, nativo=False):
         shutil.copytree(AMBIENTE / "fontes", rd / "fontes")
 
     def midia(src):
+        from pecas_trocadas import arquivo_atual
         p = Path(src).expanduser()
         if not p.is_absolute():
             p = proj / p
+        p = Path(arquivo_atual(p))
         destino = rd / "midia" / p.name
         if not destino.exists():
             shutil.copy(p, destino)
@@ -710,19 +713,20 @@ def render(html, proj, modo, dados, plano):
 
 
 def cor_e_textura(video, cor, proj):
-    """Cor do vídeo inteiro depois do render (antes do portão): LUT do Banco-Premium e textura real (grão/poeira).
-    Plano: "cor": {"lut": "dune-suave", "forca": 1.0, "textura": "grao-35mm-v-01", "textura_forca": 0.35}
+    """Cor do vídeo inteiro depois do render (antes do portão): LUT do banco e textura (grão/poeira).
+    Plano: "cor": {"lut": "areia-quente-suave", "forca": 1.0, "textura": "grao-fino", "textura_forca": 0.35}
     (tudo opcional). LUT do grupo "log" só com "log": true (estraga vídeo de celular). O som é copiado sem mexer."""
     from comum import catalogo
+    from pecas_trocadas import COMO_TRAZER, nome_atual
     luts = {Path(i["arquivo"]).stem: i for i in catalogo("luts")}
     efs = {Path(i["arquivo"]).stem: i for i in catalogo("efeitos") if i["tipo"] == "textura"}
     md = proj / "render" / "midia"
     md.mkdir(parents=True, exist_ok=True)
     ins, fc, ult = ["-i", str(video)], ["[0:v]format=gbrp[v0]"], "v0"
     if cor.get("lut"):
-        lt = luts.get(cor["lut"])
+        lt = luts.get(nome_atual(cor["lut"], luts))
         if not lt:
-            sys.exit(f"✖ LUT \"{cor['lut']}\" não está no catalogo/luts.json do Banco-Premium")
+            sys.exit(f"✖ LUT \"{cor['lut']}\" não está no catalogo/luts.json do banco de mídia. {COMO_TRAZER}")
         if lt.get("nao_usar_em_celular") and not cor.get("log"):
             sys.exit(f"✖ a LUT \"{cor['lut']}\" é conversão de log de câmera; em vídeo de celular estraga a cor (\"log\": true força)")
         shutil.copy(lt["caminho"], md / "lut.cube")         # caminho sem espaço nem dois-pontos para o filtro
@@ -730,17 +734,17 @@ def cor_e_textura(video, cor, proj):
         if f >= 0.999:
             fc.append(f"[{ult}]lut3d=file=lut.cube:interp=tetrahedral[v1]")
         else:
-            fc.append(f"[{ult}]split[a][b];[b]lut3d=file=lut.cube:interp=tetrahedral[l];[a][l]blend=all_mode=normal:all_opacity={f:.3f}[v1]")
+            fc.append(f"[{ult}]split[a][b];[b]lut3d=file=lut.cube:interp=tetrahedral[l];[a][l]blend=all_mode=normal:all_opacity={1 - f:.3f}[v1]")   # a opacidade é a da 1ª entrada, o original
         ult = "v1"
     if cor.get("textura"):
-        tx = efs.get(cor["textura"])
-        if not tx and not efs:        # banco sem nenhuma textura (banco essencial): o vídeo sai sem ela
-            print(f"aviso: este banco de mídia não traz texturas; o vídeo sai sem a textura \"{cor['textura']}\" (elas vêm nos pacotes maiores)")
+        tx = efs.get(nome_atual(cor["textura"], efs))
+        if not tx and not efs:        # banco de versão anterior, sem nenhuma textura: o vídeo sai sem ela
+            print(f"aviso: este banco de mídia não traz texturas; o vídeo sai sem a textura \"{cor['textura']}\". {COMO_TRAZER}")
             cor = {k: v for k, v in cor.items() if k != "textura"}
     if cor.get("textura"):
-        tx = efs.get(cor["textura"])
+        tx = efs.get(nome_atual(cor["textura"], efs))
         if not tx:
-            sys.exit(f"✖ textura \"{cor['textura']}\" não está no catalogo/efeitos.json (tipo textura)")
+            sys.exit(f"✖ textura \"{cor['textura']}\" não está no catalogo/efeitos.json (tipo textura). {COMO_TRAZER}")
         ins += ["-stream_loop", "-1", "-i", tx["caminho"]]
         modo = {"overlay": "overlay", "screen": "screen"}.get(tx.get("mistura"), "overlay")
         fc.append(f"[1:v]scale=1080:1920,fps=30,format=gbrp[g];[{ult}][g]blend=all_mode={modo}:all_opacity={float(cor.get('textura_forca', 0.35)):.3f}:shortest=1[v2]")

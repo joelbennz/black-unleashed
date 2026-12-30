@@ -18,7 +18,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
-import { pastaMidia } from './catalogo_local.mjs';
+import { pastaMidia, pecaNova } from './catalogo_local.mjs';
 
 export const API = 'https://api.github.com';
 export const ARQ_INDICE = join(dirname(fileURLToPath(import.meta.url)), '..', 'pecas_github.json');
@@ -225,7 +225,9 @@ export async function baixarPecas(chaves, opt = {}) {
   const out = new Map();
   const pendentes = [];
   for (const bruta of [...new Set(chaves)]) {
-    const chave = chaveDaPeca(bruta);
+    let chave = chaveDaPeca(bruta);
+    const nova = chave && pecaNova(chave);
+    if (nova && !existsSync(destinoDaPeca(raiz, chave) || '')) chave = nova;   // peça que saiu do banco: baixa a que entrou no lugar
     if (!chave) { out.set(bruta, { ok: false, motivo: 'Caminho de peça inválido; nada foi baixado.' }); continue; }
     const dest = destinoDaPeca(raiz, chave);
     if (!dest) { out.set(bruta, { ok: false, motivo: 'Caminho de peça inválido; nada foi baixado.' }); continue; }

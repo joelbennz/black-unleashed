@@ -100,7 +100,7 @@ BLACK UNLEASHED\
 | Conteúdo orgânico | "Calendário e roteiros" | `4-Entregas/Conteudo/` |
 | Tráfego | "Campanha pausada" | `3-Estrategia/Funis/` ou `4-Entregas/` |
 | Resultados | "Lê os números" | `5-Resultados/` + Oráculo |
-| Nova skill | "Avalia esta skill" | `Mestre de Skills` |
+| Nova skill | "Avalia esta skill" | `Gestão de Skills` |
 
 ## 4. Onde estão as regras
 

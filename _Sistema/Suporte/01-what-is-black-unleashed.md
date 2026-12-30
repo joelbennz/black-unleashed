@@ -13,7 +13,7 @@ Você escreve o que precisa (uma página de vendas, um anúncio, um vídeo, uma 
 |---|---|
 | "Qual é o site do BLACK UNLEASHED onde eu coloco minha senha e vejo os meus agentes?" | Não existe esse site. A agência mora no seu computador. Você fala com ela no aplicativo do Claude, na aba **Code**, com a pasta do BLACK UNLEASHED escolhida. A aba Chat, a conversa normal, não enxerga a pasta. |
 | "Dá para usar pelo celular?" | A instalação e o trabalho são no computador. Existe um bônus opcional, o Arquiteto no aplicativo do Claude, que só conversa e monta o plano: ele não lê a sua pasta nem chama os profissionais. |
-| "Funciona no Linux?" | O BLACK UNLEASHED foi feito para Mac (macOS 13 ou mais novo) e para Windows 10 ou 11. No Linux já há pessoas usando: quem quiser pode instalar e, se aparecer algum problema, é só falar com o suporte, que acompanha. |
+| "Funciona no Linux?" | O BLACK UNLEASHED foi feito para Mac (macOS 13 ou mais novo) e para Windows 10 ou 11. No Linux já temos clientes usando, e fizemos ajustes para ele funcionar lá: quem quiser pode usar. Se tiver alguma dificuldade no Linux, entre em contato com o suporte e peça para falar com o Reges. |
 | "Preciso pagar o Claude?" | Sim. É obrigatório ter uma conta do Claude com plano pago (Pro ou acima). Ela não vem junto com o BLACK UNLEASHED. Detalhes em `02-before-you-start.md`. |
 | "Preciso saber programar?" | Não. Há um momento em que você usa a janela de comandos (o terminal), na instalação, guiado por aula. Depois disso, o trabalho é no aplicativo. |
 | "O Orquestrador vem junto?" | É um produto à parte. Quem tem instala pedindo "instala o Orquestrador"; compra e acesso são do suporte humano. Veja `13-purchase-access-license-and-orquestrador.md`. |
@@ -65,7 +65,7 @@ Detalhes do dia a dia em `07-daily-use-brand-and-project.md`.
 5. **Baixar o `BLACK-UNLEASHED.zip`** na área de membros. É só baixar: não precisa descompactar nem escolher pasta. Veja `03-install-step-by-step.md`.
 6. **Uma vez, no terminal, aberto em qualquer lugar:** colar os comandos do seu sistema, um de cada vez, e depois o pedido de instalação. O Claude acha a pasta que você baixou (ou o zip, e extrai), combina com você onde ela fica, instala o que falta, conduz o login do GitHub no navegador, confere o seu acesso, baixa o BLACK UNLEASHED, cria a pasta de mídia, prepara o editor de vídeo, baixa o banco de mídia essencial e mostra a conferência final. Veja `03-install-step-by-step.md`. O passo a passo, com os comandos prontos para copiar, também está na central de ajuda: https://blackunleashed.nexacosintelligence.com.
 7. **Trabalhar no aplicativo do Claude**, aba Code, com a pasta escolhida. Veja `06-first-day.md` e `07-daily-use-brand-and-project.md`.
-8. **Atualizações:** o Claude confere uma vez por semana se há versão nova e avisa em uma linha. Você também pode perguntar "tem atualização?". A versão nova só entra com o seu ok, e dá para desfazer. Veja `09-updates-and-right-of-use.md`.
+8. **Atualizações:** quando há versão nova, o Claude pergunta se você quer atualizar, no máximo uma vez por dia. Você também pode perguntar "tem atualização?". A versão nova só entra com o seu ok, e dá para desfazer. Veja `09-updates-and-right-of-use.md`.
 
 ## Em que idiomas estão as aulas e o material
 
@@ -80,7 +80,5 @@ As aulas e o material do BLACK UNLEASHED e do Orquestrador estão em **portuguê
 Quem instalou as versões anteriores segue um caminho próprio. Veja `11-old-install-and-migration.md`.
 
 ---
-*v2.0 · terça 17/11/2027 · reescrito para a versão 10.1.4 do produto.*
-*v2.1 · quarta 18/11/2027 · atualizado para a versão 10.2.6 do produto: o zip só se baixa, o terminal abre em qualquer lugar, e a instalação prepara o editor de vídeo e baixa o banco de mídia essencial.*
-*v2.2 · sábado 28/11/2027 · idiomas: aulas dubladas e material do BLACK UNLEASHED e do Orquestrador em português, espanhol, italiano e inglês (Reges).*
-*v2.3 · quarta 16/12/2027 · aie · Linux: quem quiser pode instalar e o suporte acompanha (decisão do Reges, 15/12/2027).*
+
+*v2.6 · sábado 26/12/2027*

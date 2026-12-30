@@ -1,0 +1,21 @@
+{
+ "size": [1080, 1920], "fps": 24, "end": "fim",
+ "marks": {"ouro": 2.4, "marmore": 3.6, "camadas": 5.0, "volta": 8.6, "fim": 10.0},
+ "shots": [
+  {"name": "produto", "frames": "render/product_studio/final", "at": 0, "first": 1},
+  {"name": "camadas", "frames": "render/exploded_view/final", "at": "camadas", "first": 1, "fade": 0.2}
+ ],
+ "color": "#2F7D6B",
+ "text": [
+  {"say": "OURO", "in": "ouro", "out": "marmore-0.05", "y": 1400},
+  {"say": "MÁRMORE", "in": "marmore", "out": "camadas-0.2", "y": 1400},
+  {"say": "Quero o meu", "in": "volta", "out": "fim", "y": 1330, "size": 64, "style": "button"}
+ ],
+ "score": {
+  "mood": "cinema", "key": "D", "bpm": 100, "land": "camadas",
+  "parts": [[0, "calm"], ["ouro", "warm"], ["camadas", "drive"], ["volta", "calm"]],
+  "hits": [["ouro", 0.6], ["camadas", 0.9]],
+  "gaps": [["camadas-0.35", 0.35]],
+  "fx": [["whoosh", 0.4, 0.5, 1], ["metal", "ouro", 0.5], ["stone", "marmore", 0.6], ["rise", "camadas-0.35", 0.6, 1.4], ["clock", "camadas+0.4", 0.4, 3], ["click", "volta", 0.8]]
+ }
+}

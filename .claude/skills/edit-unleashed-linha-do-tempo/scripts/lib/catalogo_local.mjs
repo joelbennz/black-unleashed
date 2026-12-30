@@ -3,8 +3,9 @@
 // Devolve objetos no mesmo formato que o motor/ciclo/gerador já liam de `cardapio.py busca`:
 //   { codigo, nome, categoria, onde, arquivos, trecho_s, status, [erro, parecidos] }
 // Nada daqui lê pasta de terceiros: `previa_arquivo` do aliases.json nunca vira clip_demo (aponta para módulo Studio/21st).
-// Item cujo arquivo é de um banco que o aluno não instalou (ex.: Banco-Premium na Básica) volta com `erro` explicando.
+// Item cujo arquivo é de um banco que o aluno não instalou (ex.: peça nova num banco de versão anterior) volta com `erro` explicando.
 import { readFileSync, existsSync, readdirSync, statSync, realpathSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname, resolve, isAbsolute } from 'node:path';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +25,32 @@ export function raizDoCofre(inicio = AQUI) {
 
 const TIPOS_BANCO = new Set(['lut', 'textura', 'moldura', 'overlay', 'transicao', 'trilha', 'som', 'icone-3d', 'icone-traco']);
 const EXT_FONTE = /\.(ttf|otf|woff2)$/i;
+
+// Peças que saíram do banco -> a que entrou no lugar (a mesma tabela que o estudio-video/scripts/pecas_trocadas.py lê).
+// Projeto que cita a peça antiga pelo caminho recebe a nova; enquanto a antiga existir no disco, o caminho dela vale. Pelo código, já vale a nova.
+export const TROCAS_PADRAO = join(AQUI, '..', '..', '..', 'estudio-video', 'base', 'pecas-trocadas.json');
+let _trocas = null;
+function trocas(arq) {
+  if (!_trocas || _trocas.arq !== arq) {
+    let t = {}, fichas = {}; try { ({ trocas: t = {}, novas: fichas = {} } = JSON.parse(readFileSync(arq, 'utf8'))); } catch { }
+    _trocas = { arq, t, fichas, novas: new Set(Object.values(t).map((x) => x.novo)) };
+  }
+  return _trocas;
+}
+export function pecaNova(chave, arq = TROCAS_PADRAO) {
+  const { t } = trocas(arq);
+  return Object.hasOwn(t, chave) ? t[chave].novo : null;
+}
+// o arquivo instalado é uma versão anterior, nossa, de uma peça refeita com o mesmo nome? (a pessoa ainda não fez a troca do banco)
+export function versaoDeAntes(caminho, arq = TROCAS_PADRAO) {
+  const m = /[\\/](Banco-(?:Estudio|Premium))[\\/](.+)$/.exec(caminho), antes = m && trocas(arq).fichas[`${m[1]}/${m[2].replace(/\\/g, '/')}`]?.antes;
+  if (!antes) return false;
+  try { const s = createHash('sha256').update(readFileSync(caminho)).digest('hex'); return antes.some((v) => v.sha256 === s); } catch { return false; }
+}
+const semExt = (rel) => rel.split('/').pop().replace(/\.[^.]+$/, '');
+// código de peça que saiu: na tela vale o nome da que entrou
+const ajusteDaTroca = (id, rel) => { const n = rel.replace(/^05-Midia\//, ''); return (Object.entries(trocas(TROCAS_PADRAO).t).find(([a, x]) => x.ajuste && x.novo === n && semExt(a) === id) || [])[1]?.ajuste; };
+const nomeDaTroca = (id, rel) => { const n = semExt(rel); return !id.endsWith(n) && trocas(TROCAS_PADRAO).novas.has(rel.replace(/^05-Midia\//, '')) ? nomeDoId(n) : null; };
 
 let _cache = null;
 function carrega(arq) {
@@ -58,7 +85,13 @@ export function pastaGemea(raiz) {
 }
 export function fisico(raiz, rel) {
   if (!rel) return '';
-  if (isAbsolute(rel)) return rel;
+  if (isAbsolute(rel)) {   // caminho completo guardado num projeto: se a peça saiu do banco, a que entrou no lugar, na mesma pasta de bancos
+    const m = existsSync(rel) ? null : rel.match(/^(.*[\\/])(Banco-[A-Za-z]+[\\/].+)$/);
+    const novo = m && pecaNova(m[2].replace(/\\/g, '/'));
+    if (!novo) return rel;
+    const aqui = join(m[1], novo), acima = join(m[1], '..', novo);   // pasta de nível só com o Banco-Premium: a nova fica no banco principal, acima
+    return /[\\/]Banco-[A-Za-z]+[\\/]$/.test(m[1]) && !existsSync(aqui) && existsSync(acima) ? acima : aqui;
+  }
   const r = rel.replace(/\\/g, '/');
   if (r === '05-Midia' || r.startsWith('05-Midia/')) {
     const midia = pastaMidia(raiz), resto = r.slice(9);
@@ -66,7 +99,10 @@ export function fisico(raiz, rel) {
     const cands = banco ? [join(midia, 'Bancos', resto), join(midia, resto)] : [join(midia, resto)];
     try { for (const e of readdirSync(join(midia, 'Bancos'), { withFileTypes: true })) if (e.isDirectory() && /^Banco-/.test(e.name)) cands.push(join(midia, 'Bancos', e.name, resto)); } catch { }
     try { for (const e of readdirSync(midia, { withFileTypes: true })) if (e.isDirectory() && /^Banco-/.test(e.name)) cands.push(join(midia, e.name, resto)); } catch { }
-    return cands.find((c) => existsSync(c)) || cands[0];
+    const achado = cands.find((c) => existsSync(c));
+    if (achado) return achado;
+    const novo = banco ? pecaNova(resto) : null;
+    return novo ? fisico(raiz, `05-Midia/${novo}`) : cands[0];
   }
   const noCofre = join(raiz, r);
   if (existsSync(noCofre)) return noCofre;
@@ -97,6 +133,9 @@ export function buscarUm(codigo, { raiz = raizDoCofre() || process.cwd(), aliase
   // 1) banco de mídia (lut, textura, moldura, overlay, transição, trilha, som, ícones): arquivo no banco instalado do aluno
   if (sec && (TIPOS_BANCO.has(tipo) || !it)) {
     r.onde = abs(raiz, sec[1]);
+    r.nome = nomeDaTroca(idDe(codigo), sec[1]) || r.nome;
+    const aj = tipo === 'trilha' ? ajusteDaTroca(idDe(codigo), sec[1]) : null;   // trilha que entrou no lugar de outra: começa onde engrena, no volume da antiga
+    if (aj) r.ajuste = aj;
     if (sec[3]) r.mistura = sec[3];
     if (sec[4]) r.som_casado = abs(raiz, sec[4]);
     r.banco = sec[1].split('/').slice(0, 2).join('/');

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-campo="titulo_pagina">Lucro Sob Medida · Evento online e gratuito para marceneiros</title>
+    <meta name="robots" content="noindex">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Captura de evento (4 aulas, oficina escura)
+   Página de captura escura, em marrom quase preto com laranja queimado, para evento online gratuito de 4 dias:
+   barra com contador, topo com formulário, para quem é, as 4 aulas,
+   professor em faixa clara com canto cortado, chamada final e rodapé.
+
+   Tokens:      cores (laranja = cor_principal; marrons do fundo; areia e azul-claro do degradê), fontes (Space Grotesk
+                em tudo, Anton na marca do evento), escala de texto, espaçamento, raios, sombras, movimento
+   Componentes: .botao, .botao--pulsa, .marca-evento, .info-evento, .contador, .contador--claro, .campo, .formulario,
+                .card-publico, .card-publico--nota, .card-aula,
+                .selo (número da aula), .selo--vivo, .etiqueta (dia e horário), .destaque, .degrade
+   Seções:      .barra, .hero, .publico, .programacao, .professor, .chamada, .rodape
+   Animações:   entrada desfocada ao chegar na tela ([data-entrada], [data-entrada-grupo]), pulso do botão final
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores · o aluno troca cor_principal */
+    --cor-principal: #f05626;                 /* data-campo="cor_principal": botões, ícones, destaques, contador */
+    --cor-principal-clara: color-mix(in srgb, var(--cor-principal) 80%, #fff);     /* borda do botão */
+    --cor-sobre-principal: #fff;
+
+    --cor-fundo: #130f0d;                     /* fundo da página */
+    --cor-bloco: #232120;                     /* bloco "para quem é" */
+    --cor-bloco-claro: #302e2d;               /* começo do degradê dos cards */
+    --cor-barra: #312823;                     /* fim do degradê da barra do topo */
+    --cor-campo: #2f2b29;
+    --cor-nota: #000;                         /* card "nota" */
+
+    --cor-areia: #ecdacc;                     /* degradê claro: faixa do professor, selos, destaques */
+    --cor-nevoa: #bdced7;
+    --degrade-claro: linear-gradient(333deg, var(--cor-areia), var(--cor-nevoa));
+
+    --cor-titulo: #fff;
+    --cor-texto: #f2f2f2;
+    --cor-texto-suave: #b9a48f;               /* rodapé */
+    --cor-placeholder: #cbc3be;
+    --cor-tinta: #1c1411;                     /* texto sobre a faixa clara */
+    --cor-tinta-titulo: #51301e;              /* título sobre a faixa clara */
+
+    --cor-borda: #4b4743;
+    --cor-borda-terra: #99735869;             /* divisórias */
+    --cor-sim: #45b233;                       /* ícone de "é para você" */
+    --cor-nao: #ff3b3b;                       /* ícone da nota */
+
+    /* Fontes */
+    --fonte-titulo: "Space Grotesk", system-ui, sans-serif;
+    --fonte-texto: "Space Grotesk", system-ui, sans-serif;
+    --fonte-marca: "Anton", Impact, sans-serif;
+
+    /* Tamanhos de texto (celular → computador) */
+    --fs-h1:       clamp(1.875rem, 1.45rem + 1.8vw, 3rem);      /* 30 → 48   título do topo */
+    --fs-h2:       clamp(1.625rem, 1.4rem + 0.9vw, 2.2rem);     /* 26 → 35   título de seção */
+    --fs-data:     clamp(1.875rem, 1.7rem + 0.5vw, 2.125rem);   /* 30 → 34   data da aula */
+    --fs-lead:     clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);     /* 17 → 20   apoio do topo */
+    --fs-card:     clamp(1.25rem, 1.2rem + 0.2vw, 1.375rem);    /* 20 → 22   título da aula */
+    --fs-corpo:    clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);    /* 16 → 17   texto corrido, botões, campos */
+    --fs-pequeno:  0.875rem;                                    /* 14        selos, etiquetas, rodapé */
+    --fs-marca:    clamp(2.75rem, 2.4rem + 1.3vw, 3.5rem);      /* 44 → 56   nome na marca do evento */
+    --fs-contador: 1.625rem;                                    /* 26        contador da faixa clara */
+
+    --lh-titulo: 1.2;
+    --lh-corpo: 1.55;
+    --ls-titulo: -0.02em;
+    --ls-aberto: 0.35em;                                        /* "Faltam" */
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+    --esp-8: 4rem;     /* 64 */
+
+    --secao-y: clamp(4rem, 2.8rem + 3vw, 5.5rem);    /* 64 → 88: em cima e embaixo de cada seção */
+    --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);     /* 16 → 48: margem lateral */
+    --container: 90rem;                              /* 1440 */
+    --coluna-form: 31rem;                            /* 496: coluna do topo no computador */
+    --sobreposicao: 4rem;                            /* o bloco "para quem é" sobe em cima do topo */
+    --canto-cortado: clamp(2rem, 5vw, 5rem);         /* corte diagonal da faixa do professor */
+
+    /* Raios */
+    --raio: 6px;              /* campos, botões, cards, capas */
+    --raio-bloco: 10px;
+    --raio-total: 999px;
+
+    /* Sombras */
+    --sombra-botao: 0 14px 30px -14px color-mix(in srgb, var(--cor-principal) 80%, transparent);
+
+    /* Granulado por cima da página */
+    --granulado: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-entrada: 700ms;
+    --dur-pulso: 2s;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 2.5rem;
+    --desfoque: 8px;
+
+    --botao-altura: 4rem;     /* 64 */
+    --campo-altura: 3.25rem;  /* 52 */
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; scrollbar-color: var(--cor-principal) var(--cor-fundo); }
+body {
+    margin: 0;
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+body::after { content: ""; position: fixed; z-index: 10; inset: 0; background: var(--granulado); opacity: 0.07; pointer-events: none; }
+h1, h2, h3, p, ol, ul, fieldset { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+h1, h2, h3 { color: var(--cor-titulo); font-family: var(--fonte-titulo); font-weight: 700; line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); text-wrap: balance; }
+[hidden] { display: none !important; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 3px; }
+
+.secao { position: relative; padding-block: var(--secao-y); }
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+.destaque { color: var(--cor-principal); }
+.degrade { background: linear-gradient(90deg, var(--cor-areia), var(--cor-nevoa)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Botão (usado no formulário, em "para quem é" e na chamada final) --- */
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--esp-2);
+    min-height: var(--botao-altura);
+    padding: var(--esp-3) clamp(1rem, 0.25rem + 3.2vw, 3rem);
+    border: 1px solid var(--cor-principal-clara);
+    border-radius: var(--raio);
+    background: var(--cor-principal);
+    box-shadow: var(--sombra-botao);
+    color: var(--cor-sobre-principal);
+    font: 700 var(--fs-corpo)/1.25 var(--fonte-texto);
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform var(--dur-rapida) var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.botao:hover { background: var(--cor-titulo); color: var(--cor-tinta); }
+.botao:active { transform: scale(0.98); }
+.botao--largo { width: 100%; padding-inline: var(--esp-4); }
+.botao--pulsa { animation: pulso var(--dur-pulso) infinite; }
+.botao--pulsa:hover { animation: none; }
+
+/* --- Marca do evento, em texto (usada no topo e na chamada final) --- */
+.marca-evento { display: inline-grid; color: var(--cor-titulo); text-transform: uppercase; }
+.marca-evento__linha { font-size: var(--fs-pequeno); font-weight: 600; line-height: 1.7; }
+.marca-evento__nome {
+    padding-block: var(--esp-1);
+    border-block: 3px solid currentColor;
+    font: 400 var(--fs-marca)/1.12 var(--fonte-marca);
+    white-space: nowrap;
+}
+.marca-evento__nome em { color: var(--cor-areia); font-style: normal; }
+
+/* --- Informações do evento (usadas no topo e na chamada final) --- */
+.info-evento {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2) var(--esp-5);
+    width: 100%;
+    padding-block: var(--esp-3);
+    border-block: 1px solid var(--cor-borda-terra);
+    color: var(--cor-titulo);
+    font-size: var(--fs-pequeno);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.info-evento li { display: inline-flex; align-items: center; gap: var(--esp-2); }
+.info-evento svg { width: 1.25rem; height: 1.25rem; flex: none; color: var(--cor-principal); }
+
+/* --- Contador regressivo (usado na barra do topo e na faixa do professor) --- */
+.contador { display: inline-flex; gap: var(--esp-2); color: var(--cor-areia); font-weight: 700; font-variant-numeric: tabular-nums; text-transform: uppercase; white-space: nowrap; }
+.contador--claro { align-items: baseline; color: var(--cor-tinta); }
+.contador--claro b { color: var(--cor-principal); font-size: var(--fs-contador); line-height: 1; }
+
+/* --- Campos (usados no formulário) --- */
+.campo {
+    width: 100%;
+    min-height: var(--campo-altura);
+    padding: var(--esp-3) var(--esp-4);
+    border: 1px solid transparent;
+    border-radius: var(--raio);
+    background-color: var(--cor-campo);
+    color: var(--cor-titulo);
+    font: 400 var(--fs-corpo)/1.4 var(--fonte-texto);
+    transition: border-color var(--dur) var(--ease);
+}
+.campo::placeholder { color: var(--cor-placeholder); opacity: 1; }
+.campo:focus { outline: 2px solid var(--cor-principal); outline-offset: 0; border-color: var(--cor-principal); }
+
+/* --- Formulário: e-mail e WhatsApp (usado no topo) --- */
+.formulario { display: grid; gap: var(--esp-3); width: 100%; }
+.formulario__rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.formulario__retorno { color: var(--cor-areia); font-weight: 600; }
+.formulario__retorno:empty { display: none; }
+
+/* --- Card de público (usado em "para quem é") --- */
+.card-publico { display: flex; gap: var(--esp-3); padding: var(--esp-4); border-radius: var(--raio); background: linear-gradient(163deg, var(--cor-bloco-claro), transparent); }
+.card-publico svg { width: 1.25rem; height: 1.25rem; flex: none; margin-top: 0.2em; color: var(--cor-sim); }
+.card-publico--nota { background: var(--cor-nota); }
+.card-publico--nota svg { width: 2rem; height: 2rem; color: var(--cor-nao); }
+
+/* --- Selos: número da aula e "ao vivo" (usados nas aulas) --- */
+.selo { padding: 0.2rem 1.25rem 0.2rem 0.7rem; border: 1px solid var(--cor-areia); border-radius: var(--raio-total); background: var(--degrade-claro); color: var(--cor-tinta); font-size: var(--fs-pequeno); font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.selo--vivo { margin-left: -0.85rem; padding-right: 0.7rem; border-color: var(--cor-principal); background: var(--cor-tinta); color: var(--cor-titulo); }
+
+/* --- Etiqueta "dia às horário" (usada nas aulas) --- */
+.etiqueta { justify-self: start; align-self: end; padding: 0.3rem 0.8rem; border: 1px dotted var(--cor-borda-terra); border-radius: var(--raio-total); background: linear-gradient(146deg, #99735812, #9973584d); color: var(--cor-areia); font-size: var(--fs-pequeno); font-weight: 700; text-transform: uppercase; }
+
+/* --- Card da aula (usado na programação) --- */
+.card-aula { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--esp-4); border-radius: var(--raio); }
+.card-aula__capa { overflow: hidden; border-radius: var(--raio); }
+.card-aula__capa img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform var(--dur-entrada) var(--ease); }
+.card-aula:hover .card-aula__capa img { transform: scale(1.05); }
+.card-aula__topo { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-1) 0; padding-bottom: var(--esp-4); border-bottom: 1px solid var(--cor-tinta-titulo); }
+.card-aula__data { margin-right: auto; padding-right: var(--esp-2); color: var(--cor-titulo); font-size: var(--fs-data); font-weight: 700; line-height: 1; white-space: nowrap; }
+.card-aula__texto { display: grid; align-content: start; gap: var(--esp-2); }
+.card-aula__titulo { font-size: var(--fs-card); }
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Barra do topo --- */
+.barra { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--esp-4); padding: var(--esp-2) var(--gutter); background: linear-gradient(135deg, #1d1816, var(--cor-barra)); font-size: var(--fs-pequeno); text-transform: uppercase; }
+
+/* --- Hero (celular: imagem em cima, texto embaixo; computador: texto à esquerda, imagem ao fundo) --- */
+.hero { isolation: isolate; padding-block: 0 calc(var(--sobreposicao) + var(--esp-7)); }
+.hero__fundo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+.hero__conteudo { position: relative; display: grid; justify-items: start; gap: var(--esp-5); margin-top: -3.5rem; }
+.hero__titulo { font-size: var(--fs-h1); }
+.hero__subtitulo { font-size: var(--fs-lead); }
+.hero__orientacao { margin-bottom: calc(var(--esp-3) * -1); font-size: var(--fs-pequeno); }
+
+/* --- Para quem é (bloco que sobe em cima do topo) --- */
+.publico { z-index: 1; padding-top: 0; }
+.publico__bloco { display: grid; justify-items: center; gap: var(--esp-6); margin-top: calc(var(--sobreposicao) * -1); padding: var(--esp-6) var(--esp-4); border: 1px solid var(--cor-borda); border-radius: var(--raio-bloco); background: var(--cor-bloco); }
+.publico__titulo { font-size: var(--fs-h2); text-align: center; text-transform: uppercase; }
+.publico__grade { display: grid; gap: var(--esp-4); width: 100%; }
+
+/* --- Programação --- */
+.programacao { padding-top: 0; }
+.programacao__titulo { padding-bottom: var(--esp-5); border-bottom: 1px solid var(--cor-borda-terra); font-size: var(--fs-h2); font-weight: 400; text-align: center; }
+.programacao__grade { display: grid; gap: var(--esp-7) var(--esp-5); padding-top: var(--esp-6); }
+
+/* --- Professor (faixa clara com o canto de baixo cortado) --- */
+.professor {
+    display: grid;
+    background: var(--degrade-claro);
+    color: var(--cor-tinta);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--canto-cortado)), calc(100% - var(--canto-cortado)) 100%, 0 100%);
+}
+.professor__foto img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 15%; }
+.professor__texto { display: grid; align-content: center; gap: var(--esp-5); max-width: 44rem; padding: var(--esp-7) var(--gutter) calc(var(--esp-7) + var(--canto-cortado)); }
+.professor__chamada { margin-bottom: calc(var(--esp-4) * -1); color: var(--cor-tinta-titulo); font-weight: 600; text-transform: uppercase; }
+.professor__nome { color: var(--cor-tinta-titulo); font-size: var(--fs-h2); text-transform: uppercase; }
+.professor__bio { display: grid; gap: var(--esp-4); }
+.professor__contador { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--esp-2) var(--esp-4); }
+.professor__faltam { font-weight: 700; letter-spacing: var(--ls-aberto); text-transform: uppercase; }
+
+/* --- Chamada final --- */
+.chamada { isolation: isolate; display: grid; align-items: center; min-height: 34rem; }
+.chamada__fundo { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.chamada__conteudo { display: grid; justify-items: center; gap: var(--esp-6); }
+.chamada .info-evento { justify-content: center; max-width: 33rem; }
+
+/* --- Rodapé --- */
+.rodape { display: grid; justify-items: center; gap: var(--esp-2); padding: var(--esp-6) var(--gutter); border-top: 1px solid #5a3c2f; color: var(--cor-texto-suave); font-size: var(--fs-pequeno); text-align: center; }
+.rodape__marca { font-size: var(--fs-card); font-weight: 700; }
+
+/* --- Telas médias --- */
+@media (min-width: 640px) {
+    .publico__grade, .programacao__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .publico__bloco { padding: var(--esp-6); }
+    .hero__fundo img { aspect-ratio: 16 / 10; object-position: center 30%; }
+    .hero__conteudo { max-width: calc(40rem + var(--gutter) * 2); margin-top: -5rem; }
+}
+
+@media (min-width: 900px) {
+    .professor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .professor__foto { position: relative; }
+    .professor__foto img { position: absolute; inset: 0; aspect-ratio: auto; }
+    .professor__texto { min-height: 40rem; padding: var(--esp-8) var(--gutter) var(--esp-8) var(--esp-8); }
+}
+
+/* --- Computador --- */
+@media (min-width: 1200px) {
+    .hero { padding-top: var(--esp-7); padding-bottom: calc(var(--sobreposicao) + var(--esp-8)); }
+    .hero__fundo { position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(48rem, 50vw, 72rem); max-height: 100%; }
+    .hero__fundo img { height: 100%; aspect-ratio: auto; object-position: right top; -webkit-mask-image: linear-gradient(#000 75%, transparent); mask-image: linear-gradient(#000 75%, transparent); }
+    .hero__conteudo { max-width: calc(var(--container) + var(--gutter) * 2); margin-top: 0; grid-template-columns: minmax(0, var(--coluna-form)); }
+    .publico__grade, .programacao__grade { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .professor__texto { min-height: 46rem; }
+}
+
+/* --- Telas largas: a foto do topo desce até o fim do formulário --- */
+@media (min-width: 1400px) {
+    .hero__fundo { height: clamp(58rem, 56vw, 76rem); }
+}
+
+/* ==================== 5. ANIMAÇÕES E MOVIMENTO REDUZIDO ==================== */
+@keyframes pulso {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cor-principal) 60%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 1.25rem transparent; }
+}
+.js :is([data-entrada], [data-entrada-grupo] > *) {
+    opacity: 0;
+    filter: blur(var(--desfoque));
+    transform: translateY(var(--deslocamento));
+    transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+    transition-delay: var(--atraso, 0ms);
+}
+.js :is([data-entrada], [data-entrada-grupo] > *).entrou { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Ícones usados na página -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Zm5 4.2v7.600l6.200-3.800L10 8.200Z"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 1.500a10.500 10.500 0 1 1 0 21 10.500 10.500 0 0 1 0-21Zm5.200 7.300-1.500-1.500-5.200 5.300-2.200-2.200-1.500 1.500 3.700 3.700 6.700-6.800Z"/></symbol>
+    <symbol id="i-nao" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 1.500a10.500 10.500 0 1 1 0 21 10.500 10.500 0 0 1 0-21Zm4.500 7.500L15 7.500l-3 3-3-3L7.500 9l3 3-3 3L9 16.500l3-3 3 3 1.500-1.500-3-3 3-3Z"/></symbol>
+</svg>
+
+<!-- ================= BARRA DO TOPO ================= -->
+<!-- CONTADOR: a data fica no atributo datetime dos dois <time class="contador"> da página (aqui e na faixa do professor).
+     Troque nos dois, no formato AAAA-MM-DDTHH:MM:SS-03:00 (horário de Brasília). Quando a data passa, ele fica zerado. -->
+<div class="barra">
+    <span data-campo="barra_texto">A jornada começa em</span>
+    <time class="contador" datetime="2027-03-08T20:00:00-03:00" data-campo="contador_data"><span><b data-dias>00</b> dias</span> <span data-horas>00:00:00</span></time>
+</div>
+
+<main>
+
+<!-- ================= SEÇÃO 1 · HERO ================= -->
+<section class="secao hero" id="inscricao">
+    <!-- IMAGEM DO TOPO · img/hero-fundo.webp (2560 × 1440, computador: metade esquerda livre para o texto) e
+         img/hero-fundo-celular.webp (1536 × 1152, celular e tablet: pessoa no centro, base escura).
+         Pessoa ilustrativa gerada com IA. Troque por foto própria ou gere outra: siga o gerar-imagens.md desta pasta. -->
+    <picture class="hero__fundo">
+        <source media="(max-width: 1199px)" srcset="img/hero-fundo-celular.webp" width="1536" height="1152" data-campo="hero_imagem_celular">
+        <img src="img/hero-fundo.webp" width="2560" height="1440" fetchpriority="high" alt="Marceneiro na oficina, com uma trena na mão e uma prancha de madeira ao lado" data-campo="hero_imagem">
+    </picture>
+
+    <div class="container hero__conteudo">
+        <!-- Marca do evento em texto. Para usar uma logo pronta, troque o bloco por um <img>. Aparece também na chamada final. -->
+        <div class="marca-evento">
+            <span class="marca-evento__linha" data-campo="marca_linha">Jornada da Marcenaria</span>
+            <span class="marca-evento__nome" data-campo="marca_evento">Lucro <em>Sob Medida</em></span>
+        </div>
+
+        <h1 class="hero__titulo" data-campo="titulo">Transforme <span class="degrade">madeira em lucro</span> a cada projeto que sai da sua marcenaria!</h1>
+        <p class="hero__subtitulo" data-campo="subtitulo">Descubra como lucrar até <strong class="destaque">R$ [valor] por projeto</strong> participando <strong>gratuitamente</strong> do evento “Lucro Sob Medida”.</p>
+
+        <ul class="info-evento">
+            <li><svg aria-hidden="true"><use href="#i-play"/></svg><span data-campo="evento_data">De 08 a 11/03, 20h no YouTube</span></li>
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-campo="evento_formato">100% online e gratuito</span></li>
+        </ul>
+
+        <p class="hero__orientacao" data-campo="form_orientacao">Preencha abaixo e garanta <strong>gratuitamente</strong> o seu lugar nas 4 aulas.</p>
+
+        <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+             O formulário ainda NÃO envia para lugar nenhum (action="#": só mostra uma mensagem de exemplo).
+             Antes de entregar, AVISE a pessoa e PERGUNTE:
+               1. Para onde vão os leads? (ferramenta de e-mail/CRM, webhook do n8n/Make/Zapier, planilha…)
+               2. Depois de enviar, o lead vai para uma página de obrigado ou direto para o link do grupo de WhatsApp?
+             Não invente link. Com a resposta: troque o action (e o method, se precisar) do <form data-campo="form_acao">,
+             ajuste os name dos campos ao que a ferramenta espera e ponha o link de destino no atributo data-redirecionar do mesmo <form>.
+             Os campos utm_* escondidos são preenchidos sozinhos a partir da URL (bloco "UTMs" no script). -->
+        <form class="formulario" action="#" method="post" data-campo="form_acao" data-redirecionar="">
+            <label class="formulario__rotulo" for="topo-email">E-mail</label>
+            <input class="campo" id="topo-email" type="email" name="email" placeholder="Seu e-mail" autocomplete="email" required>
+            <label class="formulario__rotulo" for="topo-whatsapp">WhatsApp com DDD</label>
+            <input class="campo" id="topo-whatsapp" type="tel" name="whatsapp" placeholder="Seu WhatsApp com DDD" autocomplete="tel-national" inputmode="tel" minlength="14" title="Digite o DDD e o número" required>
+            <input type="hidden" name="utm_source">
+            <input type="hidden" name="utm_medium">
+            <input type="hidden" name="utm_campaign">
+            <input type="hidden" name="utm_content">
+            <input type="hidden" name="utm_term">
+            <button class="botao botao--largo" type="submit" data-campo="form_botao_texto">Participar gratuitamente</button>
+            <p class="formulario__retorno" role="status" aria-live="polite"></p>
+        </form>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 2 · PARA QUEM É ================= -->
+<section class="secao publico">
+    <div class="container">
+        <div class="publico__bloco">
+            <h2 class="publico__titulo" data-campo="publico_titulo"><span class="destaque">Pra quem é</span> esse evento</h2>
+            <ul class="publico__grade" data-entrada-grupo>
+                <li class="card-publico"><svg aria-hidden="true"><use href="#i-ok"/></svg><p data-campo="publico_1"><strong>Donos de marcenaria</strong> que querem ver mais dinheiro sobrar em cada móvel entregue.</p></li>
+                <li class="card-publico"><svg aria-hidden="true"><use href="#i-ok"/></svg><p data-campo="publico_2"><strong>Marceneiros</strong> que querem dar orçamento com segurança e fechar pelo preço justo.</p></li>
+                <li class="card-publico"><svg aria-hidden="true"><use href="#i-ok"/></svg><p data-campo="publico_3"><strong>Quem trabalha até tarde</strong>, tem a agenda cheia e ainda chega apertado ao fim do mês.</p></li>
+                <li class="card-publico card-publico--nota"><svg aria-hidden="true"><use href="#i-nao"/></svg><p data-campo="publico_negativo"><strong>Nota:</strong> se você está satisfeito cobrando no olho, este evento pode não ser para você!</p></li>
+            </ul>
+            <a class="botao" href="#inscricao" data-campo="botao_link"><span data-campo="publico_botao_texto">Quero participar gratuitamente</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 3 · PROGRAMAÇÃO ================= -->
+<section class="secao programacao">
+    <div class="container">
+        <h2 class="programacao__titulo" data-campo="programacao_titulo" data-entrada>Conteúdo prático feito de <strong class="destaque">marceneiro para marceneiro</strong></h2>
+
+        <!-- CAPAS DAS AULAS · img/aula-1.webp a img/aula-4.webp (960 × 640, 3:2). A aula 4 usa o mesmo personagem ilustrativo do topo.
+             Troque por imagens próprias ou geradas com IA (gerar-imagens.md). -->
+        <div class="programacao__grade" data-entrada-grupo>
+            <a class="card-aula" href="#inscricao" data-campo="botao_link">
+                <div class="card-aula__capa"><img src="img/aula-1.webp" width="960" height="640" loading="lazy" alt="Armário de madeira aberto, com notas e serragem voando" data-campo="aula1_imagem"></div>
+                <div class="card-aula__topo">
+                    <p class="card-aula__data" data-campo="aula1_data">08<span class="destaque">.</span>03</p>
+                    <span class="selo" data-campo="aula1_numero">AULA 1</span><span class="selo selo--vivo" data-campo="aula_selo_vivo"><span class="destaque">•</span> AO VIVO</span>
+                </div>
+                <div class="card-aula__texto">
+                    <h3 class="card-aula__titulo" data-campo="aula1_titulo">A Rota do Lucro</h3>
+                    <p data-campo="aula1_texto">Descubra em que ponto do projeto o seu dinheiro escapa e quais móveis deixam mais lucro na sua mão.</p>
+                </div>
+                <p class="etiqueta" data-campo="aula1_dia">Segunda às 20:00</p>
+            </a>
+
+            <a class="card-aula" href="#inscricao" data-campo="botao_link">
+                <div class="card-aula__capa"><img src="img/aula-2.webp" width="960" height="640" loading="lazy" alt="Cadeira dividida ao meio: um lado lascado, o outro em madeira maciça" data-campo="aula2_imagem"></div>
+                <div class="card-aula__topo">
+                    <p class="card-aula__data" data-campo="aula2_data">09<span class="destaque">.</span>03</p>
+                    <span class="selo" data-campo="aula2_numero">AULA 2</span><span class="selo selo--vivo" data-campo="aula_selo_vivo"><span class="destaque">•</span> AO VIVO</span>
+                </div>
+                <div class="card-aula__texto">
+                    <h3 class="card-aula__titulo" data-campo="aula2_titulo">Por que o barato vende e o seu também pode vender</h3>
+                    <p data-campo="aula2_texto">Aprenda a mostrar a diferença do seu trabalho para que o cliente aceite pagar mais por ele.</p>
+                </div>
+                <p class="etiqueta" data-campo="aula2_dia">Terça às 20:00</p>
+            </a>
+
+            <a class="card-aula" href="#inscricao" data-campo="botao_link">
+                <div class="card-aula__capa"><img src="img/aula-3.webp" width="960" height="640" loading="lazy" alt="Serra de bancada ao lado de blocos de madeira em degraus com maços de notas" data-campo="aula3_imagem"></div>
+                <div class="card-aula__topo">
+                    <p class="card-aula__data" data-campo="aula3_data">10<span class="destaque">.</span>03</p>
+                    <span class="selo" data-campo="aula3_numero">AULA 3</span><span class="selo selo--vivo" data-campo="aula_selo_vivo"><span class="destaque">•</span> AO VIVO</span>
+                </div>
+                <div class="card-aula__texto">
+                    <h3 class="card-aula__titulo" data-campo="aula3_titulo">O Preço Sob Medida</h3>
+                    <p data-campo="aula3_texto">Monte um orçamento que cobre material, horas, montagem e lucro, e responda o cliente no mesmo dia.</p>
+                </div>
+                <p class="etiqueta" data-campo="aula3_dia">Quarta às 20:00</p>
+            </a>
+
+            <a class="card-aula" href="#inscricao" data-campo="botao_link">
+                <div class="card-aula__capa"><img src="img/aula-4.webp" width="960" height="640" loading="lazy" alt="Marceneiro de braços cruzados diante de móveis embalados para entrega" data-campo="aula4_imagem"></div>
+                <div class="card-aula__topo">
+                    <p class="card-aula__data" data-campo="aula4_data">11<span class="destaque">.</span>03</p>
+                    <span class="selo" data-campo="aula4_numero">AULA 4</span><span class="selo selo--vivo" data-campo="aula_selo_vivo"><span class="destaque">•</span> AO VIVO</span>
+                </div>
+                <div class="card-aula__texto">
+                    <h3 class="card-aula__titulo" data-campo="aula4_titulo">A Agenda Cheia</h3>
+                    <p data-campo="aula4_texto">Veja como receber pedidos de arquitetos e antigos clientes o ano inteiro, com entregas no prazo.</p>
+                </div>
+                <p class="etiqueta" data-campo="aula4_dia">Quinta às 20:00</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 4 · PROFESSOR ================= -->
+<section class="professor">
+    <!-- FOTO DO PROFESSOR · img/especialista.webp (1200 × 1500, 4:5). Pessoa ilustrativa gerada com IA.
+         Troque por uma foto sua, da cintura para cima, com folga em cima da cabeça e o rosto no centro.
+         Para adaptar a sua foto com IA, siga o gerar-imagens.md desta pasta. -->
+    <div class="professor__foto"><img src="img/especialista.webp" width="1200" height="1500" loading="lazy" alt="Professor do evento em sua marcenaria" data-campo="professor_foto"></div>
+    <div class="professor__texto" data-entrada-grupo>
+        <p class="professor__chamada" data-campo="professor_chamada">Seu professor</p>
+        <h2 class="professor__nome" data-campo="professor_nome">Prazer, Nome do Professor</h2>
+        <div class="professor__bio" data-campo="professor_bio">
+            <p>Aprendeu o ofício dentro da oficina da família e trabalha com madeira há mais de <strong>[número] anos</strong>. Passou por [empresa] e [empresa], onde comandou a produção de móveis planejados.</p>
+            <p>Em [ano], abriu a própria marcenaria com um propósito: entregar móveis bem-feitos e ter lucro em cada um deles.</p>
+            <p>Hoje, sua marcenaria é referência na região. Ele fala para <strong>[número] seguidores</strong> nas redes sociais e lidera uma comunidade com mais de <strong>[número] marcenarias em todo o Brasil.</strong></p>
+        </div>
+        <div class="professor__contador">
+            <span class="professor__faltam" data-campo="contador_titulo">Faltam</span>
+            <time class="contador contador--claro" datetime="2027-03-08T20:00:00-03:00" data-campo="contador_data"><span><b data-dias>00</b> dias</span> <b data-horas>00:00:00</b></time>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 5 · CHAMADA FINAL ================= -->
+<section class="secao chamada">
+    <!-- FUNDO · img/fechamento-fundo.webp (2048 × 1024, centro escuro e livre para o texto). Troque pelo ambiente do seu tema (gerar-imagens.md). -->
+    <img class="chamada__fundo" src="img/fechamento-fundo.webp" width="2048" height="1024" loading="lazy" alt="" data-campo="chamada_imagem">
+    <div class="container chamada__conteudo" data-entrada-grupo>
+        <div class="marca-evento">
+            <span class="marca-evento__linha" data-campo="marca_linha">Jornada da Marcenaria</span>
+            <span class="marca-evento__nome" data-campo="marca_evento">Lucro <em>Sob Medida</em></span>
+        </div>
+        <ul class="info-evento">
+            <li><svg aria-hidden="true"><use href="#i-play"/></svg><span data-campo="evento_data">De 08 a 11/03, 20h no YouTube</span></li>
+            <li><svg aria-hidden="true"><use href="#i-ok"/></svg><span data-campo="evento_formato">100% online e gratuito</span></li>
+        </ul>
+        <div><a class="botao botao--pulsa" href="#inscricao" data-campo="botao_link"><span data-campo="chamada_botao_texto">Garantir minha vaga</span></a></div>
+    </div>
+</section>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape">
+    <p data-campo="rodape_texto">Sua Marca • Todos os direitos reservados</p>
+    <p class="rodape__marca" data-campo="logo">Sua Marca</p>
+</footer>
+
+<script>
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada] entra uma vez ao chegar na tela. [data-entrada-grupo]: os filhos entram em escada. */
+(() => {
+    document.querySelectorAll('[data-entrada-grupo]').forEach((g) => {
+        [...g.children].forEach((f, i) => f.style.setProperty('--atraso', `${i * 100}ms`));
+    });
+    const alvos = document.querySelectorAll('[data-entrada], [data-entrada-grupo] > *');
+    if (!('IntersectionObserver' in window)) return alvos.forEach((el) => el.classList.add('entrou'));
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+/* ==================== Contador regressivo ==================== */
+/* Conta até a data do atributo datetime de cada .contador. Quando passa, fica zerado. */
+(() => {
+    const dois = (n) => String(n).padStart(2, '0');
+    const contadores = [...document.querySelectorAll('.contador')];
+    const atualizar = () => contadores.forEach((c) => {
+        const s = Math.max(0, Math.floor((new Date(c.getAttribute('datetime')) - Date.now()) / 1000)) || 0;
+        c.querySelector('[data-dias]').textContent = dois(Math.floor(s / 86400));
+        c.querySelector('[data-horas]').textContent = [s / 3600 % 24, s / 60 % 60, s % 60].map((n) => dois(Math.floor(n))).join(':');
+    });
+    atualizar();
+    setInterval(atualizar, 1000);
+})();
+
+/* ==================== UTMs ==================== */
+/* Copia utm_source, utm_medium... da URL da página para os campos escondidos do formulário. */
+(() => {
+    const params = new URLSearchParams(location.search);
+    document.querySelectorAll('.formulario input[type="hidden"][name^="utm_"]').forEach((campo) => {
+        if (params.has(campo.name)) campo.value = params.get(campo.name);
+    });
+})();
+
+/* ==================== Máscara do WhatsApp ==================== */
+/* Formata enquanto digita: (11) 91234-5678. */
+(() => {
+    document.querySelectorAll('.formulario input[type="tel"]').forEach((campo) => campo.addEventListener('input', () => {
+        const d = campo.value.replace(/\D/g, '').slice(0, 11);
+        let v = d;
+        if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+        if (d.length > 6) v = `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+        campo.value = v;
+    }));
+})();
+
+/* ==================== Envio do formulário ==================== */
+/* Enquanto o action for "#", não envia: mostra uma mensagem de exemplo.
+   Com action real, envia normalmente. Se data-redirecionar tiver um link, vai para ele depois de enviar (fetch). */
+(() => {
+    document.querySelectorAll('.formulario').forEach((form) => form.addEventListener('submit', async (ev) => {
+        const acao = form.getAttribute('action') || '#';
+        const destino = form.dataset.redirecionar;
+        if (acao === '#') {
+            ev.preventDefault();
+            form.querySelector('.formulario__retorno').textContent = 'Inscrição de exemplo: configure o envio do formulário.';
+            return;
+        }
+        if (!destino) return; // envio normal do navegador
+        ev.preventDefault();
+        try { await fetch(acao, { method: form.method || 'post', body: new FormData(form), mode: 'no-cors' }); } catch (e) {}
+        location.href = destino;
+    }));
+})();
+</script>
+</body>
+</html>

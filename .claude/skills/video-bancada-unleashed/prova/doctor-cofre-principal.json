@@ -1,0 +1,16 @@
+{
+  "versao": "1.1.0",
+  "suite": "BLACK VIDEO",
+  "ffmpeg": "C:\\Users\\gaude\\AppData\\Local\\Programs\\FFmpeg-9.1-Gyan\\ffmpeg-9.1-full_build\\bin\\ffmpeg.EXE",
+  "ffprobe": "C:\\Users\\gaude\\AppData\\Local\\Programs\\FFmpeg-9.1-Gyan\\ffmpeg-9.1-full_build\\bin\\ffprobe.EXE",
+  "whisper": "C:\\Users\\gaude\\AppData\\Local\\Programs\\WhisperCpp-b5907\\Release\\whisper-cli.exe",
+  "whisper_modelo": "C:\\Users\\gaude\\AppData\\Local\\Programs\\WhisperCpp-b5907\\models\\ggml-large-v3-turbo-q5_0.bin",
+  "python": "3.13.17",
+  "bancada": {
+    "ok": true,
+    "versao": "2.0.0",
+    "pecas": 22,
+    "caminho": "C:\\Users\\gaude\\Documents\\Joel Bennz\\BLACK UNLEASHED\\.claude\\skills\\video-bancada-unleashed\\bancada.json"
+  },
+  "ok": true
+}

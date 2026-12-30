@@ -194,7 +194,7 @@ def resolve(it):
         r["como_usar"] = (f"No plan.json do reel ponha \"caption\": \"{r['estilo']}\" (ou --caption {r['estilo']}) e rode "
                           "studio/scripts/build_reel.py <projeto>. Leia references/captions.md (marcas num/key/emph/cta, onde a "
                           "legenda senta).")
-    elif re.match(r"video:(transicao|overlay|moldura|textura):", it["codigo"]):   # OPR-76: Banco-Premium
+    elif re.match(r"video:(transicao|overlay|moldura|textura):", it["codigo"]):   # OPR-76: efeitos do banco
         r["arquivos"] = {pasta.name: str(pasta)}
         if it.get("som_casado"):
             r["arquivos"]["som_casado"] = str(caminhos.real(it["som_casado"], RAIZ))
@@ -202,10 +202,10 @@ def resolve(it):
         r["id_catalogo"] = it.get("id_catalogo", "")
         r["codigo_banco"] = it.get("codigo_banco", "")
         r["clip_demo"] = str(fisico(it["previa"]["arquivo"])) if it["previa"].get("arquivo") else ""
-        r["como_usar"] = ("Arquivo pronto do Banco-Premium (1080x1920). Ponha por cima do vídeo na mistura do item "
+        r["como_usar"] = ("Arquivo pronto do banco de mídia (1080x1920). Ponha por cima do vídeo na mistura do item "
                           "(screen = tela: o preto some; overlay = sobreposição; webm/png com transparência = normal), "
-                          "no momento do 'o_que_faz' (corte ou pico). Ficha completa: 05-Midia/Banco-Premium/catalogo/"
-                          "efeitos.json pelo id_catalogo.")
+                          "no momento do 'o_que_faz' (corte ou pico). Ficha completa: catalogo/efeitos.json "
+                          "do banco da peça, pelo id_catalogo.")
     elif re.match(r"video:(lut|som|trilha):", it["codigo"]):   # OPR-77: cor, sons e trilhas dos bancos
         r["arquivos"] = {pasta.name: str(pasta)}
         r["banco"] = it.get("banco", "")
@@ -242,6 +242,10 @@ def resolve(it):
         }[tipo] + " Cite o código no plano (peca: \"" + it["codigo"] + "\") para o Revisor conferir."
         if not r["licenca"]:                          # o recibo não vem neste cofre: a licença está descrita no item
             r["como_usar"] = r["como_usar"].replace(" Leia o recibo em 'licenca'.", " A licença está em 'o_que_faz'.")
+    elif it["codigo"].startswith("video:motion-3d:"):   # motion em 3D: modelo pronto da rcx-blender-studio
+        sk = RAIZ / ".claude" / "skills" / "rcx-blender-studio"
+        r["arquivos"] = {"modelo": str(pasta), "SKILL.md": str(sk / "SKILL.md"), "motion.md": str(sk / "references" / "motion.md")}
+        r["como_usar"] = it["como_usar"]
     elif it["codigo"].startswith("video:motion:"):    # OPR-82: cena do kit Motion Studio (render(t) determinístico)
         kit = RAIZ / ".claude" / "skills" / "estudio-video" / "motion-studio"
         r["arquivos"] = {"cena": str(pasta), "kit": str(kit / "kit"), "SKILL.md": str(kit / "SKILL.md"),
@@ -360,7 +364,9 @@ def cmd_busca(a):
         elif cod in apelido:
             r = disponibilidade(resolve(apelido[cod]), apelido[cod], para_baixar)
             r["pedido_como"] = cod
-            r["nota"] = f"{cod} é a mesma peça de {r['codigo']} (ficha duplicada em outra pasta); use a ficha de 'onde'."
+            trocada = cod.startswith("video:") and apelido[cod]["onde"].startswith("05-Midia/")
+            r["nota"] = (f"{cod} saiu do banco de mídia; quem entrou no lugar é {r['codigo']}. Use o arquivo de 'onde'." if trocada else
+                         f"{cod} é a mesma peça de {r['codigo']} (ficha duplicada em outra pasta); use a ficha de 'onde'.")
             saida.append(r)
         elif cod in bidx:
             saida.append(bancos.resolve(bidx[cod]))
@@ -400,6 +406,7 @@ def cmd_valida(a):
         print(f"  {d['titulo']}: {len(d['itens'])} itens")
     bi = bancos_itens()
     vistos = set(todos(abas))
+    ainda_no_banco = {it["codigo"] for it in bi} - vistos   # peça trocada que este computador ainda tem: o apelido dela não é repetição
     for it in bi:                                     # OPR-83: bancos de mídia
         if not CODIGO_RE.match(it["codigo"]):
             problemas.append(f"banco: código '{it['codigo']}' fora do padrão")
@@ -411,7 +418,7 @@ def cmd_valida(a):
     for d in abas.values():                           # OPR-84: apelidos (fichas duplicadas) e a prévia viva
         for it in d["itens"]:
             for ap in it.get("apelidos", []):
-                if ap in vistos or not CODIGO_RE.match(ap):
+                if (ap in vistos and ap not in ainda_no_banco) or not CODIGO_RE.match(ap):
                     problemas.append(f"apelido '{ap}' de {it['codigo']} repetido ou fora do padrão")
                 vistos.add(ap)
             vv = (it.get("previa") or {}).get("vivo")

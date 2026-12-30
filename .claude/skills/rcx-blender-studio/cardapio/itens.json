@@ -1,0 +1,123 @@
+{
+ "$schema": "../../cardapio/itens.schema.json",
+ "versao": 1,
+ "skill": "rcx-blender-studio",
+ "aba": "video",
+ "titulo_aba": "Vídeo",
+ "subaba": "Motion em 3D",
+ "ordem": 1,
+ "ordem_categorias": [
+  "Motion em 3D"
+ ],
+ "fonte": "references/motion.md",
+ "itens": [
+  {
+   "codigo": "video:motion-3d:letras",
+   "nome": "Letras que caem em 3D",
+   "categoria": "Motion em 3D",
+   "novo": true,
+   "o_que_faz": "Cada letra cai girando e assenta com mola; a segunda palavra brota embaixo e uma faixa fecha com o apoio.",
+   "quando_usar": "para abrir o vídeo com uma palavra forte, anunciar promoção ou data",
+   "estado": "pronto",
+   "nivel": "aluno",
+   "onde": ".claude/skills/rcx-blender-studio/examples/motion_letters.py",
+   "como_usar": "Rode a skill rcx-blender-studio e leia references/motion.md (e references/black-unleashed.md). Copie motion_letters.py para trabalho/ da peça, na pasta de mídia, e troque: o texto de cada linha, a frase da faixa e as cores. Prove em prancha e rode o ready antes do final (--range 0s-3.4s); final perto de 6 min num notebook comum, por estimativa: confirme com estimate. No meio de um vídeo falado, ela cobre a imagem e a fala segue: na editor-reels entra antes do render; em vídeo já pronto, com film.py over (references/black-unleashed.md).",
+   "aviso": "Precisa de um programa gratuito, instalado uma vez no computador (o passo a passo está em references/install.md da skill). Não gasta crédito de geração: usa o plano do Claude da pessoa e o tempo do computador dela.",
+   "previa": {
+    "tipo": "video",
+    "arquivo": ".claude/skills/rcx-blender-studio/cardapio/previas/letras.mp4",
+    "miniatura": ".claude/skills/rcx-blender-studio/cardapio/previas/letras.jpg"
+   }
+  },
+  {
+   "codigo": "video:motion-3d:celular",
+   "nome": "Celular com cartões que saltam",
+   "categoria": "Motion em 3D",
+   "novo": true,
+   "o_que_faz": "O celular gira e os cartões saem da tela: aviso, gráfico, botão e o sinal de certo. Aceita o print da própria pessoa na tela.",
+   "quando_usar": "para mostrar aplicativo, loja, agendamento, pedido chegando ou atendimento",
+   "estado": "pronto",
+   "nivel": "aluno",
+   "onde": ".claude/skills/rcx-blender-studio/examples/motion_phone.py",
+   "como_usar": "Rode a skill rcx-blender-studio e leia references/motion.md (e references/black-unleashed.md). Copie motion_phone.py para trabalho/ da peça, na pasta de mídia, e troque: o aviso, o botão, o gráfico, a imagem da tela e as cores. Prove em prancha e rode o ready antes do final (--range 0s-3.4s); final perto de 6 min num notebook comum, por estimativa: confirme com estimate. No meio de um vídeo falado, ela cobre a imagem e a fala segue: na editor-reels entra antes do render; em vídeo já pronto, com film.py over (references/black-unleashed.md).",
+   "aviso": "Precisa de um programa gratuito, instalado uma vez no computador (o passo a passo está em references/install.md da skill). Não gasta crédito de geração: usa o plano do Claude da pessoa e o tempo do computador dela.",
+   "previa": {
+    "tipo": "video",
+    "arquivo": ".claude/skills/rcx-blender-studio/cardapio/previas/celular.mp4",
+    "miniatura": ".claude/skills/rcx-blender-studio/cardapio/previas/celular.jpg"
+   }
+  },
+  {
+   "codigo": "video:motion-3d:grafico",
+   "nome": "Gráfico que cresce em 3D",
+   "categoria": "Motion em 3D",
+   "novo": true,
+   "o_que_faz": "As barras sobem com mola, o número conta junto com a última e termina com confete.",
+   "quando_usar": "para mostrar resultado, comparação ou pesquisa com números da própria pessoa",
+   "estado": "pronto",
+   "nivel": "aluno",
+   "onde": ".claude/skills/rcx-blender-studio/examples/motion_chart.py",
+   "como_usar": "Rode a skill rcx-blender-studio e leia references/motion.md (e references/black-unleashed.md). Copie motion_chart.py para trabalho/ da peça, na pasta de mídia, e troque: de 2 a 7 valores, os nomes, o título, a barra em destaque e as cores. Os números do exemplo são inventados: pedir os da pessoa. Prove em prancha e rode o ready antes do final (--range 0s-3.8s); final perto de 8 min num notebook comum, por estimativa: confirme com estimate. No meio de um vídeo falado, ela cobre a imagem e a fala segue: na editor-reels entra antes do render; em vídeo já pronto, com film.py over (references/black-unleashed.md).",
+   "aviso": "Precisa de um programa gratuito, instalado uma vez no computador (o passo a passo está em references/install.md da skill). Não gasta crédito de geração: usa o plano do Claude da pessoa e o tempo do computador dela.",
+   "previa": {
+    "tipo": "video",
+    "arquivo": ".claude/skills/rcx-blender-studio/cardapio/previas/grafico.mp4",
+    "miniatura": ".claude/skills/rcx-blender-studio/cardapio/previas/grafico.jpg"
+   }
+  },
+  {
+   "codigo": "video:motion-3d:mascote",
+   "nome": "Mascote em desenho, estilo anime",
+   "categoria": "Motion em 3D",
+   "novo": true,
+   "o_que_faz": "Um personagem simpático com contorno de desenho pula, gira, cai com impacto e chama a palavra na tela.",
+   "quando_usar": "para dar personalidade à marca, abrir com humor ou chamar para a ação",
+   "estado": "pronto",
+   "nivel": "aluno",
+   "onde": ".claude/skills/rcx-blender-studio/examples/motion_mascot.py",
+   "como_usar": "Rode a skill rcx-blender-studio e leia references/motion.md (e references/black-unleashed.md). Copie motion_mascot.py para trabalho/ da peça, na pasta de mídia, e troque: a palavra, a cor do personagem, xícara ou copo, e as cores do fundo. Prove em prancha e rode o ready antes do final (--range 0s-3.4s); final perto de 3 min num notebook comum, por estimativa: confirme com estimate. No meio de um vídeo falado, ela cobre a imagem e a fala segue: na editor-reels entra antes do render; em vídeo já pronto, com film.py over (references/black-unleashed.md).",
+   "aviso": "Precisa de um programa gratuito, instalado uma vez no computador (o passo a passo está em references/install.md da skill). Não gasta crédito de geração: usa o plano do Claude da pessoa e o tempo do computador dela.",
+   "previa": {
+    "tipo": "video",
+    "arquivo": ".claude/skills/rcx-blender-studio/cardapio/previas/mascote.mp4",
+    "miniatura": ".claude/skills/rcx-blender-studio/cardapio/previas/mascote.jpg"
+   }
+  },
+  {
+   "codigo": "video:motion-3d:fundo",
+   "nome": "Fundo em onda sem emenda",
+   "categoria": "Motion em 3D",
+   "novo": true,
+   "o_que_faz": "Uma parede de cubos ondula e recomeça sem corte visível: pode repetir o tempo que precisar.",
+   "quando_usar": "para pôr atrás de texto, de produto em 3D ou de vídeo com fundo transparente",
+   "estado": "pronto",
+   "nivel": "aluno",
+   "onde": ".claude/skills/rcx-blender-studio/examples/motion_loop.py",
+   "como_usar": "Rode a skill rcx-blender-studio e leia references/motion.md (e references/black-unleashed.md). Copie motion_loop.py para trabalho/ da peça, na pasta de mídia, e troque: as cores, a velocidade da onda e o formato. Prove em prancha e rode o ready antes do final (--range 0s-4s); final perto de 9 min num notebook comum, por estimativa: confirme com estimate. Ele fica embaixo: para repetir, escrever ou pôr alguém por cima, siga a seção do fundo em laço do motion.md.",
+   "aviso": "Precisa de um programa gratuito, instalado uma vez no computador (o passo a passo está em references/install.md da skill). Não gasta crédito de geração: usa o plano do Claude da pessoa e o tempo do computador dela.",
+   "previa": {
+    "tipo": "video",
+    "arquivo": ".claude/skills/rcx-blender-studio/cardapio/previas/fundo.mp4",
+    "miniatura": ".claude/skills/rcx-blender-studio/cardapio/previas/fundo.jpg"
+   }
+  },
+  {
+   "codigo": "video:motion-3d:selo",
+   "nome": "Palavra em 3D por cima do vídeo",
+   "categoria": "Motion em 3D",
+   "novo": true,
+   "o_que_faz": "A palavra entra girando com formas subindo em volta, em fundo transparente, e pousa em cima de um vídeo já gravado. A fala continua.",
+   "quando_usar": "para destacar uma palavra enquanto a pessoa fala, marcar novidade ou preço",
+   "estado": "pronto",
+   "nivel": "aluno",
+   "onde": ".claude/skills/rcx-blender-studio/examples/motion_badge.py",
+   "como_usar": "Rode a skill rcx-blender-studio e leia references/motion.md (e references/black-unleashed.md). Copie motion_badge.py para trabalho/ da peça, na pasta de mídia, e troque: a palavra, as formas (coração, estrela, bola ou nenhuma), a altura, o tempo na tela e as cores. Prove em prancha e rode o ready antes do final (--range 0s-3.6s); final perto de 1 min num notebook comum, por estimativa: confirme com estimate. O final.mov vai por cima do vídeo, no segundo pedido: na editor-reels entra antes do render; em vídeo já pronto, com film.py over (references/black-unleashed.md).",
+   "aviso": "Precisa de um programa gratuito, instalado uma vez no computador (o passo a passo está em references/install.md da skill). Não gasta crédito de geração: usa o plano do Claude da pessoa e o tempo do computador dela.",
+   "previa": {
+    "tipo": "video",
+    "arquivo": ".claude/skills/rcx-blender-studio/cardapio/previas/selo.mp4",
+    "miniatura": ".claude/skills/rcx-blender-studio/cardapio/previas/selo.jpg"
+   }
+  }
+ ]
+}

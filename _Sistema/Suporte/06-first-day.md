@@ -11,7 +11,7 @@
 4. Escolha a pasta inteira, não uma pasta de dentro dela (por exemplo, `02-Projetos`). Abrindo uma pasta de dentro, o Claude não acha as regras do BLACK UNLEASHED.
 5. Comece uma conversa nova.
 
-[A CONFIRMAR: nomes exatos dos botões da aba Code na versão atual do aplicativo (como aparece a escolha da pasta e a opção de trabalhar neste computador). O produto só diz "aba Code, escolha a pasta", em `00-Comece-Aqui/02-Primeiro-Projeto.md`, seção 1; conferir na aula de instalação]
+**Onde ficam esses botões:** logo embaixo da caixa de mensagem da conversa nova (em versões anteriores do aplicativo, acima dela). Um controle escolhe a pasta e outro escolhe onde o Claude trabalha. Escolha **Este computador** (em inglês, **Local**) e a pasta **BLACK-UNLEASHED**. Não escolha a nuvem (em inglês, **Cloud**): ela trabalha com um repositório do GitHub, e não direto na pasta do seu computador. Está certo quando aparecem **Este computador** e **BLACK-UNLEASHED** junto da caixa. Os nomes podem mudar um pouco conforme a versão do aplicativo.
 
 **Como conferir que abriu certo:** digite `/` na caixa de mensagem. As skills do BLACK UNLEASHED aparecem na lista. Skill é uma habilidade pronta que o Claude usa para fazer um tipo de trabalho.
 
@@ -124,5 +124,5 @@ Não usa o Obsidian? Tudo bem. As pastas são comuns e abrem pelo Finder (Mac) o
 | O aplicativo diz que bati o limite de uso | É o limite do seu plano do Claude. Veja `12-problems-and-questions.md` |
 
 ---
-*v2.0 · terça 17/11/2027 · reescrito para a versão 10.1.4 do produto.*
-*v2.1 · quarta 18/11/2027 · atualizado para a versão 10.2.6 do produto: a pasta a escolher é a que o Claude informou no fim da instalação.*
+
+*v2.3 · quinta 24/12/2027*

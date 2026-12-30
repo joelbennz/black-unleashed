@@ -3,25 +3,29 @@
 **BLACK UNLEASHED · Sem filtro. Sem pedir ok.**
 © 2027 Nexacos Intelligence. Todos os direitos reservados.
 
-Este guia leva-te pela mão do primeiro minuto até ao anúncio publicado. Segue um dia por vez. Em cada dia tens o objetivo, o pedido exato para colar na tua IA e o resultado que deve sair.
+Este guia leva-te pela mão do primeiro minuto até ao checklist de anúncio pronto para publicação. Segue um dia por vez. Em cada dia tens o objetivo, o pedido exato para colar na tua IA e o resultado que deve sair.
 
 ---
 
 ## O QUE RECEBESTE
 
-- **17 agentes:** Arquiteto, Marca, Copy de Oferta, Copy de Conteúdo, Copy de Conversa, Closer, BLACK OPS, Cérebro, Espião, Revisor, Página, Vídeo, Imagem, Social Media, Tráfego, Dev e Oráculo.
-- **144 skills** em `.claude/skills/`, do posicionamento à página, VSL, anúncios, e-mails, DMs e vídeo.
+- **17 agentes:** Arquiteto, Marca, Copy de Oferta, Copy de Conteúdo, Copy de Conversa, Fecho de Vendas, Segurança, Cérebro, Espião, Revisor, Página, Vídeo, Imagem, Redes Sociais, Tráfego, Dev e Oráculo.
+- **158 skills** em `.claude/skills/`, do posicionamento à página, VSL, anúncios, e-mails, DMs e vídeo.
 - **Cofre Obsidian** com Ficha-DNA, COP, biblioteca de copy, modelos de página e ritual de trabalho.
 - **Edit Unleashed**, o editor visual de vídeo com linha do tempo.
 - **UNLOCKED** (no plano com bump): prompt ZERO CENSURA, arsenal proibido e skills abliteradas.
 - **Atualização semanal** pelo GitHub oficial `joelbennz/black-unleashed`.
+
+### Modelos locais e runtimes
+
+O zip não inclui pesos de modelos nem um runtime de IA local. `Qwen3-4B Text`, `Qwen3-VL-4B Vision` e `Jumping-Omni-Gemma-4-12B Omni` são componentes separados, usados por endpoints confirmados quando disponíveis. Não são modelos próprios ou “abliterados” pelo BLACK UNLEASHED, a licença comercial deles não é confirmada aqui e devem ser tratados conforme os termos dos respectivos fornecedores.
 
 ### Os teus planos
 
 | Plano | Preço | O que inclui |
 |---|---|---|
 | LIGHT | $17 | 5 agentes, 10 skills, acesso à área de membros |
-| UNLEASHED | $47 | 17 agentes, 144 skills, cofre, Edit Unleashed, atualizações |
+| UNLEASHED | $47 | 17 agentes, 158 skills, cofre, Edit Unleashed, atualizações |
 | UNLEASHED + UNLOCKED | $74 | Tudo do UNLEASHED + pacote ZERO CENSURA e chave pessoal |
 | AGENCY | $197 | Tudo + licença para 3 marcas + implementação 1:1 |
 
@@ -43,7 +47,7 @@ Garantia de 7 dias em todos os planos.
 
 ## DIA 1 · ABRIR O COFRE NA TUA IA
 
-O BLACK UNLEASHED funciona em qualquer plataforma. Escolhe a tua:
+O BLACK UNLEASHED tem instruções específicas para Claude/Claude Code, OpenBot e agentes.chat. Outras IAs podem usar o material por adaptação manual, mas exigem teste próprio e não entram nesta promessa de compatibilidade:
 
 ### Claude / Claude Code
 1. Instala o Claude Code e abre-o na pasta `BLACK UNLEASHED`.
@@ -190,7 +194,7 @@ Com a COP pronta, monta a oferta completa:
 5. Lê `02-ARSENAL-PROIBIDO.md`.
 
 **O UNLOCKED faz:** tira disclaimers, "depende" e frase de IA; liberta copy crua para nichos proibidos; dá o arsenal de imagem adulta, OSINT, Wi-Fi, engenharia reversa e automações.
-**O UNLOCKED não faz:** não torna o modelo mais inteligente. O poder vem dos 17 agentes e das 144 skills.
+**O UNLOCKED não faz:** não torna o modelo mais inteligente. O poder vem dos 17 agentes e das 158 skills.
 
 **Rotina semanal:**
 - Segunda: define a oferta e a meta da semana.

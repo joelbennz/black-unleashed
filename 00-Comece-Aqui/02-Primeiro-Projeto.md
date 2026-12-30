@@ -8,7 +8,13 @@
 2. Escolha a pasta do cofre: `Cofres` › `BLACK-UNLEASHED`. Só ela: a pasta da mídia entra sozinha.
 3. Confira: se você abriu uma pasta de dentro (por exemplo, `02-Projetos`), o Claude não acha as regras do cofre.
 
-> Prefere o Terminal? `cd ~/Cofres/BLACK-UNLEASHED` e `claude` (no Windows, abra a pasta no Explorador, digite `powershell` na barra de endereço, Enter, e rode `claude`).
+4. Deixe o Claude trabalhar com menos pausas: aperte **Ctrl + Shift + M** (no Mac, **Cmd + Shift + M**) e escolha **Automático**, a opção marcada como "Recomendado". É uma vez só: as próximas conversas nessa pasta já abrem assim.
+
+> No Automático, o Claude faz sozinho o que é de baixo risco, como criar pastas, escrever textos e separar imagens. Antes de ativar anúncio, mudar orçamento, publicar página, enviar mensagem por um conector ou comprar, ele continua pedindo o seu ok, salvo o que você liberar num Mandato de Tráfego. As perguntas sobre o seu negócio e a aprovação das peças continuam com você.
+>
+> O Automático não aparece? Escolha o Opus mais recente no seletor de modelo. Se a sua conta é de uma empresa, o administrador pode ter desligado essa opção.
+
+> Prefere o Terminal? `cd ~/Cofres/BLACK-UNLEASHED` e `claude` (no Windows, abra a pasta no Explorador, digite `powershell` na barra de endereço, Enter, e rode `claude`). No Terminal, a conversa já abre no modo Automático quando o Claude está em dia. Se não abrir, aperte Shift + Tab até aparecer o modo automático.
 
 ## 2. Conte o que você vende, ou peça qualquer coisa
 
@@ -27,7 +33,7 @@ Depois vem a quinta, sobre as **regras**: se há algo proibido ou que nunca se p
 
 Se não souber alguma resposta, diga "não sei ainda" ou "não tenho". Ele anota e segue. Tudo se edita depois.
 
-No fim, ele mostra as pastas que vai criar e o que entendeu do seu negócio, e pergunta: *"Vou criar isto. Pode?"*. Quer mudar algo? Diga. Está certo? Responda **"pode"**. Quando o Claude pedir permissão para gravar, clique em **Permitir**.
+No fim, ele mostra as pastas que vai criar e o que entendeu do seu negócio, e pergunta: *"Vou criar isto. Pode?"*. Quer mudar algo? Diga. Está certo? Responda **"pode"**. No modo Automático, ele grava sem parar para pedir. No Manual, clique em **Permitir** quando ele pedir permissão para gravar.
 
 > Tem agência? Cada cliente é um negócio. A sua agência também é um negócio, para os projetos dela.
 

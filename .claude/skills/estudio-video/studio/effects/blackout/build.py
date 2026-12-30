@@ -235,7 +235,7 @@ def place_word(M, text):
         if WORD_SIZE == 'auto':
             s = min(s, (box[3] - chest_y) / (up1 + dn1))
         low = box[3] - (up1 + dn1) * s                                # lowest the word can sit in the safe zone
-        # wide shot: over the lap, well under the face. Closer shot: a third of the way down the chest.
+        # wide shot: over the lap, well under the face. Fecho de Vendas shot: a third of the way down the chest.
         chest_y = min(chest_y + 1.68 * hh, low) if hh < 300 else chest_y + .35 * max(0, low - chest_y)
         base, cx = chest_y + up1 * s, hx
         break

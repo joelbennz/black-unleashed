@@ -147,9 +147,5 @@ Suporte: blackunleashed.nexacosintelligence.com/suporte.
 Nunca envie senha, chave ou código de login.
 
 ---
-*v2.0 · terça 17/11/2027 · reescrito para a versão 10.1.4 do produto.*
-*v3.0 · terça 24/11/2027 · reescrito para a versão 10.11.0 do produto: a migração das versões 6 a 9 existe (instalar a nova em outra pasta e trazer o trabalho com a skill `trazer-da-versao-antiga`). Sai junto com a publicação da 10.11.0, e não antes. Não provado em conversa real: a conversão; Windows.*
-*v3.1 · terça 24/11/2027 · revisão independente: o que fica na pasta antiga (mídia, código das páginas, arquivos grandes); a recusa da instalação não é afirmada; como abrir a pasta nova; Obsidian.*
-*v3.2 · terça 24/11/2027 · alinhado ao produto depois da revisão dele (commit `5c4335b`): o zip dentro da pasta antiga é barrado, com dois casos; formulário que não reconhece o e-mail; mídia só com espaço em disco; negócio que já existia; arquivos com número no nome; agentes criados.*
-*v3.3 · terça 24/11/2027 · versão 10.11.0 publicada (commit `9beecbb`): o que estava fora das pastas conhecidas; segunda pasta antiga; a conversão copia dos originais guardados; relatório da migração e da instalação. A mídia que ficou dentro do cofre antigo entra na cópia de mídia (já coberto em "Os meus vídeos e áudios vieram?").*
-*v3.4 · segunda 07/12/2027 · versão 10.14.4 do produto, depois do aviso do Orquestrador novo: "pedi atualiza o Orquestrador e o Claude pediu um zip" (pasta das versões 6 a 9) e "baixei o zip de novo e o Claude diz que já está instalado" (pasta já na versão nova). Sessão de suporte, a pedido do Reges.*
+
+*v3.5 · quinta 24/12/2027*

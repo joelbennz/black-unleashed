@@ -23,7 +23,7 @@ for (const c of codigos) {
 assert.ok(comSom > 0, 'esperava ao menos uma transição com som casado');
 
 // 2) o motor não lê campo que o catálogo local não devolve (foi o defeito do #2083: cat(...).o_que_faz.match)
-const CAMPOS = new Set(['codigo', 'nome', 'categoria', 'onde', 'arquivos', 'status', 'mistura', 'som_casado', 'banco', 'pecas_faltando', 'erro', 'faltando_banco', 'parecidos']);
+const CAMPOS = new Set(['codigo', 'nome', 'categoria', 'onde', 'arquivos', 'status', 'mistura', 'ajuste', 'som_casado', 'banco', 'pecas_faltando', 'erro', 'faltando_banco', 'parecidos']);
 const motor = fs.readFileSync(path.join(AQUI, '..', 'render_edicao.mjs'), 'utf8');
 const lidos = [...motor.matchAll(/\bcat\([^()]*\)\.([A-Za-z_]+)/g)].map((m) => m[1]);
 assert.ok(lidos.length > 0, 'esperava usos de cat(...).campo no motor');

@@ -8,7 +8,7 @@
     "texto_atras_da_pessoa_min": 1,
     "rvm_somente_nas_janelas_de_texto_atras": true,
     "punch_in_nas_palavras_de_enfase": true,
-    "som_por_evento": "um som do Banco-Premium com sentido por evento (whoosh na entrada, impacto no título, pop/click nos chips, moeda no dinheiro, riser antes do clímax)",
+    "som_por_evento": "um som do banco de mídia com sentido por evento (whoosh na entrada, impacto no título, pop/click nos chips, moeda no dinheiro, riser antes do clímax)",
     "direcao_de_arte_propria": "paleta de 3 cores + 1 de alerta, 2 a 3 fontes, uma linguagem visual por projeto/vídeo",
     "legenda": "palavra falada acesa; some quando um grafismo repete a mesma palavra; nunca cobre olhos e boca (zoom real)",
     "cor": "iPhone HDR convertido pelo hdr.py (curva ajustada ao tonemap da Apple); export sempre BT.709/BT.709/BT.709",

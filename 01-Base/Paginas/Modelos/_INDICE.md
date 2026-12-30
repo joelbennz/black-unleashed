@@ -2,7 +2,7 @@
 
 # Modelos de página prontos
 
-33 modelos, cada um numa pasta: a página inteira em `index.html` (abre direto no navegador), as imagens em `img/`, a capa em `capa.webp` e a ficha em `modelo.json` (nome, tipo e a lista de campos que se trocam).
+40 modelos, cada um numa pasta: a página inteira em `index.html` (abre direto no navegador), as imagens em `img/`, a capa em `capa.webp` e a ficha em `modelo.json` (nome, tipo e a lista de campos que se trocam).
 
 **Não edite o modelo aqui:** esta pasta é do produto e a atualização a troca. Para usar um modelo, peça a página (`/pagina-foda`); ela copia o modelo para a pasta da página do seu projeto e preenche lá.
 
@@ -21,6 +21,9 @@
 | Formulário de qualificação 01 | `1-form-qualificacao/` | 33 | Formulário de qualificação no estilo Typeform, uma pergunta por tela, em fundo escuro com gradiente grafite e botões dourados: pattern geométrico de losangos concêntricos feito só de traços finos, um pouco mais... |
 | Captura de evento · 3 aulas ao vivo | `2-captura-evento/` | 55 | Página de captura escura em vermelho-vinho para evento online e gratuito de 3 dias: logo do evento, data e selo "ao vivo", título forte e formulário (e-mail e WhatsApp) já no topo, sobre uma foto de fundo (versões... |
 | Formulário de pesquisa 02 · Quiz com resultado | `2-form-pesquisa/` | 55 | Quiz em etapas dentro de um cartão branco de cantos bem arredondados, sobre fundo sálvia com linhas verticais finas, e uma folha cinza-clara girada atrás do cartão, como um baralho. Barra de progresso em segmentos no... |
+| Captura de evento · 4 aulas em pergaminho | `3-captura-evento/` | 56 | Página de captura clara, em papel antigo com lacre de cera, para evento online e gratuito de 4 dias (exemplo: As Leis das Vendas): topo com marca, data, título e formulário em 4 passos (e-mail, nome, WhatsApp e... |
+| Captura de evento · 4 aulas na oficina | `4-captura-evento/` | 57 | Página de captura escura, em marrom quase preto com laranja queimado e granulado, para evento online e gratuito de 4 dias (exemplo: Lucro Sob Medida, para marceneiros): barra com contador regressivo, topo com marca... |
+| Captura de evento · Grupo VIP com oferta | `5-captura-meteorico/` | 30 | Página de captura curta em preto, branco e cinza, para levar o lead ao grupo de WhatsApp onde uma oferta especial será liberada (exemplo: Combo do Fotógrafo, LUTs, Processos e Clientes): barra fixa com contador de... |
 
 ## obrigado
 
@@ -29,6 +32,7 @@
 | Página de obrigado de compra 01 | `1-obrigado-compra/` | 29 | Página para depois da compra, fundo grafite com pontinhos e azul de destaque. Barra fixa no topo com o nome do produto em texto e 'Compra concluída 100%' (barra listrada verde que enche com contador e listras... |
 | Página de obrigado 01 | `1-pagina-de-obrigado/` | 20 | Página de obrigado de uma tela só, para depois da inscrição num evento, no visual da página de captura 1 (Evento do Futuro): fundo azul-noite com pontinhos, nome do evento em texto com degradê pastel rosa → azul e... |
 | Obrigado com barra de progresso | `2-pagina-de-obrigado/` | 10 | Página de obrigado de uma tela, par da captura de evento (vinho, vermelho e verde, títulos em Teko e texto em Barlow): logo em texto, título "ainda falta um passo", barra de progresso listrada (90%) que enche ao... |
+| Obrigado em 2 passos · grupo de WhatsApp | `3-pagina-de-obrigado/` | 27 | Página de obrigado escura, par da captura de evento 4 (Lucro Sob Medida), em marrom quase preto com laranja queimado e granulado: barra com contador regressivo, marca do evento, título "inscrição quase confirmada",... |
 
 ## outro
 
@@ -44,6 +48,7 @@
 | Site SaaS 03 | `3-site-saas/` | 160 | Site de uma página para produto por assinatura que envia o horóscopo do dia pelo WhatsApp. Fundo de noite roxa com céu estrelado e detalhes dourados: hero com astrolábio em camadas 3D, frase que acende com a rolagem,... |
 | Site de prestação de serviço 03 | `3-site-servicos/` | 106 | Site de uma página para quem cozinha para eventos (chef, buffet, confeitaria), em vinho escuro (#2C141A), dourado (#E8BD92), vinho (#5A1F2F) e creme (#F4EEE4), com Newsreader nos títulos e itálicos, Hanken Grotesk no... |
 | Site de prestação de serviço 04 | `4-site-servicos/` | 115 | Site de uma página para consultoria de imóveis de alto padrão (corretor, imobiliária boutique), em azul-noite (#080C14), creme (#FBFAF8) e dourado (#E2C896), com Manrope no texto e Instrument Serif itálico na palavra... |
+| Site de prestação de serviço 05 | `5-site-servicos/` | 147 | Site de uma página para escritório de contabilidade de pequenas empresas (serve para consultorias que atendem por WhatsApp), em índigo (#3A3489) e névoa lavanda (#F5F4FA), com DM Sans 300 e 600. Hero claro com a... |
 
 ## upsell
 
@@ -68,3 +73,5 @@
 | Página de vendas com VSL 04 | `4-pagina-de-vendas-vsl/` | 160 | Página de vendas longa de escola ou curso online por assinatura, em preto, verde e verde neon, com VSL horizontal no topo e copy descritiva (cada texto diz o que deve ir ali). Carregamento com dominós caindo e... |
 | Página de vendas sem VSL 05 | `5-pagina-de-vendas/` | 248 | Página de vendas de formação em design de sobrancelhas e extensão de cílios, em creme, vinho e dourado, sem VSL: hero com a especialista segurando uma pinça no fundo e círculos com fotos dos procedimentos ensinados... |
 | Página de vendas com VSL 05 | `5-pagina-de-vendas-vsl/` | 79 | Página de vendas de curso online para gestantes, em creme, verde-musgo e rosa, com VSL horizontal logo depois do hero e copy de exemplo no nicho de nutrição na gravidez. Hero com foto da especialista num arco em que... |
+| Página de vendas sem VSL 06 | `6-pagina-de-vendas/` | 327 | Página de vendas de comunidade de tráfego pago por assinatura (serve para qualquer comunidade ou clube com aulas, materiais e lives), no estilo editorial preto e creme, sem VSL: topo escuro com texto à esquerda e... |
+| Página de vendas com VSL 06 | `6-pagina-de-vendas-vsl/` | 90 | Página de vendas de curso técnico online, em preto, ciano e laranja, com VSL horizontal no topo e copy de exemplo no nicho de conserto de placas de ar-condicionado inverter. Barra vermelha de urgência com contagem... |

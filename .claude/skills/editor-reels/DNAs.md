@@ -11,7 +11,9 @@
 | Apresentação de software/programa (gravação de tela) | `editor-software` |
 | Corte de live/aula/podcast, VSL longa | `editor-cortes` |
 
-Nunca duas skills no mesmo vídeo. Pedido que mistura (ex.: reel com demo de software) = dois vídeos, ou o cliente escolhe qual pesa mais.
+**uma skill dirige o vídeo, e as outras só entregam peça.** A que dirige é dona do ritmo, da legenda, do som, do portão e do export. Peça de outra skill (3D da `rcx-blender-studio`, clipe da `gerar-video`, trecho animado, trecho de tela) entra no plano de cenas como material e passa pelo portão junto com o resto. Nunca duas skills montando o mesmo vídeo. Trecho curto de tela ou de 3D num reel é peça; demonstração inteira de software é outro vídeo, e o cliente escolhe.
+
+**Peça em 3D conta como efeito forte do DNA:** no Editorial, no máximo 1 no vídeo, calma e nas cores do cliente; no Impacto, entra na conta da densidade, com som próprio. Nos dois, fora dos olhos e da boca.
 
 ## DNA Editorial
 
@@ -23,7 +25,7 @@ Sensação: revista, calma, premium. **Poucos efeitos, fortes**: 2 a 4 no vídeo
 | **Legenda** | serifada, uma só por vídeo, 1 a 4 palavras por vez |
 | **Fontes** | do cliente. Fallback: Instrument Serif ou Playfair Display (título/legenda) + Figtree (apoio) |
 | **Sons** | poucos e macios, 6 a 10 no vídeo: pop, tick, click, whoosh leve, zoom-lente, câmera, brilho, papel. Sem glitch, fogo, impacto pesado, dinheiro, scratch |
-| **Transições** | corte seco. Nada de banco de transição (luz, papel-jornal, queima-filme, leader) |
+| **Transições** | corte seco. Nada de banco de transição (luz, chicote, papel, furo, película, contagem) |
 | **Proibido** | texto atrás da pessoa em tom de grito, carimbo, glitch, P&B de choque, flare, HUD, palavra gigante |
 
 ## DNA Impacto
@@ -32,11 +34,11 @@ Sensação: criativo de venda, algo novo a cada 2 a 3 s. Régua de `reference/de
 
 | | Lista fechada |
 |---|---|
-| **Peças** | as do `cenas/catalogo-pecas.json` (gancho, destaque, lista, passos, tela, selo, objeção, número, CTA, logo, fundo, palavra gigante, chat IA, cartões 3D, carimbo, preço, objeto, HUD rosto, grade) + **texto atrás da pessoa** (1+ momento forte) + carimbos, glitch, P&B, flares (`overlays/flare`, `luz-vazada`, `particulas`) |
+| **Peças** | as do `cenas/catalogo-pecas.json` (gancho, destaque, lista, passos, tela, selo, objeção, número, CTA, logo, fundo, palavra gigante, chat IA, cartões 3D, carimbo, preço, objeto, HUD rosto, grade) + **texto atrás da pessoa** (1+ momento forte) + carimbos, glitch, P&B, reflexos e luzes (`overlays/reflexo`, `luz-vazada`, `particulas`) |
 | **Legenda** | sans pesada de impacto (`bold`, `keyword`, `karaoke` ou a do cliente), 1 a 3 palavras |
 | **Fontes** | do cliente. Fallback: Anton ou Archivo Black (título) + JetBrains Mono (rótulo) |
-| **Sons** | **20 a 25 efeitos**, um por peça: impacto, whoosh, glitch, hud, clique, subida, camera, zoom, pop, brilho, contagem, dinheiro, scratch (Premium primeiro, depois Estúdio, via `rodizio-sons.json`) + trilha |
-| **Transições** | corte de vidro, whoosh-corte, glitch, flare/luz, punch, wipe (`transicoes/luz`, `punch`, `wipe`); regra de `densidade.md` |
+| **Sons** | **20 a 25 efeitos**, um por peça: impacto, whoosh, glitch, hud, clique, subida, camera, zoom, pop, brilho, contagem, dinheiro, scratch (do banco de mídia, via `rodizio-sons.json`) + trilha |
+| **Transições** | corte de vidro, whoosh-corte, glitch, luz, furo e película de filme, chicote de câmera (`transicoes/luz`, `furo`, `pelicula`, `chicote`); regra de `densidade.md` |
 | **Proibido** | legenda serifa, vídeo calmo sem som por peça |
 
 Valem nos dois: zona segura x 140–940, y 230–1530; nada sobre olhos e boca; nunca cortar negação; uma ideia visual por vídeo; HDR do iPhone tratado.

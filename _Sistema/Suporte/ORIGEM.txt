@@ -1,3 +1,3 @@
-Cópia da base de suporte (joelbennz/black-unleashed), commit a4e4cf33247dfbdd7fde62c3c9bd6b29c8a536d8.
-data: 2027-12-10T18:22:58-03:00
+Cópia da base de suporte (black-unleashed/suporte), commit 321380c0465e67fca091419c2dcbdf8613eb9a70.
+data: 2027-12-28T16:16:23-03:00
 A skill suporte-black-unleashed usa esta cópia só quando não consegue baixar a base atual.

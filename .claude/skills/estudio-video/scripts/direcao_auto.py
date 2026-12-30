@@ -10,7 +10,7 @@ O que faz (só com palavras DITAS; nada inventado): a cada ~2,4 s entra uma peç
   título na fonte da marca (em serifa itálica só no DNA Editorial) · gráfico de barras (só se a fala tem número; senão uma etiqueta) ·
   laço de recorrência · corte de vidro de vez em quando. O texto de cada peça é um trecho com sentido: não termina em artigo nem
   preposição e não atravessa a pontuação;
-punch-in seco nas palavras de ênfase; legenda palavra a palavra que some quando o grafismo repete a palavra; som do Banco-Premium por
+punch-in seco nas palavras de ênfase; legenda palavra a palavra que some quando o grafismo repete a palavra; som do banco por
 peça, CASADO com o que entra na tela (chip e cartão = HUD de interface, punch-in = zoom de lente, número = dinheiro,
 gráfico = subida, corte de vidro = glitch, texto atrás = impacto), cada um pelo rodízio do som.py (nenhum som repete no vídeo);
 com --com-atras, uma frase forte atrás da pessoa na abertura (RVM só nessa janela).

@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-campo="titulo_pagina">Sua comunidade · Tráfego pago para ofertas de resposta direta</title>
+<meta name="description" content="Comunidade de tráfego pago com aulas, materiais prontos, análises de contas ao vivo e suporte do time.">
+<meta name="theme-color" content="#0C0D0E">
+
+<!-- ================= CONFIGURAÇÃO DA PÁGINA =================
+     Troque aqui os links do checkout: os botões de compra ([data-checkout="mensal"]) usam este endereço.
+     ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     Antes de entregar, AVISE a pessoa e PERGUNTE quais são os links do checkout (Hotmart, Kiwify, Eduzz, Stripe…)
+     do plano mensal. Não invente link. Com a resposta, troque os valores abaixo. -->
+<script data-campo="checkout_link">
+    window.CONFIG_PAGINA = {
+        checkout_mensal: '#investimento', // link do checkout do plano mensal
+        area_alunos: '#'                  // link do botão "Já sou aluno"
+    };
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Pontano+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Página de vendas sem VSL 06 (preto e creme editorial, comunidade de tráfego pago)
+   Página de vendas de comunidade por assinatura: topo escuro com vitrine de criativos subindo em duas colunas;
+   faixa de números; depoimentos em vídeo num carrossel que passa sozinho (YouTube abre numa janela ao clicar);
+   problema em quatro colunas; cinco pilares; cinco trilhas de aulas; materiais prontos com número grande;
+   sistemas completos; lives com biblioteca de gravações; para quem é;
+   expert com números; oferta com plano mensal único; perguntas frequentes;
+   chamada final e rodapé.
+
+   Tokens:      --noite (cor_fundo_escuro), --creme (cor_fundo_claro), --texto-claro (cor_texto_claro),
+                --destaque (cor_destaque, pontos das métricas), --azul (cor_azul_escuro, seções claras e plano), --serif, --sans
+   Fontes:      Bricolage Grotesque (títulos e números, 400 a 600) e Pontano Sans (texto, 400 a 600), do Google Fonts
+   Seções:      .hero, .fatos, .depo (depoimentos), .problema, .pilares, .trilhas, .materiais, .sistemas,
+                .lives, .publico, .fundadores, .invest (oferta), .faq, .final, .rodape
+   Animações:   barra de leitura no topo, foto do topo em órbita lenta com leve paralaxe, entrada ao rolar (.rv),
+                carrossel com linha do tempo. CSS e JS puro; com movimento reduzido tudo fica parado no estado final.
+   Pontos de quebra: 1100px, 900px, 760px e 420px.
+   ========================================================================== */
+:root{
+--noite:#0C0D0E; /* data-campo="cor_fundo_escuro" */
+--noite-2:#131512;--noite-3:#11110F;
+--creme:#EFEFEB; /* data-campo="cor_fundo_claro" */
+--creme-2:#ECECE5;--creme-3:#E8E9E3;--papel:#F5F5EF;
+--texto-claro:#EDEDEB; /* data-campo="cor_texto_claro" */
+--destaque:#F3CF5A; /* data-campo="cor_destaque" */
+--azul:#13233B; /* data-campo="cor_azul_escuro" (troca do verde musgo) */
+--cinza:#A6AFB9;--cinza-2:#A09F99;--grafite:#242622;
+--linha:rgba(255,255,255,.13);
+--serif:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif; /* fonte dos títulos (o nome da variável ficou do modelo) */
+--sans:'Pontano Sans','Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden}
+body{font-family:var(--sans);background:var(--noite);color:var(--texto-claro);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul{list-style:none}
+h1,h2,h3{font-weight:400}
+h1,h2,.marca{font-family:var(--serif);font-weight:500;font-feature-settings:"kern","liga"}
+h2{letter-spacing:-.03em;line-height:1.13;font-size:clamp(36px,4vw,58px);text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:normal;font-family:inherit}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--destaque);outline-offset:3px}
+
+.wrap{max-width:1440px;margin:0 auto;padding:clamp(76px,7vw,110px) 6%}
+.olho{display:flex;align-items:center;gap:12px;margin:0 0 28px;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza-2)}
+.lede{max-width:620px;font-size:18px;line-height:1.7;color:var(--cinza)}
+.intro{margin-bottom:42px}
+.intro .lede{margin-top:24px}
+.mudo{color:#8E99A5}
+.claro{background:var(--creme);color:var(--grafite)}
+.claro .olho{color:#6E7686}
+.claro .lede{color:#59636D}
+
+/* botões de compra
+   From Uiverse.io by Allyhere - https://uiverse.io/Allyhere/strong-pug-22
+   MIT License, Copyright (c) Allyhere (Camilo Micheletto )
+   (adaptado: classe .botao em vez de .btn-donate, com ícone de seta e largura livre) */
+.botao{
+  --clr-font-main:hsla(0 0% 20% / 100);
+  --btn-bg-1:hsla(194 100% 69% / 1);
+  --btn-bg-2:hsla(217 100% 56% / 1);
+  --btn-bg-color:hsla(360 100% 100% / 1);
+  --radii:.5em;
+  display:inline-flex;align-items:center;justify-content:center;gap:16px;
+  cursor:pointer;padding:.9em 1.4em;min-width:120px;min-height:44px;
+  font-size:var(--size,1rem);font-weight:500;line-height:1.4;text-align:center;
+  transition:.8s;background-size:280% auto;
+  background-image:linear-gradient(325deg,var(--btn-bg-2) 0%,var(--btn-bg-1) 55%,var(--btn-bg-2) 90%);
+  border:none;border-radius:var(--radii);color:var(--btn-bg-color);
+  box-shadow:0 0 20px rgba(71,184,255,.5),0 5px 5px -1px rgba(58,125,233,.25),inset 4px 4px 8px rgba(175,230,255,.5),inset -4px -4px 8px rgba(19,95,216,.35)}
+.botao:hover{background-position:right top}
+.botao:is(:focus,:focus-visible,:active){outline:none;box-shadow:0 0 0 3px var(--btn-bg-color),0 0 0 6px var(--btn-bg-2)}
+@media (prefers-reduced-motion:reduce){.botao{transition:linear}}
+.botao svg{width:14px;height:14px;transition:transform .25s}
+.botao:hover svg{transform:translate(2px,-2px)}
+.garantia{margin-top:16px;font-size:12px;color:#909AA6}
+.claro .garantia{color:#59636D}
+
+.checks li{display:flex;gap:14px;padding:13px 0;font-size:16px;line-height:1.6;border-bottom:1px solid rgba(255,255,255,.07)}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:"";flex:0 0 14px;height:8px;margin-top:8px;border-left:1.5px solid #8EA3C2;border-bottom:1.5px solid #8EA3C2;transform:rotate(-45deg) translate(2px,-2px)}
+
+/* barra de leitura e cabeçalho */
+.leitura{position:fixed;top:0;left:0;right:0;z-index:60;height:1px;background:#BAB8A8;transform:scaleX(0);transform-origin:0}
+.topo{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:30px;height:82px;padding:0 6%;transition:background .3s,height .3s}
+.topo.rolou{background:rgba(12,13,14,.95);height:72px}
+.marca{font-size:27px;font-weight:600;letter-spacing:-.04em;white-space:nowrap}
+.topo nav{display:flex;gap:30px;font-size:13px;letter-spacing:.015em;color:#C1C5CC}
+.topo nav a:hover{color:#fff}
+.topo-acoes{display:flex;align-items:center;gap:24px;flex-shrink:0}
+.ja-aluno{display:inline-flex;align-items:center;min-height:42px;padding:10px 17px;font-size:13px;letter-spacing:.025em;white-space:nowrap;color:#E4E1D7;border:1px solid rgba(195,191,177,.48);border-radius:.5em;transition:color .2s,background .2s}
+.ja-aluno:hover{color:#181A16;background:#E4E1D7}
+
+/* topo */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:0 5%;min-height:min(920px,100svh);padding:150px 6% 118px;overflow:hidden}
+.hero-cont{max-width:620px;animation:chega 1.1s both}
+@keyframes chega{0%{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero h1{max-width:600px;margin:0 0 26px;font-size:clamp(40px,4.2vw,64px);line-height:1.05;letter-spacing:-.035em}
+
+/* vitrine de criativos (duas colunas que sobem sem parar, como na referência) */
+.vitrine{position:absolute;top:92px;bottom:0;right:6%;width:40%;display:grid;grid-template-columns:1fr 1fr;gap:16px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent 0,#000 9%,#000 84%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 9%,#000 84%,transparent 100%)}
+.coluna{overflow:hidden}
+.faixa{animation:subir var(--dur,46s) linear infinite}
+.coluna:nth-child(2) .faixa{--dur:54s;margin-top:-140px}
+@keyframes subir{to{transform:translateY(-50%)}}
+.vitrine.parado .faixa,.vitrine:focus-within .faixa{animation-play-state:paused}
+.criativo{position:relative;padding-bottom:16px}
+.criativo-box{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:14px;background:#1B1D1A;box-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+.criativo-box img{width:100%;height:100%;object-fit:cover}
+.criativo-box::before{content:"";position:absolute;inset:0 0 auto;height:34%;z-index:1;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+.anuncio-topo{position:absolute;top:12px;left:12px;right:12px;z-index:2;display:flex;align-items:center;gap:9px;color:#fff}
+.anuncio-avatar{flex:0 0 28px;height:28px;display:grid;place-items:center;border-radius:50%;font-size:12px;font-weight:500;color:#191A19;background:#E6E4DE;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.anuncio-topo b{display:block;font-size:12px;font-weight:500;line-height:1.2}
+.anuncio-topo small{display:block;font-size:10.5px;line-height:1.2;opacity:.8}
+.metrica{position:absolute;left:12px;bottom:50px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;font-size:11.5px;font-weight:500;letter-spacing:.02em;color:#fff;background:rgba(12,13,14,.72);border:1px solid rgba(243,207,90,.45);border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.metrica i{width:6px;height:6px;border-radius:50%;background:var(--destaque);box-shadow:0 0 8px var(--destaque)}
+.anuncio-cta{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:12.5px;font-weight:500;color:#191A19;background:rgba(239,239,235,.94)}
+.anuncio-cta::after{content:"›";font-size:18px;line-height:1}
+.vitrine-pausa{position:absolute;right:14px;bottom:146px;z-index:5;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#fff;background:rgba(12,13,14,.6);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vitrine-pausa svg{width:12px;height:12px}
+.vitrine-pausa .ic-play,.vitrine.parado .vitrine-pausa .ic-pausa{display:none}
+.vitrine.parado .vitrine-pausa .ic-play{display:block}
+.hero h1 em{color:#9FB3D1}
+.hero-desc{max-width:520px;margin:28px 0 30px;font-size:16px;line-height:1.65;color:#ADADAB}
+.rolar{position:absolute;bottom:30px;left:6%;padding-bottom:8px;font-size:12px;letter-spacing:.03em;color:#A7A69F;border-bottom:1px solid rgba(140,140,131,.39)}
+.rolar:hover{color:#fff}
+.rolar::after{content:"";position:absolute;left:0;top:100%;width:1px;height:34px;margin-top:13px;background:linear-gradient(transparent,#C9C0A5,transparent);transform-origin:top;animation:convite 2.3s ease-in-out infinite}
+@keyframes convite{0%,to{opacity:.35;transform:scaleY(.45)}50%{opacity:1;transform:scaleY(1)}}
+
+.fatos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 6%;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.08)}
+.fatos>div{display:flex;flex-direction:column;gap:8px;padding:30px 0 30px 32px;border-left:1px solid rgba(255,255,255,.08)}
+.fatos>div:first-child{padding-left:0;border-left:0}
+.fatos strong{font-family:var(--serif);font-size:40px;font-weight:500;line-height:1;letter-spacing:-.035em;white-space:nowrap}
+.fatos span{max-width:200px;font-size:14px;line-height:1.45;color:#A3A29D}
+
+/* depoimentos */
+.depo{background:var(--creme);color:var(--grafite);padding-bottom:85px;overflow:hidden}
+.depo-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:35px;padding-bottom:45px}
+.depo-hd .olho{color:#6E7686}
+.depo-hd h2{margin:0;font-size:clamp(46px,5vw,78px);line-height:1.03;letter-spacing:-.04em}
+.depo-hd h2 em{color:#6E7686}
+.carrossel{--esq:calc(max(0px,(100vw - 1440px)/2) + min(100vw,1440px)*.06)}
+.trilho{display:flex;gap:22px;padding:0 6% 6px var(--esq);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--esq);scrollbar-width:none;cursor:grab}
+.trilho::-webkit-scrollbar{display:none}
+.trilho.arrasta{cursor:grabbing;scroll-snap-type:none}
+.slide{flex:0 0 27%;scroll-snap-align:start;min-width:0}
+.video-card{display:block;width:100%;text-align:left}
+.video-capa{position:relative;aspect-ratio:3/4;overflow:hidden;background:#BFC6BD}
+.video-capa::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 55%,rgba(8,16,30,.67))}
+.video-capa img{width:100%;height:100%;object-fit:cover;filter:saturate(.6);transition:transform 5s cubic-bezier(.2,.65,.3,1),filter 1s;pointer-events:none}
+.slide.ativo .video-capa img,.video-card:hover .video-capa img{filter:saturate(1);transform:scale(1.035)}
+.assistir{position:absolute;top:50%;left:50%;z-index:2;display:grid;place-items:center;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;color:#fff;background:rgba(12,13,14,.28);border:1.5px solid rgba(255,255,255,.75);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 10px 30px -10px rgba(0,0,0,.6);transition:transform .35s,background .35s,color .35s}
+.assistir svg{width:22px;height:22px;margin-left:4px}
+.video-card:hover .assistir,.video-card:focus-visible .assistir{transform:scale(1.08);color:var(--azul);background:#fff}
+.pessoa{position:absolute;bottom:23px;left:23px;z-index:2;color:#fff}
+.pessoa strong{display:block;margin-bottom:6px;font-family:var(--serif);font-size:32px;font-weight:400;letter-spacing:-.025em}
+.pessoa span{display:block;font-size:13px;color:#E6E5DF}
+.video-card>p{max-width:320px;margin:20px 0 0;font-size:15px;line-height:1.6;color:#6C6D63}
+.linha-tempo{height:1px;margin:30px 6% 0 var(--esq);background:rgba(60,80,115,.17);overflow:hidden}
+.linha-tempo span{display:block;height:100%;background:var(--azul);transform:scaleX(0);transform-origin:0}
+.carrossel.andando .linha-tempo span{animation:tempo 4.5s linear forwards}
+@keyframes tempo{to{transform:scaleX(1)}}
+.carrossel-pe{display:flex;align-items:center;justify-content:space-between;padding:20px 6% 0 var(--esq)}
+.dica{font-size:13px;color:#8B8B80}
+.controles{display:flex;align-items:center;gap:24px}
+.controles button{padding:10px 0;font-size:13px;color:#2F3B50;border-bottom:1px solid rgba(70,86,115,.4)}
+.controles button:hover{border-color:var(--azul)}
+.contador{font-family:var(--serif);font-size:17px;color:var(--azul)}
+.contador span{color:#919185}
+
+/* janela do vídeo */
+.player{margin:auto;width:min(540px,calc(100vw - 32px));padding:18px;border:0;background:#181A16;color:#EAF1EB}
+.player::backdrop{background:rgba(0,0,0,.78)}
+.player-hd{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;font-size:14px}
+.player-hd button{padding:6px 0;font-size:13px;border-bottom:1px solid rgba(255,255,255,.3)}
+.player-video{position:relative;aspect-ratio:9/16;max-height:72svh;margin:0 auto;background:#000}
+.player-video.h{aspect-ratio:16/9}
+.player-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-vazio{display:grid;place-items:center;height:100%;padding:24px;text-align:center;font-size:14px;line-height:1.6;color:#DEC9B2}
+
+/* problema */
+.problema .wrap{padding-block:140px}
+.problema-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:6%;margin-bottom:76px}
+.problema .intro{max-width:none;margin:0}
+.roda{width:100%;max-width:520px;justify-self:end}
+.roda svg{display:block;width:100%;height:auto;overflow:visible}
+.roda-trilho{fill:none;stroke:rgba(255,255,255,.12);stroke-width:2;stroke-dasharray:3 7}
+.roda-seta{fill:none;stroke:rgba(159,179,209,.45);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.roda-giro{transform-origin:240px 180px;animation:roda 8s linear infinite}
+@keyframes roda{to{transform:rotate(360deg)}}
+.roda-rastro circle{fill:none;stroke:#9FB3D1;stroke-width:3;stroke-linecap:butt}
+.roda-ponta{fill:#fff;filter:drop-shadow(0 0 8px #9FB3D1)}
+.etapa circle{fill:var(--noite);stroke:#3B4659;stroke-width:2;animation:acende 8s linear infinite}
+.etapa text{font:500 18px var(--sans);fill:#7E8A99;animation:acende-txt 8s linear infinite}
+.e2 circle,.e2 text{animation-delay:-6s}.e3 circle,.e3 text{animation-delay:-4s}.e4 circle,.e4 text{animation-delay:-2s}
+@keyframes acende{0%,16%{fill:#9FB3D1;stroke:#9FB3D1}26%,100%{fill:#0C0D0E;stroke:#3B4659}}
+@keyframes acende-txt{0%,16%{fill:#F1F0EC}26%,100%{fill:#7E8A99}}
+.roda-centro{font:600 34px var(--serif);letter-spacing:-.02em;fill:#EDEDEB}
+.roda-centro-2{font:400 16px var(--sans);fill:#8E99A5}
+.problema h2{max-width:900px;font-size:clamp(34px,3.6vw,54px);line-height:1.12}
+.problema .lede{max-width:640px;margin:28px 0 0}
+.problema-lista{display:grid;grid-template-columns:repeat(4,1fr);gap:35px}
+.problema-lista article{padding-top:26px;border-top:1px solid rgba(255,255,255,.09)}
+.problema-lista h3{margin-bottom:16px;font:500 21px/1.3 var(--serif);letter-spacing:-.01em}
+.problema-lista p{font-size:15px;line-height:1.75;color:#929EA9}
+
+/* pilares */
+.pilares-hd{display:grid;grid-template-columns:1.6fr 1fr;gap:0 10%;align-items:start;margin-bottom:65px}
+.pilares-hd .intro{grid-row:span 2;margin:0}
+.pilares-hd .lede{max-width:490px;font-size:16px}
+.pilares-hd>.botao{place-self:end start}
+.pilares-hd>.garantia{align-self:start}
+.pilares-lista{display:grid;grid-template-columns:repeat(6,1fr);gap:55px 40px}
+.pilar{grid-column:span 2;padding-top:28px;border-top:1px solid rgba(19,35,59,.15)}
+.pilar:nth-child(4),.pilar:nth-child(5){grid-column:span 3;max-width:490px}
+.num{display:block;margin-bottom:22px;font-family:var(--serif);font-size:15px;color:#8C8B80}
+.pilar h3{max-width:340px;margin-bottom:19px;font-family:var(--serif);font-size:30px;line-height:1.2;letter-spacing:-.02em}
+.pilar p{font-size:16px;line-height:1.65;color:#59636D}
+.etiqueta{display:block;margin-top:20px;font-size:12px;letter-spacing:.025em;color:#6C778A}
+
+/* trilhas */
+.trilhas .intro{max-width:920px;margin-bottom:40px}
+.trilhas .lede{max-width:590px}
+.trilha{display:grid;grid-template-columns:150px 1fr;gap:7%;padding:30px 0;border-top:1px solid rgba(184,179,165,.15)}
+.trilha:last-of-type{border-bottom:1px solid rgba(184,179,165,.15)}
+.trilha-num{display:flex;flex-direction:column;align-items:flex-start}
+.trilha-num>span:first-child{margin-bottom:15px;font-family:var(--serif);font-size:15px;color:#87877B}
+.trilha-num strong{font:400 54px/1 var(--serif);letter-spacing:-.05em;color:#DEDBD0}
+.trilha-num>span:last-child{margin-top:10px;font-size:12px;color:#918F84}
+.trilha h3{margin:4px 0 14px;font:400 32px/1.2 var(--serif);letter-spacing:-.025em}
+.trilha p{max-width:700px;font-size:16px;line-height:1.75;color:#ABA99F}
+.trilha .chamada{margin-bottom:12px;color:#DEDBD0}
+.trilha .nota{margin-top:13px;font-size:13px;color:#88877C}
+.dia-um{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10%;margin-top:38px;padding-top:24px}
+.dia-um h3{font:400 37px/1.18 var(--serif);letter-spacing:-.025em}
+.dia-um p{font-size:16px;line-height:1.75;color:#A09F93}
+
+/* materiais */
+.materiais{background:var(--creme-2);color:#16202E}
+.materiais-hd{display:flex;align-items:center;justify-content:space-between;gap:50px;margin-bottom:40px}
+.materiais-hd .intro{margin:0}
+.materiais .olho{color:#687386}
+.materiais .lede{max-width:520px;color:#5F6A7C}
+.total{flex-shrink:0;padding-right:2%;text-align:right}
+.total strong{display:block;font:400 clamp(95px,11vw,160px)/.92 var(--serif);letter-spacing:-.065em;color:var(--azul)}
+.total span{display:block;margin-top:18px;font-size:13px;color:#6D788A}
+.materiais-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:35px}
+.material{padding-top:28px;border-top:1px solid rgba(70,90,125,.34)}
+.material>strong{display:block;margin-bottom:26px;font:400 44px/1 var(--serif);color:#4E6182}
+.material h3{margin-bottom:16px;font:400 29px/1.2 var(--serif);letter-spacing:-.03em}
+.material p{font-size:16px;line-height:1.7;color:#5C6778}
+
+/* sistemas */
+.sistemas .intro{max-width:970px}
+.sistemas-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:55px}
+.sistema{position:relative;min-height:325px;padding:30px 0 65px;border-top:1px solid rgba(165,161,140,.26)}
+.categoria{display:block;margin-bottom:28px;font-size:12px;letter-spacing:.025em;color:#8590A3}
+.sistema h3{max-width:430px;margin-bottom:16px;font:400 clamp(31px,3vw,43px)/1.15 var(--serif);letter-spacing:-.025em}
+.sistema p{max-width:460px;font-size:16px;line-height:1.7;color:#9AA2AF}
+.sistema-num{position:absolute;right:15px;bottom:0;font:400 46px/1 var(--serif);color:#4D5D78}
+.implementacao{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;margin-top:40px;padding-top:30px;border-top:1px solid rgba(193,189,161,.16)}
+.implementacao h3{font:400 30px/1.2 var(--serif)}
+.implementacao p{font-size:16px;line-height:1.7;color:#9AA2AF}
+
+/* lives */
+.lives{background:var(--noite-2)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:9%}
+.programa{align-self:center}
+.programa-hd{padding:0 0 25px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.13)}
+.programa-item{padding:24px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.programa-item span{display:block;margin-bottom:9px;font-size:12px;color:#96968B}
+.programa-item h3{font-size:21px}
+.programa-pe{display:flex;flex-wrap:wrap;gap:12px 22px;padding:24px 0 0;font-size:12px;color:#9BACBB}
+.historico{margin-top:22px;font-size:13px;line-height:1.7;color:#8A93A1}
+
+/* para quem é */
+.publico .wrap{padding-block:95px}
+.publico .intro{max-width:900px}
+.publico h2{font-size:43px}
+.painel{padding-top:30px;border-top:1px solid rgba(255,255,255,.09)}
+.painel h3{margin-bottom:12px;font:400 29px/1.2 var(--serif);letter-spacing:-.025em}
+.painel.nao{color:#A6AFB9}
+.painel.nao .checks li::before{width:12px;height:12px;flex-basis:12px;margin-top:6px;border:0;background:linear-gradient(45deg,transparent 45%,#8E8A80 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#8E8A80 45% 55%,transparent 55%);transform:none}
+
+/* fundadores */
+.fundadores{background:var(--noite-3)}
+.fundadores .intro,.fund-numeros,.fund-grid{max-width:960px;margin-inline:auto}
+.fund-numeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:48px;border-block:1px solid rgba(255,255,255,.09)}
+.fund-numeros>div{padding:28px 0 28px 32px;border-left:1px solid rgba(255,255,255,.09)}
+.fund-numeros>div:first-child{padding-left:0;border-left:0}
+.fund-numeros strong{display:block;font:500 clamp(36px,4vw,56px)/1 var(--serif);letter-spacing:-.04em;white-space:nowrap}
+.fund-numeros span{display:block;margin-top:12px;font-size:14px;line-height:1.45;color:#93A0AD}
+.fund-grid{display:block}
+.fundador{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);align-items:center;gap:56px;min-width:0}
+.retrato{position:relative;height:480px;overflow:hidden;background:#34312C;border:1px solid rgba(187,179,156,.13)}
+.retrato img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.fundador:hover .retrato img{transform:scale(1.018)}
+.fund-bio{display:flex;flex-direction:column}
+.fundador h3{margin-bottom:8px;font:400 34px/1.15 var(--serif);letter-spacing:-.025em}
+.cargo{display:block;min-height:3.2em;max-width:350px;margin-bottom:14px;font-size:13px;line-height:1.6;letter-spacing:.015em;color:#B5B0A3}
+.fund-bio>p{max-width:530px;font-size:15px;line-height:1.75;color:#A6A59C}
+.fundador .etiqueta{margin-top:22px;padding-top:14px;color:#A3AAB6;border-top:1px solid rgba(160,154,135,.18)}
+
+/* oferta */
+.invest{background:var(--creme-3);color:#171B18}
+.invest .intro{margin-bottom:60px}
+.invest .olho,.invest .lede{color:#5F6A7C}
+.precos{display:grid;grid-template-columns:1fr minmax(0,.95fr);align-items:start;gap:48px 9%}
+.de{margin:0;font-size:16px;color:#8A93A1}
+.de s{text-decoration-thickness:1px}
+.preco{font-family:var(--serif);font-size:110px;font-weight:500;line-height:1;letter-spacing:-.05em;font-variant-numeric:lining-nums;color:var(--azul)}
+.preco>span{display:inline-block;vertical-align:top;margin-right:10px;padding-top:15px;font-size:30px;letter-spacing:-.03em}
+.preco small{margin-left:7px;font-size:19px;letter-spacing:-.01em;color:#65717B}
+.preco-leg{margin:14px 0 22px;font-size:14px;line-height:1.55;color:#64717B}
+.selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:20px;font-size:11px;letter-spacing:.025em;color:#62717C}
+.selos span::before{content:"✓ ";opacity:.7}
+.contexto h3{font:400 clamp(31px,3vw,43px)/1.15 var(--serif);letter-spacing:-.03em;color:var(--azul)}
+.contexto>.lugares p{margin-top:16px;font-size:15px;line-height:1.7;color:#5A6577}
+.resumo{margin:35px 0}
+.resumo>div{display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-size:13px;line-height:1.6;color:#5E6A7D;border-bottom:1px solid rgba(90,108,140,.31)}
+.resumo strong{font-weight:500;text-align:right;color:var(--azul)}
+.termos{padding-top:20px;border-top:1px solid rgba(80,100,135,.47)}
+.termos p{margin-bottom:22px;font-size:14px;line-height:1.75;color:#5A677B}
+.termos strong{font-weight:500;color:var(--azul)}
+.preco-card{position:relative;padding:44px 40px 38px;color:#131B21;background:var(--papel);border-top:4px solid var(--azul);scroll-margin-top:96px}
+.selo-plano{position:absolute;top:-4px;right:28px;padding:9px 13px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--azul)}
+.preco-card .olho{color:#52616D}
+.preco-card .de{margin-top:20px;color:#AAA99F}
+.preco-card .checks{padding-top:12px;border-top:1px solid rgba(18,26,35,.13)}
+.preco-card .checks li{padding:12px 0;font-size:14px;border-bottom-color:rgba(19,35,59,.08)}
+.preco-card .checks li::before{border-color:#2E4466}
+.preco-card .botao{width:100%;margin-top:12px}
+.suporte-garantia{margin-top:25px;font-size:12px;text-align:center;color:#677682}
+
+/* perguntas */
+.faq .wrap{padding-block:110px}
+.faq .split{gap:12%}
+.faq h2{font-size:48px}
+.faq-item{border-bottom:1px solid var(--linha)}
+.faq-item summary{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:24px 0;font-size:18px;line-height:1.5;cursor:pointer;list-style:none}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:#E1DFD3}
+.acao{flex-shrink:0;padding-top:4px;font-size:12px;letter-spacing:.025em;color:#96978A}
+.acao .fecha,.faq-item[open] .acao .abre{display:none}
+.faq-item[open] .acao .fecha{display:inline}
+.faq-item p{padding:0 0 28px;font-size:16px;line-height:1.8;color:#A6B2BE}
+
+/* chamada final */
+.final{position:relative;isolation:isolate;overflow:hidden;text-align:center}
+.final::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 55%,rgba(243,207,90,.07),transparent 70%)}
+.final .wrap{padding-block:140px}
+.final .olho{justify-content:center}
+.final h2{max-width:1040px;margin:0 auto 30px;font-size:clamp(36px,4.2vw,62px);line-height:1.16}
+.final .lede{max-width:560px;margin:0 auto 30px;font-size:16px}
+.final-tags{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:30px;font-size:12px;color:#B3C3CF}
+
+/* rodapé */
+.rodape{padding:45px 6% 35px;border-top:1px solid rgba(255,255,255,.07)}
+.rodape-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+.rodape-topo>a:last-child{font-size:14px;color:#9AA7B3}
+.rodape-links{display:flex;align-items:center;justify-content:space-between;gap:30px;font-size:12px;color:#8C99A7}
+.rodape-links>div{display:flex;flex-wrap:wrap;gap:20px}
+.rodape-links a:hover{color:#E7EFF5}
+.legal{max-width:1040px;margin-top:30px;font-size:12px;line-height:1.6;color:#647280}
+
+/* entrada ao rolar */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.65,.3,1),transform .9s cubic-bezier(.2,.65,.3,1);transition-delay:var(--d,0ms)}
+.js .rv.vis{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .topo nav{gap:19px}.topo nav a:nth-child(3){display:none}
+  .slide{flex-basis:38%}
+  .problema-lista{grid-template-columns:1fr 1fr;gap:40px}
+  .problema-topo{grid-template-columns:1fr 1fr}
+  .pilares-hd{column-gap:6%}.pilares-lista{gap:40px 25px}.pilar h3{font-size:24px}
+  .materiais-grid{grid-template-columns:1fr 1fr;gap:38px}
+  .split{gap:6%}.precos{column-gap:5%}.preco-card{padding:28px}
+}
+@media (max-width:900px){
+  .topo nav{display:none}
+  .hero{grid-template-columns:1fr;min-height:0;padding-bottom:70px}
+  .rolar{display:none}
+  .vitrine{position:relative;top:auto;bottom:auto;right:auto;width:auto;display:block;margin:48px -7.5% 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .coluna+.coluna{margin-top:12px}
+  .faixa{display:flex;width:max-content;animation-name:lado}
+  .coluna:nth-child(2) .faixa{margin-top:0;margin-left:-90px;animation-direction:reverse}
+  @keyframes lado{to{transform:translateX(-50%)}}
+  .criativo{width:168px;padding:0 12px 0 0}
+  .anuncio-topo{top:9px;left:9px;gap:7px}.anuncio-avatar{flex-basis:24px;height:24px;font-size:11px}
+  .anuncio-topo b{font-size:11px}.anuncio-topo small{font-size:9.5px}
+  .metrica{left:9px;bottom:40px;padding:4px 8px;font-size:10px}
+  .anuncio-cta{padding:7px 10px;font-size:11px}
+  .vitrine-pausa{right:11%;bottom:auto;top:calc(50% - 17px);width:34px;height:34px}
+  .split,.precos,.fund-grid{grid-template-columns:1fr;gap:35px}
+  .fundador{grid-template-columns:1fr;gap:26px;max-width:460px}
+  .retrato{height:420px}
+  .cargo{min-height:0}
+  .faq .split{gap:20px}
+}
+@media (max-width:760px){
+  .topo{height:76px;padding:0 5%;gap:10px}
+  .marca{font-size:26px}
+  .hero{padding:126px 6% 96px}
+  .hero h1{font-size:clamp(36px,10vw,48px)}
+  .hero-desc{font-size:15px;line-height:1.7}
+  .fatos>div{padding:22px 0 22px 14px}.fatos strong{font-size:30px}.fatos span{font-size:12.5px}
+  .wrap{padding:68px 6%}
+  .intro{margin-bottom:32px}
+  .lede{font-size:16px}
+  .depo{padding-bottom:50px}
+  .depo-hd{display:block;padding-bottom:32px}.depo-hd h2{font-size:48px}
+  .trilho{gap:15px}
+  .slide{flex-basis:79%}
+  .pessoa strong{font-size:28px}
+  .carrossel-pe{flex-direction:column;align-items:flex-start;gap:16px}
+  .controles{justify-content:space-between;width:100%;gap:12px}
+  .dica{font-size:12px}
+  .problema .wrap{padding-block:80px}
+  .problema h2{font-size:34px}
+  .problema-topo{grid-template-columns:1fr;gap:34px;margin-bottom:44px}
+  .roda{justify-self:center;max-width:400px}
+  .problema-lista{grid-template-columns:1fr;gap:30px}
+  .problema-lista h3{margin-bottom:14px;font-size:23px}.problema-lista p{font-size:16px}
+  .pilares-hd{display:block;margin-bottom:40px}.pilares-hd .intro{margin-bottom:30px}
+  .pilares-lista{grid-template-columns:1fr;gap:30px}
+  .pilar,.pilar:nth-child(4),.pilar:nth-child(5){grid-column:auto;max-width:none}
+  .pilar h3{font-size:28px}
+  .trilha{grid-template-columns:70px 1fr;gap:20px;padding:28px 0}
+  .trilha-num strong{font-size:42px}
+  .trilha h3{margin-top:0;font-size:28px}.trilha p{font-size:15px}
+  .dia-um{grid-template-columns:1fr;gap:15px;margin-top:45px}.dia-um h3{font-size:33px}
+  .materiais-hd{display:block}.total{margin-top:40px;text-align:left}.total strong{font-size:108px}
+  .materiais-grid{gap:30px 22px}.material h3{font-size:24px}.material p{font-size:15px}.material>strong{margin-bottom:20px;font-size:39px}
+  .sistemas-grid{grid-template-columns:1fr;gap:35px;margin-top:35px}.sistema{min-height:0}.sistema h3{font-size:35px}
+  .implementacao{grid-template-columns:1fr;gap:8px;margin-top:30px}
+  .publico .wrap{padding-block:75px}.publico h2{font-size:36px}
+  .fund-numeros{grid-template-columns:1fr}
+  .fund-numeros>div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;border-left:0}
+  .fund-numeros>div+div{border-top:1px solid rgba(255,255,255,.09)}
+  .fund-numeros strong{font-size:38px}.fund-numeros span{margin:0;max-width:150px;font-size:13px;text-align:right}
+  .retrato{height:380px}
+  .fundador h3{font-size:31px}
+  .preco-card{padding:30px 24px}.preco{font-size:100px}
+  .contexto h3{font-size:34px}
+  .faq .wrap{padding-block:75px}.faq h2{font-size:42px}
+  .faq-item summary{flex-direction:column;gap:5px;font-size:17px}.acao{padding-top:0}
+  .final .wrap{padding-block:95px}.final h2{font-size:36px}
+  .final-tags{flex-wrap:wrap}
+  .rodape-links{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:420px){
+  .marca{font-size:23px}
+  .ja-aluno{padding:9px 11px;font-size:12px}
+  .materiais-grid{grid-template-columns:1fr}
+  .preco{font-size:84px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+
+/* destaques em degradê, no mesmo tom do botão de compra.
+   Para trocar a cor, edite --grad-1 e --grad-2 (fundo escuro) e --grad-esc-1 e --grad-esc-2 (fundo claro). */
+:root{--grad-1:hsl(217 100% 56%);--grad-2:hsl(194 100% 69%);--grad-esc-1:#1446C8;--grad-esc-2:#1F8FD0}
+.mudo,h1 em,h2 em,h3 em,.olho,.num,.trilha-num>span,.trilha-num strong,.material>strong,.total strong,.sistema-num,
+.fatos strong,.fund-numeros strong,.preco,.preco>span,.preco small{
+  background-image:linear-gradient(110deg,var(--grad-1) 0%,var(--grad-2) 55%,var(--grad-1) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.claro .mudo,.claro em,.claro .olho,.claro .num,.depo em,.materiais em,.invest em,.invest .mudo,
+.depo .olho,.depo h2 em,.materiais .olho,.materiais h2 em,.material>strong,.total strong,
+.invest .olho,.invest h2 em,.preco-card .olho,.preco,.preco>span,.preco small{
+  background-image:linear-gradient(110deg,var(--grad-esc-1) 0%,var(--grad-esc-2) 60%,var(--grad-esc-1) 100%)}
+.trilha-num>span:last-child{opacity:.8}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="seta" viewBox="0 0 14 14"><path d="M3 11 11 3M5 3h6v6" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="play" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="leitura" aria-hidden="true"></div>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" data-campo="logo">Sua Marca</a>
+  <nav aria-label="Navegação principal">
+    <a href="#depoimentos" data-campo="menu_1">A comunidade</a>
+    <a href="#pilares" data-campo="menu_2">O que você recebe</a>
+    <a href="#lives" data-campo="menu_3">Lives</a>
+    <a href="#fundadores" data-campo="menu_4">Quem somos</a>
+    <a href="#faq" data-campo="menu_5">FAQ</a>
+  </nav>
+  <div class="topo-acoes">
+    <a class="ja-aluno" href="#" data-area-alunos data-campo="ja_aluno_texto">Já sou aluno</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="hero-cont">
+    <p class="olho" data-campo="hero_tag">Comunidade de tráfego pago</p>
+    <h1 data-campo="hero_titulo">Os criativos que estão vendendo agora, <em>com os números abertos.</em></h1>
+    <p class="hero-desc" data-campo="hero_subtitulo">Pare de pagar sozinho por cada teste. Aulas práticas, anúncios prontos para adaptar, análise de contas ao vivo com Rafael Duarte e uma comunidade de gestores que escalam nutra, infoproduto e e-commerce dentro das regras das plataformas.</p>
+    <a class="botao" href="#investimento" data-checkout="mensal"><span data-campo="hero_botao_texto">Garantir minha vaga por R$47/mês</span> <svg aria-hidden="true"><use href="#seta"/></svg></a>
+    <p class="garantia" data-campo="hero_garantia">De R$197 por R$47/mês · Garantia incondicional de 7 dias · Cancele quando quiser</p>
+  </div>
+  <!-- ORIENTAÇÃO DE TROCA · Vitrine de criativos do topo (12 cartões em duas colunas que sobem sem parar;
+       no celular viram duas faixas que andam para os lados).
+       Fotos: img/criativo-01.webp a img/criativo-12.webp (960 × 1200, retrato 4:5), ilustrativas, geradas com IA e
+       sem texto. O @ da marca, o rótulo, a métrica e o botão de cada anúncio são HTML: edite direto aqui.
+       Os cartões são duplicados pelo JS para o loop; troque só os 12 abaixo. Para usar criativos reais dos membros
+       (com autorização) ou gerar novos, siga gerar-imagens.md desta pasta e mantenha a proporção 4:5. -->
+  <div class="vitrine" aria-label="Exemplos de criativos analisados na comunidade">
+    <div class="coluna"><div class="faixa">
+      <figure class="criativo"><div class="criativo-box"><img src="img/criativo-01.webp" alt="Anúncio de suplemento gravado pela cliente na cozinha" width="960" height="1200" decoding="async" data-campo="criativo_imagem_1"><div class="anuncio-topo"><span class="anuncio-avatar">V</span><div><b data-campo="criativo_marca_1">@vitalnutri</b><small>Patrocinado</small></div></div><span class="metrica"><i></i><span data-campo="criativo_metrica_1">ROAS 4,2</span></span><span class="anuncio-cta" data-campo="criativo_botao_1">Comprar agora</span></div></figure>
+      <figure class="criativo"><div class="criativo-box"><img src="img/criativo-03.webp" alt="Anúncio de moda com modelo de vestido de linho" width="960" height="1200" decoding="async" data-campo="criativo_imagem_3"><div class="anuncio-topo"><span class="anuncio-avatar">L</span><div><b data-campo="criativo_marca_3">@linholeve</b><small>Patrocinado</small></div></div><span class="metrica"><i></i><span data-campo="criativo_metrica_3">ROAS 5,6</span></span><span class="anuncio-cta" data-campo="criativo_botao_3">Ver coleção</span></div></figure>
+      <figure class="criativo"><div class="criativo-box"><img src="img/criativo-05.webp" alt="Anúncio de tênis de corrida em fundo laranja" width="960" height="1200" loading="lazy" decoding="async" data-campo="criativo_imagem_5"><div class="anuncio-topo"><span class="anuncio-avatar">P</span><div><b data-campo="criativo_marca_5">@passofirme</b><small>Patrocinado</small></div></div><span class="metrica"><i></i><span data-campo="criativo_metrica_5">CTR 3,8%</span></span><span class="anuncio-cta" data-campo="criativo_botao_5">Comprar agora</span></div></figure>
+      <figure class="criativo"><div class="criativo-box"><img src="img/criativo-07.webp" alt="Anúncio de treino em casa gravado com o celular" width="960" height="1200" loading="lazy" decoding="async" data-campo="criativo_imagem_7"><div class="anuncio-topo"><span class="anuncio-avatar">T</span><div><b data-campo="criativo_marca_7">@treinoemcasa.app</b><small>Patrocinado</small></div></div><span class="metrica"><i></i><span data-campo="criativo_metrica_7">CPA R$11</span></span><span class="anuncio-cta" data-campo="criativo_botao_7">Saiba mais</span></div></figure>
+      <figure class="criativo"><div class="criativo-box"><img src="img/criativo-09.webp" alt="Anúncio de batons em fundo rosa" width="960" height="1200" loading="lazy" decoding="async" data-campo="criativo_imagem_9"><div class="anuncio-topo"><span class="anuncio-avatar">T</span><div><b data-campo="criativo_marca_9">@tomrosa.make</b><small>Patrocinado</small></div></div><span class="metrica"><i></i><span data-campo="criativo_metrica_9">CTR 4,1%</span></span><span class="anuncio-cta" data-campo="criativo_botao_9">Comprar agora</span></div></figure>
+      <figure class="criativo"><div class="criativo-box"><img src="img/criativo-11.webp" alt="Anúncio de curso de confeitaria com bolo decorado" width="960" height="1200" loading="lazy" decoding="async" data-campo="criativo_imagem_11"><div class="anuncio-topo"><span class="anuncio-avatar">C</span><div><b data-campo="criativo_marca_11">@confeitandolucro</b><small>Patrocinado</small></div></div><span class="metrica"><i></i><span data-campo="criativo_metrica_11">CPL R$2,70</span></span><span class="anuncio-cta" data-campo="criativo_botao_11">Inscreva-se</span></div></figure>
+    </div></div>
+    <div class="coluna"><div class="faixa">
+      <figure class="criativo"><div class="criativo-box"><img src="img/criativo-02.webp" alt="Anúncio de sérum com gota caindo na pele" width="960" height="1200" decoding="async" data-campo="criativo_imagem_2"><div class="anuncio-topo"><span class="anuncio-avatar">P</span><div><b data-campo="criativo_marca_2">@peleviva.skin</b><small>Patrocinado</small></div></div><span class="metrica"><i></i><span data-campo="criativo_metrica_2">CPA R$18</span></span><span class="anuncio-cta" data-campo="criativo_botao_2">Comprar agora</span></div></figure>
+      <figure class="criativo"><div class="criativo-box"><img src="img/criativo-04.webp" alt="Anúncio de curso online com o professor falando para a câmera" width="960" height="1200" decoding="async" data-campo="criativo_imagem_4"><div class="anuncio-topo"><span class="anuncio-avatar">A</span><div><b data-campo="criativo_marca_4">@aulasdojoao</b><small>Patrocinado</small></div></div><span class="metrica"><i></i><span data-campo="criativo_metrica_4">CPL R$3,90</span></span><span class="anuncio-cta" data-campo="criativo_botao_4">Saiba mais</span></div></figure>
+      <figure class="criativo"><div class="criativo-box"><img src="img/criativo-06.webp" alt="Anúncio de café especial com xícara e pacote" width="960" height="1200" loading="lazy" decoding="async" data-campo="criativo_imagem_6"><div class="anuncio-topo"><span class="anuncio-avatar">T</span><div><b data-campo="criativo_marca_6">@torrafresca</b><small>Patrocinado</small></div></div><span class="metrica"><i></i><span data-campo="criativo_metrica_6">ROAS 3,7</span></span><span class="anuncio-cta" data-campo="criativo_botao_6">Assinar agora</span></div></figure>
+      <figure class="criativo"><div class="criativo-box"><img src="img/criativo-08.webp" alt="Anúncio de petisco com cachorro feliz" width="960" height="1200" loading="lazy" decoding="async" data-campo="criativo_imagem_8"><div class="anuncio-topo"><span class="anuncio-avatar">P</span><div><b data-campo="criativo_marca_8">@petiscobom</b><small>Patrocinado</small></div></div><span class="metrica"><i></i><span data-campo="criativo_metrica_8">ROAS 4,8</span></span><span class="anuncio-cta" data-campo="criativo_botao_8">Comprar agora</span></div></figure>
+      <figure class="criativo"><div class="criativo-box"><img src="img/criativo-10.webp" alt="Anúncio de unboxing de compra online" width="960" height="1200" loading="lazy" decoding="async" data-campo="criativo_imagem_10"><div class="anuncio-topo"><span class="anuncio-avatar">C</span><div><b data-campo="criativo_marca_10">@caixinhaloja</b><small>Patrocinado</small></div></div><span class="metrica"><i></i><span data-campo="criativo_metrica_10">ROAS 6,3</span></span><span class="anuncio-cta" data-campo="criativo_botao_10">Comprar agora</span></div></figure>
+      <figure class="criativo"><div class="criativo-box"><img src="img/criativo-12.webp" alt="Anúncio de relógio minimalista no pulso" width="960" height="1200" loading="lazy" decoding="async" data-campo="criativo_imagem_12"><div class="anuncio-topo"><span class="anuncio-avatar">H</span><div><b data-campo="criativo_marca_12">@horaexata.co</b><small>Patrocinado</small></div></div><span class="metrica"><i></i><span data-campo="criativo_metrica_12">ROAS 3,9</span></span><span class="anuncio-cta" data-campo="criativo_botao_12">Comprar agora</span></div></figure>
+    </div></div>
+    <button type="button" class="vitrine-pausa" aria-label="Pausar movimento dos criativos"><svg class="ic-pausa" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.4v9H2.5zM7.1 1.5h2.4v9H7.1z" fill="currentColor"/></svg><svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true"><use href="#play"/></svg></button>
+  </div>
+  <a class="rolar" href="#depoimentos" data-campo="hero_rolar_texto">Conheça a comunidade</a>
+</section>
+
+<div class="fatos">
+  <div><strong data-campo="fato_numero_1">168</strong><span data-campo="fato_texto_1">Aulas publicadas em cinco trilhas</span></div>
+  <div><strong data-campo="fato_numero_2">214</strong><span data-campo="fato_texto_2">Materiais prontos para usar</span></div>
+  <div><strong data-campo="fato_numero_3">36</strong><span data-campo="fato_texto_3">Análises de contas gravadas</span></div>
+</div>
+
+<section class="depo" id="depoimentos" aria-labelledby="depo-titulo">
+  <div class="wrap depo-hd">
+    <div>
+      <p class="olho" data-campo="depoimentos_tag">Depoimentos</p>
+      <h2 id="depo-titulo" data-campo="depoimentos_titulo">Quem já faz parte, <em>aprova.</em></h2>
+    </div>
+  </div>
+  <!-- ORIENTAÇÃO DE TROCA · Depoimentos em vídeo (8 cartões).
+       Capas: img/depoimento-1.webp a img/depoimento-8.webp (retrato 3:4). As pessoas das capas são ilustrativas,
+       geradas com IA: troque por capas dos vídeos reais dos seus membros, com autorização, e ajuste nome e frase.
+       Vídeo: cole o link ou o ID do YouTube em data-yt de cada botão (data-o="v" para vídeo em pé, "h" para deitado);
+       o vídeo só carrega quando a pessoa clica. Para gerar capas novas, siga gerar-imagens.md desta pasta. -->
+  <div class="carrossel" aria-label="Depoimentos em vídeo dos membros">
+    <div class="trilho" tabindex="0">
+      <div class="slide"><button type="button" class="video-card" data-yt="" data-o="v" data-campo="depoimento_video_1" aria-label="Assistir ao depoimento de Diego">
+        <div class="video-capa"><img src="img/depoimento-1.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" data-campo="depoimento_foto_1"><span class="assistir" aria-hidden="true"><svg><use href="#play"/></svg></span><span class="pessoa"><strong data-campo="depoimento_nome_1">Diego</strong><span data-campo="depoimento_cargo_1">Gestor de tráfego</span></span></div>
+        <p data-campo="depoimento_texto_1">“Saí de R$40 mil para R$190 mil por mês investidos numa oferta de nutra, com o ROAS estável. A análise de conta ao vivo mudou meu jeito de escalar.”</p></button></div>
+      <div class="slide"><button type="button" class="video-card" data-yt="" data-o="v" data-campo="depoimento_video_2" aria-label="Assistir ao depoimento de Juliana">
+        <div class="video-capa"><img src="img/depoimento-2.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" data-campo="depoimento_foto_2"><span class="assistir" aria-hidden="true"><svg><use href="#play"/></svg></span><span class="pessoa"><strong data-campo="depoimento_nome_2">Juliana</strong><span data-campo="depoimento_cargo_2">Produtora de infoproduto</span></span></div>
+        <p data-campo="depoimento_texto_2">“Parei de depender de agência. Hoje eu mesma subo as campanhas do meu lançamento e sei ler cada número.”</p></button></div>
+      <div class="slide"><button type="button" class="video-card" data-yt="" data-o="v" data-campo="depoimento_video_3" aria-label="Assistir ao depoimento de Marcos">
+        <div class="video-capa"><img src="img/depoimento-3.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" data-campo="depoimento_foto_3"><span class="assistir" aria-hidden="true"><svg><use href="#play"/></svg></span><span class="pessoa"><strong data-campo="depoimento_nome_3">Marcos</strong><span data-campo="depoimento_cargo_3">Dono de e-commerce</span></span></div>
+        <p data-campo="depoimento_texto_3">“Cortei 30% do custo por compra em dois meses, só ajustando a estrutura da conta com o suporte.”</p></button></div>
+      <div class="slide"><button type="button" class="video-card" data-yt="" data-o="v" data-campo="depoimento_video_4" aria-label="Assistir ao depoimento de Patrícia">
+        <div class="video-capa"><img src="img/depoimento-4.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" data-campo="depoimento_foto_4"><span class="assistir" aria-hidden="true"><svg><use href="#play"/></svg></span><span class="pessoa"><strong data-campo="depoimento_nome_4">Patrícia</strong><span data-campo="depoimento_cargo_4">Gestora de tráfego</span></span></div>
+        <p data-campo="depoimento_texto_4">“Os criativos do swipe semanal pagaram a assinatura do ano inteiro no primeiro mês.”</p></button></div>
+      <div class="slide"><button type="button" class="video-card" data-yt="" data-o="v" data-campo="depoimento_video_5" aria-label="Assistir ao depoimento de Thiago">
+        <div class="video-capa"><img src="img/depoimento-5.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" data-campo="depoimento_foto_5"><span class="assistir" aria-hidden="true"><svg><use href="#play"/></svg></span><span class="pessoa"><strong data-campo="depoimento_nome_5">Thiago</strong><span data-campo="depoimento_cargo_5">Freelancer</span></span></div>
+        <p data-campo="depoimento_texto_5">“Fechei três clientes novos usando o modelo de proposta e o relatório pronto da comunidade.”</p></button></div>
+      <div class="slide"><button type="button" class="video-card" data-yt="" data-o="v" data-campo="depoimento_video_6" aria-label="Assistir ao depoimento de Bruno">
+        <div class="video-capa"><img src="img/depoimento-6.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" data-campo="depoimento_foto_6"><span class="assistir" aria-hidden="true"><svg><use href="#play"/></svg></span><span class="pessoa"><strong data-campo="depoimento_nome_6">Bruno</strong><span data-campo="depoimento_cargo_6">Afiliado</span></span></div>
+        <p data-campo="depoimento_texto_6">“Minha conta caía toda hora. Aprendi a anunciar dentro da política e ela está saudável há oito meses.”</p></button></div>
+      <div class="slide"><button type="button" class="video-card" data-yt="" data-o="v" data-campo="depoimento_video_7" aria-label="Assistir ao depoimento de Sônia">
+        <div class="video-capa"><img src="img/depoimento-7.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" data-campo="depoimento_foto_7"><span class="assistir" aria-hidden="true"><svg><use href="#play"/></svg></span><span class="pessoa"><strong data-campo="depoimento_nome_7">Sônia</strong><span data-campo="depoimento_cargo_7">Lojista</span></span></div>
+        <p data-campo="depoimento_texto_7">“Eu nunca tinha anunciado. Comecei pela trilha do zero e na quarta semana fiz a primeira venda pelo Instagram.”</p></button></div>
+      <div class="slide"><button type="button" class="video-card" data-yt="" data-o="v" data-campo="depoimento_video_8" aria-label="Assistir ao depoimento de Leandro">
+        <div class="video-capa"><img src="img/depoimento-8.webp" alt="" width="900" height="1200" loading="lazy" decoding="async" data-campo="depoimento_foto_8"><span class="assistir" aria-hidden="true"><svg><use href="#play"/></svg></span><span class="pessoa"><strong data-campo="depoimento_nome_8">Leandro</strong><span data-campo="depoimento_cargo_8">Membro desde mar/2027</span></span></div>
+        <p data-campo="depoimento_texto_8">“Quando travo numa campanha, posto a dúvida às 10 da noite e de manhã já tem resposta.”</p></button></div>
+    </div>
+    <div class="linha-tempo" aria-hidden="true"><span></span></div>
+    <div class="carrossel-pe">
+      <span class="dica">Arraste para conhecer</span>
+      <div class="controles">
+        <button type="button" class="pausa" aria-label="Pausar movimento dos depoimentos">Pausar</button>
+        <span class="contador"><b class="atual" style="font-weight:400">01</b> <span>/ <b class="tot" style="font-weight:400">08</b></span></span>
+        <button type="button" class="ant" aria-label="Depoimento anterior">Anterior</button>
+        <button type="button" class="prox" aria-label="Próximo depoimento">Próximo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="player" id="player" aria-label="Depoimento em vídeo">
+  <div class="player-hd"><strong class="player-nome">Depoimento</strong><button type="button" class="player-fecha">Fechar</button></div>
+  <div class="player-video"></div>
+</dialog>
+
+<section class="problema" id="comunidade">
+  <div class="wrap">
+    <div class="problema-topo">
+    <div class="intro rv">
+      <p class="olho" data-campo="problema_tag">O problema</p>
+      <h2 data-campo="problema_titulo">Você passa o mês testando campanha sozinho <span class="mudo">e quando acha a que vende, o custo por compra já subiu.</span></h2>
+      <p class="lede" data-campo="problema_texto">É a roda do tráfego: você sobe dez criativos, paga para descobrir que um funciona, escala, e em duas semanas ele cansa. O leilão muda, a plataforma muda a regra e o CPM sobe. Sozinho, cada lição sai da sua verba.</p>
+    </div>
+    <!-- Roda do tráfego: um ponto de luz gira pelas quatro etapas e acende cada uma quando passa.
+         Edite os quatro rótulos e a frase do centro direto no SVG. -->
+    <figure class="roda rv" style="--d:120ms" aria-label="A roda do tráfego: sobe criativos, paga o teste, escala o vencedor, o criativo cansa e tudo recomeça">
+      <svg viewBox="0 0 480 360" aria-hidden="true">
+        <circle class="roda-trilho" cx="240" cy="180" r="120"/>
+        <path class="roda-seta" d="M325 95l8 -2l-2 8M325 265l8 2l-2 -8M155 265l-8 2l2 -8M155 95l-8 -2l2 8"/>
+        <g class="roda-giro">
+          <g class="roda-rastro"><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-190.00 240 180)" opacity="0.005"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-186.43 240 180)" opacity="0.015"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-182.86 240 180)" opacity="0.028"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-179.29 240 180)" opacity="0.044"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-175.71 240 180)" opacity="0.064"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-172.14 240 180)" opacity="0.085"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-168.57 240 180)" opacity="0.109"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-165.00 240 180)" opacity="0.135"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-161.43 240 180)" opacity="0.163"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-157.86 240 180)" opacity="0.193"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-154.29 240 180)" opacity="0.224"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-150.71 240 180)" opacity="0.258"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-147.14 240 180)" opacity="0.293"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-143.57 240 180)" opacity="0.330"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-140.00 240 180)" opacity="0.368"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-136.43 240 180)" opacity="0.408"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-132.86 240 180)" opacity="0.450"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-129.29 240 180)" opacity="0.493"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-125.71 240 180)" opacity="0.538"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-122.14 240 180)" opacity="0.584"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-118.57 240 180)" opacity="0.631"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-115.00 240 180)" opacity="0.680"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-111.43 240 180)" opacity="0.730"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-107.86 240 180)" opacity="0.781"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-104.29 240 180)" opacity="0.834"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-100.71 240 180)" opacity="0.888"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-97.14 240 180)" opacity="0.943"/><circle cx="240" cy="180" r="120" pathLength="100" stroke-dasharray="1.052 100" transform="rotate(-93.57 240 180)" opacity="1.000"/></g>
+          <circle class="roda-ponta" cx="240" cy="60" r="6"/>
+        </g>
+        <g class="etapa e1"><circle cx="240" cy="60" r="10"/><text x="240" y="34" text-anchor="middle" data-campo="roda_etapa_1">Sobe 10 criativos</text></g>
+        <g class="etapa e2"><circle cx="360" cy="180" r="10"/><text x="382" y="186" text-anchor="start" data-campo="roda_etapa_2">Paga o teste</text></g>
+        <g class="etapa e3"><circle cx="240" cy="300" r="10"/><text x="240" y="336" text-anchor="middle" data-campo="roda_etapa_3">Escala o vencedor</text></g>
+        <g class="etapa e4"><circle cx="120" cy="180" r="10"/><text x="98" y="186" text-anchor="end" data-campo="roda_etapa_4">O criativo cansa</text></g>
+        <text class="roda-centro" x="240" y="174" text-anchor="middle" data-campo="roda_centro_1">CPM sobe</text>
+        <text class="roda-centro-2" x="240" y="200" text-anchor="middle" data-campo="roda_centro_2">e a roda volta ao início</text>
+      </svg>
+    </figure>
+    </div>
+    <div class="problema-lista">
+      <article class="rv"><h3 data-campo="problema_item_titulo_1">Cursos gravados há dois anos</h3><p data-campo="problema_item_texto_1">As plataformas mudam a interface e o algoritmo várias vezes por ano. O curso que você comprou ensina botões que já sumiram do gerenciador.</p></article>
+      <article class="rv" style="--d:80ms"><h3 data-campo="problema_item_titulo_2">Conta restringida e ninguém para perguntar</h3><p data-campo="problema_item_texto_2">Sua conta de anúncios parou numa sexta à noite. O suporte da plataforma responde com texto padrão. Quem revisa a sua campanha e mostra o que ajustar?</p></article>
+      <article class="rv" style="--d:160ms"><h3 data-campo="problema_item_titulo_3">Toda semana nasce uma estrutura definitiva. Qual funciona?</h3><p data-campo="problema_item_texto_3">Sem números abertos, você testa tudo, gasta verba e não aprende nada. Dentro da comunidade, a curadoria mostra o que deu resultado em contas de verdade.</p></article>
+      <article class="rv" style="--d:240ms"><h3 data-campo="problema_item_titulo_4">Grupos cheios de print e sem método</h3><p data-campo="problema_item_texto_4">Print de faturamento esconde a campanha por trás dele. Faz falta ver a estrutura, o criativo e a métrica, e conversar com quem já escalou.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="pilares claro" id="pilares">
+  <div class="wrap">
+    <div class="pilares-hd">
+      <div class="intro rv">
+        <p class="olho" data-campo="pilares_tag">A solução</p>
+        <h2 data-campo="pilares_titulo">Cinco coisas que mudam<br>quando você entra</h2>
+        <p class="lede" data-campo="pilares_texto">Cada uma resolve um dos problemas acima. Juntas, fazem a sua próxima campanha custar menos e vender mais.</p>
+      </div>
+      <a class="botao" href="#investimento" data-checkout="mensal"><span data-campo="pilares_botao_texto">Quero acesso a tudo isso por R$47/mês</span> <svg aria-hidden="true"><use href="#seta"/></svg></a>
+      <p class="garantia" data-campo="pilares_garantia">Garantia de 7 dias · Cancele quando quiser</p>
+    </div>
+    <div class="pilares-lista">
+      <article class="pilar rv"><span class="num">01</span><h3 data-campo="pilar_titulo_1">Formação do zero à escala</h3><p data-campo="pilar_texto_1">Você para de juntar vídeo solto do YouTube. Segue um caminho em ordem, da primeira campanha à conta que escala sem cair, e sabe sempre qual é o próximo passo.</p><span class="etiqueta" data-campo="pilar_etiqueta_1">Cinco trilhas, três plataformas</span></article>
+      <article class="pilar rv" style="--d:80ms"><span class="num">02</span><h3 data-campo="pilar_titulo_2">Nada de página em branco</h3><p data-campo="pilar_texto_2">Você parte de um anúncio que já vendeu e de uma estrutura que já foi testada. Adapta para a sua oferta em uma tarde, sem depender de inspiração.</p><span class="etiqueta" data-campo="pilar_etiqueta_2">Acervo novo toda semana</span></article>
+      <article class="pilar rv" style="--d:160ms"><span class="num">03</span><h3 data-campo="pilar_titulo_3">Olhos experientes na sua conta</h3><p data-campo="pilar_texto_3">Ver alguém experiente decidir o que cortar numa conta real ensina mais do que dez aulas teóricas. Com o tempo, você passa a decidir sozinho.</p><span class="etiqueta" data-campo="pilar_etiqueta_3">Ao vivo e gravado</span></article>
+      <article class="pilar rv"><span class="num">04</span><h3 data-campo="pilar_titulo_4">Resposta quando trava</h3><p data-campo="pilar_texto_4">Campanha parada numa sexta à noite deixa de ser problema seu sozinho. Você pergunta ao time e segue com a verba trabalhando.</p><span class="etiqueta" data-campo="pilar_etiqueta_4">Time que anuncia todo dia</span></article>
+      <article class="pilar rv" style="--d:80ms"><span class="num">05</span><h3 data-campo="pilar_titulo_5">Gente do mesmo ramo</h3><p data-campo="pilar_texto_5">Você troca o que funcionou nesta semana com quem anuncia ofertas parecidas, e às vezes sai dali com um cliente novo ou um sócio de projeto.</p><span class="etiqueta" data-campo="pilar_etiqueta_5">Parcerias e indicações</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="trilhas" id="trilhas">
+  <div class="wrap">
+    <div class="intro rv">
+      <p class="olho" data-campo="trilhas_tag">Cinco trilhas. Três plataformas. Uma assinatura.</p>
+      <h2 data-campo="trilhas_titulo">Você domina as três plataformas<br><em>onde o seu cliente está.</em></h2>
+      <p class="lede" data-campo="trilhas_texto">Meta, Google e TikTok têm leilões, públicos e criativos diferentes. A comunidade cobre as três, com uma trilha de fundamentos para quem começa do zero e uma trilha só de criativos.</p>
+    </div>
+    <article class="trilha rv"><div class="trilha-num"><span>01</span><strong data-campo="trilha_aulas_1">62</strong><span>aulas publicadas</span></div><div><h3 data-campo="trilha_titulo_1">Fundamentos do Tráfego</h3><p class="chamada" data-campo="trilha_chamada_1">Do zero à primeira venda com anúncio.</p><p data-campo="trilha_texto_1">Um programa de 8 semanas sobre oferta, funil, pixel e API de conversões, leitura de métricas e orçamento. Você termina sabendo por que uma campanha dá lucro ou prejuízo.</p><p class="nota" data-campo="trilha_nota_1">62 aulas publicadas. Mais 4 em produção.</p></div></article>
+    <article class="trilha rv"><div class="trilha-num"><span>02</span><strong data-campo="trilha_aulas_2">48</strong><span>aulas publicadas</span></div><div><h3 data-campo="trilha_titulo_2">Meta Ads</h3><p class="chamada" data-campo="trilha_chamada_2">Facebook e Instagram, do teste à escala.</p><p data-campo="trilha_texto_2">Estrutura de campanhas, públicos amplos, testes de criativo, regras de orçamento, escala horizontal e vertical e como manter a conta dentro das políticas de anúncio.</p><p class="nota" data-campo="trilha_nota_2">48 aulas publicadas. Mais 12 em produção.</p></div></article>
+    <article class="trilha rv"><div class="trilha-num"><span>03</span><strong data-campo="trilha_aulas_3">26</strong><span>aulas publicadas</span></div><div><h3 data-campo="trilha_titulo_3">Google e YouTube Ads</h3><p class="chamada" data-campo="trilha_chamada_3">Apareça para quem já procura o que você vende.</p><p data-campo="trilha_texto_3">Rede de Pesquisa, Performance Max e YouTube para resposta direta. Palavras-chave, lances, páginas que passam na revisão e como ler o relatório de termos de pesquisa.</p><p class="nota" data-campo="trilha_nota_3">26 aulas em 4 módulos. Publicado em outubro de 2027.</p></div></article>
+    <article class="trilha rv"><div class="trilha-num"><span>04</span><strong data-campo="trilha_aulas_4">14</strong><span>aulas publicadas</span></div><div><h3 data-campo="trilha_titulo_4">TikTok Ads</h3><p class="chamada" data-campo="trilha_chamada_4">Criativo com cara de conteúdo e clique mais barato.</p><p data-campo="trilha_texto_4">Gerenciador do TikTok, Spark Ads, criativos nativos e criadores parceiros. Quando vale a pena e como comparar o custo por compra com o do Meta.</p><p class="nota" data-campo="trilha_nota_4">14 aulas publicadas.</p></div></article>
+    <article class="trilha rv"><div class="trilha-num"><span>05</span><strong data-campo="trilha_aulas_5">18</strong><span>aulas publicadas</span></div><div><h3 data-campo="trilha_titulo_5">Criativos que Vendem</h3><p class="chamada" data-campo="trilha_chamada_5">O anúncio decide a maior parte do resultado.</p><p data-campo="trilha_texto_5">Ganchos, roteiros de vídeo curto, UGC, estáticos e como testar dez criativos por semana sem estourar o orçamento. Tudo com exemplos que rodaram de verdade.</p><p class="nota" data-campo="trilha_nota_5">18 aulas publicadas.</p></div></article>
+    <div class="dia-um rv">
+      <h3 data-campo="dia_um_titulo">No seu ritmo.<br><em>Desde o primeiro dia.</em></h3>
+      <p data-campo="dia_um_texto">As 168 aulas publicadas ficam liberadas desde o primeiro dia. Você avança no seu ritmo e recebe as aulas novas assim que saem.</p>
+    </div>
+  </div>
+</section>
+
+<section class="materiais" id="recursos">
+  <div class="wrap">
+    <div class="materiais-hd">
+      <div class="intro rv">
+        <p class="olho" data-campo="materiais_tag">Material pronto</p>
+        <h2 data-campo="materiais_titulo">Seu próximo anúncio começa<br><em>de um que já vendeu.</em></h2>
+        <p class="lede" data-campo="materiais_texto">Cada peça do acervo passou pelo teste mais caro que existe: verba de verdade. Você gasta o seu orçamento no que já tem chance de dar certo.</p>
+      </div>
+      <div class="total rv"><strong data-campo="materiais_total">214</strong><span data-campo="materiais_total_texto">materiais publicados</span></div>
+    </div>
+    <div class="materiais-grid">
+      <article class="material rv"><strong data-campo="material_numero_1">96</strong><h3 data-campo="material_titulo_1">Swipe de Criativos</h3><p data-campo="material_texto_1">Anúncios em vídeo e estáticos que rodaram com lucro, separados por nicho e por formato.</p></article>
+      <article class="material rv" style="--d:80ms"><strong data-campo="material_numero_2">48</strong><h3 data-campo="material_titulo_2">Estruturas de Campanha</h3><p data-campo="material_texto_2">Modelos de conta para teste, validação e escala, prontos para replicar no gerenciador.</p></article>
+      <article class="material rv" style="--d:160ms"><strong data-campo="material_numero_3">40</strong><h3 data-campo="material_titulo_3">Planilhas e Relatórios</h3><p data-campo="material_texto_3">Calculadora de ROAS e de CPA máximo, controle de verba diária e relatório pronto para o cliente.</p></article>
+      <article class="material rv" style="--d:240ms"><strong data-campo="material_numero_4">30</strong><h3 data-campo="material_titulo_4">Roteiros de Anúncio</h3><p data-campo="material_texto_4">Roteiros de vídeo curto com gancho, prova e chamada, para gravar ou passar ao criador.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sistemas" id="sistemas">
+  <div class="wrap">
+    <div class="intro rv">
+      <p class="olho" data-campo="sistemas_tag">Sistemas completos</p>
+      <h2 data-campo="sistemas_titulo">Da oferta ao relatório.<br><em>Operação de tráfego pronta.</em></h2>
+      <p class="lede" data-campo="sistemas_texto">Aula ensina, material acelera. Os sistemas organizam a rotina para você repetir o resultado em qualquer conta, sua ou de cliente.</p>
+    </div>
+    <div class="sistemas-grid">
+      <article class="sistema rv"><span class="categoria" data-campo="sistema_categoria_1">Planejamento</span><h3 data-campo="sistema_titulo_1">Plano de Escala em 30 Dias</h3><p data-campo="sistema_texto_1">Um roteiro semana a semana para validar uma oferta, achar o criativo vencedor e aumentar a verba sem derrubar o ROAS.</p><span class="sistema-num">01</span></article>
+      <article class="sistema rv" style="--d:100ms"><span class="categoria" data-campo="sistema_categoria_2">Gestão de clientes</span><h3 data-campo="sistema_titulo_2">Painel do Gestor</h3><p data-campo="sistema_texto_2">Painel e relatório automático que reúnem os números de Meta, Google e TikTok num lugar só, para você e para o seu cliente.</p><span class="sistema-num">02</span></article>
+    </div>
+    <div class="implementacao rv">
+      <h3 data-campo="implementacao_titulo">Implementação</h3>
+      <p data-campo="implementacao_texto">Uma trilha dedicada a tirar as campanhas do papel, acompanhada pelo suporte do time da comunidade.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lives" id="lives">
+  <div class="wrap split">
+    <div class="intro rv">
+      <p class="olho" data-campo="lives_tag">Toda semana ao vivo</p>
+      <h2 data-campo="lives_titulo">Toda semana, uma conta de verdade <em>aberta na tela.</em></h2>
+      <p class="lede" data-campo="lives_texto">Rafael escolhe contas enviadas pelos membros, mostra os números sem esconder nada e explica cada decisão. Depois responde as perguntas do chat. Quem perde o horário assiste à gravação.</p>
+    </div>
+    <div class="programa rv" style="--d:120ms">
+      <div class="programa-hd" data-campo="lives_lista_titulo">Na biblioteca de gravações</div>
+      <div class="programa-item"><span data-campo="live_data_1">11/12/2027</span><h3 data-campo="live_titulo_1">Análise de contas ao vivo</h3></div>
+      <div class="programa-item"><span data-campo="live_data_2">04/12/2027</span><h3 data-campo="live_titulo_2">Os criativos que mais venderam em novembro</h3></div>
+      <div class="programa-item"><span data-campo="live_data_3">27/11/2027</span><h3 data-campo="live_titulo_3">Escala no Meta Ads: verba, público e frequência</h3></div>
+      <div class="programa-pe"><span data-campo="lives_gravacoes">36 gravações disponíveis</span><span data-campo="lives_frequencia">Encontros toda semana</span></div>
+      <p class="historico" data-campo="lives_historico">A biblioteca reúne as lives semanais e aulas especiais. Novos encontros e gravações entram toda semana.</p>
+    </div>
+  </div>
+</section>
+
+<section class="publico">
+  <div class="wrap">
+    <div class="intro rv">
+      <p class="olho" data-campo="publico_tag">Seu momento no tráfego</p>
+      <h2 data-campo="publico_titulo">A comunidade combina com você?</h2>
+    </div>
+    <div class="split">
+      <div class="painel rv">
+        <h3 data-campo="publico_sim_titulo">Você vai aproveitar se…</h3>
+        <ul class="checks">
+          <li data-campo="publico_sim_1">Anuncia ou quer anunciar ofertas de resposta direta: nutra, infoproduto ou e-commerce.</li>
+          <li data-campo="publico_sim_2">Quer aumentar a verba sem ver o lucro sumir.</li>
+          <li data-campo="publico_sim_3">Atende clientes e precisa entregar resultado todo mês.</li>
+          <li data-campo="publico_sim_4">Já tentou aprender sozinho e queimou verba sem método.</li>
+          <li data-campo="publico_sim_5">Está começando e quer fazer a primeira venda com anúncio.</li>
+        </ul>
+      </div>
+      <div class="painel nao rv" style="--d:100ms">
+        <h3 data-campo="publico_nao_titulo">Fica de fora se…</h3>
+        <ul class="checks">
+          <li data-campo="publico_nao_1">Procura atalho para burlar a revisão das plataformas.</li>
+          <li data-campo="publico_nao_2">Quer só teoria, sem subir campanha.</li>
+          <li data-campo="publico_nao_3">Não pode reservar pelo menos 2 horas por semana para praticar.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fundadores" id="fundadores">
+  <div class="wrap">
+    <div class="intro rv">
+      <p class="olho" data-campo="fundadores_tag">Quem conduz</p>
+      <h2 data-campo="fundadores_titulo">Quem abre as contas na tela<br>já gastou R$80 milhões em anúncios</h2>
+      <p class="lede" data-campo="fundadores_texto">Rafael aprendeu tráfego do jeito caro, com a própria verba. Hoje ensina o caminho que ele gostaria de ter recebido no começo.</p>
+    </div>
+    <div class="fund-numeros">
+      <div class="rv"><strong data-campo="fundadores_numero_1">R$80 mi</strong><span data-campo="fundadores_numero_texto_1">investidos em anúncios</span></div>
+      <div class="rv" style="--d:80ms"><strong data-campo="fundadores_numero_2">1.200+</strong><span data-campo="fundadores_numero_texto_2">contas analisadas ao vivo</span></div>
+      <div class="rv" style="--d:160ms"><strong data-campo="fundadores_numero_3">9 anos</strong><span data-campo="fundadores_numero_texto_3">anunciando todos os dias</span></div>
+    </div>
+    <!-- ORIENTAÇÃO DE TROCA · Foto do expert: img/fundador-1.webp (retrato 4:5).
+         É uma pessoa ilustrativa gerada com IA, com nome fictício: troque pela foto real de quem conduz
+         a comunidade, ou gere/adapte com IA a partir de fotos autorizadas, preservando a identidade.
+         Siga gerar-imagens.md desta pasta e confira o enquadramento do rosto na página. -->
+    <div class="fund-grid">
+      <article class="fundador rv">
+        <div class="retrato"><img src="img/fundador-1.webp" alt="Foto de Rafael Duarte" width="960" height="1200" loading="lazy" decoding="async" data-campo="fundador_foto_1"></div>
+        <div class="fund-bio">
+          <h3 data-campo="fundador_nome_1">Rafael Duarte</h3>
+          <span class="cargo" data-campo="fundador_cargo_1">Fundador da Sua Marca e diretor de performance</span>
+          <p data-campo="fundador_texto_1">Gestor de tráfego desde 2017. Começou anunciando a loja da família com R$20 por dia e queimou dinheiro por um ano até entender o que fazia uma campanha dar lucro. Depois comandou as campanhas de lojas virtuais que faturam oito dígitos por ano e de lançamentos com mais de 20 mil alunos.</p>
+          <span class="etiqueta" data-campo="fundador_etiqueta_1">Especialista em estrutura de contas e escala no Meta Ads</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="invest" id="investimento">
+  <div class="wrap">
+    <div class="intro rv">
+      <p class="olho" data-campo="oferta_tag">Faça parte</p>
+      <h2 data-campo="oferta_titulo">Tudo o que está nesta página<br><em>por R$47 por mês.</em></h2>
+      <p class="lede" data-campo="oferta_texto">Um plano, sem fidelidade e sem letras miúdas. Você entra hoje e decide mês a mês se continua.</p>
+    </div>
+    <div class="precos">
+      <div class="contexto">
+        <div class="lugares rv">
+          <p class="olho" data-campo="resumo_tag">Faça a conta</p>
+          <h3 data-campo="resumo_titulo">Um dia de teste mal feito custa mais <em>do que um mês aqui dentro.</em></h3>
+          <p data-campo="resumo_texto">Quem anuncia com R$50 por dia queima R$1.500 por mês. Se a comunidade evitar um único conjunto errado, a assinatura já se pagou. O resto é lucro que fica com você.</p>
+        </div>
+        <div class="termos">
+          <p><strong data-campo="termo_titulo_1">Acesso no Dia 1</strong><br><span data-campo="termo_texto_1">As 168 aulas e os 214 materiais ficam abertos logo após o pagamento.</span></p>
+          <p><strong data-campo="termo_titulo_2">Benefícios por tempo de casa</strong><br><span data-campo="termo_texto_2">WhatsApp a partir do segundo mês. Recompensas conforme o tempo de participação.</span></p>
+          <p><strong data-campo="termo_titulo_3">Mentoria individual</strong><br><span data-campo="termo_texto_3">Contratada separadamente.</span></p>
+        </div>
+      </div>
+      <div class="preco-card rv" id="plano">
+        <span class="selo-plano" data-campo="mensal_selo">Plano único</span>
+        <p class="olho" data-campo="mensal_tag">Assinatura mensal</p>
+        <p class="de">De <s data-campo="mensal_preco_de">R$197</s> por</p>
+        <div class="preco"><span>R$</span><b style="font-weight:400" data-campo="mensal_preco">47</b><small>/mês</small></div>
+        <p class="preco-leg" data-campo="mensal_legenda">Assinatura mensal da comunidade. Cancele quando quiser.</p>
+        <ul class="checks">
+          <li data-campo="mensal_item_1">62 aulas publicadas de Fundamentos do Tráfego</li>
+          <li data-campo="mensal_item_2">48 aulas publicadas de Meta Ads</li>
+          <li data-campo="mensal_item_3">26 aulas de Google e YouTube Ads</li>
+          <li data-campo="mensal_item_4">14 aulas de TikTok Ads</li>
+          <li data-campo="mensal_item_5">18 aulas de Criativos que Vendem</li>
+          <li data-campo="mensal_item_6">96 criativos no swipe, 48 estruturas, 40 planilhas e 30 roteiros</li>
+          <li data-campo="mensal_item_7">Plano de Escala em 30 Dias e Painel do Gestor</li>
+          <li data-campo="mensal_item_8">Lives semanais com Rafael e 36 gravações</li>
+          <li data-campo="mensal_item_9">Suporte direto com o time e trilha de Implementação</li>
+          <li data-campo="mensal_item_10">Chat, discussões, negócios e indicações de clientes</li>
+          <li data-campo="mensal_item_11">Novidades das plataformas e biblioteca de ferramentas</li>
+          <li data-campo="mensal_item_12">Grupo de WhatsApp a partir do segundo mês de assinatura</li>
+          <li data-campo="mensal_item_13">Recompensas por tempo de participação</li>
+          <li data-campo="mensal_item_14">Novas aulas e materiais conforme publicados</li>
+        </ul>
+        <a class="botao" href="#investimento" data-checkout="mensal"><span data-campo="mensal_botao_texto">Fazer parte da comunidade por R$47/mês</span></a>
+        <div class="selos"><span>Garantia 7 dias</span><span>Pagamento seguro</span><span>Cancele quando quiser</span></div>
+        <p class="suporte-garantia" data-campo="mensal_rodape">Suporte direto com o time e atualizações contínuas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap split">
+    <div class="intro rv">
+      <p class="olho" data-campo="faq_tag">Tire suas dúvidas</p>
+      <h2 data-campo="faq_titulo">Perguntas<br>frequentes</h2>
+    </div>
+    <div class="faq-lista">
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_1">O que está incluído nos R$47/mês?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_1">Tudo o que aparece nesta página: aulas, materiais, sistemas, lives, suporte e comunidade. Não existe plano superior nem conteúdo cobrado à parte. O grupo de WhatsApp entra a partir do segundo mês.</p></details>
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_2">Quantas aulas já estão disponíveis?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_2">Hoje são 168 aulas publicadas: 62 de Fundamentos do Tráfego, 48 de Meta Ads, 26 de Google e YouTube Ads, 14 de TikTok Ads e 18 de Criativos que Vendem.</p></details>
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_3">As aulas são liberadas aos poucos?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_3">Todas as aulas já publicadas ficam abertas desde o primeiro dia. As aulas novas entram na plataforma assim que ficam prontas.</p></details>
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_4">O que são os 214 materiais prontos?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_4">São 96 criativos no swipe, 48 estruturas de campanha, 40 planilhas e modelos de relatório e 30 roteiros de anúncio. Você baixa, adapta para a sua oferta e sobe.</p></details>
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_5">Preciso ter experiência com tráfego?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_5">Não. A trilha de Fundamentos do Tráfego começa do zero, da criação da conta de anúncios à primeira venda. Quem já anuncia pode ir direto para as trilhas de cada plataforma.</p></details>
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_6">Quanto preciso investir em anúncios?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_6">Dá para começar a testar com R$30 a R$50 por dia. As aulas mostram como dividir a verba entre teste e escala para você gastar pouco até achar o que vende.</p></details>
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_7">Por onde começar: Meta, Google ou TikTok?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_7">Para a maioria das ofertas, o Meta Ads é o melhor ponto de partida. A trilha de Fundamentos ajuda você a escolher a plataforma certa para o seu produto e o seu público.</p></details>
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_8">Como funcionam as lives?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_8">Uma vez por semana, Rafael analisa contas e criativos de membros ao vivo e responde perguntas. Quem não puder assistir na hora encontra a gravação na biblioteca.</p></details>
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_9">Vocês ensinam a burlar a revisão das plataformas?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_9">Não. Tudo o que ensinamos segue as políticas de anúncio de Meta, Google e TikTok. Conta saudável é o que permite escalar por meses seguidos, e a comunidade tem um checklist de política para você publicar com segurança.</p></details>
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_10">Quando o grupo de WhatsApp é liberado?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_10">A partir do segundo mês de assinatura. Até lá, você conversa com os membros e com o time pelo chat e pelas discussões da comunidade.</p></details>
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_11">Por quanto tempo tenho acesso?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_11">Enquanto a sua assinatura estiver ativa. A cobrança é mensal e o acesso segue renovado a cada pagamento.</p></details>
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_12">Posso cancelar a qualquer momento?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_12">Sim. Você cancela quando quiser, sem multa e sem precisar falar com ninguém. O acesso fica aberto até o fim do mês já pago.</p></details>
+      <details class="faq-item"><summary><span data-campo="faq_pergunta_13">Tem garantia?</span><span class="acao"><span class="abre">Ler resposta</span><span class="fecha">Recolher</span></span></summary><p data-campo="faq_resposta_13">Tem. Você tem 7 dias para conhecer tudo por dentro. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem perguntas.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rv">
+    <p class="olho" data-campo="final_tag">Sua vez de agir</p>
+    <h2 data-campo="final_titulo">Semana que vem tem análise de contas ao vivo.<br><em>Você vai estar dentro ou vai ficar sabendo depois?</em></h2>
+    <p class="lede" data-campo="final_texto">Entre para assistir às aulas já publicadas, usar os materiais prontos e levar a sua conta para a próxima análise ao vivo com Rafael.</p>
+    <div class="final-tags"><span data-campo="final_tag_1">Acesso imediato</span><span aria-hidden="true">·</span><span data-campo="final_tag_2">Conteúdo publicado disponível no Dia 1</span></div>
+    <a class="botao" href="#investimento" data-checkout="mensal"><span data-campo="final_botao_texto">Entrar na Comunidade Sua Marca</span> <svg aria-hidden="true"><use href="#seta"/></svg></a>
+    <p class="garantia" data-campo="final_garantia">Garantia incondicional de 7 dias · Cancele quando quiser</p>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-topo"><a class="marca" href="#inicio" data-campo="logo_rodape">Sua Marca</a><a href="#inicio">Voltar ao início</a></div>
+  <div class="rodape-links">
+    <p data-campo="rodape_empresa">Sua Empresa LTDA</p>
+    <div>
+      <a href="#" data-campo="termos_link">Termos de Uso</a>
+      <a href="#" data-campo="politica_link">Política de Privacidade</a>
+      <a href="#" data-campo="contato_link">Contato</a>
+      <a href="#" data-campo="instagram_link">Instagram</a>
+      <a href="#" data-campo="youtube_link">YouTube</a>
+      <a href="#" data-campo="tiktok_link">TikTok</a>
+    </div>
+  </div>
+  <p class="legal" data-campo="rodape_texto">Todos os direitos reservados © 2027 Sua Empresa LTDA. Este site não faz parte do Facebook, do Google, do TikTok nem de qualquer outra plataforma de anúncios. Resultados individuais podem variar.</p>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* barra de leitura e cabeçalho */
+(function(){
+  var barra=document.querySelector('.leitura'),topo=document.getElementById('topo'),tk=false;
+  function atualiza(){tk=false;var h=document.documentElement.scrollHeight-innerHeight;barra.style.transform='scaleX('+(h>0?scrollY/h:0)+')';topo.classList.toggle('rolou',scrollY>40)}
+  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(atualiza)}},{passive:true});atualiza();
+})();
+
+/* vitrine de criativos: duplica os cartões para o loop sem emenda e controla a pausa */
+(function(){
+  var v=document.querySelector('.vitrine');if(!v)return;
+  [].slice.call(v.querySelectorAll('.faixa')).forEach(function(f){
+    [].slice.call(f.children).forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');
+      [].slice.call(k.querySelectorAll('[data-campo]')).forEach(function(e){e.removeAttribute('data-campo')});
+      [].slice.call(k.querySelectorAll('img')).forEach(function(i){i.alt='';i.loading='lazy'});f.appendChild(k)})});
+  var b=v.querySelector('.vitrine-pausa');
+  function marca(p){v.classList.toggle('parado',p);b.setAttribute('aria-label',p?'Continuar movimento dos criativos':'Pausar movimento dos criativos')}
+  b.addEventListener('click',function(){marca(!v.classList.contains('parado'))});
+  if(calmo)marca(true);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(l){v.classList.toggle('fora-tela',!l[0].isIntersecting)}).observe(v);
+})();
+
+/* entrada ao rolar */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  if(calmo||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('vis')});return}
+  var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+/* carrossel de depoimentos: passa sozinho, arrasta, setas e contador */
+(function(){
+  var c=document.querySelector('.carrossel');if(!c)return;
+  var tr=c.querySelector('.trilho'),sl=[].slice.call(tr.querySelectorAll('.slide')),atual=c.querySelector('.atual'),pausaBt=c.querySelector('.pausa'),linha=c.querySelector('.linha-tempo span');
+  var parado=calmo,visivel=false,toque=0,timer=null,down=false,arrastou=false,sx=0,sl0=0;
+  c.querySelector('.tot').textContent=String(sl.length).padStart(2,'0');
+  function pad(){return parseFloat(getComputedStyle(tr).scrollPaddingLeft)||0}
+  function dist(s){return s.getBoundingClientRect().left-tr.getBoundingClientRect().left-pad()}
+  function idx(){if(fim())return sl.length-1;var b=0,m=1e9;sl.forEach(function(s,i){var d=Math.abs(dist(s));if(d<m){m=d;b=i}});return b}
+  function fim(){return tr.scrollLeft>=tr.scrollWidth-tr.clientWidth-4}
+  function ir(i){i=(i+sl.length)%sl.length;tr.scrollTo({left:tr.scrollLeft+dist(sl[i]),behavior:calmo?'auto':'smooth'})}
+  function marca(){var i=idx();atual.textContent=String(i+1).padStart(2,'0');sl.forEach(function(s,k){s.classList.toggle('ativo',k===i)})}
+  function ciclo(){clearTimeout(timer);c.classList.remove('andando');if(parado||!visivel||document.hidden)return;void linha.offsetWidth;c.classList.add('andando');timer=setTimeout(function(){ir(fim()?0:idx()+1);ciclo()},4500)}
+  function segura(ms){toque=Date.now()+ms;clearTimeout(timer);c.classList.remove('andando');setTimeout(function(){if(Date.now()>=toque)ciclo()},ms+20)}
+  pausaBt.addEventListener('click',function(){parado=!parado;pausaBt.textContent=parado?'Continuar':'Pausar';pausaBt.setAttribute('aria-label',parado?'Continuar movimento dos depoimentos':'Pausar movimento dos depoimentos');ciclo()});
+  if(calmo){pausaBt.textContent='Continuar'}
+  c.querySelector('.prox').addEventListener('click',function(){ir(idx()+1);segura(8000)});
+  c.querySelector('.ant').addEventListener('click',function(){ir(idx()-1);segura(8000)});
+  var tk=false;tr.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;marca()})}},{passive:true});
+  tr.addEventListener('touchstart',function(){segura(7000)},{passive:true});
+  tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();ir(idx()+1);segura(8000)}else if(e.key==='ArrowLeft'){e.preventDefault();ir(idx()-1);segura(8000)}});
+  tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;down=true;arrastou=false;sx=e.clientX;sl0=tr.scrollLeft;segura(9000)});
+  addEventListener('pointermove',function(e){if(!down)return;if(Math.abs(e.clientX-sx)>5){arrastou=true;tr.classList.add('arrasta')}tr.scrollLeft=sl0-(e.clientX-sx)});
+  addEventListener('pointerup',function(){if(!down)return;down=false;if(arrastou){tr.classList.remove('arrasta');ir(idx())}});
+  tr.addEventListener('click',function(e){if(arrastou){e.preventDefault();e.stopPropagation();arrastou=false}},true);
+  document.addEventListener('visibilitychange',ciclo);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(l){visivel=l[0].isIntersecting;ciclo()},{threshold:.3}).observe(tr);
+  marca();
+})();
+
+/* janela do vídeo: o YouTube só carrega no clique e para ao fechar */
+(function(){
+  var d=document.getElementById('player');if(!d||!d.showModal)return;
+  var caixa=d.querySelector('.player-video'),nome=d.querySelector('.player-nome');
+  function fecha(){caixa.innerHTML='';if(d.open)d.close()}
+  [].slice.call(document.querySelectorAll('.video-card')).forEach(function(b){b.addEventListener('click',function(){
+    var yt=(b.dataset.yt||'').trim(),m=yt.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);yt=m?m[1]:yt;
+    nome.textContent=b.querySelector('.pessoa strong').textContent;caixa.classList.toggle('h',b.dataset.o==='h');
+    if(/^[\w-]{11}$/.test(yt)){var org=location.protocol.indexOf('http')===0?'&origin='+encodeURIComponent(location.origin):'';caixa.innerHTML='<iframe src="https://www.youtube.com/embed/'+yt+'?autoplay=1&rel=0&playsinline=1&modestbranding=1'+org+'" referrerpolicy="strict-origin-when-cross-origin" title="Depoimento em vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'}
+    else{caixa.innerHTML='<div class="player-vazio">Vídeo ainda não configurado.<br>Cole o link do YouTube no atributo data-yt deste depoimento.</div>'}
+    d.showModal()})});
+  d.querySelector('.player-fecha').addEventListener('click',fecha);
+  d.addEventListener('click',function(e){if(e.target===d)fecha()});
+  d.addEventListener('close',function(){caixa.innerHTML=''});
+})();
+
+/* links: checkout mensal e área de alunos, definidos em CONFIG_PAGINA no topo */
+(function(){
+  var cfg=window.CONFIG_PAGINA||{};
+  [].slice.call(document.querySelectorAll('[data-checkout]')).forEach(function(a){var u=cfg['checkout_'+a.dataset.checkout];if(u&&u.charAt(0)!=='#')a.href=u});
+  var al=document.querySelector('[data-area-alunos]');if(al&&cfg.area_alunos&&cfg.area_alunos!=='#')al.href=cfg.area_alunos;
+})();
+</script>
+</body>
+</html>

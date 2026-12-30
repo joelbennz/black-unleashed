@@ -5,6 +5,8 @@ status: aprovado
 
 # A agência no modo solo
 
+**Regra obrigatória:** todos os agentes lêem `_Sistema/Fabrica/REGRAS-OPERACAO-UNIVERSAL.md` e `_Sistema/Fabrica/REGRAS-OBRIGATORIAS-AGENTES.md`. Antes de trabalhar, consultam obrigatoriamente o vault Obsidian e o banco de mídia. A regra vale em qualquer app, incluindo BLACK UNLEASHED IA. O Arquiteto Piloto é exclusivamente o orquestrador: não faz o trabalho dos especialistas.
+
 > Como os 14 profissionais deste cofre trabalham. Cada um é um agente do Claude Code (`.claude/agents/`) com as instruções completas em `Agentes/<agente>/AGENTS.md` e as skills dele em `.claude/skills/`.
 
 ## Como chamar
@@ -27,7 +29,7 @@ status: aprovado
 
 ## Ordem natural de um projeto
 
-Espião (pesquisa) → Marca (Ficha-DNA aprovada) → Copy de Oferta (a COP de cada produto e as peças) → Página, Vídeo e Imagem → Revisor (antes do seu ok) → Tráfego e Social Media → Oráculo (lê os números). Copy de Conteúdo, Copy de Conversa, Dev e Mestre de Skills entram quando o projeto pede.
+Espião (pesquisa) → Marca (Ficha-DNA aprovada) → Copy de Oferta (a COP de cada produto e as peças) → Página, Vídeo e Imagem → Revisor (antes do seu ok) → Tráfego e Redes Sociais → Oráculo (lê os números). Copy de Conteúdo, Copy de Conversa, Dev e Gestão de Skills entram quando o projeto pede.
 
 ## O que não está aqui
 

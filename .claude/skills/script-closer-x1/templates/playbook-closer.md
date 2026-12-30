@@ -1,7 +1,7 @@
 # Playbook do closer · [campanha] · [datas]
 
 > Oferta: [produto] · Preço cheio: R$ [ ] · Preço da campanha: R$ [ ] ou [n]x de R$ [ ]
-> Canal: [WhatsApp texto/áudio · ligação] · Closers: [n] · Abertura: [data hora] · Fechamento: [data hora]
+> Canal: [WhatsApp texto/áudio · ligação] · Fecho de Vendass: [n] · Abertura: [data hora] · Fechamento: [data hora]
 
 ## 1. Escada de condições
 
@@ -14,7 +14,7 @@
 
 ## 2. Situações ativas e sinais
 
-| Situação | Sinal | Fonte do sinal | Closer responsável |
+| Situação | Sinal | Fonte do sinal | Fecho de Vendas responsável |
 |---|---|---|---|
 
 ## 3. Scripts por situação
@@ -37,7 +37,7 @@
 
 ## 5. Registro de perda
 
-| Lead | Closer | Situação | Data | Objeção final | Degrau oferecido | Resultado | Obs. |
+| Lead | Fecho de Vendas | Situação | Data | Objeção final | Degrau oferecido | Resultado | Obs. |
 |---|---|---|---|---|---|---|---|
 
 ## 6. Rubrica [AUTOAVALIADO ou subagente] e trechos [INVENTADO]

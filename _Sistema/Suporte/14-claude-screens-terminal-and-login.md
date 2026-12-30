@@ -65,7 +65,27 @@ O Claude mostra um código de uso único e o endereço `github.com/login/device`
 
 Conta do GitHub, formulário e convite: `04-github-account-form-and-invite.md`.
 
-[A CONFIRMAR: lista das telas que aparecem, em ordem, na instalação no Mac e no Windows, com print de cada uma; olhar nos guias de instalação e na aula]
+### As telas da instalação, em ordem
+
+A ordem pode variar um pouco: o Claude pula o que o seu computador já tem.
+
+| # | Tela | Windows | Mac |
+|---|---|---|---|
+| 1 | Terminal aberto | A linha começa com `PS` | Uma linha espera você digitar |
+| 2 | Instalação do Git | O Windows pergunta "Deseja permitir que este aplicativo faça alterações?": clique em **Sim** | Não tem este comando. Mais adiante pode abrir a janela da Apple das "Ferramentas de Linha de Comando": clique em **Instalar** |
+| 3 | Instalação do Claude Code | Não mostra o progresso. Espere a linha com `PS` voltar | Espere a linha de digitar voltar |
+| 4 | Boas-vindas do Claude | Escolha do tema | Igual |
+| 5 | Entrar na conta | Escolha a conta do Claude com assinatura. O login abre no navegador | Igual |
+| 6 | Confiança na pasta | Aparece a sua pasta de usuário. Escolha **"Yes, I trust this folder"** | Igual |
+| 7 | Caixa de mensagem do Claude | Cole o pedido de instalação | Igual |
+| 8 | Pedidos de permissão do Claude | Escolha **Sim** (não a opção de não perguntar de novo) | Igual. O Mac também pode perguntar sobre Documentos, Mesa ou Downloads: clique em **Permitir** |
+| 9 | Perguntas do Claude: se pode instalar o que falta e onde deixar a pasta | Responda **sim**, ou diga outro lugar para a pasta | Igual |
+| 10 | Login do GitHub | Um código na tela e o navegador para autorizar | Igual |
+| 11 | O seu nome | Digite e aperte Enter | Igual |
+| 12 | Editor de vídeo e banco de mídia | De 3 a 8 minutos no editor, mais o download do banco. Não feche o terminal | Igual |
+| 13 | Fim | A faixa **INSTALAÇÃO CONCLUÍDA** e a linha **RESULTADO: TUDO CERTO** | Igual |
+
+No Windows, a pergunta "Deseja permitir…" pode voltar entre as telas 8 e 12, quando o Claude instala outra ferramenta. Clique em **Sim**.
 
 ## Problemas de login
 
@@ -124,7 +144,7 @@ Se você clicou em **Não Permitir**, o Claude não enxerga essas pastas. Abra o
 
 ### O Terminal não acha um arquivo que está na pasta, ou aparece "Operation not permitted"
 
-[A CONFIRMAR: se este erro e o aviso de proteção (sandbox) do Claude ainda acontecem na instalação da versão nova no Mac, e qual é o passo certo; o produto publicado não trata disso; olhar nos relatórios de teste do Mac]
+[A CONFIRMAR: se este erro e o aviso de proteção (sandbox) do Claude ainda acontecem na instalação da versão nova no Mac, e qual é o passo certo]
 
 Enquanto isso, mande o print ao suporte: blackunleashed.nexacosintelligence.com/suporte.
 
@@ -138,6 +158,10 @@ Com a instalação terminada, feche o terminal e abra o aplicativo do Claude:
 2. Trabalhar **neste computador**, não na nuvem.
 3. Escolher a pasta do BLACK UNLEASHED, inteira.
 4. Começar uma conversa nova e digitar `/` para ver as skills.
+
+### A tela "Suspensão" das Configurações é diferente da aula
+
+Fica em **Configurações › Code › Suspensão**. Se no seu aplicativo aparecer a lista **Manter o computador ativo para o Claude Code**, deixe em **Durante o trabalho**. É o mesmo ajuste do vídeo.
 
 ### "Digitei `/skills` e aparecem poucas" (por exemplo, 16)
 
@@ -153,7 +177,7 @@ Isso não tem relação com a conta do GitHub usada no formulário e no convite:
 
 Atualize o aplicativo do Claude e abra de novo.
 
-[A CONFIRMAR: nomes exatos das opções de trabalho neste computador e na nuvem na aba Code da versão atual do aplicativo; olhar no aplicativo do Claude e na aula de instalação]
+No aplicativo em português, a opção certa é **Este computador**; em inglês, **Local**. A da nuvem, em inglês, é **Cloud**. Os nomes podem mudar um pouco conforme a versão do aplicativo.
 
 ### "Liguei uma chave e o aplicativo não enxerga"
 
@@ -164,6 +188,5 @@ Feche o aplicativo por completo e abra de novo (Mac: Cmd + Q; Windows: feche a j
 Mande de novo como imagem (print) e escreva em texto o que aparece na tela. Como tirar print: `12-problems-and-questions.md`.
 
 ---
-*v2.0 · terça 17/11/2027 · reescrito para a versão 10.1.4 do produto.*
-*v2.1 · quarta 18/11/2027 · atualizado para a versão 10.2.6 do produto: o terminal abre em qualquer lugar, a pasta de usuário na tela de confiança, a permissão do Terminal no Mac e a retomada colando o pedido de instalação.*
-*v2.2 · quinta 10/12/2027 18:22 · sessão de suporte · "Digitei /skills e aparecem poucas": o Claude aberto fora da pasta (caso visto na instalação de 10/12/2027). Ordem do Reges.*
+
+*v2.5 · sexta 25/12/2027*

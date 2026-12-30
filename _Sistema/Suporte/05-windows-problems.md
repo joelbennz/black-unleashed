@@ -77,6 +77,69 @@ Feche essa janela, abra o terminal do passo 3 e teste.
 
 **Se nenhuma das três resolver:** aperte Windows + R, digite `winver` e aperte Enter. Olhe o número que vem depois de **Compilação do SO**. Se for menor que 17763, o `winget` não funciona nesse Windows: atualize o Windows (Configurações › Atualização e Segurança › Windows Update) e comece de novo. Se for 17763 ou maior, se alguma linha mostrou erro em vermelho ou se o Windows pediu a senha de outra conta, fale com o suporte e mande o print.
 
+### `winget` falha com `0x8a15000f`, ou `winget source update` termina em "Cancelado"
+
+**Sinais:** o `winget` existe (`winget --version` mostra um número), mas todo `winget install` falha com `0x8a15000f` (em inglês, `Data required by the source is missing`). O `winget source update` termina em "Cancelado".
+
+**O que quer dizer:** a lista de programas que o `winget` guarda no computador estragou ou sumiu. Sem ela, nenhuma instalação pelo `winget` funciona. O conserto refaz essa lista.
+
+Tente nesta ordem. Depois de cada tentativa, cole `winget show --id Git.Git -e` e aperte Enter: se aparecerem os dados do Git (versão, quem publica), está resolvido. Diga ao Claude "continua a instalação".
+
+**1. Atualize o Instalador de Aplicativo.** Abra a Microsoft Store, procure **Instalador de Aplicativo** e clique em **Atualizar** (ou **Obter**). O endereço direto é https://apps.microsoft.com/detail/9nblggh4nns1. Feche o terminal, abra de novo e teste.
+
+**2. Registre de novo a lista do `winget`.** Não pede administrador. No PowerShell do passo 3, cole uma linha de cada vez:
+
+```
+Add-AppxPackage -RegisterByFamilyName -MainPackage Microsoft.Winget.Source_8wekyb3d8bbwe
+```
+
+```
+winget source update
+```
+
+Se ainda falhar, na mesma janela, baixe a lista de novo direto da Microsoft e atualize outra vez:
+
+```
+Add-AppxPackage -Path https://cdn.winget.microsoft.com/cache/source.msix
+```
+
+```
+winget source update
+```
+
+**3. Refaça a lista como administrador.** Aqui, sim, é preciso abrir como administrador, **na sua própria conta do Windows**: o `winget` guarda a lista separada para cada conta, e o conserto feito na conta de outra pessoa não vale para a sua. Menu Iniciar, digite `PowerShell`, clique com o botão direito em **Windows PowerShell**, escolha **Executar como administrador** e clique em **Sim**. Na janela azul, cole uma linha de cada vez:
+
+```
+winget source reset --force
+```
+
+```
+winget source update
+```
+
+Se o `winget` pedir para aceitar os termos, responda **Sim** (digite a letra que aparece para Sim e aperte Enter).
+
+Feche essa janela, abra o terminal do passo 3 e teste.
+
+**Se a janela de administrador não abrir, se ela pedir a senha de outra conta, ou se o `source.msix` der `0x80070005` (acesso negado):** veja a seção abaixo.
+
+### A janela de administrador não abre, e a pergunta do Windows não aparece
+
+**Sinais:** "Executar como administrador" não faz nada, ou a janela pisca e fecha, sem a pergunta "Deseja permitir que este aplicativo faça alterações?". Ou então, no lugar da pergunta, o Windows pede a senha de outra conta. Às vezes vem junto um `0x80070005` (acesso negado).
+
+**O que quer dizer:** a sua conta do Windows não é administradora. Num computador pessoal, o Windows pede a senha de quem é o administrador. Num computador de empresa ou de escola, é comum ele recusar direto, sem perguntar nada.
+
+**Confira duas coisas:**
+
+1. **A sua conta é administradora?** Configurações › Contas › **Suas informações**. Embaixo do seu nome aparece **Administrador** ou **Conta padrão** (ou **Usuário padrão**).
+2. **O computador é de uma empresa ou escola?** Configurações › Contas › **Acessar trabalho ou escola**. Se houver uma conta de empresa ou de escola conectada ali, o computador é gerenciado por ela.
+
+**O que fazer:**
+
+- **Computador de empresa ou de escola:** a instalação precisa instalar programas, e quem libera isso é a equipe de TI de lá. Peça a ela para instalar Git, GitHub CLI, Python 3.12, Node.js (versão LTS), ffmpeg e uv, ou use um computador pessoal. Não tente contornar as regras do computador da empresa.
+- **Computador pessoal, com Conta padrão:** peça a quem tem a conta de administrador do computador para transformar a sua conta em administradora (na conta dela: Configurações › Contas › Outros usuários › a sua conta › **Alterar tipo de conta** › Administrador). Depois saia da sua conta e entre de novo, e faça o passo 3 da seção acima **na sua conta**. Não adianta a outra pessoa fazer o conserto na conta dela, nem digitar a senha dela na sua janela: o conserto fica valendo só para a conta dela.
+- **A sua conta é Administrador e mesmo assim a janela não abre:** fale com o suporte e mande o print das duas telas acima.
+
 ## Janelas de permissão
 
 ### "Claude Code does not support 32-bit Windows"
@@ -90,7 +153,7 @@ Essa mensagem nem sempre quer dizer que o Windows é de 32 bits. O Windows tem d
 - **True:** o Windows está certo. Feche essa janela, abra o **Windows PowerShell** sem o "(x86)" no nome e cole os comandos de novo, a partir do comando 1.
 - **False:** o Windows é de 32 bits. O Claude Code só funciona em Windows de 64 bits; neste computador a instalação não segue. É caso de suporte humano.
 
-Fonte: documentação oficial do Claude Code, "Troubleshoot installation and login", seção "Claude Code does not support 32-bit Windows" (https://code.claude.com/docs/en/troubleshoot-install), conferida na sexta 27/11/2027: "The x86 entry runs as a 32-bit process and triggers this error even on a 64-bit unleashed." O `winget` também pode não ser reconhecido nessa janela; na janela certa, se ainda não for, veja a seção acima.
+Fonte: documentação oficial do Claude Code, "Troubleshoot installation and login", seção "Claude Code does not support 32-bit Windows" (https://code.claude.com/docs/en/troubleshoot-install): "The x86 entry runs as a 32-bit process and triggers this error even on a 64-bit machine." O `winget` também pode não ser reconhecido nessa janela; na janela certa, se ainda não for, veja a seção acima.
 
 ### "Deseja permitir que este aplicativo faça alterações?"
 
@@ -220,15 +283,22 @@ Fale com o suporte (blackunleashed.nexacosintelligence.com/suporte) e informe a 
 
 Os assuntos de vídeo e da pasta de mídia estão em `08-video-tools-media-bank-twin-folder.md`.
 
-## Sintomas ainda sem resposta conferida
+## Sintomas que não estão nos guias
 
-Estes sintomas apareceram em versões anteriores ou podem aparecer, e o produto publicado e os guias de instalação não trazem resposta para eles. Se um aluno relatar algum, peça o print e encaminhe ao suporte (blackunleashed.nexacosintelligence.com/suporte).
+Estes sintomas apareceram em versões anteriores ou podem aparecer, e o produto publicado e os guias de instalação não trazem resposta para eles. Os que já têm saída trazem o passo aqui. Nos marcados com A CONFIRMAR, se um aluno relatar algum, peça o print e encaminhe ao suporte (blackunleashed.nexacosintelligence.com/suporte).
 
-- **Nome de usuário do Windows com acento ou espaço.** [A CONFIRMAR: se atrapalha a instalação da versão 10; pedir teste a quem cuida da instalação]
-- **WSL (Linux dentro do Windows).** Os guias mandam usar o PowerShell. [A CONFIRMAR: se a instalação funciona pelo WSL; pedir a quem cuida da instalação]
-- **"A execução de scripts foi desabilitada neste sistema".** [A CONFIRMAR: se os comandos do passo 4 podem esbarrar nessa mensagem e qual é a saída; não aparece no produto nem nos guias]
-- **Erro "EBUSY" ao instalar o Claude Code (comando 2).** [A CONFIRMAR: saída oficial para esse erro; não aparece no produto nem nos guias]
-- **Navegador que recusa baixar o zip com aviso de vírus.** A orientação geral do produto é não desligar o antivírus e mandar o nome do arquivo ao suporte. [A CONFIRMAR: resultado do download do `BLACK-UNLEASHED.zip` no Chrome e no Edge com o Defender ligado; relatório do teste do Windows]
+- **Nome de usuário do Windows com acento ou espaço.** [A CONFIRMAR: se atrapalha a instalação da versão 10]
+- **WSL (Linux dentro do Windows).** A instalação pelo WSL não foi testada. Quem usa WSL já tem o Windows: instale direto nele, pelo PowerShell, seguindo os guias.
+- **"A execução de scripts foi desabilitada neste sistema".** Os quatro comandos do passo 4 não esbarram nisso: esse bloqueio do Windows vale para arquivos de script, e nenhum deles abre um. Leia no erro o nome do arquivo:
+  - `claude.ps1`: há neste computador uma instalação do Claude Code feita pelo npm. Abra o Claude pelo comando 4 do guia, `& "$env:USERPROFILE\.local\bin\claude.exe"`. Se ele disser que não achou o arquivo, cole antes o comando 2 do guia.
+  - `npm.ps1`: digite `npm.cmd` no lugar de `npm`, no mesmo comando.
+  - Outro nome: peça o print e encaminhe ao suporte.
+- **Erro "EBUSY" ou "The process cannot access the file… because it is being used by another process" ao instalar o Claude Code (comando 2).** Quer dizer que outro programa está usando o arquivo que acabou de baixar: quase sempre outra janela instalando ao mesmo tempo, ou o antivírus examinando o download. Não desligue o antivírus.
+  1. Feche as outras janelas do PowerShell, inclusive as que estejam com o Claude aberto, e espere alguns minutos.
+  2. Cole esta linha, que apaga só a pasta de download do instalador: `Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\downloads"` Se aparecer que o caminho não existe, tudo bem: siga.
+  3. Cole de novo o comando 2: `irm https://claude.ai/install.ps1 | iex`
+  4. Repetiu? Mande o print e o nome do antivírus ao suporte.
+- **Navegador que recusa baixar o zip com aviso de vírus.** A orientação geral do produto é não desligar o antivírus e mandar o nome do arquivo ao suporte. [A CONFIRMAR: resultado do download do `BLACK-UNLEASHED.zip` no Chrome e no Edge com o Defender ligado]
 
 ## O que mandar ao suporte
 
@@ -240,8 +310,5 @@ Estes sintomas apareceram em versões anteriores ou podem aparecer, e o produto 
 Nunca mande senha, chave nem código de verificação. Como tirar print: `12-problems-and-questions.md`.
 
 ---
-*v2.0 · terça 17/11/2027 · reescrito para a versão 10.1.4 do produto.*
-*v2.1 · quarta 18/11/2027 · atualizado para a versão 10.2.6 do produto: terminal aberto em qualquer lugar, o Claude acha a pasta, retomada colando o pedido de instalação, comando do `claude` ao reabrir o terminal e Documentos no OneDrive.*
-*v2.2 · sexta 27/11/2027 · aie · `winget` não reconhecido: três consertos em ordem (ligar pelo Windows, atualizar o Instalador de Aplicativo, consertar sem a loja) e a versão mínima do Windows; comandos da documentação da Microsoft.*
-*v2.3 · segunda 07/12/2027 · versão 10.14.4 do produto: Python do usuário em outra versão e o erro 1603 (trazido da cópia que vai com o produto, de 02/12); "unable to get local issuer certificate" com antivírus que confere as conexões (10.14.1); ffmpeg parado no winget (10.14.4). Sessão de suporte, a pedido do Reges.*
-*v2.4 · segunda 07/12/2027 · sessão de suporte · fusão com a cópia da fila: "Claude Code does not support 32-bit Windows" (27/11) e o erro 1603 de quem parou com a pasta já extraída (texto do aie, 02/12).*
+
+*v2.8 · quinta 24/12/2027*

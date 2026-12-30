@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-campo="titulo_pagina">Inscrição quase confirmada · Lucro Sob Medida</title>
+    <meta name="robots" content="noindex">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Página de obrigado (2 passos, oficina escura)
+   Par da captura de evento 4 (Lucro Sob Medida): marrom quase preto com laranja queimado e granulado.
+   Barra com contador, progresso da inscrição, passo 1 (grupo de WhatsApp), passo 2 (ajuda),
+   por que entrar no grupo e rodapé.
+
+   Tokens:      cores (laranja = cor_principal; verde = cor_botao; vermelho = cor_ajuda; marrons do fundo; areia),
+                fontes (Space Grotesk em tudo, Anton na marca do evento), escala de texto, espaçamento, raios,
+                sombras, movimento
+   Componentes: .botao (verde, grupo), .botao--ajuda (vermelho), .botao--pulsa, .marca-evento, .contador, .progresso,
+                .passo, .passo--claro, .passo--central, .destaque
+   Seções:      .barra, .confirmacao, .motivo, .rodape
+   Animações:   entrada desfocada ao chegar na tela ([data-entrada]), barra que enche ao abrir, pulso do botão do passo 1
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores · o aluno troca cor_principal, cor_botao e cor_ajuda */
+    --cor-principal: #f05626;                 /* data-campo="cor_principal": progresso, destaques */
+    --cor-botao: #008a11;                     /* data-campo="cor_botao": botão do grupo */
+    --cor-botao-claro: color-mix(in srgb, var(--cor-botao) 82%, #8dff00);
+    --cor-ajuda: #d80c1f;                     /* data-campo="cor_ajuda": botão "não consigo entrar" */
+    --cor-ajuda-clara: color-mix(in srgb, var(--cor-ajuda) 88%, #ff2a7a);
+    --cor-sobre-botao: #fff;
+
+    --cor-fundo: #130f0d;                     /* fundo da página */
+    --cor-bloco: #242221;                     /* passo 2 e card de ajuda */
+    --cor-barra: #312823;                     /* fim do degradê da barra do topo */
+    --cor-trilho: #4e352b;                    /* fundo da barra de progresso */
+    --cor-claro: #fff;                        /* passo 1 */
+    --cor-areia: #ecdacc;
+
+    --cor-titulo: #fff;
+    --cor-texto: #f2f2f2;
+    --cor-texto-suave: #b9a48f;               /* rodapé */
+    --cor-tinta: #1c1411;                     /* texto sobre o card claro */
+    --cor-borda: #4b4743;
+    --cor-borda-terra: #5a3c2f;
+
+    /* Fontes */
+    --fonte-titulo: "Space Grotesk", system-ui, sans-serif;
+    --fonte-texto: "Space Grotesk", system-ui, sans-serif;
+    --fonte-marca: "Anton", Impact, sans-serif;
+
+    /* Tamanhos de texto (celular → computador) */
+    --fs-h1:      clamp(1.875rem, 1.6rem + 1.2vw, 2.5rem);      /* 30 → 40   título */
+    --fs-h2:      clamp(1.625rem, 1.5rem + 0.6vw, 2rem);        /* 26 → 32   nome do passo, "por que entrar" */
+    --fs-h3:      clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);    /* 18 → 20   chamada, título do card de ajuda */
+    --fs-corpo:   clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);     /* 16 → 17   texto corrido, botões */
+    --fs-pequeno: 0.875rem;                                     /* 14        barra, número do passo, rodapé */
+    --fs-marca:   clamp(2.25rem, 2rem + 1vw, 2.75rem);          /* 36 → 44   nome na marca do evento */
+
+    --lh-titulo: 1.2;
+    --lh-corpo: 1.55;
+    --ls-titulo: -0.02em;
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+    --esp-8: 4rem;     /* 64 */
+
+    --secao-y: clamp(3rem, 2.2rem + 3vw, 5rem);      /* 48 → 80 */
+    --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);   /* 16 → 40: margem lateral */
+    --container: 58rem;                              /* 928 */
+    --largura-progresso: 33rem;                      /* 528 */
+    --largura-ajuda: 37rem;                          /* 592: card de ajuda e texto do motivo */
+
+    /* Raios e sombras */
+    --raio-bloco: 10px;
+    --raio-total: 999px;
+    --sombra-botao: 0 0 3rem color-mix(in srgb, var(--cor-botao-claro) 45%, transparent);
+    --sombra-bloco: 0 1rem 2.5rem rgb(0 0 0 / 0.4);
+
+    /* Granulado por cima da página */
+    --granulado: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-entrada: 700ms;
+    --dur-progresso: 1.6s;
+    --dur-pulso: 2s;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 2rem;
+    --desfoque: 8px;
+
+    --botao-altura: 4rem;        /* 64 */
+    --progresso-altura: 1.75rem; /* 28 */
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    font-family: var(--fonte-texto);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+body::after { content: ""; position: fixed; z-index: 10; inset: 0; background: var(--granulado); opacity: 0.07; pointer-events: none; }
+main { flex: 1; width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding: var(--esp-7) var(--gutter) var(--secao-y); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { color: var(--cor-titulo); font-family: var(--fonte-titulo); font-weight: 700; line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); text-wrap: balance; }
+svg { display: block; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 3px; }
+.destaque { color: var(--cor-principal); }
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Botão (verde: grupo de WhatsApp, no passo 1 e no motivo; --ajuda: vermelho, no passo 2 e no card de ajuda) --- */
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--esp-3);
+    width: 100%;
+    min-height: var(--botao-altura);
+    padding: var(--esp-3) var(--esp-5);
+    border-radius: var(--raio-total);
+    background: linear-gradient(113deg, var(--cor-botao), var(--cor-botao-claro));
+    box-shadow: var(--sombra-botao);
+    color: var(--cor-sobre-botao);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    text-transform: uppercase;
+    transition: transform var(--dur-rapida) var(--ease), filter var(--dur) var(--ease);
+}
+.botao:hover { filter: brightness(1.12); }
+.botao:active { transform: scale(0.98); }
+.botao svg { width: 1.5rem; height: 1.5rem; flex: none; }
+.botao--ajuda { background: linear-gradient(113deg, var(--cor-ajuda), var(--cor-ajuda-clara)); box-shadow: none; font-size: var(--fs-pequeno); }
+.botao--pulsa { animation: pulso var(--dur-pulso) infinite; }
+.botao--pulsa:hover { animation: none; }
+
+/* --- Marca do evento, em texto (usada no topo) --- */
+.marca-evento { display: inline-grid; color: var(--cor-titulo); text-align: left; text-transform: uppercase; }
+.marca-evento__linha { font-size: var(--fs-pequeno); font-weight: 600; line-height: 1.7; }
+.marca-evento__nome { padding-block: var(--esp-1); border-block: 3px solid currentColor; font: 400 var(--fs-marca)/1.12 var(--fonte-marca); white-space: nowrap; }
+.marca-evento__nome em { color: var(--cor-areia); font-style: normal; }
+
+/* --- Contador regressivo (usado na barra do topo) --- */
+.contador { display: inline-flex; gap: var(--esp-2); color: var(--cor-areia); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* --- Barra de progresso (usada no topo). --valor vem de data-progresso --- */
+.progresso { width: 100%; max-width: var(--largura-progresso); height: var(--progresso-altura); overflow: hidden; border-radius: var(--raio-total); background: var(--cor-trilho); }
+.progresso__barra {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: calc(var(--valor) * 1%);
+    height: 100%;
+    padding-right: var(--esp-4);
+    border-radius: inherit;
+    background: var(--cor-principal);
+    color: var(--cor-tinta);
+    font-size: var(--fs-pequeno);
+    font-weight: 700;
+    animation: encher var(--dur-progresso) var(--ease) both;
+}
+
+/* --- Passo: texto + botão (passo 1 claro, passo 2 escuro, card de ajuda central) --- */
+.passo { display: grid; gap: var(--esp-5); align-items: center; padding: var(--esp-5); border: 1px solid var(--cor-borda); border-radius: var(--raio-bloco); background: var(--cor-bloco); box-shadow: var(--sombra-bloco); text-align: left; }
+.passo__texto { display: grid; gap: var(--esp-2); }
+.passo__numero { font-size: var(--fs-pequeno); font-weight: 600; text-transform: uppercase; }
+.passo__titulo { font-size: var(--fs-h2); }
+.passo--claro { border-color: var(--cor-claro); background: var(--cor-claro); color: var(--cor-tinta); }
+.passo--claro .passo__titulo { color: var(--cor-tinta); }
+.passo--central { justify-items: center; width: 100%; max-width: var(--largura-ajuda); text-align: center; }
+.passo--central .passo__titulo { font-size: var(--fs-h3); }
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Barra do topo --- */
+.barra { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--esp-4); padding: var(--esp-2) var(--gutter); background: linear-gradient(135deg, #1d1816, var(--cor-barra)); font-size: var(--fs-pequeno); text-transform: uppercase; }
+
+/* --- Confirmação (título, progresso e os dois passos) --- */
+.confirmacao__topo { display: grid; justify-items: center; gap: var(--esp-4); text-align: center; }
+.confirmacao__titulo { margin-top: var(--esp-4); font-size: var(--fs-h1); }
+.confirmacao__chamada { font-size: var(--fs-h3); font-weight: 600; text-wrap: balance; }
+.confirmacao__passos { display: grid; gap: var(--esp-6); margin-top: var(--esp-6); }
+
+/* --- Por que entrar no grupo --- */
+.motivo { display: grid; justify-items: center; gap: var(--esp-5); padding-top: var(--secao-y); text-align: center; }
+.motivo__titulo { max-width: 24ch; font-size: var(--fs-h2); }
+.motivo__texto { max-width: var(--largura-ajuda); }
+.motivo .passo--central { margin-top: var(--esp-6); }
+
+/* --- Rodapé --- */
+.rodape { display: grid; justify-items: center; gap: var(--esp-2); padding: var(--esp-6) var(--gutter); border-top: 1px solid var(--cor-borda-terra); color: var(--cor-texto-suave); font-size: var(--fs-pequeno); text-align: center; }
+.rodape__marca { font-size: var(--fs-h3); font-weight: 700; }
+
+/* --- Tablet e computador --- */
+@media (min-width: 768px) {
+    .botao { width: auto; padding-inline: var(--esp-7); }
+    .botao--ajuda { padding-inline: var(--esp-5); }
+    .passo { grid-template-columns: minmax(0, 1fr) auto; gap: var(--esp-6); padding: var(--esp-6) var(--esp-7); }
+    .passo--central { grid-template-columns: minmax(0, 1fr); gap: var(--esp-5); }
+}
+
+/* ==================== 5. ANIMAÇÕES E MOVIMENTO REDUZIDO ==================== */
+@keyframes encher { from { width: 0; } }
+@keyframes pulso {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cor-botao) 60%, transparent); }
+    70%, 100% { box-shadow: 0 0 0 1.125rem transparent; }
+}
+.js [data-entrada] {
+    opacity: 0;
+    filter: blur(var(--desfoque));
+    transform: translateY(var(--deslocamento));
+    transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+}
+.js [data-entrada].entrou { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Ícone usado na página -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.06.89.9-2.98-.2-.31a8.2 8.2 0 1 1 6.86 3.73Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.16-.47-.28Z"/></symbol>
+</svg>
+
+<!-- ================= BARRA DO TOPO ================= -->
+<!-- CONTADOR: a data fica no atributo datetime, no formato AAAA-MM-DDTHH:MM:SS-03:00 (horário de Brasília).
+     Use a mesma data da página de captura. Quando a data passa, ele fica zerado. -->
+<div class="barra">
+    <span data-campo="barra_texto">A jornada começa em</span>
+    <time class="contador" datetime="2027-03-08T20:00:00-03:00" data-campo="contador_data"><span><b data-dias>00</b> dias</span> <span data-horas>00:00:00</span></time>
+</div>
+
+<!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+     Os 4 botões ainda apontam para "#". Antes de entregar, AVISE a pessoa e PERGUNTE:
+       1. Qual é o link do grupo de WhatsApp? (https://chat.whatsapp.com/...) → 2 botões verdes, data-campo="grupo_link"
+       2. Qual é o WhatsApp do suporte, com DDI e DDD? → 2 botões vermelhos, data-campo="ajuda_link", no formato
+          https://wa.me/55DDDNUMERO?text=Ol%C3%A1%2C%20tentei%20entrar%20no%20grupo%20e%20n%C3%A3o%20consegui.%20Pode%20me%20ajudar%3F
+     Não invente link nem número. Para o lead chegar aqui, a página de captura precisa redirecionar para o endereço
+     desta página depois do envio (atributo data-redirecionar do formulário dela). -->
+<main>
+
+<!-- ================= SEÇÃO 1 · CONFIRMAÇÃO E PASSOS ================= -->
+<section class="confirmacao">
+    <div class="confirmacao__topo">
+        <!-- Marca do evento em texto. Para usar uma logo pronta, troque o bloco por um <img>. -->
+        <div class="marca-evento">
+            <span class="marca-evento__linha" data-campo="marca_linha">Jornada da Marcenaria</span>
+            <span class="marca-evento__nome" data-campo="marca_evento">Lucro <em>Sob Medida</em></span>
+        </div>
+        <h1 class="confirmacao__titulo" data-campo="titulo">Inscrição <span class="destaque">quase confirmada</span></h1>
+
+        <!-- Barra de progresso: troque o número em data-progresso (0 a 100); o script ajusta a barra e o texto. -->
+        <div class="progresso" role="progressbar" aria-label="Progresso da inscrição" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"
+             data-campo="progresso" data-progresso="90" style="--valor: 90">
+            <span class="progresso__barra">90%</span>
+        </div>
+        <p data-campo="progresso_texto">Você está quase lá</p>
+        <p class="confirmacao__chamada" data-campo="chamada">Siga os passos abaixo para garantir sua participação</p>
+    </div>
+
+    <div class="confirmacao__passos">
+        <div class="passo passo--claro" data-entrada>
+            <div class="passo__texto">
+                <p class="passo__numero" data-campo="passo1_numero">Passo 1</p>
+                <h2 class="passo__titulo" data-campo="passo1_titulo">WhatsApp</h2>
+                <p data-campo="passo1_texto">Entre no <strong>grupo de WhatsApp</strong> para receber os materiais de apoio e as informações das aulas.</p>
+            </div>
+            <a class="botao botao--pulsa" href="#" target="_blank" rel="noopener" data-campo="grupo_link"><svg aria-hidden="true"><use href="#i-whats"/></svg><span data-campo="grupo_botao_texto">Entrar no grupo</span></a>
+        </div>
+
+        <div class="passo" data-entrada>
+            <div class="passo__texto">
+                <p class="passo__numero" data-campo="passo2_numero">Passo 2</p>
+                <h2 class="passo__titulo" data-campo="passo2_titulo">Não conseguiu entrar no grupo?</h2>
+                <p data-campo="ajuda_texto">Toque no <strong>botão vermelho</strong> e envie uma mensagem para o meu time. Eles vão te adicionar.</p>
+            </div>
+            <a class="botao botao--ajuda" href="#" target="_blank" rel="noopener" data-campo="ajuda_link"><span data-campo="ajuda_botao_texto">Não consigo entrar no grupo</span></a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SEÇÃO 2 · POR QUE ENTRAR NO GRUPO ================= -->
+<section class="motivo">
+    <h2 class="motivo__titulo" data-campo="motivo_titulo" data-entrada>Por que entrar no grupo de WhatsApp é <span class="destaque">indispensável?</span></h2>
+    <p class="motivo__texto" data-campo="motivo_texto" data-entrada>Por lá, vou compartilhar <strong>materiais exclusivos</strong> e te mandar o <strong>link de cada aula na hora em que ela começar</strong>. Assim você não perde nada.</p>
+    <a class="botao" href="#" target="_blank" rel="noopener" data-campo="grupo_link" data-entrada><svg aria-hidden="true"><use href="#i-whats"/></svg><span data-campo="grupo_botao_texto">Entrar no grupo</span></a>
+
+    <div class="passo passo--central" data-entrada>
+        <div class="passo__texto">
+            <h3 class="passo__titulo" data-campo="ajuda_titulo">Não conseguiu entrar no grupo de WhatsApp?</h3>
+            <p data-campo="ajuda_texto">Toque no <strong>botão vermelho</strong> e envie uma mensagem para o meu time. Eles vão te adicionar.</p>
+        </div>
+        <a class="botao botao--ajuda" href="#" target="_blank" rel="noopener" data-campo="ajuda_link"><span data-campo="ajuda_botao_texto">Não consigo entrar no grupo</span></a>
+    </div>
+</section>
+
+</main>
+
+<!-- ================= RODAPÉ ================= -->
+<footer class="rodape">
+    <p data-campo="rodape_texto">Sua Marca • Todos os direitos reservados</p>
+    <p class="rodape__marca" data-campo="logo">Sua Marca</p>
+</footer>
+
+<script>
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada] entra uma vez ao chegar na tela. */
+(() => {
+    const alvos = document.querySelectorAll('[data-entrada]');
+    if (!('IntersectionObserver' in window)) return alvos.forEach((el) => el.classList.add('entrou'));
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.1 });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+/* ==================== Barra de progresso ==================== */
+/* Aplica o número de data-progresso na largura e no texto da barra. */
+(() => {
+    document.querySelectorAll('.progresso').forEach((p) => {
+        const v = Math.min(100, Math.max(0, parseInt(p.dataset.progresso, 10) || 0));
+        p.style.setProperty('--valor', v);
+        p.setAttribute('aria-valuenow', v);
+        p.querySelector('.progresso__barra').textContent = `${v}%`;
+    });
+})();
+
+/* ==================== Contador regressivo ==================== */
+/* Conta até a data do atributo datetime de cada .contador. Quando passa, fica zerado. */
+(() => {
+    const dois = (n) => String(n).padStart(2, '0');
+    const contadores = [...document.querySelectorAll('.contador')];
+    const atualizar = () => contadores.forEach((c) => {
+        const s = Math.max(0, Math.floor((new Date(c.getAttribute('datetime')) - Date.now()) / 1000)) || 0;
+        c.querySelector('[data-dias]').textContent = dois(Math.floor(s / 86400));
+        c.querySelector('[data-horas]').textContent = [s / 3600 % 24, s / 60 % 60, s % 60].map((n) => dois(Math.floor(n))).join(':');
+    });
+    atualizar();
+    setInterval(atualizar, 1000);
+})();
+</script>
+</body>
+</html>

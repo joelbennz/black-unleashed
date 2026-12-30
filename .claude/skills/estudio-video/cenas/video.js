@@ -399,7 +399,7 @@
       default:                                   // peças extras: o plano diz os sons ("sons") ou pede silêncio ("sem_som")
         if (c.sem_som) break;
         if (c.sons) { c.sons.forEach(x => s(typeof x.em === 'number' ? x.em : (c.t[x.em] ?? c.de) + (x.desloca || 0), x.tipo || 'pop', { nivel: x.nivel || 'medio', ...(x.som ? { som: x.som } : {}), ...(x.seq ? { seq: 'peca' + k + x.seq } : {}) })); break; }
-        if (c.efeito && c.efeito.pasta) {         // efeito do Banco-Premium: o som que veio com ele, no quadro do corte
+        if (c.efeito && c.efeito.pasta) {         // efeito do banco: o som que veio com ele, no quadro do corte
           const em = typeof c.em === 'number' ? c.em : (t.em ?? t.entra ?? c.de);
           const tipo = c.efeito.som_tipo || (c.efeito.tipo === 'transicao' ? 'transicao' : 'whoosh');   // fogo, papel, brilho, glitch
           s(em, tipo, { nivel: c.efeito.tipo === 'transicao' ? 'destaque' : 'medio', forcar: c.efeito.tipo === 'transicao', ...(c.efeito.som ? { som: c.efeito.som } : {}) });

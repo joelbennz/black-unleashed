@@ -10,4 +10,4 @@
 
 **Testes** (não vão para o cofre do aluno): os de `testes/` (`$PY -m pytest $S/testes`). Os `test_trava_vertical.py` e `test_shorts.py` que a v1.7 citava não estão na pasta.
 
-**Ainda não faz:** saída 16:9, várias câmeras gravadas separadas, seguir o cursor em gravação de tela. Windows não testado.
+**Ainda não faz:** saída 16:9, várias câmeras gravadas separadas, seguir o cursor em gravação de tela. Funciona no Windows e no Mac.

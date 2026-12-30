@@ -7,11 +7,19 @@
 
 Não há arquivo de atualização para baixar. As versões novas chegam direto pela sua conta do GitHub, a mesma do formulário e do convite.
 
-- **O Claude confere sozinho, no máximo uma vez a cada 7 dias,** na primeira conversa do dia. Se houver versão nova, ele avisa em uma linha e segue com o seu pedido.
-- **Ele não atualiza sozinho.** A atualização só acontece quando você pede.
+- **O Claude confere sozinho.** Se houver versão nova, ele atende o seu pedido e, no fim, pergunta se você quer atualizar. A pergunta aparece no máximo uma vez por dia.
+- **Você decide.** "Sim" atualiza na hora. "Agora não" deixa para o dia seguinte. "Não quero esta versão" faz ele esperar a próxima.
+- **Ele não atualiza sozinho.** A atualização só acontece com o seu sim ou quando você pede.
+- **Na 10.18.0 e nas anteriores,** a conferência é no máximo uma vez a cada 7 dias, e o Claude avisa em uma linha.
 - **Para perguntar a qualquer hora:** diga **"tem atualização?"**.
 - **Para atualizar:** diga **"atualiza a agência"**.
 - **Orquestrador e Content Unleashed:** se um deles está instalado e saiu versão nova dele, a mesma conferência avisa em uma linha e diz o que falar: "atualiza o Orquestrador" ou "atualiza o Content Unleashed". Também só atualiza quando você pede.
+
+### "Apareceu que o meu Claude está desatualizado"
+
+É um aviso que existe desde a versão 10.18.0: ele aparece na conferência da semana e no fim de uma atualização, quando o Claude do seu computador está antigo. Siga o jeito de atualizar que o próprio aviso mostra e depois comece uma conversa nova.
+
+O BLACK UNLEASHED continua funcionando, e os seus projetos não mudam. É a atualização do Claude, não a do BLACK UNLEASHED: esta você pede com "atualiza a agência".
 
 ### Qual versão eu tenho?
 
@@ -30,7 +38,7 @@ Abra o Claude na pasta do BLACK UNLEASHED e diga "confere a instalação". A pri
 
 ## Como desfazer
 
-Diga **"desfaz a atualização"**. O Claude volta a pasta do BLACK UNLEASHED para a versão anterior, a partir da última cópia. O que é seu não muda.
+Diga **"desfaz a atualização"**. O Claude volta a pasta do BLACK UNLEASHED para a versão anterior, a partir da última cópia. O que é seu não muda. O banco de mídia não volta: se você já fez a atualização dele, um projeto que pede uma peça antiga pelo nome só monta na versão nova.
 
 ## O que a atualização nunca toca
 
@@ -49,12 +57,12 @@ Diga **"desfaz a atualização"**. O Claude volta a pasta do BLACK UNLEASHED par
 | `CLAUDE.local.md` e `.claude/settings.local.json` | os seus ajustes pessoais |
 | as skills que você criou | o que você mesmo acrescentou |
 
-A atualização também nunca apaga: arquivo que sai do produto vai para a cópia, não para o lixo.
+A atualização também nunca apaga: arquivo que sai do produto vai para a cópia, não para o lixo. A única exceção é a atualização do banco de mídia: se você aceitar, as peças antigas saem do computador quando as novas já estão no lugar, junto com as fichas de página das versões 6 e 7, que o produto não usa mais. Ficha ou peça que você criou ou mudou fica.
 
 ## Direito de uso: como o Claude confere
 
 - **Na instalação:** o Claude confere se a sua conta do GitHub tem acesso. Se tem, grava no seu computador um registro da instalação. Se não tem, ele para e não baixa o produto.
-- **Depois:** no máximo uma vez a cada 7 dias, junto com a busca de versão nova. É a única conferência depois da instalação.
+- **Depois:** no máximo uma vez a cada 7 dias. É a única conferência depois da instalação.
 - **Sem internet na hora da conferência:** o Claude segue com o seu pedido e tenta de novo na próxima vez.
 - **O registro é de cada computador.** Trocou de computador? Faça a instalação inteira no novo.
 
@@ -124,7 +132,5 @@ Não é o caminho. Para atualizar, diga "tem atualização?". Para consertar a i
 Esse arquivo é do formato anterior do produto. Não aplique na instalação nova. Veja `11-old-install-and-migration.md`.
 
 ---
-*v2.0 · terça 17/11/2027 · reescrito para a versão 10.1.4 do produto.*
-*v2.1 · terça 17/11/2027 · instrução de atendimento alinhada à regra 4 do índice.*
-*v2.2 · terça 17/11/2027 · textos de assinatura, reembolso, outro computador e equipe aprovados pelo Reges; saem as marcas de pendente. Reembolso: perde o acesso ao produto por inteiro.*
-*v2.3 · segunda 07/12/2027 · versão 10.14.3 do produto: a conferência semanal avisa também a versão nova do Orquestrador e do Content Unleashed. Sessão de suporte, a pedido do Reges.*
+
+*v2.7 · sábado 26/12/2027*

@@ -78,7 +78,7 @@ def ler_json(p, padrao=None):
 
 
 def casa():
-    return Path(os.environ.get("AGENCY_UNLEASHED_HOME") or Path.home() / ".black-unleashed")
+    return Path(os.environ.get("BLACK_UNLEASHED_HOME") or Path.home() / ".black-unleashed")
 
 
 def achar_cofre(arg):
@@ -1099,7 +1099,7 @@ def cmd_orquestrador(a):
         if p.exists():
             sinais.append(rot)
     try:
-        with socket.create_connection(("127.0.0.1", int(os.environ.get("AGENCY_UNLEASHED_PORTA_ANTIGA") or 3200)), timeout=1.5):
+        with socket.create_connection(("127.0.0.1", int(os.environ.get("BLACK_UNLEASHED_PORTA_ANTIGA") or 3200)), timeout=1.5):
             sinais.append("painel respondendo na porta 3200 (está ligado agora)")
     except (OSError, ValueError):
         pass

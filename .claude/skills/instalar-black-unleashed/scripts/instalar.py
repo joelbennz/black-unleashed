@@ -33,7 +33,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-REPO = os.environ.get("AGENCY_UNLEASHED_REPO") or "joelbennz/black-unleashed"
+REPO = os.environ.get("BLACK_UNLEASHED_REPO") or "joelbennz/black-unleashed"
 WINDOWS = os.name == "nt"
 MAC = sys.platform == "darwin"
 # Antivírus que confere as conexões seguras (Avast, Kaspersky, ESET…) põe o certificado dele só na lista do Windows.
@@ -46,7 +46,7 @@ ONDE_ADQUIRIR = "blackunleashed.nexacosintelligence.com"
 ONDE_FORMULARIO = "pelo formulário que fica na área de membros, embaixo da aula que ensina a criar a conta do GitHub"
 ONDE_SUPORTE = "blackunleashed.nexacosintelligence.com/suporte"
 # Registro da instalação do nosso lado (conta do GitHub + código embaralhado do computador). A variável é só para teste.
-REGISTRO_URL = os.environ.get("AGENCY_UNLEASHED_REGISTRO") or "https://spnciftcgogqufojcrxi.supabase.co/functions/v1/install-register"
+REGISTRO_URL = os.environ.get("BLACK_UNLEASHED_REGISTRO") or "https://spnciftcgogqufojcrxi.supabase.co/functions/v1/install-register"
 
 PADRAO_MIDIA = "05-Midia"
 BANCO_PREMIUM = PADRAO_MIDIA + "/Banco-Premium"   # nome lógico; mora em Bancos/Banco-Premium, na pasta da mídia (igual ao comum.py do editor)
@@ -111,7 +111,7 @@ FERRAMENTAS = (
 # ───────────────────────── apoio ─────────────────────────
 
 def casa_base():
-    return Path(os.environ.get("AGENCY_UNLEASHED_HOME") or Path.home() / ".black-unleashed")
+    return Path(os.environ.get("BLACK_UNLEASHED_HOME") or Path.home() / ".black-unleashed")
 
 
 def posix(p):
@@ -261,8 +261,8 @@ def cmd_antigo(a):
 
 def path_de_terminal_novo():
     """O PATH que um terminal aberto agora teria. No Windows vem do registro (usuário + sistema)."""
-    if os.environ.get("AGENCY_UNLEASHED_PATH"):   # só para teste: finge uma máquina sem as ferramentas
-        return os.environ["AGENCY_UNLEASHED_PATH"]
+    if os.environ.get("BLACK_UNLEASHED_PATH"):   # só para teste: finge uma máquina sem as ferramentas
+        return os.environ["BLACK_UNLEASHED_PATH"]
     if not WINDOWS:
         return _path_do_shell()
     import winreg
@@ -319,7 +319,7 @@ def enxergar_o_que_acabou_de_entrar():
     guarda o PATH de quando foi aberto: sem isto, a ferramenta instalada agora só apareceria depois de fechar e
     abrir o terminal. No Windows, as pastas do terminal novo vão na frente, na ordem dele (é o que faz o python3
     criado pela instalação ganhar do atalho da Microsoft Store); no Mac, só entram no fim. Nada é tirado."""
-    if os.environ.get("AGENCY_UNLEASHED_PATH"):
+    if os.environ.get("BLACK_UNLEASHED_PATH"):
         return
     try:
         novo = [x for x in path_de_terminal_novo().split(os.pathsep) if x]
@@ -381,7 +381,7 @@ def rodar(cmd, tempo=30):
 
 
 def tem_brew():
-    return MAC and not os.environ.get("AGENCY_UNLEASHED_SEM_BREW") and bool(shutil.which("brew", path=path_de_terminal_novo()))
+    return MAC and not os.environ.get("BLACK_UNLEASHED_SEM_BREW") and bool(shutil.which("brew", path=path_de_terminal_novo()))
 
 
 def mac_intel():
@@ -457,7 +457,7 @@ def situacao(nome):
         if fora_do_path:
             aqui = str(CLAUDE_WINDOWS)   # instalado pelo instalador oficial, mas a pasta não está no PATH
         so_aqui = not exe and bool(aqui)
-        so_novo = bool(exe) and not aqui and not os.environ.get("AGENCY_UNLEASHED_PATH")
+        so_novo = bool(exe) and not aqui and not os.environ.get("BLACK_UNLEASHED_PATH")
         if WINDOWS and nome == "claude":
             so_novo = False   # quem roda este script é o próprio Claude: não há por que mandar reabrir o terminal por ele
         exe = exe or aqui
@@ -1109,8 +1109,8 @@ def registrar_computador(login, versao="", etapa="", tempo=10):
     As chamadas com etapa não contam como instalação nova.
     Devolve (código, computador): 'registered' | 'known' | 'limit' | 'no_access' | 'invalid' | 'indisponivel'."""
     maquina = codigo_do_computador()
-    if os.environ.get("AGENCY_UNLEASHED_REGISTRO_TESTE"):   # só para teste: finge a resposta, sem rede
-        return os.environ["AGENCY_UNLEASHED_REGISTRO_TESTE"], maquina
+    if os.environ.get("BLACK_UNLEASHED_REGISTRO_TESTE"):   # só para teste: finge a resposta, sem rede
+        return os.environ["BLACK_UNLEASHED_REGISTRO_TESTE"], maquina
     corpo = json.dumps({"login": login, "unleashed": maquina, "os": f"{platform.system()} {platform.release()}"[:60],
                         "version": versao or "", **({"stage": etapa} if etapa else {})}).encode("utf-8")
     try:
@@ -1205,7 +1205,7 @@ def cmd_produto(a):
     if cofre == pasta or cofre in pasta.parents or pasta in cofre.parents:
         sys.exit("PAREI: a pasta do BLACK UNLEASHED não pode ficar dentro de ~/.black-unleashed (nem o contrário). Mude a pasta de lugar e rode de novo.")
     base.mkdir(parents=True, exist_ok=True)
-    origem = a.origem or os.environ.get("AGENCY_UNLEASHED_ORIGEM") or f"https://github.com/{REPO}.git"   # a variável é só para teste
+    origem = a.origem or os.environ.get("BLACK_UNLEASHED_ORIGEM") or f"https://github.com/{REPO}.git"   # a variável é só para teste
     quando = datetime.datetime.now().strftime("%Y-%m-%d-%H%M%S")
 
     def clonar():
@@ -1947,9 +1947,9 @@ def cmd_banco(a):
         print("BANCO: " + ("nada a baixar" if not avisos else "não instalei o que falta (veja o aviso)"))
         return 0 if not avisos else 1
 
-    local = os.environ.get("AGENCY_UNLEASHED_BANCO_ARQUIVO")   # só para teste: um zip já no disco, com o sha256 dele
+    local = os.environ.get("BLACK_UNLEASHED_BANCO_ARQUIVO")   # só para teste: um zip já no disco, com o sha256 dele
     if local:
-        zip_, esperado = Path(local), os.environ.get("AGENCY_UNLEASHED_BANCO_SHA", "")
+        zip_, esperado = Path(local), os.environ.get("BLACK_UNLEASHED_BANCO_SHA", "")
         if not zip_.is_file() or _sha(zip_) != esperado:
             print("BANCO: não instalei (o arquivo de teste não confere com o sha256 informado)")
             return 1

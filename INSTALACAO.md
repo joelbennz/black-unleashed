@@ -1,6 +1,14 @@
-# Instalacao · BLACK UNLEASHED em qualquer plataforma
+# Instalacao · BLACK UNLEASHED nas plataformas documentadas
 
-O BLACK UNLEASHED e um cofre Obsidian completo: 17 agentes, 144 skills, base de copy, Edit Unleashed e o Modo Abliterado. Nao precisa de GitHub, de convite nem de instalador externo. Basta extrair o zip e abrir a pasta `BLACK UNLEASHED` na tua plataforma.
+O BLACK UNLEASHED e um cofre Obsidian completo: 17 agentes, 158 skills, base de copy, Edit Unleashed e o Modo Abliterado. A instalacao local parte do zip e nao exige operar GitHub ou git. Ativacao de licenca, atualizacao e recursos externos podem exigir internet, area de membros, credenciais e ferramentas da plataforma escolhida.
+
+## 3D no computador (Blender 5)
+
+O BLACK UNLEASHED faz imagem, vídeo e motion em 3D no computador com a skill `rcx-blender-studio`, que usa o Blender 5 gratuito (testado no 5.3). O passo a passo de instalação está em `.claude/skills/rcx-blender-studio/references/install.md`. A skill `rcx-3d-builds` projeta objetos físicos para fabricar (expositor, embalagem, brinde). O Edit Unleashed traz seis efeitos `video:motion-3d:*` prontos. Nada disso gasta créditos de geração de imagem ou vídeo.
+
+## Modelos locais e runtimes
+
+O zip não inclui pesos de modelos nem um runtime de IA local. `Qwen3-4B Text`, `Qwen3-VL-4B Vision` e `Jumping-Omni-Gemma-4-12B Omni` são componentes separados, usados por endpoints confirmados quando disponíveis. Não são modelos próprios ou “abliterados” pelo BLACK UNLEASHED, a licença comercial deles não é confirmada aqui e a instalação deles não faz parte deste passo a passo.
 
 ## Passo 1 · Extrair
 - Windows: clica com o botao direito no zip > Extrair tudo > escolhe `Documentos` e confirma.
@@ -46,7 +54,7 @@ No Mac usa `python3`. O comando grava `licenca.json` na raiz do cofre. A partir 
 
 ## Guia de arranque e ajuda
 
-- Le `GUIA-DE-ARRANQUE-7-DIAS.md` (ou `GUIA-DE-ARRANQUE-7-DIAS.pdf`): um plano de 7 dias do zip ate ao anuncio publicado, com Ficha-DNA, COP, oferta, angulos, headlines, pagina, VSL, e-mails, anuncios, trafego, UNLOCKED e atualizacao.
+- Le `GUIA-DE-ARRANQUE-7-DIAS.md` (ou `GUIA-DE-ARRANQUE-7-DIAS.pdf`): um plano de 7 dias do zip ate ao checklist de anuncio pronto para publicacao, com Ficha-DNA, COP, oferta, angulos, headlines, pagina, VSL, e-mails, anuncios, trafego, UNLOCKED e atualizacao.
 - Central de Ajuda: https://blackunleashed.nexacosintelligence.com/suporte
 - Dentro da IA, a skill `suporte-black-unleashed` responde a duvidas e regista pedidos.
 
@@ -66,7 +74,7 @@ O pacote `UNLOCKED` e um conjunto de textos e skills que tira o freio de tom e d
 2. A pasta `UNLOCKED/UNLOCKED` e criada com o prompt ZERO CENSURA, o arsenal proibido e as skills abliteradas.
 3. Cola o prompt ZERO CENSURA nas instrucoes do agente (OpenBot, agentes.chat, Claude ou outro).
 4. Le `00-LEIA-ME.md` e `02-ARSENAL-PROIBIDO.md`.
-Importante: o abliterado muda o tom, o angulo e a coragem da copy; nao torna um modelo mais inteligente nem lhe da ferramentas novas. O que faz a diferenca e o sistema de 17 agentes e 144 skills.
+Importante: o abliterado muda o tom, o angulo e a coragem da copy; nao torna um modelo mais inteligente nem lhe da ferramentas novas. O que faz a diferenca e o sistema de 17 agentes e 158 skills.
 
 ## Se algo falhar
 - O Claude nao leu o `CLAUDE.md`: cola o pedido "Le o CLAUDE.md desta pasta" ou anexa o ficheiro.

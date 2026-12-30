@@ -40,7 +40,7 @@ faltar ou falhar. Ninguém "rouba" o lugar de um elo configurado e saudável.
 ### 1. Diagnóstico: antes de qualquer coisa
 
 ```bash
-python3 scripts/check_setup.py
+python3 .claude/skills/video-to-text/scripts/check_setup.py
 ```
 
 Ele diz o que está instalado, que chaves existem, **em que modo a skill vai operar** e o
@@ -96,8 +96,8 @@ Rodar o diagnóstico de novo e depois um teste real curto (qualquer vídeo peque
 do YouTube serve):
 
 ```bash
-python3 scripts/check_setup.py
-python3 scripts/video_to_text.py "https://www.youtube.com/watch?v=..." --idioma pt --out .
+python3 .claude/skills/video-to-text/scripts/check_setup.py
+python3 .claude/skills/video-to-text/scripts/video_to_text.py "https://www.youtube.com/watch?v=..." --idioma pt --out .
 ```
 
 Um teste que termina com `✅ <arquivo>.md` e mostra a fonte usada (Groq/OpenRouter)

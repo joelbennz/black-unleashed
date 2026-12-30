@@ -33,12 +33,12 @@ Ele pede duas coisas:
 
 **Uma compra, uma conta do GitHub.** O texto completo está no fim deste arquivo, em "Meu sócio ou a minha equipe pode usar?".
 
-- [A CONFIRMAR: como trocar o usuário do GitHub ligado à compra, quando a pessoa errou o nome ou perdeu a conta; hoje a orientação é falar com o suporte humano]
+Errou o usuário ou perdeu a conta? Veja "Quero trocar o usuário do GitHub", abaixo.
 
 ## Passo 3 · Os dois e-mails
 
 1. **Pedido recebido.** Logo depois do formulário, você recebe um e-mail avisando que o pedido entrou.
-2. **Convite.** O GitHub limita quantos convites saem por dia. Quando o seu sair, chega outro e-mail, com o convite.
+2. **Convite.** Alguns minutos depois, chega outro e-mail, com o convite.
 
 Não é preciso enviar o formulário de novo enquanto espera.
 
@@ -50,7 +50,9 @@ Não é preciso enviar o formulário de novo enquanto espera.
 
 Não achou o e-mail? Olhe o spam e as abas de promoções, no e-mail da compra e no e-mail da sua conta do GitHub.
 
-- [A CONFIRMAR: o que fazer quando o convite venceu sem ser aceito, e onde o convite aparece dentro do site do GitHub para quem não acha o e-mail; perguntar a quem cuida do fluxo de acesso]
+Também dá para abrir o convite direto no GitHub: entre na conta que você informou no formulário e abra https://github.com/orgs/black-unleashed/invitation.
+
+**O convite venceu?** Envie o formulário de novo, com o mesmo e-mail da compra e o mesmo usuário do GitHub, e um convite novo chega por e-mail em alguns minutos. Se não chegar, fale com o suporte.
 
 Só depois de aceitar o convite é que a instalação consegue baixar o produto.
 
@@ -64,26 +66,32 @@ Se o navegador não abrir, abra você mesmo o endereço `github.com/login/device
 
 ### "Enviei o formulário e o convite não chegou"
 
-1. Confira se chegou o primeiro e-mail, o que avisa que o pedido entrou. Se chegou, o pedido está na fila: o GitHub limita quantos convites saem por dia.
+1. Confira se chegou o primeiro e-mail, o que avisa que o pedido entrou. Se chegou, o pedido foi recebido e o convite chega em alguns minutos, em outro e-mail.
 2. Olhe o spam e as abas de promoções.
 3. Confira se o nome de usuário enviado é mesmo o seu (sem espaço, sem o @, sem o endereço inteiro).
 4. Continua sem chegar: fale com o suporte (blackunleashed.nexacosintelligence.com/suporte) e informe a sua conta do GitHub. Não envie senha.
 
 ### O formulário recusou
 
-O formulário recusa o pedido em algumas situações e, em cada uma, diz o motivo e o próximo passo. As mais comuns:
+O formulário mostra o motivo e o próximo passo. As mensagens são estas:
 
-| Situação | O que fazer |
+| O que aparece | O que fazer |
 |---|---|
-| Não achou compra para o e-mail | Use o **mesmo e-mail da compra**. Muita gente compra com um e-mail e tenta outro |
-| A compra já tem um GitHub ligado | Alguém já enviou o formulário para essa compra (você mesmo, numa tentativa anterior). Se o usuário ligado não é o seu ou está errado, fale com o suporte |
-| O usuário do GitHub não existe | O nome foi digitado diferente do que está no GitHub. Entre no seu perfil, copie o nome de usuário e envie de novo |
-| A compra foi reembolsada | Veja "Pedi reembolso", abaixo |
-| Pedido repetido | Siga o próximo passo que a mensagem do formulário indicar |
+| "Não encontramos uma compra ativa com este e-mail." | Use o **mesmo e-mail da compra**. Se comprou há poucos minutos, espere um pouco e envie de novo. A mensagem também aparece quando a compra foi reembolsada (veja "Pedi reembolso", abaixo) ou o período terminou. Se o e-mail está certo, fale com o suporte |
+| "Esta compra já tem um usuário do GitHub vinculado" (com as duas primeiras letras do usuário) | Cada compra libera um usuário. Se ele não é o seu ou está errado, veja "Quero trocar o usuário do GitHub", abaixo |
+| "Este usuário do GitHub já está vinculado a outra compra." | Cada usuário serve a uma compra só. Se a conta é sua e você não reconhece o vínculo, fale com o suporte |
+| "Não encontramos este usuário no GitHub." | Confira o nome de usuário: é o que aparece depois de `github.com/` no seu perfil, não o e-mail. Depois envie de novo |
+| "O e-mail não parece válido." | Confira o e-mail da compra e envie de novo |
+| "Não foi possível liberar por aqui." | Fale com o suporte e informe o e-mail da compra |
+| "Não foi possível conferir agora." | Nada foi gravado. Tente de novo em alguns minutos |
 
-Continua recusando com os dados certos: fale com o suporte.
+**Não é recusa:** "O seu pedido já está na fila." e "O convite já foi enviado." No primeiro caso, o convite chega por e-mail em alguns minutos. No segundo, procure o convite como explica o passo 4.
 
-- [A CONFIRMAR: o texto exato de cada mensagem de recusa do formulário; pedir a quem cuida do formulário de acesso]
+O suporte fica em blackunleashed.nexacosintelligence.com/suporte.
+
+### Quero trocar o usuário do GitHub
+
+O formulário não faz a troca. Escreva ao suporte **pelo e-mail da compra** e informe o seu usuário certo do GitHub. O suporte confere o pedido. Feita a troca, a conta nova substitui a anterior e recebe um convite novo.
 
 ### "A conta ainda não tem acesso" (na instalação)
 
@@ -111,7 +119,7 @@ Se o convite foi enviado há menos de 7 dias, esse aviso quase sempre quer dizer
 3. Se for o mesmo, abra https://github.com/orgs/black-unleashed/invitation nesse mesmo navegador e clique em **Join BLACK UNLEASHED**.
 4. Se for outro, saia dessa conta e entre na do formulário. Se a conta certa é a que está aberta, fale com o suporte e informe esse usuário.
 
-Se o convite tem mais de 7 dias, ele venceu: fale com o suporte para receber um novo.
+Se o convite tem mais de 7 dias, ele venceu: envie o formulário de novo, com o mesmo e-mail da compra e o mesmo usuário do GitHub, e um convite novo chega por e-mail em alguns minutos. Se não chegar, fale com o suporte.
 
 ### "A instalação com a conta não pode ser feita neste computador"
 
@@ -134,7 +142,5 @@ Isso não tem a ver com o convite. A agência é aberta pela pasta que está no 
 O seu acesso ao GitHub é só de leitura: serve para baixar o produto e as versões novas. Na instalação, o registro do computador envia a conta do GitHub, um código embaralhado do computador, o sistema e a versão. Nada mais.
 
 ---
-*v2.0 · terça 17/11/2027 · reescrito para a versão 10.1.4 do produto.*
-*v2.1 · terça 17/11/2027 · textos de assinatura, reembolso, outro computador e equipe aprovados pelo Reges; saem as marcas de pendente. Reembolso: perde o acesso ao produto por inteiro.*
-*v2.2 · quarta 18/11/2027 · atualizado para a versão 10.2.6 do produto: retomada da instalação depois de fechar o terminal (colar o pedido de novo) e central de ajuda.*
-*v2.3 · segunda 07/12/2027 · sessão de suporte · "Invitation not found" com o convite ainda válido: conta diferente aberta no navegador (caso #2097, decisão do Reges).*
+
+*v2.6 · quinta 24/12/2027*

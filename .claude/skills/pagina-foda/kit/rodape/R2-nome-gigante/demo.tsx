@@ -7,7 +7,7 @@ export default function Demo() {
         <p className="mt-3 text-muted-foreground">O nome da marca fica enorme na base.</p>
       </main>
       <NomeGigante
-        marca="Sua Marca"
+        marca="Exemplo"
         links={[
           { texto: "Início", href: "#" },
           { texto: "Método", href: "#" },

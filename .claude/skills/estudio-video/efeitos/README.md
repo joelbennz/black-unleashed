@@ -11,7 +11,7 @@ criado: 2027-10-26
 
 ## Sala limpa (regra que não se quebra)
 
-1. **O que cada efeito faz** está descrito em palavras no `ESPEC.md` (escrito pelo Mestre de Skills olhando só o comportamento visível). O `ESPEC.md` não tem código, nomes de variável, números de ajuste nem trechos do `studio/`.
+1. **O que cada efeito faz** está descrito em palavras no `ESPEC.md` (escrito pelo Gestão de Skills olhando só o comportamento visível). O `ESPEC.md` não tem código, nomes de variável, números de ajuste nem trechos do `studio/`.
 2. **Quem escreve o código é o Designer de Página**, a partir do `ESPEC.md` e do que ele já sabe de HyperFrames. **Não abre, não lê, não copia** nada de `studio/` (scripts, `build.py`, `effect.md`, `slot.json`, previews, fontes, sons). Se precisar de um detalhe que o `ESPEC.md` não diz, pergunta no ticket; o Mestre responde em palavras.
 3. Todo arquivo desta pasta leva no topo: `// BLACK UNLEASHED · biblioteca de efeitos · código original`.
 4. Fontes, ícones e sons só livres (OFL, MIT, CC0) e com a licença em `licencas/`.

@@ -11,12 +11,13 @@ Uso:
 `copiar` leva o modelo inteiro (menos a capa) para a pasta da página e guarda ali uma cópia do original
 (`_modelo-original/`), que o `conferir` usa. Nunca escreve na pasta de modelos do cofre.
 `conferir` compara a página preenchida com o original e diz: campos que continuam com o texto de exemplo,
-campos da ficha sem marca na página, campos que sumiram e endereços de fora novos. Sai com 1 se a página
+campos da ficha sem marca na página, campos que sumiram, selos de garantia desenhados e endereços de fora novos. Sai com 1 se a página
 passou a carregar algo de um endereço que o modelo não tinha (script, imagem, fonte, vídeo embutido).
 `preparar-publicacao` monta `<pasta da página>/deploy/` só com o que vai ao ar (sem o original do modelo, a ficha,
 o CLAUDE.md de entrega e outros .md).
 Só usa a biblioteca padrão do Python.
 """
+import html
 import json
 import re
 import shutil
@@ -34,6 +35,7 @@ BLOCOS = {"address", "article", "aside", "blockquote", "details", "div", "dl", "
 REL_CARGA = {"stylesheet", "preload", "modulepreload", "prefetch", "preconnect", "dns-prefetch", "icon",
              "apple-touch-icon", "manifest"}
 MARCA_CSS = re.compile(r"^(.*?)/\*\s*data-campo=\"([^\"]+)\"")
+SELO = re.compile(r"[^\s\"'()=,]*(?:selo|garantia)[^\s\"'()=,/]*\.(?:svg|webp|png|jpe?g|avif|gif)", re.I)
 URL = re.compile(r"(?:https?:)?//[A-Za-z0-9.-]+\.[A-Za-z]{2,}[^\s\"'<>)]*")
 
 
@@ -144,6 +146,21 @@ def ler_pagina(caminho):
         if m:
             campos.setdefault(m.group(2), []).append(("css", (), " ".join(m.group(1).split())))
     return campos, leitor.cargas, leitor.destinos
+
+
+def selos_desenhados(caminho):
+    """Selos cujo prazo está no desenho: arquivo de imagem de selo ou de garantia, e texto de garantia dentro de um
+    <svg> da própria página sem data-campo. Comentário não conta. Devolve (arquivos, textos)."""
+    texto = re.sub(r"<!--.*?-->", "", caminho.read_text(encoding="utf-8"), flags=re.S)
+    texto = re.sub(r"<style\b.*?</style>", lambda m: re.sub(r"/\*.*?\*/", "", m.group(0), flags=re.S), texto, flags=re.S | re.I)
+    textos = []
+    for svg in re.findall(r"<svg\b.*?</svg>", texto, flags=re.S | re.I):
+        partes = [" ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(0))).split())
+                  for m in re.finditer(r"<(text|title|desc)\b.*?</\1>", svg, flags=re.S | re.I) if "data-campo" not in m.group(0)]
+        frase = " · ".join(p for p in partes if p)
+        if "garantia" in frase.lower():
+            textos.append(frase)
+    return sorted({m.group(0) for m in SELO.finditer(texto)}), list(dict.fromkeys(textos))
 
 
 def host(url):
@@ -270,6 +287,13 @@ def cmd_conferir(args):
         print("\nMarcas que o modelo tinha e a página não tem mais (seção tirada de propósito?):")
         for n in sumiram:
             print(f"  - {n}")
+    arquivos, textos = selos_desenhados(pagina / "index.html")
+    if arquivos or textos:
+        print("\nSelo desenhado: o que está escrito nele não muda com o texto da página. Confira o prazo e a promessa de cada um:")
+        for a in arquivos:
+            print(f"  - imagem: {a}")
+        for t in textos:
+            print(f"  - desenho no index.html (<svg>): {t}")
     if destinos:
         print("\nPara onde a página manda ou aponta: links, formulário, endereço oficial (confira um por um):")
         for d in sorted(destinos):

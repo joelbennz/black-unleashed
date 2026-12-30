@@ -14,7 +14,7 @@
   "Hip-hop",
   "Tensão"
  ],
- "fonte": "05-Midia/Banco-Premium + 05-Midia/Banco-Estudio (catalogo/)",
+ "fonte": "05-Midia/Banco-Estudio/catalogo/",
  "ticket": "OPR-77",
  "itens": [
   {
@@ -1013,7 +1013,7 @@
    "nome": "Childhood · emocional, instrumental",
    "categoria": "Emoção",
    "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 10.0 s; -12.36 LUFS; 133.3 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
-   "quando_usar": "história tocante, depoimento, virada pessoal (a confirmar ouvindo)",
+   "quando_usar": "história tocante, depoimento, virada pessoal",
    "estado": "pronto (Banco-Estudio v1)",
    "nivel": "aluno",
    "subaba": "Trilhas",
@@ -1034,14 +1034,18 @@
     "externo": true,
     "dur_s": 10.0,
     "dur_total_s": 133.3
-   }
+   },
+   "apelidos": [
+    "banco:estudio:trilha:rafaelkrux-dreamy-piano-fantasy",
+    "video:trilha:rafaelkrux-dreamy-piano-fantasy"
+   ]
   },
   {
    "codigo": "video:trilha:holizna-lost-in-your-eyes",
    "nome": "Lost In Your Eyes · emocional, instrumental",
    "categoria": "Emoção",
    "o_que_faz": "Banco-Estudio; HoliznaCC0 (Holizna); enche aos 26.5 s; -12.63 LUFS; 236.5 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
-   "quando_usar": "história tocante, depoimento, virada pessoal (a confirmar ouvindo)",
+   "quando_usar": "história tocante, depoimento, virada pessoal",
    "estado": "pronto (Banco-Estudio v1)",
    "nivel": "aluno",
    "subaba": "Trilhas",
@@ -1062,91 +1066,11 @@
     "externo": true,
     "dur_s": 10.0,
     "dur_total_s": 236.5
-   }
-  },
-  {
-   "codigo": "video:trilha:rafaelkrux-dreamy-piano-fantasy",
-   "nome": "Dreamy Piano Fantasy · piano de fantasia, sonhador",
-   "categoria": "Emoção",
-   "o_que_faz": "Banco-Estudio; Rafael Krux (CinematicWaves.com); enche aos 0.0 s; -17.2 LUFS; 161.4 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
-   "quando_usar": "história emocionante, sonho, virada, depoimento",
-   "estado": "pronto (Banco-Estudio v1)",
-   "nivel": "aluno",
-   "subaba": "Trilhas",
-   "onde": "05-Midia/Banco-Estudio/trilhas/emocao/rafaelkrux-dreamy-piano-fantasy.mp3",
-   "banco": "Banco-Estudio",
-   "id_catalogo": "trilha-rafaelkrux-dreamy-piano-fantasy",
-   "codigo_banco": "banco:estudio:trilha:rafaelkrux-dreamy-piano-fantasy",
-   "palavras_chave": [
-    "piano",
-    "emoção",
-    "sonho",
-    "fantasia",
-    "história"
-   ],
-   "aviso": "",
-   "previa": {
-    "tipo": "audio",
-    "externo": true,
-    "dur_s": 10.0,
-    "dur_total_s": 161.4
-   }
-  },
-  {
-   "codigo": "video:trilha:rafaelkrux-emotional-piano",
-   "nome": "Emotional Piano · piano emocional",
-   "categoria": "Emoção",
-   "o_que_faz": "Banco-Estudio; Rafael Krux (CinematicWaves.com); enche aos 0.0 s; -22.1 LUFS; 134.3 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
-   "quando_usar": "dor, superação, depoimento, momento sério",
-   "estado": "pronto (Banco-Estudio v1)",
-   "nivel": "aluno",
-   "subaba": "Trilhas",
-   "onde": "05-Midia/Banco-Estudio/trilhas/emocao/rafaelkrux-emotional-piano.mp3",
-   "banco": "Banco-Estudio",
-   "id_catalogo": "trilha-rafaelkrux-emotional-piano",
-   "codigo_banco": "banco:estudio:trilha:rafaelkrux-emotional-piano",
-   "palavras_chave": [
-    "piano",
-    "emoção",
-    "triste",
-    "superação",
-    "sério"
-   ],
-   "aviso": "",
-   "previa": {
-    "tipo": "audio",
-    "externo": true,
-    "dur_s": 10.0,
-    "dur_total_s": 134.3
-   }
-  },
-  {
-   "codigo": "video:trilha:franknora-hip-hop-driver",
-   "nome": "Hip Hop Driver · hip-hop com batida firme",
-   "categoria": "Hip-hop",
-   "o_que_faz": "Banco-Estudio; Frank Nora (Midnight Casette System); enche aos 0.0 s; -17.6 LUFS; 107.1 s no arquivo; licença CC0 1.0 Universal (recibo em licencas/)",
-   "quando_usar": "ritmo, energia, lista rápida, bastidor",
-   "estado": "pronto (Banco-Estudio v1)",
-   "nivel": "aluno",
-   "subaba": "Trilhas",
-   "onde": "05-Midia/Banco-Estudio/trilhas/hiphop/franknora-hip-hop-driver.mp3",
-   "banco": "Banco-Estudio",
-   "id_catalogo": "trilha-franknora-hip-hop-driver",
-   "codigo_banco": "banco:estudio:trilha:franknora-hip-hop-driver",
-   "palavras_chave": [
-    "hip-hop",
-    "batida",
-    "energia",
-    "ritmo",
-    "urbano"
-   ],
-   "aviso": "",
-   "previa": {
-    "tipo": "audio",
-    "externo": true,
-    "dur_s": 10.0,
-    "dur_total_s": 107.1
-   }
+   },
+   "apelidos": [
+    "banco:estudio:trilha:rafaelkrux-emotional-piano",
+    "video:trilha:rafaelkrux-emotional-piano"
+   ]
   },
   {
    "codigo": "video:trilha:holizna-coins",
@@ -1202,7 +1126,11 @@
     "externo": true,
     "dur_s": 10.0,
     "dur_total_s": 179.6
-   }
+   },
+   "apelidos": [
+    "banco:estudio:trilha:franknora-hip-hop-driver",
+    "video:trilha:franknora-hip-hop-driver"
+   ]
   },
   {
    "codigo": "video:trilha:holizna-tension-in-the-air",

@@ -53,7 +53,7 @@ tags:
 Kit Comercial
 ✅ Planilha de Gestão de Métricas Comerciais
 ✅ Master Class Estruturação Comercial
-✅ Rotina de Treinamento de Time de Closers
+✅ Rotina de Treinamento de Time de Fecho de Vendass
 ✅ Táticas de Bonificação de time Comercial
 ✅ Erros Fatais ao Contratar e Gerenciar
 DE R$ 997

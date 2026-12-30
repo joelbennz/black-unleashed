@@ -318,7 +318,7 @@ def roda_etapa(est, lote, nome, etapa, opc, log):
         print(f"= {etapa}: já feita, pulo", file=log, flush=True)
         return True
     if etapa == "plano" and not (proj / "plano.json").exists() and not (AQUI / "plano_padrao.py").exists():
-        msg = ("falta scripts/plano_padrao.py (o Mestre de Skills ainda não entregou). Escreva o plano.json deste vídeo "
+        msg = ("falta scripts/plano_padrao.py (o Gestão de Skills ainda não entregou). Escreva o plano.json deste vídeo "
                "à mão ou espere o plano padrão e rode --preparar de novo")
         _fecha(est, nome, etapa, "falhou", 0, msg)
         print(f"✖ {etapa}: {msg}", file=log, flush=True)

@@ -1,7 +1,7 @@
 # Vídeo: a pasta de mídia e os bancos de mídia
 
-> **Resumo:** Os arquivos pesados (vídeos, áudios, imagens grandes) não ficam na pasta do BLACK UNLEASHED. Ficam na pasta de mídia, que mora ao lado dela e repete os mesmos caminhos. O banco de mídia essencial do editor de vídeo é baixado pela própria instalação; os pacotes maiores, opcionais, ficam na área de membros.
-> Este arquivo responde "onde coloco o vídeo para editar?", "onde foi parar o vídeo pronto?", "o que é a pasta com -Midia no nome?", "o banco de mídia vem na instalação?", "o banco de mídia não foi achado" e "a conferência mostra o editor de vídeo como aviso".
+> **Resumo:** Os arquivos pesados (vídeos, áudios, imagens grandes) não ficam na pasta do BLACK UNLEASHED. Ficam na pasta de mídia, que mora ao lado dela e repete os mesmos caminhos. O banco de mídia essencial do editor de vídeo é baixado pela própria instalação.
+> Este arquivo responde "onde coloco o vídeo para editar?", "onde foi parar o vídeo pronto?", "o que é a pasta com -Midia no nome?", "o banco de mídia vem na instalação?", "o banco de mídia não foi achado", "a conferência mostra o editor de vídeo como aviso" e "o Claude faz vídeo em 3D?".
 
 **Importante para quem atende:** esta base ainda não traz o passo a passo da edição de vídeo. Dúvida ou erro durante uma edição vai para o suporte humano, com as informações do fim deste arquivo.
 
@@ -63,17 +63,32 @@ Os pedidos prontos de edição estão dentro da pasta do BLACK UNLEASHED, em `00
 
 ## Os bancos de mídia
 
-Os bancos de mídia são os sons, as trilhas e os objetos que o editor de vídeo usa. Eles **não vêm no zip** da instalação.
+O banco de mídia são os sons, as trilhas, os objetos, as transições, as sobreposições, as molduras, as texturas e os ajustes de cor que o editor de vídeo usa. Ele **não vem no zip** da instalação.
 
-- **Banco essencial:** a instalação baixa sozinha, logo depois de preparar o editor de vídeo. São uns 570 MB, baixados do repositório do BLACK UNLEASHED com a sua conta do GitHub. Ele traz as trilhas, os efeitos sonoros, os objetos e as fontes, mais as transições, as molduras e os ajustes de cor.
-- **Onde ele fica:** em duas pastas dentro da pasta de mídia. `Bancos/Banco-Estudio` é o banco comum (sons, trilhas, objetos e fontes). `Bancos/Banco-Premium` recebe as transições, as molduras e os ajustes de cor.
+- **Banco essencial:** a instalação baixa sozinha, logo depois de preparar o editor de vídeo. São cerca de 560 MB, baixados do repositório do BLACK UNLEASHED com a sua conta do GitHub. Ele traz as trilhas, os efeitos sonoros, os objetos e as fontes, mais as transições, as sobreposições, as molduras, as texturas e os ajustes de cor: uma seleção de cada família.
+- **O resto do banco:** no Edit Unleashed, a peça que faltar baixa sozinha quando a pessoa a escolhe. O editor de vídeo usa só o que está no computador. Quem quer mais variedade diz ao Claude **"baixa o banco de mídia completo"**. O Claude mostra o tamanho e o espaço livre necessário antes: só o que falta ou, quando falta muito, o pacote inteiro, de cerca de 1 GB. O banco completo traz todos os efeitos sonoros, transições, sobreposições, molduras, texturas e ajustes de cor. **Não traz** boa parte dos ícones 3D nem algumas trilhas: essas o Edit Unleashed baixa uma a uma. Quem instalou antes da 10.16.0 atualiza primeiro; para quem tem o banco anterior, esse pedido também atualiza o banco: as peças novas entram no lugar das antigas, que saem do computador e não voltam. Pede uns 3 GB livres.
+- **Onde ele fica:** em `Bancos/Banco-Estudio`, dentro da pasta de mídia. Quem instalou antes da versão 10.16.0 pode ter também a pasta `Bancos/Banco-Premium`: ela continua funcionando, e dizer ao Claude "troca as peças antigas do banco de mídia" põe as novas e tira do computador as antigas que elas substituem. Essa atualização do banco baixa cerca de 1 GB, pede uns 3 GB livres, e as antigas não voltam, nem desfazendo a atualização do BLACK UNLEASHED. Saem também as fichas de página das versões 6 e 7, que o produto não usa mais. O que a pessoa mudou ou pôs nessas pastas fica, e os vídeos prontos não são tocados.
+- **Peças que ficaram melhores numa versão nova:** o Claude oferece a atualização do banco de mídia no fim da atualização do BLACK UNLEASHED; o pedido é o mesmo, "troca as peças antigas do banco de mídia". O projeto passa a usar a versão melhor sozinho. A partir da 10.16.2, quem já tem o banco renovado baixa só as peças que mudaram: quem vem da 10.16.1, cerca de 2 MB (41 MB com o banco completo); quem vem da 10.16.0, cerca de 84 MB (294 MB com o completo). O Claude mostra o tamanho antes e só atualiza com o ok da pessoa. Se a internet cair, basta pedir de novo: ele continua de onde parou. A partir da 10.17.1, também vale pedir "atualiza o banco de mídia".
 - **Não baixou na instalação** (a internet caiu, por exemplo)? Diga ao Claude: **"baixa o banco de mídia"**. Ele continua de onde parou. Pasta de banco que já existe não é tocada.
-- **Pacotes maiores** (mais ícones, sons de acabamento, sobreposições e texturas): são opcionais, e o editor trabalha sem eles. Ficam em Meus downloads, na área de membros (https://blackunleashed.nexacosintelligence.com/auth/login). O conteúdo deles entra nessas mesmas duas pastas. [A CONFIRMAR: o nome exato dos pacotes maiores em Meus downloads e se eles vêm compactados; o produto e a central de ajuda não informam]
-- **Em cada uma, a pasta `catalogo` fica direto dentro dela.** Exemplo: `Bancos/Banco-Estudio/catalogo`, sem outra pasta no meio do caminho.
-- **Não precisa configurar nada.** O editor acha os dois sozinho.
-- **Como conferir:** abra o Claude na pasta do BLACK UNLEASHED e diga "confere a instalação". O esperado é o banco de mídia aparecer como `ok`. A linha do banco premium aparece só como informação, não como erro.
+- **Pacotes maiores da área de membros:** são do banco anterior e não fazem mais falta. As sobreposições, as texturas e os sons de acabamento já vêm no banco essencial.
+- **A pasta `catalogo` fica direto dentro dela:** `Bancos/Banco-Estudio/catalogo`, sem outra pasta no meio do caminho.
+- **Não precisa configurar nada.** O editor acha o banco sozinho.
+- **Como conferir:** abra o Claude na pasta do BLACK UNLEASHED e diga "confere a instalação". O esperado é o banco de mídia aparecer como `ok`. Se aparecer a linha "Banco de mídia de uma versão anterior", é só informação, não é erro: a edição funciona, e "troca as peças antigas do banco de mídia" põe as novas.
 
-Sem o banco comum, o editor para na primeira edição.
+Sem o banco de mídia, o editor para na primeira edição.
+
+## Imagem e vídeo em 3D
+
+A partir da versão 10.20.0, o Claude faz imagem e vídeo em 3D no seu computador, sem gastar crédito de geração. Você descreve, aprova os quadros e recebe o vídeo pronto. Quem está numa versão anterior atualiza primeiro: "atualiza a agência".
+
+- **O que dá para fazer:** o seu produto girando ou se abrindo em partes, comida servida num pote e logotipo em 3D. No Edit Unleashed online, seis efeitos novos: letras que caem, celular com cartões, gráfico que cresce, mascote em desenho, fundo em laço e selo por cima da gravação.
+- **Como pedir:** "faz o meu produto girando em 3D, num vídeo para Reels".
+- **O que é o Blender?** É o programa gratuito que monta a cena. A pessoa instala uma vez e não precisa aprender a usar nem deixar aberto. Ele ocupa perto de 1 GB; reserve 2 GB.
+- **Em qual computador funciona?** Windows com 8 GB de memória e placa de vídeo com OpenGL 4.3 (as anteriores a 2014, mais ou menos, ficam de fora). Mac com chip Apple, do M1 em diante: menu Apple, **Sobre este Mac**. O Claude confere o computador antes de começar.
+- **Como instalar o Blender:** abra `blender.org/download`. No Windows, baixe, abra o arquivo e avance até o fim. No Mac, baixe a versão para Apple Silicon, arraste o Blender para a pasta Aplicativos, abra uma vez, confirme o aviso do Mac e feche. Depois, diga ao Claude: "instalei".
+- **Quanto demora?** Um vídeo de 5 segundos leva de 12 a 30 minutos num notebook comum. Os seis efeitos do Edit Unleashed ficam prontos em poucos minutos. O Claude diz o tempo antes de começar.
+- **Objeto para fabricar** (expositor, embalagem, suporte ou brinde): o Claude faz as perguntas, escreve o pedido para o Claude 3D Builds, uma área do claude.ai ainda em teste, e confere com você o que voltou. Precisa do plano Pro, Max ou Ultra do Claude.
+- **De quem são os vídeos?** Os vídeos e as imagens que você faz são seus.
 
 ## O ambiente do editor de vídeo
 
@@ -87,10 +102,11 @@ Além do banco, o editor precisa de um ambiente próprio (programas de apoio), q
 
 ### "O editor não achou o banco de mídia" ou a conferência mostra o banco como aviso
 
-1. Peça ao Claude: "baixa o banco de mídia". Ele baixa o banco essencial e, se o download já tinha começado, continua de onde parou.
-2. Diga "confere a instalação" e veja se o item passou.
-3. Se você colocou um pacote à mão, confira o lugar: `Bancos/Banco-Estudio`, dentro da pasta de mídia, com a pasta `catalogo` direto dentro.
-4. Não passou: suporte humano, com o print da conferência.
+1. Está numa versão anterior à 10.16.0, ou apareceu "o banco essencial ainda não está publicado no repositório"? Atualize primeiro ("tem atualização?"): essa versão procura o banco anterior, que não se baixa mais.
+2. Peça ao Claude: "baixa o banco de mídia". Ele baixa o banco essencial e, se o download já tinha começado, continua de onde parou.
+3. Diga "confere a instalação" e veja se o item passou.
+4. Se você colocou um pacote à mão, confira o lugar: `Bancos/Banco-Estudio`, dentro da pasta de mídia, com a pasta `catalogo` direto dentro.
+5. Não passou: suporte humano, com o print da conferência.
 
 ### A conferência mostra "Editor de vídeo preparado" como aviso
 
@@ -128,17 +144,22 @@ Pode haver vídeo ou arquivo grande dentro da pasta do BLACK UNLEASHED. Peça `/
 
 ### "O editor disse que uma peça não está instalada" (trilha, som, ícone, textura)
 
-O banco essencial não traz todas as peças que o editor conhece. A partir da versão 10.4.0, quando o pedido usa uma peça que falta, o editor baixa sozinho só essa peça, na hora de montar a prévia, com o login do GitHub que a instalação já fez. Não existe chave para definir.
+O banco deste computador pode não ter uma peça que o editor conhece, porque a instalação traz só uma seleção de cada família, ou porque o banco é de uma versão anterior. A partir da versão 10.4.0, quando o pedido usa uma peça que falta, o Edit Unleashed baixa sozinho só essa peça, na hora de montar a prévia, com o login do GitHub que a instalação já fez. Não existe chave para definir. O outro editor (`estudio-video`) usa só o que está no computador: nele, a saída é "baixa o banco de mídia completo", que resolve sons, transições, molduras e texturas; para um ícone ou uma trilha que não venha nele, aceitar a peça parecida.
 
 Se o download não der certo, o Claude diz o motivo em uma linha e oferece uma peça parecida que já está instalada. As duas saídas funcionam: aceitar a parecida ou seguir sem a peça.
 
-- Está numa versão anterior à 10.4.0? Atualize ("tem atualização?"). Antes dela, a saída é trocar a peça ou seguir sem.
+- Está numa versão anterior à 10.16.0, ou apareceu "Esta peça não está disponível para baixar agora"? Atualize ("tem atualização?") e aceite a atualização do banco de mídia que o Claude oferece no fim. O banco foi renovado nessa versão, e as peças antigas não se baixam mais: o projeto passa a usar a nova sozinho.
+- Já atualizou e a peça continua faltando? Som, transição, moldura ou textura: "baixa o banco de mídia completo". Ícone ou trilha: aceitar a parecida ou mandar ao suporte humano, com o nome da peça. Não mande baixar o banco completo por causa de um ícone: ele pode não estar lá.
 - Se o Claude falar em "chave", "token" ou em definir algo no Terminal para baixar a peça, a versão está desatualizada: atualize. Não existe chave para o aluno.
 - Algumas trilhas do catálogo ainda não estão disponíveis para download. Nesse caso, o Claude oferece outra.
 
 ### "O Claude avisou que falta o modelo de recorte" (texto atrás da pessoa)
 
 Quando o vídeo pede texto atrás da pessoa e o modelo de recorte ainda não está no computador, o Claude avisa antes de montar e oferece baixar. São uns 105 MB, uma vez só. Aceite: sem ele, o recorte da pessoa sai pior.
+
+### "Instalei o Blender e o Claude não acha"
+
+Diga ao Claude onde o programa está. No Windows: botão direito no atalho do Blender, **Abrir local do arquivo**, e copie o caminho. O Claude guarda o caminho e não pergunta de novo. Se continuar, mande o print ao suporte humano.
 
 ### As prévias do catálogo do Edit Unleashed ficam cinzas ou pretas
 
@@ -161,11 +182,5 @@ Não tente consertar por conta própria. Mande ao suporte humano o que está na 
 5. O formato e o tamanho do vídeo.
 
 ---
-*v2.0 · terça 17/11/2027 · reescrito para a versão 10.1.4 do produto.*
-*v2.1 · quarta 18/11/2027 · atualizado para a versão 10.2.6 do produto: o editor de vídeo é preparado sempre na instalação, o banco de mídia essencial é baixado por ela, e Meus downloads fica para os pacotes maiores.*
-*v2.2 · quarta 18/11/2027 · entrada nova: o editor diz que uma peça não está instalada (trocar ou seguir sem; não existe chave para o aluno).*
-*v2.3 · quarta 18/11/2027 · versão 10.4.0 do produto: o editor baixa sozinho a peça que falta; aviso do modelo de recorte.*
-*v2.4 · segunda 07/12/2027 · versão 10.14.2 do produto: a pasta de mídia que o Claude não enxerga por causa do bloqueio de leitura fora da pasta aberta. Sessão de suporte, a pedido do Reges.*
-*quarta 02/12/2027 · sessão de suporte · na cópia da fila · entrada nova: o Claude não lê a pasta de mídia (opção blockReadsOutsideWorkingDirectories ligada na configuração geral); texto do aie, ordem do Reges.*
-*quarta 02/12/2027 · sessão de suporte · na cópia da fila · versão 10.14.2: o próprio Claude percebe a trava de leitura ao "confere a instalação" e oferece a saída; a manual fica para versões anteriores (nota do aie).*
-*v2.6 · segunda 07/12/2027 · sessão de suporte · fusão com a cópia publicada (que tinha um texto mais curto da mesma seção); entrada nova: prévias do catálogo do Edit Unleashed cinzas ou pretas (diagnóstico do aie de 06/12).*
+
+*v2.11 · domingo 27/12/2027*

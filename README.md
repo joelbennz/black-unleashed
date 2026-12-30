@@ -2,6 +2,10 @@
 
 Repositorio oficial do produto BLACK UNLEASHED, da Nexacos Intelligence.
 
+## Modelos locais e runtimes
+
+O pacote não inclui pesos de modelos nem um runtime de IA local. `Qwen3-4B Text`, `Qwen3-VL-4B Vision` e `Jumping-Omni-Gemma-4-12B Omni` são componentes locais separados, usados por endpoints confirmados quando disponíveis. Não são modelos próprios ou “abliterados” pelo BLACK UNLEASHED, a licença comercial deles não é confirmada aqui e nenhum deles vem no zip. A instalação, os termos e os custos desses componentes são independentes do pacote.
+
 ## Atualizar (para quem comprou)
 
 Na IA (Claude, Claude Code, OpenBot, agentes.chat ou qualquer outra), diga:

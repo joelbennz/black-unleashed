@@ -18,6 +18,16 @@ import re
 import sys
 from pathlib import Path
 
+
+def _pecas_trocadas():
+    """O módulo ao lado, carregado pelo arquivo: quem importa este aqui não pode ter o sys.path mexido (há dois montar.py)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("pecas_trocadas", Path(__file__).resolve().parent / "pecas_trocadas.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
 PADRAO = "05-Midia"
 
 
@@ -70,7 +80,11 @@ def real(caminho, raiz=None, env=None):
         resto = s[len(PADRAO) + 1:]
         m = midia(raiz, env)
         if resto.startswith("Banco-"):   # banco: mora em <midia>/Bancos/; aceita o lugar antigo (raiz da mídia) se já estiver lá
-            return m / resto if (m / resto).exists() and not (m / "Bancos" / resto).exists() else m / "Bancos" / resto
+            def lugar(r):
+                return m / r if (m / r).exists() and not (m / "Bancos" / r).exists() else m / "Bancos" / r
+            p = lugar(resto)
+            novo = None if p.exists() else _pecas_trocadas().caminho_novo(resto)   # peça que saiu do banco: vale a que entrou no lugar
+            return lugar(novo) if novo else p
         return m / resto
     return _caminho(raiz, s)
 
