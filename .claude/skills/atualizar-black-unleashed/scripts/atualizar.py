@@ -28,9 +28,10 @@ import sys
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path, PurePosixPath
 
 REPO = "joelbennz/black-unleashed"
@@ -39,6 +40,8 @@ RAW = f"https://raw.githubusercontent.com/{REPO}/{RAMO}"
 ZIP = f"https://codeload.github.com/{REPO}/zip/refs/heads/{RAMO}"
 DIAS_ENTRE_CONFERENCIAS = 7
 MANIFESTO = "_Sistema/manifesto.json"
+SERVIDOR = os.environ.get("BLACK_UNLEASHED_SERVIDOR", "https://blackunleashed.nexacosintelligence.com").rstrip("/")
+LICENCA = "licenca.json"
 
 # Pastas e arquivos que sao da pessoa: a atualizacao nunca os toca.
 DO_DONO = (
@@ -194,8 +197,75 @@ def verificar(origem, manifesto):
 
 
 
+def ler_licenca(cofre):
+    try:
+        d = json.loads((cofre / LICENCA).read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) and d.get("email") and d.get("chave") else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def gravar_licenca(cofre, lic):
+    try:
+        (cofre / LICENCA).write_text(
+            json.dumps(lic, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8"
+        )
+    except OSError:
+        pass
+
+
+def data_iso(texto):
+    try:
+        return datetime.fromisoformat(str(texto or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def verificar_licenca(cofre, silencioso=False):
+    """Confere a licenca anual. Devolve (ok, mensagem).
+
+    Com internet: pergunta sempre ao servidor (renovacoes entram na hora).
+    Sem internet: usa a copia local com tolerancia de 14 dias.
+    Sem licenca.json: segue, e avisa no comando manual.
+    """
+    lic = ler_licenca(cofre)
+    if not lic:
+        if not silencioso:
+            print("BLACK UNLEASHED: licenca anual ainda nao ativada neste computador. "
+                  "Ativa na area de membros (/dashboard) com licenca.py ativar.")
+        return True, ""
+    agora = datetime.now().astimezone()
+    online = False
+    try:
+        q = urllib.parse.urlencode({"email": lic["email"], "chave": lic["chave"]})
+        dados = json.loads(fetch(f"{SERVIDOR}/api/licenca?{q}", 20).decode("utf-8"))
+        if dados.get("ok") and isinstance(dados.get("licenca"), dict):
+            lic = dados["licenca"]
+            lic["verificada_em"] = agora.isoformat(timespec="seconds")
+            lic["servidor"] = SERVIDOR
+            gravar_licenca(cofre, lic)
+            online = True
+        elif dados.get("error"):
+            return False, (f"LICENCA EXPIRADA: {dados.get('error')}. "
+                           f"Confirma o e-mail e a chave na area de membros: {SERVIDOR}/dashboard")
+    except Exception:
+        pass  # offline: usa a copia local com tolerancia de 14 dias
+    expira = data_iso(lic.get("expira_em"))
+    if expira is None:
+        return False, "LICENCA EXPIRADA: data de validade invalida. Renova na area de membros."
+    if expira.tzinfo is None:
+        expira = expira.replace(tzinfo=agora.tzinfo)
+    if agora > expira + timedelta(days=(0 if online else 14)) or lic.get("status") == "expirada":
+        return False, (f"LICENCA EXPIRADA em {expira.date().isoformat()}. "
+                       f"Renova em {SERVIDOR}/dashboard e corre licenca.py ativar outra vez.")
+    return True, ""
+
+
 def cmd_atualizar(args, silencioso=False):
     cofre = abrir_cofre(args.cofre)
+    ok_lic, msg_lic = verificar_licenca(cofre, silencioso=silencioso)
+    if not ok_lic:
+        raise Parar(msg_lic)
     local = ler_manifesto_local(cofre)
     remoto = pedir_manifesto_remoto()
     v_local, v_remota = str(local.get("versao") or "0"), str(remoto.get("versao") or "0")
@@ -265,6 +335,11 @@ def cmd_atualizar(args, silencioso=False):
 
 def cmd_auto(args):
     cofre = abrir_cofre(args.cofre)
+    if ler_licenca(cofre):
+        ok_lic, msg_lic = verificar_licenca(cofre, silencioso=True)
+        if not ok_lic:
+            print(f"BLACK UNLEASHED: {msg_lic}")
+            return 2
     estado = ler_estado()
     if not args.forcar:
         try:
@@ -288,6 +363,10 @@ def cmd_auto(args):
 def cmd_aviso(args):
     try:
         cofre = abrir_cofre(args.cofre)
+        ok_lic, msg_lic = verificar_licenca(cofre, silencioso=True)
+        if not ok_lic:
+            print(f"BLACK UNLEASHED: {msg_lic}")
+            return 2
         local = ler_manifesto_local(cofre)
         remoto = pedir_manifesto_remoto()
         v_local, v_remota = str(local.get("versao") or "0"), str(remoto.get("versao") or "0")

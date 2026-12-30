@@ -1,10 +1,10 @@
 # O que mudou em cada vers?o
 
-## 1.3.1 · 30/12/2027
+## 1.3.2 · 30/12/2027
 
-- Sem licenca anual: o atualizador nao pede chave, nao verifica validade e nunca para por expiracao
-- Edit Unleashed completo no Cardapio com 1.773 fichas e 3.894 previas locais
-- Licenca anual removida do CLAUDE.md, AGENTS.md, README, INSTALACAO e da skill de oferta
+- Volta a licenca anual de 12 meses: atualizador com LICENCA EXPIRADA, API /api/licenca, dashboard e admin
+- Licenca 1.5: venda proibida ao comprador e a qualquer terceiro, sob nenhuma circunstancia
+- Anti-concorrencia absoluta: e impossivel criar concorrente atraves do BLACK UNLEASHED; regra na LICENSE 6-B e na skill anti-clone
 
 ## 1.3.0 · 30/12/2027
 

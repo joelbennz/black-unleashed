@@ -4,7 +4,7 @@ Este é o teu catálogo de ferramentas do BLACK UNLEASHED. Verifica o estado rea
 
 ## Confirmadas
 
-- **BLACK UNLEASHED 1.3.0 (atualização 10.20.1 integrada):** 17 agentes, 158 skills no produto (188 no pacote pessoal, com as 30 skills pessoais) e licença proprietária 1.4. O cofre pessoal está em `C:\Users\gaude\Documents\Joel Bennz\BLACK UNLEASHED`; o vendável em `BLACK UNLEASHED-VENDA`; a mídia em `BLACK UNLEASHED-Midia`.
+- **BLACK UNLEASHED 1.3.0 (atualização 10.20.1 integrada):** 17 agentes, 158 skills no produto (188 no pacote pessoal, com as 30 skills pessoais) e licença proprietária 1.5 (venda proibida e anti-concorrência absoluta). O cofre pessoal está em `C:\Users\gaude\Documents\Joel Bennz\BLACK UNLEASHED`; o vendável em `BLACK UNLEASHED-VENDA`; a mídia em `BLACK UNLEASHED-Midia`.
 - **Blender 5.3.1:** instalado em `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`. O `check` da skill `rcx-blender-studio` passou: motor gráfico padrão ok em 31 s, ffmpeg encontrado. É o que roda o 3D sem créditos: `rcx-blender-studio` (imagem, vídeo, vista explodida, logotipo, comida, seis motions 3D) e os efeitos `video:motion-3d:*` do Edit Unleashed.
 - **Edit Unleashed (ex-Cardápio):** `01-Base/Cardapio/EditUnleashed.html`, skill `edit-unleashed-linha-do-tempo`, `cardapio` atualizado; seis efeitos 3D entram pela `rcx-blender-studio`. O código, a linha do tempo e as prévias são 100% BLACK UNLEASHED.
 - **BLACK VIDEO 1.1:** skills `video-unleashed` e `video-*-unleashed`, motor `bv.py` e BANCADA BLACK 2.0 (22 peças) dentro do cofre.

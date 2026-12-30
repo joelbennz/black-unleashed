@@ -1,6 +1,6 @@
 # Instalacao · BLACK UNLEASHED nas plataformas documentadas
 
-O BLACK UNLEASHED e um cofre Obsidian completo: 17 agentes, 158 skills, base de copy, Edit Unleashed e o Modo Abliterado. A instalacao local parte do zip e nao exige operar GitHub ou git. Atualizacao e recursos externos podem exigir internet, area de membros, credenciais e ferramentas da plataforma escolhida.
+O BLACK UNLEASHED e um cofre Obsidian completo: 17 agentes, 158 skills, base de copy, Edit Unleashed e o Modo Abliterado. A instalacao local parte do zip e nao exige operar GitHub ou git. Ativacao de licenca, atualizacao e recursos externos podem exigir internet, area de membros, credenciais e ferramentas da plataforma escolhida.
 
 ## 3D no computador (Blender 5)
 
@@ -15,9 +15,15 @@ O zip não inclui pesos de modelos nem um runtime de IA local. `Qwen3-4B Text`, 
 - Mac: duplo clique no zip.
 - Fica com a pasta `BLACK UNLEASHED` dentro de `Documentos` (ou onde preferires). O zip original nao precisa de ser apagado.
 
-## Passo 1.5 · Nada para ativar
+## Passo 1.5 · Ativar a licenca anual (12 meses)
 
-O BLACK UNLEASHED nao tem licenca anual, chave de ativacao nem expiracao. Nao precisas de fazer nada nesta etapa: o produto funciona assim que o zip e extraido e o atualizador nunca para por validade.
+Cada compra paga vale 12 meses e recebe atualizacoes durante esse periodo. Abre a area de membros (`https://blackunleashed.nexacosintelligence.com/dashboard`), copia o comando que la aparece e corre-o no terminal, na raiz da pasta `BLACK UNLEASHED`:
+
+```
+python .claude/skills/atualizar-black-unleashed/scripts/licenca.py ativar --email o-teu@email.com --chave BU-XXXX-XXXX-XXXX
+```
+
+No Mac usa `python3`. O comando grava `licenca.json` na raiz do cofre. A partir dai, a atualizacao semanal confere a licenca sozinha: se tiver expirado, o produto avisa `LICENCA EXPIRADA` e para ate renovares. Renovacoes antes do fim somam 12 meses a data atual. Sem internet, a licenca local vale mais 14 dias. O plano LIGHT nao tem licenca anual.
 
 ## Passo 2 · Escolher a plataforma
 ### Claude / Claude Code (desktop)

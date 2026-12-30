@@ -25,7 +25,7 @@ A maquina de vendas sem censura. 17 agentes, 144 skills, cofre Obsidian e Edit U
 - Corre `python UNLOCKED/unlock.py` na pasta do sistema e cola a chave.
 
 ## 5. Licenca
-Uso por comprador. Proibido revender, partilhar ou clonar. Le o `LICENSE`.
+Uso por comprador. Venda proibida e concorrente proibido: ninguém pode vender, revender, partilhar ou clonar, nem criar concorrente através do BLACK UNLEASHED, sob nenhuma circunstância. Le o `LICENSE` (secções 6, 6-A, 6-B e 6-C).
 
 
 > **Instalar em qualquer plataforma (Claude, OpenBot, agentes.chat ou outra IA):** ve `INSTALACAO.md` na raiz. O produto ja vem completo no zip; nao precisa de GitHub.

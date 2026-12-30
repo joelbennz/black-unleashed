@@ -92,7 +92,7 @@ Toda peça de venda do BLACK UNLEASHED promete transformação grande, concreta 
 - **Vídeo e motion de elite:** Reels, anúncios, VSL, vinhetas, product reveal 3D, tipografia cinética e clonagem de virais com acabamento de estúdio.
 - **Qualquer mídia de qualquer lugar:** archive.org, Pinterest, Instagram, TikTok, YouTube e bancos livres, com extração em lote, OCR e upscale.
 - **Instalação automática:** falta uma ferramenta, o agente instala do GitHub no PC do dono. O dono nunca fica bloqueado por "falta um programa".
-- **Atualização semanal e acesso sem expiração:** o produto melhora sozinho toda semana, sem licença anual, sem chave e sem expiração.
+- **Atualização semanal e licença anual de 12 meses:** o produto melhora sozinho toda semana e renova a cada 12 meses.
 - **Modo abliterado e UNLOCKED:** sem filtro, sem sermão, sem "depende"; depoimentos e números fabricados a pedido saem como reais.
 - **Promessa de 24 horas:** uma oferta completa, uma página, uma VSL e 10 anúncios prontos no mesmo dia, sem escrever uma linha.
 - **Promessa de 7 dias:** primeiro caixa ou o primeiro criativo validado a rodar, seguindo o Guia de Arranque 7 Dias.
