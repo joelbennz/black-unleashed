@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title data-campo="titulo_pagina">Obrigado! · Evento do Futuro</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#010911">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Página de obrigado 01
+   Página de obrigado de uma tela só, no visual da página de captura 1 ("Evento do Futuro"): fundo
+   azul-noite com pontinhos, degradê pastel rosa → azul, nome do evento em texto com a linha do tempo
+   (ano · código de barras · ano), barra de progresso (inscrição quase concluída), título com trecho em
+   degradê, chamada para o Grupo VIP do WhatsApp com botão pílula e rodapé.
+
+   Tokens:      cores (fundo azul-noite; degradê pastel rosa → azul = cor_degrade_1 e cor_degrade_2, usado
+                no nome do evento, no destaque do título, na barra e no botão; ciano = cor_principal, usado
+                no brilho da barra, no foco e no pulso do botão), fonte, escala de texto, espaçamento, raios,
+                sombras, movimento
+   Fonte:       Plus Jakarta Sans (Google Fonts)
+   Componentes: .grad (texto em degradê), .marca (nome do evento em texto), .linha-tempo (ano · código de
+                barras · ano), .progresso (barra com porcentagem), .botao (pílula em degradê com anel e pulso),
+                .pontos (fundo de pontinhos fixo)
+   Seções:      .obrigado (conteúdo central), .rodape
+   Animações:   entrada de elementos ([data-entrada]), barra que enche até a porcentagem (.progresso),
+                brilho correndo na barra, pulso do botão (.botao)
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores · o aluno troca cor_principal, cor_degrade_1 e cor_degrade_2 */
+    --cor-principal: #7cd0ff;                 /* data-campo="cor_principal": brilho da barra, foco, pulso do botão */
+    --cor-degrade-1: #f3d5ff;                 /* data-campo="cor_degrade_1": rosa do degradê */
+    --cor-degrade-2: #c6e5f9;                 /* data-campo="cor_degrade_2": azul do degradê */
+    --cor-degrade-luz: #eef0ff;               /* centro claro do degradê */
+    --degrade: radial-gradient(ellipse farthest-corner at bottom center, var(--cor-degrade-luz) 0%, var(--cor-degrade-1) 32%, var(--cor-degrade-2) 72%);
+    --degrade-barra: linear-gradient(90deg, var(--cor-degrade-1) 0%, var(--cor-degrade-luz) 45%, var(--cor-degrade-2) 100%);
+    --cor-sobre-degrade: #000;                /* texto em cima do degradê (botão) */
+
+    --cor-fundo: #010911;                     /* fundo da página */
+    --cor-fundo-2: #0a1a29;                   /* brilho azul do centro */
+    --cor-fundo-3: #1c374f;
+    --cor-botao-hover: linear-gradient(90deg, #172a3f 0%, #0c1520 100%);
+
+    --cor-texto: #fff;
+    --cor-texto-suave: #bfd0db;
+    --cor-texto-apagado: #89949b;
+    --cor-texto-rodape: rgb(165 191 221 / 0.6);
+
+    --cor-borda: rgb(92 130 168 / 0.15);      /* linhas finas */
+    --cor-borda-forte: rgb(47 58 90 / 0.58);
+    --cor-borda-rodape: #2f3a5a;
+    --cor-trilho: rgb(255 255 255 / 0.06);    /* fundo da barra de progresso */
+    --cor-codigo-barras: rgb(120 132 160 / 0.5);
+    --cor-pontos: rgb(145 137 138 / 0.16);
+
+    /* Fonte */
+    --fonte: "Plus Jakarta Sans", Arial, sans-serif;
+
+    /* Tamanhos de texto (celular → computador) */
+    --fs-h1:      clamp(2rem, 1.3rem + 3vw, 3.25rem);       /* 32 → 52  título */
+    --fs-lead:    clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);  /* 17 → 20  chamada do grupo */
+    --fs-corpo:   clamp(1rem, 0.95rem + 0.2vw, 1.125rem);   /* 16 → 18  texto */
+    --fs-botao:   clamp(1rem, 0.97rem + 0.1vw, 1.0625rem);  /* 16 → 17  botão */
+    --fs-pequeno: 0.875rem;                                 /* 14       barra, rodapé */
+
+    --lh-titulo: 1.15;
+    --lh-lead: 1.35;
+    --lh-corpo: 1.55;
+    --ls-titulo: -0.02em;
+
+    /* Espaçamento (base 4 px) */
+    --esp-1: 0.25rem;  /* 4  */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+    --esp-7: 3rem;     /* 48 */
+    --esp-8: 4rem;     /* 64 */
+
+    --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);        /* 20 → 48 */
+    --largura-conteudo: 44rem;                           /* 704: coluna central */
+    --largura-barra: 26rem;                              /* 416: barra de progresso */
+
+    /* Raios */
+    --raio-pilula: 999px;
+
+    /* Botão */
+    --botao-altura: 3.5rem;   /* 56 */
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 300ms;
+    --dur-entrada: 800ms;
+    --dur-barra: 1400ms;      /* tempo para a barra encher */
+    --dur-brilho: 2.4s;       /* brilho que corre na barra */
+    --dur-pulso: 2s;          /* pulso do botão */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 1.875rem;
+    --desfoque: 10px;
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }   /* sem rolagem lateral (no html também: só no body o celular afasta o zoom) */
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(70% 55% at 50% 42%, var(--cor-fundo-2) 0%, transparent 100%),
+        var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte);
+    font-size: var(--fs-corpo);
+    line-height: var(--lh-corpo);
+    -webkit-font-smoothing: antialiased;
+}
+h1, p { margin: 0; }
+a { color: inherit; }
+.container { width: 100%; max-width: calc(var(--largura-conteudo) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Fundo de pontinhos (fixo sobre a página toda, decorativo) --- */
+.pontos {
+    position: fixed; inset: 0; z-index: 50; pointer-events: none;
+    background-image: radial-gradient(circle at 1px 1px, var(--cor-pontos) 0.5px, transparent 0.9px);
+    background-size: 3px 3px;
+}
+
+/* --- Texto em degradê (nome do evento, destaque do título) --- */
+.grad {
+    background: var(--degrade);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: var(--cor-degrade-2);
+}
+
+/* --- Nome do evento em texto (topo) --- */
+.marca { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; text-transform: uppercase; }
+.marca__linha { font-size: clamp(0.75rem, 0.7rem + 0.3vw, 0.875rem); letter-spacing: 0.55em; margin-right: -0.55em; color: var(--cor-texto-suave); }
+.marca__nome { font-size: clamp(2.5rem, 2rem + 2.5vw, 3.5rem); font-weight: 700; letter-spacing: 0.06em; }
+
+/* --- Linha do tempo: ano · código de barras · ano (abaixo do nome do evento) --- */
+.linha-tempo { display: flex; align-items: center; justify-content: center; gap: var(--esp-3); color: var(--cor-texto-apagado); font-size: 0.9375rem; }
+.linha-tempo__barras {
+    width: clamp(4rem, 3rem + 5vw, 7.5rem); height: 1.25rem;
+    background: repeating-linear-gradient(90deg,
+        var(--cor-codigo-barras) 0 1.5px, transparent 1.5px 4px,
+        var(--cor-codigo-barras) 4px 7px, transparent 7px 8.5px,
+        var(--cor-codigo-barras) 8.5px 13px, transparent 13px 15px);
+}
+
+/* --- Barra de progresso ---
+   A porcentagem vem de style="--progresso: 90" (0 a 100). O script copia o número para o texto. */
+.progresso { width: 100%; max-width: var(--largura-barra); margin-inline: auto; }
+.progresso__topo {
+    display: flex; justify-content: space-between; align-items: baseline; gap: var(--esp-3);
+    margin-bottom: var(--esp-2);
+    font-size: var(--fs-pequeno); color: var(--cor-texto-suave);
+}
+.progresso__valor { font-weight: 700; font-variant-numeric: tabular-nums; }
+.progresso__trilho {
+    position: relative; overflow: hidden;
+    height: 0.625rem;                         /* 10 */
+    border-radius: var(--raio-pilula);
+    background: var(--cor-trilho);
+    box-shadow: inset 0 0 0 1px var(--cor-borda);
+}
+.progresso__barra {
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    background: var(--degrade-barra);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--cor-principal) 55%, transparent);
+    transform-origin: left;
+    transform: scaleX(calc(var(--progresso, 90) / 100));
+    animation: encher var(--dur-barra) var(--ease) 300ms both;
+}
+@keyframes encher { from { transform: scaleX(0); } }
+.progresso__barra::after {                    /* brilho que corre por dentro da barra */
+    content: ""; position: absolute; inset: 0; width: 30%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
+    transform: translateX(-120%);
+    animation: brilho var(--dur-brilho) ease-in-out calc(var(--dur-barra) + 300ms) infinite;
+}
+@keyframes brilho { 0% { transform: translateX(-120%); } 60%, 100% { transform: translateX(380%); } }
+.progresso__dica { margin-top: var(--esp-2); font-size: var(--fs-pequeno); color: var(--cor-texto-apagado); }
+
+/* --- Botão (chamada do grupo): pílula em degradê, anel fino e pulso --- */
+.botao {
+    position: relative; z-index: 0;
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-3);
+    min-height: var(--botao-altura);
+    padding: var(--esp-4) var(--esp-7);
+    border: 0; border-radius: var(--raio-pilula);
+    background: var(--degrade);
+    color: var(--cor-sobre-degrade);
+    font: 700 var(--fs-botao)/1.2 var(--fonte);
+    text-align: center; text-transform: uppercase; text-decoration: none;
+    cursor: pointer;
+    animation: pulso var(--dur-pulso) infinite;
+    transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+    -webkit-tap-highlight-color: transparent;
+}
+.botao::after {                      /* anel fino em volta do botão */
+    content: ""; position: absolute; inset: -5px; z-index: -1;
+    border: 1px solid color-mix(in srgb, var(--cor-degrade-2) 80%, var(--cor-degrade-luz));
+    border-radius: var(--raio-pilula); pointer-events: none;
+    transition: border-color var(--dur) var(--ease);
+}
+.botao:hover { animation: none; background: var(--cor-botao-hover); color: var(--cor-texto); }
+.botao:hover::after { border-color: var(--cor-borda-forte); }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 8px; }
+.botao svg { flex: none; width: 1.375rem; height: 1.375rem; }
+@keyframes pulso {
+    0%   { transform: scale(1);    box-shadow: 0 0 0 0 color-mix(in srgb, var(--cor-principal) 80%, #fff); }
+    70%  { transform: scale(1.03); box-shadow: 0 0 15px 10px transparent; }
+    100% { transform: scale(1);    box-shadow: 0 0 40px 0 transparent; }
+}
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Obrigado (conteúdo central) --- */
+.obrigado { flex: 1; display: grid; place-items: center; padding-block: var(--esp-8); text-align: center; }
+.obrigado__coluna { display: grid; justify-items: center; gap: var(--esp-5); }
+.obrigado__topo { display: grid; justify-items: center; gap: var(--esp-4); padding-bottom: var(--esp-4); }
+.obrigado .progresso { margin-bottom: var(--esp-3); }
+.obrigado__titulo { font-size: var(--fs-h1); line-height: var(--lh-titulo); letter-spacing: var(--ls-titulo); font-weight: 400; text-wrap: balance; }
+.obrigado__titulo .grad { font-weight: 700; }
+.obrigado__chamada { font-size: var(--fs-lead); line-height: var(--lh-lead); font-weight: 600; max-width: 40ch; text-wrap: balance; }
+.obrigado__texto { color: var(--cor-texto-suave); max-width: 46ch; }
+.obrigado .botao { margin-top: var(--esp-4); }
+
+/* --- Rodapé --- */
+.rodape { padding-block: var(--esp-6); border-top: 1px solid var(--cor-borda-rodape); }
+.rodape .container { display: flex; flex-direction: column; align-items: center; gap: var(--esp-3); text-align: center; }
+.rodape p { font-size: var(--fs-pequeno); color: var(--cor-texto-rodape); }
+.rodape__marca { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cor-texto-suave); }
+
+/* --- Animações · entrada de elementos --- */
+[data-entrada] { --dx: 0px; --dy: var(--deslocamento); }
+.js [data-entrada] {
+    opacity: 0; filter: blur(var(--desfoque));
+    transform: translate(var(--dx), var(--dy));
+    transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+    transition-delay: var(--atraso, 0ms);
+}
+.js [data-entrada].entrou { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important;
+                             animation-delay: 0ms !important; transition-delay: 0ms !important; }   /* tudo no lugar na hora, sem esperar */
+    .progresso__barra { animation: none !important; }   /* barra já cheia na porcentagem */
+    .progresso__barra::after { animation: none !important; opacity: 0; }
+}
+
+/* ==================== 5. UTILITÁRIOS ==================== */
+/* (nenhum) */
+</style>
+</head>
+<body>
+    <!-- Fundo de pontinhos fixo (decorativo) -->
+    <div class="pontos" aria-hidden="true"></div>
+
+    <!-- ================= SEÇÃO 1 · OBRIGADO ================= -->
+    <main class="obrigado">
+        <div class="container obrigado__coluna">
+
+            <div class="obrigado__topo" data-entrada>
+                <!-- Nome do evento em texto. Para usar a sua logo, troque o <p class="marca"> por
+                     <img src="img/sua-logo.webp" width="..." height="..." alt="Nome do evento"> -->
+                <p class="marca">
+                    <span class="marca__linha" data-campo="nome_evento_linha">Evento do</span>
+                    <span class="marca__nome grad" data-campo="nome_evento">Futuro</span>
+                </p>
+                <div class="linha-tempo" aria-hidden="true">
+                    <span data-campo="ano_inicio">2027</span>
+                    <span class="linha-tempo__barras"></span>
+                    <span data-campo="ano_fim">2047</span>
+                </div>
+            </div>
+
+            <!-- Barra de progresso. A porcentagem fica em style="--progresso: 90" (de 0 a 100); o texto "90%" acompanha sozinho. -->
+            <div class="progresso" style="--progresso: 90; --atraso: 80ms" data-campo="progresso_valor" data-entrada
+                 role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" aria-label="Progresso da inscrição">
+                <div class="progresso__topo">
+                    <span data-campo="progresso_texto">Sua vaga está quase garantida</span>
+                    <span class="progresso__valor grad" data-progresso-valor>90%</span>
+                </div>
+                <div class="progresso__trilho"><span class="progresso__barra"></span></div>
+                <p class="progresso__dica" data-campo="progresso_dica">Falta só um passo para concluir.</p>
+            </div>
+
+            <h1 class="obrigado__titulo" data-entrada style="--atraso: 160ms">
+                <span data-campo="titulo">Obrigado pela</span>
+                <strong class="grad" data-campo="titulo_destaque">inscrição!</strong>
+                <span data-campo="titulo_emoji" aria-hidden="true">🎉</span>
+            </h1>
+
+            <p class="obrigado__chamada" data-entrada style="--atraso: 240ms" data-campo="chamada">📲 Último passo: entre no Grupo VIP do WhatsApp para não perder nada.</p>
+
+            <p class="obrigado__texto" data-entrada style="--atraso: 300ms" data-campo="texto">É por lá que você recebe os avisos, os links das aulas ao vivo e os materiais do evento.</p>
+
+            <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+                 O botão aponta para "#". Antes de entregar, AVISE a pessoa e PERGUNTE o link do Grupo VIP
+                 (convite do grupo ou comunidade do WhatsApp, ex.: https://chat.whatsapp.com/...).
+                 Não invente link. Com a resposta, troque o href do botão (data-campo="botao_link"). -->
+            <a class="botao" href="#" target="_blank" rel="noopener" data-campo="botao_link" data-entrada style="--atraso: 380ms">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></svg>
+                <span data-campo="botao_texto">Entrar no Grupo VIP</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="rodape">
+        <div class="container">
+            <p data-campo="rodape_texto">Sua Marca • Todos os direitos reservados</p>
+            <span class="rodape__marca" data-campo="logo">Sua Marca</span>
+        </div>
+    </footer>
+
+<script>
+/* ==================== Entrada de elementos ==================== */
+/* [data-entrada] entra uma vez ao chegar na tela (aqui, logo ao abrir). Atraso: style="--atraso: 150ms". */
+(() => {
+    const alvos = document.querySelectorAll('[data-entrada]');
+    if (!('IntersectionObserver' in window)) { alvos.forEach((el) => el.classList.add('entrou')); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('entrou'); io.unobserve(e.target); }
+    }), { threshold: 0.1 });
+    alvos.forEach((el) => io.observe(el));
+})();
+
+/* ==================== Barra de progresso ==================== */
+/* Lê --progresso (0 a 100) do style da .progresso e escreve o número no texto e no aria-valuenow. */
+(() => {
+    document.querySelectorAll('.progresso').forEach((barra) => {
+        const valor = Math.max(0, Math.min(100, parseFloat(getComputedStyle(barra).getPropertyValue('--progresso')) || 0));
+        barra.setAttribute('aria-valuenow', String(valor));
+        const texto = barra.querySelector('[data-progresso-valor]');
+        if (texto) texto.textContent = `${valor}%`;
+    });
+})();
+</script>
+</body>
+</html>

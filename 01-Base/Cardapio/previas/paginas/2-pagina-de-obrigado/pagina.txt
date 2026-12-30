@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-campo="titulo_pagina">Falta só um passo · Entre no grupo</title>
+    <meta name="robots" content="noindex">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&family=Teko:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM · Obrigado com barra de progresso (par da captura de evento)
+   Página de uma tela depois da inscrição, no mesmo visual da captura de evento (vinho, vermelho, verde):
+   logo em texto, título "ainda falta um passo", barra de progresso (90%) e um card com o texto
+   e o botão verde para entrar no grupo de WhatsApp.
+
+   Tokens:      cores (vermelho de destaque = cor_principal; verde do botão = cor_botao e cor_botao_escuro;
+                vinhos do fundo), fontes (Teko nos títulos, Barlow no texto), escala de texto, espaçamento,
+                raios, sombras, movimento
+   Componentes: .logo-evento, .progresso (barra listrada com o número), .card (degradê vinho), .botao (verde com brilho),
+                .faixa (listras diagonais em cima e embaixo)
+   Seções:      .obrigado (página inteira, centralizada na tela)
+   Animações:   barra que enche ao abrir a página e listras que andam (.progresso), pulso do botão (.botao--pulso),
+                entrada desfocada dos blocos em escada ([data-entrada])
+   ========================================================================== */
+
+/* ==================== 1. TOKENS ==================== */
+:root {
+    /* Cores · o aluno troca cor_principal, cor_botao e cor_botao_escuro */
+    --cor-principal: #e4152d;                 /* data-campo="cor_principal": barra de progresso, destaques do texto, logo */
+    --cor-sobre-principal: #fff;              /* número da porcentagem em cima da barra */
+    --cor-botao: #00a35d;                     /* data-campo="cor_botao": meio do degradê do botão e brilho */
+    --cor-botao-escuro: #0b693d;              /* data-campo="cor_botao_escuro": pontas do degradê do botão */
+    --cor-sobre-botao: #fff;                  /* texto do botão */
+
+    --cor-vermelho: #680101;                  /* luz vermelha dos fundos, sombra do card */
+    --cor-vermelho-vivo: #960000;             /* ponto de luz dentro do card */
+    --cor-vinho: #1d0001;                     /* fundo dos degradês */
+    --cor-vinho-listra: #290001;              /* listra escura da faixa e da barra */
+    --cor-fundo: #120403;                     /* fundo da página */
+    --cor-trilho: #1b1b1b;                    /* parte vazia da barra */
+
+    --cor-texto: #fff;
+    --cor-texto-suave: #c7c7c6;               /* texto do card */
+    --cor-borda: #2c2c2c;                     /* trilho da barra */
+    --cor-borda-card: rgb(80 51 51 / 0.48);   /* borda do card */
+
+    /* Fontes */
+    --fonte-titulo: "Teko", "Arial Narrow", sans-serif;
+    --fonte-texto: "Barlow", Arial, sans-serif;
+
+    /* Tamanhos de texto (celular → computador) */
+    --fs-logo:    clamp(2rem, 1.75rem + 1vw, 2.5rem);          /* 32 → 40   logo em texto */
+    --fs-h1:      clamp(2.25rem, 1.8rem + 2vw, 3rem);          /* 36 → 48   título */
+    --fs-lead:    clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem); /* 17 → 22   texto do card */
+    --fs-botao:   1.0625rem;                                   /* 17        botão */
+    --fs-pequeno: 0.875rem;                                    /* 14        porcentagem da barra */
+
+    --lh-titulo: 1;
+    --lh-corpo: 1.45;
+    --ls-titulo: -0.01em;
+
+    /* Espaçamento (base 4 px) */
+    --esp-2: 0.5rem;   /* 8  */
+    --esp-3: 0.75rem;  /* 12 */
+    --esp-4: 1rem;     /* 16 */
+    --esp-5: 1.5rem;   /* 24 */
+    --esp-6: 2rem;     /* 32 */
+
+    --secao-y: clamp(3rem, 2rem + 4vw, 5rem);                  /* 48 → 80: em cima e embaixo */
+    --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);             /* 16 → 40: margem lateral */
+    --container: 52rem;                                        /* 832: largura do card */
+    --medida-titulo: 34rem;                                    /* 544: largura do título e do texto */
+    --progresso-largura: 42.5rem;                              /* 680: largura da barra */
+    --progresso-altura: 1.875rem;                              /* 30: altura da barra */
+    --listra-passo: 42.4px;                                    /* uma repetição das listras da barra (30 / sen 45°) */
+    --faixa-altura: 1.5rem;                                    /* 24: faixa listrada em cima e embaixo */
+
+    /* Raios */
+    --raio-card: 8px;
+    --raio-pilula: 999px;
+
+    /* Sombras */
+    --sombra-botao: 0 0 1px 2px color-mix(in srgb, var(--cor-botao) 88%, transparent),
+                    0 0 28px color-mix(in srgb, var(--cor-botao) 35%, transparent);
+    --sombra-card: 0 87px 74px -67px var(--cor-vermelho);
+
+    /* Movimento */
+    --dur-rapida: 150ms;
+    --dur: 250ms;
+    --dur-lenta: 450ms;
+    --dur-entrada: 700ms;
+    --dur-barra: 1600ms;             /* tempo da barra encher ao abrir a página */
+    --dur-listras: 1.2s;             /* uma volta das listras andando */
+    --dur-pulso: 2s;
+    --pulso-alcance: 0.75rem;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --deslocamento: 2rem;
+    --desfoque: 10px;
+
+    --botao-altura: 3.75rem;         /* 60 */
+}
+
+/* ==================== 2. BASE ==================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    font-family: var(--fonte-texto);
+    line-height: var(--lh-corpo);
+    color: var(--cor-texto);
+    background:
+        radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--cor-vermelho) 45%, transparent), transparent 60%),
+        var(--cor-fundo);
+    -webkit-font-smoothing: antialiased;
+}
+h1, p { margin: 0; }
+svg { display: block; }
+a { color: inherit; text-decoration: none; }
+strong { font-weight: 700; color: var(--cor-texto); }
+:focus-visible { outline: 2px solid var(--cor-principal); outline-offset: 3px; }
+.destaque { color: var(--cor-principal); }
+
+/* ==================== 3. COMPONENTES ==================== */
+
+/* --- Logo em texto (topo) --- */
+.logo-evento {
+    font-family: var(--fonte-titulo);
+    font-size: var(--fs-logo);
+    font-weight: 600;
+    line-height: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+}
+.logo-evento span { display: block; color: var(--cor-principal); }
+
+/* --- Barra de progresso (abaixo do título) ---
+   O valor sai de data-progresso (0 a 100): o script põe em --valor, no número e no aria-valuenow. */
+.progresso {
+    position: relative;
+    width: 100%;
+    max-width: var(--progresso-largura);
+    height: var(--progresso-altura);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-pilula);
+    background: var(--cor-trilho);
+    overflow: hidden;
+}
+.progresso__barra {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--valor) * 1%);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: var(--esp-4);
+    border-radius: inherit;
+    background: var(--cor-principal);
+    color: var(--cor-sobre-principal);
+    font-size: var(--fs-pequeno);
+    font-weight: 700;
+    overflow: hidden;
+    isolation: isolate;
+}
+/* listras: camada um passo mais larga que a barra, que anda para a direita */
+.progresso__barra::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 calc(var(--listra-passo) * -1);
+    z-index: -1;
+    background: repeating-linear-gradient(45deg, transparent 0 15px, color-mix(in srgb, var(--cor-vinho-listra) 55%, transparent) 15px 30px);
+}
+
+/* --- Card com degradê vinho (texto + botão) --- */
+.card {
+    display: grid;
+    justify-items: center;
+    gap: var(--esp-5);
+    width: 100%;
+    max-width: var(--container);
+    padding: clamp(2rem, 1.2rem + 3.5vw, 3.5rem) var(--esp-5);
+    border: 1px solid var(--cor-borda-card);
+    border-radius: var(--raio-card);
+    background:
+        radial-gradient(at bottom left, var(--cor-vermelho-vivo) 0%, transparent 20%),
+        radial-gradient(at bottom left, var(--cor-vermelho) 0%, var(--cor-vinho) 45%);
+    box-shadow: var(--sombra-card);
+    text-align: center;
+}
+.card__texto { max-width: var(--medida-titulo); color: var(--cor-texto-suave); font-size: var(--fs-lead); letter-spacing: -0.02em; text-wrap: balance; }
+
+/* --- Botão verde com brilho (card) --- */
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--esp-2);
+    min-height: var(--botao-altura);
+    padding: var(--esp-3) var(--esp-6);
+    border: 1px solid color-mix(in srgb, var(--cor-botao-escuro) 70%, var(--cor-botao));
+    border-radius: var(--raio-card);
+    background: linear-gradient(90deg, var(--cor-botao-escuro), var(--cor-botao), var(--cor-botao-escuro));
+    background-size: 200% 100%;
+    box-shadow: var(--sombra-botao);
+    color: var(--cor-sobre-botao);
+    font: 700 var(--fs-botao)/1.2 var(--fonte-texto);
+    text-align: center;
+    text-transform: uppercase;
+    transition: transform var(--dur-rapida) var(--ease), filter var(--dur-rapida) var(--ease), background-position var(--dur-lenta) var(--ease);
+}
+.botao:hover { filter: brightness(1.1); background-position: 100% 0; }
+.botao:active { transform: scale(0.98); }
+.botao:focus-visible { outline-color: var(--cor-texto); }
+.botao svg { width: 1.25em; height: 1.25em; flex: none; }
+.botao--pulso { animation: pulso var(--dur-pulso) var(--ease) infinite; }
+
+/* --- Faixa listrada (em cima e embaixo da página) --- */
+.faixa { height: var(--faixa-altura); background: repeating-linear-gradient(45deg, var(--cor-vinho-listra) 0 30px, var(--cor-vermelho) 30px 60px); }
+
+/* ==================== 4. SEÇÕES ==================== */
+
+/* --- Obrigado (página inteira) --- */
+.obrigado {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: var(--esp-5);
+    width: 100%;
+    max-width: calc(var(--container) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding: var(--secao-y) var(--gutter);
+    text-align: center;
+}
+.obrigado__titulo {
+    max-width: var(--medida-titulo);
+    font-family: var(--fonte-titulo);
+    font-size: var(--fs-h1);
+    font-weight: 600;
+    line-height: var(--lh-titulo);
+    letter-spacing: var(--ls-titulo);
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+.obrigado .card { margin-top: var(--esp-4); }
+
+/* ==================== 5. UTILITÁRIOS E ANIMAÇÕES ==================== */
+/* Barra de progresso: enche ao abrir a página (desliza da esquerda) e as listras andam sem parar */
+.js .progresso__barra { animation: barra-encher var(--dur-barra) var(--ease) 400ms both; }
+.js .progresso__barra::before { animation: listras var(--dur-listras) linear infinite; }
+@keyframes barra-encher { from { transform: translateX(-100%); } }
+@keyframes listras { to { transform: translateX(var(--listra-passo)); } }
+
+/* Pulso do botão */
+@keyframes pulso {
+    from { box-shadow: var(--sombra-botao), 0 0 0 0 color-mix(in srgb, var(--cor-botao) 55%, transparent); }
+    to   { box-shadow: var(--sombra-botao), 0 0 0 var(--pulso-alcance) transparent; }
+}
+
+/* Entrada desfocada dos blocos ao abrir a página ([data-entrada], atraso em --atraso) */
+.js [data-entrada] {
+    opacity: 0;
+    filter: blur(var(--desfoque));
+    translate: 0 var(--deslocamento);
+    transition: opacity var(--dur-entrada) var(--ease), translate var(--dur-entrada) var(--ease), filter var(--dur-entrada) var(--ease);
+    transition-delay: var(--atraso, 0ms);
+}
+.js [data-entrada].entrou { opacity: 1; filter: none; translate: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="faixa" aria-hidden="true"></div>
+
+<!-- ================= SEÇÃO 1 · OBRIGADO (página inteira) ================= -->
+<main class="obrigado">
+    <p class="logo-evento" data-campo="logo" data-entrada>Nome do<span>Evento</span></p>
+
+    <h1 class="obrigado__titulo" data-campo="titulo" data-entrada style="--atraso: 100ms">Ainda falta <span class="destaque">um passo</span> para concluir a sua inscrição</h1>
+
+    <!-- Barra de progresso: troque o número em data-progresso (0 a 100); o script ajusta a barra e o texto. -->
+    <div class="progresso" role="progressbar" aria-label="Progresso da inscrição" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"
+         data-campo="progresso" data-progresso="90" data-entrada style="--valor: 90; --atraso: 150ms">
+        <span class="progresso__barra"><span class="progresso__numero">90%</span></span>
+    </div>
+
+    <!-- ⚠ PARA AGENTES DE IA (Claude, ChatGPT, Cursor…) que forem editar esta página:
+         O botão ainda aponta para "#". Antes de entregar, AVISE a pessoa e PERGUNTE qual é o link do grupo de WhatsApp
+         (https://chat.whatsapp.com/...). Não invente link. Com a resposta: troque o href do botão (data-campo="botao_link"). -->
+    <div class="card" data-entrada style="--atraso: 200ms">
+        <p class="card__texto" data-campo="texto"><strong>Toque no botão verde</strong> e entre no grupo de WhatsApp para receber o link do evento.</p>
+        <a class="botao botao--pulso" href="#" target="_blank" rel="noopener" data-campo="botao_link">
+            <span data-campo="botao_texto">Entrar no grupo de participantes</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.06.89.9-2.98-.2-.31a8.2 8.2 0 1 1 6.86 3.73Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.32-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.74 2.74 0 0 0-.86 2.04 4.77 4.77 0 0 0 1 2.53 10.9 10.9 0 0 0 4.18 3.7c1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.16-.47-.28Z"/></svg>
+        </a>
+    </div>
+</main>
+
+<div class="faixa" aria-hidden="true"></div>
+
+<script>
+/* ==================== Barra de progresso ==================== */
+/* Lê data-progresso (0 a 100) e ajusta a largura da barra, o número e o aria-valuenow. */
+(() => {
+    document.querySelectorAll('[data-progresso]').forEach((el) => {
+        const v = Math.max(0, Math.min(100, Number(el.dataset.progresso) || 0));
+        el.style.setProperty('--valor', v);
+        el.setAttribute('aria-valuenow', v);
+        const n = el.querySelector('.progresso__numero');
+        if (n) n.textContent = `${v}%`;
+    });
+})();
+
+/* ==================== Entrada dos blocos ==================== */
+/* [data-entrada]: aparece ao abrir a página, em escada pelo --atraso de cada bloco. */
+(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.querySelectorAll('[data-entrada]').forEach((el) => el.classList.add('entrou'));
+    }));
+})();
+</script>
+</body>
+</html>

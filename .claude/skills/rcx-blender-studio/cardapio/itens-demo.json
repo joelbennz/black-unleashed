@@ -1,0 +1,27 @@
+{
+ "$schema": "../itens.schema.json",
+ "versao": 1,
+ "skill": "rcx-blender-studio",
+ "aba": "video",
+ "ordem": 1,
+ "ordem_categorias": [
+  "Demonstra??o"
+ ],
+ "itens": [
+  {
+   "codigo": "video:demo:edit-unleashed-rosto-novo",
+   "nome": "Demo Edit Unleashed ? rosto novo (MuseTalk)",
+   "categoria": "Demonstra??o",
+   "novo": true,
+   "o_que_faz": "Apresentadora virtual de rosto sint?tico (MuseTalk, voz pt-PT) a abrir o demo, seguida dos seis efeitos 3D reais do Edit Unleashed: letras que caem, celular com cart?es, gr?fico que cresce, mascote, fundo em la?o e selo por cima.",
+   "quando_usar": "para ver a pe?a pronta a publicar de 40 s, com rosto novo e sem o rosto do v?deo original",
+   "estado": "pronto",
+   "nivel": "aluno",
+   "onde": "C:\\Users\\gaude\\Documents\\Joel Bennz\\BLACK UNLEASHED-Midia\\P.PD-Black-Unleashed\\4-Entregas\\2026-12-30-edit-unleashed\\edit-unleashed-demo-completo-rosto-novo-40s.mp4",
+   "previa": {
+    "tipo": "video",
+    "arquivo": "C:\\Users\\gaude\\Documents\\Joel Bennz\\BLACK UNLEASHED-Midia\\P.PD-Black-Unleashed\\4-Entregas\\2026-12-30-edit-unleashed\\edit-unleashed-demo-completo-rosto-novo-40s.mp4"
+   }
+  }
+ ]
+}

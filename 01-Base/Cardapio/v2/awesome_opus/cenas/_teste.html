@@ -1,9 +1,0 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-html,body{margin:0;background:#000;overflow:hidden}#stage{position:relative;width:var(--W);height:var(--H);overflow:hidden;background:#0b1020;font-family:'Helvetica Neue',Arial,sans-serif}
-</style><script src="_kit/motion.js"></script></head><body><div id="stage"></div><script>
-const {W,H,S}=M,E=M.ease,u=x=>x*S,st=M.$('#stage');const DUR=5;
-const dot=M.el('div',{style:{position:'absolute',left:'0',top:'0',width:u(160)+'px',height:u(160)+'px',borderRadius:'50%',background:'#4da3ff'}},st);
-const tx=M.el('div',{style:{position:'absolute',left:'0',width:W+'px',top:H*0.62+'px',textAlign:'center',fontSize:u(90)+'px',color:'#fff',fontWeight:700}},st,'Teste');
-function render(t){const q=E.inOutCubic(M.seg(t,0.3,2.5));M.css(dot,{transform:{x:W*0.2+q*W*0.6-u(80),y:H*0.35-u(80),s:1+0.4*Math.sin(t*3)}});M.css(tx,{opacity:M.seg(t,1,2)});}
-M.boot(render,{dur:DUR});
-</script></body></html>

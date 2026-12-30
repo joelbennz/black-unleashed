@@ -16,15 +16,9 @@ O agente roda o atualizador, que baixa a versao mais nova daqui, confere cada ar
 
 A atualizacao automatica tambem roda sozinha uma vez por semana, na primeira conversa do dia: o `CLAUDE.md` e o `AGENTS.md` do cofre mandam chamar `auto`.
 
-## Licenca anual (12 meses)
+## Sem licenca anual
 
-Cada compra paga vale 12 meses, com atualizacoes semanais incluidas. Abre a area de membros (`/dashboard`), copia o comando de ativacao e corre-o na raiz do cofre:
-
-```
-python .claude/skills/atualizar-black-unleashed/scripts/licenca.py ativar --email o-teu@email.com --chave BU-XXXX-XXXX-XXXX
-```
-
-O `auto` semanal e o `atualizar.py` conferem a licenca. Se o resultado disser `LICENCA EXPIRADA`, renova na area de membros e ativa outra vez. Renovacoes antes do fim somam 12 meses a data atual. Offline: tolerancia de 14 dias.
+O BLACK UNLEASHED nao tem licenca anual, chave de ativacao nem expiracao. O `auto` semanal e o `atualizar.py` so conferem atualizacoes: nao pedem licenca e nunca param por validade.
 
 ## Guia de arranque e ajuda
 

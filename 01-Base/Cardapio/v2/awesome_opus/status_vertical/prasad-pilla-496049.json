@@ -1,7 +1,0 @@
-{
- "slug": "prasad-pilla-496049",
- "ok": true,
- "tentativas": 2,
- "acerto": "igual",
- "obs": "Olhei 5 quadros do mp4 e 6 do re-render: texto dentro da área segura, sem quadro vazio. O HTML anterior estava truncado (1,4 KB); reescrevi a cena a partir do mp4 já aprovado e re-renderizei (mp4 antigo guardado em /tmp/opr207-v/prasad-pilla-496049/mp4-antigo.mp4). Limite: a cena nova é uma reconstrução; telas ficam na metade alta do quadro (a base é zona de interface) e as formas de fundo são simples."
-}

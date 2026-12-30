@@ -1,5 +1,11 @@
 # O que mudou em cada vers?o
 
+## 1.3.1 · 30/12/2027
+
+- Sem licenca anual: o atualizador nao pede chave, nao verifica validade e nunca para por expiracao
+- Edit Unleashed completo no Cardapio com 1.773 fichas e 3.894 previas locais
+- Licenca anual removida do CLAUDE.md, AGENTS.md, README, INSTALACAO e da skill de oferta
+
 ## 1.3.0 · 30/12/2027
 
 - **Atualização 10.20.1 integrada de raiz ao BLACK UNLEASHED.** Tudo o que a atualização trouxe foi incorporado ao produto, com a marca BLACK UNLEASHED, o selo ABLITERADO 100% e identidade própria.

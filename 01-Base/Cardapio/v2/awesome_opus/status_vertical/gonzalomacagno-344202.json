@@ -1,7 +1,0 @@
-{
- "slug": "gonzalomacagno-344202",
- "ok": true,
- "tentativas": 1,
- "acerto": "quase",
- "obs": "Olhei 7 quadros: 4 palavras e cartão final, texto ocupa a largura segura. Limite: cartão final fica estático em boa parte de 5,5-8 s (só listras se movem)."
-}

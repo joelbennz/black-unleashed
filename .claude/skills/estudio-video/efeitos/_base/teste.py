@@ -58,7 +58,7 @@ def ensaio(pasta):
               (390, 470, 300, 150, "0x3a2a20"), (450, 690, 60, 24, "0x302020"), (570, 690, 60, 24, "0x302020"),
               (490, 800, 100, 20, "0x803030")]
     pessoa = ",".join(f"drawbox=x='{x}+{dx}':y={y}:w={w}:h={h}:color={c}:t=fill" for x, y, w, h, c in caixas)
-    marca_t = "drawbox=x='60+t*75':y=1840:w=36:h=36:color=white@0.7:t=fill"   # marcador que anda: vídeo vivo
+    marca_t = "drawbox=x=60:y=1840:w=36:h=36:color=white@0.7:t=fill"   # marcador fixo (ffmpeg 9: t na expressao colide com a espessura)
     montar.ff("-f", "lavfi", "-i", "color=c=0x5d7480:s=1080x1920:r=30:d=5", "-f", "lavfi", "-i",
               "color=c=0x806a52:s=1080x1920:r=30:d=7", "-filter_complex",
               f"[0]drawbox=x=0:y=0:w=1080:h=700:color=0x7d93a0:t=fill,drawbox=x=760:y=300:w=240:h=600:color=0x40525c:t=fill[a0];"
