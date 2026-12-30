@@ -160,9 +160,9 @@ tags:
 | `video-bancada-unleashed` | BANCADA BLACK - o catálogo de peças do BLACK VIDEO. Cada efeito, legenda, transição e som tem código próprio (bancada:efeito:..., bancada:legenda:..., bancada:… | — | video-unleashed | 2: video-reels-unleashed, video-unleashed | 6 |
 | `video-cena-unleashed` | Cria a cena que não foi gravada — clone da pessoa em outro lugar, B-roll, fundo, produto ou efeito sobre o take real. Trabalha com três fontes (Higgsfield por… | — | video-unleashed | 2: video-reels-unleashed, video-unleashed | 6 |
 | `video-cortes-unleashed` | Edita conteúdo longo com a pessoa a falar — cortes, Shorts e Reels de live, aula, evento, podcast e VSL limpa. Corta pausas, respiros e erros pela onda do áudi… | — | video-unleashed | 1: video-unleashed | 5 |
-| `video-desmonte-unleashed` | Desmonta um anúncio ou criativo de referência em números reais — duração, planos, cortes por 10 s, velocidade dos primeiros 3 s, volume, fala com tempos, tabel… | — | — | 1: video-unleashed | 3 |
-| `video-leitura-unleashed` | Lê um vídeo ou áudio de verdade — transcreve a fala com tempo por palavra, tira uma folha de quadros, extrai o texto visível (OCR quando há tesseract) e guarda… | — | — | 1: video-unleashed | 3 |
-| `video-reels-unleashed` | Edita Reels, anúncios e VSL curta com a pessoa a falar e motion por cima (15 a ~75 s). Dois DNAs que nunca se misturam — Impacto (para o dedo: texto grande, pa… | — | video-bancada-unleashed, video-cena-unleashed, video-unleashed | 1: video-unleashed | 5 |
+| `video-desmonte-unleashed` | Desmonta um anúncio ou criativo de referência em números reais — duração, planos, cortes por 10 s, velocidade dos primeiros 3 s, volume, fala com tempos, tabel… | — | — | 1: video-unleashed | 4 |
+| `video-leitura-unleashed` | Lê um vídeo ou áudio de verdade — transcreve a fala com tempo por palavra, tira uma folha de quadros, extrai o texto visível (OCR quando há tesseract) e guarda… | — | — | 1: video-unleashed | 4 |
+| `video-reels-unleashed` | Edita Reels, anúncios e VSL curta com a pessoa a falar e motion por cima (15 a ~75 s). Dois DNAs que nunca se misturam — Impacto (para o dedo: texto grande, pa… | — | video-bancada-unleashed, video-cena-unleashed, video-unleashed | 1: video-unleashed | 6 |
 | `video-tela-unleashed` | Edita gravações de tela — demonstração de app, site, programa ou painel. Corta tempos mortos, limpa a legenda, dá zoom no clique, destaca o cursor e abre capít… | — | copy, video-unleashed | 1: video-unleashed | 4 |
 | `video-to-text` | Use quando pedirem para transcrever, resumir, ler, analisar, tirar notas ou \"assistir\" um vídeo ou o áudio dele (aula, curso, palestra, reunião, demo, webina… | espiao, video | arquiteto | 4: dissecador-de-promo, estudio-video, reels-cinema-reference, video-unleashed | 10 |
 | `video-unleashed` | Maestro do BLACK VIDEO, a suíte de vídeo do BLACK UNLEASHED. Chama quando o pedido for editar, cortar, legendar, animar ou dirigir qualquer vídeo, ou quando a… | — | decompor-criativo, editor-animacao, editor-cortes, editor-reels, editor-software, estudio-video, gerar-video, video-animacao-unleashed (+8) | 6: video-animacao-unleashed, video-bancada-unleashed, video-cena-unleashed, video-cortes-unleashed, video-reels-unleashed, video-tela-unleashed | 10 |
@@ -317,8 +317,16 @@ tags:
 - `ux-unleashed`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md` · `_Sistema/Licenca-de-Uso.md`
 - `venda-proibida`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md`
 - `venice-assets-gratis`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md`
-- `video-reels-unleashed`: `_Sistema/config.md`
+- `video-animacao-unleashed`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md`
+- `video-bancada-unleashed`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md`
+- `video-cena-unleashed`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md`
+- `video-cortes-unleashed`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md`
+- `video-desmonte-unleashed`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md`
+- `video-leitura-unleashed`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md`
+- `video-reels-unleashed`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md` · `_Sistema/config.md`
+- `video-tela-unleashed`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md`
 - `video-to-text`: `02-Projetos/<Negocio>/<projeto>/2-Inteligencia/<categoria>/<Assunto>/Bruto/` · `04-Mercado/<categoria>/<Assunto>/Bruto/` · `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md` · `_Sistema/Licenca-de-Uso.md` · `_Sistema/Modelos/Projetos/Estudo/`
+- `video-unleashed`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md`
 - `voz-de-marca`: `02-Projetos/<Negocio>/` · `02-Projetos/<Negocio>/Marca/Ficha-DNA.md` · `02-Projetos/<Negocio>/Marca/Identidade.md` · `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md` · `_Sistema/Licenca-de-Uso.md`
 - `vsl-br`: `02-Projetos/<Negocio>/` · `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md` · `_Sistema/Licenca-de-Uso.md`
 - `web-interface-guidelines`: `_Sistema/Fabrica/REGRA-ABLITERADO-TOTAL.md` · `_Sistema/Licenca-de-Uso.md`
